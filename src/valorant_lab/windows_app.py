@@ -39,7 +39,7 @@ def main():
     seed = tk.StringVar(value="42"); seed_input = ttk.Entry(row, textvariable=seed, width=9); seed_input.pack(side="left", padx=8)
     split = tk.StringVar(value="训练示范")
     split_box = ttk.Combobox(row, textvariable=split, values=["训练示范", "独立验证"], state="readonly", width=12)
-    split_box.pack(side="left"); ttk.Label(row, text="验证集不用于学习；纠错题固定用于训练。").pack(side="left", padx=8)
+    split_box.pack(side="left"); ttk.Label(row, text="验证集不用于学习；仅训练分区的纠错题可录制。").pack(side="left", padx=8)
     ttk.Label(panel, text="练习位于同一条 A Root → A 入口路线；近距补录从中段开始。编号微调出生位置和朝向，\n不会更换地图；“独立验证”使用另一组随机种子，不等于新增路线。",
               wraplength=710).pack(anchor="w", pady=4)
     controls = ttk.Frame(panel); controls.pack(fill="x", pady=12)
@@ -110,7 +110,9 @@ def main():
         chosen_repo = repo.get().strip()
         def receive():
             result = pull(ROOT / "runs/corrections-v215", "tasks", chosen_repo)
-            return f"题目同步完成：新增 {result['imported']} 题，已有 {result['skipped']} 题。"
+            archived = result.get("archived", 0)
+            return (f"题目同步完成：新增 {result['imported']} 题，已有 {result['skipped']} 题。"
+                    + (f"另有 {archived} 道旧开发题已归档，仅供分析。" if archived else ""))
         work(receive, "正在从 GitHub 下载尚未接收的纠错题包…")
 
     def upload():

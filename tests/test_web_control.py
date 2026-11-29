@@ -93,8 +93,8 @@ def test_browser_labels_pre_action_pixels_and_requires_confirmation(settings):
 
 def test_guided_practice_never_records_or_resolves_corrections(settings):
     config, _, _ = Catalog(settings).resolve("lotus_route")
-    path = enqueue_failure(settings.queue, config, 200042, [{"step": 40}],
-                           np.zeros((144, 256, 3), np.uint8), split="dev", model_hash="test")
+    path = enqueue_failure(settings.queue, config, 42, [{"step": 40}],
+                           np.zeros((144, 256, 3), np.uint8), split="train", model_hash="test")
     session, packet = begin(settings, task="case:" + path.parent.name, guided=True)
     assert packet["guided"] and session.writer is None
     session.info.update(position=config["start"], yaw=10.6, waypoint=0)
@@ -179,14 +179,14 @@ def test_missing_or_duplicate_ack_is_rejected(settings):
 
 def test_correction_preserves_seed_and_marks_only_demonstration(settings):
     config, _, _ = Catalog(settings).resolve("lotus_movement_combat")
-    path = enqueue_failure(settings.queue, config, 200042, [{"step": 40}],
-                           np.zeros((144, 256, 3), np.uint8), split="dev", model_hash="test")
+    path = enqueue_failure(settings.queue, config, 42, [{"step": 40}],
+                           np.zeros((144, 256, 3), np.uint8), split="train", model_hash="test")
     task = "case:" + path.parent.name
     assert Catalog(settings).items()[-1]["id"] == task
     with pytest.raises(ValueError, match="never validation"):
         begin(settings, task=task, split="validation")
     session, packet = begin(settings, task=task)
-    assert session.env.seed == 200042
+    assert session.env.seed == 42
     step(session, packet)
     session.save()
     assert load_case(path)["status"] == "demonstrated"

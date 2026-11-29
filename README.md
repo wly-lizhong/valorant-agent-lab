@@ -20,8 +20,9 @@
 | 人工数据 | Windows 中文选关与原生采集；动作前 RGB、实际执行动作、场景/种子与诊断；成功确认、卡顿淘汰与重放 |
 | 数据交换 | GitHub Release 题包/示范附件；哈希校验、版本检查、去重、训练/验证隔离；不将录像写进 Git 历史 |
 | 云端运行 | 无桌面 NVIDIA Xorg 启动、OpenGL 与实际引擎设备检查；SSH 隧道连接浏览器 |
-| 学习 | 离线行为克隆（BC）；BC 权重初始化 PPO；PPO 存档与恢复；模型与数据的控制契约检查 |
-| 纠错 | 开发评估自动生成去重题目；按原种子从回合起点重做；示范通过与模型复测通过分别记录 |
+| 学习 | BC、PPO 与训练示范复习；单课程/混合课程等预算对照；检查点恢复和结果汇总 |
+| 纠错 | 只从训练分区生成去重题目；开发/验证/最终验收不转为训练示范；旧开发题只读保留 |
+| 诊断 | 可选事件关键帧、动作概率、击杀后恢复移动时间线和离线中文检查页 |
 | 时钟 | 训练使用精确步进；独立实时评估让世界在推理期间继续运行，报告超时、丢时与按键释放 |
 
 策略只读取画面。坐标、敌人数量、路线进度等后台字段只用于评分、诊断与测试，不进入学习模型。首版任务固定，模型尚未接入图像目标导航、长期路线记忆或战术状态机。
@@ -48,9 +49,11 @@
 
 **录之前先读[真人示范录制操作规范](docs/recording-operation-standard.md)**：七门课的动作顺序、完成条件、保留／重录标准及上传步骤均已列明。本批“停稳射击”要求先实际移动再停稳射击；“近距有敌”开局出现目标可以直接处理，不强制先按 W。
 
-已完成首批的用户按[当前 12 条补录清单](docs/next-capture-batch.md)录制两类课程各 6 条，全部选择训练示范。原有独立验证保留；[首批安排](docs/first-batch-training.md)和[第二批说明](docs/targeted-demonstrations.md)作为历史记录，不是本轮追加任务。
+此前 12 条补录已完成上传并用于实验，目前不要求再次整批录制。后续只按训练分区生成的具体纠错题补录；[12 条清单](docs/next-capture-batch.md)、[首批安排](docs/first-batch-training.md)和[第二批说明](docs/targeted-demonstrations.md)保留作历史参考。
 
-**换电脑录制请使用 `windows-recorder` 分支**，按[另一台电脑更新步骤](docs/windows-capture.md#另一台电脑更新本次补录版本)准备，再运行 `start_windows.cmd`。这轮已有模型仍未通过实际射击任务，补录关卡可用不等于模型学会游戏；见[实测结果](docs/bc-learning-repair.md)。
+**下一轮工程与实验流程见[混合课程与失败诊断](docs/mixed-training-workflow.md)**：同一父模型比较单课程与四类混合课程，自动保存、评估和汇总；失败后保留证据，有绝对截止时间与次数上限。是否改善游戏能力必须看实际评估，工具完成不等于第一阶段达标。
+
+**换电脑录制请使用 `windows-recorder` 分支**，按[另一台电脑更新步骤](docs/windows-capture.md#另一台电脑更新本次补录版本)准备，再运行 `start_windows.cmd`。已有模型在射击和后续移动上仍不稳定，尚未达到第一阶段目标，补录关卡可用不等于模型学会游戏；见[实测结果](docs/bc-learning-repair.md)。
 
 ## Ubuntu 服务器准备
 
@@ -113,7 +116,9 @@ valorant-lab record --episodes 2 --split validation
 ```bash
 valorant-lab bc-train --data runs/demonstrations --device cuda
 bash scripts/run_cloud.sh evaluate --model runs/bc/best.zip \
-  --queue runs/corrections --output runs/bc-evaluation
+  --split dev --output runs/bc-evaluation
+bash scripts/run_cloud.sh evaluate --model runs/bc/best.zip \
+  --split train --queue runs/corrections --output runs/bc-training-diagnostics
 valorant-lab queue --queue runs/corrections
 ```
 
@@ -129,7 +134,7 @@ bash scripts/run_cloud.sh evaluate --model runs/ppo-movement-combat/latest.zip \
   --split test --realtime --output runs/realtime-test
 ```
 
-PPO 默认每 25,000 步做 3 个开发回合评估，并把代表性失败放入本次训练目录的 `corrections/`；评估会暂时占用训练时间和一个额外渲染进程。可用 `--eval-every` 调整，设为 0 关闭。正式测试集不生成纠错题。
+PPO 默认每 25,000 步做 3 个开发回合评估，不生成可训练的纠错题；评估会暂时占用训练时间和一个额外渲染进程。可用 `--eval-every` 调整，设为 0 关闭。需要发题时另跑 `evaluate --split train --queue ...`。train、validation、dev、test 四个种子分区均受录制、导入和训练加载校验。
 
 `--steps` 为追加采样步数，PPO 会按完整 rollout 向上取整。保存模型旁边的同名 `.json`，其中包含动作语义、观察、任务和来源信息；迁移服务器时需要与 `.zip` 一起复制。低离线损失不等于游戏通过，步进模式成功也不等于实时通过。
 

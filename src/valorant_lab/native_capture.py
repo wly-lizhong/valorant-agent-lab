@@ -9,7 +9,7 @@ import uuid
 import numpy as np
 from .env import ROOT, validate_assets, validate_runtime
 from .scenario import load_scenario, digest, validate_scenario, contract
-from .dataset import EpisodeWriter, split_seed, sha256, write_json, validate_native_alignment
+from .dataset import EpisodeWriter, split_seed, sha256, write_json, validate_native_alignment, validate_seed_split
 from .corrections import load_case, update_case
 
 
@@ -24,6 +24,7 @@ def local_config(root=ROOT):
 def import_capture(job, output):
     job, output = Path(job), Path(output)
     request = json.loads((job / "request.json").read_text(encoding="utf-8"))
+    validate_seed_split(request.get("split"), request.get("engine_seed"))
     config = load_scenario(job / "scenario.json")
     raw = job / "capture"
     manifest = json.loads((raw / "native.json").read_text(encoding="utf-8"))

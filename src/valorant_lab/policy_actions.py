@@ -41,17 +41,35 @@ class PolicyActions:
     def predict(self, observation):
         if self.sampling_seed is None:
             return self.model.predict(observation, deterministic=True)[0]
+        return self._decision(observation, capture=False)[0]
+
+    def predict_with_diagnostics(self, observation):
+        """Same selection and RNG stream; optional probabilities from this one forward pass."""
+        return self._decision(observation, capture=True)
+
+    def _decision(self, observation, *, capture):
         import torch
+        self.model.policy.set_training_mode(False)
         with torch.inference_mode():
             tensor, _ = self.model.policy.obs_to_tensor(observation)
             heads = self.model.policy.get_distribution(tensor).distribution
             if not isinstance(heads, list) or len(heads) != 8:
                 raise ValueError("Action sampling requires the eight categorical FPS heads")
-            action = []
+            action, probabilities_by_head = [], []
             for head in heads:
                 logits = head.logits.detach().float().cpu()
                 if logits.ndim != 2 or logits.shape[0] != 1:
                     raise ValueError("Action sampling expects one observation at a time")
-                probabilities = torch.softmax(logits / self.settings["temperature"], dim=-1)
-                action.append(torch.multinomial(probabilities[0], 1, generator=self.generator).item())
-            return np.asarray(action, dtype=np.int64)
+                probabilities = torch.softmax(logits / self.settings["temperature"], dim=-1)[0]
+                if not torch.isfinite(probabilities).all():
+                    raise FloatingPointError("Non-finite policy probabilities")
+                # Match SB3's categorical mode on the original device. A fresh
+                # CPU softmax can round nearly tied GPU probabilities differently.
+                selected = (torch.argmax(head.probs, dim=1).item() if self.sampling_seed is None else
+                            torch.multinomial(probabilities, 1, generator=self.generator).item())
+                action.append(selected)
+                if capture:
+                    probabilities_by_head.append(probabilities.tolist())
+            decision = ({"head_probabilities": probabilities_by_head,
+                         "selection": dict(self.settings), "input": "player_rgb_history_only"} if capture else None)
+            return np.asarray(action, dtype=np.int64), decision

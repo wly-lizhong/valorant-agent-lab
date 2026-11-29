@@ -106,17 +106,19 @@ valorant-lab replay --episode runs/demonstrations/episode-实际编号 \
 valorant-lab bc-train --data runs/demonstrations \
   --device cuda --epochs 10 --output runs/bc
 bash scripts/run_linux.sh evaluate --model runs/bc/best.zip \
-  --split dev --episodes 10 --queue runs/corrections \
+  --split dev --episodes 10 \
   --output runs/bc-dev
 ```
 
 `best.zip` 按验证集动作损失选择；`latest.zip` 是最后一个 epoch。`metrics.json` 报告训练损失、验证损失和各动作维度准确率。低损失、较高的“无操作”准确率均不能代替自主游玩评估。
 
-本版使用小型 CNN 与 4 帧历史，BC 与 PPO 共享特征和动作头。还没有 GRU/LSTM 的长期记忆，也未使用大语言模型逐动作推理。
+本版使用小型 CNN 与 4 帧历史，BC 与 PPO 兼容同一观察/动作协议；PPO 可选择独立价值编码器并复习训练示范。还没有 GRU/LSTM 的长期记忆，也未使用大语言模型逐动作推理。
 
 评估产物包括 `report.json`、每回合轨迹、开始/结束图片。加 `--save-frames` 保存每次响应画面及对应时间，便于检查全过程；目前没有自动打包为 MP4，不能把等间隔拼帧当作原速证据。
 
 ## 6. 系统怎样给你出纠错题
+
+纠错题只能从训练分区生成。先执行 `evaluate --split train --queue runs/corrections --output runs/training-diagnostics`，再领取题目。dev 用于分析和方案选择，validation 用于离线验证，test 留作最终验收，三者都不能改标为训练示范。
 
 ```bash
 valorant-lab queue --queue runs/corrections
@@ -132,11 +134,12 @@ valorant-lab record --case runs/corrections/实际编号/case.json \
 
 ```bash
 bash scripts/run_linux.sh evaluate --model runs/bc/best.zip \
+  --split train \
   --case runs/corrections/实际编号/case.json \
   --output runs/case-recheck
 ```
 
-一次通过记为 `model_passed_once`，并绑定模型哈希；它不代表在所有变体中都已解决。正式 test 不生成纠错任务；开发题被补课后，分数属于开发成绩。普通示范与纠错示范混合训练，避免只会脱困或遗忘正常行为。
+一次通过记为 `model_passed_once`，并绑定模型哈希；它不代表在所有变体中都已解决。旧 dev 题只读保留，不再用于补课。普通训练示范与训练分区的纠错示范混合，避免只会脱困或遗忘正常行为。
 
 ## 7. PPO 微调、恢复和周期评估
 
@@ -149,7 +152,7 @@ bash scripts/run_linux.sh train --resume runs/ppo-movement-combat/latest.zip \
 
 `--init-bc` 复制 BC 策略权重并建立新的 PPO 优化器；`--resume` 恢复已有 PPO。二者互斥。人工动作仅用于 BC，不混入 PPO 的 on-policy rollout 冒充模型动作。此版没有在线 HG-DAgger 或人类随时接管 PPO 的算法实现。
 
-周期评估使用独立游戏进程，失败题写在训练输出目录的 `corrections/`。先单环境运行，再按渲染吞吐和显存增加 `--envs`。任务没有进步时先分析失败、数据与奖励，不靠无限增加训练时长。
+周期评估使用独立游戏进程，不生成训练纠错题。先单环境运行，再按渲染吞吐和显存增加 `--envs`。混合课程、同预算对照、断点恢复边界和关键帧诊断见[新流程](mixed-training-workflow.md)。任务没有进步时先分析失败、数据与奖励。
 
 ## 8. 正常速度验收
 

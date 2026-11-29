@@ -12,7 +12,7 @@ import time
 import uuid
 import zipfile
 from .env import ROOT
-from .dataset import sha256, write_json, DemonstrationDataset
+from .dataset import sha256, write_json, DemonstrationDataset, validate_seed_split
 from .corrections import load_case
 from .scenario import validate_scenario, digest, contract
 
@@ -26,11 +26,11 @@ def upstream():
     return json.loads((ROOT / "dependencies.lock.json").read_text())["upstream"]["sha256"]
 
 
-def validate_item(directory, kind):
+def validate_item(directory, kind, *, allow_legacy_tasks=False):
     if kind == "tasks":
         if not re.fullmatch(r"[0-9a-f]{16}", directory.name):
             raise ValueError("Invalid correction ID")
-        m = load_case(directory / "case.json")
+        m = load_case(directory / "case.json", allow_legacy_readonly=allow_legacy_tasks)
         validate_scenario(m["scenario"])
         if (m["id"] != directory.name or m.get("replay") != "restart_from_seed"
                 or type(m.get("engine_seed")) is not int or not 0 <= m["engine_seed"] < 2**31):
@@ -48,6 +48,7 @@ def validate_item(directory, kind):
             or m.get("scenario_hash") != digest(m["scenario"])
             or m.get("case_key") != digest([m["scenario"], m["engine_seed"]])):
         raise ValueError("Only complete accepted human demonstrations may be exchanged")
+    validate_seed_split(m["split"], m["engine_seed"])
     files = ["episode.json", "diagnostics.jsonl"]
     count = 0
     for index, chunk in enumerate(m["chunks"]):
@@ -77,6 +78,8 @@ def pack(directory, kind, output):
     pattern = "*/case.json" if kind == "tasks" else "episode-*/episode.json"
     entries = []
     for path in sorted(directory.glob(pattern)):
+        if kind == "tasks" and json.loads(path.read_text(encoding="utf-8")).get("schema") == "valorant-correction-v1":
+            continue  # Retain old development evidence on disk; never re-publish it for training.
         if kind == "demos" and not json.loads(path.read_text(encoding="utf-8")).get("accepted"):
             continue
         _, names = validate_item(path.parent, kind)
@@ -144,7 +147,7 @@ def unpack(archive, destination, expected_kind=None):
                 if sha256(target) != meta["sha256"]:
                     raise ValueError("Corrupt archive member")
         items = sorted((stage / "items").iterdir())
-        checked = [(item, *validate_item(item, kind)) for item in items]
+        checked = [(item, *validate_item(item, kind, allow_legacy_tasks=True)) for item in items]
         for item, _, allowed in checked:
             if set(allowed) != {p.name for p in item.iterdir()}:
                 raise ValueError("Unexpected bundle contents")
@@ -154,11 +157,18 @@ def unpack(archive, destination, expected_kind=None):
             for p in destination.glob("episode-*/episode.json"):
                 old = json.loads(p.read_text(encoding="utf-8"))
                 if old.get("accepted"):
+                    validate_seed_split(old["split"], old.get("engine_seed"))
                     prior = groups.setdefault(old["case_key"], old["split"])
                     if prior != old["split"]: raise ValueError("Existing train/validation leakage")
-        new_items, skipped = [], 0
+        new_items, skipped, archived = [], 0, 0
         for item, meta, files in checked:
             target = destination / item.name
+            legacy = kind == "tasks" and meta.get("schema") == "valorant-correction-v1"
+            if legacy:
+                archive_root = destination / ".development-archive"
+                if archive_root.is_symlink():
+                    raise ValueError("Development archive may not be a symlink")
+                target = archive_root / item.name
             if kind == "demos":
                 excluded_root = destination / ".excluded"
                 excluded = excluded_root / item.name
@@ -178,16 +188,22 @@ def unpack(archive, destination, expected_kind=None):
                 if prior != meta["split"]: raise ValueError("Train/validation leakage")
             if target.is_symlink(): raise ValueError("Destination may not be a symlink")
             if target.exists():
-                old, old_files = validate_item(target, kind)
+                old, old_files = validate_item(target, kind, allow_legacy_tasks=True)
                 same = (old["scenario"] == meta["scenario"] and old["engine_seed"] == meta["engine_seed"]) if kind == "tasks" else (old_files == files and all(sha256(target / f) == sha256(item / f) for f in files))
                 if not same: raise ValueError("Conflicting existing ID; preserving existing data")
                 skipped += 1
-            else: new_items.append((item, target))
+            else:
+                new_items.append((item, target))
+                archived += int(legacy)
         destination.mkdir(parents=True, exist_ok=True)
         for source, target in new_items:
             if target.exists(): raise FileExistsError(target)
+            target.parent.mkdir(parents=True, exist_ok=True)
             source.rename(target)
-        return {"kind": kind, "imported": len(new_items), "skipped": skipped}
+        result = {"kind": kind, "imported": len(new_items) - archived, "skipped": skipped}
+        if archived:
+            result["archived"] = archived
+        return result
 
 
 def gh(*args):
@@ -227,6 +243,8 @@ def pull(destination, kind, repo=DEFAULT_REPO, tag=None):
             receipts.mkdir(parents=True, exist_ok=True)
             write_json(receipt, {"repo": repo, "tag": batch, **result})
             for key in ("imported", "skipped"): total[key] += result[key]
+            if result.get("archived"):
+                total["archived"] = total.get("archived", 0) + result["archived"]
             total["batches"] += 1
         return total
     if not tag or not re.fullmatch(r"(?:tasks|demos)-[0-9]{8}-[0-9]{6}-[0-9a-f]{6}", tag) or not tag.startswith(kind + "-"):

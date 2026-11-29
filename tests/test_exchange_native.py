@@ -26,7 +26,7 @@ def episode(root, cfg, seed=42, split="train"):
 
 
 def task(root, cfg):
-    return enqueue_failure(root,cfg,200042,[{"step":3}],np.zeros((144,256,3),np.uint8),split="dev",model_hash="test")
+    return enqueue_failure(root,cfg,42,[{"step":3}],np.zeros((144,256,3),np.uint8),split="train",model_hash="test")
 
 
 @pytest.mark.parametrize("kind",["tasks","demos"])
@@ -114,9 +114,21 @@ def test_unlisted_secret_file_rejected(tmp_path,cfg):
 
 
 def test_import_rejects_split_leak_before_copy(tmp_path,cfg):
-    episode(tmp_path/'source',cfg,42,'validation');episode(tmp_path/'target',cfg,42,'train')
+    source=episode(tmp_path/'source',cfg,100042,'validation')
+    episode(tmp_path/'target',cfg,42,'train')
     a=exchange.pack(tmp_path/'source','demos',tmp_path/'x.valab.zip')
-    with pytest.raises(ValueError,match='leakage'):exchange.unpack(a,tmp_path/'target')
+    def tamper(data):
+        name='items/'+source.name+'/episode.json'
+        meta=json.loads(data[name]);meta['split']='train'
+        data[name]=json.dumps(meta).encode()
+        manifest=json.loads(data['bundle.json'])
+        import hashlib
+        for entry in manifest['files']:
+            if entry['path']==name:
+                entry.update(size=len(data[name]),sha256=hashlib.sha256(data[name]).hexdigest())
+        data['bundle.json']=json.dumps(manifest).encode()
+    rewrite(a,tamper)
+    with pytest.raises(ValueError,match='Seed partition'):exchange.unpack(a,tmp_path/'target')
     assert len(list((tmp_path/'target').glob('episode-*')))==1
 
 

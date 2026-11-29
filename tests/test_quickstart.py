@@ -281,4 +281,4 @@ def test_web_token_is_only_shown_after_readiness_not_written_to_logs(workspace, 
     assert calls == ["ready"]
     assert ("private-fixture-token" in capsys.readouterr().out) is terminal
     for name in ("web.log", "connection.txt"):
-        assert "private-fixture-token" not in (workspace / "runs/quickstart" / name).read_text()
+        assert "private-fixture-token" not in (workspace / "runs/quickstart" / name).read_text(encoding='utf-8')

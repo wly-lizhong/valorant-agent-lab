@@ -1,6 +1,7 @@
 """Regression checks for conditional BC objectives and restart continuity."""
 import json
 from io import BytesIO
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -12,7 +13,7 @@ from stable_baselines3 import PPO
 from valorant_lab import learning
 from valorant_lab.bc_checkpoint import load_checkpoint
 from valorant_lab.bc_objective import ActionMetrics, behavioral_loss, make_class_weights, train_action_counts
-from valorant_lab.dataset import EpisodeWriter, load_episodes
+from valorant_lab.dataset import EpisodeWriter, load_episodes, split_seed
 from valorant_lab.env import ROOT
 from valorant_lab.scenario import action_sizes, load_scenario, noop, validate_scenario
 
@@ -22,7 +23,7 @@ def sample_data(tmp_path):
     config = load_scenario(ROOT / "configs/lotus_movement_combat.json")
     config.update(width=64, height=64)
     for episode, (split, length) in enumerate((("train", 7), ("validation", 3))):
-        writer = EpisodeWriter(tmp_path / "data", config, 42 + episode,
+        writer = EpisodeWriter(tmp_path / "data", config, split_seed(split, 42 + episode),
                                source="script_test", split=split, chunk_size=3)
         for step in range(length):
             pixels = np.random.default_rng(episode * 100 + step).integers(0, 256, (64, 64, 3), dtype=np.uint8)
@@ -259,10 +260,13 @@ def test_ppo_cli_records_real_terminal_events_and_restores_signal_handler(tmp_pa
         assert meta['rehearsal']['samples'] == 7
         args.resume, args.init_bc = str(tmp_path/'ppo/latest.zip'), None
         args.output, args.steps = str(tmp_path/'continued'), 4
+        args.seed = 6042
         cli.train(args)
         continued = json.loads((tmp_path/'continued/latest.json').read_text())
         assert continued['num_timesteps'] == 12
         assert continued['rehearsal']['completed_updates'] == 12
+        assert continued['training_rng_seed'] == 6042
+        assert continued['rehearsal']['seed'] == meta['rehearsal']['seed'] == 42
         # Inference needs neither demonstration files nor a special evaluation path.
         loaded = PPO.load(tmp_path/'continued/latest.zip', device='cpu')
         assert loaded.predict(np.zeros((12, 64, 64), np.uint8), deterministic=True)[0].shape == (8,)
@@ -457,3 +461,36 @@ def test_normalized_balanced_amp_checkpoint_restores_scaler(tmp_path, sample_dat
     assert resumed["completed_updates"] == 4
     assert len(resumed["rng"]["cuda"]) == torch.cuda.device_count()
     assert all(epoch["skipped_nonfinite_updates"] == 0 for epoch in resumed["log"])
+
+
+def test_interruption_only_resumes_at_completed_optimizer_boundary(tmp_path):
+    import gymnasium as gym
+    from stable_baselines3.common.vec_env import DummyVecEnv
+    from valorant_lab.ppo_experiments import clean_checkpoint
+    config = load_scenario(ROOT / 'configs/lotus_shooting.json')
+    config.update(width=64,height=64)
+    spaces = learning.OfflineSpaces(config)
+    class PartialRollout(gym.Env):
+        observation_space,action_space=spaces.observation_space,spaces.action_space
+        count=0
+        def reset(self,*,seed=None,options=None):
+            super().reset(seed=seed)
+            return np.zeros(self.observation_space.shape,np.uint8),{}
+        def step(self,action):
+            self.count+=1
+            if self.count==6:
+                raise KeyboardInterrupt('fixture interruption in the second rollout')
+            return np.zeros(self.observation_space.shape,np.uint8),0.,False,False,{}
+    torch.set_num_threads(1)
+    model=PPO('CnnPolicy',DummyVecEnv([PartialRollout]),n_steps=4,batch_size=4,n_epochs=1,
+              policy_kwargs=learning.policy_kwargs('normalized-relu'),device='cpu')
+    meta=learning.metadata(config,'ppo',episodes=[],test_only=True)
+    callback=learning.TrainingCallback(tmp_path,meta,SimpleNamespace(checkpoint_every=4,eval_every=0))
+    with pytest.raises(KeyboardInterrupt): model.learn(8,callback=callback)
+    learning.save_model(model,tmp_path/'latest.zip',meta)
+    assert not json.loads((tmp_path/'latest.json').read_text())['optimization_boundary']
+    steps,path=clean_checkpoint(tmp_path,8)
+    assert steps==4 and Path(path).name=='ppo-4.zip'
+    saved=PPO.load(path,device='cpu')
+    assert saved.num_timesteps==4 and saved._n_updates==1
+    model.get_env().close()

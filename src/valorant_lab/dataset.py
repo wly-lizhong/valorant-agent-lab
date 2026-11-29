@@ -14,9 +14,17 @@ SEED_BASE = {"train": 0, "validation": 100000, "dev": 200000, "test": 300000}
 
 
 def split_seed(split: str, index: int) -> int:
-    if split not in SEED_BASE or not 0 <= index < 100000:
+    if split not in SEED_BASE or type(index) is not int or not 0 <= index < 100000:
         raise ValueError("Use a known split and a seed index in [0, 100000)")
     return SEED_BASE[split] + index
+
+
+def validate_seed_split(split: str, engine_seed: int) -> None:
+    """A label cannot promote an evaluation scene into the training bank."""
+    base = SEED_BASE.get(split)
+    if base is None or type(engine_seed) is not int or not base <= engine_seed < base + 100000:
+        raise ValueError("Seed partition mismatch: keep train, validation, dev and test separate; "
+                         "do not relabel existing recordings")
 
 
 def write_json(path: Path, data: dict):
@@ -38,6 +46,7 @@ class EpisodeWriter:
                  chunk_size=64):
         if split not in ("train", "validation") or chunk_size < 1:
             raise ValueError("Demonstrations require train/validation split and a positive chunk size")
+        validate_seed_split(split, engine_seed)
         self.directory = Path(root) / ("episode-" + uuid.uuid4().hex[:16])
         self.directory.mkdir(parents=True)
         self.manifest = {"schema": SCHEMA, "episode_id": self.directory.name, "source": source,
@@ -115,6 +124,10 @@ def load_episodes(root, config: dict, *, allow_test_data=False) -> list[tuple[Pa
             raise ValueError(f"Unusable accepted episode: {path}")
         if data.get("contract") != contract(config):
             raise ValueError(f"Incompatible scenario/action contract: {path}")
+        validate_seed_split(data["split"], data.get("engine_seed"))
+        if (data.get("scenario_hash") != digest(data["scenario"])
+                or data.get("case_key") != digest([data["scenario"], data["engine_seed"]])):
+            raise ValueError(f"Demonstration scenario/seed identity changed: {path}")
         count = 0
         for chunk in data["chunks"]:
             name = chunk["file"]
@@ -178,6 +191,8 @@ def read_demonstration_chunk(path, metadata, chunk):
 class DemonstrationDataset:
     """Map-style dataset; only pixels/actions are read. Bounded chunk cache, no full-dataset RAM load."""
     def __init__(self, episodes: list[tuple[Path, dict]]):
+        for _, meta in episodes:
+            validate_seed_split(meta.get("split"), meta.get("engine_seed"))
         self.episodes = episodes
         self.ends = np.cumsum([m["steps"] for _, m in episodes])
         self.chunk_ends = [np.cumsum([c["steps"] for c in m["chunks"]]) for _, m in episodes]

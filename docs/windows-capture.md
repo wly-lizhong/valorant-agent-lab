@@ -106,17 +106,17 @@ gh auth status
 
 ### 发纠错题
 
-PPO 的开发评估会向对应训练目录的 `corrections/` 写失败题；也可显式运行开发评估生成：
+只从训练分区生成可录制的纠错题。PPO 开发评估保留为独立分析资料，不进入训练队列：
 
 ```bash
 source .venv/bin/activate
 bash scripts/run_cloud.sh evaluate --model runs/bc/best.zip \
-  --split dev --queue runs/corrections-v215 --output runs/dev-evaluation
+  --split train --queue runs/corrections-v215 --output runs/training-diagnostics
 python -m valorant_lab.exchange push --kind tasks \
   --directory runs/corrections-v215
 ```
 
-模型必须已在当前版本训练；以上 `best.zip` 不是仓库自带的成熟模型。若用 PPO 自动失败队列，将目录替换为 `runs/ppo-movement-combat/corrections`。没有失败题时不上传空包。
+模型必须已在当前版本训练；以上 `best.zip` 不是仓库自带的成熟模型。没有失败题时不上传空包。旧版从 dev 生成的题目仍保留；下载旧题包时归档到 `.development-archive/`，不会出现在可录制列表中，也不能直接改成训练示范。
 
 Windows 点击 **“下载云端纠错题”**。会读取最近最多 1000 个 Release 中尚未接收的所有对应批次，不只取最后一包；收到的题目加入下拉列表。完成后点击 **“上传成功示范”**。
 
@@ -127,7 +127,7 @@ python -m valorant_lab.exchange pull --kind demos \
   --directory runs/demonstrations-v215
 valorant-lab bc-train --data runs/demonstrations-v215 --device cuda
 bash scripts/run_cloud.sh evaluate --model runs/bc/best.zip \
-  --split dev --queue runs/corrections-v215 --output runs/bc-evaluation
+  --split dev --output runs/bc-evaluation
 ```
 
 BC 同时需要适量训练与独立验证示范；读取合同兼容的课程变体，遇到其他版本的数据会拒绝。先小批量检查示范质量与模型能力，再扩大。新数据导入后不会自动开始训练、覆盖已有模型或重启云端服务；选择输出目录和训练命令仍由训练操作者决定。

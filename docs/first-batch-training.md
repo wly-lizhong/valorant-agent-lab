@@ -41,10 +41,10 @@ valorant-lab bc-train --data runs/demonstrations-v215 \
   --device cuda --epochs 10 --output runs/bc-round01
 bash scripts/run_cloud.sh evaluate --model runs/bc-round01/best.zip \
   --scenario configs/lotus_route.json --split dev --episodes 20 \
-  --queue runs/corrections-v215 --output runs/bc-round01-eval-route
+  --output runs/bc-round01-eval-route
 bash scripts/run_cloud.sh evaluate --model runs/bc-round01/best.zip \
   --scenario configs/lotus_shooting.json --split dev --episodes 20 \
-  --queue runs/corrections-v215 --output runs/bc-round01-eval-shooting
+  --output runs/bc-round01-eval-shooting
 ```
 
 BC 离线训练不需要开游戏进程；闭环评估需要云端渲染，但不需要桌面图标。记录训练/验证样本数、损失、每个动作头的统计，同时查看路线成功率、击倒后是否继续行走、超时、撞墙、抬头/低头、乱开枪等失败。用新的输出目录保留每轮模型和数据批次，不覆盖上一轮。
@@ -104,7 +104,7 @@ export OPENBLAS_NUM_THREADS=1
 bash scripts/run_cloud.sh evaluate --model runs/bc-v100-large-01/best.zip \
   --scenario configs/lotus_route.json --split dev --episodes 20 \
   --workers 8 --cpu-threads 8 --device cpu \
-  --queue runs/corrections-v215 --output runs/bc-fast-eval-route-01
+  --output runs/bc-fast-eval-route-01
 ```
 
 并行模式必须使用新的输出目录。详细轨迹与截图在 `workers/worker-*/episode-*`，总报告的 `artifact_directory` 指向对应证据；有工作进程失败时不发布完整成功报告。先做 BC，再启动游戏评估，两个阶段分别使用 GPU，不需要常开远程真人串流。

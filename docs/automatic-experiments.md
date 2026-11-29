@@ -1,5 +1,7 @@
 # 有限批次的自动训练与评估
 
+新增 PPO 单课程/混合课程对照入口 `bash scripts/run_ppo_comparison.sh`，见[混合课程与失败诊断](mixed-training-workflow.md)。本页以下保留 BC 对照流程；两类运行器都不调用大语言模型。开发评估只分析，不生成可用于训练的纠错题。
+
 `scripts/run_bc_experiments.py` 用普通 Python 子进程执行已经确定的实验。它不调用大语言模型，也不创建 Goal、定时唤醒或自动调参服务。训练过程中不需要 AI 反复读日志。
 
 首轮配置在 `configs/bc-experiments-round01.json`：

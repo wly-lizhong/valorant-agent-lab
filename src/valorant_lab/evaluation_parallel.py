@@ -47,7 +47,8 @@ def merge_reports(args, pieces, model_hash, config, elapsed):
     for offset, directory, report in sorted(pieces, key=lambda piece: piece[0]):
         if (offset != len(records) or report["model_sha256"] != model_hash
                 or report["split"] != args.split or report["clock"] != "lockstep"
-                or report["scenario"] != config or report.get("action_selection") != selection):
+                or report["scenario"] != config or report.get("action_selection") != selection
+                or bool(report.get('diagnostics_enabled')) != bool(getattr(args, 'diagnostics', False))):
             raise ValueError("Parallel evaluation shard identity/order mismatch")
         for local_index, record in enumerate(report["episodes"]):
             index = offset + local_index
@@ -62,8 +63,8 @@ def merge_reports(args, pieces, model_hash, config, elapsed):
     if len(records) != args.episodes:
         raise ValueError("Incomplete parallel evaluation; no aggregate result published")
     if args.queue:
-        if args.split != "dev":
-            raise ValueError("Only --split dev may generate correction tasks")
+        if args.split != "train":
+            raise ValueError("Only --split train may generate correction tasks")
         for record in records:
             if record["success"]:
                 continue
@@ -77,6 +78,8 @@ def merge_reports(args, pieces, model_hash, config, elapsed):
                 args.queue, config, record["engine_seed"], trace, frame,
                 split=args.split, model_hash=model_hash))
     report = {"model_sha256": model_hash, "model_test_only": pieces[0][2]["model_test_only"],
+              "purpose": "training_diagnostics" if args.split == "train" else "heldout_evaluation",
+              "diagnostics_enabled": bool(getattr(args, "diagnostics", False)),
               "action_selection": selection,
               "split": args.split, "clock": "lockstep", "scenario": config,
               "evaluation_workers": len(pieces), "elapsed_seconds": elapsed,
@@ -90,8 +93,10 @@ def evaluate_parallel(args):
     selection_settings(args)
     if args.realtime or args.case:
         raise ValueError("Use --workers 1 for realtime or single correction-case evaluation")
-    if args.queue and args.split != "dev":
-        raise ValueError("Only --split dev may generate correction tasks")
+    if args.queue and args.split != "train":
+        raise ValueError("Only --split train may generate correction tasks")
+    if args.seed + args.episodes > 100000:
+        raise ValueError("Evaluation seed range would cross the split boundary")
     groups = partitions(args.episodes, args.workers)
     config = load_scenario(args.scenario)
     require_contract(args.model, config)

@@ -53,9 +53,8 @@ def test_dataset_chronology_chunks_padding_and_no_info_leak(tmp_path, config):
 
 def test_same_case_cannot_leak_between_splits(tmp_path, config):
     write_episode(tmp_path, config)
-    write_episode(tmp_path, config, split="validation")
-    with pytest.raises(ValueError, match="both train and validation"):
-        load_episodes(tmp_path, config)
+    with pytest.raises(ValueError, match="Seed partition"):
+        write_episode(tmp_path, config, split="validation")
 
 
 def test_corruption_and_contract_fail_closed(tmp_path, config):
@@ -81,10 +80,12 @@ def test_incomplete_failure_and_wrong_executed_action_are_excluded(tmp_path, con
 def test_failure_queue_deduplicates_and_protects_test(tmp_path, config):
     trace = [{"position": [1, 0, 2], "pitch": 80, "waypoint": 0}] * 40
     frame = np.zeros((144, 256, 3), np.uint8)
-    with pytest.raises(ValueError, match="development"):
+    with pytest.raises(ValueError, match="training-bank"):
         enqueue_failure(tmp_path, config, 300000, trace, frame, split="test", model_hash="x")
-    a = enqueue_failure(tmp_path, config, 200000, trace, frame, split="dev", model_hash="x")
-    b = enqueue_failure(tmp_path, config, 200001, trace, frame, split="dev", model_hash="y")
+    with pytest.raises(ValueError, match="training-bank"):
+        enqueue_failure(tmp_path, config, 200000, trace, frame, split="dev", model_hash="x")
+    a = enqueue_failure(tmp_path, config, 40, trace, frame, split="train", model_hash="x")
+    b = enqueue_failure(tmp_path, config, 41, trace, frame, split="train", model_hash="y")
     assert a == b
     case = load_case(a)
     assert case["occurrences"] == 2 and case["reason"] == "look_limit"

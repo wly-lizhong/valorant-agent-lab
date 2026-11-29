@@ -22,7 +22,7 @@ def test_partitions_cover_each_episode_once_in_order(episodes,workers):
 def shards(tmp_path):
     config=load_scenario(ROOT/'configs/lotus_route.json')
     args=SimpleNamespace(output=str(tmp_path/'eval'),queue=str(tmp_path/'queue'),
-                         split='dev',seed=0,episodes=2)
+                         split='train',seed=0,episodes=2)
     pieces=[]
     for offset in range(2):
         relative=f'workers/worker-{offset:03d}'
@@ -34,8 +34,8 @@ def shards(tmp_path):
         Image.fromarray(np.zeros((144,256,3),dtype=np.uint8)).save(directory/'final.png')
         report={'model_sha256':'model-hash','model_test_only':False,'clock':'lockstep',
                 'action_selection':{'mode':'mode','temperature':1.,'sampling_seed':0},
-                'scenario':config,'split':'dev','episodes':[
-                    {'engine_seed':split_seed('dev',offset),'success':False,'reward':0,'final':info}]}
+                'scenario':config,'split':'train','episodes':[
+                    {'engine_seed':split_seed('train',offset),'success':False,'reward':0,'final':info}]}
         pieces.append((offset,relative,report))
     return args,config,pieces
 
@@ -43,7 +43,7 @@ def shards(tmp_path):
 def test_merge_orders_seeds_and_serializes_duplicate_correction_writes(shards):
     args,config,pieces=shards
     report=merge_reports(args,list(reversed(pieces)),'model-hash',config,3.5)
-    assert [r['engine_seed'] for r in report['episodes']]==[200000,200001]
+    assert [r['engine_seed'] for r in report['episodes']]==[0,1]
     assert [r['episode_index'] for r in report['episodes']]==[0,1]
     assert report['evaluation_workers']==2 and report['success_rate']==0
     from pathlib import Path
@@ -88,4 +88,4 @@ def test_sampling_metadata_survives_parallel_merge(shards):
             record['policy_sampling_seed']=episode_sampling_seed(settings,record['engine_seed'])
     report=merge_reports(args,pieces,'model-hash',config,3.5)
     assert report['action_selection']==settings
-    assert [x['policy_sampling_seed'] for x in report['episodes']]==[8200024,8200025]
+    assert [x['policy_sampling_seed'] for x in report['episodes']]==[8000024,8000025]

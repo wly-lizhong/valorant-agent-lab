@@ -13,7 +13,7 @@ from torch import nn
 from stable_baselines3 import PPO
 from stable_baselines3.common.torch_layers import BaseFeaturesExtractor
 from stable_baselines3.common.callbacks import BaseCallback
-from .dataset import load_episodes, write_json
+from .dataset import load_episodes, write_json, sha256
 from .bc_data import make_bc_batches, training_sample_indices
 from .bc_objective import ActionMetrics, behavioral_loss, make_class_weights, train_action_counts
 from .bc_checkpoint import (atomic_bytes, capture_rng, dataset_fingerprint, load_checkpoint,
@@ -75,7 +75,7 @@ def policy_kwargs(variant="legacy"):
 
 
 def initialize_ppo_from_bc(env, checkpoint, *, separate_critic=False, algorithm_class=PPO, **options):
-    """Retain the BC architecture and inference policy, with a fresh PPO optimizer.
+    """Retain a BC/PPO architecture and inference policy, with a fresh optimizer.
 
     PPO compares rollout and update log probabilities. Its feature extractor
     must therefore not add training-only dropout masks during the update.
@@ -123,7 +123,8 @@ def save_model(model, path: Path, meta: dict):
     extra = {}
     if getattr(model, "rehearsal_identity", None):
         extra["rehearsal"] = {**model.rehearsal_identity, "completed_updates": model.rehearsal_updates}
-    write_json(model_metadata_path(path), {**meta, **extra, "num_timesteps": model.num_timesteps})
+    write_json(model_metadata_path(path), {**meta, **extra, "num_timesteps": model.num_timesteps,
+        'model_sha256': sha256(path), 'optimization_boundary': bool(getattr(model, '_optimization_boundary', False))})
 
 
 def training_distribution(policy, images, *, mixed_precision=False):
@@ -150,20 +151,31 @@ class TrainingCallback(BaseCallback):
     def _on_training_start(self):
         self.saved_at = self.evaluated_at = self.num_timesteps
 
+    def _on_rollout_start(self):
+        # The preceding PPO + rehearsal update has finished. An on-step save
+        # would count a partially collected, unoptimized rollout as trained.
+        self.model._optimization_boundary = True
+        if self.num_timesteps - self.saved_at >= self.args.checkpoint_every:
+            save_model(self.model, self.output / 'checkpoints' / f'ppo-{self.num_timesteps}.zip', self.meta)
+            self.saved_at = self.num_timesteps
+        self.model._optimization_boundary = False
+
+    def _on_training_end(self):
+        self.model._optimization_boundary = True
+
     def _on_step(self):
         finished = []
-        for done, info in zip(self.locals.get("dones", []), self.locals.get("infos", [])):
+        courses = [c['id'] for c in (self.meta.get('curriculum') or {}).get('courses', []) for _ in range(c['workers'])]
+        for index, (done, info) in enumerate(zip(self.locals.get("dones", []), self.locals.get("infos", []))):
             if done:
                 finished.append({"timesteps": self.num_timesteps,
+                    'course': courses[index] if courses else self.meta['scenario']['id'],
                     **{key: info.get(key) for key in ("seed", "is_success", "termination_reason",
                        "shots", "hits", "kills", "moving_shots", "simulation_time")}})
         if finished:
             with (self.output / "training-episodes.jsonl").open("a", encoding="utf-8") as stream:
                 for record in finished:
                     stream.write(json.dumps(record) + "\n")
-        if self.num_timesteps - self.saved_at >= self.args.checkpoint_every:
-            save_model(self.model, self.output / "checkpoints" / f"ppo-{self.num_timesteps}.zip", self.meta)
-            self.saved_at = self.num_timesteps
         if self.args.eval_every and self.num_timesteps - self.evaluated_at >= self.args.eval_every:
             from argparse import Namespace
             from .evaluation import evaluate
@@ -172,7 +184,7 @@ class TrainingCallback(BaseCallback):
             evaluate(Namespace(model=str(model_path), scenario=self.args.scenario, device=self.args.device,
                                output=str(self.output / "evaluations" / str(self.num_timesteps)),
                                episodes=self.args.eval_episodes, seed=0, split="dev", realtime=False,
-                               queue=str(self.output / "corrections"), case=None, save_frames=False,
+                               queue=None, case=None, save_frames=False,
                                cpu_threads=self.args.cpu_threads))
             self.evaluated_at = self.num_timesteps
         return True

@@ -7,7 +7,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 from valorant_lab.bc_data import CachedDemonstrations, cache_bytes, make_bc_batches, select_cache
-from valorant_lab.dataset import EpisodeWriter, DemonstrationDataset, load_episodes
+from valorant_lab.dataset import EpisodeWriter, DemonstrationDataset, load_episodes, split_seed
 from valorant_lab.env import ROOT
 from valorant_lab.scenario import load_scenario, noop
 
@@ -77,7 +77,7 @@ def test_sampling_indices_cannot_alias_or_escape_training(demonstrations, indice
 def demonstrations(tmp_path):
     config = load_scenario(ROOT / "configs/lotus_movement_combat.json")
     for number, (split, count) in enumerate((("train", 5), ("train", 4), ("validation", 3))):
-        writer = EpisodeWriter(tmp_path / "data", config, 42 + number,
+        writer = EpisodeWriter(tmp_path / "data", config, split_seed(split, 42 + number),
                                source="script_test", split=split, chunk_size=2)
         for i in range(count):
             frame = np.arange(144 * 256 * 3, dtype=np.int64).reshape(144, 256, 3)

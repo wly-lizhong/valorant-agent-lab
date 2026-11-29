@@ -54,12 +54,17 @@ def smoke(args):
         print(json.dumps({k: v for k, v in result.items() if k != "trace"}, indent=2))
 
 
-def make_vector_env(scenario, count, seed):
+def make_vector_env(scenario, count, seed, assignments=None):
     from stable_baselines3.common.monitor import Monitor
     from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecFrameStack, VecTransposeImage
-    def factory():
-        return Monitor(ValorantNavigationEnv(scenario))
-    raw = DummyVecEnv([factory]) if count == 1 else SubprocVecEnv([factory for _ in range(count)], start_method="spawn")
+    def factory(path):
+        def create():
+            return Monitor(ValorantNavigationEnv(path))
+        return create
+    factories = [factory(path) for path in (assignments or [scenario] * count)]
+    if len(factories) != count:
+        raise ValueError('Worker assignment count mismatch')
+    raw = DummyVecEnv(factories) if count == 1 else SubprocVecEnv(factories, start_method="spawn")
     raw.seed(seed)
     # Four recent first-person frames; no position/HUD ground truth appended.
     return VecTransposeImage(VecFrameStack(raw, n_stack=4, channels_order="last"))
@@ -90,7 +95,16 @@ def train(args):
         raise ValueError("PPO output already contains training artifacts; use --resume or a fresh directory")
     scenario = Path(args.scenario).resolve()
     config = load_scenario(scenario)
-    parent_meta = require_contract(args.resume or args.init_bc, config) if args.resume or args.init_bc else {}
+    init_policy = getattr(args, 'init_policy', None)
+    parent = args.resume or args.init_bc or init_policy
+    parent_meta = require_contract(parent, config) if parent else {}
+    if init_policy and parent_meta.get('kind') not in ('bc', 'ppo'):
+        raise ValueError('--init-policy requires a BC or PPO policy checkpoint')
+    from .curriculum import load_curriculum, validate_resume_curriculum
+    curriculum_path = getattr(args, 'curriculum', None)
+    assignments, curriculum = load_curriculum(curriculum_path, args.envs, config) if curriculum_path else (None, None)
+    if args.resume:
+        validate_resume_curriculum(parent_meta, curriculum, config)
     if args.init_bc and parent_meta.get("kind") != "bc":
         raise ValueError("--init-bc requires a BC checkpoint; use --resume for PPO")
     if args.resume and parent_meta.get("kind") != "ppo":
@@ -102,13 +116,18 @@ def train(args):
     algorithm = RehearsalPPO if rehearsal_data else PPO
     manifest = {"scenario": config, "seed": args.seed,
         "device": args.device, "environments": args.envs, "additional_timesteps": args.steps,
-        "resume": args.resume, "init_bc": args.init_bc, "resume_overrides": resume_overrides,
+        "resume": args.resume, "init_bc": args.init_bc, "init_policy": init_policy,
+        "curriculum": curriculum, "resume_overrides": resume_overrides,
         "packages": {p: importlib.metadata.version(p)
             for p in ["torch", "gymnasium", "stable-baselines3", "numpy"]}}
     (output / ("run-" + str(time.time_ns()) + ".json")).write_text(json.dumps(manifest, indent=2))
-    env = make_vector_env(scenario, args.envs, args.seed)
+    env = make_vector_env(scenario, args.envs, args.seed, assignments)
     meta = metadata(config, "ppo", episodes=parent_meta.get("episodes", []),
-                    test_only=parent_meta.get("test_only", False), parent=args.resume or args.init_bc)
+                    test_only=parent_meta.get("test_only", False), parent=parent,
+                    curriculum=curriculum, initialization='resume' if args.resume else 'fresh_optimizer')
+    if parent:
+        from .dataset import sha256
+        meta['parent_sha256'] = sha256(Path(parent))
     model = None
     previous_term = signal.getsignal(signal.SIGTERM)
     def terminate_training(_signum, _frame):
@@ -134,8 +153,8 @@ def train(args):
                 learning_rate=args.learning_rate, gamma=0.99, seed=args.seed,
                 ent_coef=args.entropy_coef, target_kl=args.target_kl,
                 device=args.device, verbose=1, tensorboard_log=str(output / "tensorboard"))
-            if args.init_bc:
-                model = initialize_ppo_from_bc(env, args.init_bc, separate_critic=separate_critic,
+            if args.init_bc or init_policy:
+                model = initialize_ppo_from_bc(env, args.init_bc or init_policy, separate_critic=separate_critic,
                                                algorithm_class=algorithm, **options)
             else:
                 model = algorithm("CnnPolicy", env, policy_kwargs={**POLICY_KWARGS,
@@ -143,9 +162,19 @@ def train(args):
         if rehearsal_data:
             from .dataset import load_episodes
             episodes = load_episodes(rehearsal_data, config, allow_test_data=meta["test_only"])
+            # A new environment seed must not reset the saved demonstration sampler.
+            # Its identity/counter continue across PPO segments independently.
+            rehearsal_seed = (parent_meta["rehearsal"]["seed"]
+                              if args.resume else args.seed)
             details = model.configure_rehearsal(episodes, config,
                 updates=getattr(args, "rehearsal_updates", 4),
-                batch_size=getattr(args, "rehearsal_batch_size", 256), seed=args.seed)
+                batch_size=getattr(args, "rehearsal_batch_size", 256), seed=rehearsal_seed)
+            provenance = {e['id']: e for e in meta['episodes']}
+            for _, e in episodes:
+                if e['split'] == 'train':
+                    provenance[e['episode_id']] = {'id': e['episode_id'], 'case_key': e['case_key'],
+                                                   'split': 'train', 'case_id': e.get('case_id')}
+            meta['episodes'] = list(provenance.values())
             print(json.dumps({"event": "rehearsal_ready", **details}), flush=True)
         meta.update(policy_variant=parent_meta.get("policy_variant", "legacy"),
                     resume_overrides=resume_overrides,
@@ -239,6 +268,7 @@ def main():
     training.add_argument("--output", default="runs/ppo-movement-combat")
     training.add_argument("--steps", type=int, default=100000)
     training.add_argument("--envs", type=int, default=1)
+    training.add_argument("--curriculum", help="Compatible course manifest; fixed allocation across workers")
     training.add_argument("--rollout", type=int, default=256)
     training.add_argument("--batch-size", type=int, default=64)
     training.add_argument("--cpu-threads", type=int, default=4)
@@ -258,6 +288,7 @@ def main():
     initial = training.add_mutually_exclusive_group()
     initial.add_argument("--resume")
     initial.add_argument("--init-bc")
+    initial.add_argument("--init-policy", help="Fork BC/PPO policy weights with a fresh optimizer and new course/data settings")
     training.add_argument("--eval-every", type=int, default=25000, help="Development evaluation interval; 0 disables")
     training.add_argument("--eval-episodes", type=int, default=3)
     training.add_argument("--device", default="auto")
@@ -276,11 +307,22 @@ def main():
     evaluation.add_argument("--workers", type=int, default=1,
                             help="Independent lockstep game processes; realtime/case evaluation stays serial")
     evaluation.add_argument("--output", default="runs/evaluation")
-    evaluation.add_argument("--split", choices=["dev", "validation", "test"], default="dev")
-    evaluation.add_argument("--queue", help="Deduplicated correction queue; development split only")
+    evaluation.add_argument("--split", choices=["train", "dev", "validation", "test"], default="dev")
+    evaluation.add_argument("--queue", help="Training-bank correction queue; requires --split train")
     evaluation.add_argument("--case", help="Re-evaluate one correction case from its original seed")
     evaluation.add_argument("--realtime", action="store_true", help="Keep simulation running during inference")
     evaluation.add_argument("--save-frames", action="store_true")
+    evaluation.add_argument("--diagnostics", action="store_true",
+                            help="Capture bounded event images and action probabilities; diagnostic I/O affects timing")
+    evaluation.add_argument("--diagnostic-frames", type=int, default=24)
+    evaluation.add_argument("--diagnostic-interval", type=int, default=40)
+    inspection = commands.add_parser("inspect-evaluation", help="Generate an offline Chinese diagnostic page")
+    inspection.add_argument("--report", required=True)
+    inspection.add_argument("--output", required=True)
+    def inspect_evaluation(args):
+        from .gameplay_diagnostics import render_diagnostics
+        print(render_diagnostics(args.report, args.output))
+    inspection.set_defaults(func=inspect_evaluation)
     evaluation.set_defaults(func=evaluate)
     recording = commands.add_parser("record", help="本地键鼠示范采集")
     recording.add_argument("--output", default="runs/demonstrations")

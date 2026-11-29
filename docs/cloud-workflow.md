@@ -125,7 +125,7 @@ bash scripts/run_cloud.sh web --origin https://agent.example.com
 4. Esc、切走窗口、隐藏标签页或断线会中止本次，重新加载即可再试。失败或质量不合格的记录只供检查。
 5. 练习射击、换弹和视角恢复后做组合课程；保留独立验证示范。先少量试采、重放，再扩大。
 
-开发评估出题后点击“刷新”即可领取，无需盯着模型决定何时接管。列表显示目标、出现次数和状态。当前从原始种子重开回合，不能恢复到失败瞬间。纠错示范固定进入训练组；接受后状态是 `demonstrated`，不是“模型已学会”。
+训练分区 `evaluate --split train --queue ...` 出题后点击“刷新”即可领取，无需盯着模型决定何时接管。列表显示目标、出现次数和状态。当前从原始种子重开回合，不能恢复到失败瞬间。纠错示范固定进入训练组；接受后状态是 `demonstrated`，不是“模型已学会”。
 
 默认队列为 `runs/ppo-movement-combat/corrections`。评估若用 `--queue runs/corrections`，示范台也应使用 `web --queue runs/corrections`，保持相同目录。
 
