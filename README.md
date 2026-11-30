@@ -4,6 +4,10 @@
 
 **当前版本提供第一阶段的环境和学习工具：沿路线移动 → 处理可见敌人 → 必要时换弹 → 继续到达目的地。尚未提供训练成熟、能流畅参战的模型。** 工程验证、学习效果和实时性能分别报告，见[验证记录](docs/validation.md)。
 
+**开发交接：先看[当前状态](docs/worklog/STATUS.md)与[开发/实验工作记录](docs/worklog/README.md)。** 记录每次发现、改动原因、验证结果和下一步，并区分已推送代码、本地待同步修改与云端实验的最后观测。新增工作按[模板](docs/worklog/TEMPLATE.md)留记录；GitHub 只展示已推送的版本，不实时镜像本机或训练日志。
+
+工作记录同时提供在 `main` 与 `windows-recorder`。两者源码版本不同；本轮文档同步不改变运行代码。当前 Windows 本机录制与新训练工具位于 `windows-recorder`，历史实验记录中的“已发布”需结合其明确列出的分支和提交阅读。
+
 **0.4 开发分支 `windows-recorder`：Windows 本机选关、原生窗口录制，Linux 云端训练。** 引擎与地图锁定 CA-VAL-AIM v2.15.0；网络只在交换纠错题和完成的示范时使用，不参与本机游戏控制。双击 `start_windows.cmd` 打开中文入口；两端通过 GitHub Release 附件交换数据，导入时校验与去重。详见 [Windows 本机采集指南](docs/windows-capture.md)。需要本机能运行游戏，尚不承诺所有低配电脑的帧率与鼠标手感。
 
 原浏览器示范台和云端实时试玩继续保留，见[云端指南](docs/cloud-workflow.md)与[中文选关实时试玩](docs/desktop-trial.md)。云端试玩不录制训练数据。下载 Windows 分支不会自动更新现有云端服务，也不会把旧 v2.11 示范/权重混入新训练。
@@ -158,6 +162,8 @@ PPO 默认每 25,000 步做 3 个开发回合评估，不生成可训练的纠�
 - [教学手册](docs/research/beginner-guide.md)、[来源及评论台账](docs/research/teaching-source-ledger.md)、[训练任务卡](docs/research/training-task-cards.md)。
 
 ## 开发与验证
+
+修改前阅读[仓库协作约定](AGENTS.md)。代码、训练配方、数据筛选或结论变化时，同时补充[工作记录](docs/worklog/README.md)，在提交说明中引用记录 ID；只有明确要求同步时才推送。
 
 ```bash
 pip install -e '.[test,web]'

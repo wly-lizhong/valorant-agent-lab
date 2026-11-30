@@ -1,0 +1,383 @@
+{
+  "schema": "valorant-worklog-summary-v1",
+  "record_ids": [
+    "WL-20261130-02",
+    "WL-20261130-03"
+  ],
+  "release": {
+    "tag": "demos-20261130-024922-2ef389",
+    "url": "https://github.com/wly-lizhong/valorant-agent-lab/releases/tag/demos-20261130-024922-2ef389",
+    "sha256": "e9d39173f6b31a686a53ab3cc7c3b7e627915f34b6bf53d8dfc3db2089f55c4a",
+    "bytes": 195702900,
+    "remote_digest_verified": true,
+    "cumulative_episodes": 59,
+    "cumulative_splits": {
+      "validation": 14,
+      "train": 45
+    },
+    "availability": "published_github_release"
+  },
+  "audit": {
+    "accepted_new_episodes": 8,
+    "steps": 838,
+    "simulated_seconds": 41.9,
+    "all_eight_machine_checks_pass": true,
+    "keyframes_visually_reviewed": true,
+    "episodes": [
+      {
+        "seed": 511,
+        "episode_id": "episode-d34de410ae5c4521",
+        "steps": 106,
+        "seconds": 5.300000000000001,
+        "shots": 1,
+        "hits": 1,
+        "kills": 1,
+        "moving_shots": 0,
+        "first_shot_step": 41,
+        "first_move_step": 72,
+        "first_turn_step": 6,
+        "post_kill_fire_steps": [
+          42
+        ],
+        "post_kill_actual_shots": 0,
+        "kill_to_move_seconds": 1.55,
+        "max_move_into_wall_seconds": 0.0,
+        "initial_idle_seconds": 0.30000000000000004,
+        "initial_pitch": 0,
+        "final_pitch": -1.25,
+        "quality_issues": [],
+        "audit_issues": [],
+        "raw_frames_and_actions_verified": true,
+        "manifest_sha256": "e3edee9f3d7b7ddb5812ba9627b86de4d7c4f436a8d15bdf4d7e90a8508ca5ea",
+        "performance": {
+          "recovered_stalls": 1,
+          "dropped_seconds": 0.347358400002122,
+          "fps_cap": 60
+        }
+      },
+      {
+        "seed": 512,
+        "episode_id": "episode-9d3a63183d324ca1",
+        "steps": 90,
+        "seconds": 4.5,
+        "shots": 1,
+        "hits": 1,
+        "kills": 1,
+        "moving_shots": 0,
+        "first_shot_step": 32,
+        "first_move_step": 55,
+        "first_turn_step": 8,
+        "post_kill_fire_steps": [
+          33
+        ],
+        "post_kill_actual_shots": 0,
+        "kill_to_move_seconds": 1.1500000000000001,
+        "max_move_into_wall_seconds": 0.0,
+        "initial_idle_seconds": 0.4,
+        "initial_pitch": 0,
+        "final_pitch": -0.24999994,
+        "quality_issues": [],
+        "audit_issues": [],
+        "raw_frames_and_actions_verified": true,
+        "manifest_sha256": "4f65460219e41cf57165a457e5a3e99115a2d45bf010d7f6d149b17bcd6bea36",
+        "performance": {
+          "recovered_stalls": 1,
+          "dropped_seconds": 0.3010533665927748,
+          "fps_cap": 60
+        }
+      },
+      {
+        "seed": 513,
+        "episode_id": "episode-140661f6023043ab",
+        "steps": 98,
+        "seconds": 4.9,
+        "shots": 1,
+        "hits": 1,
+        "kills": 1,
+        "moving_shots": 0,
+        "first_shot_step": 32,
+        "first_move_step": 63,
+        "first_turn_step": 7,
+        "post_kill_fire_steps": [
+          33
+        ],
+        "post_kill_actual_shots": 0,
+        "kill_to_move_seconds": 1.55,
+        "max_move_into_wall_seconds": 0.0,
+        "initial_idle_seconds": 0.35000000000000003,
+        "initial_pitch": 0,
+        "final_pitch": 1.25,
+        "quality_issues": [],
+        "audit_issues": [],
+        "raw_frames_and_actions_verified": true,
+        "manifest_sha256": "63cc0c57f901e17cdf85e004fcfba03fecbfc379e8162fa5247bcc93781ac80c",
+        "performance": {
+          "recovered_stalls": 1,
+          "dropped_seconds": 0.32405849993228913,
+          "fps_cap": 60
+        }
+      },
+      {
+        "seed": 514,
+        "episode_id": "episode-02e056bb03be465a",
+        "steps": 101,
+        "seconds": 5.050000000000001,
+        "shots": 1,
+        "hits": 1,
+        "kills": 1,
+        "moving_shots": 0,
+        "first_shot_step": 39,
+        "first_move_step": 66,
+        "first_turn_step": 10,
+        "post_kill_fire_steps": [
+          40
+        ],
+        "post_kill_actual_shots": 0,
+        "kill_to_move_seconds": 1.35,
+        "max_move_into_wall_seconds": 0.0,
+        "initial_idle_seconds": 0.5,
+        "initial_pitch": 0,
+        "final_pitch": 1.7500001,
+        "quality_issues": [],
+        "audit_issues": [],
+        "raw_frames_and_actions_verified": true,
+        "manifest_sha256": "23e905b5b791e8ddf398081e3bc070a7a52c248cfd1ba76a5c950727b0cf63e7",
+        "performance": {
+          "recovered_stalls": 1,
+          "dropped_seconds": 0.29986303312083085,
+          "fps_cap": 60
+        }
+      },
+      {
+        "seed": 515,
+        "episode_id": "episode-4e79e801e4404925",
+        "steps": 106,
+        "seconds": 5.300000000000001,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "first_shot_step": null,
+        "first_move_step": 71,
+        "first_turn_step": 7,
+        "post_kill_fire_steps": [],
+        "post_kill_actual_shots": 0,
+        "kill_to_move_seconds": null,
+        "max_move_into_wall_seconds": 0.0,
+        "initial_idle_seconds": 0.35000000000000003,
+        "initial_pitch": 0,
+        "final_pitch": 1,
+        "quality_issues": [],
+        "audit_issues": [],
+        "raw_frames_and_actions_verified": true,
+        "manifest_sha256": "3f406185f5baca3e0f9475cbfc84af6b92a54fa6d3d2f8720906ea826b1ff453",
+        "performance": {
+          "recovered_stalls": 1,
+          "dropped_seconds": 0.2728959668117265,
+          "fps_cap": 60
+        }
+      },
+      {
+        "seed": 516,
+        "episode_id": "episode-9821a7a5b68a483f",
+        "steps": 63,
+        "seconds": 3.1500000000000004,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "first_shot_step": null,
+        "first_move_step": 29,
+        "first_turn_step": 7,
+        "post_kill_fire_steps": [],
+        "post_kill_actual_shots": 0,
+        "kill_to_move_seconds": null,
+        "max_move_into_wall_seconds": 0.0,
+        "initial_idle_seconds": 0.35000000000000003,
+        "initial_pitch": 0,
+        "final_pitch": 1.5000002,
+        "quality_issues": [],
+        "audit_issues": [],
+        "raw_frames_and_actions_verified": true,
+        "manifest_sha256": "af990066882f39bb6dd7bda68670c26f212a4f05aa6ca3e7530eb4116e62da0f",
+        "performance": {
+          "recovered_stalls": 1,
+          "dropped_seconds": 0.4228894665061186,
+          "fps_cap": 60
+        }
+      },
+      {
+        "seed": 517,
+        "episode_id": "episode-293f1c10f52541a2",
+        "steps": 129,
+        "seconds": 6.45,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "first_shot_step": null,
+        "first_move_step": 56,
+        "first_turn_step": 7,
+        "post_kill_fire_steps": [],
+        "post_kill_actual_shots": 0,
+        "kill_to_move_seconds": null,
+        "max_move_into_wall_seconds": 0.0,
+        "initial_idle_seconds": 0.35000000000000003,
+        "initial_pitch": 60,
+        "final_pitch": 0.5000081,
+        "quality_issues": [],
+        "audit_issues": [],
+        "raw_frames_and_actions_verified": true,
+        "manifest_sha256": "bb314b085fd346d3c33bf49d33c14e9a3973881f0839117778613547e9423537",
+        "performance": {
+          "recovered_stalls": 1,
+          "dropped_seconds": 0.2876183334582796,
+          "fps_cap": 60
+        }
+      },
+      {
+        "seed": 518,
+        "episode_id": "episode-223c0c8ce2474fc5",
+        "steps": 145,
+        "seconds": 7.25,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "first_shot_step": null,
+        "first_move_step": 71,
+        "first_turn_step": 6,
+        "post_kill_fire_steps": [],
+        "post_kill_actual_shots": 0,
+        "kill_to_move_seconds": null,
+        "max_move_into_wall_seconds": 0.0,
+        "initial_idle_seconds": 0.30000000000000004,
+        "initial_pitch": 60,
+        "final_pitch": 1.0000255,
+        "quality_issues": [],
+        "audit_issues": [],
+        "raw_frames_and_actions_verified": true,
+        "manifest_sha256": "15c7b290b3ceea6b3bb0ac368a6b7c8b48c7bbf57624faf8a14afc3a11216966",
+        "performance": {
+          "recovered_stalls": 1,
+          "dropped_seconds": 0.25281109996140005,
+          "fps_cap": 60
+        }
+      }
+    ]
+  },
+  "experiment": {
+    "id": "recording-round01-20261130",
+    "base_source_sha": "23a82043ef9ab1c5d9a620e7dcbfa10cc4f86536",
+    "parent_sha256": "d92d09e3485bdd1121546ee067a8df157aa76c7982e64115455c6279f1ee2343",
+    "additional_scenario_sha256": {
+      "configs/lotus_capture_clear_left.json": "e66ab70a64311fd904fbe09cdeb46e4491b17d5fa8a241bb6663c6fa089bf030",
+      "configs/lotus_capture_left.json": "fb233c01d79441ebc8c7c262cedfa047b057bbcc05287d8705afd75c01183ca8",
+      "configs/lotus_capture_right.json": "a12a280fbf7ec907a2ed8063e241096d1f3f85c13f5f1c742ec6000c3a05ee6e"
+    },
+    "arms": {
+      "old-data-control": {
+        "train": 43,
+        "validation": 14
+      },
+      "plus-eight": {
+        "train": 51,
+        "validation": 14
+      }
+    },
+    "shared_manifest": {
+      "schema": "valorant-ppo-comparison-v1",
+      "scenario": "configs/lotus_shooting.json",
+      "candidates": [
+        {
+          "id": "mixed-course",
+          "curriculum": "configs/curricula/lotus_mixed_v1.json"
+        }
+      ],
+      "training": {
+        "steps": 16384,
+        "envs": 8,
+        "rollout": 256,
+        "batch_size": 512,
+        "cpu_threads": 2,
+        "seed": 7042,
+        "learning_rate": 1e-05,
+        "entropy_coef": 0.002,
+        "target_kl": 0.005,
+        "rehearsal_updates": 16,
+        "rehearsal_batch_size": 256,
+        "checkpoint_every": 4096
+      },
+      "evaluation": {
+        "seed": 144,
+        "episodes": 8,
+        "workers": 8,
+        "cpu_threads": 8,
+        "device": "cpu",
+        "scenarios": {
+          "route": "configs/lotus_route.json",
+          "shooting": "configs/lotus_shooting.json",
+          "close-engagement": "configs/lotus_close_engagement.json",
+          "close-clear": "configs/lotus_close_clear.json",
+          "left-engagement": "configs/lotus_capture_left.json",
+          "right-engagement": "configs/lotus_capture_right.json",
+          "angled-clear": "configs/lotus_capture_clear_left.json",
+          "view-recovery": "configs/lotus_recovery.json"
+        }
+      },
+      "limits": {
+        "total_seconds": 1800,
+        "train_seconds": 900,
+        "evaluate_seconds": 300,
+        "attempts_per_stage": 2
+      }
+    },
+    "started_at_utc": "2026-11-30T03:03:35.867365+00:00",
+    "deadline_utc": "2026-11-30T04:03:35.867361+00:00",
+    "overall_budget_seconds": 3600,
+    "last_observed": {
+      "checked_utc": "2026-11-30T03:06:25.579057+00:00",
+      "status": "running",
+      "current_arm": "old-data-control",
+      "current_stage": "mixed-course/train",
+      "latest_logged_steps": 4096,
+      "gpu": "Tesla V100-SXM2-16GB, 6218 MiB, 97 %",
+      "error": null,
+      "completed_arms": []
+    },
+    "checkpoint_at_last_observation": {
+      "steps": 4096,
+      "sha256": "08fd70d20a5438d5554ecbdd846cc02b4eb48df33f14dc22970e1bb61e711c4d",
+      "sha256_verified": true,
+      "optimization_boundary": true
+    },
+    "current_live_status": "not_queried_for_this_documentation_update",
+    "final_results": "not_reviewed",
+    "formal_deployment_modified": false,
+    "final_test_used": false,
+    "runtime_results_relative_path": "runs/recording-round01-20261130/",
+    "full_runtime_artifacts_availability": "maintainer_only_not_in_git"
+  },
+  "limitations": [
+    "Capture quality is not proof that the policy learned these actions.",
+    "Bounded render pauses remain recorded; data is not evidence of constant 60 FPS.",
+    "The last observed running state is timestamped and must not be treated as live status."
+  ],
+  "sources": [
+    {
+      "project_relative_path": "runs/demos-audit-20261130/audit.json",
+      "sha256": "d4d922c9f82aafc3c71a54fe1d6283bbc96fa4e0fd5fc489308d9fea6850742d",
+      "availability": "maintainer_only_not_in_git"
+    },
+    {
+      "project_relative_path": "runs/demos-audit-20261130/old-data-control-identity.json",
+      "sha256": "a2f3a23a5ab4f4d0d908d190b347c6fb2912ef3c6629a3b8c7029fb164fdb478",
+      "availability": "maintainer_only_not_in_git"
+    },
+    {
+      "project_relative_path": "runs/demos-audit-20261130/health-snapshot.json",
+      "sha256": "a20c2a5e06ec6e5ce52020360accc420c6f6b79eefd8c9270d0012b9ce06d370",
+      "availability": "maintainer_only_not_in_git"
+    }
+  ]
+}

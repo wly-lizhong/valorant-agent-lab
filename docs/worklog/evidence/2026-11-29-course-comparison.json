@@ -1,0 +1,229 @@
+{
+  "schema": "valorant-worklog-summary-v1",
+  "record_id": "WL-20261129-02",
+  "experiment_id": "ppo-mixed-round01-20261129",
+  "status": "completed",
+  "source_sha": "23a82043ef9ab1c5d9a620e7dcbfa10cc4f86536",
+  "parent_sha256": "d92d09e3485bdd1121546ee067a8df157aa76c7982e64115455c6279f1ee2343",
+  "training": {
+    "steps_per_arm": 65536,
+    "seed": 7042,
+    "envs": 8,
+    "rollout": 256,
+    "batch_size": 512,
+    "learning_rate": 1e-05,
+    "target_kl": 0.005,
+    "rehearsal_updates_per_rollout": 16
+  },
+  "data": {
+    "train_episodes": 43,
+    "validation_episodes": 14,
+    "effective_train_steps": 3767,
+    "final_test_used": false
+  },
+  "evaluation": {
+    "split": "dev",
+    "engine_seeds_inclusive": [
+      200144,
+      200175
+    ],
+    "episodes_per_course_per_arm": 32,
+    "total_episodes": 256,
+    "clock": "lockstep"
+  },
+  "courses": [
+    {
+      "candidate": "single-course",
+      "course": "route",
+      "episodes": 32,
+      "successes": 26,
+      "shots": 44,
+      "hits": 0,
+      "kills": 0,
+      "moving_shots": 0,
+      "hit_fraction": 0.0,
+      "killed_but_failed": 0,
+      "postkill_no_displacement": 0,
+      "trailing_noop_at_least_10s": 3,
+      "blocked_episodes": 3,
+      "move_fraction": 0.325476889214967,
+      "fire_fraction": 0.006052824651504035,
+      "turn_fraction": 0.1504035216434336,
+      "action_changes_per_sim_second": 3.4262655906089505,
+      "action_apply_mismatches": 0
+    },
+    {
+      "candidate": "single-course",
+      "course": "shooting",
+      "episodes": 32,
+      "successes": 8,
+      "shots": 460,
+      "hits": 11,
+      "kills": 11,
+      "moving_shots": 0,
+      "hit_fraction": 0.02391304347826087,
+      "killed_but_failed": 3,
+      "postkill_no_displacement": 2,
+      "trailing_noop_at_least_10s": 6,
+      "blocked_episodes": 17,
+      "move_fraction": 0.33528208126278863,
+      "fire_fraction": 0.022897788171100067,
+      "turn_fraction": 0.23459677157426354,
+      "action_changes_per_sim_second": 6.113871837344506,
+      "action_apply_mismatches": 0
+    },
+    {
+      "candidate": "single-course",
+      "course": "close-engagement",
+      "episodes": 32,
+      "successes": 9,
+      "shots": 572,
+      "hits": 10,
+      "kills": 10,
+      "moving_shots": 0,
+      "hit_fraction": 0.017482517482517484,
+      "killed_but_failed": 1,
+      "postkill_no_displacement": 0,
+      "trailing_noop_at_least_10s": 1,
+      "blocked_episodes": 21,
+      "move_fraction": 0.42237605619464524,
+      "fire_fraction": 0.028131256574705624,
+      "turn_fraction": 0.2741524992364858,
+      "action_changes_per_sim_second": 7.31344803013336,
+      "action_apply_mismatches": 0
+    },
+    {
+      "candidate": "single-course",
+      "course": "close-clear",
+      "episodes": 32,
+      "successes": 30,
+      "shots": 8,
+      "hits": 0,
+      "kills": 0,
+      "moving_shots": 0,
+      "hit_fraction": 0.0,
+      "killed_but_failed": 0,
+      "postkill_no_displacement": 0,
+      "trailing_noop_at_least_10s": 1,
+      "blocked_episodes": 1,
+      "move_fraction": 0.34592529711375214,
+      "fire_fraction": 0.0027589134125636672,
+      "turn_fraction": 0.275679117147708,
+      "action_changes_per_sim_second": 5.547538200339558,
+      "action_apply_mismatches": 0
+    },
+    {
+      "candidate": "mixed-course",
+      "course": "route",
+      "episodes": 32,
+      "successes": 29,
+      "shots": 20,
+      "hits": 0,
+      "kills": 0,
+      "moving_shots": 0,
+      "hit_fraction": 0.0,
+      "killed_but_failed": 0,
+      "postkill_no_displacement": 0,
+      "trailing_noop_at_least_10s": 3,
+      "blocked_episodes": 0,
+      "move_fraction": 0.3407978644520243,
+      "fire_fraction": 0.005635473824707104,
+      "turn_fraction": 0.08245588017203026,
+      "action_changes_per_sim_second": 1.910129022690197,
+      "action_apply_mismatches": 0
+    },
+    {
+      "candidate": "mixed-course",
+      "course": "shooting",
+      "episodes": 32,
+      "successes": 7,
+      "shots": 1046,
+      "hits": 7,
+      "kills": 7,
+      "moving_shots": 2,
+      "hit_fraction": 0.006692160611854685,
+      "killed_but_failed": 0,
+      "postkill_no_displacement": 0,
+      "trailing_noop_at_least_10s": 3,
+      "blocked_episodes": 20,
+      "move_fraction": 0.3470518528008199,
+      "fire_fraction": 0.04881017198859815,
+      "turn_fraction": 0.25830317394228614,
+      "action_changes_per_sim_second": 7.824360247253627,
+      "action_apply_mismatches": 0
+    },
+    {
+      "candidate": "mixed-course",
+      "course": "close-engagement",
+      "episodes": 32,
+      "successes": 12,
+      "shots": 967,
+      "hits": 12,
+      "kills": 12,
+      "moving_shots": 1,
+      "hit_fraction": 0.012409513960703205,
+      "killed_but_failed": 0,
+      "postkill_no_displacement": 0,
+      "trailing_noop_at_least_10s": 0,
+      "blocked_episodes": 18,
+      "move_fraction": 0.3710544122915257,
+      "fire_fraction": 0.06281097002746487,
+      "turn_fraction": 0.2821717151614059,
+      "action_changes_per_sim_second": 8.65501731481113,
+      "action_apply_mismatches": 0
+    },
+    {
+      "candidate": "mixed-course",
+      "course": "close-clear",
+      "episodes": 32,
+      "successes": 32,
+      "shots": 3,
+      "hits": 0,
+      "kills": 0,
+      "moving_shots": 0,
+      "hit_fraction": 0.0,
+      "killed_but_failed": 0,
+      "postkill_no_displacement": 0,
+      "trailing_noop_at_least_10s": 0,
+      "blocked_episodes": 0,
+      "move_fraction": 0.6217915138816134,
+      "fire_fraction": 0.0026191723415400735,
+      "turn_fraction": 0.3860660031430068,
+      "action_changes_per_sim_second": 6.778418019905709,
+      "action_apply_mismatches": 0
+    }
+  ],
+  "trace_count_verified": 256,
+  "models": {
+    "single-course": {
+      "sha256": "354d09d4cd882827a07944d3487cab60cc82ad181bdc2e1206cdca91bc52dfaf",
+      "steps": 65536
+    },
+    "mixed-course": {
+      "sha256": "acde541351548a1f37304f5257a3a3539d8879110c254e4dd3139776e2d8e088",
+      "steps": 65536
+    }
+  },
+  "archive": {
+    "name": "comparison-evidence.zip",
+    "bytes": 29075023,
+    "sha256": "bfaa340319ce3f4990e48c2a53a774fa027e37fc5724a3db3fce9afc71e7d061",
+    "availability": "maintainer_only_not_published"
+  },
+  "limitations": [
+    "One training seed and 32 dev scenes per course; no final-test or real-time deployment claim.",
+    "The mixed allocation changes per-course exposure while keeping total rollout budget equal."
+  ],
+  "sources": [
+    {
+      "project_relative_path": "runs/project-loop-20261129/results/behavior-analysis.json",
+      "sha256": "d8eaaf846c2ad770450f3c47b6f47fb956c43c2e12fa22b4c7e492f7dbff5b3e",
+      "availability": "maintainer_only_not_in_git"
+    },
+    {
+      "project_relative_path": "runs/project-loop-20261129/results/evidence-receipt.json",
+      "sha256": "d3503b385354cb0e6eb0759e1184f9bdd27bfa6f199227820c5d908c7220cdc1",
+      "availability": "maintainer_only_not_in_git"
+    }
+  ]
+}
