@@ -383,14 +383,18 @@ def validate_stage(stage, manifest):
 
 
 def summarize_gameplay(path):
+    from .scenario import noop
     path = Path(path)
     report = read_json(path)
+    no_action = noop(report.get('scenario', {})).tolist()
     heads, joint = [Counter() for _ in HEADS], Counter()
     total, stuck, look_limit, longest = 0, 0, 0, 0
     episodes = []
     for index, record in enumerate(report["episodes"]):
         directory = contained(path.parent, record.get("artifact_directory", f"episode-{index:04d}"))
         tail, last_action, streak, count, blocked = deque(maxlen=40), None, 0, 0, 0
+        noops, kill_step, kill_position, after_kill_move_step = 0, None, None, None
+        previous_kills = 0
         with (directory / "trace.jsonl").open(encoding="utf-8") as stream:
             for line in stream:
                 row = json.loads(line)
@@ -404,6 +408,13 @@ def summarize_gameplay(path):
                 last_action = action
                 longest = max(longest, streak)
                 count += 1
+                noops += int(action == no_action)
+                kills = info.get('kills', 0)
+                if kills > previous_kills:
+                    kill_step, kill_position, after_kill_move_step = count, info['position'], None
+                elif kill_step is not None and after_kill_move_step is None and math.dist(info['position'], kill_position) >= .1:
+                    after_kill_move_step = count
+                previous_kills = kills
                 look_limit += int(abs(info.get("pitch", 0)) > 70)
                 tail.append((info["position"], bool(action[0] or action[1])))
                 if len(tail) == 40 and sum(moving for _, moving in tail) > 28:
@@ -418,6 +429,10 @@ def summarize_gameplay(path):
         episodes.append({"engine_seed": record["engine_seed"], "success": record["success"],
                          "shots": final["shots"], "hits": final["hits"], "kills": final["kills"],
                          "steps": count, "blocked_windows": blocked, "termination_reason": record.get("termination_reason"),
+                         "noop_steps": noops, "last_kill_step": kill_step,
+                         "movement_after_last_kill_steps": after_kill_move_step - kill_step if after_kill_move_step is not None else None,
+                         "killed_but_failed": bool(final['kills'] and not record['success']),
+                         "no_target_shots": final['shots'] if final.get('enemies_spawned') == 0 else None,
                          "inference_p95_ms": record.get("inference_p95_ms"), "artifacts": str(directory)})
         total += count
         stuck += blocked
@@ -425,6 +440,11 @@ def summarize_gameplay(path):
             "success_rate": report["success_rate"], "episodes": episodes,
             "shots": sum(row["shots"] for row in episodes), "hits": sum(row["hits"] for row in episodes),
             "kills": sum(row["kills"] for row in episodes), "steps": total,
+            "noop_steps": sum(row['noop_steps'] for row in episodes),
+            "no_target_shots": sum(row['no_target_shots'] or 0 for row in episodes),
+            "no_target_episodes": sum(row['no_target_shots'] is not None for row in episodes),
+            "killed_but_failed_episodes": sum(row['killed_but_failed'] for row in episodes),
+            "post_kill_definition": "First observed displacement >=0.1m after the last kill; null when absent/no kill. Not proof of deliberate goal navigation.",
             "unique_actions": len(joint), "action_counts": dict(joint),
             "head_counts": dict(zip(HEADS, map(dict, heads))), "blocked_windows": stuck,
             "blocked_window_fraction_of_steps": stuck / total if total else None,

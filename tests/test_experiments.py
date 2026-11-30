@@ -185,6 +185,30 @@ def test_gpu_sampler_recovers_after_transient_timeout(tmp_path, monkeypatch):
     assert rows[1]['utilization_percent']==95 and rows[1]['recovered_after_timeouts']==1
 
 
+def test_gameplay_reports_real_post_kill_motion_noop_and_no_target_denominator(tmp_path):
+    from valorant_lab.scenario import noop
+    episode=tmp_path/'episode-0000'; episode.mkdir()
+    rows=[]
+    for kills,x in [(0,0),(1,0),(1,.05),(1,.2)]:
+        rows.append({'requested_action': noop({}).tolist(), 'info': {'position':[x,0,0], 'kills':kills}})
+    (episode/'trace.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in rows))
+    report={'split':'dev','clock':'lockstep','scenario':{},'success_rate':0,
+        'episodes':[{'engine_seed':200001,'success':False,'final':{'shots':2,'hits':1,'kills':1,'enemies_spawned':1}}]}
+    atomic=ex.atomic_json
+    atomic(tmp_path/'report.json',report)
+    result=ex.summarize_gameplay(tmp_path/'report.json')
+    assert result['noop_steps']==4 and result['killed_but_failed_episodes']==1
+    assert result['episodes'][0]['movement_after_last_kill_steps']==2
+    assert result['no_target_episodes']==0 and result['episodes'][0]['no_target_shots'] is None
+    report['episodes'][0]['final'].update(kills=0,enemies_spawned=0)
+    for r in rows:r['info']['kills']=0
+    (episode/'trace.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in rows))
+    atomic(tmp_path/'report.json',report)
+    result=ex.summarize_gameplay(tmp_path/'report.json')
+    assert result['no_target_episodes']==1 and result['no_target_shots']==2
+    assert result['episodes'][0]['movement_after_last_kill_steps'] is None
+
+
 @pytest.mark.parametrize('missing', [False,True])
 def test_gpu_sampler_stops_after_bounded_failures(tmp_path, monkeypatch, missing):
     import subprocess

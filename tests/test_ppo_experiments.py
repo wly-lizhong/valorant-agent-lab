@@ -94,3 +94,52 @@ def test_resume_keeps_identity_deadline_and_uses_only_clean_checkpoint(tmp_path,
     assert runner.state['stages']['single-course/train']['status']=='completed'
     runner.identity=lambda:{'immutable':'changed'}
     with pytest.raises(ValueError,match='changed'): runner.initialize()
+
+
+@pytest.mark.parametrize('points', [[1], [16384,8192], [8192,8192], [65536], [True], [8192]*4])
+def test_invalid_intermediate_evaluations_are_rejected(manifest,points):
+    manifest['evaluation']['checkpoints']=points
+    with pytest.raises(ValueError,match='intermediate'): ex.validate_manifest(manifest)
+
+
+def test_external_deadline_survives_resume(tmp_path,manifest):
+    manifest['deadline_utc']='2026-11-30T16:30:00+00:00'
+    runner=comparison(tmp_path,manifest)
+    cap=int(ex.deadline_timestamp(manifest['deadline_utc'])*1e9)
+    assert runner.state['deadline_ns'] <= cap
+    before=runner.state['deadline_ns']
+    runner.resume=True; runner.initialize()
+    assert runner.state['deadline_ns']==before
+    manifest['deadline_utc']='2026-11-30T16:30:00'
+    with pytest.raises(ValueError,match='timezone'): ex.validate_manifest(manifest)
+
+
+def test_exact_evaluation_checkpoint_does_not_use_later_or_partial_model(tmp_path):
+    early=checkpoint(tmp_path/'a',8192)
+    checkpoint(tmp_path/'b',16384)
+    checkpoint(tmp_path/'c',32768,clean=False)
+    assert ex.exact_checkpoint(tmp_path,8192)==early
+    with pytest.raises(ValueError,match='Missing'): ex.exact_checkpoint(tmp_path,32768)
+    early.write_bytes(b'damaged')
+    with pytest.raises(ValueError,match='checksum'): ex.exact_checkpoint(tmp_path,8192)
+
+
+def test_intermediate_stage_uses_exact_model_and_keeps_final_stage_separate(tmp_path,manifest,monkeypatch):
+    manifest['evaluation']['checkpoints']=[8192]
+    runner=comparison(tmp_path,manifest)
+    folder=runner.output/'single-course/train/attempt-001'
+    final=checkpoint(folder,65536)
+    early=checkpoint(folder/'checkpoints',8192)
+    runner.state['stages']['single-course/train']={'kind':'train','status':'completed',
+        'artifact_directory':folder.relative_to(runner.output).as_posix(), 'attempts':[]}
+    captured=[]
+    def fail(command,**kwargs):
+        captured.append(command)
+        return {'returncode':1,'timed_out':False}
+    monkeypatch.setattr(ex,'run_process',fail)
+    monkeypatch.setattr(runner,'summary',lambda:None)
+    with pytest.raises(RuntimeError): runner.execute(manifest['candidates'][0],'route',{},8192)
+    with pytest.raises(RuntimeError): runner.execute(manifest['candidates'][0],'route',{})
+    assert [cmd[cmd.index('--model')+1] for cmd in captured]==[str(early),str(final)]
+    assert 'single-course/step-8192/route' in runner.state['stages']
+    assert 'single-course/route' in runner.state['stages']

@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 from contextlib import ExitStack
+from datetime import datetime
 import math
 import os
 from pathlib import Path
@@ -48,7 +49,7 @@ def validate_manifest(m):
             or train['checkpoint_every'] % rollout):
         raise ValueError('Use complete rollouts and minibatches for equal update budgets')
     e = m['evaluation']
-    if (set(e) != {'seed','episodes','workers','cpu_threads','device','scenarios'}
+    if (set(e) - {'checkpoints','diagnostics'} != {'seed','episodes','workers','cpu_threads','device','scenarios'}
             or type(e['seed']) is not int or e['seed'] < 0
             or any(type(e[k]) is not int or e[k] <= 0 for k in ('episodes','workers','cpu_threads'))
             or e['seed'] + e['episodes'] > 100000 or not 1 <= len(e['scenarios']) <= 8
@@ -56,12 +57,47 @@ def validate_manifest(m):
             or any(not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', k) for k in e['scenarios'])
             or not re.fullmatch(r'cpu|cuda(?::[0-9]+)?', e['device'])):
         raise ValueError('Invalid fixed development evaluation bank')
+    checkpoints = e.get('checkpoints', [])
+    if (not isinstance(checkpoints, list) or len(checkpoints) > 3
+            or any(type(n) is not int or not 0 < n < train['steps'] or n % train['checkpoint_every'] for n in checkpoints)
+            or sorted(set(checkpoints)) != checkpoints or type(e.get('diagnostics', False)) is not bool):
+        raise ValueError('Use up to three sorted saved intermediate checkpoints and a boolean diagnostics flag')
+    if m.get('deadline_utc') is not None:
+        deadline_timestamp(m['deadline_utc'])
     limits = m['limits']
     if set(limits) != {'total_seconds','train_seconds','evaluate_seconds','attempts_per_stage'}:
         raise ValueError('Explicit time and attempt limits are required')
     if any(type(v) is not int or v <= 0 for v in limits.values()) or limits['attempts_per_stage'] > 3:
         raise ValueError('Time limits must be positive; at most three explicitly resumed attempts')
     return m
+
+
+def deadline_timestamp(value):
+    parsed = datetime.fromisoformat(value)
+    if parsed.tzinfo is None:
+        raise ValueError('Absolute deadline must include a timezone')
+    return parsed.timestamp()
+
+
+def exact_checkpoint(directory, steps):
+    """Never substitute a newer or partly optimized model for a requested point."""
+    matches = []
+    for path in sorted(Path(directory).rglob('*.zip')):
+        meta_path = path.with_suffix('.json')
+        if not meta_path.is_file():
+            continue
+        meta = read_json(meta_path)
+        if meta.get('num_timesteps') != steps or not meta.get('optimization_boundary'):
+            continue
+        if meta.get('model_sha256') != file_hash(path):
+            raise ValueError('Evaluation checkpoint checksum mismatch')
+        with zipfile.ZipFile(path) as archive:
+            if archive.testzip() is not None:
+                raise ValueError('Damaged evaluation checkpoint')
+        matches.append((path, meta['model_sha256']))
+    if not matches or len({sha for _, sha in matches}) != 1:
+        raise ValueError('Missing or ambiguous exact evaluation checkpoint')
+    return matches[-1][0]
 
 
 def clean_checkpoint(directory, target):
@@ -141,13 +177,16 @@ class PPOComparison:
         self.state = {'schema':SCHEMA, 'fingerprint':fingerprint, 'status':'pending','current_stage':None,
                       'created_ns':now, 'deadline_ns':now+self.manifest['limits']['total_seconds']*10**9,
                       'stages':{}}
+        if self.manifest.get('deadline_utc'):
+            self.state['deadline_ns'] = min(self.state['deadline_ns'],
+                int(deadline_timestamp(self.manifest['deadline_utc']) * 1e9))
         atomic_json(self.output/'identity.json',identity)
         self.save()
 
     def summary(self):
         candidates = {}
         for c in self.manifest['candidates']:
-            item = {'configuration':c,'evaluations':{}}
+            item = {'configuration':c,'evaluations':{},'checkpoint_evaluations':{}}
             for key, entry in self.state['stages'].items():
                 if not key.startswith(c['id']+'/') or entry['status'] != 'completed':
                     continue
@@ -159,7 +198,9 @@ class PPOComparison:
                         'elapsed_seconds':sum(a.get('elapsed_seconds',0) for a in entry['attempts']),
                         'rehearsal':meta.get('rehearsal')}
                 else:
-                    item['evaluations'][key.split('/')[1]] = summarize_gameplay(directory/'report.json')
+                    target = (item['checkpoint_evaluations'].setdefault(str(entry['checkpoint_steps']), {})
+                              if entry.get('checkpoint_steps') else item['evaluations'])
+                    target[key.split('/')[-1]] = summarize_gameplay(directory/'report.json')
             candidates[c['id']] = item
         atomic_json(self.output/'summary.json', {'schema':SCHEMA, 'status':self.state['status'],
             'current_stage':self.state['current_stage'], 'error':self.state.get('error'),
@@ -167,8 +208,10 @@ class PPOComparison:
             'gpu':gpu_summary(self.output/'gpu.jsonl'),
             'note':'Development comparison only. Completion/GPU utilization is not gameplay competence. Final test remains sealed.'})
 
-    def execute(self, candidate, task, env):
-        name = candidate['id']; key = name + '/' + task
+    def execute(self, candidate, task, env, checkpoint_steps=None):
+        name = candidate['id']
+        stage_task = f'step-{checkpoint_steps}/{task}' if checkpoint_steps else task
+        key = name + '/' + stage_task
         train_stage = task == 'train'
         entry = self.state['stages'].setdefault(key, {'kind':'train' if train_stage else 'evaluate',
                                                     'status':'pending','attempts':[]})
@@ -178,7 +221,7 @@ class PPOComparison:
         remaining = (self.state['deadline_ns'] - time.time_ns()) / 1e9
         if remaining <= 0 or len(entry['attempts']) >= limits['attempts_per_stage']:
             raise RuntimeError('Absolute deadline or attempt limit reached; no more work launched')
-        directory = self.output / name / task / f'attempt-{len(entry["attempts"])+1:03d}'
+        directory = self.output / name / stage_task / f'attempt-{len(entry["attempts"])+1:03d}'
         directory.mkdir(parents=True,exist_ok=False)
         command = [sys.executable,'-m','valorant_lab.cli']
         t, e = self.manifest['training'], self.manifest['evaluation']
@@ -203,10 +246,15 @@ class PPOComparison:
             progress = None
             training = self.state['stages'][name+'/train']
             model = contained(self.output,training['artifact_directory'])/'latest.zip'
+            if checkpoint_steps:
+                model = exact_checkpoint(self.output/name/'train', checkpoint_steps)
+                entry['checkpoint_steps'] = checkpoint_steps
             command += ['evaluate','--model',str(model),'--scenario',str(contained(self.root,e['scenarios'][task])),
                         '--output',str(directory),'--split','dev']
             for k in ('seed','episodes','workers','cpu_threads','device'):
                 command += ['--'+k.replace('_','-'),str(e[k])]
+            if e.get('diagnostics'):
+                command += ['--diagnostics']
             required = ('report.json',)
         stage = Stage(key,entry['kind'],name,directory,command,required,
                       limits['train_seconds' if train_stage else 'evaluate_seconds'])
@@ -269,8 +317,10 @@ class PPOComparison:
                         env.pop('LIBGL_ALWAYS_SOFTWARE',None)
                     stack.enter_context(GPUSampler(self.output/'gpu.jsonl',self.gpu,lambda:self.state['current_stage']))
                     for candidate in self.manifest['candidates']:
-                        for task in ('train',*self.manifest['evaluation']['scenarios']):
-                            self.execute(candidate,task,env)
+                        self.execute(candidate,'train',env)
+                        for point in (*self.manifest['evaluation'].get('checkpoints', []), None):
+                            for task in self.manifest['evaluation']['scenarios']:
+                                self.execute(candidate,task,env,checkpoint_steps=point)
                     self.state.update(status='completed',current_stage=None)
             except BaseException as exc:
                 self.state.update(status='interrupted' if isinstance(exc,KeyboardInterrupt) else 'failed',
