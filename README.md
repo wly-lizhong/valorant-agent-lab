@@ -4,6 +4,10 @@
 
 **当前版本提供第一阶段的环境和学习工具：沿路线移动 → 处理可见敌人 → 必要时换弹 → 继续到达目的地。尚未提供训练成熟、能流畅参战的模型。** 工程验证、学习效果和实时性能分别报告，见[验证记录](docs/validation.md)。
 
+**开发交接：先看[当前状态](docs/worklog/STATUS.md)与[开发/实验工作记录](docs/worklog/README.md)。** 记录每次发现、改动原因、验证结果和下一步，并区分已推送代码、本地待同步修改与云端实验的最后观测。新增工作按[模板](docs/worklog/TEMPLATE.md)留记录；GitHub 只展示已推送的版本，不实时镜像本机或训练日志。
+
+工作记录同时提供在 `main` 与 `windows-recorder`。两者源码版本不同；本轮文档同步不改变运行代码。当前 Windows 本机录制与新训练工具位于 `windows-recorder`，历史实验记录中的“已发布”需结合其明确列出的分支和提交阅读。
+
 **0.3 版提供中文浏览器示范台，并新增独立的中文选关实时试玩入口。** 本地低配、无 GPU 电脑用于写代码、SSH 和浏览器操作；地图渲染、示范保存、训练与评估放在无桌面 Linux 云端。示范台使用逐帧确认的 PNG 通道；实时试玩使用连续运行的游戏、VNC 画面与独立相对鼠标输入，目前不录制训练数据。云端 V100 已验证实际渲染、中文选关直达 Lotus、转向、开枪与返回选关；这不代表已验证长期低延迟或训练效果。见[示范采集指南](docs/cloud-workflow.md)与[中文选关实时试玩](docs/desktop-trial.md)。
 
 ## 第一阶段现在能做什么
@@ -135,6 +139,8 @@ PPO 默认每 25,000 步做 3 个开发回合评估，并把代表性失败放�
 - [教学手册](docs/research/beginner-guide.md)、[来源及评论台账](docs/research/teaching-source-ledger.md)、[训练任务卡](docs/research/training-task-cards.md)。
 
 ## 开发与验证
+
+修改前阅读[仓库协作约定](AGENTS.md)。代码、训练配方、数据筛选或结论变化时，同时补充[工作记录](docs/worklog/README.md)，在提交说明中引用记录 ID；只有明确要求同步时才推送。
 
 ```bash
 pip install -e '.[test,web]'
