@@ -1,0 +1,672 @@
+{
+  "schema": "valorant-worklog-demo-probe-v1",
+  "experiment": "training-cycle-20261130",
+  "split": "train",
+  "episodes": 51,
+  "final_test_used": false,
+  "gameplay_claim": false,
+  "source_reports": {
+    "parent": {
+      "sha256": "1e433cc7d9216ae023c283dc5d545617af949b2fe35ec48bcae94c34a27a262b",
+      "model_sha256": "d92d09e3485bdd1121546ee067a8df157aa76c7982e64115455c6279f1ee2343",
+      "data_sha256": "680918a9e37f6a7553fa356d61c6d233691e3fd0c495fa12e06d4747698a9a10",
+      "elapsed_seconds": 27.382040660828352
+    },
+    "old-16k": {
+      "sha256": "b50f5a4ed8cba434f417ba34227b37705ca6b0bb7b6cf0ea92412b0bd2441ed2",
+      "model_sha256": "a15fd13d8ee172efa8701125675326950170c8967497b541579e10598e4f4d5c",
+      "data_sha256": "680918a9e37f6a7553fa356d61c6d233691e3fd0c495fa12e06d4747698a9a10",
+      "elapsed_seconds": 9.791992297396064
+    },
+    "new-16k": {
+      "sha256": "07d13c3b14575287a90ac0b5e3744ce15123aa5e28b315183220f589226ad07d",
+      "model_sha256": "a87e0bf920b66d5c4198ec657a4024405cb25f5538e3dfeca85cf9797d798cf4",
+      "data_sha256": "680918a9e37f6a7553fa356d61c6d233691e3fd0c495fa12e06d4747698a9a10",
+      "elapsed_seconds": 9.69452878087759
+    },
+    "parent512": {
+      "sha256": "c37819daf9f198d24ad6d5d8beac83d3379d4733840b3e734778a10478ab8562",
+      "model_sha256": "d92d09e3485bdd1121546ee067a8df157aa76c7982e64115455c6279f1ee2343",
+      "data_sha256": "680918a9e37f6a7553fa356d61c6d233691e3fd0c495fa12e06d4747698a9a10",
+      "elapsed_seconds": 37.661212008446455
+    }
+  },
+  "models": {
+    "parent": {
+      "new-combat": {
+        "episodes": 4,
+        "yaw_negative": {
+          "samples": 112,
+          "correct_direction": 64
+        },
+        "yaw_positive": {
+          "samples": 39,
+          "correct_direction": 21
+        },
+        "pitch_negative": {
+          "samples": 26,
+          "correct_direction": 3
+        },
+        "fire": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 5,
+          "tn": 387
+        },
+        "stop": {
+          "tp": 171,
+          "fp": 2,
+          "fn": 85,
+          "tn": 137
+        },
+        "postfire_movement": {
+          "samples": 139,
+          "correct_axes": 137
+        }
+      },
+      "new-clear": {
+        "episodes": 2,
+        "yaw_negative": {
+          "samples": 37,
+          "correct_direction": 21
+        },
+        "yaw_positive": {
+          "samples": 21,
+          "correct_direction": 3
+        },
+        "pitch_negative": {
+          "samples": 9,
+          "correct_direction": 3
+        },
+        "fire": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 169
+        },
+        "stop": {
+          "tp": 66,
+          "fp": 3,
+          "fn": 34,
+          "tn": 66
+        },
+        "postfire_movement": {
+          "samples": 0,
+          "correct_axes": 0
+        }
+      },
+      "recovery": {
+        "episodes": 2,
+        "yaw_negative": {
+          "samples": 68,
+          "correct_direction": 22
+        },
+        "yaw_positive": {
+          "samples": 49,
+          "correct_direction": 6
+        },
+        "pitch_negative": {
+          "samples": 51,
+          "correct_direction": 2
+        },
+        "fire": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 274
+        },
+        "stop": {
+          "tp": 80,
+          "fp": 2,
+          "fn": 47,
+          "tn": 145
+        },
+        "postfire_movement": {
+          "samples": 0,
+          "correct_axes": 0
+        }
+      },
+      "original": {
+        "episodes": 43,
+        "yaw_negative": {
+          "samples": 873,
+          "correct_direction": 873
+        },
+        "yaw_positive": {
+          "samples": 406,
+          "correct_direction": 406
+        },
+        "pitch_negative": {
+          "samples": 178,
+          "correct_direction": 178
+        },
+        "fire": {
+          "tp": 106,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3980
+        },
+        "stop": {
+          "tp": 1402,
+          "fp": 0,
+          "fn": 80,
+          "tn": 2604
+        },
+        "postfire_movement": {
+          "samples": 1651,
+          "correct_axes": 1651
+        }
+      }
+    },
+    "old-16k": {
+      "new-combat": {
+        "episodes": 4,
+        "yaw_negative": {
+          "samples": 112,
+          "correct_direction": 63
+        },
+        "yaw_positive": {
+          "samples": 39,
+          "correct_direction": 21
+        },
+        "pitch_negative": {
+          "samples": 26,
+          "correct_direction": 2
+        },
+        "fire": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 4,
+          "tn": 386
+        },
+        "stop": {
+          "tp": 165,
+          "fp": 2,
+          "fn": 91,
+          "tn": 137
+        },
+        "postfire_movement": {
+          "samples": 139,
+          "correct_axes": 137
+        }
+      },
+      "new-clear": {
+        "episodes": 2,
+        "yaw_negative": {
+          "samples": 37,
+          "correct_direction": 20
+        },
+        "yaw_positive": {
+          "samples": 21,
+          "correct_direction": 3
+        },
+        "pitch_negative": {
+          "samples": 9,
+          "correct_direction": 3
+        },
+        "fire": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 169
+        },
+        "stop": {
+          "tp": 64,
+          "fp": 4,
+          "fn": 36,
+          "tn": 65
+        },
+        "postfire_movement": {
+          "samples": 0,
+          "correct_axes": 0
+        }
+      },
+      "recovery": {
+        "episodes": 2,
+        "yaw_negative": {
+          "samples": 68,
+          "correct_direction": 21
+        },
+        "yaw_positive": {
+          "samples": 49,
+          "correct_direction": 7
+        },
+        "pitch_negative": {
+          "samples": 51,
+          "correct_direction": 2
+        },
+        "fire": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 274
+        },
+        "stop": {
+          "tp": 76,
+          "fp": 2,
+          "fn": 51,
+          "tn": 145
+        },
+        "postfire_movement": {
+          "samples": 0,
+          "correct_axes": 0
+        }
+      },
+      "original": {
+        "episodes": 43,
+        "yaw_negative": {
+          "samples": 873,
+          "correct_direction": 873
+        },
+        "yaw_positive": {
+          "samples": 406,
+          "correct_direction": 406
+        },
+        "pitch_negative": {
+          "samples": 178,
+          "correct_direction": 178
+        },
+        "fire": {
+          "tp": 106,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3980
+        },
+        "stop": {
+          "tp": 1395,
+          "fp": 0,
+          "fn": 87,
+          "tn": 2604
+        },
+        "postfire_movement": {
+          "samples": 1651,
+          "correct_axes": 1651
+        }
+      }
+    },
+    "new-16k": {
+      "new-combat": {
+        "episodes": 4,
+        "yaw_negative": {
+          "samples": 112,
+          "correct_direction": 94
+        },
+        "yaw_positive": {
+          "samples": 39,
+          "correct_direction": 34
+        },
+        "pitch_negative": {
+          "samples": 26,
+          "correct_direction": 18
+        },
+        "fire": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 3,
+          "tn": 387
+        },
+        "stop": {
+          "tp": 216,
+          "fp": 7,
+          "fn": 40,
+          "tn": 132
+        },
+        "postfire_movement": {
+          "samples": 139,
+          "correct_axes": 132
+        }
+      },
+      "new-clear": {
+        "episodes": 2,
+        "yaw_negative": {
+          "samples": 37,
+          "correct_direction": 27
+        },
+        "yaw_positive": {
+          "samples": 21,
+          "correct_direction": 8
+        },
+        "pitch_negative": {
+          "samples": 9,
+          "correct_direction": 4
+        },
+        "fire": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 169
+        },
+        "stop": {
+          "tp": 83,
+          "fp": 6,
+          "fn": 17,
+          "tn": 63
+        },
+        "postfire_movement": {
+          "samples": 0,
+          "correct_axes": 0
+        }
+      },
+      "recovery": {
+        "episodes": 2,
+        "yaw_negative": {
+          "samples": 68,
+          "correct_direction": 52
+        },
+        "yaw_positive": {
+          "samples": 49,
+          "correct_direction": 25
+        },
+        "pitch_negative": {
+          "samples": 51,
+          "correct_direction": 17
+        },
+        "fire": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 274
+        },
+        "stop": {
+          "tp": 114,
+          "fp": 3,
+          "fn": 13,
+          "tn": 144
+        },
+        "postfire_movement": {
+          "samples": 0,
+          "correct_axes": 0
+        }
+      },
+      "original": {
+        "episodes": 43,
+        "yaw_negative": {
+          "samples": 873,
+          "correct_direction": 873
+        },
+        "yaw_positive": {
+          "samples": 406,
+          "correct_direction": 406
+        },
+        "pitch_negative": {
+          "samples": 178,
+          "correct_direction": 178
+        },
+        "fire": {
+          "tp": 106,
+          "fp": 1,
+          "fn": 0,
+          "tn": 3979
+        },
+        "stop": {
+          "tp": 1408,
+          "fp": 0,
+          "fn": 74,
+          "tn": 2604
+        },
+        "postfire_movement": {
+          "samples": 1651,
+          "correct_axes": 1651
+        }
+      }
+    },
+    "rehearsal-only-128": {
+      "new-combat": {
+        "episodes": 4,
+        "yaw_negative": {
+          "samples": 112,
+          "correct_direction": 93
+        },
+        "yaw_positive": {
+          "samples": 39,
+          "correct_direction": 35
+        },
+        "pitch_negative": {
+          "samples": 26,
+          "correct_direction": 18
+        },
+        "fire": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 3,
+          "tn": 387
+        },
+        "stop": {
+          "tp": 221,
+          "fp": 8,
+          "fn": 35,
+          "tn": 131
+        },
+        "postfire_movement": {
+          "samples": 139,
+          "correct_axes": 131
+        }
+      },
+      "new-clear": {
+        "episodes": 2,
+        "yaw_negative": {
+          "samples": 37,
+          "correct_direction": 26
+        },
+        "yaw_positive": {
+          "samples": 21,
+          "correct_direction": 8
+        },
+        "pitch_negative": {
+          "samples": 9,
+          "correct_direction": 4
+        },
+        "fire": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 169
+        },
+        "stop": {
+          "tp": 87,
+          "fp": 6,
+          "fn": 13,
+          "tn": 63
+        },
+        "postfire_movement": {
+          "samples": 0,
+          "correct_axes": 0
+        }
+      },
+      "recovery": {
+        "episodes": 2,
+        "yaw_negative": {
+          "samples": 68,
+          "correct_direction": 53
+        },
+        "yaw_positive": {
+          "samples": 49,
+          "correct_direction": 26
+        },
+        "pitch_negative": {
+          "samples": 51,
+          "correct_direction": 18
+        },
+        "fire": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 274
+        },
+        "stop": {
+          "tp": 119,
+          "fp": 6,
+          "fn": 8,
+          "tn": 141
+        },
+        "postfire_movement": {
+          "samples": 0,
+          "correct_axes": 0
+        }
+      },
+      "original": {
+        "episodes": 43,
+        "yaw_negative": {
+          "samples": 873,
+          "correct_direction": 873
+        },
+        "yaw_positive": {
+          "samples": 406,
+          "correct_direction": 406
+        },
+        "pitch_negative": {
+          "samples": 178,
+          "correct_direction": 178
+        },
+        "fire": {
+          "tp": 106,
+          "fp": 1,
+          "fn": 0,
+          "tn": 3979
+        },
+        "stop": {
+          "tp": 1414,
+          "fp": 0,
+          "fn": 68,
+          "tn": 2604
+        },
+        "postfire_movement": {
+          "samples": 1651,
+          "correct_axes": 1651
+        }
+      }
+    },
+    "rehearsal-only-512": {
+      "new-combat": {
+        "episodes": 4,
+        "yaw_negative": {
+          "samples": 112,
+          "correct_direction": 106
+        },
+        "yaw_positive": {
+          "samples": 39,
+          "correct_direction": 38
+        },
+        "pitch_negative": {
+          "samples": 26,
+          "correct_direction": 26
+        },
+        "fire": {
+          "tp": 8,
+          "fp": 3,
+          "fn": 0,
+          "tn": 384
+        },
+        "stop": {
+          "tp": 240,
+          "fp": 0,
+          "fn": 16,
+          "tn": 139
+        },
+        "postfire_movement": {
+          "samples": 139,
+          "correct_axes": 139
+        }
+      },
+      "new-clear": {
+        "episodes": 2,
+        "yaw_negative": {
+          "samples": 37,
+          "correct_direction": 32
+        },
+        "yaw_positive": {
+          "samples": 21,
+          "correct_direction": 15
+        },
+        "pitch_negative": {
+          "samples": 9,
+          "correct_direction": 6
+        },
+        "fire": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 169
+        },
+        "stop": {
+          "tp": 97,
+          "fp": 3,
+          "fn": 3,
+          "tn": 66
+        },
+        "postfire_movement": {
+          "samples": 0,
+          "correct_axes": 0
+        }
+      },
+      "recovery": {
+        "episodes": 2,
+        "yaw_negative": {
+          "samples": 68,
+          "correct_direction": 63
+        },
+        "yaw_positive": {
+          "samples": 49,
+          "correct_direction": 48
+        },
+        "pitch_negative": {
+          "samples": 51,
+          "correct_direction": 40
+        },
+        "fire": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "tn": 272
+        },
+        "stop": {
+          "tp": 114,
+          "fp": 2,
+          "fn": 13,
+          "tn": 145
+        },
+        "postfire_movement": {
+          "samples": 0,
+          "correct_axes": 0
+        }
+      },
+      "original": {
+        "episodes": 43,
+        "yaw_negative": {
+          "samples": 873,
+          "correct_direction": 873
+        },
+        "yaw_positive": {
+          "samples": 406,
+          "correct_direction": 406
+        },
+        "pitch_negative": {
+          "samples": 178,
+          "correct_direction": 178
+        },
+        "fire": {
+          "tp": 106,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3980
+        },
+        "stop": {
+          "tp": 1408,
+          "fp": 0,
+          "fn": 74,
+          "tn": 2604
+        },
+        "postfire_movement": {
+          "samples": 1651,
+          "correct_axes": 1651
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Training examples only; no generalization claim.",
+    "Same rehearsal objective/sampler/batch/LR; no PPO updates in diagnostic ablation.",
+    "Offline post-fire movement is not a gameplay post-kill event.",
+    "One seed; four combat demonstrations include eight fire-held action rows, not eight kills."
+  ]
+}

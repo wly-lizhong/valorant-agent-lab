@@ -1,0 +1,106 @@
+{
+  "schema": "valorant-cycle-startup-v1",
+  "experiment": "training-cycle-20261130",
+  "checked_utc_server_clock": "2026-11-30T05:09:54.229109+00:00",
+  "status": "running",
+  "source_sha": "85562289dd6c4fe77cd4ccdec2b6a4436af819d4",
+  "formal_sha": "af1d792810e58b949ce7398a7e8a718333b80bfa",
+  "formal_clean": true,
+  "heartbeat_enabled": false,
+  "session_deadline_utc": "2026-11-30T16:30:00+00:00",
+  "batch_deadline_utc": "2026-11-30T09:06:24.777793+00:00",
+  "first_checkpoint": {
+    "steps": 4096,
+    "sha256": "788df36629745e272cb6147b5d2effccdfd6a567636c4e8e4adb4e7aa32b9380",
+    "model_sha256_matches": true,
+    "zip_valid": true,
+    "optimization_boundary": true,
+    "rehearsal_updates": 32
+  },
+  "gpu": "Tesla V100-SXM2-16GB, 100 %, 6218 MiB, 16384 MiB",
+  "qa": {
+    "schema": "valorant-cycle-qa-v1",
+    "status": "passed",
+    "checked_utc": "2026-11-30T05:06:14.926684+00:00",
+    "source_sha": "85562289dd6c4fe77cd4ccdec2b6a4436af819d4",
+    "train_steps": 4096,
+    "dev_games": 4,
+    "artifact_hashes_verified": 85,
+    "stages": 5,
+    "evaluations": [
+      {
+        "steps": 2048,
+        "course": "route",
+        "episodes": 1,
+        "model_sha256": "49b21a076ed8d724ed92171c5fab38a66af9ce84ad199d2687ac4a0a7ff03dd0",
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "noop_steps": 1178,
+        "no_target_shots": 0
+      },
+      {
+        "steps": 2048,
+        "course": "shooting",
+        "episodes": 1,
+        "model_sha256": "49b21a076ed8d724ed92171c5fab38a66af9ce84ad199d2687ac4a0a7ff03dd0",
+        "shots": 2,
+        "hits": 0,
+        "kills": 0,
+        "noop_steps": 1169,
+        "no_target_shots": 0
+      },
+      {
+        "steps": 4096,
+        "course": "route",
+        "episodes": 1,
+        "model_sha256": "981170cad3f8052d0052cb15777e3349e840e5f0749b3ab10ecbfbb67e40159f",
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "noop_steps": 1178,
+        "no_target_shots": 0
+      },
+      {
+        "steps": 4096,
+        "course": "shooting",
+        "episodes": 1,
+        "model_sha256": "981170cad3f8052d0052cb15777e3349e840e5f0749b3ab10ecbfbb67e40159f",
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "noop_steps": 1178,
+        "no_target_shots": 0
+      }
+    ],
+    "purpose": "Pipeline only; not a candidate capability claim",
+    "final_test_used": false
+  },
+  "local_tests": {
+    "passed": 229,
+    "skipped": 20
+  },
+  "cloud_tests": {
+    "passed": 70
+  },
+  "dataset": {
+    "old_train": 43,
+    "new_train": 51,
+    "validation_each": 14,
+    "original_entries_identical": true,
+    "added_match_audited_8": true
+  },
+  "plan": {
+    "steps_each": 65536,
+    "evaluation_steps": [
+      16384,
+      32768,
+      65536
+    ],
+    "dev_games_each": 192,
+    "total_dev_games": 384
+  },
+  "final_test_used": false,
+  "first_stage_completed": false,
+  "note": "Snapshot only; long-run gameplay results are not yet available. No automatic Codex wake-up."
+}
