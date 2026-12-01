@@ -1,0 +1,22 @@
+{
+  "train_episodes": 51,
+  "selected_samples": 4547,
+  "fully_inactive_samples": 743,
+  "all_course_cap2_removed": 403,
+  "recovery_cap2_removed": 18,
+  "native_rotation_error_max_degrees": 5.1e-06,
+  "recovery_train_pause_lengths": {
+    "517": [
+      7,
+      5,
+      8
+    ],
+    "518": [
+      5,
+      3
+    ]
+  },
+  "new_pixel_intervention": "Current512/2048 models did not reproduce older model weapon-patch directionflip. Do not assume weapon invariance intervention helps.",
+  "hypothesis": "Finite4frame history cannot reliably encode progress through long identical-input human pauses; pure mode decoding can remain inactive. Cap redundant inactive sample frequency without relabeling.",
+  "validation_or_test_used": false
+}

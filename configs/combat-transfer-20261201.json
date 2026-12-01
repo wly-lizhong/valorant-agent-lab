@@ -1,0 +1,79 @@
+{
+  "schema": "valorant-combat-transfer-v1",
+  "experiment_id": "combat-transfer-20261201",
+  "scenario": "configs/lotus_shooting.json",
+  "source_base": "7f337d8e9dbd18b1e01e6d5b224f555461d3ae38",
+  "parent_sha256": "b29326b0db93ac8eda04de1bd31680bfe0bc37c235dd7165790f349dd6ab562e",
+  "candidates": [
+    {
+      "id": "native-combat",
+      "variant": "replayed",
+      "fraction": 0.25,
+      "pitch_balance_fraction": 0.5,
+      "pair_bank_relative": "combat-transfer-20261201/pairs/native-combat",
+      "pair_samples": 252,
+      "combat_pixels": "native"
+    },
+    {
+      "id": "rendered-combat",
+      "variant": "replayed",
+      "fraction": 0.25,
+      "pitch_balance_fraction": 0.5,
+      "pair_bank_relative": "combat-transfer-20261201/pairs/rendered-combat",
+      "pair_samples": 252,
+      "combat_pixels": "replayed"
+    }
+  ],
+  "training": {
+    "supervised_updates": 128,
+    "batch_size": 256,
+    "learning_rate": 1e-05,
+    "seed": 11042,
+    "ppo_updates": 0,
+    "reset_prefix_fraction": 0.25
+  },
+  "evaluation": {
+    "seed": 144,
+    "episodes": 8,
+    "split": "dev",
+    "scenarios": {
+      "route": "configs/lotus_route.json",
+      "shooting": "configs/lotus_shooting.json",
+      "close-engagement": "configs/lotus_close_engagement.json",
+      "close-clear": "configs/lotus_close_clear.json",
+      "left-engagement": "configs/lotus_capture_left.json",
+      "right-engagement": "configs/lotus_capture_right.json",
+      "angled-clear": "configs/lotus_capture_clear_left.json",
+      "view-recovery": "configs/lotus_recovery.json"
+    },
+    "checkpoints": [
+      128
+    ],
+    "fresh_seed_at_final": 244
+  },
+  "train_diagnostic_seeds": [
+    513,
+    514,
+    517,
+    518
+  ],
+  "deadline_utc": "2026-12-01T01:00:00Z",
+  "overall_deadline_utc": "2026-12-01T02:00:00Z",
+  "limits": {
+    "train_seconds": 900,
+    "evaluate_seconds": 360,
+    "attempts_per_stage": 2
+  },
+  "reason": "Train513/514 native predictions remain near-perfect after65k, while aligned engine-rendered frames change aim/fire/movement. Compare identical252-sample banks differing only in182 combat pixels; shared70 recovery pixels retained. Short128 supervised updates avoids repeating rejected512-update recovery coverage repair.",
+  "promotion": "No automatic promotion; final test untouched; aggregate and old skills must be reviewed.",
+  "parent_relative": "paired-duration-20261201/comparison/camera-continuation/train/latest.zip",
+  "sampling_recipe": {
+    "initial_idle": "skip",
+    "reset_prefix_fraction": 0.25,
+    "stationary_history_fraction": 0.25,
+    "paired_fraction": 0.25,
+    "paired_pitch_balance_fraction": 0.5,
+    "group_difference": "Only182 combat observation rows: original native versus aligned engine replay; same70 replayed recovery rows, labels, sampling and total exposure.",
+    "optimizer": "fresh same weights from camera PPO65536 parent"
+  }
+}

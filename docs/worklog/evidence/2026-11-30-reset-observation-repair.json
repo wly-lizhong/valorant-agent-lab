@@ -1,0 +1,1489 @@
+{
+  "schema": "valorant-reset-observation-repair-v1",
+  "worklog_id": "WL-20261130-12",
+  "status": "completed_partial_improvement",
+  "first_stage_complete": false,
+  "final_test_used": false,
+  "source_base": "85562289dd6c4fe77cd4ccdec2b6a4436af819d4",
+  "candidate_count": 3,
+  "train_demos": 51,
+  "validation_demos": 14,
+  "conditions": {
+    "uniform-control": {
+      "successes": 33,
+      "episodes": 64,
+      "by_course": {
+        "route": {
+          "successes": 6,
+          "episodes": 8,
+          "shots": 28,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 28,
+          "noop_steps": 3385,
+          "steps": 4097,
+          "blocked_windows": 0,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "1": 484,
+              "0": 3613
+            },
+            "strafe": {
+              "0": 4067,
+              "2": 30
+            },
+            "movement_mode": {
+              "0": 4097
+            },
+            "yaw": {
+              "1": 11,
+              "4": 3799,
+              "2": 79,
+              "3": 112,
+              "5": 53,
+              "6": 33,
+              "7": 10
+            },
+            "pitch": {
+              "4": 4016,
+              "3": 27,
+              "5": 44,
+              "6": 5,
+              "2": 5
+            },
+            "jump": {
+              "0": 4097
+            },
+            "fire": {
+              "0": 4043,
+              "1": 54
+            },
+            "reload": {
+              "0": 4097
+            }
+          },
+          "post_kill_movement_delay_steps": []
+        },
+        "shooting": {
+          "successes": 2,
+          "episodes": 8,
+          "shots": 181,
+          "hits": 2,
+          "kills": 2,
+          "no_target_shots": 0,
+          "noop_steps": 6450,
+          "steps": 8425,
+          "blocked_windows": 77,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "1": 959,
+              "0": 7466
+            },
+            "strafe": {
+              "0": 8364,
+              "2": 61
+            },
+            "movement_mode": {
+              "0": 8425
+            },
+            "yaw": {
+              "1": 39,
+              "4": 7397,
+              "2": 165,
+              "3": 311,
+              "5": 222,
+              "6": 283,
+              "7": 6,
+              "0": 2
+            },
+            "pitch": {
+              "4": 7997,
+              "3": 238,
+              "5": 155,
+              "2": 26,
+              "6": 9
+            },
+            "jump": {
+              "0": 8425
+            },
+            "fire": {
+              "0": 8059,
+              "1": 366
+            },
+            "reload": {
+              "0": 8425
+            }
+          },
+          "post_kill_movement_delay_steps": [
+            29,
+            933
+          ]
+        },
+        "close-engagement": {
+          "successes": 4,
+          "episodes": 8,
+          "shots": 112,
+          "hits": 4,
+          "kills": 4,
+          "no_target_shots": 0,
+          "noop_steps": 1266,
+          "steps": 5167,
+          "blocked_windows": 540,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "1": 1929,
+              "0": 3238
+            },
+            "strafe": {
+              "0": 5131,
+              "2": 36
+            },
+            "movement_mode": {
+              "0": 5167
+            },
+            "yaw": {
+              "1": 118,
+              "2": 658,
+              "4": 2436,
+              "3": 447,
+              "5": 595,
+              "6": 825,
+              "7": 80,
+              "0": 6,
+              "8": 2
+            },
+            "pitch": {
+              "4": 3534,
+              "5": 472,
+              "3": 1051,
+              "2": 82,
+              "6": 28
+            },
+            "jump": {
+              "0": 5167
+            },
+            "fire": {
+              "0": 5005,
+              "1": 162
+            },
+            "reload": {
+              "0": 5167
+            }
+          },
+          "post_kill_movement_delay_steps": [
+            35,
+            25,
+            21,
+            8
+          ]
+        },
+        "close-clear": {
+          "successes": 7,
+          "episodes": 8,
+          "shots": 31,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 31,
+          "noop_steps": 765,
+          "steps": 2098,
+          "blocked_windows": 168,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "1": 720,
+              "0": 1378
+            },
+            "strafe": {
+              "0": 2090,
+              "2": 8
+            },
+            "movement_mode": {
+              "0": 2098
+            },
+            "yaw": {
+              "4": 1206,
+              "2": 239,
+              "3": 146,
+              "5": 147,
+              "6": 280,
+              "1": 59,
+              "7": 20,
+              "0": 1
+            },
+            "pitch": {
+              "4": 1608,
+              "5": 200,
+              "3": 262,
+              "2": 25,
+              "6": 3
+            },
+            "jump": {
+              "0": 2098
+            },
+            "fire": {
+              "0": 2057,
+              "1": 41
+            },
+            "reload": {
+              "0": 2098
+            }
+          },
+          "post_kill_movement_delay_steps": []
+        },
+        "left-engagement": {
+          "successes": 6,
+          "episodes": 8,
+          "shots": 63,
+          "hits": 9,
+          "kills": 6,
+          "no_target_shots": 0,
+          "noop_steps": 1525,
+          "steps": 3542,
+          "blocked_windows": 83,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "1": 771,
+              "0": 2771
+            },
+            "strafe": {
+              "0": 3537,
+              "2": 5
+            },
+            "movement_mode": {
+              "0": 3542
+            },
+            "yaw": {
+              "4": 2130,
+              "2": 537,
+              "3": 285,
+              "1": 83,
+              "6": 258,
+              "5": 184,
+              "7": 61,
+              "8": 2,
+              "0": 2
+            },
+            "pitch": {
+              "4": 2666,
+              "5": 236,
+              "3": 476,
+              "2": 81,
+              "6": 83
+            },
+            "jump": {
+              "0": 3542
+            },
+            "fire": {
+              "0": 3448,
+              "1": 94
+            },
+            "reload": {
+              "0": 3542
+            }
+          },
+          "post_kill_movement_delay_steps": [
+            22,
+            18,
+            177,
+            14,
+            26,
+            30
+          ]
+        },
+        "right-engagement": {
+          "successes": 0,
+          "episodes": 8,
+          "shots": 229,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 0,
+          "noop_steps": 3996,
+          "steps": 9600,
+          "blocked_windows": 731,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "1": 2729,
+              "0": 6871
+            },
+            "strafe": {
+              "0": 9565,
+              "2": 35
+            },
+            "movement_mode": {
+              "0": 9600
+            },
+            "yaw": {
+              "1": 146,
+              "4": 5718,
+              "6": 950,
+              "5": 707,
+              "3": 1210,
+              "2": 763,
+              "7": 98,
+              "8": 2,
+              "0": 6
+            },
+            "pitch": {
+              "4": 7607,
+              "5": 655,
+              "3": 1171,
+              "2": 116,
+              "6": 51
+            },
+            "jump": {
+              "0": 9600
+            },
+            "fire": {
+              "0": 9229,
+              "1": 371
+            },
+            "reload": {
+              "0": 9600
+            }
+          },
+          "post_kill_movement_delay_steps": []
+        },
+        "angled-clear": {
+          "successes": 7,
+          "episodes": 8,
+          "shots": 20,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 20,
+          "noop_steps": 591,
+          "steps": 1872,
+          "blocked_windows": 306,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "1": 761,
+              "0": 1111
+            },
+            "strafe": {
+              "0": 1870,
+              "2": 2
+            },
+            "movement_mode": {
+              "0": 1872
+            },
+            "yaw": {
+              "4": 1189,
+              "2": 249,
+              "3": 202,
+              "1": 52,
+              "6": 52,
+              "5": 100,
+              "7": 24,
+              "0": 4
+            },
+            "pitch": {
+              "4": 1571,
+              "5": 72,
+              "3": 183,
+              "2": 33,
+              "6": 13
+            },
+            "jump": {
+              "0": 1872
+            },
+            "fire": {
+              "0": 1837,
+              "1": 35
+            },
+            "reload": {
+              "0": 1872
+            }
+          },
+          "post_kill_movement_delay_steps": []
+        },
+        "view-recovery": {
+          "successes": 1,
+          "episodes": 8,
+          "shots": 5,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 5,
+          "noop_steps": 7457,
+          "steps": 8837,
+          "blocked_windows": 0,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "1": 275,
+              "0": 8562
+            },
+            "strafe": {
+              "0": 8778,
+              "2": 59
+            },
+            "movement_mode": {
+              "0": 8837
+            },
+            "yaw": {
+              "2": 121,
+              "4": 7583,
+              "3": 456,
+              "7": 28,
+              "6": 105,
+              "5": 531,
+              "1": 13
+            },
+            "pitch": {
+              "4": 8720,
+              "5": 53,
+              "6": 2,
+              "3": 57,
+              "2": 5
+            },
+            "jump": {
+              "0": 8837
+            },
+            "fire": {
+              "0": 8831,
+              "1": 6
+            },
+            "reload": {
+              "0": 8837
+            }
+          },
+          "post_kill_movement_delay_steps": []
+        }
+      },
+      "shots": 669,
+      "hits": 15,
+      "kills": 12,
+      "no_target_shots": 84,
+      "noop_steps": 25435,
+      "steps": 43638,
+      "blocked_windows": 1905,
+      "killed_but_failed_episodes": 0,
+      "training": {
+        "updates": 512,
+        "ppo_updates": 0,
+        "fraction": 0.0,
+        "model_sha256": "c5d826fb105d6bf92b8f14e32e25a75fc84a96372e09dad45db2f8c57e883e9c",
+        "elapsed_seconds": 56.20627526566386,
+        "gpu": {
+          "available": true,
+          "errors": [],
+          "scope": "whole selected GPU, not per-process attribution",
+          "stages": {
+            "supervised_repair": {
+              "samples": 41,
+              "mean_utilization_percent": 29.365853658536587,
+              "peak_memory_mib": 2446.0,
+              "mean_power_w": 125.20780487804879
+            }
+          }
+        }
+      }
+    },
+    "reset-prefix": {
+      "successes": 34,
+      "episodes": 64,
+      "by_course": {
+        "route": {
+          "successes": 6,
+          "episodes": 8,
+          "shots": 47,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 47,
+          "noop_steps": 3653,
+          "steps": 4332,
+          "blocked_windows": 0,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "0": 3887,
+              "1": 445
+            },
+            "strafe": {
+              "0": 4266,
+              "2": 66
+            },
+            "movement_mode": {
+              "0": 4332
+            },
+            "yaw": {
+              "5": 84,
+              "4": 4100,
+              "3": 110,
+              "2": 28,
+              "6": 9,
+              "1": 1
+            },
+            "pitch": {
+              "4": 4306,
+              "5": 16,
+              "2": 2,
+              "3": 8
+            },
+            "jump": {
+              "0": 4332
+            },
+            "fire": {
+              "0": 4244,
+              "1": 88
+            },
+            "reload": {
+              "0": 4332
+            }
+          },
+          "post_kill_movement_delay_steps": []
+        },
+        "shooting": {
+          "successes": 1,
+          "episodes": 8,
+          "shots": 196,
+          "hits": 1,
+          "kills": 1,
+          "no_target_shots": 0,
+          "noop_steps": 4744,
+          "steps": 8717,
+          "blocked_windows": 157,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "0": 6965,
+              "1": 1752
+            },
+            "strafe": {
+              "0": 8605,
+              "2": 112
+            },
+            "movement_mode": {
+              "0": 8717
+            },
+            "yaw": {
+              "5": 356,
+              "4": 6290,
+              "3": 592,
+              "6": 750,
+              "2": 531,
+              "1": 111,
+              "7": 82,
+              "0": 2,
+              "8": 3
+            },
+            "pitch": {
+              "4": 7361,
+              "5": 494,
+              "3": 700,
+              "2": 103,
+              "6": 59
+            },
+            "jump": {
+              "0": 8717
+            },
+            "fire": {
+              "0": 8406,
+              "1": 311
+            },
+            "reload": {
+              "0": 8717
+            }
+          },
+          "post_kill_movement_delay_steps": [
+            218
+          ]
+        },
+        "close-engagement": {
+          "successes": 5,
+          "episodes": 8,
+          "shots": 74,
+          "hits": 5,
+          "kills": 5,
+          "no_target_shots": 0,
+          "noop_steps": 2387,
+          "steps": 4239,
+          "blocked_windows": 67,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "0": 3385,
+              "1": 854
+            },
+            "strafe": {
+              "0": 4215,
+              "2": 24
+            },
+            "movement_mode": {
+              "0": 4238,
+              "2": 1
+            },
+            "yaw": {
+              "4": 3124,
+              "2": 275,
+              "3": 260,
+              "5": 175,
+              "6": 294,
+              "1": 80,
+              "7": 27,
+              "0": 4
+            },
+            "pitch": {
+              "4": 3738,
+              "5": 182,
+              "3": 261,
+              "2": 39,
+              "6": 19
+            },
+            "jump": {
+              "0": 4238,
+              "1": 1
+            },
+            "fire": {
+              "1": 127,
+              "0": 4112
+            },
+            "reload": {
+              "0": 4238,
+              "1": 1
+            }
+          },
+          "post_kill_movement_delay_steps": [
+            40,
+            33,
+            79,
+            28,
+            14
+          ]
+        },
+        "close-clear": {
+          "successes": 8,
+          "episodes": 8,
+          "shots": 6,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 6,
+          "noop_steps": 121,
+          "steps": 593,
+          "blocked_windows": 0,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "0": 293,
+              "1": 300
+            },
+            "strafe": {
+              "0": 592,
+              "2": 1
+            },
+            "movement_mode": {
+              "2": 1,
+              "0": 592
+            },
+            "yaw": {
+              "4": 384,
+              "2": 83,
+              "3": 43,
+              "7": 7,
+              "6": 32,
+              "1": 27,
+              "5": 15,
+              "0": 2
+            },
+            "pitch": {
+              "2": 7,
+              "5": 40,
+              "4": 517,
+              "3": 26,
+              "6": 3
+            },
+            "jump": {
+              "1": 1,
+              "0": 592
+            },
+            "fire": {
+              "1": 8,
+              "0": 585
+            },
+            "reload": {
+              "1": 1,
+              "0": 592
+            }
+          },
+          "post_kill_movement_delay_steps": []
+        },
+        "left-engagement": {
+          "successes": 6,
+          "episodes": 8,
+          "shots": 69,
+          "hits": 6,
+          "kills": 6,
+          "no_target_shots": 0,
+          "noop_steps": 1608,
+          "steps": 3619,
+          "blocked_windows": 36,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "1": 821,
+              "0": 2798
+            },
+            "strafe": {
+              "0": 3597,
+              "2": 21,
+              "1": 1
+            },
+            "movement_mode": {
+              "0": 3618,
+              "1": 1
+            },
+            "yaw": {
+              "4": 2277,
+              "1": 86,
+              "2": 461,
+              "3": 255,
+              "6": 322,
+              "5": 187,
+              "7": 31
+            },
+            "pitch": {
+              "4": 2888,
+              "5": 226,
+              "3": 442,
+              "6": 21,
+              "2": 42
+            },
+            "jump": {
+              "0": 3618,
+              "1": 1
+            },
+            "fire": {
+              "0": 3514,
+              "1": 105
+            },
+            "reload": {
+              "0": 3618,
+              "1": 1
+            }
+          },
+          "post_kill_movement_delay_steps": [
+            15,
+            38,
+            30,
+            36,
+            64,
+            39
+          ]
+        },
+        "right-engagement": {
+          "successes": 0,
+          "episodes": 8,
+          "shots": 182,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 0,
+          "noop_steps": 3652,
+          "steps": 9600,
+          "blocked_windows": 522,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "0": 6658,
+              "1": 2942
+            },
+            "strafe": {
+              "0": 9517,
+              "2": 83
+            },
+            "movement_mode": {
+              "0": 9600
+            },
+            "yaw": {
+              "3": 786,
+              "4": 5752,
+              "6": 1009,
+              "5": 621,
+              "7": 194,
+              "2": 1013,
+              "1": 213,
+              "8": 8,
+              "0": 4
+            },
+            "pitch": {
+              "2": 133,
+              "4": 7190,
+              "5": 737,
+              "3": 1382,
+              "6": 158
+            },
+            "jump": {
+              "0": 9600
+            },
+            "fire": {
+              "1": 257,
+              "0": 9343
+            },
+            "reload": {
+              "0": 9600
+            }
+          },
+          "post_kill_movement_delay_steps": []
+        },
+        "angled-clear": {
+          "successes": 8,
+          "episodes": 8,
+          "shots": 6,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 6,
+          "noop_steps": 135,
+          "steps": 695,
+          "blocked_windows": 0,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "1": 310,
+              "0": 385
+            },
+            "strafe": {
+              "0": 695
+            },
+            "movement_mode": {
+              "0": 695
+            },
+            "yaw": {
+              "4": 413,
+              "1": 56,
+              "2": 148,
+              "3": 52,
+              "6": 12,
+              "7": 1,
+              "5": 11,
+              "0": 2
+            },
+            "pitch": {
+              "4": 560,
+              "5": 58,
+              "3": 60,
+              "2": 7,
+              "6": 10
+            },
+            "jump": {
+              "0": 695
+            },
+            "fire": {
+              "0": 687,
+              "1": 8
+            },
+            "reload": {
+              "0": 695
+            }
+          },
+          "post_kill_movement_delay_steps": []
+        },
+        "view-recovery": {
+          "successes": 0,
+          "episodes": 8,
+          "shots": 2,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 2,
+          "noop_steps": 8076,
+          "steps": 9600,
+          "blocked_windows": 0,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "1": 213,
+              "0": 9387
+            },
+            "strafe": {
+              "0": 9531,
+              "2": 69
+            },
+            "movement_mode": {
+              "0": 9600
+            },
+            "yaw": {
+              "2": 152,
+              "4": 8146,
+              "5": 535,
+              "3": 531,
+              "6": 167,
+              "7": 42,
+              "1": 27
+            },
+            "pitch": {
+              "4": 9318,
+              "5": 152,
+              "3": 100,
+              "2": 27,
+              "6": 3
+            },
+            "jump": {
+              "0": 9600
+            },
+            "fire": {
+              "0": 9598,
+              "1": 2
+            },
+            "reload": {
+              "0": 9600
+            }
+          },
+          "post_kill_movement_delay_steps": []
+        }
+      },
+      "shots": 582,
+      "hits": 12,
+      "kills": 12,
+      "no_target_shots": 61,
+      "noop_steps": 24376,
+      "steps": 41395,
+      "blocked_windows": 782,
+      "killed_but_failed_episodes": 0,
+      "training": {
+        "updates": 512,
+        "ppo_updates": 0,
+        "fraction": 0.25,
+        "model_sha256": "d31f77f6bc0d981d9bc858868504c357767c1e7085c800e9106c9a450c9c9ebc",
+        "elapsed_seconds": 43.456628400832415,
+        "gpu": {
+          "available": true,
+          "errors": [],
+          "scope": "whole selected GPU, not per-process attribution",
+          "stages": {
+            "supervised_repair": {
+              "samples": 30,
+              "mean_utilization_percent": 28.466666666666665,
+              "peak_memory_mib": 2556.0,
+              "mean_power_w": 132.131
+            }
+          }
+        }
+      }
+    },
+    "reset-prefix-ready-weapon": {
+      "successes": 40,
+      "episodes": 64,
+      "by_course": {
+        "route": {
+          "successes": 7,
+          "episodes": 8,
+          "shots": 37,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 37,
+          "noop_steps": 3049,
+          "steps": 3758,
+          "blocked_windows": 0,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "0": 3241,
+              "1": 517
+            },
+            "strafe": {
+              "0": 3701,
+              "2": 57
+            },
+            "movement_mode": {
+              "0": 3758
+            },
+            "yaw": {
+              "4": 3578,
+              "5": 36,
+              "6": 24,
+              "3": 94,
+              "2": 23,
+              "7": 1,
+              "1": 2
+            },
+            "pitch": {
+              "4": 3737,
+              "5": 14,
+              "2": 3,
+              "3": 4
+            },
+            "jump": {
+              "0": 3758
+            },
+            "fire": {
+              "0": 3684,
+              "1": 74
+            },
+            "reload": {
+              "0": 3758
+            }
+          },
+          "post_kill_movement_delay_steps": []
+        },
+        "shooting": {
+          "successes": 2,
+          "episodes": 8,
+          "shots": 150,
+          "hits": 7,
+          "kills": 4,
+          "no_target_shots": 0,
+          "noop_steps": 5288,
+          "steps": 8040,
+          "blocked_windows": 4,
+          "killed_but_failed_episodes": 2,
+          "head_counts": {
+            "forward": {
+              "0": 6917,
+              "1": 1123
+            },
+            "strafe": {
+              "0": 7939,
+              "2": 101
+            },
+            "movement_mode": {
+              "0": 8040
+            },
+            "yaw": {
+              "5": 329,
+              "6": 499,
+              "4": 6278,
+              "3": 403,
+              "2": 375,
+              "7": 66,
+              "1": 85,
+              "0": 2,
+              "8": 3
+            },
+            "pitch": {
+              "4": 7128,
+              "5": 311,
+              "3": 484,
+              "6": 42,
+              "2": 75
+            },
+            "jump": {
+              "0": 8040
+            },
+            "fire": {
+              "0": 7802,
+              "1": 238
+            },
+            "reload": {
+              "0": 8040
+            }
+          },
+          "post_kill_movement_delay_steps": [
+            238,
+            883,
+            209,
+            null
+          ]
+        },
+        "close-engagement": {
+          "successes": 7,
+          "episodes": 8,
+          "shots": 41,
+          "hits": 7,
+          "kills": 7,
+          "no_target_shots": 0,
+          "noop_steps": 544,
+          "steps": 1994,
+          "blocked_windows": 61,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "0": 1345,
+              "1": 649
+            },
+            "strafe": {
+              "0": 1977,
+              "2": 17
+            },
+            "movement_mode": {
+              "0": 1994
+            },
+            "yaw": {
+              "7": 38,
+              "6": 301,
+              "5": 135,
+              "4": 1042,
+              "3": 179,
+              "1": 77,
+              "0": 5,
+              "2": 217
+            },
+            "pitch": {
+              "6": 22,
+              "4": 1434,
+              "3": 299,
+              "5": 208,
+              "2": 31
+            },
+            "jump": {
+              "0": 1994
+            },
+            "fire": {
+              "1": 58,
+              "0": 1936
+            },
+            "reload": {
+              "0": 1994
+            }
+          },
+          "post_kill_movement_delay_steps": [
+            23,
+            39,
+            53,
+            25,
+            49,
+            19,
+            9
+          ]
+        },
+        "close-clear": {
+          "successes": 7,
+          "episodes": 8,
+          "shots": 3,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 3,
+          "noop_steps": 1245,
+          "steps": 1677,
+          "blocked_windows": 0,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "0": 1417,
+              "1": 260
+            },
+            "strafe": {
+              "0": 1676,
+              "2": 1
+            },
+            "movement_mode": {
+              "0": 1677
+            },
+            "yaw": {
+              "5": 22,
+              "2": 70,
+              "4": 1477,
+              "1": 37,
+              "3": 31,
+              "6": 32,
+              "7": 8
+            },
+            "pitch": {
+              "2": 12,
+              "4": 1554,
+              "3": 46,
+              "5": 55,
+              "6": 10
+            },
+            "jump": {
+              "0": 1677
+            },
+            "fire": {
+              "1": 5,
+              "0": 1672
+            },
+            "reload": {
+              "0": 1677
+            }
+          },
+          "post_kill_movement_delay_steps": []
+        },
+        "left-engagement": {
+          "successes": 8,
+          "episodes": 8,
+          "shots": 30,
+          "hits": 14,
+          "kills": 8,
+          "no_target_shots": 0,
+          "noop_steps": 1148,
+          "steps": 1990,
+          "blocked_windows": 0,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "1": 303,
+              "0": 1687
+            },
+            "strafe": {
+              "0": 1990
+            },
+            "movement_mode": {
+              "0": 1990
+            },
+            "yaw": {
+              "5": 49,
+              "2": 214,
+              "3": 169,
+              "1": 49,
+              "4": 1466,
+              "6": 42,
+              "7": 1
+            },
+            "pitch": {
+              "5": 75,
+              "4": 1774,
+              "3": 121,
+              "6": 8,
+              "2": 12
+            },
+            "jump": {
+              "0": 1990
+            },
+            "fire": {
+              "0": 1935,
+              "1": 55
+            },
+            "reload": {
+              "0": 1990
+            }
+          },
+          "post_kill_movement_delay_steps": [
+            21,
+            29,
+            63,
+            54,
+            23,
+            25,
+            22,
+            47
+          ]
+        },
+        "right-engagement": {
+          "successes": 1,
+          "episodes": 8,
+          "shots": 260,
+          "hits": 1,
+          "kills": 1,
+          "no_target_shots": 0,
+          "noop_steps": 2713,
+          "steps": 8900,
+          "blocked_windows": 887,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "0": 6163,
+              "1": 2737
+            },
+            "strafe": {
+              "0": 8801,
+              "2": 99
+            },
+            "movement_mode": {
+              "0": 8900
+            },
+            "yaw": {
+              "8": 10,
+              "6": 1258,
+              "7": 150,
+              "5": 692,
+              "4": 4750,
+              "3": 907,
+              "2": 874,
+              "1": 254,
+              "0": 5
+            },
+            "pitch": {
+              "5": 815,
+              "4": 6430,
+              "3": 1386,
+              "2": 173,
+              "6": 96
+            },
+            "jump": {
+              "0": 8900
+            },
+            "fire": {
+              "0": 8504,
+              "1": 396
+            },
+            "reload": {
+              "0": 8900
+            }
+          },
+          "post_kill_movement_delay_steps": [
+            86
+          ]
+        },
+        "angled-clear": {
+          "successes": 8,
+          "episodes": 8,
+          "shots": 2,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 2,
+          "noop_steps": 153,
+          "steps": 636,
+          "blocked_windows": 0,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "1": 294,
+              "0": 342
+            },
+            "strafe": {
+              "0": 635,
+              "2": 1
+            },
+            "movement_mode": {
+              "0": 636
+            },
+            "yaw": {
+              "4": 378,
+              "2": 97,
+              "1": 61,
+              "3": 62,
+              "0": 5,
+              "5": 12,
+              "6": 18,
+              "7": 3
+            },
+            "pitch": {
+              "5": 48,
+              "4": 505,
+              "3": 59,
+              "2": 17,
+              "6": 7
+            },
+            "jump": {
+              "0": 636
+            },
+            "fire": {
+              "0": 633,
+              "1": 3
+            },
+            "reload": {
+              "0": 636
+            }
+          },
+          "post_kill_movement_delay_steps": []
+        },
+        "view-recovery": {
+          "successes": 0,
+          "episodes": 8,
+          "shots": 24,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 24,
+          "noop_steps": 7910,
+          "steps": 9600,
+          "blocked_windows": 0,
+          "killed_but_failed_episodes": 0,
+          "head_counts": {
+            "forward": {
+              "1": 205,
+              "0": 9395
+            },
+            "strafe": {
+              "0": 9524,
+              "2": 76
+            },
+            "movement_mode": {
+              "0": 9600
+            },
+            "yaw": {
+              "2": 206,
+              "4": 8037,
+              "3": 423,
+              "5": 676,
+              "6": 198,
+              "7": 37,
+              "1": 23
+            },
+            "pitch": {
+              "4": 9253,
+              "5": 148,
+              "3": 169,
+              "6": 9,
+              "2": 21
+            },
+            "jump": {
+              "0": 9600
+            },
+            "fire": {
+              "0": 9566,
+              "1": 34
+            },
+            "reload": {
+              "0": 9600
+            }
+          },
+          "post_kill_movement_delay_steps": []
+        }
+      },
+      "shots": 547,
+      "hits": 29,
+      "kills": 20,
+      "no_target_shots": 66,
+      "noop_steps": 22050,
+      "steps": 36595,
+      "blocked_windows": 952,
+      "killed_but_failed_episodes": 2,
+      "train_diagnostics": {
+        "513": {
+          "success": true,
+          "shots": 2,
+          "hits": 1,
+          "kills": 1,
+          "steps": 83
+        },
+        "514": {
+          "success": true,
+          "shots": 2,
+          "hits": 1,
+          "kills": 1,
+          "steps": 79
+        },
+        "517": {
+          "success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "steps": 1200
+        },
+        "518": {
+          "success": false,
+          "shots": 8,
+          "hits": 0,
+          "kills": 0,
+          "steps": 1200
+        }
+      },
+      "model_sha256": "d31f77f6bc0d981d9bc858868504c357767c1e7085c800e9106c9a450c9c9ebc",
+      "additional_training_updates": 0
+    }
+  },
+  "verification": {
+    "status": "passed",
+    "checked_at": "2026-11-30T10:16:37.512013+00:00",
+    "reports_count": 36,
+    "dev_episodes": 192,
+    "train_episodes": 12
+  },
+  "additional_baseline_train_episodes": 4,
+  "metrics_notes": {
+    "blocked_windows": "Overlapping 40-step windows: movement >70%, max displacement <0.5m; not distinct stuck incidents.",
+    "post_kill_movement_delay_steps": "Delay until first displacement >=0.1m after last kill; null means absent.",
+    "evaluation": "Each condition reuses the same 64 dev cases. No statistical significance claimed. Train cases are diagnostics, not held-out success."
+  },
+  "decisions": [
+    "Retain the v4 ready-weapon reset fix locally.",
+    "Reset-prefix rehearsal remains opt-in; no model promoted.",
+    "No more candidates in this bounded repair batch.",
+    "No new human recordings requested: evidence does not yet prove insufficient data."
+  ],
+  "remaining": [
+    "Right engagement generalization is only 1/8.",
+    "View recovery remains 0/8.",
+    "Compared with the original 65k parent, route and close-clear are each 7/8 instead of 8/8.",
+    "There are still no-target shots and killed-but-failed episodes."
+  ],
+  "github_pushed": false,
+  "formal_deployment_changed": false,
+  "source_file_hashes": {
+    "src/valorant_lab/rehearsal_sampling.py": "0a1b5a96b13f7460771e44f8bcd1ac61496adcb00c947a7acf06695df3bf8472",
+    "src/valorant_lab/online_learning.py": "c6c7c4a68b70e29a757179d9edaf2fdd8058ac5525f399bdea08c92d60f52dd1",
+    "engine/overlay/Viewmodel.AgentLab.cs": "b4dca6fbbe1098fa3d44c31539580508399a0316514b18378e69ae4da45cf53f",
+    "engine/overlay/AgentBridge.cs": "d0d3dc6b42e6f1ef57af7520b53cdabd99555ad5b41cca0a123f5e32f8911b2c"
+  }
+}

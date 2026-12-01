@@ -1,0 +1,130 @@
+{
+  "schema": "valorant-correction-bc-progress-v1",
+  "worklog_id": "WL-20261201-15",
+  "experiment_id": "correction-bc-20261201-r1",
+  "server_observed_at": "2026-12-01T06:49:18.701828+00:00",
+  "clock_note": "Server is approximately65s ahead of client; timestamps retained without silently correcting them.",
+  "status": "training_completed_evaluation_running",
+  "baseline_sha256": "b29326b0db93ac8eda04de1bd31680bfe0bc37c235dd7165790f349dd6ab562e",
+  "plan_identity_sha256": "4e3e1b090d20e8942ffe812c6eb1a3122b204060234db073ced41398da555e5d",
+  "source_archive_sha256": "75a3728e8177a7211de7832b3e36180b748ab906877f965bedd6398ae077a317",
+  "source_base_sha": "7f337d8e9dbd18b1e01e6d5b224f555461d3ae38",
+  "pool_counts": {
+    "old_success": 51,
+    "corrections": 22
+  },
+  "expert_steps": {
+    "old_success": 4924,
+    "corrections": 3092
+  },
+  "recipe": {
+    "max_updates": 128,
+    "eval_every": 64,
+    "batch_size": 256,
+    "learning_rate": 5e-06,
+    "correction_fraction": 0.25,
+    "seed": 12042,
+    "cpu_threads": 4,
+    "device": "cuda"
+  },
+  "training_state": {
+    "status": "completed",
+    "attempts": 1,
+    "identity_sha256": "4e3e1b090d20e8942ffe812c6eb1a3122b204060234db073ced41398da555e5d",
+    "completed_updates": 128,
+    "started_at": "2026-12-01T06:05:09.768984+00:00",
+    "receipt": {
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 959.8511609565467
+    },
+    "finished_at": "2026-12-01T06:21:09.620726+00:00"
+  },
+  "ppo_updates": 0,
+  "checkpoints": [
+    {
+      "updates": 64,
+      "sha256": "20415f28ff16a2c5cf3349c4acea9fcee16f10bd00e0f97b2f3b77729fe37b03",
+      "metadata_sha256": "53afceadc019817ad977b6aa99e32752f78b7247ea93c9a4bf100851e6cfbc2d"
+    },
+    {
+      "updates": 128,
+      "sha256": "9ae4756eff6416b0cff3b4ce872042f584a42bd00de5ab0f03c308c173d46076",
+      "metadata_sha256": "42d26ae75af23ceae27eca0929e3328454e1f2aec4e8bcc2317cf2f1f368d29a"
+    }
+  ],
+  "original_pipeline_status": "failed",
+  "original_failure": {
+    "stage": "gpu_display_after_training",
+    "error": "Xorg failed to load nvidia module",
+    "cause": "Launcher omitted existing graphics wrapper PATH and LD_LIBRARY_PATH",
+    "comparison_before_recovery": {
+      "status": "planned",
+      "attempts": 0
+    },
+    "evidence_preserved": true
+  },
+  "evaluation_preflight_failure": {
+    "error": "environment.sh changed assertion",
+    "cause": "Two expected hashes copied from wrapped PTY contained65chars; actual files unchanged",
+    "evaluation_started": false,
+    "fix": "Generate graphics identity JSON on server and transfer exact file",
+    "v1_and_logs_preserved": true
+  },
+  "evaluation": {
+    "state": {
+      "status": "running",
+      "attempts": 1,
+      "started_at": "2026-12-01T06:46:37.669849+00:00",
+      "completed_stages": [
+        "baseline/dev-144/angled-clear",
+        "baseline/dev-144/close-clear",
+        "baseline/dev-144/close-engagement"
+      ],
+      "current_stage": "baseline/dev-144/left-engagement",
+      "engine_metadata": {
+        "revision": 2,
+        "render_device": "Tesla V100-SXM2-16GB",
+        "render_vendor": "NVIDIA",
+        "clock": "lockstep",
+        "visual_revision": "fixed-step-visuals-v4"
+      }
+    },
+    "started_at": "2026-12-01T06:46:23.072556+00:00",
+    "renderer_verified": true,
+    "renderer": "Tesla V100-SXM2-16GB",
+    "private_display": ":91",
+    "controller_sha256": "f1f03667b20e086b6af5d4f788ef2714ae289010467983624e9f6409077044fa",
+    "graphics_identity_sha256": "dea09eb0d8610f2dcf3b170123c18cc7ffa82a95be22ca8ae10bf1444714ae87",
+    "new_training_updates": 0,
+    "frozen_inputs_changed": false,
+    "episodes_planned": 192,
+    "models": 3,
+    "courses_per_model": 8,
+    "completed_course_stages": 3,
+    "final_test_used": false,
+    "baseline_replaced": false
+  },
+  "gpu": {
+    "training": {
+      "samples": 193,
+      "mean_utilization_percent": 0.5958549222797928,
+      "max_utilization_percent": 24,
+      "max_memory_mib": 1926
+    },
+    "evaluation_last_sample": "13 %, 2060 MiB",
+    "interpretation": "Training was not GPU saturated; evaluation sample is instantaneous, not a time average or proof of learning."
+  },
+  "absolute_deadline_utc": "2026-12-01T08:48:05.371036+00:00",
+  "model_improvement_verified": false,
+  "human_recordings_required": 0,
+  "old_goal_resumed": false,
+  "github_pushed": false,
+  "production_deployed": false,
+  "private_evidence": [
+    "runs/correction-bc-20261201-r1/review-20261201-1440/",
+    "runs/correction-bc-20261201-r1/progress-verification.json",
+    "runs/correction-bc-20261201-r1/evaluate_pending.py"
+  ],
+  "progress_receipt_sha256": "980ade770b75372e9e6096de134da9b22efacbf3db099c1e437bdc4bf0ef971f"
+}

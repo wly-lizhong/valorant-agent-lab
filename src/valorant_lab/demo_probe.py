@@ -9,7 +9,7 @@ import argparse
 from pathlib import Path
 import time
 import numpy as np
-from .bc_diagnostics import comparison_report, episode_fingerprint
+from .bc_diagnostics import comparison_report, episode_fingerprint, require_legacy_diagnostic_episodes
 from .dataset import load_episodes, write_json, sha256
 from .scenario import action_sizes, load_scenario, noop, require_contract
 
@@ -39,6 +39,7 @@ def behavior_metrics(target, probabilities, config):
 
 
 def inspect(model, dataset, episodes, config, batch_size):
+    require_legacy_diagnostic_episodes(episodes)
     import torch
     rows, offset = [], 0
     was_training = model.policy.training
@@ -79,6 +80,7 @@ def run(args):
     config = load_scenario(args.scenario)
     meta = require_contract(args.model, config)
     episodes = [e for e in load_episodes(args.data, config) if e[1]['split'] == 'train']
+    require_legacy_diagnostic_episodes(episodes)
     if not episodes:
         raise ValueError('Accepted training demonstrations are required')
     torch.set_num_threads(args.cpu_threads)

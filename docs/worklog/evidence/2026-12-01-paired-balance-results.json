@@ -1,0 +1,312 @@
+{
+  "experiment_id": "paired-balance-20261201",
+  "fingerprint": "16a133c694c1bd179e339dafeb387fb610e0d6144908b113034c159ebdc654f7",
+  "checked_at": "2026-11-30T19:20:44.352895+00:00",
+  "status": "passed",
+  "final_test_used": false,
+  "reports_count": 24,
+  "dev_episodes": 128,
+  "train_episodes": 8,
+  "pair_identity": {
+    "schema": "valorant-paired-replay-v1",
+    "manifest_sha256": "13c4c50a54cabf082435eca955ea00c36c445f579393efd7dc09674247513f41",
+    "npz_sha256": "baff2f34d96a2b20165bec8c6f37bc3542db0382229b51a290f498888fcc634e",
+    "samples": 70,
+    "dataset_fingerprint": "38a010573eccbcf968483056b9668d3db57f11739c6b092fcaa4ef6930adfc45"
+  },
+  "candidates": {
+    "uniform-continuation": {
+      "courses": {
+        "route": 8,
+        "shooting": 4,
+        "close-engagement": 6,
+        "close-clear": 8,
+        "left-engagement": 7,
+        "right-engagement": 2,
+        "angled-clear": 6,
+        "view-recovery": 1
+      },
+      "totals": {
+        "success": 42,
+        "shots": 400,
+        "hits": 19,
+        "kills": 19,
+        "steps": 32086,
+        "noop_steps": 11369,
+        "no_target_shots": 150,
+        "blocked_windows": 1237,
+        "killed_but_failed": 0
+      },
+      "recovery": [
+        {
+          "seed": 200144,
+          "goal": false,
+          "first_sustained_step": 319,
+          "final_pitch": -18.999922,
+          "goal_and_sustained_level_finish": false
+        },
+        {
+          "seed": 200145,
+          "goal": false,
+          "first_sustained_step": null,
+          "final_pitch": 34.250004,
+          "goal_and_sustained_level_finish": false
+        },
+        {
+          "seed": 200146,
+          "goal": false,
+          "first_sustained_step": 633,
+          "final_pitch": -20.999977,
+          "goal_and_sustained_level_finish": false
+        },
+        {
+          "seed": 200147,
+          "goal": false,
+          "first_sustained_step": null,
+          "final_pitch": 13.500027,
+          "goal_and_sustained_level_finish": false
+        },
+        {
+          "seed": 200148,
+          "goal": true,
+          "first_sustained_step": 202,
+          "final_pitch": 7.2500525,
+          "goal_and_sustained_level_finish": true
+        },
+        {
+          "seed": 200149,
+          "goal": false,
+          "first_sustained_step": 417,
+          "final_pitch": -41.00008,
+          "goal_and_sustained_level_finish": false
+        },
+        {
+          "seed": 200150,
+          "goal": false,
+          "first_sustained_step": 283,
+          "final_pitch": 7.999945,
+          "goal_and_sustained_level_finish": false
+        },
+        {
+          "seed": 200151,
+          "goal": false,
+          "first_sustained_step": 560,
+          "final_pitch": -17.249922,
+          "goal_and_sustained_level_finish": false
+        }
+      ],
+      "train": {
+        "513": [
+          {
+            "success": true,
+            "steps": 108,
+            "shots": 2,
+            "kills": 1,
+            "first_sustained_step": 20,
+            "final_pitch": 0.24999997,
+            "goal_and_sustained_level_finish": true
+          }
+        ],
+        "514": [
+          {
+            "success": true,
+            "steps": 105,
+            "shots": 1,
+            "kills": 1,
+            "first_sustained_step": 20,
+            "final_pitch": 2.0000002,
+            "goal_and_sustained_level_finish": true
+          }
+        ],
+        "517": [
+          {
+            "success": true,
+            "steps": 112,
+            "shots": 0,
+            "kills": 0,
+            "first_sustained_step": 43,
+            "final_pitch": 3.500008,
+            "goal_and_sustained_level_finish": true
+          }
+        ],
+        "518": [
+          {
+            "success": true,
+            "steps": 296,
+            "shots": 0,
+            "kills": 0,
+            "first_sustained_step": 175,
+            "final_pitch": 5.2500405,
+            "goal_and_sustained_level_finish": true
+          }
+        ]
+      },
+      "model_sha256": "d92db6b7bdb19fea2d5e7cc335e480cb42d97467ef9bddfc4ebf12468027a069",
+      "supervised_updates": 1024,
+      "ppo_updates": 0,
+      "train_seconds": 61.670226257294416,
+      "gpu": {
+        "available": true,
+        "errors": [],
+        "scope": "whole selected GPU, not per-process attribution",
+        "stages": {
+          "supervised_repair": {
+            "samples": 45,
+            "mean_utilization_percent": 48.28888888888889,
+            "peak_memory_mib": 2698.0,
+            "mean_power_w": 159.1448888888889
+          }
+        }
+      }
+    },
+    "pitch-balanced": {
+      "courses": {
+        "route": 8,
+        "shooting": 4,
+        "close-engagement": 6,
+        "close-clear": 8,
+        "left-engagement": 7,
+        "right-engagement": 2,
+        "angled-clear": 8,
+        "view-recovery": 2
+      },
+      "totals": {
+        "success": 45,
+        "shots": 329,
+        "hits": 19,
+        "kills": 19,
+        "steps": 28460,
+        "noop_steps": 11334,
+        "no_target_shots": 129,
+        "blocked_windows": 569,
+        "killed_but_failed": 0
+      },
+      "recovery": [
+        {
+          "seed": 200144,
+          "goal": false,
+          "first_sustained_step": null,
+          "final_pitch": 57.75,
+          "goal_and_sustained_level_finish": false
+        },
+        {
+          "seed": 200145,
+          "goal": true,
+          "first_sustained_step": 350,
+          "final_pitch": 6.0000663,
+          "goal_and_sustained_level_finish": true
+        },
+        {
+          "seed": 200146,
+          "goal": false,
+          "first_sustained_step": 472,
+          "final_pitch": -5.749954,
+          "goal_and_sustained_level_finish": false
+        },
+        {
+          "seed": 200147,
+          "goal": false,
+          "first_sustained_step": null,
+          "final_pitch": 10.2500305,
+          "goal_and_sustained_level_finish": false
+        },
+        {
+          "seed": 200148,
+          "goal": true,
+          "first_sustained_step": null,
+          "final_pitch": 10.000043,
+          "goal_and_sustained_level_finish": false
+        },
+        {
+          "seed": 200149,
+          "goal": false,
+          "first_sustained_step": 405,
+          "final_pitch": -16.249964,
+          "goal_and_sustained_level_finish": false
+        },
+        {
+          "seed": 200150,
+          "goal": false,
+          "first_sustained_step": 167,
+          "final_pitch": -25.500002,
+          "goal_and_sustained_level_finish": false
+        },
+        {
+          "seed": 200151,
+          "goal": false,
+          "first_sustained_step": null,
+          "final_pitch": 19.499994,
+          "goal_and_sustained_level_finish": false
+        }
+      ],
+      "train": {
+        "513": [
+          {
+            "success": true,
+            "steps": 108,
+            "shots": 2,
+            "kills": 1,
+            "first_sustained_step": 20,
+            "final_pitch": 0.24999997,
+            "goal_and_sustained_level_finish": true
+          }
+        ],
+        "514": [
+          {
+            "success": true,
+            "steps": 105,
+            "shots": 1,
+            "kills": 1,
+            "first_sustained_step": 20,
+            "final_pitch": 2.0000002,
+            "goal_and_sustained_level_finish": true
+          }
+        ],
+        "517": [
+          {
+            "success": true,
+            "steps": 174,
+            "shots": 2,
+            "kills": 0,
+            "first_sustained_step": 39,
+            "final_pitch": 0.75000805,
+            "goal_and_sustained_level_finish": true
+          }
+        ],
+        "518": [
+          {
+            "success": true,
+            "steps": 218,
+            "shots": 2,
+            "kills": 0,
+            "first_sustained_step": 162,
+            "final_pitch": 6.500055,
+            "goal_and_sustained_level_finish": true
+          }
+        ]
+      },
+      "model_sha256": "437c355b2d71113c23c1665ef2543afc31d30d748cd38655069d72942c027f5f",
+      "supervised_updates": 1024,
+      "ppo_updates": 0,
+      "train_seconds": 61.112225227057934,
+      "gpu": {
+        "available": true,
+        "errors": [],
+        "scope": "whole selected GPU, not per-process attribution",
+        "stages": {
+          "supervised_repair": {
+            "samples": 45,
+            "mean_utilization_percent": 52.733333333333334,
+            "peak_memory_mib": 2698.0,
+            "mean_power_w": 156.61044444444445
+          }
+        }
+      }
+    }
+  },
+  "decision": "No formal promotion. Compare old43 parent and both new candidates on fresh fixed dev seeds244..251; do not use final test. Sampling increases raw goal score but only1/8 joint recovery in each arm.",
+  "limitations": [
+    "Same64 development cases reused; cannot infer broad generalization from45/64.",
+    "Balance raw recovery2/8 includes a10.000043degree finish without sustained level; physical joint metric1/8."
+  ]
+}

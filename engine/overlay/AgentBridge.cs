@@ -12,7 +12,7 @@ namespace CaValAim.AgentLab;
 public partial class AgentBridge : Node
 {
     const string EngineIdentity = "ca-val-aim-v2.15.0-lab-v3";
-    const string VisualRevision = "fixed-step-visuals-v3";
+    const string VisualRevision = "fixed-step-visuals-v4";
     record Request(JsonElement Data, TaskCompletionSource<string> Completion);
     readonly GameSession session;
     readonly AgentConfig config;
@@ -244,10 +244,15 @@ public partial class AgentBridge : Node
                 view_yaw = session.View.ViewYaw, view_pitch = session.View.ViewPitch,
                 speed = session.Mover.Speed, accurate = session.Mover.Accurate,
                 ammo = session.Gun?.Ammo ?? 0, hp = session.Player.Hp, shield = session.Player.Shield,
+                reserve = session.Gun?.Reserve ?? 0,
+                reload_left = session.Gun?.ReloadLeft ?? 0, equip_left = session.Gun?.EquipLeft ?? 0,
+                velocity = new[] { session.Mover.Vel.X, session.Mover.VelY, session.Mover.Vel.Z },
+                grounded = session.Mover.Grounded, crouching = session.Mover.Crouching,
                 reloading = session.Gun?.Reloading ?? false,
                 shots = session.Mode.Shots, hits = session.Mode.Hits, kills = session.Mode.Kills,
                 moving_shots = TaskMode?.MovingShotCount ?? 0,
                 waypoint = TaskMode?.Waypoint ?? 0, enemies_spawned = TaskMode?.Spawned ?? 0,
+                enemy_states = TaskMode?.ReplayEnemyStates ?? Array.Empty<object>(),
                 reward_terms = new Dictionary<string, float>(rewards), action_applied = appliedAction.ToArray(),
                 clock = humanDirectory != null ? "native_fixed_step" : realtime ? "realtime" : "lockstep", wall_seconds = wall,
                 realtime_factor = wall > 0 ? session.Now / wall : 0,

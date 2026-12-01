@@ -1,0 +1,622 @@
+{
+  "schema": "valorant-publication-snapshot-v1",
+  "worklog_id": "WL-20261201-PUB01",
+  "source_snapshot_utc": "2026-12-01T08:11:40.487533+00:00",
+  "source_branch": "wly_sequence_policy_20261201",
+  "source_base_commit": "7f337d8e9dbd18b1e01e6d5b224f555461d3ae38",
+  "source_file_count": 115,
+  "source_unchanged_during_capture": true,
+  "source_files": [
+    {
+      "path": "README.md",
+      "sha256": "701f2ab1b6f03c5d59ca881c2a13e4d766393830b0c706863c5768f4a684987e",
+      "bytes": 15933
+    },
+    {
+      "path": "configs/combat-transfer-20261201.json",
+      "sha256": "668479debd97a77972fd6678119faf90655ffb1d69cffbaf8113f938bb17e6b2",
+      "bytes": 2975
+    },
+    {
+      "path": "configs/correction-finetune-v1.json",
+      "sha256": "53d587e3209ce5af40b404fdd5aad7dd260805c2ec1b452fada923b1f967afa0",
+      "bytes": 1331
+    },
+    {
+      "path": "configs/curricula/lotus_recovery_focus_v1.json",
+      "sha256": "9e1b5a8bfd9a7ccbbf5fb6bcb7911623a1c2b9f9f26a651b0851503b0b954925",
+      "bytes": 542
+    },
+    {
+      "path": "configs/curricula/lotus_recovery_reward_v1.json",
+      "sha256": "44bf520613fdc30180d9a13b982670c76fccae65f1087a54129600f187c244d3",
+      "bytes": 722
+    },
+    {
+      "path": "configs/generalization-check-20261201.json",
+      "sha256": "f865dc374ca2c8de4865658e488f6cbfd0009808733fa565c058f446c8987ad7",
+      "bytes": 1810
+    },
+    {
+      "path": "configs/idle-sampling-20261130.json",
+      "sha256": "b6c6124c1da089cd60afe346ccea3ea9eea8929d7eaeb3f62bbb7b2cb979844d",
+      "bytes": 2787
+    },
+    {
+      "path": "configs/paired-balance-20261201.json",
+      "sha256": "b8651db0d559e27c15bc96638b5f32c12b57dfc1ed447166199a317c603a9543",
+      "bytes": 2580
+    },
+    {
+      "path": "configs/paired-duration-20261201.json",
+      "sha256": "fbd863cac7d3779e7c3ef33b7472b067803aa1be966090e1cce9654cc66cb036",
+      "bytes": 3013
+    },
+    {
+      "path": "configs/paired-online-20261201.json",
+      "sha256": "b2b7c10305ff692112b0b402ba70d0c11cee92420edff32228cbdc8f05087b04",
+      "bytes": 2809
+    },
+    {
+      "path": "configs/paired-replay-20261201.json",
+      "sha256": "9a0dc7bd68b6a674d3c6cc0944e3383011d4359144e7d19895903bf974d03e2c",
+      "bytes": 2330
+    },
+    {
+      "path": "configs/pitch-history-repair-20261130.json",
+      "sha256": "3c213dcfa6e5512ac81890f712904bab5495111b25b9437710137fb378a6646d",
+      "bytes": 1965
+    },
+    {
+      "path": "configs/ppo-curriculum-coverage-20261130.json",
+      "sha256": "3815d063e9e7d57c11b51bf490ff05512c185578ba40d2d435b2ec155bb8a251",
+      "bytes": 1543
+    },
+    {
+      "path": "configs/ppo-followup-20261201.json",
+      "sha256": "3a352f931d2215b77eb697caa48f04064f3ecfd0bad3b26a4cc97f7f1378994e",
+      "bytes": 3094
+    },
+    {
+      "path": "configs/recovery-reward-20261201.json",
+      "sha256": "53985ee488ccce0eae9c45e99ffa751c3fed8ecf131af75d613408299eb08b7d",
+      "bytes": 2599
+    },
+    {
+      "path": "configs/rehearsal-reset-repair-20261130.json",
+      "sha256": "e59d735e5df4d52e99629bb5a59d90c56ce1c6a4021989b7cd4765964a14498f",
+      "bytes": 1286
+    },
+    {
+      "path": "configs/reset-history-ablation-20261130.json",
+      "sha256": "9ee0fb1c7c2295d8671ef5daf1fc7cf2b6764db53d3fe2026f884878ffe4696f",
+      "bytes": 1496
+    },
+    {
+      "path": "configs/resume-coverage-20261201.json",
+      "sha256": "2bdfc6f68ad521ccc9edaf7412e1e46739f8977737cd6c0e168d5400ef02cd62",
+      "bytes": 2667
+    },
+    {
+      "path": "configs/retention-repair-20261130.json",
+      "sha256": "e426d0a293000f1f7dc6e11125bd7dd81367eea7b3f9f0f34bf28a69b06394b8",
+      "bytes": 2462
+    },
+    {
+      "path": "configs/stability-check-20261201.json",
+      "sha256": "92d881a52a9def0293a8f9cb23d584fdc7b9f97c0e6948e127a928669474bb0a",
+      "bytes": 1688
+    },
+    {
+      "path": "configs/stationary-duration-20261130.json",
+      "sha256": "5780af11d887381c2b03f5c95dc6a86bcf00dae8854a026ef7c4dd1c9d17d04a",
+      "bytes": 2007
+    },
+    {
+      "path": "docs/bc-learning-repair.md",
+      "sha256": "017217d4f7e8896ed3a49eaab8976866254f1a5e7e6b95897c9a6eafe1e044f3",
+      "bytes": 9631
+    },
+    {
+      "path": "docs/failure-takeover.md",
+      "sha256": "6a3223d5c719b1f2b1754590dc1606cd86d685a98fd2e266633b4efc832ea35b",
+      "bytes": 13859
+    },
+    {
+      "path": "docs/takeover-batch-20261201.md",
+      "sha256": "31d86c32843536bfc84e7fba6ae7552bba1daba390f89a3846e358049c09f5b2",
+      "bytes": 5222
+    },
+    {
+      "path": "docs/takeover-operator-guide.md",
+      "sha256": "77e6b812d7e5224ef3f8584ce85ea24b01e0c9e2acb43875d45647f3259f728c",
+      "bytes": 2671
+    },
+    {
+      "path": "docs/windows-capture.md",
+      "sha256": "1f2ecb17df9b8569b736c01a8f93ee2d06d76924ab5c74c67f5eb272e2ddd060",
+      "bytes": 15387
+    },
+    {
+      "path": "docs/worklog/2026-11-30-to-2026-12-01-review.md",
+      "sha256": "5134c09cdb4baf7dc292446e1e23dc455e3b36ff9917740c86b08ec2c53b724d",
+      "bytes": 29131
+    },
+    {
+      "path": "docs/worklog/2026-11-30.md",
+      "sha256": "b33c333af63c0202ebb2dc9f3bf4fb34adc795e855b91bff7b63e2d3d680a490",
+      "bytes": 64388
+    },
+    {
+      "path": "docs/worklog/2026-12-01-handoff.md",
+      "sha256": "999b3ec18877372e14be0d757359c76febe9b7fa1a1d1df8a62578434d999f6f",
+      "bytes": 2751
+    },
+    {
+      "path": "docs/worklog/2026-12-01-status-before-consolidation.md",
+      "sha256": "c506874622accd7c3d94b7fab4295f47f266bd1a3e19e2583d0dfc8cfe8ad431",
+      "bytes": 9527
+    },
+    {
+      "path": "docs/worklog/2026-12-01.md",
+      "sha256": "e13deb4fad025587d90ae653db9432995597da9c3757f7ff7760ad36b8c3c574",
+      "bytes": 83799
+    },
+    {
+      "path": "docs/worklog/README.md",
+      "sha256": "7a776fcc47240b35a7f183a981d92d0db95a57150423dbaa0f288cbaedd27dd0",
+      "bytes": 11592
+    },
+    {
+      "path": "docs/worklog/STATUS.md",
+      "sha256": "b08544a94ba8b9a8d86b115d5e0b8af5168e79b76ab6d95b483f7cd6eb18d313",
+      "bytes": 9403
+    },
+    {
+      "path": "docs/worklog/evidence/2026-11-30-curriculum-coverage-results.json",
+      "sha256": "c30daacd6f2412521c94f96c015e96c73974a5df5cc9ad8253b94c0a4986c08e",
+      "bytes": 25994
+    },
+    {
+      "path": "docs/worklog/evidence/2026-11-30-cycle-check-1407.json",
+      "sha256": "bfafc0bf03151c93ec9449c02cf34b8bb710be9ef86a6fa965d561f1e8bbc285",
+      "bytes": 1260
+    },
+    {
+      "path": "docs/worklog/evidence/2026-11-30-duration-results.json",
+      "sha256": "86200d3442cb8114e26472f641ddb5224e6f96dc9730b4ac3270414dbd065e8c",
+      "bytes": 33713
+    },
+    {
+      "path": "docs/worklog/evidence/2026-11-30-failure-diagnosis.json",
+      "sha256": "8bd1ad8c8a4d0db16a907ecce92318bf3c2d868b05913762ce0def75a537070b",
+      "bytes": 2979
+    },
+    {
+      "path": "docs/worklog/evidence/2026-11-30-idle-sampling-diagnosis.json",
+      "sha256": "85619ca26f4d9dc11c75eff0a258d6145b5b34126114946411df9ab94ed1c049",
+      "bytes": 761
+    },
+    {
+      "path": "docs/worklog/evidence/2026-11-30-idle-sampling-results.json",
+      "sha256": "e7a3e3fe9c0a677610f4e6f166d02cd0383b6a05e58aed61d196c846fd61d9e9",
+      "bytes": 13864
+    },
+    {
+      "path": "docs/worklog/evidence/2026-11-30-pitch-diagnosis.json",
+      "sha256": "8e91bb675e2415b4ffd4b23b4c44494bf00f498604d2988c520bacba86754034",
+      "bytes": 602
+    },
+    {
+      "path": "docs/worklog/evidence/2026-11-30-pitch-history-results.json",
+      "sha256": "a94a314d62fb27e2b002e83b50c9f02fd35b8b57bade36b93af75c4eb5be9b83",
+      "bytes": 8914
+    },
+    {
+      "path": "docs/worklog/evidence/2026-11-30-reset-history-results.json",
+      "sha256": "a9b329d5fa0d88a728fc62d2549875803b191e5a279ec03a06b22750e77f7d0f",
+      "bytes": 3537
+    },
+    {
+      "path": "docs/worklog/evidence/2026-11-30-reset-observation-repair.json",
+      "sha256": "2399e081491942416378fa1ddddb5f49631f0eb00b1eeeffe41376949d7799e0",
+      "bytes": 36983
+    },
+    {
+      "path": "docs/worklog/evidence/2026-11-30-retention-results.json",
+      "sha256": "d3ebb47b6ae9922a671392ddfb284bf896895fd9ef5726abe46ac69c1cb5115e",
+      "bytes": 15810
+    },
+    {
+      "path": "docs/worklog/evidence/2026-11-30-stationary-duration-results.json",
+      "sha256": "f6d8247537aba373b1b5324b573458ede9946011ca4b316dc96fb55208912b45",
+      "bytes": 5574
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-combat-diagnosis.json",
+      "sha256": "ef5b38730ec506335770c7d939b4f3c4e00989ad905e70d399907d1eee39aa50",
+      "bytes": 6122
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-combat-transfer-results.json",
+      "sha256": "75e18fc9b39d70d3d38bdd7d557c644b8b8ba657392dd26d68dcdedf67d21bdf",
+      "bytes": 58623
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-correction-bc-progress.json",
+      "sha256": "7d1c614844f69f08599fb7e962537f2ebfa835db34d6bfd87b5192933b298823",
+      "bytes": 4850
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-correction-bc-results.json",
+      "sha256": "53e6581f2b286d6737b90a882363dab21dea60beb2b7d9048bcf735d0e5babe4",
+      "bytes": 19070
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-correction-bc-startup.json",
+      "sha256": "7c1dd95dd8aa2486cd81691e7327ae0341f0eff9345b2a313a9e8f5b6c174c2b",
+      "bytes": 4266
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-correction-bc-status-1506.json",
+      "sha256": "98e9fc4575e4e6a99528ae9825a2688b4e0a247e6bcb742baa4f1cf1bc03d80d",
+      "bytes": 2018
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-correction-upload-audit.json",
+      "sha256": "04abbd67ff646bf3f97bcabafead4e55e769b9a2ed06d90ab1c5ae873c1e25c3",
+      "bytes": 11388
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-fresh-dev-results.json",
+      "sha256": "026a8f3d789df730bc56d7a11519e9775f85c8f5732e36b6104724d61ba40e44",
+      "bytes": 22431
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-paired-balance-results.json",
+      "sha256": "e5ef4b3a831f20676b47a24d7b3447b4d63cf426c7c84eaf125eb8f700bac149",
+      "bytes": 9227
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-paired-duration-results.json",
+      "sha256": "205fa5f80c4cda14569daa4267c9d5fc83f112c36396f962a9f5bbb5a6b2192e",
+      "bytes": 34705
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-paired-observation-diagnosis.json",
+      "sha256": "80213ba98f72cce831a1160d75c46a718a97a1aa3c2a1dedad6f7ca66fd1272e",
+      "bytes": 9334
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-paired-online-results.json",
+      "sha256": "1a1d4bb54c033321f9b019e2fe91dddef17c833d76170f855d7071eb72df9cb9",
+      "bytes": 24401
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-paired-replay-results.json",
+      "sha256": "bceacd849a124d529d4fb2cd0753c88777805a17ce0e4784263f34cf5e619287",
+      "bytes": 9197
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-paired-underfit-diagnosis.json",
+      "sha256": "8057ded7f3c8907ddbaa607d045b7333ac16938d1c841f956fe04267ad14221e",
+      "bytes": 3119
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-ppo-followup-results.json",
+      "sha256": "6f372c47392f930665e38327610e8ddc5f08381524eecd13b5064476d0b756fb",
+      "bytes": 44154
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-recovery-reward-results.json",
+      "sha256": "59fef7f9dea8fbd3e6dc8720cf14157896ddc7318741446b95b1453151550593",
+      "bytes": 62082
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-resume-coverage-diagnosis.json",
+      "sha256": "fbcde187504c9f958dbce216384c0c5c232d94eb863e931713a5ee4d34957d68",
+      "bytes": 9035
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-resume-coverage-results.json",
+      "sha256": "3d99c29303a43a4628492ce79f99b5086404c78a97d4ad3ae0268333cdad7c54",
+      "bytes": 41933
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-review-summary.json",
+      "sha256": "3109a69d0a35c387b1cd4fe5a1ea9cde2e91e250f1f6fccd60e51efc269b2fab",
+      "bytes": 11359
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-stability-results.json",
+      "sha256": "1b88b79290bad84a9ec1241fc986a37686385c457c7bb7317f84c4462b8b307a",
+      "bytes": 14807
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-takeover-batch.json",
+      "sha256": "04ce71c728cf7c59e1edef0c4fcfca0895ed8c74d76fa5d4f5c7839c8d6b400d",
+      "bytes": 12339
+    },
+    {
+      "path": "docs/worklog/evidence/2026-12-01-takeover-engineering.json",
+      "sha256": "16c9b46cca302c28ae6e6553c79108d6027f795bd0f345359d86159f77f812ae",
+      "bytes": 9671
+    },
+    {
+      "path": "engine/overlay/AgentBridge.Human.cs",
+      "sha256": "dc44362e6f3c647bf687be006fa73bde1ed1d9a19119f7a2bae33b5b841cb285",
+      "bytes": 19569
+    },
+    {
+      "path": "engine/overlay/AgentBridge.Takeover.cs",
+      "sha256": "c40ce5afca1bac711307d24a3804f15484a6fd1873c0ccd7849a6016babacf54",
+      "bytes": 8334
+    },
+    {
+      "path": "engine/overlay/AgentBridge.cs",
+      "sha256": "39d796340ad799f5e81c1c74865dba1117180ffa63611990b0ef661560cadf1e",
+      "bytes": 13513
+    },
+    {
+      "path": "engine/overlay/HumanRouteGuide.cs",
+      "sha256": "8df57886ce4f96bdc7750e655c5e9b20aec50e2645d96b8a2cc6dd209c519506",
+      "bytes": 5488
+    },
+    {
+      "path": "engine/overlay/MovementCombatMode.cs",
+      "sha256": "3f89324762e369e081629e091ff56f2346c7993bb34c0a55e3883d8189b4b14e",
+      "bytes": 5539
+    },
+    {
+      "path": "engine/overlay/Viewmodel.AgentLab.cs",
+      "sha256": "b4dca6fbbe1098fa3d44c31539580508399a0316514b18378e69ae4da45cf53f",
+      "bytes": 1482
+    },
+    {
+      "path": "scripts/correction_finetune.py",
+      "sha256": "0f7345c322f7ddb20040963a7bf2ce621af87cc920a8416529d47f29473f3e05",
+      "bytes": 292
+    },
+    {
+      "path": "scripts/fetch_csgo_reference.py",
+      "sha256": "d1ff7c8b66d70138fc4c0cfe48d249a80e00d8ce524a758827c70d533c0e1f51",
+      "bytes": 4643
+    },
+    {
+      "path": "scripts/validate_native_capture.py",
+      "sha256": "56b4d5c0092c149a7516ed4e3f9298e2672933d0b24ff103d5eda46cadb0fb67",
+      "bytes": 5354
+    },
+    {
+      "path": "scripts/validate_takeover.py",
+      "sha256": "b8fa8cba8835e62aaf75c135af0b50cdd9491d75bf5f144ae27e67ec449503b8",
+      "bytes": 4527
+    },
+    {
+      "path": "src/valorant_lab/bc_checkpoint.py",
+      "sha256": "ee225b66c996fd414d74d2584d38bf08e72b1ad1e78b8528e5809a26a83dce66",
+      "bytes": 3657
+    },
+    {
+      "path": "src/valorant_lab/bc_data.py",
+      "sha256": "2c996ddad5da260363c46cddc41552310079f1e6f88407d981442681b517ae96",
+      "bytes": 9825
+    },
+    {
+      "path": "src/valorant_lab/bc_diagnostics.py",
+      "sha256": "3023cc3cc040335f73778c81493eb33fa69e0dc94469dceca8221738b704786a",
+      "bytes": 21482
+    },
+    {
+      "path": "src/valorant_lab/bc_objective.py",
+      "sha256": "cfd4c1b27212e3b8dc95fd290b21a331df4a910601fe87aef3925127bb8ffa97",
+      "bytes": 6319
+    },
+    {
+      "path": "src/valorant_lab/cli.py",
+      "sha256": "6a993a51c3b799028538ded33798174a9665be77924173452a996eddfd7dc7f6",
+      "bytes": 26336
+    },
+    {
+      "path": "src/valorant_lab/correction_finetune.py",
+      "sha256": "c0404a96c5f31b38b38aa6e87f1a073ddbb33d68dd2723663757522382d5120e",
+      "bytes": 50193
+    },
+    {
+      "path": "src/valorant_lab/corrections.py",
+      "sha256": "b723534a479e70dc41fde15b72199250db3406909f429b93e816771020c261ee",
+      "bytes": 6002
+    },
+    {
+      "path": "src/valorant_lab/dataset.py",
+      "sha256": "ce011cbfa0f44dca6cfc1107c81e82db6221536f2a68bb16460fb8990eabbbe1",
+      "bytes": 23874
+    },
+    {
+      "path": "src/valorant_lab/demo_probe.py",
+      "sha256": "ae3f8c26c1e7b0f0ae9705f4c96bec740f1ad897dca8e166114a21c4e91cac6c",
+      "bytes": 7239
+    },
+    {
+      "path": "src/valorant_lab/evaluation.py",
+      "sha256": "df6f9f16b7368e7c3f6d887566da4bfcf8d79db7dc23a79fc628a7a097e2223d",
+      "bytes": 13763
+    },
+    {
+      "path": "src/valorant_lab/evaluation_parallel.py",
+      "sha256": "58ba162c8b33930a1fdda3c5729f2829bf093acb34a721642ff35045af5c2481",
+      "bytes": 6220
+    },
+    {
+      "path": "src/valorant_lab/exchange.py",
+      "sha256": "a99a5d3b563e90094593434d91e0e8004b850da94714aeeb59f31263255206e8",
+      "bytes": 16904
+    },
+    {
+      "path": "src/valorant_lab/experiments.py",
+      "sha256": "601c2ef1def71a9e3703db52c2577421f9ca4359f4eaccf58f7d382ab641c02b",
+      "bytes": 38176
+    },
+    {
+      "path": "src/valorant_lab/native_capture.py",
+      "sha256": "e0d98d4c1057a3af71e51d899acd04f7174754ecf7e395c400bfb507e55a5f11",
+      "bytes": 17819
+    },
+    {
+      "path": "src/valorant_lab/online_learning.py",
+      "sha256": "e11ef078ddc4929e5497eaaeffd82b402e48f6edb1ddf5f5989ef4c90a91dc07",
+      "bytes": 12708
+    },
+    {
+      "path": "src/valorant_lab/paired_replay.py",
+      "sha256": "ae4d62bb22a500a7dbee5cee94fa7a64059db4b8aa10921011ac9c1e560154b7",
+      "bytes": 5873
+    },
+    {
+      "path": "src/valorant_lab/ppo_experiments.py",
+      "sha256": "d6925355efa17eef47394380bc4d6e8e787cd33632efeb34e37dc5394de92a1e",
+      "bytes": 20387
+    },
+    {
+      "path": "src/valorant_lab/recording.py",
+      "sha256": "7d455850f9f27caac2d56bc9f2bf5a3569d246ac74b01ac9e786eaa7b57b8ca9",
+      "bytes": 8742
+    },
+    {
+      "path": "src/valorant_lab/rehearsal_sampling.py",
+      "sha256": "f58ef58be94a754cff9039d7258692aac94d2c7b7482b53c590a4127322dd177",
+      "bytes": 7700
+    },
+    {
+      "path": "src/valorant_lab/retention.py",
+      "sha256": "45bea6291b80c009322966e75d63069fd1b3548038022353e43329b324f57236",
+      "bytes": 4221
+    },
+    {
+      "path": "src/valorant_lab/takeover.py",
+      "sha256": "e4beec737dc7a2dd0b25a26388f05ebad9064d74dbc86f1dae3c9ea2f05e61bc",
+      "bytes": 27695
+    },
+    {
+      "path": "src/valorant_lab/view_recovery.py",
+      "sha256": "c6fef8131538e4361c2f22b31de9274880930edd9b77d979667847813af40fb6",
+      "bytes": 5559
+    },
+    {
+      "path": "src/valorant_lab/windows_app.py",
+      "sha256": "06c63508b900f519f7bae727575cddd590d81589476823e0f883cb5c8ea67cc8",
+      "bytes": 15734
+    },
+    {
+      "path": "tests/test_correction_finetune.py",
+      "sha256": "7f2f6e384ef2f15f8b605c9f2618c3aeeeeaa96e122a69573ad9f38d9465c9ba",
+      "bytes": 32380
+    },
+    {
+      "path": "tests/test_evaluation_parallel.py",
+      "sha256": "b6b2fa11ce2c60e5e10d20f503efa1a53f0be26d8d35004ba656c81f092d754e",
+      "bytes": 5490
+    },
+    {
+      "path": "tests/test_event_rehearsal.py",
+      "sha256": "bc3d9f46f49733ca02e2540a9518de6bb4289c408a726a950fce0bb3310ac4b5",
+      "bytes": 4686
+    },
+    {
+      "path": "tests/test_exchange_native.py",
+      "sha256": "cdc14bae9d36cb79eb2be8fd549a6674df8f2c64bef454c37fa715235dd28df9",
+      "bytes": 15022
+    },
+    {
+      "path": "tests/test_history_padding.py",
+      "sha256": "d800c68bfab8c633edaec0c459fba9cf0ea866737504a3e4d56537871764460d",
+      "bytes": 1247
+    },
+    {
+      "path": "tests/test_idle_rehearsal.py",
+      "sha256": "d18313c49644c37ddb97340ca9b766ef2e8b3fba64a4a3c3b29323715b9df189",
+      "bytes": 4103
+    },
+    {
+      "path": "tests/test_native_takeover.py",
+      "sha256": "74550d73bc502d04b722f660c4e697c729e2d1cf11fbf1fdec7f7f7de365a09c",
+      "bytes": 11294
+    },
+    {
+      "path": "tests/test_paired_replay.py",
+      "sha256": "e92a2f522b8175f87073f3be830bc9202637dd025384eee666c20f95d23403a4",
+      "bytes": 6515
+    },
+    {
+      "path": "tests/test_ppo_experiments.py",
+      "sha256": "e5a6c6656e9cd418a80237fd70cc5dbcf2961169bf726ba140b8e969427c879c",
+      "bytes": 8071
+    },
+    {
+      "path": "tests/test_rehearsal_sampling.py",
+      "sha256": "fd99f40273f0e29aec176d1bdf69fdec7e619466cdddcddacd60930388d777e4",
+      "bytes": 1992
+    },
+    {
+      "path": "tests/test_reset_rehearsal.py",
+      "sha256": "eb01fb07939820d13c983c039a1c367539be87fc3b5aca8f54fa9741dee47534",
+      "bytes": 3778
+    },
+    {
+      "path": "tests/test_retention.py",
+      "sha256": "f7ff0fd57ab40634410b37207b3e09189252d1c2a5895e16d7a87951ed661661",
+      "bytes": 4066
+    },
+    {
+      "path": "tests/test_takeover_cases.py",
+      "sha256": "7b31c41e096de1937149a52986b2a20415acec47d4d8e6c2ffa7ad36976315ea",
+      "bytes": 19904
+    },
+    {
+      "path": "tests/test_takeover_dataset.py",
+      "sha256": "1716602b4330b782fd48f88aa33ffe8fa1f5986a92f0ed4e7d226c35afaf830f",
+      "bytes": 21151
+    },
+    {
+      "path": "tests/test_view_recovery.py",
+      "sha256": "62daec8866f602b98ad57efc16fb78a3eb01247b07a01193b7cf2aa847dad394",
+      "bytes": 3640
+    }
+  ],
+  "publication_scope": {
+    "windows-recorder": "implementation snapshot and reviewed documentation",
+    "main": "documentation only; retain existing source"
+  },
+  "new_sequence_policy_in_snapshot": false,
+  "new_training_run_started": false,
+  "cloud_deployment_changed": false,
+  "checks": {
+    "python_suite": {
+      "environment": "WSL Ubuntu / existing Python 3.12 training environment",
+      "command": "PYTHONPATH=src python -m pytest -q",
+      "passed": 572,
+      "skipped": 3,
+      "warnings": 3,
+      "duration_seconds": 104.87,
+      "exit_code": 0
+    },
+    "content_scan": "no configured credential/private-path/conflict patterns found in reviewed snapshot",
+    "git_diff_check": "passed",
+    "python_ast": {
+      "files": 42,
+      "passed": true
+    },
+    "new_csgo_fetch_cli_help": {
+      "exit_code": 0,
+      "network_download_executed": false
+    },
+    "markdown_local_links": {
+      "missing_targets": 0
+    }
+  },
+  "limitations": [
+    "Snapshot taken while another development chat was active; later edits excluded.",
+    "No fresh cloud training/evaluation or engine build in publication task.",
+    "Source weights are not included, loaded, converted, or evaluated by publication task."
+  ]
+}

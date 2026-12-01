@@ -34,8 +34,12 @@ def validate_manifest(m):
     train = m['training']
     required = {'steps','envs','rollout','batch_size','cpu_threads','seed','learning_rate',
                 'entropy_coef','target_kl','rehearsal_updates','rehearsal_batch_size','checkpoint_every'}
-    if set(train) != required:
+    if set(train) - {'rehearsal_reset_prefix_fraction'} != required:
         raise ValueError('Unexpected/missing training options; all candidates share the same budget')
+    reset_fraction = train.get('rehearsal_reset_prefix_fraction', 0.)
+    if (type(reset_fraction) not in (int, float) or not math.isfinite(reset_fraction)
+            or not 0 <= reset_fraction <= .5):
+        raise ValueError('Reset-prefix fraction must be finite and between 0 and 0.5')
     for k in required - {'learning_rate','entropy_coef','target_kl','seed'}:
         if type(train[k]) is not int or train[k] <= 0:
             raise ValueError('Training counts must be positive integers')

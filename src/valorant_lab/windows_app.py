@@ -24,7 +24,40 @@ ISSUES = {"window_lost_focus": "切换了窗口", "render_or_disk_too_slow": "�
           "sustained_render_lag": "画面处理连续或严重延迟，已保留具体耗时日志",
           "writer_queue_full": "硬盘保存跟不上", "capture_failed": "获取画面失败",
           "guide_failed": "路线引导窗口未能启动，请重新启动本关",
+          "takeover_not_reproduced": "接管位置或画面复现未通过，本题暂不可用",
+          "takeover_not_verified": "接管没有完成核验，本段不能用于学习",
+          "takeover_first_human_mismatch": "接管前后观察未对应，本段不能用于学习",
+          "takeover_validation_timeout": "接管核验超时，请保留日志",
+          "takeover_invalid_verdict": "接管校验回执异常，请保留日志",
+          "takeover_unrecoverable": "自动重放提前结束，本题暂不可用",
+          "takeover_replay_too_slow": "自动重放停顿过久，已保留记录；请关闭其他游戏窗口后再试",
           "user_aborted": "主动放弃", "window_closed": "关闭了游戏窗口"}
+
+CORRECTION_COURSES = {
+    "lotus-route-v1": "路线行走", "lotus-shooting-v1": "停稳射击",
+    "lotus-close-engagement-v1": "近距有敌", "lotus-close-clear-v1": "近距无人",
+    "lotus-capture-left-v1": "左侧接敌", "lotus-capture-right-v1": "右侧接敌",
+    "lotus-capture-clear-left-v1": "偏角无人", "lotus-recovery-v1": "视角恢复",
+}
+CORRECTION_REASONS = {
+    "blocked_movement": "脱离墙边或障碍后继续原任务",
+    "noop_stall": "观察当前局面，恢复操作并完成原任务",
+    "look_limit": "恢复视角，看清通道后继续原任务",
+    "late_combat": "处理可见敌人，停稳瞄准，击杀后继续前进",
+    "selected_failure": "纠正当前局面并完成原任务",
+}
+
+
+def correction_display(case):
+    course = CORRECTION_COURSES.get(case["scenario"]["id"], case["title"])
+    saved = case.get("status") == "demonstrated"
+    title = f"纠错 · {course} · {case['engine_seed']} · {'已保存' if saved else '待录'} · {case['id'][:6]}"
+    instruction = ("自动重放到出错附近，校验通过后暂停。松开按键和鼠标，按 Enter 接管；"
+                   + CORRECTION_REASONS.get(case.get("reason"), "纠正当前状态并继续原任务")
+                   + "。敌人倒下后立即停火，不额外补枪；走到绿色终点，成功后 Enter 确认保存。"
+                   if case.get("replay") == "action_prefix_v1"
+                   else case["note"] + " 旧题从回合起点重做，不是中途接管。")
+    return title, instruction
 
 
 def main():
@@ -44,7 +77,8 @@ def main():
     split = tk.StringVar(value="训练示范")
     split_box = ttk.Combobox(row, textvariable=split, values=["训练示范", "独立验证"], state="readonly", width=12)
     split_box.pack(side="left"); ttk.Label(row, text="验证集不用于学习；仅训练分区的纠错题可录制。").pack(side="left", padx=8)
-    ttk.Label(panel, text="本轮 01–08 自动固定编号和训练用途，每项保存一条即可。01–06 从中段开始，07–08 从 A Root 开始。\n先录 01、03 检查手感，再录其余项目；目标是绿色终点圈，不是整个 A Site。",
+    recording_hint = tk.StringVar()
+    ttk.Label(panel, textvariable=recording_hint,
               wraplength=710).pack(anchor="w", pady=4)
     controls = ttk.Frame(panel); controls.pack(fill="x", pady=12)
     status = tk.StringVar(value="准备就绪。先选关，再点击开始。")
@@ -63,24 +97,38 @@ def main():
     def refresh():
         previous = selected.get()
         items.clear()
-        for preset in PRESETS:
-            items.append((preset.title, ROOT / "configs" / (preset.scenario + ".json"),
-                          None, preset.instruction, preset))
-        for title, key, description in COURSES:
-            items.append((title, ROOT / "configs" / (key + ".json"), None, description, None))
+        cases = []
         for path in sorted((ROOT / "runs/corrections-v215").glob("*/case.json")):
             try:
                 c = load_case(path)
             except ValueError:
                 continue  # Older-engine tasks remain on disk; do not relabel them as current tasks.
+            if c.get("source_type") == "script_test":
+                continue
             if c.get("status") != "model_passed_once":
-                items.append(("纠错 · " + c["title"] + " · " + c["id"][:6], None, path,
-                              c["note"] + " 需要完整重做，不是直接从卡住的一帧开始。", None))
+                cases.append((path, c))
+        cases.sort(key=lambda x: (x[1].get("status") == "demonstrated",
+                                  x[1]["scenario"]["id"], x[1]["engine_seed"]))
+        for path, c in cases:
+            title, instruction = correction_display(c)
+            items.append((title, None, path, instruction, None))
+        for preset in PRESETS:
+            items.append((preset.title, ROOT / "configs" / (preset.scenario + ".json"),
+                          None, preset.instruction, preset))
+        for title, key, description in COURSES:
+            items.append((title, ROOT / "configs" / (key + ".json"), None, description, None))
         done = completed_presets(ROOT)
         pending = [str(i + 1).zfill(2) for i, p in enumerate(PRESETS) if p.title not in done]
-        batch_progress.set(f"本批本地已保存 {len(done)}/8 项；"
-                           + ("待录：" + "、".join(pending) if pending else "可核对操作规范后上传。")
-                           + "（已保存不等于已上传或人工审核通过）")
+        if cases:
+            saved = sum(c.get("status") == "demonstrated" for _, c in cases)
+            batch_progress.set(f"纠错题本地已保存 {saved}/{len(cases)} 道；每道录一条成功示范即可。"
+                               "（已保存不等于已上传或审核通过）")
+            recording_hint.set("优先选择“纠错 · … · 待录”。题目和训练用途已固定，不用重复录旧的 01–08。"
+                               "先等待自动重放，再按 Enter 接管；可逐题保存，全部完成后上传一次。")
+        else:
+            batch_progress.set(f"旧基础课程本地已保存 {len(done)}/8 项；"
+                               + ("待录：" + "、".join(pending) if pending else "已保存；不必重复录制。"))
+            recording_hint.set("还没有本地纠错题，请先点“下载云端纠错题”。普通课程从起点开始；纠错题从失败附近接管。")
         titles = [x[0] for x in items]
         picker["values"] = titles
         picker.current(titles.index(previous) if previous in titles else 0); describe()
@@ -92,6 +140,7 @@ def main():
             if preset:
                 seed.set(str(preset.seed)); split.set("训练示范")
             elif case:
+                seed.set(str(load_case(case)["engine_seed"]))
                 split.set("训练示范")
             seed_input.configure(state="disabled" if case or preset else "normal")
             split_box.configure(state="disabled" if case or preset else "readonly")
@@ -126,7 +175,7 @@ def main():
             m = json.loads((path / "episode.json").read_text(encoding="utf-8"))
             reasons = "、".join(ISSUES.get(x, "数据校验未通过") for x in m["quality_issues"])
             return "示范已保存，可上传供云端训练。" if m["accepted"] else "本次记录已保存供检查，未进入训练。" + reasons
-        work(capture, "正在打开本机游戏。请在游戏窗口按 Enter 开始；结束后会自动回到这里。")
+        work(capture, "正在打开本机游戏。纠错题会先自动重放，请等待中文接管提示；普通课程按 Enter 开始。")
 
     def download():
         chosen_repo = repo.get().strip()
@@ -152,7 +201,9 @@ def main():
         text.tag_configure("heading", font=("Microsoft YaHei", 14, "bold"), spacing1=12, spacing3=8)
         text.tag_configure("item", font=("Microsoft YaHei", 11, "bold"), spacing1=8)
         table_headers = None
-        for line in (ROOT / "docs/local-capture-20261130.md").read_text(encoding="utf-8").splitlines():
+        selected_case = items[picker.current()][2] if picker.current() >= 0 else None
+        guide = "takeover-operator-guide.md" if selected_case else "local-capture-20261130.md"
+        for line in (ROOT / "docs" / guide).read_text(encoding="utf-8").splitlines():
             line = line.replace("**", "").replace("`", "")
             if line.startswith("#"):
                 text.insert("end", line.lstrip("# ") + "\n", "heading")

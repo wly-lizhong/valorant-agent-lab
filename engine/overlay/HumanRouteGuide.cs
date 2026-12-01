@@ -80,7 +80,14 @@ public partial class HumanRouteGuide : Control
         Text(direction, 16, 429, Green, 16);
         Text(config.CompletionRule == "goal_and_targets" ? "蓝色中途点供参考，不必逐个踩中" : "旧版题目：须按顺序到达每个蓝点", 16, 456, Muted, 15);
         Text("WASD 移动 · 鼠标转向 · Esc 放弃", 16, 482, Muted, 14);
-        string message = state == "ready" ? "在游戏窗口按 Enter 开始" : state == "active" ? "正在录制，到达终点自动判定" : success ? "任务完成！在游戏按 Enter 保存" : "本次未完成；在游戏按 Esc 返回";
+        string message = state switch {
+            "ready" => "在游戏窗口按 Enter 开始",
+            "replaying" => "自动重放中，请勿操作",
+            "checking" => "世界已暂停，正在核对接管点",
+            "handoff" => "松开按键后，在游戏按 Enter 接管",
+            "active" => "正在录制，到达终点自动判定",
+            _ => success ? "任务完成！在游戏按 Enter 保存" : "本次未完成；在游戏按 Esc 返回"
+        };
         Text(message, 16, 519, success ? Green : Ink, 16);
     }
 }

@@ -6,11 +6,17 @@
 
 **开发交接：先看[当前状态](docs/worklog/STATUS.md)与[开发/实验工作记录](docs/worklog/README.md)。** 记录每次发现、改动原因、验证结果和下一步，并区分已推送代码、本地待同步修改与云端实验的最后观测。新增工作按[模板](docs/worklog/TEMPLATE.md)留记录；GitHub 只展示已推送的版本，不实时镜像本机或训练日志。
 
+**本地新增：** [真实失败状态接管与小步 BC](docs/failure-takeover.md)。Windows 按完整动作前缀重放、验真、暂停后真人接管；自动前缀只作为画面历史。[22 道真实失败纠错题](docs/takeover-batch-20261201.md)及真人纠正已通过[数据审核](docs/worklog/2026-12-01.md#wl-20261201-14)。用户后续授权的 **51 条旧示范＋22 条纠正、128 更新 BC** 已完成，用时约 16 分钟；三模型开发比较已完成：同组 64 局原模型 43、BC64 为 36、BC128 为 43；局部接敌改善伴随旧课程和继续移动退步，两个候选均未采用，见 [WL15 完整结果](docs/worklog/2026-12-01.md#wl-20261201-15)。本仓库快照包含上述实现和结果，保留原 65k 基线，未恢复旧长期训练目标。
+
 工作记录同时提供在 `main` 与 `windows-recorder`。两者源码版本不同；本轮文档同步不改变运行代码。当前 Windows 本机录制与新训练工具位于 `windows-recorder`，历史实验记录中的“已发布”需结合其明确列出的分支和提交阅读。
 
 **0.4 开发分支 `windows-recorder`：Windows 本机选关、原生窗口录制，Linux 云端训练。** 引擎与地图锁定 CA-VAL-AIM v2.15.0；网络只在交换纠错题和完成的示范时使用，不参与本机游戏控制。双击 `start_windows.cmd` 打开中文入口；两端通过 GitHub Release 附件交换数据，导入时校验与去重。详见 [Windows 本机采集指南](docs/windows-capture.md)。需要本机能运行游戏，尚不承诺所有低配电脑的帧率与鼠标手感。
 
 原浏览器示范台和云端实时试玩继续保留，见[云端指南](docs/cloud-workflow.md)与[中文选关实时试玩](docs/desktop-trial.md)。云端试玩不录制训练数据。下载 Windows 分支不会自动更新现有云端服务，也不会把旧 v2.11 示范/权重混入新训练。
+
+## 新主线与调研依据
+
+已选定“预训练空间视觉＋ConvLSTM＋连续示范＋时序BC”，首轮比较CS:GO和ImageNet初始化。参见[重建方案](docs/sequence-policy-rebuild.md)、[选型证据](docs/research/sequence-policy-decision-2026-12-01.md)和[实施提示词](docs/sequence-policy-implementation-prompt.md)。**这些是待验证的设计：本次快照只包含源模型下载准备脚本，尚无完整新策略或新训练成绩。**
 
 ## 第一阶段现在能做什么
 

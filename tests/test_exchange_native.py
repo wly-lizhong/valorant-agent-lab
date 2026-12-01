@@ -167,7 +167,7 @@ def test_native_conversion_preserves_alignment_and_is_idempotent(tmp_path,cfg):
     with np.load(directory/m['chunks'][0]['file']) as z: assert z['frames'].shape==(1,144,256,3)
 
 
-@pytest.mark.parametrize("revision", [None, "fixed-step-visuals-v3"])
+@pytest.mark.parametrize("revision", [None, "fixed-step-visuals-v3", "fixed-step-visuals-v4"])
 def test_native_conversion_preserves_visual_version_without_relabelling_old_data(tmp_path, cfg, revision):
     job, _ = native_job(tmp_path, cfg)
     path = job / "capture/native.json"

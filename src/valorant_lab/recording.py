@@ -16,11 +16,19 @@ def look_action(config, dx, dy, degrees_per_pixel):
 
 
 def record(args):
+    case = load_case(args.case) if args.case else None
+    if case and case.get("replay") == "action_prefix_v1":
+        # Native capture owns the pause/verdict/input release contract. Never silently
+        # fall back to a restart collector and label the autonomous prefix as expert.
+        from .native_capture import record_native
+        if args.episodes != 1:
+            raise ValueError("真实接管每次录制一题，请在本机窗口逐题确认保存。")
+        return record_native(scenario=args.scenario, output=args.output, split=args.split,
+                             seed=args.seed, case=args.case)
     try:
         import pygame
     except ImportError as exc:
         raise RuntimeError("Install the optional collector: pip install -e '.[collect]'") from exc
-    case = load_case(args.case) if args.case else None
     if case and args.split != "train":
         raise ValueError("Correction demonstrations are training data, never validation data")
     scenario = args.scenario

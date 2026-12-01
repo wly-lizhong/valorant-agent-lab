@@ -5,19 +5,27 @@ import math
 import numpy as np
 import torch
 
-from .dataset import read_demonstration_chunk
+from .dataset import read_demonstration_chunk, expert_sample_mask
 
 
 def train_action_counts(episodes, action_sizes, sample_indices=None):
-    """Do not inspect validation labels when fitting the supervised objective."""
+    """Count only TRAIN expert labels; optional indices are expert ordinals."""
     counts = [torch.zeros(int(size), dtype=torch.int64) for size in action_sizes]
     offset = 0
     indices = None if sample_indices is None else np.asarray(sample_indices)
+    total = sum(int(expert_sample_mask(m).sum()) for _, m in episodes if m["split"] == "train")
+    if indices is not None and (indices.ndim != 1 or indices.dtype.kind not in "iu" or not len(indices)
+            or indices[0] < 0 or indices[-1] >= total or np.any(indices[1:] <= indices[:-1])):
+        raise ValueError("Class statistics require sorted unique training expert indices")
     for path, meta in episodes:
         if meta["split"] != "train":
             continue
+        mask, raw_offset = expert_sample_mask(meta), 0
         for chunk in range(len(meta["chunks"])):
             _, actions = read_demonstration_chunk(path, meta, chunk)
+            raw_end = raw_offset + len(actions)
+            actions = actions[mask[raw_offset:raw_end]]
+            raw_offset = raw_end
             end = offset + len(actions)
             if indices is not None:
                 actions = actions[indices[(indices >= offset) & (indices < end)] - offset]

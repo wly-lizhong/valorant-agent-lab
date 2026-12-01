@@ -1,0 +1,46 @@
+{
+  "schema": "valorant-correction-finetune-v1",
+  "scenario": "configs/lotus_shooting.json",
+  "parent": {
+    "path": "runs/frozen-checkpoints/baseline-65536.zip",
+    "sha256": "b29326b0db93ac8eda04de1bd31680bfe0bc37c235dd7165790f349dd6ab562e"
+  },
+  "data": {
+    "old_success": "runs/demonstrations-v215",
+    "corrections": "runs/demonstrations-v215"
+  },
+  "training": {
+    "max_updates": 128,
+    "eval_every": 64,
+    "batch_size": 256,
+    "learning_rate": 0.000005,
+    "correction_fraction": 0.25,
+    "seed": 12042,
+    "cpu_threads": 4,
+    "device": "cuda"
+  },
+  "evaluation": {
+    "split": "dev",
+    "seed_groups": [144],
+    "episodes": 8,
+    "device": "cuda",
+    "cpu_threads": 4,
+    "workers": 4,
+    "scenarios": {
+      "route": "configs/lotus_route.json",
+      "shooting": "configs/lotus_shooting.json",
+      "close-engagement": "configs/lotus_close_engagement.json",
+      "close-clear": "configs/lotus_close_clear.json",
+      "left-engagement": "configs/lotus_capture_left.json",
+      "right-engagement": "configs/lotus_capture_right.json",
+      "angled-clear": "configs/lotus_capture_clear_left.json",
+      "view-recovery": "configs/lotus_recovery.json"
+    }
+  },
+  "limits": {
+    "train_seconds": 1800,
+    "evaluation_seconds": 600,
+    "comparison_seconds": 7200,
+    "attempts": 1
+  }
+}

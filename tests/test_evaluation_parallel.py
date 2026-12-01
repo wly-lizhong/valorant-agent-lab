@@ -21,7 +21,7 @@ def test_partitions_cover_each_episode_once_in_order(episodes,workers):
 @pytest.fixture
 def shards(tmp_path):
     config=load_scenario(ROOT/'configs/lotus_route.json')
-    args=SimpleNamespace(output=str(tmp_path/'eval'),queue=str(tmp_path/'queue'),
+    args=SimpleNamespace(output=str(tmp_path/'eval'),queue=None,
                          split='train',seed=0,episodes=2)
     pieces=[]
     for offset in range(2):
@@ -40,18 +40,40 @@ def shards(tmp_path):
     return args,config,pieces
 
 
-def test_merge_orders_seeds_and_serializes_duplicate_correction_writes(shards):
+def test_merge_orders_seeds_without_issuing_incomplete_correction_tasks(shards):
     args,config,pieces=shards
     report=merge_reports(args,list(reversed(pieces)),'model-hash',config,3.5)
     assert [r['engine_seed'] for r in report['episodes']]==[0,1]
     assert [r['episode_index'] for r in report['episodes']]==[0,1]
     assert report['evaluation_workers']==2 and report['success_rate']==0
     from pathlib import Path
-    cases=list(Path(args.queue).glob('*/case.json'))
-    assert len(cases)==1
-    case=json.loads(cases[0].read_text(encoding='utf-8'))
-    assert case['occurrences']==2 and case['reason']=='blocked_movement'
+    assert all('correction_case' not in record for record in report['episodes'])
     assert json.loads((Path(args.output)/'report.json').read_text(encoding='utf-8'))==report
+
+
+def test_parallel_queue_rejected_at_dispatch_and_merge_before_any_writes(shards):
+    from pathlib import Path
+    from valorant_lab.evaluation import evaluate
+    args,config,pieces=shards
+    args.queue=str(Path(args.output).parent/'queue')
+    args.workers=2; args.case=None; args.realtime=False
+    for call in (lambda: evaluate(args), lambda: evaluate_parallel(args),
+                 lambda: merge_reports(args,pieces,'model-hash',config,1.)):
+        with pytest.raises(ValueError,match='--workers 1'):
+            call()
+    assert not Path(args.queue).exists()
+    assert not (Path(args.output)/'report.json').exists()
+
+
+def test_history_padding_identity_is_preserved_and_cannot_mix(shards):
+    args,config,pieces=shards
+    args.queue=None
+    args.history_padding='repeat-first'
+    with pytest.raises(ValueError,match='identity'):
+        merge_reports(args,pieces,'model-hash',config,1.)
+    for _,_,report in pieces:report['history_padding']='repeat-first'
+    merged=merge_reports(args,pieces,'model-hash',config,1.)
+    assert merged['history_padding']=='repeat-first'
 
 
 @pytest.mark.parametrize('fault',['model','seed','missing','clock','selection','sampling_seed'])
@@ -67,7 +89,7 @@ def test_bad_shard_never_publishes_aggregate_or_corrections(shards,fault):
     with pytest.raises(ValueError):merge_reports(args,pieces,'model-hash',config,3.5)
     from pathlib import Path
     assert not (Path(args.output)/'report.json').exists()
-    assert not Path(args.queue).exists()
+    assert not (Path(args.output).parent/'queue').exists()
 
 
 @pytest.mark.parametrize('realtime,case,split,queue',[(True,None,'dev',None),

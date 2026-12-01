@@ -1,0 +1,910 @@
+{
+  "experiment_id": "paired-duration-20261201",
+  "fingerprint": "0c8f5e920d30d3b8323b6e85730b22c96ddddaf81bd7f25aa1ee966de40a7d58",
+  "checked_at": "2026-11-30T23:27:17.985418+00:00",
+  "status": "passed",
+  "final_test_used": false,
+  "dev_episodes": 192,
+  "train_episodes": 8,
+  "candidates": {
+    "camera-continuation": {
+      "checkpoints": {
+        "49152": {
+          "courses": {
+            "route": 5,
+            "shooting": 1,
+            "close-engagement": 5,
+            "close-clear": 8,
+            "left-engagement": 7,
+            "right-engagement": 1,
+            "angled-clear": 8,
+            "view-recovery": 5
+          },
+          "totals": {
+            "success": 40,
+            "shots": 254,
+            "hits": 19,
+            "kills": 15,
+            "steps": 36869,
+            "noop_steps": 14878,
+            "no_target_shots": 33,
+            "blocked_windows": 2234,
+            "killed_but_failed": 1
+          },
+          "recovery": [
+            {
+              "engine_seed": 200144,
+              "success": true,
+              "steps": 395,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 395,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": 220,
+                "first_sustained_step": 239,
+                "first_sustained_seconds": 11.950000000000001,
+                "near_level_steps": 176,
+                "longest_near_level_seconds": 8.8,
+                "sustained_near_level": true,
+                "final_pitch": 4.749993,
+                "final_near_level": true,
+                "min_abs_pitch": 4.4999924,
+                "max_abs_pitch": 60.249996,
+                "goal_and_sustained_level_finish": true
+              }
+            },
+            {
+              "engine_seed": 200145,
+              "success": false,
+              "steps": 1200,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 1200,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": 798,
+                "first_sustained_step": 817,
+                "first_sustained_seconds": 40.85,
+                "near_level_steps": 182,
+                "longest_near_level_seconds": 9.1,
+                "sustained_near_level": true,
+                "final_pitch": -51.49994,
+                "final_near_level": false,
+                "min_abs_pitch": 2.0000067,
+                "max_abs_pitch": 60.99995,
+                "goal_and_sustained_level_finish": false
+              }
+            },
+            {
+              "engine_seed": 200146,
+              "success": false,
+              "steps": 1200,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 1200,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": 212,
+                "first_sustained_step": 231,
+                "first_sustained_seconds": 11.55,
+                "near_level_steps": 43,
+                "longest_near_level_seconds": 2.15,
+                "sustained_near_level": true,
+                "final_pitch": -49.999893,
+                "final_near_level": false,
+                "min_abs_pitch": 1.0000194,
+                "max_abs_pitch": 61.24998,
+                "goal_and_sustained_level_finish": false
+              }
+            },
+            {
+              "engine_seed": 200147,
+              "success": true,
+              "steps": 976,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 976,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": 97,
+                "first_sustained_step": 116,
+                "first_sustained_seconds": 5.800000000000001,
+                "near_level_steps": 880,
+                "longest_near_level_seconds": 44.0,
+                "sustained_near_level": true,
+                "final_pitch": 3.5000224,
+                "final_near_level": true,
+                "min_abs_pitch": 3.000023,
+                "max_abs_pitch": 48.0,
+                "goal_and_sustained_level_finish": true
+              }
+            },
+            {
+              "engine_seed": 200148,
+              "success": true,
+              "steps": 232,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 232,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": 112,
+                "first_sustained_step": 131,
+                "first_sustained_seconds": 6.550000000000001,
+                "near_level_steps": 121,
+                "longest_near_level_seconds": 6.050000000000001,
+                "sustained_near_level": true,
+                "final_pitch": 3.0000315,
+                "final_near_level": true,
+                "min_abs_pitch": 2.7500317,
+                "max_abs_pitch": 60.0,
+                "goal_and_sustained_level_finish": true
+              }
+            },
+            {
+              "engine_seed": 200149,
+              "success": false,
+              "steps": 1200,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 1200,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": 434,
+                "first_sustained_step": 453,
+                "first_sustained_seconds": 22.650000000000002,
+                "near_level_steps": 95,
+                "longest_near_level_seconds": 3.0500000000000003,
+                "sustained_near_level": true,
+                "final_pitch": -28.000004,
+                "final_near_level": false,
+                "min_abs_pitch": 0.25001898,
+                "max_abs_pitch": 60.249996,
+                "goal_and_sustained_level_finish": false
+              }
+            },
+            {
+              "engine_seed": 200150,
+              "success": true,
+              "steps": 119,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 119,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": 31,
+                "first_sustained_step": 50,
+                "first_sustained_seconds": 2.5,
+                "near_level_steps": 89,
+                "longest_near_level_seconds": 4.45,
+                "sustained_near_level": true,
+                "final_pitch": 1.7500135,
+                "final_near_level": true,
+                "min_abs_pitch": 1.0000131,
+                "max_abs_pitch": 48.0,
+                "goal_and_sustained_level_finish": true
+              }
+            },
+            {
+              "engine_seed": 200151,
+              "success": true,
+              "steps": 978,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 978,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": 607,
+                "first_sustained_step": 626,
+                "first_sustained_seconds": 31.3,
+                "near_level_steps": 372,
+                "longest_near_level_seconds": 18.6,
+                "sustained_near_level": true,
+                "final_pitch": 2.249992,
+                "final_near_level": true,
+                "min_abs_pitch": 1.7499919,
+                "max_abs_pitch": 60.249996,
+                "goal_and_sustained_level_finish": true
+              }
+            }
+          ],
+          "train": {
+            "513": [
+              {
+                "success": true,
+                "steps": 89,
+                "shots": 1,
+                "hits": 1,
+                "kills": 1,
+                "noop_steps": 13,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 89,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": 1,
+                  "first_sustained_step": 20,
+                  "first_sustained_seconds": 1.0,
+                  "near_level_steps": 89,
+                  "longest_near_level_seconds": 4.45,
+                  "sustained_near_level": true,
+                  "final_pitch": -0.2500001,
+                  "final_near_level": true,
+                  "min_abs_pitch": 1.4901161e-08,
+                  "max_abs_pitch": 1.57,
+                  "goal_and_sustained_level_finish": true
+                }
+              }
+            ],
+            "514": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 11,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 156,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 1200,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": 1,
+                  "first_sustained_step": 20,
+                  "first_sustained_seconds": 1.0,
+                  "near_level_steps": 242,
+                  "longest_near_level_seconds": 12.100000000000001,
+                  "sustained_near_level": true,
+                  "final_pitch": -72.25012,
+                  "final_near_level": false,
+                  "min_abs_pitch": 7.4505806e-08,
+                  "max_abs_pitch": 74.25014,
+                  "goal_and_sustained_level_finish": false
+                }
+              }
+            ],
+            "517": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 5,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 1139,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 1200,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": 20,
+                  "first_sustained_step": 39,
+                  "first_sustained_seconds": 1.9500000000000002,
+                  "near_level_steps": 1181,
+                  "longest_near_level_seconds": 59.050000000000004,
+                  "sustained_near_level": true,
+                  "final_pitch": 0.25000808,
+                  "final_near_level": true,
+                  "min_abs_pitch": 8.061528e-06,
+                  "max_abs_pitch": 48.0,
+                  "goal_and_sustained_level_finish": false
+                }
+              }
+            ],
+            "518": [
+              {
+                "success": true,
+                "steps": 129,
+                "shots": 0,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 10,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 129,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": 22,
+                  "first_sustained_step": 41,
+                  "first_sustained_seconds": 2.0500000000000003,
+                  "near_level_steps": 108,
+                  "longest_near_level_seconds": 5.4,
+                  "sustained_near_level": true,
+                  "final_pitch": 4.000025,
+                  "final_near_level": true,
+                  "min_abs_pitch": 0.25002578,
+                  "max_abs_pitch": 60.0,
+                  "goal_and_sustained_level_finish": true
+                }
+              }
+            ]
+          }
+        },
+        "65536": {
+          "courses": {
+            "route": 7,
+            "shooting": 2,
+            "close-engagement": 5,
+            "close-clear": 8,
+            "left-engagement": 7,
+            "right-engagement": 2,
+            "angled-clear": 7,
+            "view-recovery": 5
+          },
+          "totals": {
+            "success": 43,
+            "shots": 346,
+            "hits": 16,
+            "kills": 16,
+            "steps": 31449,
+            "noop_steps": 8032,
+            "no_target_shots": 33,
+            "blocked_windows": 2307,
+            "killed_but_failed": 0
+          },
+          "recovery": [
+            {
+              "engine_seed": 200144,
+              "success": true,
+              "steps": 287,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 287,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": 169,
+                "first_sustained_step": 188,
+                "first_sustained_seconds": 9.4,
+                "near_level_steps": 119,
+                "longest_near_level_seconds": 5.95,
+                "sustained_near_level": true,
+                "final_pitch": 7.4999957,
+                "final_near_level": true,
+                "min_abs_pitch": 7.249995,
+                "max_abs_pitch": 60.249996,
+                "goal_and_sustained_level_finish": true
+              }
+            },
+            {
+              "engine_seed": 200145,
+              "success": false,
+              "steps": 1200,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 1200,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": null,
+                "first_sustained_step": null,
+                "first_sustained_seconds": null,
+                "near_level_steps": 0,
+                "longest_near_level_seconds": 0.0,
+                "sustained_near_level": false,
+                "final_pitch": 11.499895,
+                "final_near_level": false,
+                "min_abs_pitch": 11.249896,
+                "max_abs_pitch": 60.24988,
+                "goal_and_sustained_level_finish": false
+              }
+            },
+            {
+              "engine_seed": 200146,
+              "success": true,
+              "steps": 699,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 699,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": 383,
+                "first_sustained_step": 407,
+                "first_sustained_seconds": 20.35,
+                "near_level_steps": 315,
+                "longest_near_level_seconds": 15.600000000000001,
+                "sustained_near_level": true,
+                "final_pitch": 7.7500043,
+                "final_near_level": true,
+                "min_abs_pitch": 7.500004,
+                "max_abs_pitch": 60.999985,
+                "goal_and_sustained_level_finish": true
+              }
+            },
+            {
+              "engine_seed": 200147,
+              "success": false,
+              "steps": 1200,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 1200,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": 197,
+                "first_sustained_step": 229,
+                "first_sustained_seconds": 11.450000000000001,
+                "near_level_steps": 290,
+                "longest_near_level_seconds": 7.75,
+                "sustained_near_level": true,
+                "final_pitch": -86.74993,
+                "final_near_level": false,
+                "min_abs_pitch": 3.629923e-05,
+                "max_abs_pitch": 89.0,
+                "goal_and_sustained_level_finish": false
+              }
+            },
+            {
+              "engine_seed": 200148,
+              "success": true,
+              "steps": 188,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 188,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": 62,
+                "first_sustained_step": 81,
+                "first_sustained_seconds": 4.05,
+                "near_level_steps": 127,
+                "longest_near_level_seconds": 6.3500000000000005,
+                "sustained_near_level": true,
+                "final_pitch": 5.5000215,
+                "final_near_level": true,
+                "min_abs_pitch": 5.250021,
+                "max_abs_pitch": 60.0,
+                "goal_and_sustained_level_finish": true
+              }
+            },
+            {
+              "engine_seed": 200149,
+              "success": false,
+              "steps": 1200,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 1200,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": null,
+                "first_sustained_step": null,
+                "first_sustained_seconds": null,
+                "near_level_steps": 0,
+                "longest_near_level_seconds": 0.0,
+                "sustained_near_level": false,
+                "final_pitch": 57.749977,
+                "final_near_level": false,
+                "min_abs_pitch": 57.749977,
+                "max_abs_pitch": 61.99997,
+                "goal_and_sustained_level_finish": false
+              }
+            },
+            {
+              "engine_seed": 200150,
+              "success": true,
+              "steps": 128,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 128,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": 31,
+                "first_sustained_step": 50,
+                "first_sustained_seconds": 2.5,
+                "near_level_steps": 98,
+                "longest_near_level_seconds": 4.9,
+                "sustained_near_level": true,
+                "final_pitch": 5.5000134,
+                "final_near_level": true,
+                "min_abs_pitch": 4.750012,
+                "max_abs_pitch": 48.0,
+                "goal_and_sustained_level_finish": true
+              }
+            },
+            {
+              "engine_seed": 200151,
+              "success": true,
+              "steps": 401,
+              "camera_quality": {
+                "available": true,
+                "measured_steps": 401,
+                "missing_steps": 0,
+                "tolerance_degrees": 10.0,
+                "required_hold_steps": 20,
+                "first_near_level_step": 318,
+                "first_sustained_step": 337,
+                "first_sustained_seconds": 16.85,
+                "near_level_steps": 84,
+                "longest_near_level_seconds": 4.2,
+                "sustained_near_level": true,
+                "final_pitch": 5.250029,
+                "final_near_level": true,
+                "min_abs_pitch": 4.750028,
+                "max_abs_pitch": 60.249996,
+                "goal_and_sustained_level_finish": true
+              }
+            }
+          ],
+          "train": {
+            "513": [
+              {
+                "success": true,
+                "steps": 109,
+                "shots": 2,
+                "hits": 1,
+                "kills": 1,
+                "noop_steps": 36,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 109,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": 1,
+                  "first_sustained_step": 20,
+                  "first_sustained_seconds": 1.0,
+                  "near_level_steps": 109,
+                  "longest_near_level_seconds": 5.45,
+                  "sustained_near_level": true,
+                  "final_pitch": 0.9999999,
+                  "final_near_level": true,
+                  "min_abs_pitch": 1.4901161e-08,
+                  "max_abs_pitch": 2.88,
+                  "goal_and_sustained_level_finish": true
+                }
+              }
+            ],
+            "514": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 8,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 651,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 1200,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": 1,
+                  "first_sustained_step": 20,
+                  "first_sustained_seconds": 1.0,
+                  "near_level_steps": 639,
+                  "longest_near_level_seconds": 31.05,
+                  "sustained_near_level": true,
+                  "final_pitch": -12.749996,
+                  "final_near_level": false,
+                  "min_abs_pitch": 7.4505806e-08,
+                  "max_abs_pitch": 12.749996,
+                  "goal_and_sustained_level_finish": false
+                }
+              }
+            ],
+            "517": [
+              {
+                "success": true,
+                "steps": 153,
+                "shots": 1,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 33,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 153,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": 20,
+                  "first_sustained_step": 39,
+                  "first_sustained_seconds": 1.9500000000000002,
+                  "near_level_steps": 134,
+                  "longest_near_level_seconds": 6.7,
+                  "sustained_near_level": true,
+                  "final_pitch": -0.24999195,
+                  "final_near_level": true,
+                  "min_abs_pitch": 8.061528e-06,
+                  "max_abs_pitch": 48.0,
+                  "goal_and_sustained_level_finish": true
+                }
+              }
+            ],
+            "518": [
+              {
+                "success": true,
+                "steps": 146,
+                "shots": 0,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 11,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 146,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": 22,
+                  "first_sustained_step": 41,
+                  "first_sustained_seconds": 2.0500000000000003,
+                  "near_level_steps": 125,
+                  "longest_near_level_seconds": 6.25,
+                  "sustained_near_level": true,
+                  "final_pitch": 4.5000257,
+                  "final_near_level": true,
+                  "min_abs_pitch": 0.25002578,
+                  "max_abs_pitch": 60.0,
+                  "goal_and_sustained_level_finish": true
+                }
+              }
+            ]
+          },
+          "fresh_dev": {
+            "courses": {
+              "route": 8,
+              "shooting": 4,
+              "close-engagement": 6,
+              "close-clear": 8,
+              "left-engagement": 7,
+              "right-engagement": 3,
+              "angled-clear": 7,
+              "view-recovery": 3
+            },
+            "totals": {
+              "success": 46,
+              "shots": 316,
+              "hits": 20,
+              "kills": 20,
+              "steps": 27006,
+              "noop_steps": 7784,
+              "no_target_shots": 69,
+              "blocked_windows": 1302,
+              "killed_but_failed": 0
+            },
+            "recovery": [
+              {
+                "engine_seed": 200244,
+                "success": false,
+                "steps": 1200,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 1200,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": null,
+                  "first_sustained_step": null,
+                  "first_sustained_seconds": null,
+                  "near_level_steps": 0,
+                  "longest_near_level_seconds": 0.0,
+                  "sustained_near_level": false,
+                  "final_pitch": 16.250067,
+                  "final_near_level": false,
+                  "min_abs_pitch": 16.000065,
+                  "max_abs_pitch": 60.0,
+                  "goal_and_sustained_level_finish": false
+                }
+              },
+              {
+                "engine_seed": 200245,
+                "success": false,
+                "steps": 1200,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 1200,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": null,
+                  "first_sustained_step": null,
+                  "first_sustained_seconds": null,
+                  "near_level_steps": 0,
+                  "longest_near_level_seconds": 0.0,
+                  "sustained_near_level": false,
+                  "final_pitch": 20.750011,
+                  "final_near_level": false,
+                  "min_abs_pitch": 20.250008,
+                  "max_abs_pitch": 60.249996,
+                  "goal_and_sustained_level_finish": false
+                }
+              },
+              {
+                "engine_seed": 200246,
+                "success": false,
+                "steps": 1200,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 1200,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": null,
+                  "first_sustained_step": null,
+                  "first_sustained_seconds": null,
+                  "near_level_steps": 0,
+                  "longest_near_level_seconds": 0.0,
+                  "sustained_near_level": false,
+                  "final_pitch": 57.249985,
+                  "final_near_level": false,
+                  "min_abs_pitch": 56.000004,
+                  "max_abs_pitch": 60.0,
+                  "goal_and_sustained_level_finish": false
+                }
+              },
+              {
+                "engine_seed": 200247,
+                "success": true,
+                "steps": 213,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 213,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": 191,
+                  "first_sustained_step": 212,
+                  "first_sustained_seconds": 10.600000000000001,
+                  "near_level_steps": 22,
+                  "longest_near_level_seconds": 1.05,
+                  "sustained_near_level": true,
+                  "final_pitch": 9.750042,
+                  "final_near_level": true,
+                  "min_abs_pitch": 9.500043,
+                  "max_abs_pitch": 48.0,
+                  "goal_and_sustained_level_finish": true
+                }
+              },
+              {
+                "engine_seed": 200248,
+                "success": true,
+                "steps": 147,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 147,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": 51,
+                  "first_sustained_step": 70,
+                  "first_sustained_seconds": 3.5,
+                  "near_level_steps": 97,
+                  "longest_near_level_seconds": 4.8500000000000005,
+                  "sustained_near_level": true,
+                  "final_pitch": 0.75002253,
+                  "final_near_level": true,
+                  "min_abs_pitch": 0.5000226,
+                  "max_abs_pitch": 60.0,
+                  "goal_and_sustained_level_finish": true
+                }
+              },
+              {
+                "engine_seed": 200249,
+                "success": false,
+                "steps": 1200,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 1200,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": 313,
+                  "first_sustained_step": 332,
+                  "first_sustained_seconds": 16.6,
+                  "near_level_steps": 448,
+                  "longest_near_level_seconds": 12.100000000000001,
+                  "sustained_near_level": true,
+                  "final_pitch": -11.249944,
+                  "final_near_level": false,
+                  "min_abs_pitch": 6.571412e-06,
+                  "max_abs_pitch": 60.249996,
+                  "goal_and_sustained_level_finish": false
+                }
+              },
+              {
+                "engine_seed": 200250,
+                "success": true,
+                "steps": 139,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 139,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": null,
+                  "first_sustained_step": null,
+                  "first_sustained_seconds": null,
+                  "near_level_steps": 0,
+                  "longest_near_level_seconds": 0.0,
+                  "sustained_near_level": false,
+                  "final_pitch": 24.25001,
+                  "final_near_level": false,
+                  "min_abs_pitch": 24.000008,
+                  "max_abs_pitch": 48.999996,
+                  "goal_and_sustained_level_finish": false
+                }
+              },
+              {
+                "engine_seed": 200251,
+                "success": false,
+                "steps": 1200,
+                "camera_quality": {
+                  "available": true,
+                  "measured_steps": 1200,
+                  "missing_steps": 0,
+                  "tolerance_degrees": 10.0,
+                  "required_hold_steps": 20,
+                  "first_near_level_step": 332,
+                  "first_sustained_step": 351,
+                  "first_sustained_seconds": 17.55,
+                  "near_level_steps": 51,
+                  "longest_near_level_seconds": 2.5500000000000003,
+                  "sustained_near_level": true,
+                  "final_pitch": -36.750034,
+                  "final_near_level": false,
+                  "min_abs_pitch": 0.2500104,
+                  "max_abs_pitch": 60.0,
+                  "goal_and_sustained_level_finish": false
+                }
+              }
+            ]
+          }
+        }
+      },
+      "training": {
+        "candidate": {
+          "id": "camera-continuation",
+          "recovery_reward": {
+            "progress_scale": 1.0,
+            "off_level_cost": 0.02
+          }
+        },
+        "steps": 65536,
+        "rehearsal_updates": 512,
+        "new_steps": 32768,
+        "parent_steps": 32768,
+        "elapsed_seconds": 1048.5180639326572,
+        "model_sha256": "b29326b0db93ac8eda04de1bd31680bfe0bc37c235dd7165790f349dd6ab562e",
+        "training_reward": {
+          "progress_scale": 1.0,
+          "off_level_cost": 0.02
+        }
+      },
+      "continuation": {
+        "parent_steps": 32768,
+        "rehearsal_updates": 256,
+        "optimizer_states": 28,
+        "new_environment_seed": 19042,
+        "parent_sha256": "1ff2ed7d3b3fb268ab61e2cd04aa7892fba105dd277501d23eae4ef4b52416ac"
+      },
+      "camera_training": {
+        "episodes": 16,
+        "summed_progress": 16.0,
+        "summed_off_level": -113.32429110099925
+      }
+    }
+  },
+  "gpu_training": {
+    "samples": 969,
+    "mean_utilization_percent": 95.17234262125903,
+    "peak_memory_mib": 6386.0,
+    "mean_power_w": 161.825479876161
+  },
+  "reports_count": 32,
+  "models_count": 9,
+  "decision": "Keep65k as development candidate, no promotion. Freshdev46 improves41 but olddev43 vs44 and train514 lost; diagnose train514 action/observation retention before further changes."
+}

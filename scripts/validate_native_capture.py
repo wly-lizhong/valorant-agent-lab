@@ -49,7 +49,7 @@ def check(name, steps, *, guide=True):
                        check=True, timeout=max(90, steps * .15))
     manifest = json.loads((job / "capture/native.json").read_text(encoding="utf-8"))
     assert manifest["source"] == "script_test" and not manifest["accepted"], job
-    assert manifest.get("visual_revision") == "fixed-step-visuals-v3", job
+    assert manifest.get("visual_revision") == "fixed-step-visuals-v4", job
     log_text = (job / "engine.log").read_text(encoding="utf-8-sig")
     if guide:
         assert "[native-guide] separate_viewport=true" in log_text, job

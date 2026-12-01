@@ -1,0 +1,39 @@
+{
+  "schema": "valorant-reset-history-ablation-v1",
+  "experiment_id": "reset-history-20261130",
+  "scenario": "configs/lotus_shooting.json",
+  "model_sha256": "dd75c536a0a737d97b503b5224e7dacde249b60e16c44d08815480e1cfd64014",
+  "model_relative": "pitch-repair-20261130/comparison/pitch-stationary/train/latest.zip",
+  "history_padding": "repeat-first",
+  "training_updates": 0,
+  "evaluation": {
+    "split": "dev",
+    "seed": 144,
+    "episodes": 8,
+    "scenarios": {
+      "route": "configs/lotus_route.json",
+      "shooting": "configs/lotus_shooting.json",
+      "close-engagement": "configs/lotus_close_engagement.json",
+      "close-clear": "configs/lotus_close_clear.json",
+      "left-engagement": "configs/lotus_capture_left.json",
+      "right-engagement": "configs/lotus_capture_right.json",
+      "angled-clear": "configs/lotus_capture_clear_left.json",
+      "view-recovery": "configs/lotus_recovery.json"
+    }
+  },
+  "train_diagnostic_seeds": [
+    513,
+    514,
+    517,
+    518
+  ],
+  "deadline_utc": "2026-11-30T12:45:00Z",
+  "overall_deadline_utc": "2026-12-01T02:00:00Z",
+  "limits": {
+    "evaluate_seconds": 360,
+    "max_attempts": 2,
+    "max_conditions": 1
+  },
+  "baseline": "pitch-repair-20261130/pitch-stationary; verified 39/64 using zero history, reuse without rerun",
+  "reason": "Recorded-vs-live weapon pixels flip initial pitch; same stationary-trained policy predicts downward with repeated live first frame. Only input padding changes; no hidden state."
+}

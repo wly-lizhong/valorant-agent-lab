@@ -1,4 +1,4 @@
-"""Training-bank failures become restartable tasks, never held-out training labels."""
+"""Training-bank failures: verified takeover tasks plus explicit legacy restarts."""
 from __future__ import annotations
 import json
 from pathlib import Path
@@ -35,10 +35,18 @@ def classify_failure(trace: list[dict]) -> str:
     return "route_incomplete"
 
 
-def enqueue_failure(queue, config, engine_seed, trace, image, *, split, model_hash):
+def enqueue_failure(queue, config, engine_seed, trace, image, *, split, model_hash,
+                    initial_state=None, frames=None, takeover_step=None, source_type="model_rollout"):
     if split != "train":
         raise ValueError("Only training-bank rollouts may create correction tasks; keep dev/validation/test held out")
     validate_seed_split(split, engine_seed)
+    if initial_state is not None or frames is not None:
+        from .takeover import create_takeover_case
+        if initial_state is None or frames is None:
+            raise ValueError("Takeover generation requires both initial state and real historical frames")
+        return create_takeover_case(queue, config, engine_seed, trace, frames,
+                                    initial_state=initial_state, split=split, model_hash=model_hash,
+                                    takeover_step=takeover_step, source_type=source_type)
     if not trace:
         raise ValueError("Correction tasks require a failed trajectory")
     if trace[-1].get("is_success"):
@@ -73,6 +81,9 @@ def enqueue_failure(queue, config, engine_seed, trace, image, *, split, model_ha
 def load_case(path, *, allow_legacy_readonly=False):
     path = Path(path)
     case = json.loads(path.read_text(encoding="utf-8"))
+    if case.get("schema") == "valorant-correction-v3":
+        from .takeover import load_takeover_case
+        return load_takeover_case(path)
     current = (case.get("schema") == SCHEMA and case.get("split") == "train"
                and case.get("origin_split") == "train" and case.get("purpose") == "training_correction")
     legacy = (allow_legacy_readonly and case.get("schema") == "valorant-correction-v1"
@@ -83,6 +94,8 @@ def load_case(path, *, allow_legacy_readonly=False):
     validate_scenario(case["scenario"])
     if case.get("engine_contract") != contract(case["scenario"]):
         raise ValueError("Correction task engine version changed; regenerate it with the current environment")
+    if case.get("replay") != "restart_from_seed":
+        raise ValueError("Legacy correction tasks only support restart_from_seed, never state takeover")
     return case
 
 

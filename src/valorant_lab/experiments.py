@@ -384,6 +384,7 @@ def validate_stage(stage, manifest):
 
 def summarize_gameplay(path):
     from .scenario import noop
+    from .view_recovery import CameraQuality, measured_pitch
     path = Path(path)
     report = read_json(path)
     no_action = noop(report.get('scenario', {})).tolist()
@@ -391,6 +392,8 @@ def summarize_gameplay(path):
     total, stuck, look_limit, longest = 0, 0, 0, 0
     episodes = []
     for index, record in enumerate(report["episodes"]):
+        config = report.get('scenario', {})
+        camera = CameraQuality(step_seconds=config.get('action_repeat', 3) / config.get('physics_hz', 60))
         directory = contained(path.parent, record.get("artifact_directory", f"episode-{index:04d}"))
         tail, last_action, streak, count, blocked = deque(maxlen=40), None, 0, 0, 0
         noops, kill_step, kill_position, after_kill_move_step = 0, None, None, None
@@ -415,7 +418,9 @@ def summarize_gameplay(path):
                 elif kill_step is not None and after_kill_move_step is None and math.dist(info['position'], kill_position) >= .1:
                     after_kill_move_step = count
                 previous_kills = kills
-                look_limit += int(abs(info.get("pitch", 0)) > 70)
+                camera.add(info)
+                pitch = measured_pitch(info)
+                look_limit += int(pitch is not None and abs(pitch) > 70)
                 tail.append((info["position"], bool(action[0] or action[1])))
                 if len(tail) == 40 and sum(moving for _, moving in tail) > 28:
                     origin = tail[0][0]
@@ -430,6 +435,7 @@ def summarize_gameplay(path):
                          "shots": final["shots"], "hits": final["hits"], "kills": final["kills"],
                          "steps": count, "blocked_windows": blocked, "termination_reason": record.get("termination_reason"),
                          "noop_steps": noops, "last_kill_step": kill_step,
+                         "camera_quality": camera.summary(goal_success=record['success']),
                          "movement_after_last_kill_steps": after_kill_move_step - kill_step if after_kill_move_step is not None else None,
                          "killed_but_failed": bool(final['kills'] and not record['success']),
                          "no_target_shots": final['shots'] if final.get('enemies_spawned') == 0 else None,

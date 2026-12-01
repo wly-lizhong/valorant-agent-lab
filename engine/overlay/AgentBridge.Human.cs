@@ -22,6 +22,7 @@ public partial class AgentBridge
     double humanSampleWall;
     double humanCaptureMs, humanLastFrameMs, humanRenderWaitMs, humanReadbackMs;
     double humanPausedSeconds, humanLastTitleWall;
+    double replayPauseTotal, replayPauseBefore;
     object? humanFinal;
     readonly Queue<double> humanRecoveries = new();
     int humanRecoveryCount, humanTestStallStep = -1;
@@ -33,6 +34,7 @@ public partial class AgentBridge
         if (Directory.Exists(humanDirectory)) throw new ArgumentException("Capture directory already exists");
         ResetEpisode(int.Parse(CmdLine.After("--agent-seed") ?? "42"));
         humanWriter = new NativeWriter(humanDirectory!);
+        TakeoverSetup();
         humanMenu = new Label {
             Text = "本机示范录制\n\n按 Enter 开始\nWASD 移动，鼠标瞄准，左键开枪\nR 换弹，Shift 静步，Ctrl 蹲，Space 跳跃\nEsc 放弃本次\n\n成功后按 Enter 确认保存；失败或放弃不会进入训练。",
             HorizontalAlignment = HorizontalAlignment.Center,
@@ -57,6 +59,7 @@ public partial class AgentBridge
         }
         GetWindow().FocusExited += () => { if (humanState == "active" && !HumanTest) HumanStop("window_lost_focus"); };
         if (HumanTest) CallDeferred(nameof(HumanBegin));
+        else if (IsTakeover) CallDeferred(nameof(HumanBegin));
     }
 
     public override void _Input(InputEvent e)
@@ -65,22 +68,23 @@ public partial class AgentBridge
         if (e is InputEventKey { Pressed: true, Echo: false } k)
         {
             if (k.Keycode == Key.Enter && humanState == "ready") HumanBegin();
+            else if (k.Keycode == Key.Enter && humanState == "handoff") TakeoverBeginHuman();
             else if (k.Keycode == Key.Enter && humanState == "review" && success) HumanFinish(true);
             else if (k.Keycode == Key.Escape) { HumanStop("user_aborted"); HumanFinish(false); }
             else if (k.PhysicalKeycode == Key.R && humanState == "active") humanReload = true;
         }
-        if (humanState == "active" && e is InputEventMouseMotion m)
+        if (humanState == "active" && !takeoverCaptureTransition && e is InputEventMouseMotion m)
             humanMouse += m.ScreenRelative;
     }
 
     void HumanBegin()
     {
         if (humanState != "ready") return;
-        humanState = "active"; humanMenu!.Hide(); humanMouse = Vector2.Zero;
+        humanState = IsTakeover ? "replaying" : "active"; humanMenu!.Hide(); humanMouse = Vector2.Zero;
         HumanGuideRefresh(true);
         humanJumpReady = false;
-        if (!HumanTest) Input.MouseMode = Input.MouseModeEnum.Captured;
-        else
+        if (!HumanTest && !IsTakeover) Input.MouseMode = Input.MouseModeEnum.Captured;
+        else if (HumanTest)
         {
             Main.I.ApplyFps(); // Exercise the focus-notification path in native QA.
             GD.Print($"[native-timing] after_focus fps_cap={Engine.MaxFps}");
@@ -122,7 +126,7 @@ public partial class AgentBridge
             HumanTestStall("capture");
             // Simulation is stopped exactly at an action boundary until its pixels have rendered.
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
-            if (humanState != "active" || !IsInsideTree()) return;
+            if (!HumanAdvancing || !IsInsideTree()) return;
             double readbackStart = Clock;
             humanRenderWaitMs = (readbackStart - captureStart) * 1000;
             using var image = GetViewport().GetTexture().GetImage();
@@ -135,14 +139,24 @@ public partial class AgentBridge
             if (ticks == 0) { startedWall = lastTickWall = Clock; accumulator = 0; }
             else if (!HumanAdvanceClock("capture")) return;
             humanPixels = image.GetData(); humanBefore = Info();
+            if (!TakeoverObserve(humanPixels, humanBefore)) return;
             if (HumanTest && steps == 0 && CmdLine.Has("--agent-human-test-guide-images"))
             {
                 image.SavePng(Path.Combine(humanDirectory!, "game-observation.png"));
                 using var guideImage = humanGuideWindow?.GetTexture().GetImage();
                 guideImage?.SavePng(Path.Combine(humanDirectory!, "teacher-guide.png"));
             }
-            humanAction = HumanKeys(); appliedAction = humanAction;
+            if (takeoverCaptureTransition)
+            {
+                // Ignore pointer recapture/warp events until the first real local
+                // pre-action frame has rendered. No simulation step is inserted.
+                humanMouse = Vector2.Zero; humanReload = false;
+                takeoverCaptureTransition = false;
+            }
+            humanAction = humanState == "replaying" ? takeoverActions![steps].ToArray() : HumanKeys();
+            appliedAction = humanAction;
             humanSampleWall = Clock; humanPausedSeconds = 0;
+            replayPauseBefore = replayPauseTotal;
             humanCaptureMs = (humanSampleWall - captureStart) * 1000;
             session.AgentSetAction(config, humanAction);
         }
@@ -153,11 +167,12 @@ public partial class AgentBridge
     void HumanProcess()
     {
         HumanGuideRefresh();
-        if (humanState != "active") return;
+        TakeoverPoll();
+        if (!HumanAdvancing) return;
         if (humanCapturing && ticks == 0) { lastTickWall = Clock; accumulator = 0; return; }
         if (!HumanAdvanceClock("action")) return;
         if (humanCapturing || humanPixels == null) return;
-        while (accumulator >= 1.0 / config.PhysicsHz && humanState == "active")
+        while (accumulator >= 1.0 / config.PhysicsHz && HumanAdvancing)
         {
             Tick(); accumulator -= 1.0 / config.PhysicsHz;
             if (ticks % config.ActionRepeat != 0)
@@ -168,11 +183,14 @@ public partial class AgentBridge
             var after = Info();
             bool written = humanWriter!.Append(humanPixels, new {
                 index = steps - 1, action = humanAction, before = humanBefore, after,
+                phase = humanState == "replaying" ? "agent_replay" : IsTakeover ? "human_correction" : "human",
                 timing = new { clock = "native_fixed_step", alignment = "rendered_pre_action_v1",
                     input_sampled = humanSampleWall, completed = Clock,
                     capture_ms = humanCaptureMs, process_interval_ms = humanLastFrameMs,
                     render_wait_ms = humanRenderWaitMs, readback_ms = humanReadbackMs,
-                    pacing = "bounded_pause_v1", paused_seconds = humanPausedSeconds,
+                    pacing = humanState == "replaying" ? "prefix_fixed_step_v1" : "bounded_pause_v1",
+                    paused_seconds = humanPausedSeconds,
+                    replay_pause_before = replayPauseBefore, replay_pause_after = replayPauseTotal,
                     simulation_dt = config.ActionSeconds }
             });
             humanPixels = null;
@@ -180,11 +198,11 @@ public partial class AgentBridge
             if (Clock - humanLastTitleWall >= 1)
             {
                 humanLastTitleWall = Clock;
-                GetWindow().Title = $"本机录制 · 第 {steps} 步 · Esc 放弃" +
+                GetWindow().Title = (humanState == "replaying" ? "自动重放 · 请勿操作" : "本机录制") + $" · 第 {steps} 步 · Esc 放弃" +
                     (humanRecoveryCount > 0 ? $" · 已恢复 {humanRecoveryCount} 次短暂停顿" : " · 到终点自动结束");
             }
             if (!written) { HumanStop("writer_queue_full"); return; }
-            if (resetRequired || (HumanTest && steps >= HumanTestSteps))
+            if (resetRequired || (HumanTest && humanState == "active" && steps >= Math.Max(HumanTestSteps, IsTakeover ? takeoverStep + 1 : 0)))
             {
                 humanFinal = Info(); humanState = "review"; Input.MouseMode = Input.MouseModeEnum.Visible;
                 humanMenu!.Text = success ? "任务完成！\n按 Enter 确认保存示范，Esc 放弃" : "本次未完成目标\n按 Esc 返回选关，本段不会进入训练";
@@ -207,6 +225,18 @@ public partial class AgentBridge
         // The world has NOT advanced during this backlog. Discard it rather than replaying a
         // held key at fast-forward speed. Keep the same recorded action for any partial block.
         double lost = accumulator;
+        if (humanState == "replaying")
+        {
+            // This is a frozen action prefix, not a live expert reacting to the screen.
+            // Pause wall time without ticking, skipping, or resampling an action. Keep
+            // its accounting separate from the human's unchanged .75s / 2s limits.
+            GD.Print($"[native-replay-pause] step={steps} seconds={lost:F3}");
+            if (lost > 10 || replayPauseTotal + lost > 60 || humanPausedSeconds + lost > 10)
+            { HumanStop("takeover_replay_too_slow"); return false; }
+            replayPauseTotal += lost; accumulator = 0;
+            if (humanPixels != null) humanPausedSeconds += Math.Min(lost, Math.Max(0, now - humanSampleWall));
+            return true;
+        }
         while (humanRecoveries.Count > 0 && now - humanRecoveries.Peek() > 5) humanRecoveries.Dequeue();
         GD.Print($"[native-timing] phase={phase} step={steps} backlog_ms={lost*1000:F1} process_ms={humanLastFrameMs:F1} capture_ms={humanCaptureMs:F1} render_wait_ms={humanRenderWaitMs:F1} readback_ms={humanReadbackMs:F1} fps_cap={Engine.MaxFps}");
         if (lost > .75 || droppedSeconds + lost > 2 || humanRecoveries.Count >= 2)
@@ -247,6 +277,10 @@ public partial class AgentBridge
             "sustained_render_lag" => $"画面处理持续跟不上：本次积压 {accumulator*1000:F0} 毫秒。\n已自动恢复 {humanRecoveryCount} 次短暂停顿；继续录制会影响示范质量。\n详细耗时已保存在录制日志中，请先关闭其他游戏窗口再重试。",
             "writer_queue_full" => "硬盘保存跟不上，请检查磁盘空间和占用。",
             "capture_failed" => "未能获取游戏画面，请重新启动本关。",
+            "takeover_not_reproduced" => "重放的位置、状态或画面核对未通过。本题不可用于纠正训练，请保留记录交给开发者。",
+            "takeover_unrecoverable" => "重放提前结束或接管点无法恢复，本题不会进入训练。",
+            "takeover_validation_timeout" => "接管校验超时，世界已停止；请保留日志供检查。",
+            "takeover_invalid_verdict" => "接管核验回执不完整，本次不能录成训练示范。",
             "user_aborted" => "已放弃本次。",
             _ => "本段数据不完整，请重新录制。"
         };
@@ -265,7 +299,9 @@ public partial class AgentBridge
                 completion_rule = config.CompletionRule,
                 engine_seed = seed, final = humanFinal ?? Info(), steps = humanWriter.Count,
                 performance = new { recovered_stalls = humanRecoveryCount, dropped_seconds = droppedSeconds, fps_cap = Engine.MaxFps },
-                accepted = accepted && success && humanWriter.Issues.Count == 0 && !HumanTest,
+                takeover = TakeoverManifest(),
+                accepted = accepted && success && humanWriter.Issues.Count == 0 && !HumanTest
+                    && (!IsTakeover || (takeoverVerified && takeoverResumed && steps > takeoverStep)),
                 complete = resetRequired, quality_issues = humanWriter.Issues.ToArray() });
             humanState = "finished"; GetTree().Quit();
         }
@@ -279,6 +315,7 @@ public partial class AgentBridge
             completion_rule = config.CompletionRule,
             engine_seed = seed, final = humanFinal ?? Info(), steps = humanWriter.Count,
             performance = new { recovered_stalls = humanRecoveryCount, dropped_seconds = droppedSeconds, fps_cap = Engine.MaxFps },
+            takeover = TakeoverManifest(),
             accepted = false, complete = false, quality_issues = humanWriter.Issues.ToArray() });
         humanState = "finished";
     }

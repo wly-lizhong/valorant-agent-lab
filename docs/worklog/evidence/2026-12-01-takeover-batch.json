@@ -1,0 +1,379 @@
+{
+  "schema": "valorant-takeover-batch-summary-v1",
+  "record_id": "WL-20261201-13",
+  "recorded_at": "2026-12-01T12:59:56.483378+08:00",
+  "source": {
+    "model_sha256": "b29326b0db93ac8eda04de1bd31680bfe0bc37c235dd7165790f349dd6ab562e",
+    "model_steps": 65536,
+    "split": "train",
+    "seeds": [
+      511,
+      512,
+      513,
+      514,
+      515,
+      516,
+      517,
+      518
+    ],
+    "source_archive_sha256": "37b9ac0a3ae83d158704cf696342559ab9a5874f33c507ec0c098277e0bbea0a",
+    "rollouts": 64,
+    "engine_successes": 42,
+    "recovery_joint_successes": 4,
+    "recovery_episodes": 8,
+    "issued_failures": 22,
+    "unissuable_failures": 0
+  },
+  "windows": {
+    "verified_tasks": 22,
+    "runtime_identity": {
+      "assembly_sha256": "f687773df5fa6213a9318fe80812d8de3e162c0dd4da1dc94ba0b12b98a37668",
+      "python": {
+        "native_capture.py": "e0d98d4c1057a3af71e51d899acd04f7174754ecf7e395c400bfb507e55a5f11",
+        "dataset.py": "ce011cbfa0f44dca6cfc1107c81e82db6221536f2a68bb16460fb8990eabbbe1",
+        "takeover.py": "e4beec737dc7a2dd0b25a26388f05ebad9064d74dbc86f1dae3c9ea2f05e61bc"
+      }
+    },
+    "human_demonstrations": 0,
+    "injected_prefix_pause_ms": 1500,
+    "prefix_pause_test_passed": true,
+    "qa_expert_samples": 0,
+    "launcher_check": {
+      "passed": true,
+      "correction_count": 22,
+      "initial_saved_count": 0
+    }
+  },
+  "tests": {
+    "cloud_focused": {
+      "passed": 100
+    },
+    "windows_full": {
+      "passed": 474,
+      "skipped": 32
+    },
+    "native_build": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "cloud_batch": {
+    "started_at": "2026-12-01T04:43:35.411134+00:00",
+    "finished_at": "2026-12-01T04:52:08.218559+00:00",
+    "exit_code": 0,
+    "max_gpu_memory_mib": 2670.0,
+    "max_gpu_utilization_percent": 97.0
+  },
+  "limits": [
+    "This is train diagnostics and engineering validation, not new model performance.",
+    "Actual human mouse/control recording and BC improvement remain unverified.",
+    "Code is local/uncommitted; an old GitHub checkout cannot record these tasks."
+  ],
+  "preserved": {
+    "model_sha256": "b29326b0db93ac8eda04de1bd31680bfe0bc37c235dd7165790f349dd6ab562e",
+    "frozen_cloud_source_unchanged": true,
+    "production_tracked_tree_unchanged": true
+  },
+  "release": {
+    "published": true,
+    "tag": "tasks-20261201-050017-f3acf3",
+    "url": "https://github.com/wly-lizhong/valorant-agent-lab/releases/tag/tasks-20261201-050017-f3acf3",
+    "archive_sha256": "d290e54ef7217e89339d71d6917a080cac2502cc2168e8f302f3b88124bb9528",
+    "task_count": 22,
+    "local_download_verified": true,
+    "code_pushed": false,
+    "repeat_download": {
+      "imported": 0,
+      "skipped": 0,
+      "batches": 0
+    }
+  },
+  "tasks": [
+    {
+      "number": 1,
+      "id": "bb8779c231c6f68f",
+      "course": "右侧接敌",
+      "scenario": "lotus-capture-right-v1",
+      "seed": 511,
+      "takeover_step": 261,
+      "reason": "blocked_movement",
+      "case_sha256": "1d05e3231d25711fe3763bf99cb5781c4a34d6cd4f7e6a446dca54647a78f9a1",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.1571361400462963,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 2,
+      "id": "4cefabf24bbd2772",
+      "course": "右侧接敌",
+      "scenario": "lotus-capture-right-v1",
+      "seed": 512,
+      "takeover_step": 132,
+      "reason": "blocked_movement",
+      "case_sha256": "02b4464ff1e4663d21628a8d02f4245ec1f25fee97d6bc582c7940f7a48fc848",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.17050962094907407,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 3,
+      "id": "113f1c5f7ba2032b",
+      "course": "右侧接敌",
+      "scenario": "lotus-capture-right-v1",
+      "seed": 514,
+      "takeover_step": 37,
+      "reason": "noop_stall",
+      "case_sha256": "344965ae3f22ed35fbdf8c2ed2e4e1b0f1caabc02526857ff7fd48b8b50e0755",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.18056459780092593,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 4,
+      "id": "9aea8cd085ddb632",
+      "course": "右侧接敌",
+      "scenario": "lotus-capture-right-v1",
+      "seed": 515,
+      "takeover_step": 161,
+      "reason": "noop_stall",
+      "case_sha256": "40893553d8d3161cf6b787af6f5c9183f9587d0ef6105a9bd8541a78d7eeb071",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.16450557002314814,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 5,
+      "id": "eb4acb6289e5e3b6",
+      "course": "右侧接敌",
+      "scenario": "lotus-capture-right-v1",
+      "seed": 517,
+      "takeover_step": 133,
+      "reason": "blocked_movement",
+      "case_sha256": "72b396b55e38d98d55d4431ee2577114b9ac765069f9caf74ecb6057df5bb32a",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.1348198784722222,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 6,
+      "id": "51e1464e3236715b",
+      "course": "右侧接敌",
+      "scenario": "lotus-capture-right-v1",
+      "seed": 518,
+      "takeover_step": 265,
+      "reason": "blocked_movement",
+      "case_sha256": "edb8145affd3e090ef10f2cd7cc93280058afe1a1bc1b42eef73a0a8014aad2d",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.14980287905092593,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 7,
+      "id": "213133e6593031f3",
+      "course": "视角恢复",
+      "scenario": "lotus-recovery-v1",
+      "seed": 511,
+      "takeover_step": 202,
+      "reason": "noop_stall",
+      "case_sha256": "000e95b1424ad5fc8b30209f24596231fdee60d742ca4d74e1e357aee337a121",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.24952076099537038,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 8,
+      "id": "25f4a8ef832954b1",
+      "course": "视角恢复",
+      "scenario": "lotus-recovery-v1",
+      "seed": 514,
+      "takeover_step": 196,
+      "reason": "noop_stall",
+      "case_sha256": "03ad625e6997d78652e182739eef4f41531c938acf0221b20d5936e126682297",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.12989185474537038,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 9,
+      "id": "89a87b77df91bda9",
+      "course": "视角恢复",
+      "scenario": "lotus-recovery-v1",
+      "seed": 515,
+      "takeover_step": 243,
+      "reason": "noop_stall",
+      "case_sha256": "5423a3d794c920a074df851277734d9e1c3d44a3f72cb9a9b63baca64b8d0e23",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.2219780815972222,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 10,
+      "id": "ed947f1251a873c1",
+      "course": "视角恢复",
+      "scenario": "lotus-recovery-v1",
+      "seed": 516,
+      "takeover_step": 273,
+      "reason": "blocked_movement",
+      "case_sha256": "d9a20098feb60d20637f9ccca6387d094c57946028751ae87999bc080a5d4ead",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.17040111400462962,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 11,
+      "id": "08398a782c4a8ef8",
+      "course": "停稳射击",
+      "scenario": "lotus-shooting-v1",
+      "seed": 511,
+      "takeover_step": 197,
+      "reason": "blocked_movement",
+      "case_sha256": "ffdbc173c1ecfef93f82d78cc81075bd1ef2e8ce117d6b8ce716f1842be1933c",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.1514304832175926,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 12,
+      "id": "4cb512ca8b082efa",
+      "course": "停稳射击",
+      "scenario": "lotus-shooting-v1",
+      "seed": 512,
+      "takeover_step": 693,
+      "reason": "blocked_movement",
+      "case_sha256": "e5b311f1a6586967d302a697ac58619e36083da8b8dcf07e573cf58b71d18ce0",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.2064796730324074,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 13,
+      "id": "38d76701861cfdbf",
+      "course": "停稳射击",
+      "scenario": "lotus-shooting-v1",
+      "seed": 514,
+      "takeover_step": 272,
+      "reason": "blocked_movement",
+      "case_sha256": "387a4b526c914505271a90953c33f4082df2c4b515a20b3a7c134dd113d5fd64",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.1520453559027778,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 14,
+      "id": "01006b52108bd424",
+      "course": "停稳射击",
+      "scenario": "lotus-shooting-v1",
+      "seed": 516,
+      "takeover_step": 49,
+      "reason": "noop_stall",
+      "case_sha256": "296c641193384db6f229eeb3f639604a933c2dafe83aa5f42438181aaccfd9cd",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.188720703125,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 15,
+      "id": "175e63449086e8ee",
+      "course": "停稳射击",
+      "scenario": "lotus-shooting-v1",
+      "seed": 517,
+      "takeover_step": 87,
+      "reason": "noop_stall",
+      "case_sha256": "b73c6c22311bcb3c51188b5644401ad06c68360499ac4ba90962d726ca5102b6",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.19038447627314814,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 16,
+      "id": "8c8c597eadaf8b42",
+      "course": "近距有敌",
+      "scenario": "lotus-close-engagement-v1",
+      "seed": 511,
+      "takeover_step": 777,
+      "reason": "look_limit",
+      "case_sha256": "d87c992ea452053ce9a17b6610cac213f56d9eb20d7db7786bb80e35f86096db",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.238525390625,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 17,
+      "id": "21a9e2e858111841",
+      "course": "近距有敌",
+      "scenario": "lotus-close-engagement-v1",
+      "seed": 512,
+      "takeover_step": 248,
+      "reason": "noop_stall",
+      "case_sha256": "0ab286858915d2abcf89a60200e07d245e9c54b312993faea4e3026b16c199d1",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.17101598668981483,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 18,
+      "id": "77316bcd143f6726",
+      "course": "近距有敌",
+      "scenario": "lotus-close-engagement-v1",
+      "seed": 513,
+      "takeover_step": 282,
+      "reason": "blocked_movement",
+      "case_sha256": "e86ff7ba32c5cbfd3ea37220e81b32ef46438a96a1881eaade3b96ec30ba883c",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.1426685474537037,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 19,
+      "id": "9630238d7d679665",
+      "course": "左侧接敌",
+      "scenario": "lotus-capture-left-v1",
+      "seed": 514,
+      "takeover_step": 500,
+      "reason": "blocked_movement",
+      "case_sha256": "a1033debeceffb1a1ace11c162f7c67819bda5fbbabf832cc451aba53627aad4",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.230224609375,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 20,
+      "id": "67bb7bddc8535808",
+      "course": "左侧接敌",
+      "scenario": "lotus-capture-left-v1",
+      "seed": 517,
+      "takeover_step": 119,
+      "reason": "blocked_movement",
+      "case_sha256": "f532c00098c31eac2ceb5e7c77332577f49ead25b3802ac79ce12ac10fce336d",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.16255244502314814,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 21,
+      "id": "d8c7c31841a457a7",
+      "course": "左侧接敌",
+      "scenario": "lotus-capture-left-v1",
+      "seed": 518,
+      "takeover_step": 305,
+      "reason": "noop_stall",
+      "case_sha256": "914738cdaf75da36aef2d33638798c0bdba01b8ae732a538cb5fdd4df9aaecc7",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.21799949363425927,
+      "max_rgb_p99": 1.0
+    },
+    {
+      "number": 22,
+      "id": "a2e611453c9e09ed",
+      "course": "偏角无人",
+      "scenario": "lotus-capture-clear-left-v1",
+      "seed": 515,
+      "takeover_step": 3,
+      "reason": "noop_stall",
+      "case_sha256": "2fa8509acb4cfc3cc870f9bd393511cfa5e5336eec93eda90f5c505e71a93113",
+      "state_and_four_frames_passed": true,
+      "max_rgb_mae": 0.19679542824074073,
+      "max_rgb_p99": 1.0
+    }
+  ]
+}

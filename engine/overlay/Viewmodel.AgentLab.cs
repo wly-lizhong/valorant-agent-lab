@@ -12,7 +12,11 @@ public partial class Viewmodel
         adsIn = speedIn = 0;
         reloadIn = -1;
         crouchIn = false;
-        time = equipT = bobPhase = bobAmp = crouchK = adsK = reloadW = 0;
+        time = bobPhase = bobAmp = crouchK = adsK = reloadW = 0;
+        // GameSession resets Gun.EquipLeft to zero: the first playable frame must
+        // also show a ready weapon. A fresh equip animation made policy reset
+        // observations differ from demonstrations after human reaction-time idles.
+        equipT = pose.Equip;
         kPos = kPosV = kRot = kRotV = Vector3.Zero;
         sway = swayV = Vector2.Zero;
         lastYaw = lastPitch = 0;

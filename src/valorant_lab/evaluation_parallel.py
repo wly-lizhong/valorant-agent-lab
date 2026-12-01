@@ -1,7 +1,6 @@
 """Independent lockstep evaluators with deterministic seed partitions and one queue writer."""
 from __future__ import annotations
 from argparse import Namespace
-from collections import deque
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import redirect_stderr, redirect_stdout
 import json
@@ -9,8 +8,6 @@ import multiprocessing
 from pathlib import Path
 import time
 import numpy as np
-from PIL import Image
-from .corrections import enqueue_failure
 from .dataset import sha256, split_seed, write_json
 from .scenario import load_scenario, require_contract
 from .policy_actions import selection_settings, episode_sampling_seed
@@ -41,6 +38,8 @@ def _worker(arguments):
 
 def merge_reports(args, pieces, model_hash, config, elapsed):
     """Validate every shard before writing any correction task or final report."""
+    if args.queue:
+        raise ValueError("Takeover correction tasks require --workers 1; parallel shards lack complete replay evidence")
     output = Path(args.output)
     selection = selection_settings(args)
     records = []
@@ -48,6 +47,7 @@ def merge_reports(args, pieces, model_hash, config, elapsed):
         if (offset != len(records) or report["model_sha256"] != model_hash
                 or report["split"] != args.split or report["clock"] != "lockstep"
                 or report["scenario"] != config or report.get("action_selection") != selection
+                or report.get("history_padding", "zero") != getattr(args, "history_padding", "zero")
                 or bool(report.get('diagnostics_enabled')) != bool(getattr(args, 'diagnostics', False))):
             raise ValueError("Parallel evaluation shard identity/order mismatch")
         for local_index, record in enumerate(report["episodes"]):
@@ -62,25 +62,11 @@ def merge_reports(args, pieces, model_hash, config, elapsed):
             records.append({**record, "episode_index": index, "artifact_directory": str(relative)})
     if len(records) != args.episodes:
         raise ValueError("Incomplete parallel evaluation; no aggregate result published")
-    if args.queue:
-        if args.split != "train":
-            raise ValueError("Only --split train may generate correction tasks")
-        for record in records:
-            if record["success"]:
-                continue
-            directory = output / record["artifact_directory"]
-            # Classification needs the last40 frames; case evidence keeps80.
-            with (directory / "trace.jsonl").open(encoding="utf-8") as stream:
-                trace = list(deque((json.loads(line)["info"] for line in stream), maxlen=80))
-            with Image.open(directory / "final.png") as image:
-                frame = np.array(image.convert("RGB"))
-            record["correction_case"] = str(enqueue_failure(
-                args.queue, config, record["engine_seed"], trace, frame,
-                split=args.split, model_hash=model_hash))
     report = {"model_sha256": model_hash, "model_test_only": pieces[0][2]["model_test_only"],
               "purpose": "training_diagnostics" if args.split == "train" else "heldout_evaluation",
               "diagnostics_enabled": bool(getattr(args, "diagnostics", False)),
               "action_selection": selection,
+              "history_padding": getattr(args, "history_padding", "zero"),
               "split": args.split, "clock": "lockstep", "scenario": config,
               "evaluation_workers": len(pieces), "elapsed_seconds": elapsed,
               "success_rate": float(np.mean([r["success"] for r in records])),
@@ -91,6 +77,8 @@ def merge_reports(args, pieces, model_hash, config, elapsed):
 
 def evaluate_parallel(args):
     selection_settings(args)
+    if args.queue:
+        raise ValueError("Takeover correction tasks require --workers 1; parallel shards lack complete replay evidence")
     if args.realtime or args.case:
         raise ValueError("Use --workers 1 for realtime or single correction-case evaluation")
     if args.queue and args.split != "train":

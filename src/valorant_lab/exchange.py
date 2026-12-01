@@ -12,7 +12,8 @@ import time
 import uuid
 import zipfile
 from .env import ROOT
-from .dataset import sha256, write_json, DemonstrationDataset, validate_seed_split
+from .dataset import (sha256, write_json, validate_seed_split,
+                      validate_episode_supervision, read_demonstration_chunk)
 from .corrections import load_case
 from .scenario import validate_scenario, digest, contract
 
@@ -27,11 +28,18 @@ def upstream():
 
 
 def validate_item(directory, kind, *, allow_legacy_tasks=False):
+    if directory.is_symlink():
+        raise ValueError("Exchange item directory may not be a symlink")
     if kind == "tasks":
         if not re.fullmatch(r"[0-9a-f]{16}", directory.name):
             raise ValueError("Invalid correction ID")
         m = load_case(directory / "case.json", allow_legacy_readonly=allow_legacy_tasks)
         validate_scenario(m["scenario"])
+        if m.get("schema") == "valorant-correction-v3":
+            from .takeover import PAYLOAD_FILES
+            if m["id"] != directory.name or m.get("source_type") != "model_rollout":
+                raise ValueError("Only model rollout takeover tasks may be exchanged; script_test is local engineering QA")
+            return m, ["case.json", *PAYLOAD_FILES]
         if (m["id"] != directory.name or m.get("replay") != "restart_from_seed"
                 or type(m.get("engine_seed")) is not int or not 0 <= m["engine_seed"] < 2**31):
             raise ValueError("Invalid correction seed/replay")
@@ -41,7 +49,8 @@ def validate_item(directory, kind, *, allow_legacy_tasks=False):
     m = json.loads((directory / "episode.json").read_text(encoding="utf-8"))
     validate_scenario(m["scenario"])
     if (m.get("episode_id") != directory.name or m.get("accepted") is not True or m.get("source") != "human"
-            or m.get("schema") != "valorant-demo-v1" or m.get("complete") is not True or m.get("quality_issues")
+            or m.get("schema") not in ("valorant-demo-v1", "valorant-demo-v2")
+            or m.get("complete") is not True or m.get("quality_issues")
             or m.get("final", {}).get("is_success") is not True
             or m.get("split") not in ("train", "validation") or m.get("contract") != contract(m["scenario"])
             or type(m.get("engine_seed")) is not int or not 0 <= m["engine_seed"] < 2**31
@@ -49,6 +58,7 @@ def validate_item(directory, kind, *, allow_legacy_tasks=False):
             or m.get("case_key") != digest([m["scenario"], m["engine_seed"]])):
         raise ValueError("Only complete accepted human demonstrations may be exchanged")
     validate_seed_split(m["split"], m["engine_seed"])
+    validate_episode_supervision(m)
     files = ["episode.json", "diagnostics.jsonl"]
     count = 0
     for index, chunk in enumerate(m["chunks"]):
@@ -63,11 +73,10 @@ def validate_item(directory, kind, *, allow_legacy_tasks=False):
         files.append(name); count += chunk["steps"]
     if count != m["steps"] or count < 1 or count > m["scenario"]["max_steps"]:
         raise ValueError("Invalid demonstration length")
-    dataset = DemonstrationDataset([(directory, m)])
-    offset = 0
-    for c in m["chunks"]:
-        dataset[offset]  # validates every complete chunk without retaining the whole dataset
-        offset += c["steps"]
+    # The training dataset indexes only expert rows. Exchange must also validate
+    # replay/handoff chunks, including chunks containing no supervised labels.
+    for index in range(len(m["chunks"])):
+        read_demonstration_chunk(directory, m, index)
     return m, files
 
 
@@ -136,7 +145,7 @@ def unpack(archive, destination, expected_kind=None):
                 raise ValueError("Archive inventory mismatch")
             for meta in m["files"]:
                 name = meta["path"]
-                if not re.fullmatch(r"items/(?:episode-)?[0-9a-f]{16}/(?:case\.json|failure-context\.json|failure\.png|episode\.json|diagnostics\.jsonl|chunk-[0-9]{5}\.npz)", name):
+                if not re.fullmatch(r"items/(?:episode-)?[0-9a-f]{16}/(?:case\.json|failure-context\.json|failure\.png|replay-prefix\.json|takeover-reference\.json|history-[0-3]\.png|episode\.json|diagnostics\.jsonl|chunk-[0-9]{5}\.npz)", name):
                     raise ValueError("Unsafe archive path")
                 info = z.getinfo(name)
                 if info.file_size != meta["size"] or ((info.external_attr >> 16) & 0o170000) == 0o120000:
@@ -189,7 +198,13 @@ def unpack(archive, destination, expected_kind=None):
             if target.is_symlink(): raise ValueError("Destination may not be a symlink")
             if target.exists():
                 old, old_files = validate_item(target, kind, allow_legacy_tasks=True)
-                same = (old["scenario"] == meta["scenario"] and old["engine_seed"] == meta["engine_seed"]) if kind == "tasks" else (old_files == files and all(sha256(target / f) == sha256(item / f) for f in files))
+                if kind == "tasks" and (old.get("schema") == "valorant-correction-v3" or meta.get("schema") == "valorant-correction-v3"):
+                    from .takeover import immutable_identity
+                    same = old_files == files and immutable_identity(old) == immutable_identity(meta)
+                elif kind == "tasks":
+                    same = old["scenario"] == meta["scenario"] and old["engine_seed"] == meta["engine_seed"]
+                else:
+                    same = old_files == files and all(sha256(target / f) == sha256(item / f) for f in files)
                 if not same: raise ValueError("Conflicting existing ID; preserving existing data")
                 skipped += 1
             else:

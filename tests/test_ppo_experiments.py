@@ -12,6 +12,27 @@ def manifest():
     return ex.read_json(ex.ROOT/'configs/ppo-comparison-mixed-v1.json')
 
 
+@pytest.mark.parametrize('value', [-.1, .51, float('nan'), float('inf'), True, '0.25'])
+def test_reset_prefix_manifest_rejects_unbounded_values(manifest, value):
+    manifest['training']['rehearsal_reset_prefix_fraction'] = value
+    with pytest.raises(ValueError, match='Reset-prefix fraction'):
+        ex.validate_manifest(manifest)
+
+
+def test_reset_prefix_manifest_reaches_training_command(tmp_path, manifest, monkeypatch):
+    manifest['training']['rehearsal_reset_prefix_fraction'] = .25
+    ex.validate_manifest(manifest)
+    runner = comparison(tmp_path, manifest)
+    calls = []
+    def capture(command, **kwargs):
+        calls.append(command)
+        return {'returncode':1, 'timed_out':False, 'elapsed_seconds':0.}
+    monkeypatch.setattr(ex, 'run_process', capture)
+    with pytest.raises(RuntimeError, match='failed'):
+        runner.execute(manifest['candidates'][0], 'train', {})
+    assert calls[0][calls[0].index('--rehearsal-reset-prefix-fraction') + 1] == '0.25'
+
+
 @pytest.mark.parametrize('fault',['budget','four','override','duplicate','test','seed','train-seed','unbounded','partial'])
 def test_comparison_rejects_unfair_or_unbounded_plans(manifest,fault):
     if fault=='budget': manifest['training']['envs']=0

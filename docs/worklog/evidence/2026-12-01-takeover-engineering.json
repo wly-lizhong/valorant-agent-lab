@@ -1,0 +1,236 @@
+{
+  "schema": "valorant-takeover-engineering-summary-v1",
+  "recorded_at": "2026-12-01T04:12:58.110420+00:00",
+  "scope": "local implementation/tests/docs; no cloud, real-model training, deployment or git commit/push",
+  "base_commit": "7f337d8e9dbd18b1e01e6d5b224f555461d3ae38",
+  "development_branch": "wly_failure_takeover_20261201",
+  "baseline": {
+    "sha256": "b29326b0db93ac8eda04de1bd31680bfe0bc37c235dd7165790f349dd6ab562e",
+    "strict_dev_successes": 129,
+    "dev_episodes": 192,
+    "new_model_effect_measured": false,
+    "binary_available_locally": false
+  },
+  "build": {
+    "errors": 0,
+    "warnings": 0,
+    "log_sha256": "fb1230db8beae3b0e4467abb3a58fd0feed83c5578d3646af2643adb4c7f63fa"
+  },
+  "tests": {
+    "cpu_existing_torch": {
+      "passed": 554,
+      "skipped": 13,
+      "warnings": 3,
+      "elapsed_seconds": 56.75,
+      "log_sha256": "9fdadc0f2bb19780e54f3996535a4b9357d88a4af309dd746f0428cd4fd56683",
+      "note": "Full CPU suite before one additional permanent file-lock timeout regression; that case passed in the final Windows suite."
+    },
+    "windows_final": {
+      "passed": 467,
+      "skipped": 32,
+      "elapsed_seconds": 26.63,
+      "log_sha256": "74c7f717d7d3a85f5a763c4f8623b4095354b0117780a30c240beaeef889a3e0",
+      "includes_persistent_io_timeout_test": true,
+      "note": "UI help wording/document routing changed afterward; syntax checked separately."
+    }
+  },
+  "runtime_check": {
+    "passed": true,
+    "runtime_identity_sha256": "01ebdf058a9a5d35cb879db1e6ab5dfc18f4144bab375e3f584274f25afec337",
+    "project_file_count": 846,
+    "source_copy_verified": true,
+    "compiled_timestamp_not_older_than_source": true,
+    "source_to_binary_proven": false,
+    "evidence_boundary": "Hashes freeze the selected executables, project sources, build and resource inputs. Overlay copy equality and DLL freshness reject ordinary stale builds, but do not prove which source produced the DLL. Imported renderer caches and OS/driver/.NET shared libraries are not attested. The existing env.validate_assets verifies full pinned map geometry before every actual launch."
+  },
+  "real_engine_qa": [
+    {
+      "run_id": "takeover-qa-20261201-a",
+      "result_sha256": "43d4e4fba866f577502faa88b2c7790a72b48db92f1f70887befb2708e8f945e",
+      "source_type": "script_test",
+      "model_loaded": false,
+      "scenario": "lotus-recovery-v1",
+      "takeover_step": 12,
+      "total_steps": 24,
+      "handoff_simulation_steps": 0,
+      "accepted_for_training": false,
+      "expert_samples": 0,
+      "case_sha256": "377331da5da55086c50aea5572fcd6cd462422fd24169fb29fd37629756c2f6a",
+      "source_script_sha256": "9ebfe224d41367aa229a92853079b3d94dde107ab88709240c629c4063f7e80b",
+      "state_checks_passed": true,
+      "position_error_m": 0.0,
+      "yaw_error_degrees": 0.0,
+      "view_pitch_error_degrees": 0.0,
+      "image_metrics": [
+        {
+          "mae": 0.0,
+          "p99": 0.0,
+          "changed_pixel_fraction": 0.0,
+          "max_tile_mae": 0.0,
+          "expected_rgb_sha256": "8a441a3ad137b719c516abf969a41eebd2a87e3e01881952c323bee52aadd5d1",
+          "observed_rgb_sha256": "8a441a3ad137b719c516abf969a41eebd2a87e3e01881952c323bee52aadd5d1",
+          "pass": true,
+          "file": "history-0.png",
+          "observation_step": 9
+        },
+        {
+          "mae": 0.0,
+          "p99": 0.0,
+          "changed_pixel_fraction": 0.0,
+          "max_tile_mae": 0.0,
+          "expected_rgb_sha256": "e53ad4d3a62033ae7a041e0bfeefe3e598be6ddd94052563fba07845b3674c6d",
+          "observed_rgb_sha256": "e53ad4d3a62033ae7a041e0bfeefe3e598be6ddd94052563fba07845b3674c6d",
+          "pass": true,
+          "file": "history-1.png",
+          "observation_step": 10
+        },
+        {
+          "mae": 0.0,
+          "p99": 0.0,
+          "changed_pixel_fraction": 0.0,
+          "max_tile_mae": 0.0,
+          "expected_rgb_sha256": "e7779ab785f7f111c0ee7529522728256c0fd8563444be1a94b8bbb580b6dbdd",
+          "observed_rgb_sha256": "e7779ab785f7f111c0ee7529522728256c0fd8563444be1a94b8bbb580b6dbdd",
+          "pass": true,
+          "file": "history-2.png",
+          "observation_step": 11
+        },
+        {
+          "mae": 0.0,
+          "p99": 0.0,
+          "changed_pixel_fraction": 0.0,
+          "max_tile_mae": 0.0,
+          "expected_rgb_sha256": "ac1b0833e0107b477787ab0d5af2153c9fbf1ef5f96b78982bb001c875bbab63",
+          "observed_rgb_sha256": "ac1b0833e0107b477787ab0d5af2153c9fbf1ef5f96b78982bb001c875bbab63",
+          "pass": true,
+          "file": "history-3.png",
+          "observation_step": 12
+        }
+      ],
+      "shots_at_handoff": 0,
+      "shots_at_end": 0,
+      "not_verified": [
+        "65k genuine model failure",
+        "human input feel",
+        "Windows/Linux replay",
+        "BC learning effect"
+      ]
+    },
+    {
+      "run_id": "takeover-qa-20261201-combat-final2",
+      "result_sha256": "269b41f6258be9a8cb968795beec5e8d1ed9afc6692828303ef1d928be6c0f42",
+      "source_type": "script_test",
+      "model_loaded": false,
+      "scenario": "lotus-close-engagement-v1",
+      "takeover_step": 12,
+      "total_steps": 24,
+      "handoff_simulation_steps": 0,
+      "accepted_for_training": false,
+      "expert_samples": 0,
+      "case_sha256": "7a2f4c289b0f8ea81d7abfcceebcd3839e62b56b0be3895b77edd4eb069b005a",
+      "source_script_sha256": "b8fa8cba8835e62aaf75c135af0b50cdd9491d75bf5f144ae27e67ec449503b8",
+      "state_checks_passed": true,
+      "position_error_m": 0.0,
+      "yaw_error_degrees": 0.0,
+      "view_pitch_error_degrees": 0.0,
+      "image_metrics": [
+        {
+          "mae": 0.0,
+          "p99": 0.0,
+          "changed_pixel_fraction": 0.0,
+          "max_tile_mae": 0.0,
+          "expected_rgb_sha256": "5ea6dc6b6f1e2dd9c26aea6a8f4a1066994f3673ce619950457175ebd6f32cfa",
+          "observed_rgb_sha256": "5ea6dc6b6f1e2dd9c26aea6a8f4a1066994f3673ce619950457175ebd6f32cfa",
+          "pass": true,
+          "file": "history-0.png",
+          "observation_step": 9
+        },
+        {
+          "mae": 0.0005787037037037037,
+          "p99": 0.0,
+          "changed_pixel_fraction": 2.712673611111111e-05,
+          "max_tile_mae": 0.030671296296296297,
+          "expected_rgb_sha256": "6497c7eca546665ec0fe18b7714ad4f06fa05f9ff44e9f08f0a4ef53be721897",
+          "observed_rgb_sha256": "8a1a6344ce37f9f625c4ee1a16fffb45aef6d4ce6319dcb942aa3d7c3c5ff1ba",
+          "pass": true,
+          "file": "history-1.png",
+          "observation_step": 10
+        },
+        {
+          "mae": 0.006799768518518518,
+          "p99": 0.0,
+          "changed_pixel_fraction": 0.00013563368055555556,
+          "max_tile_mae": 0.4074074074074074,
+          "expected_rgb_sha256": "d9c95e63ce4eddaeef3ee5ff7ea9032b3e7215de97408d289199fc902b5dffcb",
+          "observed_rgb_sha256": "1ec35ddc18fa1a3138a6678477fefa8d9fb2391979ccdefaa4cb6057b97f943d",
+          "pass": true,
+          "file": "history-2.png",
+          "observation_step": 11
+        },
+        {
+          "mae": 0.001998336226851852,
+          "p99": 0.0,
+          "changed_pixel_fraction": 5.425347222222222e-05,
+          "max_tile_mae": 0.12789351851851852,
+          "expected_rgb_sha256": "5f2924176ed06d24806771d23ab6d44b247e53ff493cc52c470d64d2185bcf56",
+          "observed_rgb_sha256": "9d9240a4d62ec97272a0150b95e776805db37a5e6885102cf397b32bea84ec84",
+          "pass": true,
+          "file": "history-3.png",
+          "observation_step": 12
+        }
+      ],
+      "shots_at_handoff": 3,
+      "shots_at_end": 3,
+      "not_verified": [
+        "65k genuine model failure",
+        "human input feel",
+        "Windows/Linux replay",
+        "BC learning effect"
+      ]
+    }
+  ],
+  "preserved_failed_attempts": [
+    {
+      "run_id": "takeover-qa-20261201-combat",
+      "cause": "Windows sharing lock reading verdict; bounded IO retry added"
+    },
+    {
+      "run_id": "takeover-qa-20261201-combat-b",
+      "cause": "Consumed reward_terms incorrectly treated as final world-state mismatch; diagnostics excluded"
+    },
+    {
+      "run_id": "takeover-qa-20261201-combat-final",
+      "cause": "Windows sharing lock reading observed; bounded Python IO retry added"
+    }
+  ],
+  "not_verified": [
+    "Actual 65k model failure to human correction end-to-end",
+    "Linux/Windows state and image tolerances",
+    "Manual mouse capture feel",
+    "Real 65k BC and held-out development gameplay comparison",
+    "CUDA execution",
+    "Reproducible build source-to-binary proof"
+  ],
+  "human_request_now": null,
+  "next_human_step": "After an authorized genuine train failure case verifies on Windows, record one successful recovery through original task completion.",
+  "preservation": {
+    "original_dirty_files_snapshotted": 78,
+    "unchanged_prior_files": 66,
+    "extended_prior_files": [
+      "docs/worklog/2026-12-01.md",
+      "docs/worklog/README.md",
+      "docs/worklog/STATUS.md",
+      "engine/overlay/AgentBridge.cs",
+      "src/valorant_lab/cli.py",
+      "src/valorant_lab/evaluation.py",
+      "src/valorant_lab/evaluation_parallel.py",
+      "src/valorant_lab/online_learning.py",
+      "src/valorant_lab/paired_replay.py",
+      "src/valorant_lab/rehearsal_sampling.py",
+      "src/valorant_lab/retention.py",
+      "tests/test_evaluation_parallel.py"
+    ],
+    "unrelated_bc_learning_repair_unchanged": true
+  },
+  "verified_at": "2026-12-01T04:14:22.052022+00:00"
+}

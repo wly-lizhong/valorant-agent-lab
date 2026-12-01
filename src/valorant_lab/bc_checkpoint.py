@@ -14,9 +14,17 @@ from .scenario import digest
 
 def dataset_fingerprint(episodes):
     # Verified chunk hashes bind pixel/action bytes as well as the split and case.
-    return digest([{key: meta.get(key) for key in
-        ("episode_id", "case_key", "split", "source", "steps", "contract", "chunks")}
-        for _, meta in episodes])
+    records = []
+    for _, meta in episodes:
+        record = {key: meta.get(key) for key in
+            ("episode_id", "case_key", "split", "source", "steps", "contract", "chunks")}
+        # Preserve legacy resume fingerprints; v2 also freezes role boundaries
+        # and verified source identity so a changed label mask cannot resume.
+        if meta.get("schema") == "valorant-demo-v2":
+            record.update({key: meta.get(key) for key in
+                           ("schema", "correction", "segments", "expert_steps")})
+        records.append(record)
+    return digest(records)
 
 
 def capture_rng():

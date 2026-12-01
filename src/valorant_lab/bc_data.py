@@ -6,34 +6,45 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader, Subset
 
-from .dataset import DemonstrationDataset, read_demonstration_chunk
+from .dataset import (DemonstrationDataset, read_demonstration_chunk, expert_sample_mask,
+                      expert_sample_indices, validate_seed_split, TAKEOVER_SCHEMA)
 from .scenario import FRAME_STACK, noop
 
 MIB = 1024**2
 
 
 def training_sample_indices(episodes, initial_idle_policy="keep"):
-    """Optional train-only sample view; never shorten the underlying RGB histories."""
+    """Optional selection of TRAIN expert ordinals; raw RGB histories stay intact.
+
+    None means every expert sample, never every raw row. Correction pauses are
+    intentional expert labels, so legacy leading-idle removal only applies to
+    ordinary complete demonstrations.
+    """
     if initial_idle_policy not in ("keep", "skip"):
         raise ValueError("Initial idle policy must be keep or skip")
     report = {"initial_idle_policy": initial_idle_policy, "excluded_initial_idle_steps": 0,
               "episodes": []}
+    train = [e for e in episodes if e[1]["split"] == "train"]
+    report["excluded_nonexpert_steps"] = sum(
+        meta["steps"] - int(expert_sample_mask(meta).sum()) for _, meta in train)
     if initial_idle_policy == "keep":
         return None, report
     selected, offset = [], 0
     for path, meta in episodes:
         if meta["split"] != "train":
             continue
+        expert_count = int(expert_sample_mask(meta).sum())
         leading = 0
-        for chunk in range(len(meta["chunks"])):
-            _, actions = read_demonstration_chunk(path, meta, chunk)
-            active = np.flatnonzero(np.any(actions != noop(meta["scenario"]), axis=1))
-            if len(active):
-                leading += int(active[0])
-                break
-            leading += len(actions)
-        selected.extend(range(offset + leading, offset + meta["steps"]))
-        offset += meta["steps"]
+        if meta.get("schema") != TAKEOVER_SCHEMA:
+            for chunk in range(len(meta["chunks"])):
+                _, actions = read_demonstration_chunk(path, meta, chunk)
+                active = np.flatnonzero(np.any(actions != noop(meta["scenario"]), axis=1))
+                if len(active):
+                    leading += int(active[0])
+                    break
+                leading += len(actions)
+        selected.extend(range(offset + leading, offset + expert_count))
+        offset += expert_count
         report["episodes"].append({"episode": path.name, "excluded_initial_idle_steps": leading})
         report["excluded_initial_idle_steps"] += leading
     if not selected:
@@ -46,8 +57,9 @@ def cache_bytes(episodes):
     if not episodes:
         return 0
     count = sum(m["steps"] for _, m in episodes)
+    experts = len(expert_sample_indices(episodes))
     shape = episodes[0][1]["contract"]["shape"]
-    return (count + 1) * int(np.prod(shape)) + count * (8 + FRAME_STACK) * 8
+    return (count + 1) * int(np.prod(shape)) + experts * (8 + FRAME_STACK) * 8
 
 
 def select_cache(mode, needed, budget, device, *, cuda_free=None):
@@ -81,32 +93,43 @@ class CachedDemonstrations:
     def __init__(self, episodes, device="cpu"):
         if not episodes:
             raise ValueError("Cannot cache an empty demonstration split")
-        self.count = sum(m["steps"] for _, m in episodes)
+        self.raw_count = sum(m["steps"] for _, m in episodes)
+        self.raw_indices = expert_sample_indices(episodes)
+        self.count = len(self.raw_indices)
+        self.correction_samples = np.concatenate([
+            np.full(int(expert_sample_mask(m).sum()), m.get("schema") == TAKEOVER_SCHEMA, dtype=bool)
+            for _, m in episodes])
         self.shape = tuple(episodes[0][1]["contract"]["shape"])
         height, width, channels = self.shape
-        self.frames = torch.empty((self.count + 1, channels, height, width),
+        self.frames = torch.empty((self.raw_count + 1, channels, height, width),
                                   dtype=torch.uint8, device=device)
         self.frames[0].zero_()
         self.actions = torch.empty((self.count, 8), dtype=torch.int64, device=device)
         self.histories = torch.empty((self.count, FRAME_STACK), dtype=torch.int64, device=device)
-        offset = 0
+        offset, expert_offset = 0, 0
         for path, meta in episodes:
+            validate_seed_split(meta.get("split"), meta.get("engine_seed"))
             if tuple(meta["contract"]["shape"]) != self.shape:
                 raise ValueError("Inconsistent cached observation shape")
             start = offset
+            mask = expert_sample_mask(meta)
+            local_experts = np.flatnonzero(mask)
             for chunk in range(len(meta["chunks"])):
                 frames, actions = read_demonstration_chunk(path, meta, chunk)
                 end = offset + len(frames)
                 if end > start + meta["steps"]:
                     raise ValueError("Demonstration length mismatch")
                 self.frames[offset + 1:end + 1].copy_(torch.from_numpy(frames).permute(0, 3, 1, 2))
-                self.actions[offset:end].copy_(torch.from_numpy(actions.astype(np.int64, copy=False)))
+                labels = actions[mask[offset - start:end - start]]
+                self.actions[expert_offset:expert_offset + len(labels)].copy_(
+                    torch.from_numpy(labels.astype(np.int64, copy=False)))
+                expert_offset += len(labels)
                 offset = end
             if offset != start + meta["steps"]:
                 raise ValueError("Demonstration length mismatch")
-            indices = np.arange(start, offset)[:, None] - np.arange(FRAME_STACK - 1, -1, -1)
+            indices = (local_experts + start)[:, None] - np.arange(FRAME_STACK - 1, -1, -1)
             indices = np.where(indices >= start, indices + 1, 0)
-            self.histories[start:offset].copy_(torch.from_numpy(indices))
+            self.histories[expert_offset - len(local_experts):expert_offset].copy_(torch.from_numpy(indices))
 
     def __len__(self):
         return self.count
@@ -136,7 +159,7 @@ class CachedBatches:
 def make_bc_batches(episodes, *, device, batch_size, mode="auto", budget_mib=1024, train_indices=None):
     train = [e for e in episodes if e[1]["split"] == "train"]
     validation = [e for e in episodes if e[1]["split"] == "validation"]
-    counts = [sum(m["steps"] for _, m in group) for group in (train, validation)]
+    counts = [len(expert_sample_indices(group)) for group in (train, validation)]
     if not all(counts):
         raise ValueError("BC requires accepted train AND validation episodes, separated by scenario/seed")
     original_train_count = counts[0]
@@ -166,6 +189,8 @@ def make_bc_batches(episodes, *, device, batch_size, mode="auto", budget_mib=102
             "resident_bytes": needed if selected != "stream" else 0,
             "budget_mib": budget_mib, "preload_seconds": time.perf_counter() - started,
             "training_steps": counts[0], "original_training_steps": original_train_count,
+            "raw_training_steps": sum(m["steps"] for _, m in train),
+            "excluded_nonexpert_steps": sum(m["steps"] for _, m in train) - original_train_count,
             "validation_steps": counts[1]}
     if selected == "stream" and mode == "auto":
         info["reason"] = "dataset_exceeds_cache_budget"

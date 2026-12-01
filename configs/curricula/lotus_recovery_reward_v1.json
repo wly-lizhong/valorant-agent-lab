@@ -1,0 +1,35 @@
+{
+  "schema": "valorant-curriculum-v1",
+  "courses": [
+    {
+      "id": "far-clear",
+      "scenario": "../lotus_route.json",
+      "weight": 1
+    },
+    {
+      "id": "far-enemy",
+      "scenario": "../lotus_shooting.json",
+      "weight": 1
+    },
+    {
+      "id": "near-clear",
+      "scenario": "../lotus_close_clear.json",
+      "weight": 1
+    },
+    {
+      "id": "near-enemy",
+      "scenario": "../lotus_close_engagement.json",
+      "weight": 1
+    },
+    {
+      "id": "right-engagement",
+      "scenario": "../lotus_capture_right.json",
+      "weight": 1
+    },
+    {
+      "id": "view-recovery",
+      "scenario": "../lotus_recovery.json",
+      "weight": 10
+    }
+  ]
+}

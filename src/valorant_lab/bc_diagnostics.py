@@ -5,7 +5,7 @@ from pathlib import Path
 import time
 import numpy as np
 
-from .dataset import DemonstrationDataset, load_episodes, read_demonstration_chunk, sha256, write_json
+from .dataset import DemonstrationDataset, load_episodes, read_demonstration_chunk, sha256, write_json, TAKEOVER_SCHEMA
 from .scenario import action_sizes, digest, load_scenario, noop, require_contract
 
 HEAD_NAMES = ("forward", "strafe", "move_mode", "yaw", "pitch", "jump", "fire", "reload")
@@ -143,6 +143,11 @@ def episode_fingerprint(episodes):
     return {"sha256": digest(records), "episodes": records}
 
 
+def require_legacy_diagnostic_episodes(episodes):
+    if any(m.get("schema") == TAKEOVER_SCHEMA for _, m in episodes):
+        raise ValueError("Legacy diagnostics use raw indices; use the takeover expert-ordinal dataset interface")
+
+
 def source_fingerprint():
     package = Path(__file__).parent
     names = ("bc_diagnostics.py", "learning.py", "bc_objective.py", "bc_data.py", "dataset.py", "scenario.py")
@@ -248,6 +253,7 @@ def diagnose_model(args):
     config = load_scenario(args.scenario)
     model_meta = require_contract(args.model, config)
     episodes = load_episodes(args.data, config, allow_test_data=getattr(args, "allow_test_data", False))
+    require_legacy_diagnostic_episodes(episodes)
     if not all(any(m["split"] == split for _, m in episodes) for split in ("train", "validation")):
         raise ValueError("Diagnostics require separate accepted train and validation episodes")
     separation = validation_separation(model_meta, episodes)
@@ -295,6 +301,7 @@ def tiny_fit(args):
         raise FileExistsError("Tiny-fit requires a fresh output directory")
     config = load_scenario(args.scenario)
     episodes = load_episodes(args.data, config, allow_test_data=getattr(args, "allow_test_data", False))
+    require_legacy_diagnostic_episodes(episodes)
     train = [e for e in episodes if e[1]["split"] == "train"]
     if not train:
         raise ValueError("No accepted training demonstrations")

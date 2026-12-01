@@ -15,6 +15,18 @@ public sealed class MovementCombatMode : MovementMode
     readonly MapSpot spot;
     readonly List<(BotCharacter Body, BotBrain Brain)> bots = new();
     public int Spawned { get; private set; }
+    // Diagnostic-only replay checks. Never rendered or passed into the policy observation.
+    public object[] ReplayEnemyStates => bots.Select((b, i) => {
+        bool exists = GodotObject.IsInstanceValid(b.Body) && !b.Body.IsQueuedForDeletion();
+        return (object)new {
+            index = i, exists,
+            hp = exists ? b.Body.Hp : 0, dead = !exists || b.Body.Dead,
+            position = exists ? new[] { b.Body.Feet.X, b.Body.Feet.Y, b.Body.Feet.Z } : new float[3],
+            yaw = exists ? b.Body.FacingYaw : 0,
+            velocity = exists ? new[] { b.Body.Velocity.X, b.Body.Velocity.Y, b.Body.Velocity.Z } : new float[3],
+            variant = exists ? b.Body.Variant : -1
+        };
+    }).ToArray();
     public int MovingShotCount => MovingShots;
     public int Waypoint { get; private set; }
     public bool RouteComplete => Waypoint >= config.Waypoints.Length;

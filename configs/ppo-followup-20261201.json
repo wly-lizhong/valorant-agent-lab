@@ -1,0 +1,90 @@
+{
+  "schema": "valorant-ppo-followup-v1",
+  "experiment_id": "ppo-followup-20261201",
+  "scenario": "configs/lotus_shooting.json",
+  "source_base": "7f337d8e9dbd18b1e01e6d5b224f555461d3ae38",
+  "parent_sha256": "b29326b0db93ac8eda04de1bd31680bfe0bc37c235dd7165790f349dd6ab562e",
+  "candidates": [
+    {
+      "id": "camera-continuation",
+      "recovery_reward": {
+        "progress_scale": 1.0,
+        "off_level_cost": 0.02
+      }
+    }
+  ],
+  "training": {
+    "steps": 98304,
+    "envs": 8,
+    "rollout": 256,
+    "batch_size": 512,
+    "cpu_threads": 2,
+    "seed": 29042,
+    "learning_rate": 1e-05,
+    "entropy_coef": 0.002,
+    "target_kl": 0.005,
+    "checkpoint_every": 4096,
+    "rehearsal_updates": 16,
+    "rehearsal_batch_size": 256,
+    "reset_prefix_fraction": 0.25,
+    "stationary_history_fraction": 0.25,
+    "parent_steps": 65536,
+    "new_steps": 32768,
+    "rehearsal_seed": 9042
+  },
+  "evaluation": {
+    "seed": 144,
+    "episodes": 8,
+    "split": "dev",
+    "scenarios": {
+      "route": "configs/lotus_route.json",
+      "shooting": "configs/lotus_shooting.json",
+      "close-engagement": "configs/lotus_close_engagement.json",
+      "close-clear": "configs/lotus_close_clear.json",
+      "left-engagement": "configs/lotus_capture_left.json",
+      "right-engagement": "configs/lotus_capture_right.json",
+      "angled-clear": "configs/lotus_capture_clear_left.json",
+      "view-recovery": "configs/lotus_recovery.json"
+    },
+    "checkpoints": [
+      81920,
+      98304
+    ],
+    "camera_metric": {
+      "tolerance_degrees": 10,
+      "hold_seconds": 1,
+      "role": "independent diagnostic; engine success unchanged"
+    },
+    "fresh_seed_at_final": 244
+  },
+  "train_diagnostic_seeds": [
+    513,
+    514,
+    517,
+    518
+  ],
+  "deadline_utc": "2026-12-01T01:40:00Z",
+  "overall_deadline_utc": "2026-12-01T02:00:00Z",
+  "limits": {
+    "train_seconds": 3600,
+    "evaluate_seconds": 360,
+    "attempts_per_stage": 2
+  },
+  "reason": "Two supervised combat repairs harm dev aggregate. Prior optimizer-preserving32k->65k improved freshdev41->46 with olddev44->43 and old joint recovery4->5. One further32768-step block preserves optimizer and original70-pair bank;evaluate81920/98304,do not adopt rejected supervised models.",
+  "promotion": "No automatic promotion; final test untouched; aggregate and old skills must be reviewed.",
+  "parent_relative": "paired-duration-20261201/comparison/camera-continuation/train/latest.zip",
+  "curriculum": "configs/curricula/lotus_recovery_reward_v1.json",
+  "pair_bank_relative": "paired-replay-20261201/pairs",
+  "paired_rehearsal": {
+    "variant": "replayed",
+    "fraction": 0.25,
+    "pitch_balance_fraction": 0.5
+  },
+  "continuation": {
+    "optimizer": "preserve all moments",
+    "rehearsal_updates_start": 512,
+    "new_environment_rng_seed": 29042,
+    "unchanged_rehearsal_rng_seed": 9042,
+    "limitation": "Environment restart does not reproduce a continuous rollout bitwise; train partition only."
+  }
+}

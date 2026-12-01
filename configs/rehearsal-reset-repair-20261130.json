@@ -1,0 +1,28 @@
+{
+  "schema": "valorant-rehearsal-reset-repair-v1",
+  "experiment_id": "behavior-repair-20261130",
+  "scenario": "configs/lotus_shooting.json",
+  "parent_sha256": "8b156f887a4d4f2168a695744a48a4f3887a06ba46d44e4facbcc9df7f74c0e9",
+  "candidates": [
+    {"id": "uniform-control", "reset_prefix_fraction": 0.0},
+    {"id": "reset-prefix", "reset_prefix_fraction": 0.25}
+  ],
+  "training": {"supervised_updates": 512, "batch_size": 256, "learning_rate": 0.00001, "seed": 7042, "ppo_updates": 0},
+  "evaluation": {
+    "seed": 144, "episodes": 8, "split": "dev",
+    "scenarios": {
+      "route": "configs/lotus_route.json",
+      "shooting": "configs/lotus_shooting.json",
+      "close-engagement": "configs/lotus_close_engagement.json",
+      "close-clear": "configs/lotus_close_clear.json",
+      "left-engagement": "configs/lotus_capture_left.json",
+      "right-engagement": "configs/lotus_capture_right.json",
+      "angled-clear": "configs/lotus_capture_clear_left.json",
+      "view-recovery": "configs/lotus_recovery.json"
+    }
+  },
+  "train_diagnostic_seeds": [513, 514, 517, 518],
+  "deadline_utc": "2026-11-30T10:30:00+00:00",
+  "limits": {"train_seconds": 900, "evaluate_seconds": 360, "attempts_per_stage": 2},
+  "promotion": "manual review required; final test untouched"
+}

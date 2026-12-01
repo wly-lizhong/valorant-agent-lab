@@ -1,0 +1,335 @@
+{
+  "experiment_id": "pitch-repair-20261130",
+  "fingerprint": "0a635bd9079c5bfd9f5b151cdff104b8621cd348a913968ca6269aad00f63bd9",
+  "status": "passed",
+  "checked_at": "2026-11-30T11:53:23.693266+00:00",
+  "reports_count": 36,
+  "dev_episodes": 192,
+  "train_episodes": 12,
+  "final_test_used": false,
+  "models": [
+    {
+      "candidate": "continuation-control",
+      "checkpoint": "model-128",
+      "sha256": "45833d316c84a385e7f1bd10c09c2b7f3f89aebfda752a9dfd919707f937aa44",
+      "updates": 128
+    },
+    {
+      "candidate": "continuation-control",
+      "checkpoint": "model-512",
+      "sha256": "91242383414cdc38497f2c40c8e81c25d0e8866d1b513ed90dec2b0859c67df6",
+      "updates": 512
+    },
+    {
+      "candidate": "continuation-control",
+      "checkpoint": "latest",
+      "sha256": "d11f68d64a5becac46fca3799f2cceaaba868bcb9890e3ee59f5ad0eed633eea",
+      "updates": 512
+    },
+    {
+      "candidate": "pitch-events",
+      "checkpoint": "model-128",
+      "sha256": "75683a0ea410a0db0d221c6a1993b0d40acc2dace79d4ef33e1337af4d3c1691",
+      "updates": 128
+    },
+    {
+      "candidate": "pitch-events",
+      "checkpoint": "model-512",
+      "sha256": "0543997e8a8406b7b9603261cc6f28f55b13df9934a4f03cca79a6bce5643698",
+      "updates": 512
+    },
+    {
+      "candidate": "pitch-events",
+      "checkpoint": "latest",
+      "sha256": "0543997e8a8406b7b9603261cc6f28f55b13df9934a4f03cca79a6bce5643698",
+      "updates": 512
+    },
+    {
+      "candidate": "pitch-stationary",
+      "checkpoint": "model-128",
+      "sha256": "5a6ccd6652fe972952479d47ae46ec03c8657f2f3347a99ddec9a5fb6a92d69e",
+      "updates": 128
+    },
+    {
+      "candidate": "pitch-stationary",
+      "checkpoint": "model-512",
+      "sha256": "84a3e37f632d3de693317708641f641671ea12e562fb5eec33d711de0c90ad5f",
+      "updates": 512
+    },
+    {
+      "candidate": "pitch-stationary",
+      "checkpoint": "latest",
+      "sha256": "dd75c536a0a737d97b503b5224e7dacde249b60e16c44d08815480e1cfd64014",
+      "updates": 512
+    }
+  ],
+  "candidates": {
+    "continuation-control": {
+      "courses": {
+        "route": 6,
+        "shooting": 1,
+        "close-engagement": 5,
+        "close-clear": 7,
+        "left-engagement": 3,
+        "right-engagement": 0,
+        "angled-clear": 8,
+        "view-recovery": 0
+      },
+      "totals": {
+        "success": 30,
+        "shots": 628,
+        "hits": 16,
+        "kills": 12,
+        "steps": 44411,
+        "noop_steps": 25250,
+        "no_target_shots": 56,
+        "blocked_windows": 1226,
+        "killed_but_failed": 3
+      },
+      "train": {
+        "513": [
+          {
+            "success": true,
+            "steps": 93,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "noop_steps": 20
+          }
+        ],
+        "514": [
+          {
+            "success": true,
+            "steps": 78,
+            "shots": 2,
+            "hits": 1,
+            "kills": 1,
+            "noop_steps": 14
+          }
+        ],
+        "517": [
+          {
+            "success": false,
+            "steps": 1200,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "noop_steps": 1040
+          }
+        ],
+        "518": [
+          {
+            "success": false,
+            "steps": 1200,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "noop_steps": 907
+          }
+        ]
+      },
+      "training": {
+        "updates": 512,
+        "ppo_updates": 0,
+        "candidate": {
+          "id": "continuation-control",
+          "pitch_event_fraction": 0,
+          "stationary_history_fraction": 0
+        },
+        "model_sha256": "d11f68d64a5becac46fca3799f2cceaaba868bcb9890e3ee59f5ad0eed633eea",
+        "elapsed_seconds": 39.929962096735835,
+        "gpu": {
+          "available": true,
+          "errors": [],
+          "scope": "whole selected GPU, not per-process attribution",
+          "stages": {
+            "supervised_repair": {
+              "samples": 28,
+              "mean_utilization_percent": 32.17857142857143,
+              "peak_memory_mib": 2536.0,
+              "mean_power_w": 147.59321428571428
+            }
+          }
+        }
+      }
+    },
+    "pitch-events": {
+      "courses": {
+        "route": 6,
+        "shooting": 2,
+        "close-engagement": 5,
+        "close-clear": 8,
+        "left-engagement": 3,
+        "right-engagement": 0,
+        "angled-clear": 8,
+        "view-recovery": 0
+      },
+      "totals": {
+        "success": 32,
+        "shots": 817,
+        "hits": 14,
+        "kills": 10,
+        "steps": 43554,
+        "noop_steps": 25086,
+        "no_target_shots": 83,
+        "blocked_windows": 538,
+        "killed_but_failed": 0
+      },
+      "train": {
+        "513": [
+          {
+            "success": false,
+            "steps": 1200,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "noop_steps": 1146
+          }
+        ],
+        "514": [
+          {
+            "success": false,
+            "steps": 1200,
+            "shots": 20,
+            "hits": 0,
+            "kills": 0,
+            "noop_steps": 505
+          }
+        ],
+        "517": [
+          {
+            "success": false,
+            "steps": 1200,
+            "shots": 1,
+            "hits": 0,
+            "kills": 0,
+            "noop_steps": 691
+          }
+        ],
+        "518": [
+          {
+            "success": false,
+            "steps": 1200,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "noop_steps": 1094
+          }
+        ]
+      },
+      "training": {
+        "updates": 512,
+        "ppo_updates": 0,
+        "candidate": {
+          "id": "pitch-events",
+          "pitch_event_fraction": 0.25,
+          "stationary_history_fraction": 0
+        },
+        "model_sha256": "0543997e8a8406b7b9603261cc6f28f55b13df9934a4f03cca79a6bce5643698",
+        "elapsed_seconds": 35.31608679704368,
+        "gpu": {
+          "available": true,
+          "errors": [],
+          "scope": "whole selected GPU, not per-process attribution",
+          "stages": {
+            "supervised_repair": {
+              "samples": 24,
+              "mean_utilization_percent": 47.625,
+              "peak_memory_mib": 2536.0,
+              "mean_power_w": 157.76166666666668
+            }
+          }
+        }
+      }
+    },
+    "pitch-stationary": {
+      "courses": {
+        "route": 8,
+        "shooting": 1,
+        "close-engagement": 4,
+        "close-clear": 8,
+        "left-engagement": 6,
+        "right-engagement": 2,
+        "angled-clear": 7,
+        "view-recovery": 3
+      },
+      "totals": {
+        "success": 39,
+        "shots": 556,
+        "hits": 16,
+        "kills": 14,
+        "steps": 37236,
+        "noop_steps": 7268,
+        "no_target_shots": 147,
+        "blocked_windows": 1450,
+        "killed_but_failed": 1
+      },
+      "train": {
+        "513": [
+          {
+            "success": false,
+            "steps": 1200,
+            "shots": 27,
+            "hits": 0,
+            "kills": 0,
+            "noop_steps": 45
+          }
+        ],
+        "514": [
+          {
+            "success": false,
+            "steps": 1200,
+            "shots": 26,
+            "hits": 0,
+            "kills": 0,
+            "noop_steps": 125
+          }
+        ],
+        "517": [
+          {
+            "success": false,
+            "steps": 1200,
+            "shots": 5,
+            "hits": 0,
+            "kills": 0,
+            "noop_steps": 681
+          }
+        ],
+        "518": [
+          {
+            "success": false,
+            "steps": 1200,
+            "shots": 21,
+            "hits": 0,
+            "kills": 0,
+            "noop_steps": 73
+          }
+        ]
+      },
+      "training": {
+        "updates": 512,
+        "ppo_updates": 0,
+        "candidate": {
+          "id": "pitch-stationary",
+          "pitch_event_fraction": 0.25,
+          "stationary_history_fraction": 0.25
+        },
+        "model_sha256": "dd75c536a0a737d97b503b5224e7dacde249b60e16c44d08815480e1cfd64014",
+        "elapsed_seconds": 45.346605213359,
+        "gpu": {
+          "available": true,
+          "errors": [],
+          "scope": "whole selected GPU, not per-process attribution",
+          "stages": {
+            "supervised_repair": {
+              "samples": 33,
+              "mean_utilization_percent": 52.72727272727273,
+              "peak_memory_mib": 2560.0,
+              "mean_power_w": 172.96212121212122
+            }
+          }
+        }
+      }
+    }
+  }
+}

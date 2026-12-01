@@ -54,12 +54,16 @@ def smoke(args):
         print(json.dumps({k: v for k, v in result.items() if k != "trace"}, indent=2))
 
 
-def make_vector_env(scenario, count, seed, assignments=None):
+def make_vector_env(scenario, count, seed, assignments=None, *, recovery_reward=None):
     from stable_baselines3.common.monitor import Monitor
     from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecFrameStack, VecTransposeImage
     def factory(path):
         def create():
-            return Monitor(ValorantNavigationEnv(path))
+            env = ValorantNavigationEnv(path)
+            if recovery_reward is not None and env.config['id'] == 'lotus-recovery-v1':
+                from .view_recovery import RecoveryReward
+                env = RecoveryReward(env, **recovery_reward)
+            return Monitor(env)
         return create
     factories = [factory(path) for path in (assignments or [scenario] * count)]
     if len(factories) != count:
@@ -77,6 +81,10 @@ def train(args):
     from stable_baselines3 import PPO
     from .learning import POLICY_KWARGS, TrainingCallback, metadata, save_model, initialize_ppo_from_bc
     from .online_learning import RehearsalPPO
+    reset_prefix_fraction = getattr(args, "rehearsal_reset_prefix_fraction", 0.)
+    if (not math.isfinite(reset_prefix_fraction) or not 0 <= reset_prefix_fraction <= .5
+            or (reset_prefix_fraction and not getattr(args, "rehearsal_data", None))):
+        raise ValueError("Reset-prefix rehearsal requires --rehearsal-data and a finite fraction in [0, 0.5]")
     if (not math.isfinite(args.learning_rate) or args.learning_rate <= 0
             or not math.isfinite(args.entropy_coef) or args.entropy_coef < 0
             or not math.isfinite(args.target_kl) or args.target_kl <= 0):
@@ -168,7 +176,8 @@ def train(args):
                               if args.resume else args.seed)
             details = model.configure_rehearsal(episodes, config,
                 updates=getattr(args, "rehearsal_updates", 4),
-                batch_size=getattr(args, "rehearsal_batch_size", 256), seed=rehearsal_seed)
+                batch_size=getattr(args, "rehearsal_batch_size", 256), seed=rehearsal_seed,
+                reset_prefix_fraction=reset_prefix_fraction)
             provenance = {e['id']: e for e in meta['episodes']}
             for _, e in episodes:
                 if e['split'] == 'train':
@@ -284,6 +293,8 @@ def main():
     training.add_argument("--rehearsal-data", help="Optional accepted human demonstrations; train split only")
     training.add_argument("--rehearsal-updates", type=int, default=4)
     training.add_argument("--rehearsal-batch-size", type=int, default=256)
+    training.add_argument("--rehearsal-reset-prefix-fraction", type=float, default=0.,
+                          help="Train-only zero-history reset examples; 0 disables, maximum 0.5")
     training.add_argument("--checkpoint-every", type=int, default=10000)
     initial = training.add_mutually_exclusive_group()
     initial.add_argument("--resume")
@@ -294,6 +305,8 @@ def main():
     training.add_argument("--device", default="auto")
     training.set_defaults(func=train)
     evaluation = commands.add_parser("evaluate")
+    evaluation.add_argument("--history-padding", choices=["zero", "repeat-first"], default="zero",
+                            help="Experimental reset-history comparison; does not change training or saved policy defaults")
     evaluation.add_argument("--model", required=True)
     evaluation.add_argument("--episodes", type=int, default=10)
     evaluation.add_argument("--device", default="auto")
@@ -308,8 +321,8 @@ def main():
                             help="Independent lockstep game processes; realtime/case evaluation stays serial")
     evaluation.add_argument("--output", default="runs/evaluation")
     evaluation.add_argument("--split", choices=["train", "dev", "validation", "test"], default="dev")
-    evaluation.add_argument("--queue", help="Training-bank correction queue; requires --split train")
-    evaluation.add_argument("--case", help="Re-evaluate one correction case from its original seed")
+    evaluation.add_argument("--queue", help="Full-prefix takeover queue; requires --split train --workers 1")
+    evaluation.add_argument("--case", help="Verify/replay one takeover case, or restart a legacy correction case")
     evaluation.add_argument("--realtime", action="store_true", help="Keep simulation running during inference")
     evaluation.add_argument("--save-frames", action="store_true")
     evaluation.add_argument("--diagnostics", action="store_true",
