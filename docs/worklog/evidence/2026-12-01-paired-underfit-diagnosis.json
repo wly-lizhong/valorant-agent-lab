@@ -1,0 +1,152 @@
+{
+  "partition": "train",
+  "prior_experiment": "paired-replay-20261201",
+  "models": {
+    "native-pairs": [
+      {
+        "seed": 518,
+        "count": 35,
+        "accuracy": {
+          "native": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9142857142857143,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "replayed": [
+            1.0,
+            1.0,
+            1.0,
+            0.9714285714285714,
+            0.8857142857142857,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "wrong_replayed_pitch_steps": [
+          7,
+          13,
+          16,
+          22
+        ],
+        "wrong_replayed_yaw_steps": [
+          13
+        ]
+      },
+      {
+        "seed": 517,
+        "count": 35,
+        "accuracy": {
+          "native": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9714285714285714,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "replayed": [
+            0.9714285714285714,
+            1.0,
+            1.0,
+            0.9142857142857143,
+            0.8571428571428571,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "wrong_replayed_pitch_steps": [
+          0,
+          11,
+          19,
+          27,
+          29
+        ],
+        "wrong_replayed_yaw_steps": [
+          11,
+          27,
+          29
+        ]
+      }
+    ],
+    "rendered-pairs": [
+      {
+        "seed": 518,
+        "count": 35,
+        "accuracy": {
+          "native": [
+            1.0,
+            0.9714285714285714,
+            1.0,
+            0.9428571428571428,
+            0.9428571428571428,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "replayed": [
+            1.0,
+            0.9714285714285714,
+            1.0,
+            1.0,
+            0.9428571428571428,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "wrong_replayed_pitch_steps": [
+          7,
+          16
+        ],
+        "wrong_replayed_yaw_steps": []
+      },
+      {
+        "seed": 517,
+        "count": 35,
+        "accuracy": {
+          "native": [
+            1.0,
+            0.9714285714285714,
+            1.0,
+            0.9714285714285714,
+            0.9142857142857143,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "replayed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9714285714285714,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "wrong_replayed_pitch_steps": [
+          19
+        ],
+        "wrong_replayed_yaw_steps": []
+      }
+    ]
+  },
+  "failure": {
+    "seed": 518,
+    "first_deviation_zero_based": 7,
+    "human_pitch_degrees": -12,
+    "model_pitch_degrees": -4,
+    "matching_first_actions": 7,
+    "source": "same70 train-pair bank and autonomous train trace; no dev labels"
+  }
+}

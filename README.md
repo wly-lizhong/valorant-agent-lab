@@ -1,8 +1,14 @@
 # VALORANT Agent Lab
 
+## 最新工作记录与训练方案
+
+2026-12-01更新：[当前状态](docs/worklog/STATUS.md)、[完整工作记录](docs/worklog/README.md)、[时序视觉策略重建方案](docs/sequence-policy-rebuild.md)、[方案选择与研究依据](docs/research/sequence-policy-decision-2026-12-01.md)、[实施提示词](docs/sequence-policy-implementation-prompt.md)。
+
+本分支共享最新文档，保持原有运行代码；真实接管与训练实现位于[本次Windows分支实现快照](https://github.com/wly-lizhong/valorant-agent-lab/tree/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1)。新ConvLSTM主线尚在准备，未发布已训练完成的新模型；本次同步未更新云端服务。
+
 基于 [CA-VAL-AIM](https://github.com/Pyromesis/CA-VAL-AIM) 的视觉 FPS 智能体训练项目，使用莲华古城（Lotus）真实地图资源。运行独立训练器不需要安装官方 VALORANT。
 
-**当前版本提供第一阶段的环境和学习工具：沿路线移动 → 处理可见敌人 → 必要时换弹 → 继续到达目的地。尚未提供训练成熟、能流畅参战的模型。** 工程验证、学习效果和实时性能分别报告，见[验证记录](docs/validation.md)。
+**当前版本提供第一阶段的环境和学习工具：沿路线移动 → 处理可见敌人 → 必要时换弹 → 继续到达目的地。尚未提供训练成熟、能流畅参战的模型。** 工程验证、学习效果和实时性能分别报告，见[验证记录](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/validation.md)。
 
 **开发交接：先看[当前状态](docs/worklog/STATUS.md)与[开发/实验工作记录](docs/worklog/README.md)。** 记录每次发现、改动原因、验证结果和下一步，并区分已推送代码、本地待同步修改与云端实验的最后观测。新增工作按[模板](docs/worklog/TEMPLATE.md)留记录；GitHub 只展示已推送的版本，不实时镜像本机或训练日志。
 
@@ -10,7 +16,7 @@
 
 工作记录同时提供在 `main` 与 `windows-recorder`。两者源码版本不同；本轮文档同步不改变运行代码。当前 Windows 本机录制与新训练工具位于 `windows-recorder`，历史实验记录中的“已发布”需结合其明确列出的分支和提交阅读。
 
-**0.3 版提供中文浏览器示范台，并新增独立的中文选关实时试玩入口。** 本地低配、无 GPU 电脑用于写代码、SSH 和浏览器操作；地图渲染、示范保存、训练与评估放在无桌面 Linux 云端。示范台使用逐帧确认的 PNG 通道；实时试玩使用连续运行的游戏、VNC 画面与独立相对鼠标输入，目前不录制训练数据。云端 V100 已验证实际渲染、中文选关直达 Lotus、转向、开枪与返回选关；这不代表已验证长期低延迟或训练效果。见[示范采集指南](docs/cloud-workflow.md)与[中文选关实时试玩](docs/desktop-trial.md)。
+**0.3 版提供中文浏览器示范台，并新增独立的中文选关实时试玩入口。** 本地低配、无 GPU 电脑用于写代码、SSH 和浏览器操作；地图渲染、示范保存、训练与评估放在无桌面 Linux 云端。示范台使用逐帧确认的 PNG 通道；实时试玩使用连续运行的游戏、VNC 画面与独立相对鼠标输入，目前不录制训练数据。云端 V100 已验证实际渲染、中文选关直达 Lotus、转向、开枪与返回选关；这不代表已验证长期低延迟或训练效果。见[示范采集指南](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/cloud-workflow.md)与[中文选关实时试玩](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/desktop-trial.md)。
 
 ## 第一阶段现在能做什么
 
@@ -39,7 +45,7 @@
 4. 按失败队列补课，混合正常示范重新训练；再比较 PPO 微调收益。
 5. 在实际目标硬件上做实时评估，随后扩展跟队、守点和爆破回合。
 
-详细操作见[第一阶段使用手册](docs/stage1-guide.md)。
+详细操作见[第一阶段使用手册](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/stage1-guide.md)。
 
 ## Ubuntu 服务器准备
 
@@ -51,7 +57,7 @@ bash scripts/start_cloud.sh
 
 它完成依赖安装、地图校验、引擎构建、GPU 显示、自检和网页启动，随后打印朋友电脑所需的 SSH 隧道命令与登录方式。以后重启使用同一条命令；不会自动开始长训练。以下保留分步安装方式。
 
-目标为 Ubuntu 22.04/24.04 x86_64 + NVIDIA。仓库包含约 74 MB 的 Lotus 地图包，无需 Git LFS；地图归属见[资源说明](assets/NOTICE.md)。
+目标为 Ubuntu 22.04/24.04 x86_64 + NVIDIA。仓库包含约 74 MB 的 Lotus 地图包，无需 Git LFS；地图归属见[资源说明](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/assets/NOTICE.md)。
 
 当前训练平台已确定为矩池云，先按[矩池云首次启动与验收](docs/matpool.md)确认镜像、网盘挂载和 GPU 图形能力。标准 Linux 镜像通常运行在容器中；能使用 CUDA 尚不能证明能渲染游戏，具体实例仍待实机检查。
 
@@ -66,9 +72,9 @@ python scripts/bootstrap.py --maps-dir assets/maps-data --skip-build
 bash scripts/setup_cloud.sh
 ```
 
-接着按[云端指南第 3 节](docs/cloud-workflow.md#3-启动-gpu-图形会话)准备 GPU 显示，运行 `bash scripts/run_cloud.sh smoke`。启动器会检查真实渲染设备；普通账号可用 sudo 单独启动显示服务。
+接着按[云端指南第 3 节](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/cloud-workflow.md#3-启动-gpu-图形会话)准备 GPU 显示，运行 `bash scripts/run_cloud.sh smoke`。启动器会检查真实渲染设备；普通账号可用 sudo 单独启动显示服务。
 
-按[服务器说明](docs/server.md)安装 PyTorch 2.8.0 的 CPU/CUDA 版本，再安装训练依赖：
+按[服务器说明](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/server.md)安装 PyTorch 2.8.0 的 CPU/CUDA 版本，再安装训练依赖：
 
 ```bash
 pip install -r requirements-train.txt
@@ -85,7 +91,7 @@ GPU 显示通过检查后，在云端启动：
 bash scripts/run_cloud.sh web --queue runs/corrections
 ```
 
-本地建立 SSH 隧道后打开 `http://127.0.0.1:8765`，输入云端 `runs/web/access-token` 文件中的口令。选择课程或纠错题，点击“加载场景”→“开始操作并录制”，成功后确认提交。切走窗口、断线或超时会停止并排除本段。完整命令见[连接与操作步骤](docs/cloud-workflow.md#4-浏览器连接先使用-ssh-隧道)。
+本地建立 SSH 隧道后打开 `http://127.0.0.1:8765`，输入云端 `runs/web/access-token` 文件中的口令。选择课程或纠错题，点击“加载场景”→“开始操作并录制”，成功后确认提交。切走窗口、断线或超时会停止并排除本段。完整命令见[连接与操作步骤](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/cloud-workflow.md#4-浏览器连接先使用-ssh-隧道)。
 
 可选桌面录制器供已有显示器和图形环境的机器使用：
 
@@ -132,12 +138,12 @@ PPO 默认每 25,000 步做 3 个开发回合评估，并把代表性失败放�
 
 浏览器步进示范台已实现，原速视频串流与实际云端手感仍需后续验证。任意时刻场景快照、声音输入、图像目标导航、长期记忆、技能和外接键鼠仍未实现。完整官方客户端机制校准、模型量化和低配部署优化继续按后续阶段推进。
 
-- [第一阶段使用手册](docs/stage1-guide.md)：课程、录制、重放、BC/PPO、纠错、原速验收。
-- [云端工作流](docs/cloud-workflow.md)：低配开发端、无桌面 Linux、GPU 渲染与远程人工入口的分工及缺口。
+- [第一阶段使用手册](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/stage1-guide.md)：课程、录制、重放、BC/PPO、纠错、原速验收。
+- [云端工作流](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/cloud-workflow.md)：低配开发端、无桌面 Linux、GPU 渲染与远程人工入口的分工及缺口。
 - [矩池云操作指南](docs/matpool.md)：持久化目录、实例图形验收、带平台端口的 SSH 隧道和换机恢复。
-- [目标、状态与路线图](docs/research/project-status-and-roadmap.md)：工作包、能力门槛与后续安排。
-- [人工纠错与训练路线](docs/research/human-correction-plan.md)：DAgger/DART、规则协作、云端分工、选型理由。
-- [CS:GO 与具身智能参考](docs/research/reference-projects.md)、[系统设计](docs/research/system-design.md)、[数据与评估规范](docs/research/data-training-evaluation.md)、[决策记录](docs/research/decisions.md)。
+- [目标、状态与路线图](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/research/project-status-and-roadmap.md)：工作包、能力门槛与后续安排。
+- [人工纠错与训练路线](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/research/human-correction-plan.md)：DAgger/DART、规则协作、云端分工、选型理由。
+- [CS:GO 与具身智能参考](docs/research/reference-projects.md)、[系统设计](docs/research/system-design.md)、[数据与评估规范](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/research/data-training-evaluation.md)、[决策记录](docs/research/decisions.md)。
 - [教学手册](docs/research/beginner-guide.md)、[来源及评论台账](docs/research/teaching-source-ledger.md)、[训练任务卡](docs/research/training-task-cards.md)。
 
 ## 开发与验证
@@ -151,6 +157,6 @@ python scripts/bootstrap.py
 bash scripts/run_linux.sh smoke
 ```
 
-地图机制的完整集成检查使用 `scripts/validate_stage1.py`，见[验证记录](docs/validation.md)。其中的测试控制器读取坐标来检查环境，数据明确标为 `script_test`，普通 BC 命令会拒绝将它冒充真人示范。
+地图机制的完整集成检查使用 `scripts/validate_stage1.py`，见[验证记录](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/validation.md)。其中的测试控制器读取坐标来检查环境，数据明确标为 `script_test`，普通 BC 命令会拒绝将它冒充真人示范。
 
 源码在 `engine/overlay/` 与 `src/valorant_lab/`；上游版本由 `dependencies.lock.json` 固定。`external/`、`.tools/`、本机配置、示范、日志和权重不提交 Git。GitHub Actions 模板在 `ci/checks.yml`，尚未启用；功能验证结果以实际记录为准。

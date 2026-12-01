@@ -1,0 +1,284 @@
+{
+  "tag": "demos-20261201-052244-badf72",
+  "url": "https://github.com/wly-lizhong/valorant-agent-lab/releases/tag/demos-20261201-052244-badf72",
+  "checked_at": "2026-12-01T05:34:01.437284+00:00",
+  "model_sha256": "b29326b0db93ac8eda04de1bd31680bfe0bc37c235dd7165790f349dd6ab562e",
+  "archive_sha256": "f0d92584d7babde3950fdbf189d726d23a0797a0d331af989aa03d0e965220c3",
+  "archive_bytes": 445923920,
+  "archive_verification": "Used existing local upload bytes matching the GitHub server digest; no redundant 425 MiB ZIP download.",
+  "remote_server_digest_verified": true,
+  "remote_checksum_download_verified": true,
+  "uploaded_total_episodes": 81,
+  "uploaded_files_verified": 412,
+  "uploaded_schemas": {
+    "valorant-demo-v1": 59,
+    "valorant-demo-v2": 22
+  },
+  "uploaded_splits": {
+    "validation": 14,
+    "train": 67
+  },
+  "data_pools": {
+    "old_success": {
+      "episodes": 51,
+      "expert_steps": 4924
+    },
+    "corrections": {
+      "episodes": 22,
+      "expert_steps": 3092
+    }
+  },
+  "totals": {
+    "raw_steps": 8527,
+    "prefix_steps": 5435,
+    "expert_steps": 3092,
+    "human_shots": 40,
+    "human_hits": 30,
+    "human_kills": 17,
+    "human_moving_shots": 0,
+    "post_kill_actual_shots": 6
+  },
+  "old_rehearsal_recovery": {
+    "baseline_train": 51,
+    "present_in_recording_root": 45,
+    "recovered_to_separate_directory": 6,
+    "original_recording_root_modified": false,
+    "historical_archive_sha256": "85ba9c6fca51576695a0bbc1cd8ce10bf1a92cdca8021dab54f0572c0d549831",
+    "episodes": [
+      {
+        "episode_id": "episode-428c5cee07274fe4",
+        "manifest_sha256": "280903dbda9b256df7652a1a9f76ceed966b171d4d309bc80224ecedf020cb80",
+        "source_tag": "demos-20261128-075033-e3fdf3"
+      },
+      {
+        "episode_id": "episode-572ada9eb73a45e2",
+        "manifest_sha256": "f8dd8981bd9d234298349d1238f415b6a2355397434e0afb14f301de1e95f5b5",
+        "source_tag": "demos-20261128-075033-e3fdf3"
+      },
+      {
+        "episode_id": "episode-7ab9932e336d4367",
+        "manifest_sha256": "ccabc41a2d88ade40b8fb37c9060d6598cff3722e681092b621e1e071eb7bc80",
+        "source_tag": "demos-20261128-075033-e3fdf3"
+      },
+      {
+        "episode_id": "episode-a093cb4285de4909",
+        "manifest_sha256": "5b9f2c3ac2997ddb5b6043266e34e6281a8abda55ab460ef62262d04ee42836a",
+        "source_tag": "demos-20261128-075033-e3fdf3"
+      },
+      {
+        "episode_id": "episode-b14ee2fb8e374705",
+        "manifest_sha256": "04314e6d882f88656970eb9de6fa749e733c649eca46685c08d4f4b6a590c0df",
+        "source_tag": "demos-20261128-075033-e3fdf3"
+      },
+      {
+        "episode_id": "episode-fefd1d3b3a894ece",
+        "manifest_sha256": "0973dfef0fccf6cd46ff0f00895743a3558e79bbbdc61783e54b3945cc8b1cc8",
+        "source_tag": "demos-20261128-075033-e3fdf3"
+      }
+    ]
+  },
+  "schema": "valorant-correction-upload-audit-summary-v1",
+  "worklog_id": "WL-20261201-14",
+  "audit_completed_at": "2026-12-01T05:38:45.183287+00:00",
+  "source_head": "7f337d8e9dbd18b1e01e6d5b224f555461d3ae38",
+  "source_status": "Local uncommitted takeover implementation; HEAD alone does not identify the running recorder.",
+  "case_coverage": {
+    "issued": 22,
+    "accepted": 22,
+    "missing": 0,
+    "duplicate_successes": 0,
+    "strict_human_task_successes": 22,
+    "rejected_local_attempts": 3
+  },
+  "course_counts": {
+    "lotus-capture-clear-left-v1": 1,
+    "lotus-capture-left-v1": 3,
+    "lotus-capture-right-v1": 6,
+    "lotus-close-engagement-v1": 3,
+    "lotus-recovery-v1": 4,
+    "lotus-shooting-v1": 5
+  },
+  "human_behavior": {
+    "combat_cases": 17,
+    "cases_with_kill_and_continued_movement": 17,
+    "kill_to_move_seconds_range": [
+      0.55,
+      1.35
+    ],
+    "recovery_joint_successes": 4,
+    "recovery_episodes": 4,
+    "no_enemy_cases": 5,
+    "no_enemy_human_shots": 0,
+    "longest_noop_seconds": 0.9500000000000001,
+    "longest_blocked_input_seconds": 0.0,
+    "within_budget_recovered_stalls": 7
+  },
+  "checks_passed": [
+    "GitHub asset size/digest and downloaded checksum matched existing local upload ZIP",
+    "All 412 bundle files/hash entries and local episode contents matched",
+    "22 unique train-only issued cases matched exact 65k source and immutable task identities",
+    "All 8527 raw pre-action RGB frames, actual actions, step order and timing checked",
+    "5435 agent-prefix steps received zero expert labels; only 3092 human steps supervised",
+    "Zero-step handoff and first four expert histories checked using actual local RGB",
+    "Final success checked against actual native final state; recovery joint criterion retained",
+    "Three rejected local takeover attempts absent from upload and expert masks all zero",
+    "51 exact frozen old-train episodes restored separately; all manifests/chunks checked",
+    "Existing fine-tune loader selected 51 old and 22 correction train episodes only"
+  ],
+  "visual_review": {
+    "reviewer": "assistant_visual_inspection",
+    "checked_at": "2026-12-01T05:38:45.181918+00:00",
+    "method": "Six contact sheets, six actual local pre-action RGB frames per case; not a full video review.",
+    "cases": [
+      {
+        "case_id": "08398a782c4a8ef8",
+        "file": "08398a782c4a8ef8-review.jpg",
+        "sha256": "3e73beb2981caf1e2e4025a16c10ca156203ee87410f9951608b703fa6a76773",
+        "observation": "墙边恢复、瞄准射击后继续前进；短暂收枪尾段另以实际动作核对。"
+      },
+      {
+        "case_id": "4cb512ca8b082efa",
+        "file": "4cb512ca8b082efa-review.jpg",
+        "sha256": "c95ab511d8fbed81610110b986ddf8c2c9e03af6e8c75783e467601b563b3a5f",
+        "observation": "从向下偏视及墙边恢复，处理远处目标，继续原路线。"
+      },
+      {
+        "case_id": "8c8c597eadaf8b42",
+        "file": "8c8c597eadaf8b42-review.jpg",
+        "sha256": "20daacfb11fac56c2b130d56e54f3e4487c7a5a6bd0b2d4f5033036692b71ca3",
+        "observation": "接管起始明显俯视，回正后射击，随后继续到终点。"
+      },
+      {
+        "case_id": "25f4a8ef832954b1",
+        "file": "25f4a8ef832954b1-review.jpg",
+        "sha256": "4ede2dd737f6dae51e46960daafddc0ac90aa6a65221114588114c75626c30c6",
+        "observation": "从仰视墙面恢复到道路与终点；全真人段没有开火。"
+      },
+      {
+        "case_id": "89a87b77df91bda9",
+        "file": "89a87b77df91bda9-review.jpg",
+        "sha256": "89cc0b227a55cae1823a22bad43a842e27da2b013bce6e295e0fd0a5f5690a4e",
+        "observation": "回正视角并继续移动，结束画面水平；没有开火。"
+      },
+      {
+        "case_id": "a2e611453c9e09ed",
+        "file": "a2e611453c9e09ed-review.jpg",
+        "sha256": "4863eecc0bc8fb7cc58a12dd480ca6c657ab1b3f94cb15c42ef2c467ac571c18",
+        "observation": "无人偏角场景调整方向并走到终点；没有开火。"
+      }
+    ]
+  },
+  "behavior_notes": [
+    {
+      "episode_id": "episode-ac0407149b9d47c1",
+      "case_id": "113f1c5f7ba2032b",
+      "scenario": "lotus-capture-right-v1",
+      "seed": 514,
+      "post_kill_actual_shots": 1,
+      "post_kill_shot_delays_seconds": [
+        0.1
+      ],
+      "post_kill_release_seconds": 0.15000000000000002,
+      "fire_repressed_after_kill": false
+    },
+    {
+      "episode_id": "episode-203e35aa18ce4d03",
+      "case_id": "9aea8cd085ddb632",
+      "scenario": "lotus-capture-right-v1",
+      "seed": 515,
+      "post_kill_actual_shots": 1,
+      "post_kill_shot_delays_seconds": [
+        0.1
+      ],
+      "post_kill_release_seconds": 0.15000000000000002,
+      "fire_repressed_after_kill": false
+    },
+    {
+      "episode_id": "episode-09d16ba41ada4391",
+      "case_id": "eb4acb6289e5e3b6",
+      "scenario": "lotus-capture-right-v1",
+      "seed": 517,
+      "post_kill_actual_shots": 1,
+      "post_kill_shot_delays_seconds": [
+        0.1
+      ],
+      "post_kill_release_seconds": 0.15000000000000002,
+      "fire_repressed_after_kill": false
+    },
+    {
+      "episode_id": "episode-0b51fe17ed6c43ca",
+      "case_id": "08398a782c4a8ef8",
+      "scenario": "lotus-shooting-v1",
+      "seed": 511,
+      "post_kill_actual_shots": 1,
+      "post_kill_shot_delays_seconds": [
+        0.1
+      ],
+      "post_kill_release_seconds": 0.15000000000000002,
+      "fire_repressed_after_kill": false
+    },
+    {
+      "episode_id": "episode-18270c836e10400c",
+      "case_id": "4cb512ca8b082efa",
+      "scenario": "lotus-shooting-v1",
+      "seed": 512,
+      "post_kill_actual_shots": 1,
+      "post_kill_shot_delays_seconds": [
+        0.1
+      ],
+      "post_kill_release_seconds": 0.15000000000000002,
+      "fire_repressed_after_kill": false
+    },
+    {
+      "episode_id": "episode-b1f9cd592b0c4fa8",
+      "case_id": "38d76701861cfdbf",
+      "scenario": "lotus-shooting-v1",
+      "seed": 514,
+      "post_kill_actual_shots": 1,
+      "post_kill_shot_delays_seconds": [
+        0.1
+      ],
+      "post_kill_release_seconds": 0.15000000000000002,
+      "fire_repressed_after_kill": false
+    }
+  ],
+  "selection_decision": "Keep all 22 with six short fire-release-tail warnings; no relabeling or masking of actual human actions. No rerecording required for the first bounded experiment.",
+  "proposal": {
+    "parent_sha256": "b29326b0db93ac8eda04de1bd31680bfe0bc37c235dd7165790f349dd6ab562e",
+    "max_updates": 128,
+    "checkpoint_updates": [
+      64,
+      128
+    ],
+    "learning_rate": 5e-06,
+    "batch_size": 256,
+    "correction_fraction": 0.25,
+    "seed": 12042,
+    "ppo_updates": 0,
+    "attempts": 1,
+    "training_seconds_limit": 1800,
+    "comparison_seconds_limit": 7200,
+    "development": "Eight unchanged courses x dev144-151, 64 episodes per model; baseline and both fixed checkpoints. Final test untouched.",
+    "status": "proposal_only_not_frozen_or_executed"
+  },
+  "limitations": [
+    "Human task success and engineering checks do not establish model improvement.",
+    "Six contact-sheet inspections are not a full video review of all recordings.",
+    "Seven bounded pauses passed existing human timing checks; smoothness without any stutter is not claimed.",
+    "Baseline ZIP absent locally; cloud runtime/source/model must be revalidated and a plan frozen before any authorized execution.",
+    "This audit did not connect to the cloud, run inference/training, or perform new cross-platform replay.",
+    "Only the user demo Release is public; audit documents, code and restored rehearsal staging remain local."
+  ],
+  "original_data_changed": false,
+  "training_started": false,
+  "cloud_connected": false,
+  "goal_resumed": false,
+  "code_pushed": false,
+  "local_artifacts": {
+    "audit.py": "b150c0be16426217bd60fc5d4b1e97d101150a6e8f1ac98af8e9853fdaccecdd",
+    "audit.json": "d8d9f6868e32328ab9ae11525a50cd1d474a408f28b9425866891d09d48bef39",
+    "dataset-manifest.json": "3a78e4d113f79036abce6454982155af4cac50dc654cb56ddb23f24300e7346d",
+    "bc-proposal.json": "b17ddf99590c3f4058f8342e3071ad432fbfaadec2719033971b7a52a8114424",
+    "visual-review.json": "e2e87c2308fdc9e702f746847c74f5477d0f67c49a9073fd0f5eb3e9e50c2e08"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "valorant-failure-diagnosis-v1",
+  "models": {
+    "new32k": {
+      "model_sha256": "ec3f5e844d4a7da564683e9f08ee5494fa7466ca6607681ddf262975412b4788",
+      "report_sha256": "e71e99594cb719909bafc58674e9e18d0c0797e1fb5a4a53069e2b83bf7ae0a3",
+      "training_fingerprint": "680918a9e37f6a7553fa356d61c6d233691e3fd0c495fa12e06d4747698a9a10",
+      "groups": {
+        "right": {
+          "episodes": 2,
+          "fire_correct": 3,
+          "fire_labels": 4,
+          "pitch_down_correct": 11,
+          "pitch_down_labels": 13,
+          "stop_correct": 110,
+          "stop_labels": 129
+        },
+        "recovery": {
+          "episodes": 2,
+          "fire_correct": 0,
+          "fire_labels": 0,
+          "pitch_down_correct": 27,
+          "pitch_down_labels": 51,
+          "stop_correct": 117,
+          "stop_labels": 127
+        },
+        "new-combat": {
+          "episodes": 4,
+          "fire_correct": 5,
+          "fire_labels": 8,
+          "pitch_down_correct": 21,
+          "pitch_down_labels": 26,
+          "stop_correct": 231,
+          "stop_labels": 256
+        }
+      }
+    },
+    "new65k": {
+      "model_sha256": "8b156f887a4d4f2168a695744a48a4f3887a06ba46d44e4facbcc9df7f74c0e9",
+      "report_sha256": "01691af043afcb909d8b1a3764f081a2f819ea1169d054dc82cbf8ed9b9c332c",
+      "training_fingerprint": "680918a9e37f6a7553fa356d61c6d233691e3fd0c495fa12e06d4747698a9a10",
+      "groups": {
+        "right": {
+          "episodes": 2,
+          "fire_correct": 4,
+          "fire_labels": 4,
+          "pitch_down_correct": 13,
+          "pitch_down_labels": 13,
+          "stop_correct": 115,
+          "stop_labels": 129
+        },
+        "recovery": {
+          "episodes": 2,
+          "fire_correct": 0,
+          "fire_labels": 0,
+          "pitch_down_correct": 42,
+          "pitch_down_labels": 51,
+          "stop_correct": 113,
+          "stop_labels": 127
+        },
+        "new-combat": {
+          "episodes": 4,
+          "fire_correct": 8,
+          "fire_labels": 8,
+          "pitch_down_correct": 26,
+          "pitch_down_labels": 26,
+          "stop_correct": 237,
+          "stop_labels": 256
+        }
+      }
+    }
+  },
+  "source_sha": "85562289dd6c4fe77cd4ccdec2b6a4436af819d4",
+  "partition": "train",
+  "dev_review": "two existing 32k episodes seed200144, not training labels",
+  "source_attempts": {
+    "new32k": 2,
+    "new65k": 1
+  },
+  "first_failure": "module lookup failed before inference; corrected explicit frozen-source PYTHONPATH",
+  "final_test_used": false,
+  "decision": "Compare four vs six online courses from the same65k parent,32k fresh optimization each; existing data are partly learned, no evidence yet requiring more capture.",
+  "limits": "Offline association does not prove gameplay or generalization; review covers only two failure episodes; no PPO-forgetting conclusion from these probes."
+}

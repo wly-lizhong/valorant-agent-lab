@@ -1,0 +1,114 @@
+{
+  "schema": "valorant-correction-bc-startup-v1",
+  "worklog_id": "WL-20261201-15",
+  "experiment_id": "correction-bc-20261201-r1",
+  "status": "training_running_evaluation_pending",
+  "recorded_at": "2026-12-01T06:08:01.765766+00:00",
+  "server_observed_at": "2026-12-01T06:07:17.866372+00:00",
+  "server_clock_note": "Server is approximately65s ahead of client; timestamps retained without silently correcting them.",
+  "baseline_sha256": "b29326b0db93ac8eda04de1bd31680bfe0bc37c235dd7165790f349dd6ab562e",
+  "baseline_steps": 65536,
+  "source_archive_sha256": "75a3728e8177a7211de7832b3e36180b748ab906877f965bedd6398ae077a317",
+  "source_base_sha": "7f337d8e9dbd18b1e01e6d5b224f555461d3ae38",
+  "uncommitted_source_frozen": true,
+  "controller_sha256": "23667132e2fc66a5922ff0f03b03da595254c3c5bb870cf898ddda43db085664",
+  "pipeline_sha256": "f3a79cf6b982c38a9bcf3ec4fcdbbf544b05edc92c7279193ac0a6b82cd98ff5",
+  "plan_identity_sha256": "4e3e1b090d20e8942ffe812c6eb1a3122b204060234db073ced41398da555e5d",
+  "dataset_allowlist_sha256": "3a78e4d113f79036abce6454982155af4cac50dc654cb56ddb23f24300e7346d",
+  "release_tag": "demos-20261201-052244-badf72",
+  "release_sha256": "f0d92584d7babde3950fdbf189d726d23a0797a0d331af989aa03d0e965220c3",
+  "pool_counts": {
+    "old_success": 51,
+    "corrections": 22
+  },
+  "expert_steps": {
+    "old_success": 4924,
+    "corrections": 3092
+  },
+  "training": {
+    "max_updates": 128,
+    "eval_every": 64,
+    "batch_size": 256,
+    "learning_rate": 5e-06,
+    "correction_fraction": 0.25,
+    "seed": 12042,
+    "cpu_threads": 4,
+    "device": "cuda"
+  },
+  "ppo_updates": 0,
+  "checkpoint_updates": [
+    64,
+    128
+  ],
+  "comparison": {
+    "models": 3,
+    "courses": 8,
+    "episodes_per_course": 8,
+    "episodes_total": 192,
+    "split": "dev",
+    "seed_group": 144,
+    "test_used": false
+  },
+  "preparation": {
+    "completed": true,
+    "seconds": 51.51326182112098,
+    "tests_passed": 181,
+    "source_data_identity_verified": true,
+    "initial_failure": "GitHub returned200 but download throughput under4KiB/s; only own curl stopped before any training.",
+    "one_recovery": "SFTP of exact audited local ZIP; first error,partial file andv1controller retained; source/data/recipe/deadline unchanged."
+  },
+  "startup_observation": {
+    "state": "running",
+    "first_checkpoint_available": false,
+    "gpu_samples": {
+      "count": 27,
+      "max_utilization_percent": 0.0,
+      "max_memory_mib": 1926.0,
+      "last": {
+        "time_ns": 1796105237147856529,
+        "stage": "bc-train",
+        "utilization_percent": 0.0,
+        "memory_mib": 1926.0,
+        "power_w": 72.44
+      }
+    },
+    "worker_error_exists": false,
+    "interpretation": "Startup sampling shows CPU data read/decompression and allocated GPU memory; it does not prove saturatedGPU or completed optimizer updates."
+  },
+  "estimated_minutes": {
+    "training": [
+      10,
+      20
+    ],
+    "comparison": [
+      20,
+      40
+    ],
+    "remaining_total": [
+      30,
+      60
+    ],
+    "certainty": "estimate_before_first64update_checkpoint"
+  },
+  "limits": {
+    "prepare_seconds": 600,
+    "train_seconds": 1800,
+    "comparison_seconds": 7200,
+    "attempts": 1
+  },
+  "absolute_deadline_utc": "2026-12-01T08:48:05.371036+00:00",
+  "original_baseline_unchanged": true,
+  "formal_tracked_dirty": false,
+  "automatic_next_step": "After successful boundedBC, freeze and execute comparison of baseline/update64/update128; stop on failure and save results.",
+  "model_improvement_verified": false,
+  "old_goal_resumed": false,
+  "github_pushed": false,
+  "production_deployed": false,
+  "local_receipt_hashes": {
+    "cloud-plan.json": "d36dd019c01fa46d09e504aa20a268766de09eebb9ff6d6c8eb4a1493a4f130c",
+    "cloud-tests.log": "2fc9cbdae654c924bb23911c40722e0ccfd120d5a77f58245f5f820850c50558",
+    "startup-verification.json": "e464decf5d91f4248f579d0b4ce3b54815647152b91826489a9e35c0c70fdbd1",
+    "pipeline-launch.json": "adfd731c42c0f03517aa083260e27205f7f58e3acea1b1feb95fbaa0db6de8cb"
+  },
+  "full_artifacts": "runs/correction-bc-20261201-r1/ (private cloud/local run artifacts,not shared via Git)"
+}

@@ -1,0 +1,158 @@
+{
+  "experiment_id": "reset-history-20261130",
+  "checked_at": "2026-11-30T12:23:41.555207+00:00",
+  "status": "passed",
+  "history_padding": "repeat-first",
+  "new_training_updates": 0,
+  "model_sha256": "dd75c536a0a737d97b503b5224e7dacde249b60e16c44d08815480e1cfd64014",
+  "dev": {
+    "route": {
+      "success": 8,
+      "steps": 815,
+      "shots": 4,
+      "hits": 0,
+      "kills": 0,
+      "noop_steps": 87,
+      "no_target_shots": 4,
+      "blocked_windows": 0,
+      "killed_but_failed": 0
+    },
+    "shooting": {
+      "success": 0,
+      "steps": 9600,
+      "shots": 193,
+      "hits": 0,
+      "kills": 0,
+      "noop_steps": 1556,
+      "no_target_shots": 0,
+      "blocked_windows": 432,
+      "killed_but_failed": 0
+    },
+    "close-engagement": {
+      "success": 4,
+      "steps": 5129,
+      "shots": 85,
+      "hits": 4,
+      "kills": 4,
+      "noop_steps": 602,
+      "no_target_shots": 0,
+      "blocked_windows": 320,
+      "killed_but_failed": 0
+    },
+    "close-clear": {
+      "success": 8,
+      "steps": 653,
+      "shots": 1,
+      "hits": 0,
+      "kills": 0,
+      "noop_steps": 147,
+      "no_target_shots": 1,
+      "blocked_windows": 0,
+      "killed_but_failed": 0
+    },
+    "left-engagement": {
+      "success": 3,
+      "steps": 6274,
+      "shots": 126,
+      "hits": 5,
+      "kills": 5,
+      "noop_steps": 580,
+      "no_target_shots": 0,
+      "blocked_windows": 391,
+      "killed_but_failed": 2
+    },
+    "right-engagement": {
+      "success": 3,
+      "steps": 6260,
+      "shots": 117,
+      "hits": 3,
+      "kills": 3,
+      "noop_steps": 1760,
+      "no_target_shots": 0,
+      "blocked_windows": 235,
+      "killed_but_failed": 0
+    },
+    "angled-clear": {
+      "success": 8,
+      "steps": 578,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "noop_steps": 37,
+      "no_target_shots": 0,
+      "blocked_windows": 0,
+      "killed_but_failed": 0
+    },
+    "view-recovery": {
+      "success": 0,
+      "steps": 9600,
+      "shots": 213,
+      "hits": 0,
+      "kills": 0,
+      "noop_steps": 2000,
+      "no_target_shots": 213,
+      "blocked_windows": 67,
+      "killed_but_failed": 0
+    }
+  },
+  "train": {
+    "513": {
+      "success": 0,
+      "steps": 1200,
+      "shots": 24,
+      "hits": 0,
+      "kills": 0,
+      "noop_steps": 48,
+      "no_target_shots": 0,
+      "blocked_windows": 0,
+      "killed_but_failed": 0
+    },
+    "514": {
+      "success": 0,
+      "steps": 1200,
+      "shots": 38,
+      "hits": 0,
+      "kills": 0,
+      "noop_steps": 48,
+      "no_target_shots": 0,
+      "blocked_windows": 147,
+      "killed_but_failed": 0
+    },
+    "517": {
+      "success": 0,
+      "steps": 1200,
+      "shots": 20,
+      "hits": 0,
+      "kills": 0,
+      "noop_steps": 586,
+      "no_target_shots": 20,
+      "blocked_windows": 4,
+      "killed_but_failed": 0
+    },
+    "518": {
+      "success": 0,
+      "steps": 1200,
+      "shots": 63,
+      "hits": 0,
+      "kills": 0,
+      "noop_steps": 199,
+      "no_target_shots": 63,
+      "blocked_windows": 18,
+      "killed_but_failed": 0
+    }
+  },
+  "totals": {
+    "success": 34,
+    "steps": 38909,
+    "shots": 739,
+    "hits": 12,
+    "kills": 12,
+    "noop_steps": 6769,
+    "no_target_shots": 218,
+    "blocked_windows": 1445,
+    "killed_but_failed": 2
+  },
+  "dev_episodes": 64,
+  "train_episodes": 4,
+  "final_test_used": false
+}

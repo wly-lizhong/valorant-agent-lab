@@ -1,0 +1,373 @@
+{
+  "partition": "train",
+  "mode": "prediction_diagnostic_not_autonomous_score",
+  "samples": 261,
+  "manifest_sha256": "02745808dacc03cd3daa0bca3b866e8ab1655f3e6d2e6d44a0a454f4ead8409f",
+  "npz_sha256": "e00c96289ceef62622f6a1587a55a7c3d700614a9d6daa4951d9df5542d641a7",
+  "models": {
+    "balanced-parent": {
+      "sha256": "437c355b2d71113c23c1665ef2543afc31d30d748cd38655069d72942c027f5f",
+      "variants": {
+        "native": [
+          {
+            "seed": 518,
+            "count": 139,
+            "before35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.9428571428571428,
+              0.9714285714285714,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "after35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "moving_labels": 74,
+            "predicted_move_on_moving": 74,
+            "wrong_move_offsets": []
+          },
+          {
+            "seed": 517,
+            "count": 122,
+            "before35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "after35_accuracy": [
+              0.9885057471264368,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "moving_labels": 73,
+            "predicted_move_on_moving": 72,
+            "wrong_move_offsets": [
+              49
+            ]
+          }
+        ],
+        "replayed": [
+          {
+            "seed": 518,
+            "count": 139,
+            "before35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.9714285714285714,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "after35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.9807692307692307,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "moving_labels": 74,
+            "predicted_move_on_moving": 74,
+            "wrong_move_offsets": []
+          },
+          {
+            "seed": 517,
+            "count": 122,
+            "before35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "after35_accuracy": [
+              0.9770114942528736,
+              0.9885057471264368,
+              1.0,
+              0.9655172413793104,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "moving_labels": 73,
+            "predicted_move_on_moving": 71,
+            "wrong_move_offsets": [
+              38,
+              49,
+              50
+            ]
+          }
+        ]
+      }
+    },
+    "control32k": {
+      "sha256": "d30eb46c5dec92c2f996212566ae0e3acb1da2bfcff30b48521e2523c836154b",
+      "variants": {
+        "native": [
+          {
+            "seed": 518,
+            "count": 139,
+            "before35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.9714285714285714,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "after35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "moving_labels": 74,
+            "predicted_move_on_moving": 74,
+            "wrong_move_offsets": []
+          },
+          {
+            "seed": 517,
+            "count": 122,
+            "before35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "after35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "moving_labels": 73,
+            "predicted_move_on_moving": 73,
+            "wrong_move_offsets": []
+          }
+        ],
+        "replayed": [
+          {
+            "seed": 518,
+            "count": 139,
+            "before35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "after35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.9903846153846154,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "moving_labels": 74,
+            "predicted_move_on_moving": 74,
+            "wrong_move_offsets": []
+          },
+          {
+            "seed": 517,
+            "count": 122,
+            "before35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "after35_accuracy": [
+              0.9885057471264368,
+              0.9885057471264368,
+              1.0,
+              0.9655172413793104,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "moving_labels": 73,
+            "predicted_move_on_moving": 72,
+            "wrong_move_offsets": [
+              38,
+              49
+            ]
+          }
+        ]
+      }
+    },
+    "camera32k": {
+      "sha256": "1ff2ed7d3b3fb268ab61e2cd04aa7892fba105dd277501d23eae4ef4b52416ac",
+      "variants": {
+        "native": [
+          {
+            "seed": 518,
+            "count": 139,
+            "before35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.9714285714285714,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "after35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "moving_labels": 74,
+            "predicted_move_on_moving": 74,
+            "wrong_move_offsets": []
+          },
+          {
+            "seed": 517,
+            "count": 122,
+            "before35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "after35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "moving_labels": 73,
+            "predicted_move_on_moving": 73,
+            "wrong_move_offsets": []
+          }
+        ],
+        "replayed": [
+          {
+            "seed": 518,
+            "count": 139,
+            "before35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "after35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.9903846153846154,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "moving_labels": 74,
+            "predicted_move_on_moving": 74,
+            "wrong_move_offsets": []
+          },
+          {
+            "seed": 517,
+            "count": 122,
+            "before35_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "after35_accuracy": [
+              0.9885057471264368,
+              0.9885057471264368,
+              1.0,
+              0.9655172413793104,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "moving_labels": 73,
+            "predicted_move_on_moving": 72,
+            "wrong_move_offsets": [
+              38,
+              49
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "interpretation": "Train517 original first-move frame predicts forward, but matched renderer predicts stop94.6%;post-prefix wrong strafe also exists. Full train trajectories re-render exactly; no new labels."
+}

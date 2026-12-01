@@ -1,0 +1,32 @@
+{
+  "model_sha256": "d31f77f6bc0d981d9bc858868504c357767c1e7085c800e9106c9a450c9c9ebc",
+  "partition": "train",
+  "episodes": 51,
+  "samples": 4547,
+  "pitch_counts": [
+    4,
+    14,
+    35,
+    211,
+    3956,
+    303,
+    24,
+    0,
+    0
+  ],
+  "recovery": [
+    {
+      "seed": 518,
+      "downward_samples": 31,
+      "recorded_history_correct": 29,
+      "stationary_history_correct": 16
+    },
+    {
+      "seed": 517,
+      "downward_samples": 20,
+      "recorded_history_correct": 18,
+      "stationary_history_correct": 5
+    }
+  ],
+  "final_test_used": false
+}

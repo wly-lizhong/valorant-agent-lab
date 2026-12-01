@@ -1,0 +1,842 @@
+{
+  "schema": "valorant-curriculum-coverage-review-v1",
+  "experiment_id": "curriculum-coverage-20261130",
+  "status": "completed_verified",
+  "finished_at": "2026-11-30T08:47:12Z",
+  "last_server_check": "2026-11-30T09:01:30.309479+00:00",
+  "exit_code": 0,
+  "source_sha": "85562289dd6c4fe77cd4ccdec2b6a4436af819d4",
+  "source_config_changes": [
+    "configs/curricula/lotus_recovery_focus_v1.json",
+    "configs/ppo-curriculum-coverage-20261130.json"
+  ],
+  "parent_sha256": "8b156f887a4d4f2168a695744a48a4f3887a06ba46d44e4facbcc9df7f74c0e9",
+  "verification": {
+    "schema": "valorant-coverage-verification-v1",
+    "status": "passed",
+    "checked_at": "2026-11-30T09:04:04.721100+00:00",
+    "fingerprint": "bf75fef411072956a2d0c78d9cbca968419a16852c01459a654914afc9535b18",
+    "stages": 34,
+    "artifacts_verified": 4909,
+    "models": {
+      "four-course-control": {
+        "16384": {
+          "sha256": "299b35c42c885ae21ee210b3cb796c9be9f57b72e5dea4a274583773a4f4636d",
+          "completed_updates": 128
+        },
+        "32768": {
+          "sha256": "c3d0b25d0d3b41818d1d30034ee4411930afd0026f94632954b216ab451ea867",
+          "completed_updates": 256
+        }
+      },
+      "six-course-focus": {
+        "16384": {
+          "sha256": "3713f568492b68501f6f3286994df01d98ce4ce1f7a9d0e3bd450c8f9ec77350",
+          "completed_updates": 128
+        },
+        "32768": {
+          "sha256": "3fe1de328344a5fffbcc1534d52b33c593bcd888b89de0294016989a388cca6f",
+          "completed_updates": 256
+        }
+      }
+    },
+    "reports_verified": 32,
+    "dev_games": 256,
+    "dev_engine_seeds": [
+      200144,
+      200145,
+      200146,
+      200147,
+      200148,
+      200149,
+      200150,
+      200151
+    ],
+    "train_episodes": 51,
+    "final_test_used": false,
+    "identity_unchanged": true
+  },
+  "final_test_used": false,
+  "promoted": false,
+  "candidates": {
+    "four-course-control": {
+      "additional_training_steps": 32768,
+      "training_seconds": 1130.5420026145875,
+      "training_gpu": {
+        "samples": 1017,
+        "mean_utilization_percent": 95.81219272369715,
+        "peak_memory_mib": 6328.0,
+        "mean_power_w": 168.6311602753196
+      },
+      "checkpoints": {
+        "16384": {
+          "model_sha256": "299b35c42c885ae21ee210b3cb796c9be9f57b72e5dea4a274583773a4f4636d",
+          "totals": {
+            "shots": 580,
+            "hits": 13,
+            "kills": 13,
+            "noop_steps": 18510,
+            "steps": 38863,
+            "no_target_shots": 29,
+            "no_target_episodes": 32,
+            "blocked_windows": 1850,
+            "killed_but_failed_episodes": 1,
+            "success": 35,
+            "episodes": 64,
+            "unique_actions": 124,
+            "action_head_counts": {
+              "forward": {
+                "1": 9761,
+                "0": 29101,
+                "2": 1
+              },
+              "strafe": {
+                "0": 38624,
+                "2": 238,
+                "1": 1
+              },
+              "movement_mode": {
+                "0": 38860,
+                "2": 3
+              },
+              "yaw": {
+                "1": 852,
+                "2": 3190,
+                "4": 24254,
+                "3": 3728,
+                "6": 3689,
+                "5": 2789,
+                "7": 333,
+                "0": 19,
+                "8": 9
+              },
+              "pitch": {
+                "4": 31006,
+                "3": 4213,
+                "5": 3036,
+                "2": 374,
+                "6": 234
+              },
+              "jump": {
+                "0": 38860,
+                "1": 3
+              },
+              "fire": {
+                "0": 37950,
+                "1": 913
+              },
+              "reload": {
+                "0": 38860,
+                "1": 3
+              }
+            }
+          },
+          "courses": {
+            "route": {
+              "success": 7,
+              "episodes": 8,
+              "shots": 24,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 1733,
+              "steps": 2433,
+              "blocked_windows": 0,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "shooting": {
+              "success": 2,
+              "episodes": 8,
+              "shots": 141,
+              "hits": 2,
+              "kills": 2,
+              "noop_steps": 1989,
+              "steps": 7911,
+              "blocked_windows": 1330,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": [
+                207,
+                47
+              ]
+            },
+            "close-engagement": {
+              "success": 5,
+              "episodes": 8,
+              "shots": 83,
+              "hits": 5,
+              "kills": 5,
+              "noop_steps": 1757,
+              "steps": 4128,
+              "blocked_windows": 65,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": [
+                84,
+                21,
+                13,
+                25,
+                14
+              ]
+            },
+            "close-clear": {
+              "success": 8,
+              "episodes": 8,
+              "shots": 1,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 121,
+              "steps": 511,
+              "blocked_windows": 0,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "left-engagement": {
+              "success": 5,
+              "episodes": 8,
+              "shots": 69,
+              "hits": 6,
+              "kills": 6,
+              "noop_steps": 1661,
+              "steps": 4109,
+              "blocked_windows": 116,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 1,
+              "post_kill_movement_delay_steps": [
+                27,
+                13,
+                19,
+                22,
+                12,
+                22
+              ]
+            },
+            "right-engagement": {
+              "success": 0,
+              "episodes": 8,
+              "shots": 258,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 2273,
+              "steps": 9385,
+              "blocked_windows": 339,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "angled-clear": {
+              "success": 8,
+              "episodes": 8,
+              "shots": 4,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 218,
+              "steps": 786,
+              "blocked_windows": 0,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "view-recovery": {
+              "success": 0,
+              "episodes": 8,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 8758,
+              "steps": 9600,
+              "blocked_windows": 0,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            }
+          }
+        },
+        "32768": {
+          "model_sha256": "c3d0b25d0d3b41818d1d30034ee4411930afd0026f94632954b216ab451ea867",
+          "totals": {
+            "shots": 557,
+            "hits": 12,
+            "kills": 12,
+            "noop_steps": 21058,
+            "steps": 39941,
+            "no_target_shots": 32,
+            "no_target_episodes": 32,
+            "blocked_windows": 1627,
+            "killed_but_failed_episodes": 1,
+            "success": 34,
+            "episodes": 64,
+            "unique_actions": 125,
+            "action_head_counts": {
+              "forward": {
+                "1": 8614,
+                "0": 31327
+              },
+              "strafe": {
+                "0": 39624,
+                "2": 317
+              },
+              "movement_mode": {
+                "0": 39941
+              },
+              "yaw": {
+                "1": 707,
+                "4": 27036,
+                "2": 2940,
+                "3": 3291,
+                "5": 2854,
+                "6": 2755,
+                "7": 333,
+                "0": 19,
+                "8": 6
+              },
+              "pitch": {
+                "4": 33285,
+                "3": 4427,
+                "5": 1741,
+                "6": 190,
+                "2": 298
+              },
+              "jump": {
+                "0": 39941
+              },
+              "fire": {
+                "0": 39035,
+                "1": 906
+              },
+              "reload": {
+                "0": 39941
+              }
+            }
+          },
+          "courses": {
+            "route": {
+              "success": 7,
+              "episodes": 8,
+              "shots": 29,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 1853,
+              "steps": 2557,
+              "blocked_windows": 0,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "shooting": {
+              "success": 2,
+              "episodes": 8,
+              "shots": 102,
+              "hits": 3,
+              "kills": 3,
+              "noop_steps": 3717,
+              "steps": 7895,
+              "blocked_windows": 730,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 1,
+              "post_kill_movement_delay_steps": [
+                47,
+                322,
+                null
+              ]
+            },
+            "close-engagement": {
+              "success": 3,
+              "episodes": 8,
+              "shots": 155,
+              "hits": 3,
+              "kills": 3,
+              "noop_steps": 2667,
+              "steps": 6279,
+              "blocked_windows": 344,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": [
+                27,
+                28,
+                17
+              ]
+            },
+            "close-clear": {
+              "success": 8,
+              "episodes": 8,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 14,
+              "steps": 398,
+              "blocked_windows": 0,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "left-engagement": {
+              "success": 6,
+              "episodes": 8,
+              "shots": 97,
+              "hits": 6,
+              "kills": 6,
+              "noop_steps": 535,
+              "steps": 2955,
+              "blocked_windows": 235,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": [
+                23,
+                38,
+                26,
+                35,
+                27,
+                13
+              ]
+            },
+            "right-engagement": {
+              "success": 0,
+              "episodes": 8,
+              "shots": 171,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 4123,
+              "steps": 9600,
+              "blocked_windows": 318,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "angled-clear": {
+              "success": 8,
+              "episodes": 8,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 90,
+              "steps": 657,
+              "blocked_windows": 0,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "view-recovery": {
+              "success": 0,
+              "episodes": 8,
+              "shots": 3,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 8059,
+              "steps": 9600,
+              "blocked_windows": 0,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            }
+          }
+        }
+      }
+    },
+    "six-course-focus": {
+      "additional_training_steps": 32768,
+      "training_seconds": 1124.72669384256,
+      "training_gpu": {
+        "samples": 1025,
+        "mean_utilization_percent": 95.36487804878048,
+        "peak_memory_mib": 6332.0,
+        "mean_power_w": 171.4466243902439
+      },
+      "checkpoints": {
+        "16384": {
+          "model_sha256": "3713f568492b68501f6f3286994df01d98ce4ce1f7a9d0e3bd450c8f9ec77350",
+          "totals": {
+            "shots": 516,
+            "hits": 12,
+            "kills": 12,
+            "noop_steps": 19351,
+            "steps": 41150,
+            "no_target_shots": 43,
+            "no_target_episodes": 32,
+            "blocked_windows": 3745,
+            "killed_but_failed_episodes": 1,
+            "success": 34,
+            "episodes": 64,
+            "unique_actions": 130,
+            "action_head_counts": {
+              "forward": {
+                "1": 11839,
+                "0": 29311
+              },
+              "strafe": {
+                "0": 40953,
+                "2": 197
+              },
+              "movement_mode": {
+                "0": 41149,
+                "2": 1
+              },
+              "yaw": {
+                "1": 875,
+                "2": 3116,
+                "3": 4347,
+                "4": 26058,
+                "6": 3023,
+                "5": 3285,
+                "7": 402,
+                "0": 21,
+                "8": 23
+              },
+              "pitch": {
+                "5": 2616,
+                "4": 33479,
+                "3": 4394,
+                "2": 439,
+                "6": 222
+              },
+              "jump": {
+                "0": 41149,
+                "1": 1
+              },
+              "fire": {
+                "0": 40325,
+                "1": 825
+              },
+              "reload": {
+                "0": 41149,
+                "1": 1
+              }
+            }
+          },
+          "courses": {
+            "route": {
+              "success": 7,
+              "episodes": 8,
+              "shots": 8,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 663,
+              "steps": 2369,
+              "blocked_windows": 987,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "shooting": {
+              "success": 3,
+              "episodes": 8,
+              "shots": 169,
+              "hits": 4,
+              "kills": 4,
+              "noop_steps": 2902,
+              "steps": 7645,
+              "blocked_windows": 691,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 1,
+              "post_kill_movement_delay_steps": [
+                54,
+                58,
+                57,
+                747
+              ]
+            },
+            "close-engagement": {
+              "success": 2,
+              "episodes": 8,
+              "shots": 90,
+              "hits": 2,
+              "kills": 2,
+              "noop_steps": 4107,
+              "steps": 7388,
+              "blocked_windows": 46,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": [
+                31,
+                14
+              ]
+            },
+            "close-clear": {
+              "success": 8,
+              "episodes": 8,
+              "shots": 1,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 75,
+              "steps": 457,
+              "blocked_windows": 0,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "left-engagement": {
+              "success": 6,
+              "episodes": 8,
+              "shots": 77,
+              "hits": 6,
+              "kills": 6,
+              "noop_steps": 1000,
+              "steps": 3499,
+              "blocked_windows": 404,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": [
+                16,
+                13,
+                27,
+                10,
+                17,
+                29
+              ]
+            },
+            "right-engagement": {
+              "success": 0,
+              "episodes": 8,
+              "shots": 137,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 3090,
+              "steps": 9600,
+              "blocked_windows": 1617,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "angled-clear": {
+              "success": 8,
+              "episodes": 8,
+              "shots": 1,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 42,
+              "steps": 592,
+              "blocked_windows": 0,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "view-recovery": {
+              "success": 0,
+              "episodes": 8,
+              "shots": 33,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 7472,
+              "steps": 9600,
+              "blocked_windows": 0,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            }
+          }
+        },
+        "32768": {
+          "model_sha256": "3fe1de328344a5fffbcc1534d52b33c593bcd888b89de0294016989a388cca6f",
+          "totals": {
+            "shots": 795,
+            "hits": 10,
+            "kills": 10,
+            "noop_steps": 23104,
+            "steps": 43535,
+            "no_target_shots": 15,
+            "no_target_episodes": 32,
+            "blocked_windows": 1308,
+            "killed_but_failed_episodes": 1,
+            "success": 31,
+            "episodes": 64,
+            "unique_actions": 132,
+            "action_head_counts": {
+              "forward": {
+                "1": 8922,
+                "0": 34612,
+                "2": 1
+              },
+              "strafe": {
+                "0": 43237,
+                "2": 297,
+                "1": 1
+              },
+              "movement_mode": {
+                "0": 43531,
+                "2": 4
+              },
+              "yaw": {
+                "1": 749,
+                "2": 3162,
+                "4": 29140,
+                "7": 493,
+                "6": 2997,
+                "5": 3289,
+                "3": 3655,
+                "8": 23,
+                "0": 27
+              },
+              "pitch": {
+                "5": 2205,
+                "4": 35700,
+                "3": 4995,
+                "2": 491,
+                "6": 144
+              },
+              "jump": {
+                "0": 43531,
+                "1": 4
+              },
+              "fire": {
+                "0": 42135,
+                "1": 1400
+              },
+              "reload": {
+                "0": 43531,
+                "1": 4
+              }
+            }
+          },
+          "courses": {
+            "route": {
+              "success": 5,
+              "episodes": 8,
+              "shots": 8,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 3906,
+              "steps": 4399,
+              "blocked_windows": 0,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "shooting": {
+              "success": 2,
+              "episodes": 8,
+              "shots": 150,
+              "hits": 2,
+              "kills": 2,
+              "noop_steps": 4757,
+              "steps": 7717,
+              "blocked_windows": 83,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": [
+                47,
+                144
+              ]
+            },
+            "close-engagement": {
+              "success": 2,
+              "episodes": 8,
+              "shots": 188,
+              "hits": 3,
+              "kills": 3,
+              "noop_steps": 2546,
+              "steps": 7411,
+              "blocked_windows": 151,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 1,
+              "post_kill_movement_delay_steps": [
+                24,
+                30,
+                16
+              ]
+            },
+            "close-clear": {
+              "success": 8,
+              "episodes": 8,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 118,
+              "steps": 575,
+              "blocked_windows": 0,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "left-engagement": {
+              "success": 5,
+              "episodes": 8,
+              "shots": 162,
+              "hits": 5,
+              "kills": 5,
+              "noop_steps": 1167,
+              "steps": 4130,
+              "blocked_windows": 523,
+              "look_limit_steps": 87,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": [
+                26,
+                68,
+                31,
+                19,
+                14
+              ]
+            },
+            "right-engagement": {
+              "success": 0,
+              "episodes": 8,
+              "shots": 280,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 3417,
+              "steps": 9600,
+              "blocked_windows": 551,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "angled-clear": {
+              "success": 8,
+              "episodes": 8,
+              "shots": 6,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 528,
+              "steps": 1104,
+              "blocked_windows": 0,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            },
+            "view-recovery": {
+              "success": 1,
+              "episodes": 8,
+              "shots": 1,
+              "hits": 0,
+              "kills": 0,
+              "noop_steps": 6665,
+              "steps": 8599,
+              "blocked_windows": 0,
+              "look_limit_steps": 0,
+              "killed_but_failed_episodes": 0,
+              "post_kill_movement_delay_steps": []
+            }
+          }
+        }
+      }
+    }
+  },
+  "waiting_verification": {
+    "short_seconds": 15.0151,
+    "long_seconds": [
+      2341.0255,
+      2400.0102
+    ],
+    "first_followup": "second_candidate_running_keep_inputs_unchanged",
+    "second_followup": "completed_exit0_verify_once",
+    "repeated_polling": false,
+    "heartbeat_or_cron": false
+  },
+  "interpretation": [
+    "Adding right/recovery courses alone did not improve total development success in this run.",
+    "Right engagement remains0/8; recovery reaches1/8, while route falls7/8 to5/8 against matched control.",
+    "Only8 seeds per course; no statistically significant regression or final-test qualification claimed.",
+    "Offline association improves, but its learned responses do not yet reliably handle closed-loop gameplay.",
+    "Do not extend the same recipe by default. Diagnose train-bank failure-state coverage and rare-action sampling before another experiment."
+  ],
+  "batch_deadline_utc": "2026-11-30T09:06:24.777793Z",
+  "overall_authorization_deadline_utc": "2026-11-30T16:30:00Z",
+  "metric_definitions": {
+    "no_target_shots": "shots in episodes with zero spawned enemies",
+    "blocked_windows": "40-step window: movement requested >70%, maximum displacement from its first position <0.5m; overlapping windows, not seconds",
+    "post_kill_movement_delay_steps": "First observed displacement >=0.1m after the last kill; null when absent/no kill. Not proof of deliberate goal navigation.",
+    "noop_steps": "exact eight-head no-op action",
+    "gpu_sampling_scope": "whole selected GPU, not per-process attribution"
+  }
+}

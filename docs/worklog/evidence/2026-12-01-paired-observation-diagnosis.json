@@ -1,0 +1,321 @@
+{
+  "partition": "train",
+  "mode": "diagnosis_not_autonomous_score",
+  "camera32k_model_sha256": "32fe03e48106477130e7f58bea6f634135b2e661b79694153c29d4c0127d0e4e",
+  "logit_groups": {
+    "parent43": {
+      "recorded/high": {
+        "samples": 42,
+        "labeled_down": 25,
+        "predicted_down": 22,
+        "predicted_neutral": 16,
+        "neutral_over95": 6,
+        "mean_down_probability": 0.43758608021921863,
+        "down_direction_on_labeled_down": 22,
+        "exact_bin_on_labeled_down": 8
+      },
+      "recorded/level": {
+        "samples": 47,
+        "labeled_down": 15,
+        "predicted_down": 14,
+        "predicted_neutral": 26,
+        "neutral_over95": 18,
+        "mean_down_probability": 0.30369813874554974,
+        "down_direction_on_labeled_down": 14,
+        "exact_bin_on_labeled_down": 14
+      },
+      "stationary/high": {
+        "samples": 42,
+        "labeled_down": 25,
+        "predicted_down": 29,
+        "predicted_neutral": 12,
+        "neutral_over95": 3,
+        "mean_down_probability": 0.5245851017513944,
+        "down_direction_on_labeled_down": 25,
+        "exact_bin_on_labeled_down": 8
+      },
+      "stationary/level": {
+        "samples": 47,
+        "labeled_down": 15,
+        "predicted_down": 14,
+        "predicted_neutral": 28,
+        "neutral_over95": 11,
+        "mean_down_probability": 0.31964996116088745,
+        "down_direction_on_labeled_down": 13,
+        "exact_bin_on_labeled_down": 10
+      },
+      "reset_prefix/high": {
+        "samples": 8,
+        "labeled_down": 6,
+        "predicted_down": 5,
+        "predicted_neutral": 2,
+        "neutral_over95": 1,
+        "mean_down_probability": 0.5625659666256979,
+        "down_direction_on_labeled_down": 5,
+        "exact_bin_on_labeled_down": 5
+      }
+    },
+    "control32k": {
+      "recorded/high": {
+        "samples": 42,
+        "labeled_down": 25,
+        "predicted_down": 22,
+        "predicted_neutral": 16,
+        "neutral_over95": 8,
+        "mean_down_probability": 0.4325471559024144,
+        "down_direction_on_labeled_down": 22,
+        "exact_bin_on_labeled_down": 10
+      },
+      "recorded/level": {
+        "samples": 47,
+        "labeled_down": 15,
+        "predicted_down": 14,
+        "predicted_neutral": 26,
+        "neutral_over95": 19,
+        "mean_down_probability": 0.29537555688861816,
+        "down_direction_on_labeled_down": 14,
+        "exact_bin_on_labeled_down": 14
+      },
+      "stationary/high": {
+        "samples": 42,
+        "labeled_down": 25,
+        "predicted_down": 28,
+        "predicted_neutral": 12,
+        "neutral_over95": 4,
+        "mean_down_probability": 0.500874412647612,
+        "down_direction_on_labeled_down": 24,
+        "exact_bin_on_labeled_down": 7
+      },
+      "stationary/level": {
+        "samples": 47,
+        "labeled_down": 15,
+        "predicted_down": 14,
+        "predicted_neutral": 28,
+        "neutral_over95": 11,
+        "mean_down_probability": 0.310454879057522,
+        "down_direction_on_labeled_down": 13,
+        "exact_bin_on_labeled_down": 11
+      },
+      "reset_prefix/high": {
+        "samples": 8,
+        "labeled_down": 6,
+        "predicted_down": 6,
+        "predicted_neutral": 2,
+        "neutral_over95": 1,
+        "mean_down_probability": 0.5793433187491246,
+        "down_direction_on_labeled_down": 6,
+        "exact_bin_on_labeled_down": 6
+      }
+    },
+    "camera16k": {
+      "recorded/high": {
+        "samples": 42,
+        "labeled_down": 25,
+        "predicted_down": 23,
+        "predicted_neutral": 16,
+        "neutral_over95": 7,
+        "mean_down_probability": 0.44085269201037763,
+        "down_direction_on_labeled_down": 23,
+        "exact_bin_on_labeled_down": 8
+      },
+      "recorded/level": {
+        "samples": 47,
+        "labeled_down": 15,
+        "predicted_down": 14,
+        "predicted_neutral": 26,
+        "neutral_over95": 19,
+        "mean_down_probability": 0.2983765901885914,
+        "down_direction_on_labeled_down": 14,
+        "exact_bin_on_labeled_down": 14
+      },
+      "stationary/high": {
+        "samples": 42,
+        "labeled_down": 25,
+        "predicted_down": 28,
+        "predicted_neutral": 12,
+        "neutral_over95": 4,
+        "mean_down_probability": 0.515560547099518,
+        "down_direction_on_labeled_down": 24,
+        "exact_bin_on_labeled_down": 8
+      },
+      "stationary/level": {
+        "samples": 47,
+        "labeled_down": 15,
+        "predicted_down": 14,
+        "predicted_neutral": 28,
+        "neutral_over95": 12,
+        "mean_down_probability": 0.3255374171602722,
+        "down_direction_on_labeled_down": 13,
+        "exact_bin_on_labeled_down": 10
+      },
+      "reset_prefix/high": {
+        "samples": 8,
+        "labeled_down": 6,
+        "predicted_down": 6,
+        "predicted_neutral": 2,
+        "neutral_over95": 1,
+        "mean_down_probability": 0.5734189523209352,
+        "down_direction_on_labeled_down": 6,
+        "exact_bin_on_labeled_down": 5
+      }
+    },
+    "camera32k": {
+      "recorded/high": {
+        "samples": 42,
+        "labeled_down": 25,
+        "predicted_down": 22,
+        "predicted_neutral": 17,
+        "neutral_over95": 8,
+        "mean_down_probability": 0.4255268750342414,
+        "down_direction_on_labeled_down": 22,
+        "exact_bin_on_labeled_down": 10
+      },
+      "recorded/level": {
+        "samples": 47,
+        "labeled_down": 15,
+        "predicted_down": 14,
+        "predicted_neutral": 26,
+        "neutral_over95": 18,
+        "mean_down_probability": 0.29745296344738786,
+        "down_direction_on_labeled_down": 14,
+        "exact_bin_on_labeled_down": 14
+      },
+      "stationary/high": {
+        "samples": 42,
+        "labeled_down": 25,
+        "predicted_down": 25,
+        "predicted_neutral": 12,
+        "neutral_over95": 4,
+        "mean_down_probability": 0.4745737425652069,
+        "down_direction_on_labeled_down": 21,
+        "exact_bin_on_labeled_down": 6
+      },
+      "stationary/level": {
+        "samples": 47,
+        "labeled_down": 15,
+        "predicted_down": 14,
+        "predicted_neutral": 29,
+        "neutral_over95": 13,
+        "mean_down_probability": 0.3229021278794775,
+        "down_direction_on_labeled_down": 13,
+        "exact_bin_on_labeled_down": 13
+      },
+      "reset_prefix/high": {
+        "samples": 8,
+        "labeled_down": 6,
+        "predicted_down": 6,
+        "predicted_neutral": 2,
+        "neutral_over95": 1,
+        "mean_down_probability": 0.5823235266771007,
+        "down_direction_on_labeled_down": 6,
+        "exact_bin_on_labeled_down": 6
+      }
+    }
+  },
+  "replay": [
+    {
+      "seed": 518,
+      "steps": 35,
+      "max_position_error": 0.0,
+      "max_pitch_error": 0,
+      "max_yaw_error": 1.4000000000180535e-05,
+      "pitch_prediction_disagreements": 5,
+      "first_recorded_action": [
+        0,
+        0,
+        0,
+        3,
+        4,
+        0,
+        0,
+        0
+      ],
+      "first_live_action": [
+        0,
+        0,
+        0,
+        3,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 517,
+      "steps": 35,
+      "max_position_error": 0.0,
+      "max_pitch_error": 0,
+      "max_yaw_error": 1.8000000000739647e-05,
+      "pitch_prediction_disagreements": 8,
+      "first_recorded_action": [
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        1,
+        0
+      ],
+      "first_live_action": [
+        0,
+        0,
+        0,
+        8,
+        5,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "region_ablation": [
+    {
+      "model": "camera32k",
+      "seed": 518,
+      "mae": 3.9745008680555554,
+      "pitch_actions": {
+        "demo_zero": 4,
+        "demo_repeat": 4,
+        "live_zero": 4,
+        "live_repeat": 4,
+        "live_with_demo_weapon_zero": 4,
+        "live_with_demo_weapon_repeat": 4,
+        "demo_with_live_weapon_zero": 4,
+        "demo_with_live_weapon_repeat": 4,
+        "live_with_demo_hud_zero": 4,
+        "live_with_demo_hud_repeat": 4,
+        "demo_with_live_hud_zero": 4,
+        "demo_with_live_hud_repeat": 4,
+        "live_with_demo_upper_zero": 4,
+        "live_with_demo_upper_repeat": 4,
+        "demo_with_live_upper_zero": 4,
+        "demo_with_live_upper_repeat": 4
+      }
+    },
+    {
+      "model": "camera32k",
+      "seed": 517,
+      "mae": 2.1102611400462963,
+      "pitch_actions": {
+        "demo_zero": 0,
+        "demo_repeat": 2,
+        "live_zero": 5,
+        "live_repeat": 1,
+        "live_with_demo_weapon_zero": 0,
+        "live_with_demo_weapon_repeat": 2,
+        "demo_with_live_weapon_zero": 5,
+        "demo_with_live_weapon_repeat": 1,
+        "live_with_demo_hud_zero": 5,
+        "live_with_demo_hud_repeat": 2,
+        "demo_with_live_hud_zero": 2,
+        "demo_with_live_hud_repeat": 2,
+        "live_with_demo_upper_zero": 5,
+        "live_with_demo_upper_repeat": 1,
+        "demo_with_live_upper_zero": 0,
+        "demo_with_live_upper_repeat": 2
+      }
+    }
+  ]
+}

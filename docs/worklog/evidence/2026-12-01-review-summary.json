@@ -1,0 +1,340 @@
+{
+  "schema": "worklog-review-summary-v1",
+  "documented_on": "2026-12-01",
+  "scope": "Existing evidence only; no training or evaluation rerun during documentation",
+  "last_cloud_check_at": "2026-12-01T01:58:37.440046+00:00",
+  "stop_receipt_at": "2026-12-01T02:00:10Z",
+  "last_observed": {
+    "status": "paused",
+    "phase": "authorized_deadline_reached",
+    "overall_deadline": "2026-12-01T02:00:00Z",
+    "goal_status": "paused",
+    "next_check_at": null,
+    "active_training": false,
+    "active_evaluation": false
+  },
+  "first_stage_complete": false,
+  "final_test_used": false,
+  "candidate_promoted": false,
+  "github_pushed_by_this_update": false,
+  "formal_deployment_changed_by_this_update": false,
+  "selected_development_baseline": "camera65k",
+  "models": {
+    "camera65k": {
+      "ppo_steps_on_this_chain": 65536,
+      "model_sha256": "b29326b0db93ac8eda04de1bd31680bfe0bc37c235dd7165790f349dd6ab562e",
+      "dev_groups": {
+        "dev144-151": {
+          "episodes": 64,
+          "courses_engine_success": {
+            "route": 7,
+            "shooting": 2,
+            "close-engagement": 5,
+            "close-clear": 8,
+            "left-engagement": 7,
+            "right-engagement": 2,
+            "angled-clear": 7,
+            "view-recovery": 5
+          },
+          "totals": {
+            "success": 43,
+            "shots": 346,
+            "hits": 16,
+            "kills": 16,
+            "steps": 31449,
+            "noop_steps": 8032,
+            "no_target_shots": 33,
+            "blocked_windows": 2307,
+            "killed_but_failed": 0
+          },
+          "recovery_joint_success": 5,
+          "joint_success": 43
+        },
+        "dev244-251": {
+          "episodes": 64,
+          "courses_engine_success": {
+            "route": 8,
+            "shooting": 4,
+            "close-engagement": 6,
+            "close-clear": 8,
+            "left-engagement": 7,
+            "right-engagement": 3,
+            "angled-clear": 7,
+            "view-recovery": 3
+          },
+          "totals": {
+            "success": 46,
+            "shots": 316,
+            "hits": 20,
+            "kills": 20,
+            "steps": 27006,
+            "noop_steps": 7784,
+            "no_target_shots": 69,
+            "blocked_windows": 1302,
+            "killed_but_failed": 0
+          },
+          "recovery_joint_success": 2,
+          "joint_success": 45
+        },
+        "dev344-351": {
+          "episodes": 64,
+          "courses_engine_success": {
+            "route": 7,
+            "shooting": 3,
+            "close-engagement": 6,
+            "close-clear": 7,
+            "left-engagement": 5,
+            "right-engagement": 3,
+            "angled-clear": 6,
+            "view-recovery": 4
+          },
+          "totals": {
+            "success": 41,
+            "shots": 294,
+            "hits": 23,
+            "kills": 20,
+            "steps": 33348,
+            "noop_steps": 12208,
+            "no_target_shots": 82,
+            "blocked_windows": 2737,
+            "killed_but_failed": 3
+          },
+          "recovery_joint_success": 4,
+          "joint_success": 41
+        }
+      },
+      "episodes": 192,
+      "totals": {
+        "success": 130,
+        "shots": 956,
+        "hits": 59,
+        "kills": 56,
+        "steps": 91803,
+        "noop_steps": 28024,
+        "no_target_shots": 184,
+        "blocked_windows": 6346,
+        "killed_but_failed": 3
+      },
+      "courses_engine_success": {
+        "route": 22,
+        "shooting": 9,
+        "close-engagement": 17,
+        "close-clear": 23,
+        "left-engagement": 19,
+        "right-engagement": 8,
+        "angled-clear": 20,
+        "view-recovery": 12
+      },
+      "recovery_joint_success": 11,
+      "joint_success": 129
+    },
+    "camera98k": {
+      "ppo_steps_on_this_chain": 98304,
+      "model_sha256": "eb1e6088d134a33725bee2999f5a36bb2d1d1d10ce26382fdab03accafe84a5f",
+      "dev_groups": {
+        "dev144-151": {
+          "episodes": 64,
+          "courses_engine_success": {
+            "route": 8,
+            "shooting": 3,
+            "close-engagement": 7,
+            "close-clear": 8,
+            "left-engagement": 3,
+            "right-engagement": 2,
+            "angled-clear": 8,
+            "view-recovery": 4
+          },
+          "totals": {
+            "success": 43,
+            "shots": 267,
+            "hits": 16,
+            "kills": 16,
+            "steps": 30007,
+            "noop_steps": 7599,
+            "no_target_shots": 54,
+            "blocked_windows": 4361,
+            "killed_but_failed": 1
+          },
+          "recovery_joint_success": 4,
+          "joint_success": 43
+        },
+        "dev244-251": {
+          "episodes": 64,
+          "courses_engine_success": {
+            "route": 7,
+            "shooting": 3,
+            "close-engagement": 5,
+            "close-clear": 7,
+            "left-engagement": 6,
+            "right-engagement": 2,
+            "angled-clear": 5,
+            "view-recovery": 5
+          },
+          "totals": {
+            "success": 40,
+            "shots": 281,
+            "hits": 16,
+            "kills": 16,
+            "steps": 34793,
+            "noop_steps": 9840,
+            "no_target_shots": 62,
+            "blocked_windows": 3696,
+            "killed_but_failed": 0
+          },
+          "recovery_joint_success": 5,
+          "joint_success": 40
+        },
+        "dev344-351": {
+          "episodes": 64,
+          "courses_engine_success": {
+            "route": 7,
+            "shooting": 2,
+            "close-engagement": 6,
+            "close-clear": 8,
+            "left-engagement": 5,
+            "right-engagement": 2,
+            "angled-clear": 8,
+            "view-recovery": 1
+          },
+          "totals": {
+            "success": 39,
+            "shots": 275,
+            "hits": 17,
+            "kills": 17,
+            "steps": 34463,
+            "noop_steps": 14048,
+            "no_target_shots": 73,
+            "blocked_windows": 2504,
+            "killed_but_failed": 2
+          },
+          "recovery_joint_success": 1,
+          "joint_success": 39
+        }
+      },
+      "episodes": 192,
+      "totals": {
+        "success": 122,
+        "shots": 823,
+        "hits": 49,
+        "kills": 49,
+        "steps": 99263,
+        "noop_steps": 31487,
+        "no_target_shots": 189,
+        "blocked_windows": 10561,
+        "killed_but_failed": 3
+      },
+      "courses_engine_success": {
+        "route": 22,
+        "shooting": 8,
+        "close-engagement": 18,
+        "close-clear": 23,
+        "left-engagement": 14,
+        "right-engagement": 6,
+        "angled-clear": 21,
+        "view-recovery": 10
+      },
+      "recovery_joint_success": 10,
+      "joint_success": 122
+    }
+  },
+  "metric_notes": {
+    "joint_success": "Engine success except recovery requires sustained abs(view_pitch)<10 deg for 20 steps, level finish and engine success",
+    "blocked_windows": "Overlapping 40-step windows; not unique stuck events",
+    "no_target_shots": "Shots in episodes with no enemy, not a per-frame visibility judgment",
+    "noop_steps": "All action heads neutral; not equivalent to requested movement blocked by a wall",
+    "partitions": "Three development groups, 64 cases per group; not final test"
+  },
+  "batch_count": 18,
+  "batches": [
+    {
+      "experiment_id": "training-cycle-20261130",
+      "source": "2026-11-30-duration-results.json",
+      "sha256": "86200d3442cb8114e26472f641ddb5224e6f96dc9730b4ac3270414dbd065e8c"
+    },
+    {
+      "experiment_id": "curriculum-coverage-20261130",
+      "source": "2026-11-30-curriculum-coverage-results.json",
+      "sha256": "c30daacd6f2412521c94f96c015e96c73974a5df5cc9ad8253b94c0a4986c08e"
+    },
+    {
+      "experiment_id": "behavior-repair-20261130",
+      "source": "2026-11-30-reset-observation-repair.json",
+      "sha256": "2399e081491942416378fa1ddddb5f49631f0eb00b1eeeffe41376949d7799e0"
+    },
+    {
+      "experiment_id": "pitch-repair-20261130",
+      "source": "2026-11-30-pitch-history-results.json",
+      "sha256": "a94a314d62fb27e2b002e83b50c9f02fd35b8b57bade36b93af75c4eb5be9b83"
+    },
+    {
+      "experiment_id": "reset-history-20261130",
+      "source": "2026-11-30-reset-history-results.json",
+      "sha256": "a9b329d5fa0d88a728fc62d2549875803b191e5a279ec03a06b22750e77f7d0f"
+    },
+    {
+      "experiment_id": "retention-repair-20261130",
+      "source": "2026-11-30-retention-results.json",
+      "sha256": "d3ebb47b6ae9922a671392ddfb284bf896895fd9ef5726abe46ac69c1cb5115e"
+    },
+    {
+      "experiment_id": "stationary-duration-20261130",
+      "source": "2026-11-30-stationary-duration-results.json",
+      "sha256": "f6d8247537aba373b1b5324b573458ede9946011ca4b316dc96fb55208912b45"
+    },
+    {
+      "experiment_id": "idle-sampling-20261130",
+      "source": "2026-11-30-idle-sampling-results.json",
+      "sha256": "e7a3e3fe9c0a677610f4e6f166d02cd0383b6a05e58aed61d196c846fd61d9e9"
+    },
+    {
+      "experiment_id": "recovery-reward-20261201",
+      "source": "2026-12-01-recovery-reward-results.json",
+      "sha256": "59fef7f9dea8fbd3e6dc8720cf14157896ddc7318741446b95b1453151550593"
+    },
+    {
+      "experiment_id": "paired-replay-20261201",
+      "source": "2026-12-01-paired-replay-results.json",
+      "sha256": "bceacd849a124d529d4fb2cd0753c88777805a17ce0e4784263f34cf5e619287"
+    },
+    {
+      "experiment_id": "paired-balance-20261201",
+      "source": "2026-12-01-paired-balance-results.json",
+      "sha256": "e5ef4b3a831f20676b47a24d7b3447b4d63cf426c7c84eaf125eb8f700bac149"
+    },
+    {
+      "experiment_id": "generalization-check-20261201",
+      "source": "2026-12-01-fresh-dev-results.json",
+      "sha256": "026a8f3d789df730bc56d7a11519e9775f85c8f5732e36b6104724d61ba40e44"
+    },
+    {
+      "experiment_id": "paired-online-20261201",
+      "source": "2026-12-01-paired-online-results.json",
+      "sha256": "1a1d4bb54c033321f9b019e2fe91dddef17c833d76170f855d7071eb72df9cb9"
+    },
+    {
+      "experiment_id": "resume-coverage-20261201",
+      "source": "2026-12-01-resume-coverage-results.json",
+      "sha256": "3d99c29303a43a4628492ce79f99b5086404c78a97d4ad3ae0268333cdad7c54"
+    },
+    {
+      "experiment_id": "paired-duration-20261201",
+      "source": "2026-12-01-paired-duration-results.json",
+      "sha256": "205fa5f80c4cda14569daa4267c9d5fc83f112c36396f962a9f5bbb5a6b2192e"
+    },
+    {
+      "experiment_id": "combat-transfer-20261201",
+      "source": "2026-12-01-combat-transfer-results.json",
+      "sha256": "75e18fc9b39d70d3d38bdd7d557c644b8b8ba657392dd26d68dcdedf67d21bdf"
+    },
+    {
+      "experiment_id": "ppo-followup-20261201",
+      "source": "2026-12-01-ppo-followup-results.json",
+      "sha256": "6f372c47392f930665e38327610e8ddc5f08381524eecd13b5064476d0b756fb"
+    },
+    {
+      "experiment_id": "stability-check-20261201",
+      "source": "2026-12-01-stability-results.json",
+      "sha256": "1b88b79290bad84a9ec1241fc986a37686385c457c7bb7317f84c4462b8b307a"
+    }
+  ]
+}

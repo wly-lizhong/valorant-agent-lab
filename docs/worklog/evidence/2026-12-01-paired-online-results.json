@@ -1,0 +1,769 @@
+{
+  "experiment_id": "paired-online-20261201",
+  "fingerprint": "5ae966d94be92a808262b46ae5236f42d0ff667826e2829d5575f66ff8a41bf9",
+  "checked_at": "2026-11-30T21:43:25.579878+00:00",
+  "status": "passed",
+  "final_test_used": false,
+  "dev_episodes": 384,
+  "train_episodes": 16,
+  "reports_count": 64,
+  "models_count": 18,
+  "candidates": {
+    "engine-reward-control": {
+      "checkpoints": {
+        "16384": {
+          "courses": {
+            "route": 7,
+            "shooting": 3,
+            "close-engagement": 5,
+            "close-clear": 8,
+            "left-engagement": 8,
+            "right-engagement": 3,
+            "angled-clear": 8,
+            "view-recovery": 2
+          },
+          "totals": {
+            "success": 44,
+            "shots": 371,
+            "hits": 23,
+            "kills": 20,
+            "steps": 29441,
+            "noop_steps": 9372,
+            "no_target_shots": 73,
+            "blocked_windows": 1700,
+            "killed_but_failed": 1
+          },
+          "recovery": [
+            {
+              "seed": 200144,
+              "goal": false,
+              "first_sustained_step": null,
+              "final_pitch": 61.249935,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200145,
+              "goal": true,
+              "first_sustained_step": 122,
+              "final_pitch": 7.75003,
+              "goal_and_sustained_level_finish": true
+            },
+            {
+              "seed": 200146,
+              "goal": false,
+              "first_sustained_step": null,
+              "final_pitch": 60.499992,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200147,
+              "goal": false,
+              "first_sustained_step": 486,
+              "final_pitch": -29.750034,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200148,
+              "goal": false,
+              "first_sustained_step": 799,
+              "final_pitch": 9.250076,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200149,
+              "goal": false,
+              "first_sustained_step": 705,
+              "final_pitch": -30.749947,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200150,
+              "goal": true,
+              "first_sustained_step": 74,
+              "final_pitch": 7.250023,
+              "goal_and_sustained_level_finish": true
+            },
+            {
+              "seed": 200151,
+              "goal": false,
+              "first_sustained_step": 417,
+              "final_pitch": -23.99995,
+              "goal_and_sustained_level_finish": false
+            }
+          ],
+          "train": {
+            "513": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 3,
+                "kills": 0,
+                "noop_steps": 81,
+                "first_sustained_step": 20,
+                "final_pitch": -27.000082,
+                "goal_and_sustained_level_finish": false
+              }
+            ],
+            "514": [
+              {
+                "success": true,
+                "steps": 135,
+                "shots": 1,
+                "kills": 1,
+                "noop_steps": 46,
+                "first_sustained_step": 20,
+                "final_pitch": -7.4505806e-08,
+                "goal_and_sustained_level_finish": true
+              }
+            ],
+            "517": [
+              {
+                "success": true,
+                "steps": 174,
+                "shots": 2,
+                "kills": 0,
+                "noop_steps": 52,
+                "first_sustained_step": 39,
+                "final_pitch": 0.75000805,
+                "goal_and_sustained_level_finish": true
+              }
+            ],
+            "518": [
+              {
+                "success": true,
+                "steps": 131,
+                "shots": 0,
+                "kills": 0,
+                "noop_steps": 9,
+                "first_sustained_step": 41,
+                "final_pitch": 3.000025,
+                "goal_and_sustained_level_finish": true
+              }
+            ]
+          }
+        },
+        "32768": {
+          "courses": {
+            "route": 6,
+            "shooting": 3,
+            "close-engagement": 6,
+            "close-clear": 7,
+            "left-engagement": 8,
+            "right-engagement": 3,
+            "angled-clear": 8,
+            "view-recovery": 3
+          },
+          "totals": {
+            "success": 44,
+            "shots": 191,
+            "hits": 20,
+            "kills": 20,
+            "steps": 29884,
+            "noop_steps": 11194,
+            "no_target_shots": 73,
+            "blocked_windows": 3540,
+            "killed_but_failed": 0
+          },
+          "recovery": [
+            {
+              "seed": 200144,
+              "goal": false,
+              "first_sustained_step": 433,
+              "final_pitch": -13.999951,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200145,
+              "goal": false,
+              "first_sustained_step": null,
+              "final_pitch": 46.500057,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200146,
+              "goal": true,
+              "first_sustained_step": null,
+              "final_pitch": 40.999992,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200147,
+              "goal": true,
+              "first_sustained_step": 206,
+              "final_pitch": 0.25001284,
+              "goal_and_sustained_level_finish": true
+            },
+            {
+              "seed": 200148,
+              "goal": true,
+              "first_sustained_step": 223,
+              "final_pitch": 9.500014,
+              "goal_and_sustained_level_finish": true
+            },
+            {
+              "seed": 200149,
+              "goal": false,
+              "first_sustained_step": 354,
+              "final_pitch": -6.000006,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200150,
+              "goal": false,
+              "first_sustained_step": 253,
+              "final_pitch": -40.999847,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200151,
+              "goal": false,
+              "first_sustained_step": null,
+              "final_pitch": 15.250018,
+              "goal_and_sustained_level_finish": false
+            }
+          ],
+          "train": {
+            "513": [
+              {
+                "success": true,
+                "steps": 96,
+                "shots": 1,
+                "kills": 1,
+                "noop_steps": 13,
+                "first_sustained_step": 20,
+                "final_pitch": 0.24999994,
+                "goal_and_sustained_level_finish": true
+              }
+            ],
+            "514": [
+              {
+                "success": true,
+                "steps": 99,
+                "shots": 1,
+                "kills": 1,
+                "noop_steps": 24,
+                "first_sustained_step": 20,
+                "final_pitch": 2.0000002,
+                "goal_and_sustained_level_finish": true
+              }
+            ],
+            "517": [
+              {
+                "success": true,
+                "steps": 119,
+                "shots": 0,
+                "kills": 0,
+                "noop_steps": 14,
+                "first_sustained_step": 39,
+                "final_pitch": 0.75000805,
+                "goal_and_sustained_level_finish": true
+              }
+            ],
+            "518": [
+              {
+                "success": true,
+                "steps": 136,
+                "shots": 0,
+                "kills": 0,
+                "noop_steps": 11,
+                "first_sustained_step": 41,
+                "final_pitch": 1.0000259,
+                "goal_and_sustained_level_finish": true
+              }
+            ]
+          },
+          "fresh_dev": {
+            "courses": {
+              "route": 7,
+              "shooting": 2,
+              "close-engagement": 6,
+              "close-clear": 7,
+              "left-engagement": 3,
+              "right-engagement": 2,
+              "angled-clear": 7,
+              "view-recovery": 2
+            },
+            "totals": {
+              "success": 36,
+              "shots": 396,
+              "hits": 18,
+              "kills": 15,
+              "steps": 39376,
+              "noop_steps": 11809,
+              "no_target_shots": 113,
+              "blocked_windows": 4366,
+              "killed_but_failed": 2
+            },
+            "recovery": [
+              {
+                "seed": 200244,
+                "goal": false,
+                "first_sustained_step": 325,
+                "final_pitch": -16.249918,
+                "goal_and_sustained_level_finish": false
+              },
+              {
+                "seed": 200245,
+                "goal": false,
+                "first_sustained_step": null,
+                "final_pitch": 60.249996,
+                "goal_and_sustained_level_finish": false
+              },
+              {
+                "seed": 200246,
+                "goal": false,
+                "first_sustained_step": 422,
+                "final_pitch": -33.250057,
+                "goal_and_sustained_level_finish": false
+              },
+              {
+                "seed": 200247,
+                "goal": false,
+                "first_sustained_step": null,
+                "final_pitch": 12.000052,
+                "goal_and_sustained_level_finish": false
+              },
+              {
+                "seed": 200248,
+                "goal": false,
+                "first_sustained_step": null,
+                "final_pitch": 55.749996,
+                "goal_and_sustained_level_finish": false
+              },
+              {
+                "seed": 200249,
+                "goal": false,
+                "first_sustained_step": 393,
+                "final_pitch": -56.999905,
+                "goal_and_sustained_level_finish": false
+              },
+              {
+                "seed": 200250,
+                "goal": true,
+                "first_sustained_step": 129,
+                "final_pitch": 4.999999,
+                "goal_and_sustained_level_finish": true
+              },
+              {
+                "seed": 200251,
+                "goal": true,
+                "first_sustained_step": null,
+                "final_pitch": 11.000064,
+                "goal_and_sustained_level_finish": false
+              }
+            ]
+          }
+        }
+      },
+      "training": {
+        "candidate": {
+          "id": "engine-reward-control",
+          "recovery_reward": {
+            "progress_scale": 0.0,
+            "off_level_cost": 0.0
+          }
+        },
+        "steps": 32768,
+        "rehearsal_updates": 256,
+        "elapsed_seconds": 1078.7088618781418,
+        "model_sha256": "d30eb46c5dec92c2f996212566ae0e3acb1da2bfcff30b48521e2523c836154b",
+        "training_reward": {
+          "progress_scale": 0.0,
+          "off_level_cost": 0.0
+        }
+      },
+      "camera_training": {
+        "episodes": 14,
+        "summed_progress": 0.0,
+        "summed_off_level": 0.0
+      },
+      "gpu": {
+        "samples": 996,
+        "mean_utilization_percent": 95.30020080321285,
+        "peak_memory_mib": 6371.0,
+        "mean_power_w": 164.66712851405623
+      }
+    },
+    "camera-reward": {
+      "checkpoints": {
+        "16384": {
+          "courses": {
+            "route": 8,
+            "shooting": 3,
+            "close-engagement": 6,
+            "close-clear": 6,
+            "left-engagement": 5,
+            "right-engagement": 3,
+            "angled-clear": 7,
+            "view-recovery": 2
+          },
+          "totals": {
+            "success": 40,
+            "shots": 457,
+            "hits": 19,
+            "kills": 19,
+            "steps": 32824,
+            "noop_steps": 9700,
+            "no_target_shots": 140,
+            "blocked_windows": 1185,
+            "killed_but_failed": 2
+          },
+          "recovery": [
+            {
+              "seed": 200144,
+              "goal": false,
+              "first_sustained_step": 490,
+              "final_pitch": -17.749975,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200145,
+              "goal": false,
+              "first_sustained_step": null,
+              "final_pitch": 12.250021,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200146,
+              "goal": false,
+              "first_sustained_step": 399,
+              "final_pitch": -15.249972,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200147,
+              "goal": false,
+              "first_sustained_step": 132,
+              "final_pitch": 11.000023,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200148,
+              "goal": true,
+              "first_sustained_step": 120,
+              "final_pitch": 2.000018,
+              "goal_and_sustained_level_finish": true
+            },
+            {
+              "seed": 200149,
+              "goal": false,
+              "first_sustained_step": 392,
+              "final_pitch": 2.750038,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200150,
+              "goal": true,
+              "first_sustained_step": 64,
+              "final_pitch": 5.7500205,
+              "goal_and_sustained_level_finish": true
+            },
+            {
+              "seed": 200151,
+              "goal": false,
+              "first_sustained_step": 482,
+              "final_pitch": -19.749954,
+              "goal_and_sustained_level_finish": false
+            }
+          ],
+          "train": {
+            "513": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 22,
+                "kills": 0,
+                "noop_steps": 344,
+                "first_sustained_step": 20,
+                "final_pitch": -64.49985,
+                "goal_and_sustained_level_finish": false
+              }
+            ],
+            "514": [
+              {
+                "success": true,
+                "steps": 105,
+                "shots": 1,
+                "kills": 1,
+                "noop_steps": 28,
+                "first_sustained_step": 20,
+                "final_pitch": 2.0000002,
+                "goal_and_sustained_level_finish": true
+              }
+            ],
+            "517": [
+              {
+                "success": true,
+                "steps": 173,
+                "shots": 4,
+                "kills": 0,
+                "noop_steps": 42,
+                "first_sustained_step": 39,
+                "final_pitch": 8.001924e-06,
+                "goal_and_sustained_level_finish": true
+              }
+            ],
+            "518": [
+              {
+                "success": true,
+                "steps": 131,
+                "shots": 0,
+                "kills": 0,
+                "noop_steps": 9,
+                "first_sustained_step": 41,
+                "final_pitch": 3.000025,
+                "goal_and_sustained_level_finish": true
+              }
+            ]
+          }
+        },
+        "32768": {
+          "courses": {
+            "route": 8,
+            "shooting": 2,
+            "close-engagement": 5,
+            "close-clear": 7,
+            "left-engagement": 7,
+            "right-engagement": 3,
+            "angled-clear": 8,
+            "view-recovery": 4
+          },
+          "totals": {
+            "success": 44,
+            "shots": 360,
+            "hits": 17,
+            "kills": 17,
+            "steps": 29286,
+            "noop_steps": 8363,
+            "no_target_shots": 30,
+            "blocked_windows": 785,
+            "killed_but_failed": 0
+          },
+          "recovery": [
+            {
+              "seed": 200144,
+              "goal": false,
+              "first_sustained_step": null,
+              "final_pitch": 12.250015,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200145,
+              "goal": false,
+              "first_sustained_step": 1158,
+              "final_pitch": -2.4333596e-05,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200146,
+              "goal": true,
+              "first_sustained_step": 412,
+              "final_pitch": 8.499981,
+              "goal_and_sustained_level_finish": true
+            },
+            {
+              "seed": 200147,
+              "goal": true,
+              "first_sustained_step": 142,
+              "final_pitch": 5.0000496,
+              "goal_and_sustained_level_finish": true
+            },
+            {
+              "seed": 200148,
+              "goal": true,
+              "first_sustained_step": 152,
+              "final_pitch": 8.250005,
+              "goal_and_sustained_level_finish": true
+            },
+            {
+              "seed": 200149,
+              "goal": false,
+              "first_sustained_step": null,
+              "final_pitch": 60.0,
+              "goal_and_sustained_level_finish": false
+            },
+            {
+              "seed": 200150,
+              "goal": true,
+              "first_sustained_step": 68,
+              "final_pitch": 7.750009,
+              "goal_and_sustained_level_finish": true
+            },
+            {
+              "seed": 200151,
+              "goal": false,
+              "first_sustained_step": null,
+              "final_pitch": 31.500069,
+              "goal_and_sustained_level_finish": false
+            }
+          ],
+          "train": {
+            "513": [
+              {
+                "success": true,
+                "steps": 89,
+                "shots": 1,
+                "kills": 1,
+                "noop_steps": 13,
+                "first_sustained_step": 20,
+                "final_pitch": -0.2500001,
+                "goal_and_sustained_level_finish": true
+              }
+            ],
+            "514": [
+              {
+                "success": true,
+                "steps": 89,
+                "shots": 1,
+                "kills": 1,
+                "noop_steps": 11,
+                "first_sustained_step": 20,
+                "final_pitch": -0.75000006,
+                "goal_and_sustained_level_finish": true
+              }
+            ],
+            "517": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 7,
+                "kills": 0,
+                "noop_steps": 1135,
+                "first_sustained_step": 39,
+                "final_pitch": 8.061528e-06,
+                "goal_and_sustained_level_finish": false
+              }
+            ],
+            "518": [
+              {
+                "success": true,
+                "steps": 133,
+                "shots": 0,
+                "kills": 0,
+                "noop_steps": 10,
+                "first_sustained_step": 41,
+                "final_pitch": 1.5000261,
+                "goal_and_sustained_level_finish": true
+              }
+            ]
+          },
+          "fresh_dev": {
+            "courses": {
+              "route": 8,
+              "shooting": 3,
+              "close-engagement": 5,
+              "close-clear": 7,
+              "left-engagement": 4,
+              "right-engagement": 3,
+              "angled-clear": 8,
+              "view-recovery": 3
+            },
+            "totals": {
+              "success": 41,
+              "shots": 385,
+              "hits": 18,
+              "kills": 16,
+              "steps": 33712,
+              "noop_steps": 8593,
+              "no_target_shots": 101,
+              "blocked_windows": 3729,
+              "killed_but_failed": 1
+            },
+            "recovery": [
+              {
+                "seed": 200244,
+                "goal": false,
+                "first_sustained_step": 480,
+                "final_pitch": -17.499971,
+                "goal_and_sustained_level_finish": false
+              },
+              {
+                "seed": 200245,
+                "goal": false,
+                "first_sustained_step": 228,
+                "final_pitch": 10.999965,
+                "goal_and_sustained_level_finish": false
+              },
+              {
+                "seed": 200246,
+                "goal": true,
+                "first_sustained_step": 292,
+                "final_pitch": 8.500008,
+                "goal_and_sustained_level_finish": true
+              },
+              {
+                "seed": 200247,
+                "goal": true,
+                "first_sustained_step": null,
+                "final_pitch": 38.750015,
+                "goal_and_sustained_level_finish": false
+              },
+              {
+                "seed": 200248,
+                "goal": false,
+                "first_sustained_step": 484,
+                "final_pitch": -14.500116,
+                "goal_and_sustained_level_finish": false
+              },
+              {
+                "seed": 200249,
+                "goal": false,
+                "first_sustained_step": null,
+                "final_pitch": 13.249974,
+                "goal_and_sustained_level_finish": false
+              },
+              {
+                "seed": 200250,
+                "goal": false,
+                "first_sustained_step": null,
+                "final_pitch": 29.500025,
+                "goal_and_sustained_level_finish": false
+              },
+              {
+                "seed": 200251,
+                "goal": true,
+                "first_sustained_step": 105,
+                "final_pitch": 3.750062,
+                "goal_and_sustained_level_finish": true
+              }
+            ]
+          }
+        }
+      },
+      "training": {
+        "candidate": {
+          "id": "camera-reward",
+          "recovery_reward": {
+            "progress_scale": 1.0,
+            "off_level_cost": 0.02
+          }
+        },
+        "steps": 32768,
+        "rehearsal_updates": 256,
+        "elapsed_seconds": 1063.8518624566495,
+        "model_sha256": "1ff2ed7d3b3fb268ab61e2cd04aa7892fba105dd277501d23eae4ef4b52416ac",
+        "training_reward": {
+          "progress_scale": 1.0,
+          "off_level_cost": 0.02
+        }
+      },
+      "camera_training": {
+        "episodes": 11,
+        "summed_progress": 11.0,
+        "summed_off_level": -94.76041175319915
+      },
+      "gpu": {
+        "samples": 983,
+        "mean_utilization_percent": 95.37131230925738,
+        "peak_memory_mib": 6367.0,
+        "mean_power_w": 163.08690742624617
+      }
+    }
+  },
+  "decision": "No promotion. Camera reward improves physical recovery but train517 now stops after levelling; diagnose train-only pause/resume coverage before extending or altering replay.",
+  "limitations": [
+    "Two repeatedly used development seed groups; not final test.",
+    "Raw goal and sustained level completion remain separate.",
+    "Camera32k improves recovery to4/8 olddev and2/8 freshdev, but shooting and left engagement remain weak."
+  ]
+}

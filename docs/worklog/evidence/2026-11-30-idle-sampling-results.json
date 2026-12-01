@@ -1,0 +1,526 @@
+{
+  "experiment_id": "idle-sampling-20261130",
+  "fingerprint": "b6a6be8b2fb10b497844aee4f7fdaf3a6b3b520c6de3367f9fcc11793c543ac5",
+  "checked_at": "2026-11-30T15:43:14.820007+00:00",
+  "reports_count": 36,
+  "dev_episodes": 192,
+  "train_episodes": 12,
+  "final_test_used": false,
+  "physical_recovery": {
+    "idle-control": [
+      {
+        "seed": 200144,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 60.749966,
+        "max_abs_pitch": 62.249943
+      },
+      {
+        "seed": 200145,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": 537,
+        "near_level_steps": 663,
+        "final_pitch": 4.500117,
+        "max_abs_pitch": 60
+      },
+      {
+        "seed": 200146,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": 979,
+        "near_level_steps": 221,
+        "final_pitch": 6.7501273,
+        "max_abs_pitch": 66.249985
+      },
+      {
+        "seed": 200147,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 24.500057,
+        "max_abs_pitch": 61.24997
+      },
+      {
+        "seed": 200148,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 59.749947,
+        "max_abs_pitch": 60
+      },
+      {
+        "seed": 200149,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 47.250103,
+        "max_abs_pitch": 60.74999
+      },
+      {
+        "seed": 200150,
+        "success": true,
+        "steps": 637,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 64.88509,
+        "max_abs_pitch": 65.56989
+      },
+      {
+        "seed": 200151,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 26.250189,
+        "max_abs_pitch": 60
+      }
+    ],
+    "recovery-idle-cap": [
+      {
+        "seed": 200144,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": 1079,
+        "near_level_steps": 119,
+        "final_pitch": 3.7501023,
+        "max_abs_pitch": 60.249996
+      },
+      {
+        "seed": 200145,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 46.750008,
+        "max_abs_pitch": 63.99995
+      },
+      {
+        "seed": 200146,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": 872,
+        "near_level_steps": 314,
+        "final_pitch": 4.5000944,
+        "max_abs_pitch": 65.74999
+      },
+      {
+        "seed": 200147,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 48.250088,
+        "max_abs_pitch": 60.74999
+      },
+      {
+        "seed": 200148,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 49.750088,
+        "max_abs_pitch": 60
+      },
+      {
+        "seed": 200149,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": 826,
+        "near_level_steps": 251,
+        "final_pitch": -16.196201,
+        "max_abs_pitch": 60.499992
+      },
+      {
+        "seed": 200150,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 51.249985,
+        "max_abs_pitch": 61.499954
+      },
+      {
+        "seed": 200151,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 23.500053,
+        "max_abs_pitch": 60
+      }
+    ],
+    "all-idle-cap": [
+      {
+        "seed": 200144,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 49.500103,
+        "max_abs_pitch": 61.49999
+      },
+      {
+        "seed": 200145,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": 819,
+        "near_level_steps": 381,
+        "final_pitch": -4.495775,
+        "max_abs_pitch": 60.249996
+      },
+      {
+        "seed": 200146,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": 527,
+        "near_level_steps": 673,
+        "final_pitch": -4.9998507,
+        "max_abs_pitch": 61.99997
+      },
+      {
+        "seed": 200147,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 15.000063,
+        "max_abs_pitch": 61.499966
+      },
+      {
+        "seed": 200148,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": 849,
+        "near_level_steps": 350,
+        "final_pitch": -6.499851,
+        "max_abs_pitch": 60
+      },
+      {
+        "seed": 200149,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 44.99998,
+        "max_abs_pitch": 61.749973
+      },
+      {
+        "seed": 200150,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 31.75014,
+        "max_abs_pitch": 60.49997
+      },
+      {
+        "seed": 200151,
+        "success": false,
+        "steps": 1200,
+        "near_level_first_step": null,
+        "near_level_steps": 0,
+        "final_pitch": 21.750214,
+        "max_abs_pitch": 60
+      }
+    ]
+  },
+  "prior43_physical_recovery": [
+    {
+      "seed": 200144,
+      "success": true,
+      "steps": 281,
+      "near_level_first_step": null,
+      "near_level_steps": 0,
+      "final_pitch": 58.000008,
+      "max_abs_pitch": 63.069958
+    },
+    {
+      "seed": 200145,
+      "success": false,
+      "steps": 1200,
+      "near_level_first_step": null,
+      "near_level_steps": 0,
+      "final_pitch": 31.000225,
+      "max_abs_pitch": 61.49999
+    },
+    {
+      "seed": 200146,
+      "success": false,
+      "steps": 1200,
+      "near_level_first_step": null,
+      "near_level_steps": 0,
+      "final_pitch": 35.00021,
+      "max_abs_pitch": 61.499943
+    },
+    {
+      "seed": 200147,
+      "success": false,
+      "steps": 1200,
+      "near_level_first_step": null,
+      "near_level_steps": 0,
+      "final_pitch": 41.25,
+      "max_abs_pitch": 63.24995
+    },
+    {
+      "seed": 200148,
+      "success": false,
+      "steps": 1200,
+      "near_level_first_step": null,
+      "near_level_steps": 0,
+      "final_pitch": 47.750027,
+      "max_abs_pitch": 60
+    },
+    {
+      "seed": 200149,
+      "success": false,
+      "steps": 1200,
+      "near_level_first_step": null,
+      "near_level_steps": 0,
+      "final_pitch": 40.750134,
+      "max_abs_pitch": 60.249996
+    },
+    {
+      "seed": 200150,
+      "success": true,
+      "steps": 280,
+      "near_level_first_step": null,
+      "near_level_steps": 0,
+      "final_pitch": 60.499935,
+      "max_abs_pitch": 62.24992
+    },
+    {
+      "seed": 200151,
+      "success": true,
+      "steps": 539,
+      "near_level_first_step": null,
+      "near_level_steps": 0,
+      "final_pitch": 56.55372,
+      "max_abs_pitch": 61.069977
+    }
+  ],
+  "candidates": {
+    "idle-control": {
+      "checkpoints": {
+        "512": {
+          "courses": {
+            "route": 7,
+            "shooting": 1,
+            "close-engagement": 4,
+            "close-clear": 7,
+            "left-engagement": 6,
+            "right-engagement": 2,
+            "angled-clear": 6,
+            "view-recovery": 1
+          },
+          "totals": {
+            "success": 34,
+            "shots": 452,
+            "hits": 14,
+            "kills": 14,
+            "steps": 39603,
+            "noop_steps": 7910,
+            "no_target_shots": 120,
+            "blocked_windows": 3340,
+            "killed_but_failed": 1
+          },
+          "train": {
+            "513": [
+              {
+                "success": true,
+                "steps": 129,
+                "shots": 1,
+                "hits": 1,
+                "kills": 1,
+                "noop_steps": 47
+              }
+            ],
+            "514": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 2,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 188
+              }
+            ],
+            "517": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 13,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 365
+              }
+            ],
+            "518": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 2,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 193
+              }
+            ]
+          }
+        }
+      },
+      "model_sha256": "1fc5aac390109cfcb3b6ca7dbc617f1f211361021db8a5ef17b0a4134503a0ad",
+      "supervised_updates": 512,
+      "ppo_updates": 0
+    },
+    "recovery-idle-cap": {
+      "checkpoints": {
+        "512": {
+          "courses": {
+            "route": 7,
+            "shooting": 3,
+            "close-engagement": 6,
+            "close-clear": 7,
+            "left-engagement": 7,
+            "right-engagement": 3,
+            "angled-clear": 8,
+            "view-recovery": 0
+          },
+          "totals": {
+            "success": 41,
+            "shots": 342,
+            "hits": 20,
+            "kills": 20,
+            "steps": 31377,
+            "noop_steps": 9864,
+            "no_target_shots": 116,
+            "blocked_windows": 1612,
+            "killed_but_failed": 1
+          },
+          "train": {
+            "513": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 20,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 58
+              }
+            ],
+            "514": [
+              {
+                "success": true,
+                "steps": 85,
+                "shots": 1,
+                "hits": 1,
+                "kills": 1,
+                "noop_steps": 24
+              }
+            ],
+            "517": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 0,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 1134
+              }
+            ],
+            "518": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 14,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 256
+              }
+            ]
+          }
+        }
+      },
+      "model_sha256": "618c00ab7ac2b1ce19f85aa0f5eafeec39b3344f5c2e7923907e6ca00b358df1",
+      "supervised_updates": 512,
+      "ppo_updates": 0
+    },
+    "all-idle-cap": {
+      "checkpoints": {
+        "512": {
+          "courses": {
+            "route": 6,
+            "shooting": 2,
+            "close-engagement": 5,
+            "close-clear": 7,
+            "left-engagement": 6,
+            "right-engagement": 1,
+            "angled-clear": 8,
+            "view-recovery": 0
+          },
+          "totals": {
+            "success": 35,
+            "shots": 513,
+            "hits": 14,
+            "kills": 14,
+            "steps": 37829,
+            "noop_steps": 7798,
+            "no_target_shots": 177,
+            "blocked_windows": 2763,
+            "killed_but_failed": 0
+          },
+          "train": {
+            "513": [
+              {
+                "success": true,
+                "steps": 90,
+                "shots": 1,
+                "hits": 1,
+                "kills": 1,
+                "noop_steps": 16
+              }
+            ],
+            "514": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 7,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 79
+              }
+            ],
+            "517": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 2,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 640
+              }
+            ],
+            "518": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 5,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 781
+              }
+            ]
+          }
+        }
+      },
+      "model_sha256": "0d085a96eee07d0bf83f1d976786fc91ef3db9f91bc5b9e7d40c135bbd6105dc",
+      "supervised_updates": 512,
+      "ppo_updates": 0
+    }
+  },
+  "correction": "Raw engine success measures navigation/targets, not camera recovery. Prior43 had3/8 goal successes but0/8 ever reached abs(view_pitch)<10deg. Old raw scores unchanged; not a first-phase pass."
+}

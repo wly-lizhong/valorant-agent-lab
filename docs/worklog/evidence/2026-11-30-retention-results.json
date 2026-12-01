@@ -1,0 +1,560 @@
+{
+  "experiment_id": "retention-repair-20261130",
+  "fingerprint": "e76d5713408977dac26b24d9575219cf024c4802cb3c4a0c0934273f09333c40",
+  "checked_at": "2026-11-30T13:57:49.196983+00:00",
+  "status": "passed",
+  "final_test_used": false,
+  "reports_count": 72,
+  "dev_episodes": 384,
+  "train_episodes": 24,
+  "models": [
+    {
+      "candidate": "stationary-only",
+      "checkpoint": "model-128",
+      "sha256": "b54a47ee5fa381d7515244a5443cd7142c549740a478229d9036acba536670a4",
+      "updates": 128
+    },
+    {
+      "candidate": "stationary-only",
+      "checkpoint": "model-512",
+      "sha256": "e6a7d0243ea186a5bb579ea7b5daa62b8103229d2e470e486bb4a4f624232ea7",
+      "updates": 512
+    },
+    {
+      "candidate": "stationary-only",
+      "checkpoint": "latest",
+      "sha256": "e6a7d0243ea186a5bb579ea7b5daa62b8103229d2e470e486bb4a4f624232ea7",
+      "updates": 512
+    },
+    {
+      "candidate": "stationary-retained",
+      "checkpoint": "model-128",
+      "sha256": "d4adc6e22a8cfc213f8f80e5ae76774572d1c29f7ac20104124b2ccbec086f00",
+      "updates": 128
+    },
+    {
+      "candidate": "stationary-retained",
+      "checkpoint": "model-512",
+      "sha256": "93cdeddd659bcc189dc40417f0440d3bb3fe162ff8184bbc0073c06b61dba3ab",
+      "updates": 512
+    },
+    {
+      "candidate": "stationary-retained",
+      "checkpoint": "latest",
+      "sha256": "93cdeddd659bcc189dc40417f0440d3bb3fe162ff8184bbc0073c06b61dba3ab",
+      "updates": 512
+    },
+    {
+      "candidate": "events-retained",
+      "checkpoint": "model-128",
+      "sha256": "dc879b5f4078e5d0b7c731365dad8d18abd7b7869bc80bb5f842db5600021b66",
+      "updates": 128
+    },
+    {
+      "candidate": "events-retained",
+      "checkpoint": "model-512",
+      "sha256": "d296f02768e0b51ddf4ebaa0a0f94c83b5dd19c6ab60bd04e9b2b662af5b3578",
+      "updates": 512
+    },
+    {
+      "candidate": "events-retained",
+      "checkpoint": "latest",
+      "sha256": "d296f02768e0b51ddf4ebaa0a0f94c83b5dd19c6ab60bd04e9b2b662af5b3578",
+      "updates": 512
+    }
+  ],
+  "candidates": {
+    "stationary-only": {
+      "checkpoints": {
+        "128": {
+          "courses": {
+            "route": 8,
+            "shooting": 0,
+            "close-engagement": 4,
+            "close-clear": 7,
+            "left-engagement": 5,
+            "right-engagement": 2,
+            "angled-clear": 7,
+            "view-recovery": 0
+          },
+          "totals": {
+            "success": 33,
+            "shots": 611,
+            "hits": 13,
+            "kills": 12,
+            "steps": 40273,
+            "noop_steps": 14415,
+            "no_target_shots": 149,
+            "blocked_windows": 2254,
+            "killed_but_failed": 1
+          },
+          "train": {
+            "513": [
+              {
+                "success": true,
+                "steps": 71,
+                "shots": 2,
+                "hits": 1,
+                "kills": 1,
+                "noop_steps": 6
+              }
+            ],
+            "514": [
+              {
+                "success": true,
+                "steps": 80,
+                "shots": 2,
+                "hits": 1,
+                "kills": 1,
+                "noop_steps": 7
+              }
+            ],
+            "517": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 13,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 684
+              }
+            ],
+            "518": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 28,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 176
+              }
+            ]
+          }
+        },
+        "512": {
+          "courses": {
+            "route": 8,
+            "shooting": 3,
+            "close-engagement": 6,
+            "close-clear": 8,
+            "left-engagement": 5,
+            "right-engagement": 2,
+            "angled-clear": 8,
+            "view-recovery": 3
+          },
+          "totals": {
+            "success": 43,
+            "shots": 388,
+            "hits": 17,
+            "kills": 17,
+            "steps": 29969,
+            "noop_steps": 7020,
+            "no_target_shots": 66,
+            "blocked_windows": 2250,
+            "killed_but_failed": 1
+          },
+          "train": {
+            "513": [
+              {
+                "success": true,
+                "steps": 91,
+                "shots": 2,
+                "hits": 1,
+                "kills": 1,
+                "noop_steps": 17
+              }
+            ],
+            "514": [
+              {
+                "success": true,
+                "steps": 83,
+                "shots": 2,
+                "hits": 1,
+                "kills": 1,
+                "noop_steps": 10
+              }
+            ],
+            "517": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 4,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 464
+              }
+            ],
+            "518": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 8,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 542
+              }
+            ]
+          }
+        }
+      },
+      "training": {
+        "updates": 512,
+        "ppo_updates": 0,
+        "candidate": {
+          "id": "stationary-only",
+          "pitch_event_fraction": 0.0,
+          "stationary_history_fraction": 0.25,
+          "retention_coefficient": 0.0
+        },
+        "model_sha256": "e6a7d0243ea186a5bb579ea7b5daa62b8103229d2e470e486bb4a4f624232ea7",
+        "last_chunk_loss": 0.07957447553053498,
+        "protected_samples": 0,
+        "elapsed_seconds": 34.43203930743039,
+        "gpu": {
+          "available": true,
+          "errors": [],
+          "scope": "whole selected GPU, not per-process attribution",
+          "stages": {
+            "supervised_repair": {
+              "samples": 24,
+              "mean_utilization_percent": 42.375,
+              "peak_memory_mib": 2560.0,
+              "mean_power_w": 143.2275
+            }
+          }
+        }
+      }
+    },
+    "stationary-retained": {
+      "checkpoints": {
+        "128": {
+          "courses": {
+            "route": 8,
+            "shooting": 2,
+            "close-engagement": 4,
+            "close-clear": 8,
+            "left-engagement": 7,
+            "right-engagement": 3,
+            "angled-clear": 8,
+            "view-recovery": 0
+          },
+          "totals": {
+            "success": 40,
+            "shots": 465,
+            "hits": 17,
+            "kills": 16,
+            "steps": 33216,
+            "noop_steps": 12832,
+            "no_target_shots": 169,
+            "blocked_windows": 2114,
+            "killed_but_failed": 0
+          },
+          "train": {
+            "513": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 6,
+                "hits": 1,
+                "kills": 1,
+                "noop_steps": 284
+              }
+            ],
+            "514": [
+              {
+                "success": true,
+                "steps": 79,
+                "shots": 2,
+                "hits": 1,
+                "kills": 1,
+                "noop_steps": 7
+              }
+            ],
+            "517": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 0,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 1075
+              }
+            ],
+            "518": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 0,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 931
+              }
+            ]
+          }
+        },
+        "512": {
+          "courses": {
+            "route": 7,
+            "shooting": 1,
+            "close-engagement": 6,
+            "close-clear": 7,
+            "left-engagement": 5,
+            "right-engagement": 1,
+            "angled-clear": 7,
+            "view-recovery": 0
+          },
+          "totals": {
+            "success": 34,
+            "shots": 591,
+            "hits": 13,
+            "kills": 13,
+            "steps": 38991,
+            "noop_steps": 8891,
+            "no_target_shots": 138,
+            "blocked_windows": 2604,
+            "killed_but_failed": 0
+          },
+          "train": {
+            "513": [
+              {
+                "success": true,
+                "steps": 95,
+                "shots": 2,
+                "hits": 1,
+                "kills": 1,
+                "noop_steps": 16
+              }
+            ],
+            "514": [
+              {
+                "success": true,
+                "steps": 92,
+                "shots": 2,
+                "hits": 1,
+                "kills": 1,
+                "noop_steps": 10
+              }
+            ],
+            "517": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 4,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 757
+              }
+            ],
+            "518": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 8,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 361
+              }
+            ]
+          }
+        }
+      },
+      "training": {
+        "updates": 512,
+        "ppo_updates": 0,
+        "candidate": {
+          "id": "stationary-retained",
+          "pitch_event_fraction": 0.0,
+          "stationary_history_fraction": 0.25,
+          "retention_coefficient": 1.0
+        },
+        "model_sha256": "93cdeddd659bcc189dc40417f0440d3bb3fe162ff8184bbc0073c06b61dba3ab",
+        "last_chunk_loss": {
+          "bc_loss": 0.08098704321309924,
+          "retention_kl": 0.0007862577986088581,
+          "loss": 0.08177330158650875
+        },
+        "protected_samples": 4286,
+        "elapsed_seconds": 42.000607969239354,
+        "gpu": {
+          "available": true,
+          "errors": [],
+          "scope": "whole selected GPU, not per-process attribution",
+          "stages": {
+            "supervised_repair": {
+              "samples": 30,
+              "mean_utilization_percent": 57.36666666666667,
+              "peak_memory_mib": 2610.0,
+              "mean_power_w": 185.168
+            }
+          }
+        }
+      }
+    },
+    "events-retained": {
+      "checkpoints": {
+        "128": {
+          "courses": {
+            "route": 7,
+            "shooting": 1,
+            "close-engagement": 5,
+            "close-clear": 8,
+            "left-engagement": 5,
+            "right-engagement": 1,
+            "angled-clear": 8,
+            "view-recovery": 0
+          },
+          "totals": {
+            "success": 35,
+            "shots": 767,
+            "hits": 12,
+            "kills": 12,
+            "steps": 38043,
+            "noop_steps": 11201,
+            "no_target_shots": 157,
+            "blocked_windows": 569,
+            "killed_but_failed": 0
+          },
+          "train": {
+            "513": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 28,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 199
+              }
+            ],
+            "514": [
+              {
+                "success": true,
+                "steps": 92,
+                "shots": 1,
+                "hits": 1,
+                "kills": 1,
+                "noop_steps": 11
+              }
+            ],
+            "517": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 0,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 1144
+              }
+            ],
+            "518": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 9,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 145
+              }
+            ]
+          }
+        },
+        "512": {
+          "courses": {
+            "route": 8,
+            "shooting": 3,
+            "close-engagement": 2,
+            "close-clear": 8,
+            "left-engagement": 4,
+            "right-engagement": 2,
+            "angled-clear": 8,
+            "view-recovery": 0
+          },
+          "totals": {
+            "success": 35,
+            "shots": 506,
+            "hits": 11,
+            "kills": 11,
+            "steps": 38404,
+            "noop_steps": 12790,
+            "no_target_shots": 131,
+            "blocked_windows": 1651,
+            "killed_but_failed": 0
+          },
+          "train": {
+            "513": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 16,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 176
+              }
+            ],
+            "514": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 19,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 94
+              }
+            ],
+            "517": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 22,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 845
+              }
+            ],
+            "518": [
+              {
+                "success": false,
+                "steps": 1200,
+                "shots": 60,
+                "hits": 0,
+                "kills": 0,
+                "noop_steps": 281
+              }
+            ]
+          }
+        }
+      },
+      "training": {
+        "updates": 512,
+        "ppo_updates": 0,
+        "candidate": {
+          "id": "events-retained",
+          "pitch_event_fraction": 0.25,
+          "stationary_history_fraction": 0.25,
+          "retention_coefficient": 1.0
+        },
+        "model_sha256": "d296f02768e0b51ddf4ebaa0a0f94c83b5dd19c6ab60bd04e9b2b662af5b3578",
+        "last_chunk_loss": {
+          "bc_loss": 0.1973326038569212,
+          "retention_kl": 0.0011458676126494538,
+          "loss": 0.19847847241908312
+        },
+        "protected_samples": 4286,
+        "elapsed_seconds": 48.32824383303523,
+        "gpu": {
+          "available": true,
+          "errors": [],
+          "scope": "whole selected GPU, not per-process attribution",
+          "stages": {
+            "supervised_repair": {
+              "samples": 36,
+              "mean_utilization_percent": 36.80555555555556,
+              "peak_memory_mib": 2610.0,
+              "mean_power_w": 150.61888888888888
+            }
+          }
+        }
+      }
+    }
+  },
+  "note": "64 development scenarios reused6times, not384 unique cases;24 train diagnostics separate; source/data/parent/engine hashes verified. Pure supervised updates; no newPPO steps. No automatic promotion."
+}
