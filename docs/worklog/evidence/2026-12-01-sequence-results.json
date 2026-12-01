@@ -1,0 +1,152 @@
+{
+  "schema": "valorant-sequence-smoke-results-v1",
+  "date": "2026-12-01",
+  "comparison_id": "sequence-policy-20261201/comparison-r1",
+  "source_zip_sha256": "63c3cb76a5089020a106ca05d96504c1fcefbc2cc81b07ec02519d2d45c68c9a",
+  "completed": true,
+  "seconds": 630.3536541461945,
+  "ppo_updates": 0,
+  "final_test_used": false,
+  "adopted": null,
+  "data": {
+    "train_episodes": 4,
+    "raw_frames": 790,
+    "unique_expert_frames": 461,
+    "prefix_context_frames": 329,
+    "expert_fire_frames": 6,
+    "expert_fire_onsets": 2,
+    "session_ids_available_for_legacy": false
+  },
+  "candidates": {
+    "imagenet": {
+      "checkpoint_sha256": "073d040c779a92ec921cfc8d07a0d770d468bae2450e290f0e4dfbc281d71abe",
+      "updates": 64,
+      "expert_frame_presentations": 3291,
+      "context_frame_presentations": 2303,
+      "training_seconds": 27.142407599836588,
+      "read_seconds": 0.7481121271848679,
+      "update_seconds": 22.833860337734222,
+      "peak_allocated_bytes": 273292800,
+      "train": {
+        "successes": 0,
+        "episodes": 2
+      },
+      "dev": {
+        "successes": 0,
+        "episodes": 2
+      },
+      "game_shots": 0,
+      "game_hits": 0,
+      "game_kills": 0,
+      "noop_steps": 4800,
+      "total_steps": 4800,
+      "offline": {
+        "loss_before": 1.1745028441484993,
+        "loss_after": 0.11969469189305472,
+        "forward_accuracy": 0.9934924078091106,
+        "fire_total_accuracy": 0.9869848156182213,
+        "fire_positive_recall": 0.0,
+        "fire_onset_recall": 0.0,
+        "raw_vs_cache_max_abs": 3.719329833984375e-05,
+        "predicted_previous_forward_accuracy": 0.9913232104121475,
+        "noop_previous_forward_accuracy": 0.9913232104121475,
+        "move_onset_accuracy": 0.5
+      }
+    },
+    "csgo": {
+      "checkpoint_sha256": "bd05dfea087bb18395a43b8617a3f7a6229bcb69ef657d63e3589cf9b120a710",
+      "updates": 64,
+      "expert_frame_presentations": 3291,
+      "context_frame_presentations": 2303,
+      "training_seconds": 32.907818065956235,
+      "read_seconds": 0.7588667385280132,
+      "update_seconds": 28.291826291009784,
+      "peak_allocated_bytes": 273292800,
+      "train": {
+        "successes": 0,
+        "episodes": 2
+      },
+      "dev": {
+        "successes": 0,
+        "episodes": 2
+      },
+      "game_shots": 0,
+      "game_hits": 0,
+      "game_kills": 0,
+      "noop_steps": 4800,
+      "total_steps": 4800,
+      "offline": {
+        "loss_before": 1.1892524269811502,
+        "loss_after": 0.14110905052780895,
+        "forward_accuracy": 0.9934924078091106,
+        "fire_total_accuracy": 0.9869848156182213,
+        "fire_positive_recall": 0.0,
+        "fire_onset_recall": 0.0,
+        "raw_vs_cache_max_abs": 0.00012969970703125,
+        "predicted_previous_forward_accuracy": 0.9934924078091106,
+        "noop_previous_forward_accuracy": 0.9934924078091106,
+        "move_onset_accuracy": 0.75
+      }
+    }
+  },
+  "source_bridge": {
+    "version": "source-decision-engine-contract-v3",
+    "source_zip_sha256": "c90940e17151560d8c325a875edca118e6b3a9e9d4308e451ab95e8ff8883264",
+    "tensorflow_torch_same_actions": 240,
+    "steps": [
+      240,
+      240
+    ],
+    "max_position_abs_difference": 0.0,
+    "assistance_count": 0,
+    "results": {
+      "tf-source": {
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "steps": 240,
+        "noop_steps": 61,
+        "success_rate": 0.0
+      },
+      "torch-source": {
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "steps": 240,
+        "noop_steps": 61,
+        "success_rate": 0.0
+      }
+    },
+    "earlier_two_source_probes": "Preserved; invalid as action-contract proof because of swapped strafe/button columns."
+  },
+  "checks": {
+    "model_hashes_match_done": true,
+    "new_processes_running": false,
+    "gpu_at_final": "0, 65, 16384",
+    "gpu_resume_exact": true,
+    "gpu_resume_test": "1 passed, 29 deselected; same CUDA device and deterministic algorithms",
+    "cpu_final_sequence": "31 passed, 1 CUDA skipped",
+    "related_previous": "170 passed, 3 conditional skips before last runner-guard test",
+    "gpu_source_video_frames": 61,
+    "video_spot_checks": [
+      0,
+      30,
+      60
+    ]
+  },
+  "limits": [
+    "Four selected train trajectories only; no demonstration insufficiency conclusion.",
+    "New BC learned neither fire nor self-starting closed-loop behavior.",
+    "Not a final validation, full development suite or realtime acceptance.",
+    "Counterfactual diagnostic uses fixed recorded images, not new game trajectories."
+  ],
+  "next": "Do not expand human collection yet. Diagnose first-turn/onset and rare-fire learning on existing full train episodes; freeze one evidence-based bounded recipe before any further training.",
+  "gpu_monitor": {
+    "samples": 315,
+    "utilization_percent_peak": 35.0,
+    "memory_mib_peak": 1804.0,
+    "note": "Whole pipeline monitor, includes rendering and context; not a learning metric."
+  },
+  "old_65k_preserved_sha256": "b29326b0db93ac8eda04de1bd31680bfe0bc37c235dd7165790f349dd6ab562e",
+  "checked_at_server_epoch": 1796116710.0136032
+}

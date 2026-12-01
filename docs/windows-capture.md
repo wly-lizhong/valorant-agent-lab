@@ -1,5 +1,7 @@
 # Windows 本机示范与 Linux 训练
 
+**当前批次（WL22）：** 使用`windows-recorder`更新后的`start_recording_batch.cmd`，会自动准备/更新引擎，打开48条训练题单；验证另用`start_recording_validation.cmd`。Enter后等待准备提示消失再操作。换电脑保留原示范并按[26条进度迁移步骤](recording-batch-20261201.md#换电脑继续录制)导入，之后续录27/827。下面各旧批次说明保留为历史，不要求重录。
+
 > 2026-12-01同步说明：本文适用于 `windows-recorder` 的采集/接管实现。22条真人纠正和首轮BC已经完成，但候选未获采用；下文保留各批操作背景，不要求重复录制。新主线尚在实施准备，见[当前状态](worklog/STATUS.md)与[时序方案](sequence-policy-rebuild.md)。
 
 **2026-12-01 本地新增：** [真实失败处接管操作](failure-takeover.md)。新 v3 纠错题自动重放到错误附近，验真后松开按键并按 Enter 接管；旧题仍从起点重做。此次不要求重复录制下方历史批次。代码尚未推送，当前仅完成本机工程验证，首次真实 65k 题和人工录制待后续安排。

@@ -44,6 +44,21 @@ public partial class HumanRouteGuide : Control
     public override void _Draw()
     {
         DrawRect(new Rect2(0, 0, 320, 540), new Color("101d28"));
+        if (config.PublicGoal != null)
+        {
+            Text("连续任务 · 前往 A 入口", 16, 34, Ink, 21);
+            Text("沿通道走到画面中的青色立柱", 16, 78, Green, 16);
+            Text("这是固定目的地；没有方向数值指引", 16, 111, Muted, 14);
+            Text("看见敌人：停稳、瞄准、开枪", 16, 163, Ink, 17);
+            Text("敌人倒下：停火，再继续前进", 16, 199, Ink, 17);
+            Text("无人时不开枪；需要时 R 换弹", 16, 235, Ink, 17);
+            Text("WASD 移动 · 鼠标转向", 16, 300, Muted, 16);
+            Text("Esc 放弃；完成后 Enter 保存", 16, 338, Muted, 16);
+            Text(state == "ready" ? "在游戏窗口按 Enter 开始" :
+                state == "preparing" ? "正在准备，暂未开始录制" :
+                state == "active" ? "正在录制" : success ? "任务完成，请确认保存" : "按屏幕提示操作", 16, 448, Green, 18);
+            return;
+        }
         Text("跟随路线，到绿色终点", 16, 31, Ink, 21);
         Text("终点是 A 入口训练区，并非整个 A Site", 16, 57, Muted, 14);
         Text("路线示意（不显示地图墙体）", 16, 84, Muted, 15);
@@ -82,6 +97,7 @@ public partial class HumanRouteGuide : Control
         Text("WASD 移动 · 鼠标转向 · Esc 放弃", 16, 482, Muted, 14);
         string message = state switch {
             "ready" => "在游戏窗口按 Enter 开始",
+            "preparing" => "正在准备，暂未开始录制",
             "replaying" => "自动重放中，请勿操作",
             "checking" => "世界已暂停，正在核对接管点",
             "handoff" => "松开按键后，在游戏按 Enter 接管",

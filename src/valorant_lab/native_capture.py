@@ -184,6 +184,8 @@ def import_capture(job, output):
     writer.manifest.update(native_capture_id=capture_id, collection={"transport": "native_window_v1",
         "alignment": "rendered_pre_action_v1", "input": "scenario_action_bins", "physics_hz": 60,
         "visual_revision": manifest.get("visual_revision")})
+    if request.get("recording_session_id"):
+        writer.manifest["recording_session_id"] = request["recording_session_id"]
     if "performance" in manifest:
         writer.manifest["collection"]["performance"] = manifest["performance"]
     try:
@@ -256,7 +258,7 @@ def import_capture(job, output):
 
 
 def record_native(*, scenario, output=ROOT / "runs/demonstrations-v215", seed=42, split="train",
-                  case=None, root=ROOT, script_test=False, test_steps=None):
+                  case=None, root=ROOT, script_test=False, test_steps=None, recording_session_id=None):
     root = Path(root)
     correction = load_case(case) if case else None
     config = correction["scenario"] if correction else load_scenario(scenario)
@@ -276,6 +278,10 @@ def record_native(*, scenario, output=ROOT / "runs/demonstrations-v215", seed=42
     write_json(job / "scenario.json", config)
     request = {"engine_seed": engine_seed, "split": split, "engine_contract": contract(config),
                "case_id": correction["id"] if correction else None}
+    if recording_session_id is not None:
+        if not isinstance(recording_session_id, str) or not 1 <= len(recording_session_id) <= 100:
+            raise ValueError("Invalid recording session")
+        request["recording_session_id"] = recording_session_id
     if takeover:
         task = job / "task"; task.mkdir()
         for name in ["case.json", *correction["files"]]:

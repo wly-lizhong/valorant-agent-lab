@@ -3,6 +3,12 @@ using System.Text.Json;
 
 namespace CaValAim.AgentLab;
 
+public sealed class PublicDestination
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+}
+
 public sealed class AgentConfig
 {
     public string Id { get; set; } = "navigation";
@@ -40,6 +46,7 @@ public sealed class AgentConfig
     public int RenderWidth { get; set; } = 640;
     public int RenderHeight { get; set; } = 360;
     public bool GoalMarker { get; set; } = true;
+    public PublicDestination? PublicGoal { get; set; }
     public bool RequireRealMap { get; set; } = true;
     public static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
     public Vector3 StartPosition => new(Start[0], Start[1], Start[2]);
@@ -77,7 +84,11 @@ public sealed class AgentConfig
             || !float.IsFinite(c.EnemyProbability) || c.EnemyProbability < 0 || c.EnemyProbability > 1
             || c.EnemyTier < 0 || c.EnemyTier > 4 || c.InitialAmmo < 0 || c.InitialAmmo > 25)
             throw new ArgumentException("Invalid task, action bins, enemy or reset configuration");
-        if (c.Mode == "move_combat" && (c.GoalMarker || !c.PlayerHud || c.Waypoints.Length == 0))
+        if (c.PublicGoal != null && (c.PublicGoal.Id != "lotus_a_entry" || c.PublicGoal.Name != "莲华古城 A 入口"
+            || c.Family != "lotus-continuous-a-entry-v1" || c.Map != "lotus" || !c.GoalMarker
+            || !c.Goal.SequenceEqual(new float[] { -13, 0, 11.5f })))
+            throw new ArgumentException("Invalid shared public destination");
+        if (c.Mode == "move_combat" && ((c.GoalMarker && c.PublicGoal == null) || !c.PlayerHud || c.Waypoints.Length == 0))
             throw new ArgumentException("move_combat requires unmarked waypoints and the player HUD");
         return c;
     }

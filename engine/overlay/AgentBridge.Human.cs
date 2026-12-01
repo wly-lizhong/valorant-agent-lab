@@ -26,7 +26,29 @@ public partial class AgentBridge
     object? humanFinal;
     readonly Queue<double> humanRecoveries = new();
     int humanRecoveryCount, humanTestStallStep = -1;
+    double humanPrepareStarted, humanPrepareLastFrame, humanPrepareStableSince;
+    double humanPrepareSeconds, humanPrepareMaxGap;
+    int humanPrepareReadbacks, humanPrepareInputEvents;
+    bool humanPreparingImage;
     bool HumanTest => CmdLine.Has("--agent-human-test");
+    bool HumanInputProbe => HumanTest && CmdLine.Has("--agent-human-test-real-input");
+    int humanProbeLastStep = -1;
+    void HumanProbeInput()
+    {
+        if (!HumanInputProbe || !CmdLine.Has("--agent-human-test-pointer")
+                || humanState != "active" || steps == humanProbeLastStep || steps < 6 || steps > 42) return;
+        humanProbeLastStep = steps;
+        var delta = new Vector2((steps / 6) % 2 == 0 ? 36 : -36, 0);
+        Input.ParseInputEvent(new InputEventMouseMotion { Relative = delta, ScreenRelative = delta });
+        if (steps is 20 or 34)
+            Input.ParseInputEvent(new InputEventKey { PhysicalKeycode = Key.W, Pressed = steps == 20 });
+    }
+    void HumanProfile(string stage, double start)
+    {
+        double duration = (Clock - start) * 1000;
+        if (HumanInputProbe && duration > 40)
+            GD.Print($"[native-profile] stage={stage} ms={duration:F1} step={steps}");
+    }
     int HumanTestSteps => int.TryParse(CmdLine.After("--agent-human-test-steps"), out int value) ? Math.Clamp(value, 1, config.MaxSteps) : 20;
 
     void HumanSetup()
@@ -57,13 +79,14 @@ public partial class AgentBridge
             GD.PrintErr("[native-guide] startup failed: " + e.Message);
             humanWriter.Issues.Add("guide_failed"); HumanFinish(false); return;
         }
-        GetWindow().FocusExited += () => { if (humanState == "active" && !HumanTest) HumanStop("window_lost_focus"); };
+        GetWindow().FocusExited += () => { if (humanState is "active" or "preparing" && !HumanTest) HumanStop("window_lost_focus"); };
         if (HumanTest) CallDeferred(nameof(HumanBegin));
         else if (IsTakeover) CallDeferred(nameof(HumanBegin));
     }
 
     public override void _Input(InputEvent e)
     {
+        double inputStart = Clock;
         if (humanDirectory == null) return;
         if (e is InputEventKey { Pressed: true, Echo: false } k)
         {
@@ -75,29 +98,91 @@ public partial class AgentBridge
         }
         if (humanState == "active" && !takeoverCaptureTransition && e is InputEventMouseMotion m)
             humanMouse += m.ScreenRelative;
+        else if (humanState == "preparing" && e is InputEventMouseMotion)
+            humanPrepareInputEvents++;
+        HumanProfile("input", inputStart);
     }
 
     void HumanBegin()
     {
         if (humanState != "ready") return;
-        humanState = IsTakeover ? "replaying" : "active"; humanMenu!.Hide(); humanMouse = Vector2.Zero;
-        HumanGuideRefresh(true);
-        humanJumpReady = false;
-        if (!HumanTest && !IsTakeover) Input.MouseMode = Input.MouseModeEnum.Captured;
+        if ((!HumanTest && !IsTakeover) || HumanInputProbe) Input.MouseMode = Input.MouseModeEnum.Captured;
         else if (HumanTest)
         {
             Main.I.ApplyFps(); // Exercise the focus-notification path in native QA.
             GD.Print($"[native-timing] after_focus fps_cap={Engine.MaxFps}");
         }
+        if (!IsTakeover && !(HumanTest && CmdLine.Has("--agent-human-test-no-prepare")))
+        {
+            // Switching Windows into captured-pointer mode can stall frames after
+            // returning from the API call. Keep the simulation and expert clock stopped
+            // until rendered readbacks and a stable frame interval have both completed.
+            humanState = "preparing";
+            humanPrepareStarted = humanPrepareLastFrame = humanPrepareStableSince = Clock;
+            humanMouse = Vector2.Zero; humanReload = false;
+            humanMenu!.Text = "正在准备画面与鼠标（约1秒）\n暂未开始录制，请先松开按键和鼠标按钮\n提示消失后即可操作";
+            HumanGuideRefresh(true);
+            if (HumanInputProbe) GD.Print($"[native-input-probe] preparing pid={System.Environment.ProcessId}");
+            return;
+        }
+        HumanStartRecording();
+    }
+
+    async void HumanPrepareImage()
+    {
+        humanPreparingImage = true;
+        try
+        {
+            await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+            if (humanState != "preparing" || !IsInsideTree()) return;
+            using var image = GetViewport().GetTexture().GetImage();
+            if (image == null || image.IsEmpty()) throw new IOException("Empty startup readback");
+            image.Resize(config.Width, config.Height, Image.Interpolation.Bilinear);
+            image.Convert(Image.Format.Rgb8);
+            _ = image.GetData();
+            humanPrepareReadbacks++;
+        }
+        catch (Exception e) { GD.PrintErr(e.Message); HumanStop("capture_failed"); }
+        finally { humanPreparingImage = false; }
+    }
+
+    void HumanPrepare()
+    {
+        double now = Clock, gap = now - humanPrepareLastFrame;
+        humanPrepareLastFrame = now;
+        humanPrepareMaxGap = Math.Max(humanPrepareMaxGap, gap);
+        if (gap > .1) humanPrepareStableSince = now;
+        if (now - humanPrepareStarted > 15)
+        { HumanStop("startup_not_ready"); return; }
+        if (!humanPreparingImage && humanPrepareReadbacks < 3) HumanPrepareImage();
+        if (now - humanPrepareStarted < 1 || now - humanPrepareStableSince < .3
+                || humanPreparingImage || humanPrepareReadbacks < 3 || !TakeoverControlsReleased()) return;
+        if (ticks != 0 || steps != 0) throw new InvalidOperationException("Startup advanced simulation");
+        // Drain input received during the visible preparation phase; no part of it
+        // becomes a label or a repeated history frame. HumanCapture renders frame 0 anew.
+        Input.FlushBufferedEvents();
+        if (!TakeoverControlsReleased()) return;
+        humanMouse = Vector2.Zero; humanReload = false;
+        humanPrepareSeconds = now - humanPrepareStarted;
+        GD.Print($"[native-startup] ready wait_ms={humanPrepareSeconds*1000:F1} max_gap_ms={humanPrepareMaxGap*1000:F1} readbacks={humanPrepareReadbacks} input_events={humanPrepareInputEvents} steps={steps}");
+        HumanStartRecording();
+    }
+
+    void HumanStartRecording()
+    {
+        humanState = IsTakeover ? "replaying" : "active"; humanMenu!.Hide(); humanMouse = Vector2.Zero;
+        HumanGuideRefresh(true);
+        humanJumpReady = false;
         startedWall = lastTickWall = Clock; accumulator = 0;
         HumanCapture();
+        if (HumanInputProbe) GD.Print($"[native-input-probe] active pid={System.Environment.ProcessId}");
     }
 
     static int Nearest(float value, float[] bins) => Enumerable.Range(0, bins.Length).MinBy(i => Math.Abs(bins[i] - value));
     int[] HumanKeys()
     {
         var a = config.Noop;
-        if (HumanTest) {
+        if (HumanTest && !HumanInputProbe) {
             a[0] = 1;
             if (CmdLine.Has("--agent-human-test-pan")) a[3] = Nearest(steps % 80 < 40 ? 4 : -4, config.YawBins);
             return a;
@@ -166,7 +251,11 @@ public partial class AgentBridge
 
     void HumanProcess()
     {
+        HumanProbeInput();
+        double guideStart = Clock;
         HumanGuideRefresh();
+        HumanProfile("guide", guideStart);
+        if (humanState == "preparing") { HumanPrepare(); return; }
         TakeoverPoll();
         if (!HumanAdvancing) return;
         if (humanCapturing && ticks == 0) { lastTickWall = Clock; accumulator = 0; return; }
@@ -174,13 +263,16 @@ public partial class AgentBridge
         if (humanCapturing || humanPixels == null) return;
         while (accumulator >= 1.0 / config.PhysicsHz && HumanAdvancing)
         {
+            double tickStart = Clock;
             Tick(); accumulator -= 1.0 / config.PhysicsHz;
+            HumanProfile("tick", tickStart);
             if (ticks % config.ActionRepeat != 0)
             {
                 if (HumanTestStall("action") && !HumanAdvanceClock("action")) return;
                 continue;
             }
             var after = Info();
+            double writerStart = Clock;
             bool written = humanWriter!.Append(humanPixels, new {
                 index = steps - 1, action = humanAction, before = humanBefore, after,
                 phase = humanState == "replaying" ? "agent_replay" : IsTakeover ? "human_correction" : "human",
@@ -193,6 +285,7 @@ public partial class AgentBridge
                     replay_pause_before = replayPauseBefore, replay_pause_after = replayPauseTotal,
                     simulation_dt = config.ActionSeconds }
             });
+            HumanProfile("writer", writerStart);
             humanPixels = null;
             rewardPending = 0; rewards.Clear();
             if (Clock - humanLastTitleWall >= 1)
@@ -276,6 +369,7 @@ public partial class AgentBridge
             "window_lost_focus" => "切换了窗口；请重新选关再录制。",
             "sustained_render_lag" => $"画面处理持续跟不上：本次积压 {accumulator*1000:F0} 毫秒。\n已自动恢复 {humanRecoveryCount} 次短暂停顿；继续录制会影响示范质量。\n详细耗时已保存在录制日志中，请先关闭其他游戏窗口再重试。",
             "writer_queue_full" => "硬盘保存跟不上，请检查磁盘空间和占用。",
+            "startup_not_ready" => "启动画面或输入未稳定，尚未开始录制。\n请松开按键，关闭其他游戏窗口后重试。",
             "capture_failed" => "未能获取游戏画面，请重新启动本关。",
             "takeover_not_reproduced" => "重放的位置、状态或画面核对未通过。本题不可用于纠正训练，请保留记录交给开发者。",
             "takeover_unrecoverable" => "重放提前结束或接管点无法恢复，本题不会进入训练。",
@@ -298,7 +392,7 @@ public partial class AgentBridge
             humanWriter!.Finish(new { schema = "valorant-native-v1", engine = EngineIdentity, visual_revision = VisualRevision, source = HumanTest ? "script_test" : "human",
                 completion_rule = config.CompletionRule,
                 engine_seed = seed, final = humanFinal ?? Info(), steps = humanWriter.Count,
-                performance = new { recovered_stalls = humanRecoveryCount, dropped_seconds = droppedSeconds, fps_cap = Engine.MaxFps },
+                performance = HumanPerformance(),
                 takeover = TakeoverManifest(),
                 accepted = accepted && success && humanWriter.Issues.Count == 0 && !HumanTest
                     && (!IsTakeover || (takeoverVerified && takeoverResumed && steps > takeoverStep)),
@@ -314,11 +408,18 @@ public partial class AgentBridge
         humanWriter.Finish(new { schema = "valorant-native-v1", engine = EngineIdentity, visual_revision = VisualRevision, source = HumanTest ? "script_test" : "human",
             completion_rule = config.CompletionRule,
             engine_seed = seed, final = humanFinal ?? Info(), steps = humanWriter.Count,
-            performance = new { recovered_stalls = humanRecoveryCount, dropped_seconds = droppedSeconds, fps_cap = Engine.MaxFps },
+            performance = HumanPerformance(),
             takeover = TakeoverManifest(),
             accepted = false, complete = false, quality_issues = humanWriter.Issues.ToArray() });
         humanState = "finished";
     }
+
+    object HumanPerformance() => new {
+        recovered_stalls = humanRecoveryCount, dropped_seconds = droppedSeconds, fps_cap = Engine.MaxFps,
+        startup_revision = "input-arming-v1", startup_wait_seconds = humanPrepareSeconds,
+        startup_max_gap_ms = humanPrepareMaxGap * 1000, startup_readbacks = humanPrepareReadbacks,
+        startup_input_events = humanPrepareInputEvents
+    };
 }
 
 sealed class NativeWriter

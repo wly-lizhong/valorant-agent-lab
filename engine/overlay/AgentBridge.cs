@@ -131,7 +131,16 @@ public partial class AgentBridge : Node
     }
     public override void _Process(double delta)
     {
-        if (humanDirectory != null) { HumanProcess(); session.AgentRender(); return; }
+        if (humanDirectory != null)
+        {
+            double processStart = Clock;
+            HumanProcess();
+            HumanProfile("process", processStart);
+            double renderStart = Clock;
+            session.AgentRender();
+            HumanProfile("render", renderStart);
+            return;
+        }
         if (realtime && running && !resetRequired)
         {
             double now = Clock;

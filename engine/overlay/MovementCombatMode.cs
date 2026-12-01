@@ -54,6 +54,19 @@ public sealed class MovementCombatMode : MovementMode
     public override Vector3 StartFeet => config.StartPosition;
     public override float StartYaw => config.StartYaw;
 
+    protected override void Setup()
+    {
+        // New continuous task only. The same depth-tested marker is visible in
+        // human gameplay AND captured policy RGB; no through-wall direction cue.
+        if (config.PublicGoal == null) return;
+        var marker = new MeshInstance3D { Name = "PublicDestination",
+            Mesh = new CylinderMesh { TopRadius = .25f, BottomRadius = .25f, Height = 1.8f },
+            MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(.1f, .9f, .8f),
+                ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded },
+            Position = config.GoalPosition + new Vector3(0, .9f, 0) };
+        G.World.AddChild(marker);
+    }
+
     // Setup deliberately does not start a round. AgentReset owns every new episode.
     public void ResetEpisode()
     {

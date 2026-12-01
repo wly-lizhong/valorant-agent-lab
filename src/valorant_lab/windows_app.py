@@ -3,6 +3,7 @@ import json
 import queue
 import shutil
 import threading
+import uuid
 import tkinter as tk
 from tkinter import ttk, messagebox
 from .env import ROOT
@@ -10,8 +11,10 @@ from .native_capture import record_native
 from .corrections import load_case
 from .exchange import pull, push, DEFAULT_REPO
 from .capture_presets import PRESETS, completed_presets, preset_request
+from .recording_batch import completed_tasks, save_receipt, selection_index, task_request
 
 COURSES = [
+    ("连续任务 · 短试录（90秒上限）", "lotus_continuous", "前往 A 入口青色立柱。自然移动，看到敌人就停稳瞄准，倒下后立即停火并继续；不额外补枪。无需故意等满30秒，不看后台方向和距离。本轮先录短样本验收。"),
     ("路线行走", "lotus_route", "只走路：跟随旁边的路线示意图，从 A Root 走到绿色终点圈（A 入口训练区）。不用逐个踩中中途点。"),
     ("停稳射击", "lotus_shooting", "沿路线寻找可见敌人，停稳后瞄准射击；没命中就继续修正准星，确认击杀后再前进到绿色终点圈。"),
     ("补录 · 近距有敌", "lotus_close_engagement", "从路线中段开始，敌人在前方约 3 米。看清画面再行动：发现敌人就停稳瞄准，确认击杀后再继续到绿色终点圈；不必刻意先按 W，也不用回头补前面的路线点。变化编号按本批补录清单填写。"),
@@ -21,6 +24,7 @@ COURSES = [
     ("组合交战", "lotus_movement_combat", "移动、停稳射击、换弹并完成路线。"),
 ]
 ISSUES = {"window_lost_focus": "切换了窗口", "render_or_disk_too_slow": "本机出现明显卡顿",
+          "startup_not_ready": "启动画面或输入未稳定，尚未开始录制；请松开按键并重试",
           "sustained_render_lag": "画面处理连续或严重延迟，已保留具体耗时日志",
           "writer_queue_full": "硬盘保存跟不上", "capture_failed": "获取画面失败",
           "guide_failed": "路线引导窗口未能启动，请重新启动本关",
@@ -60,8 +64,10 @@ def correction_display(case):
     return title, instruction
 
 
-def main():
+def main(*, batch=None):
     root = tk.Tk(); root.title("Agent Lab · Windows 本机示范台")
+    if batch:
+        root.title("Agent Lab · " + batch.title + (" · 训练" if batch.split == "train" else " · 独立验证"))
     root.geometry("860x760"); root.minsize(820, 740)
     panel = ttk.Frame(root, padding=24); panel.pack(fill="both", expand=True)
     ttk.Label(panel, text="本机玩游戏，云端训练", font=("Microsoft YaHei", 20, "bold")).pack(anchor="w")
@@ -93,10 +99,27 @@ def main():
     ttk.Label(panel, text="游戏中 Enter 开始；成功后 Enter 确认保存；Esc 放弃返回。\n上传需要 GitHub CLI（gh）已登录。首次请运行 gh auth login。",
               wraplength=710).pack(anchor="w", pady=8)
     results = queue.Queue(); busy = False; items = []; buttons = []
+    recording_session = (batch.session_prefix if batch else "session-") + uuid.uuid4().hex
+    continuous_session_split = None
 
     def refresh():
         previous = selected.get()
         items.clear()
+        if batch:
+            for task in batch.tasks:
+                items.append((task.title, ROOT / "configs" / (task.scenario + ".json"),
+                              None, task.instruction, task))
+            done = completed_tasks(batch, ROOT)
+            partition = "训练示范" if batch.split == "train" else "独立验证（不用于学习）"
+            batch_progress.set(f"{partition}：本地已保存 {len(done)}/{len(batch.tasks)} 条。"
+                               "已保存不等于已上传或最终审核通过。")
+            recording_hint.set("题目、编号和用途已固定。先做前6条确认操作正常，再继续；成功后自动选下一条。"
+                               "可随时关闭后继续，全部保存后上传一次。" if len(done) < len(batch.tasks)
+                               else "本批全部已保存。可以上传成功示范；无需重复录制。")
+            picker["values"] = [x[0] for x in items]
+            picker.current(selection_index(batch, done, previous))
+            describe()
+            return
         cases = []
         for path in sorted((ROOT / "runs/corrections-v215").glob("*/case.json")):
             try:
@@ -137,7 +160,10 @@ def main():
         if picker.current() >= 0:
             _, _, case, description, preset = items[picker.current()]
             hint.set(description)
-            if preset:
+            if batch:
+                seed.set(str(preset.seed))
+                split.set("训练示范" if batch.split == "train" else "独立验证")
+            elif preset:
                 seed.set(str(preset.seed)); split.set("训练示范")
             elif case:
                 seed.set(str(load_case(case)["engine_seed"]))
@@ -158,6 +184,7 @@ def main():
         threading.Thread(target=target, daemon=True).start()
 
     def record():
+        nonlocal continuous_session_split
         if shutil.disk_usage(ROOT).free < 1024 ** 3:
             messagebox.showerror("录制空间不足", "项目所在磁盘剩余不足 1 GB。请先释放空间或迁移项目，避免录制中途保存失败；不要删除未备份的示范。")
             return
@@ -167,14 +194,29 @@ def main():
             if not 0 <= number < 100000: raise ValueError()
         except ValueError:
             messagebox.showerror("变化编号", "请输入 0 到 99999 之间的整数。"); return
-        chosen_split = "train" if case or preset or split.get() == "训练示范" else "validation"
-        request = (preset_request(preset, ROOT) if preset else
-                   dict(scenario=scenario, case=case, seed=number, split=chosen_split))
+        chosen_split = batch.split if batch else ("train" if case or preset or split.get() == "训练示范" else "validation")
+        try:
+            request = (task_request(batch, preset, ROOT, recording_session) if batch else
+                       preset_request(preset, ROOT) if preset else
+                       dict(scenario=scenario, case=case, seed=number, split=chosen_split))
+        except (ValueError, OSError) as error:
+            messagebox.showerror("题目校验未通过", str(error)); return
+        if scenario and scenario.stem == "lotus_continuous":
+            if continuous_session_split is not None and chosen_split != continuous_session_split:
+                messagebox.showerror("完整场次分区", "本次连续录制场次已固定用途。请关闭示范台并重新打开，再录另一分区，避免相邻片段跨训练和验证。")
+                return
+            continuous_session_split = chosen_split
+            request["recording_session_id"] = recording_session
         def capture():
             path = record_native(**request)
+            if batch:
+                save_receipt(batch, preset, path, ROOT)
             m = json.loads((path / "episode.json").read_text(encoding="utf-8"))
             reasons = "、".join(ISSUES.get(x, "数据校验未通过") for x in m["quality_issues"])
-            return "示范已保存，可上传供云端训练。" if m["accepted"] else "本次记录已保存供检查，未进入训练。" + reasons
+            if m["accepted"]:
+                return ("验证示范已保存；上传后仅供独立验证，不参与训练。" if chosen_split == "validation"
+                        else "示范已保存，可上传供云端训练。")
+            return "本次记录已保存供检查，未进入训练。" + reasons
         work(capture, "正在打开本机游戏。纠错题会先自动重放，请等待中文接管提示；普通课程按 Enter 开始。")
 
     def download():
@@ -202,7 +244,10 @@ def main():
         text.tag_configure("item", font=("Microsoft YaHei", 11, "bold"), spacing1=8)
         table_headers = None
         selected_case = items[picker.current()][2] if picker.current() >= 0 else None
-        guide = "takeover-operator-guide.md" if selected_case else "local-capture-20261130.md"
+        selected_scenario = items[picker.current()][1] if picker.current() >= 0 else None
+        guide = ("recording-batch-20261201.md" if batch else
+                 "sequence-recording.md" if selected_scenario and selected_scenario.stem == "lotus_continuous"
+                 else "takeover-operator-guide.md" if selected_case else "local-capture-20261130.md")
         for line in (ROOT / "docs" / guide).read_text(encoding="utf-8").splitlines():
             line = line.replace("**", "").replace("`", "")
             if line.startswith("#"):
@@ -223,9 +268,12 @@ def main():
                 text.insert("end", line + "\n")
         text.configure(state="disabled")
 
-    for parent, text, action in [(controls, "开始本机录制", record), (controls, "刷新题目", refresh),
-                                  (controls, "本轮操作说明", instructions),
-                                  (transfers, "下载云端纠错题", download), (transfers, "上传成功示范", upload)]:
+    actions = [(controls, "开始本机录制", record), (controls, "刷新题目", refresh),
+               (controls, "本轮操作说明", instructions)]
+    if not batch:
+        actions.append((transfers, "下载云端纠错题", download))
+    actions.append((transfers, "上传成功示范", upload))
+    for parent, text, action in actions:
         b = ttk.Button(parent, text=text, command=action); b.pack(side="left", padx=(0, 12)); buttons.append(b)
     picker.bind("<<ComboboxSelected>>", describe)
 

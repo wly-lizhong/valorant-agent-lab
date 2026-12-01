@@ -1,0 +1,79 @@
+{
+  "schema": "valorant-native-startup-stall-review-v1",
+  "checked_at": "2026-12-01T19:18:12+08:00",
+  "sample_seeds": [
+    821,
+    822,
+    823
+  ],
+  "episodes": [
+    {
+      "seed": 821,
+      "episode": "episode-b0b12fc965fa4c19",
+      "rows": 117,
+      "alignment_errors": [],
+      "pauses": [
+        {
+          "index": 6,
+          "paused_seconds": 0.382050400134176,
+          "capture_ms": 39.73319986835122,
+          "simulation_dt": 0.05,
+          "pre_yaw": 13.891907,
+          "post_yaw": 13.891907
+        }
+      ],
+      "performance": {
+        "recovered_stalls": 1,
+        "dropped_seconds": 0.42777460003271706,
+        "fps_cap": 60
+      }
+    },
+    {
+      "seed": 822,
+      "episode": "episode-c67d7044db9a4bfc",
+      "rows": 78,
+      "alignment_errors": [],
+      "pauses": [
+        {
+          "index": 8,
+          "paused_seconds": 0.3853441667898248,
+          "capture_ms": 26.38259995728731,
+          "simulation_dt": 0.05,
+          "pre_yaw": 59.016907,
+          "post_yaw": 59.016907
+        }
+      ],
+      "performance": {
+        "recovered_stalls": 1,
+        "dropped_seconds": 0.3853441667898248,
+        "fps_cap": 60
+      }
+    },
+    {
+      "seed": 823,
+      "episode": "episode-4acb20def3df4d0b",
+      "rows": 93,
+      "alignment_errors": [],
+      "pauses": [
+        {
+          "index": 7,
+          "paused_seconds": 0.4832482999190688,
+          "capture_ms": 35.568200051784515,
+          "simulation_dt": 0.05,
+          "pre_yaw": -0.5566406,
+          "post_yaw": -0.5566406
+        }
+      ],
+      "performance": {
+        "recovered_stalls": 1,
+        "dropped_seconds": 0.520405700057745,
+        "fps_cap": 60
+      }
+    }
+  ],
+  "validated_steps": 288,
+  "all_pause_actions_noop": true,
+  "bounds": "Three recent human episodes only; timing validation is not proof of unaffected expert intent. Input delta values before reset were not logged.",
+  "code_behavior": "bounded_pause_v1 discards unsimulated accumulated wall time and clears pending mouse/reload state; no engine or data changes in this diagnosis.",
+  "recommendation": "Preserve recordings; investigate repeated startup stall before further bulk collection."
+}

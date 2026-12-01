@@ -69,7 +69,12 @@ def validate_scenario(c: dict) -> None:
             or (c.get("completion_rule", "ordered_waypoints") == "ordered_waypoints" and guide_start != 0)):
         raise ValueError("Invalid teacher_waypoint_start")
     if c.get("mode") == "move_combat":
-        if c.get("goal_marker", True) or not c.get("player_hud") or not c.get("waypoints") or not c.get("family"):
+        public = c.get("public_goal")
+        if public is not None and (public != {"id": "lotus_a_entry", "name": "莲华古城 A 入口"}
+                or c.get("family") != "lotus-continuous-a-entry-v1" or c.get("goal") != [-13, 0, 11.5]
+                or c.get("map") != "lotus" or c.get("goal_marker") is not True):
+            raise ValueError("Invalid shared public destination")
+        if (c.get("goal_marker", True) and public is None) or not c.get("player_hud") or not c.get("waypoints") or not c.get("family"):
             raise ValueError("move_combat needs unmarked waypoints, family and player_hud")
 
 
@@ -97,6 +102,8 @@ def contract(c: dict) -> dict:
     # Keep legacy contracts readable, but never silently mix the changed success rule.
     if c.get("completion_rule", "ordered_waypoints") != "ordered_waypoints":
         result.update(completion_rule=c["completion_rule"], goal_radius=c.get("goal_radius", .8))
+    if "public_goal" in c:
+        result.update(public_goal=c["public_goal"], guidance="shared_world_marker_static_intent_v1")
     return result
 
 

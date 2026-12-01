@@ -1,0 +1,32 @@
+{
+  "schema": "valorant-recording-publication-v1",
+  "checked_at": "2026-12-01T20:33:58.574135+08:00",
+  "isolated_pytest_passed": 75,
+  "train_tasks": 48,
+  "validation_tasks": 12,
+  "local_launcher_setup_and_check_passed": true,
+  "local_transfer_first": {
+    "kind": "demos",
+    "imported": 26,
+    "skipped": 0
+  },
+  "local_transfer_repeat": {
+    "kind": "demos",
+    "imported": 0,
+    "skipped": 26
+  },
+  "preserved_recording_files": 104,
+  "recordings_unchanged": true,
+  "recovered_task_count": 26,
+  "next_task": "train-27",
+  "next_seed": 827,
+  "engine_sources_match_previously_validated_build": true,
+  "engine_overlay_count": 14,
+  "previous_engine_validation": "WL-20261201-21",
+  "limits": [
+    "no second physical computer tested",
+    "no actual Release upload/download in this check",
+    "no cloud training or deployment",
+    "learning code outside recorder remains unpublished"
+  ]
+}

@@ -1,0 +1,1831 @@
+{
+  "schema": "sequence-onsets-audit-v1",
+  "worklog_id": "WL-20261201-17",
+  "episodes": 73,
+  "split": "train",
+  "counts": {
+    "expert_steps": 8016,
+    "context": 5435,
+    "fire_steps": 182,
+    "fire_onsets": 76,
+    "move_onsets": 90,
+    "turn_onsets": 1509
+  },
+  "unchanged_original_labels": true,
+  "new_recordings_required": false,
+  "comparison_selected_episodes": 4,
+  "comparison_expert_frames": 461,
+  "comparison_fire_steps": 6,
+  "comparison_fire_onsets": 2,
+  "source_sha256": "4d8a683a4c364f2fa1ce97aee63cccbc615f11dbd9d84bb5328673fa9c01770d",
+  "local_tests": {
+    "passed": 36,
+    "skipped_cuda": 2
+  },
+  "cloud_cuda_tests": {
+    "passed": 2
+  },
+  "candidate_result": "all_three_completed_no_candidate_adopted",
+  "comparison": {
+    "experiment_id": "sequence-onsets-20261201/comparison-r1",
+    "seconds": 1172.4070537090302,
+    "source_intact": true,
+    "dataset_identity": "edda5ed9608eed42655c24007b1867bd35f624f246b479d918177ba591018c47",
+    "gpu": {
+      "samples": 585,
+      "max_utilization": 35.0,
+      "max_memory_mib": 911.0,
+      "mean_utilization": 21.47179487179487
+    },
+    "candidates": {
+      "plain": {
+        "training": {
+          "updates": 256,
+          "expert_frames": 13112,
+          "context_frames": 9212,
+          "call_seconds": 136.3279252871871,
+          "checkpoint": {
+            "file": "checkpoint-u000256-e028-i002-s000000.pt",
+            "sha256": "676d8b90c97deda577ca4be357cd765617c3c93d223f7a28428f873e2ae1e9cc"
+          },
+          "peak_allocated_bytes": 325168640
+        },
+        "offline": {
+          "expert_frames": 461,
+          "context_frames": 329,
+          "action_names": [
+            "forward",
+            "strafe",
+            "movement_mode",
+            "yaw",
+            "pitch",
+            "jump",
+            "fire",
+            "reload"
+          ],
+          "events": {
+            "neutral": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "start_counts": [
+              4,
+              1,
+              0,
+              37,
+              29,
+              0,
+              2,
+              0
+            ],
+            "start_correct": [
+              4,
+              1,
+              0,
+              11,
+              14,
+              0,
+              0,
+              0
+            ],
+            "stop_counts": [
+              0,
+              1,
+              0,
+              38,
+              30,
+              0,
+              2,
+              0
+            ],
+            "stop_correct": [
+              0,
+              1,
+              0,
+              38,
+              30,
+              0,
+              2,
+              0
+            ],
+            "active_counts": [
+              243,
+              8,
+              0,
+              194,
+              81,
+              0,
+              6,
+              0
+            ],
+            "active_exact_correct": [
+              243,
+              8,
+              0,
+              139,
+              58,
+              0,
+              4,
+              0
+            ],
+            "definition": "per-head actual neutral/nonneutral transitions; exact action class, expert valid frames only"
+          },
+          "fire": {
+            "true_positive": 4,
+            "false_positive": 0,
+            "false_negative": 2,
+            "true_negative": 455,
+            "recall": 0.6666666666666666,
+            "precision": 1.0,
+            "expert_onsets": 2,
+            "correct_onsets": 0
+          }
+        },
+        "directions": {
+          "yaw": {
+            "active": 194,
+            "direction_correct": 144,
+            "starts": 37,
+            "start_direction_correct": 11
+          },
+          "pitch": {
+            "active": 81,
+            "direction_correct": 58,
+            "starts": 29,
+            "start_direction_correct": 14
+          }
+        },
+        "games": [
+          {
+            "split": "train",
+            "strict_successes": 0,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 1200,
+            "noop_steps": 1200,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "0": 1200
+              },
+              "strafe": {
+                "0": 1200
+              },
+              "movement_mode": {
+                "0": 1200
+              },
+              "yaw": {
+                "4": 1200
+              },
+              "pitch": {
+                "4": 1200
+              },
+              "jump": {
+                "0": 1200
+              },
+              "fire": {
+                "0": 1200
+              },
+              "reload": {
+                "0": 1200
+              }
+            },
+            "course": "lotus-route-v1",
+            "engine_seed": 42,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 1200,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": 1,
+              "first_sustained_step": 20,
+              "first_sustained_seconds": 1.0,
+              "near_level_steps": 1200,
+              "longest_near_level_seconds": 60.0,
+              "sustained_near_level": true,
+              "final_pitch": 0.0,
+              "final_near_level": true,
+              "min_abs_pitch": 0.0,
+              "max_abs_pitch": 0.0,
+              "goal_and_sustained_level_finish": false
+            },
+            "inference_p95_ms": 25.82389023154974,
+            "artifact": "comparison-r1/plain-train-route/episode-0000"
+          },
+          {
+            "split": "train",
+            "strict_successes": 0,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 1200,
+            "noop_steps": 1200,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "0": 1200
+              },
+              "strafe": {
+                "0": 1200
+              },
+              "movement_mode": {
+                "0": 1200
+              },
+              "yaw": {
+                "4": 1200
+              },
+              "pitch": {
+                "4": 1200
+              },
+              "jump": {
+                "0": 1200
+              },
+              "fire": {
+                "0": 1200
+              },
+              "reload": {
+                "0": 1200
+              }
+            },
+            "course": "lotus-shooting-v1",
+            "engine_seed": 50,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 1200,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": 1,
+              "first_sustained_step": 20,
+              "first_sustained_seconds": 1.0,
+              "near_level_steps": 1200,
+              "longest_near_level_seconds": 60.0,
+              "sustained_near_level": true,
+              "final_pitch": 0.0,
+              "final_near_level": true,
+              "min_abs_pitch": 0.0,
+              "max_abs_pitch": 0.0,
+              "goal_and_sustained_level_finish": false
+            },
+            "inference_p95_ms": 20.96937736496329,
+            "artifact": "comparison-r1/plain-train-shooting/episode-0000"
+          },
+          {
+            "split": "dev",
+            "strict_successes": 0,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 1200,
+            "noop_steps": 1200,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "0": 1200
+              },
+              "strafe": {
+                "0": 1200
+              },
+              "movement_mode": {
+                "0": 1200
+              },
+              "yaw": {
+                "4": 1200
+              },
+              "pitch": {
+                "4": 1200
+              },
+              "jump": {
+                "0": 1200
+              },
+              "fire": {
+                "0": 1200
+              },
+              "reload": {
+                "0": 1200
+              }
+            },
+            "course": "lotus-route-v1",
+            "engine_seed": 200144,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 1200,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": 1,
+              "first_sustained_step": 20,
+              "first_sustained_seconds": 1.0,
+              "near_level_steps": 1200,
+              "longest_near_level_seconds": 60.0,
+              "sustained_near_level": true,
+              "final_pitch": 0.0,
+              "final_near_level": true,
+              "min_abs_pitch": 0.0,
+              "max_abs_pitch": 0.0,
+              "goal_and_sustained_level_finish": false
+            },
+            "inference_p95_ms": 20.929738134145737,
+            "artifact": "comparison-r1/plain-dev-route/episode-0000"
+          },
+          {
+            "split": "dev",
+            "strict_successes": 0,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 1200,
+            "noop_steps": 1200,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "0": 1200
+              },
+              "strafe": {
+                "0": 1200
+              },
+              "movement_mode": {
+                "0": 1200
+              },
+              "yaw": {
+                "4": 1200
+              },
+              "pitch": {
+                "4": 1200
+              },
+              "jump": {
+                "0": 1200
+              },
+              "fire": {
+                "0": 1200
+              },
+              "reload": {
+                "0": 1200
+              }
+            },
+            "course": "lotus-shooting-v1",
+            "engine_seed": 200144,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 1200,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": 1,
+              "first_sustained_step": 20,
+              "first_sustained_seconds": 1.0,
+              "near_level_steps": 1200,
+              "longest_near_level_seconds": 60.0,
+              "sustained_near_level": true,
+              "final_pitch": 0.0,
+              "final_near_level": true,
+              "min_abs_pitch": 0.0,
+              "max_abs_pitch": 0.0,
+              "goal_and_sustained_level_finish": false
+            },
+            "inference_p95_ms": 23.427087534219027,
+            "artifact": "comparison-r1/plain-dev-shooting/episode-0000"
+          },
+          {
+            "split": "train",
+            "strict_successes": 0,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 1200,
+            "noop_steps": 1139,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "1": 61,
+                "0": 1139
+              },
+              "strafe": {
+                "0": 1200
+              },
+              "movement_mode": {
+                "0": 1200
+              },
+              "yaw": {
+                "4": 1200
+              },
+              "pitch": {
+                "4": 1200
+              },
+              "jump": {
+                "0": 1200
+              },
+              "fire": {
+                "0": 1200
+              },
+              "reload": {
+                "0": 1200
+              }
+            },
+            "course": "lotus-capture-right-v1",
+            "engine_seed": 517,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 1200,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": 1,
+              "first_sustained_step": 20,
+              "first_sustained_seconds": 1.0,
+              "near_level_steps": 1200,
+              "longest_near_level_seconds": 60.0,
+              "sustained_near_level": true,
+              "final_pitch": 0.0,
+              "final_near_level": true,
+              "min_abs_pitch": 0.0,
+              "max_abs_pitch": 0.0,
+              "goal_and_sustained_level_finish": false
+            },
+            "inference_p95_ms": 21.313005313277245,
+            "artifact": "comparison-r1/plain-train-capture_right/episode-0000"
+          },
+          {
+            "split": "train",
+            "strict_successes": 0,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 1200,
+            "noop_steps": 1200,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "0": 1200
+              },
+              "strafe": {
+                "0": 1200
+              },
+              "movement_mode": {
+                "0": 1200
+              },
+              "yaw": {
+                "4": 1200
+              },
+              "pitch": {
+                "4": 1200
+              },
+              "jump": {
+                "0": 1200
+              },
+              "fire": {
+                "0": 1200
+              },
+              "reload": {
+                "0": 1200
+              }
+            },
+            "course": "lotus-recovery-v1",
+            "engine_seed": 514,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 1200,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": null,
+              "first_sustained_step": null,
+              "first_sustained_seconds": null,
+              "near_level_steps": 0,
+              "longest_near_level_seconds": 0.0,
+              "sustained_near_level": false,
+              "final_pitch": 60.0,
+              "final_near_level": false,
+              "min_abs_pitch": 60.0,
+              "max_abs_pitch": 60.0,
+              "goal_and_sustained_level_finish": false
+            },
+            "inference_p95_ms": 24.220662843436003,
+            "artifact": "comparison-r1/plain-train-recovery/episode-0000"
+          },
+          {
+            "split": "dev",
+            "strict_successes": 0,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 1200,
+            "noop_steps": 1137,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "1": 63,
+                "0": 1137
+              },
+              "strafe": {
+                "0": 1200
+              },
+              "movement_mode": {
+                "0": 1200
+              },
+              "yaw": {
+                "4": 1200
+              },
+              "pitch": {
+                "4": 1200
+              },
+              "jump": {
+                "0": 1200
+              },
+              "fire": {
+                "0": 1200
+              },
+              "reload": {
+                "0": 1200
+              }
+            },
+            "course": "lotus-capture-right-v1",
+            "engine_seed": 200144,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 1200,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": 1,
+              "first_sustained_step": 20,
+              "first_sustained_seconds": 1.0,
+              "near_level_steps": 1200,
+              "longest_near_level_seconds": 60.0,
+              "sustained_near_level": true,
+              "final_pitch": 0.0,
+              "final_near_level": true,
+              "min_abs_pitch": 0.0,
+              "max_abs_pitch": 0.0,
+              "goal_and_sustained_level_finish": false
+            },
+            "inference_p95_ms": 21.88887670636177,
+            "artifact": "comparison-r1/plain-dev-capture_right/episode-0000"
+          },
+          {
+            "split": "dev",
+            "strict_successes": 0,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 1200,
+            "noop_steps": 1200,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "0": 1200
+              },
+              "strafe": {
+                "0": 1200
+              },
+              "movement_mode": {
+                "0": 1200
+              },
+              "yaw": {
+                "4": 1200
+              },
+              "pitch": {
+                "4": 1200
+              },
+              "jump": {
+                "0": 1200
+              },
+              "fire": {
+                "0": 1200
+              },
+              "reload": {
+                "0": 1200
+              }
+            },
+            "course": "lotus-recovery-v1",
+            "engine_seed": 200144,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 1200,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": null,
+              "first_sustained_step": null,
+              "first_sustained_seconds": null,
+              "near_level_steps": 0,
+              "longest_near_level_seconds": 0.0,
+              "sustained_near_level": false,
+              "final_pitch": 60.0,
+              "final_near_level": false,
+              "min_abs_pitch": 60.0,
+              "max_abs_pitch": 60.0,
+              "goal_and_sustained_level_finish": false
+            },
+            "inference_p95_ms": 20.9834479726851,
+            "artifact": "comparison-r1/plain-dev-recovery/episode-0000"
+          }
+        ]
+      },
+      "balanced_events": {
+        "training": {
+          "updates": 256,
+          "expert_frames": 13112,
+          "context_frames": 9212,
+          "call_seconds": 135.3883587550372,
+          "checkpoint": {
+            "file": "checkpoint-u000256-e028-i002-s000000.pt",
+            "sha256": "8cb6d8d1b9964233ad5499dc03d7689067cb96e3f35e2aa879b365b5b1b9d193"
+          },
+          "peak_allocated_bytes": 325168640
+        },
+        "offline": {
+          "expert_frames": 461,
+          "context_frames": 329,
+          "action_names": [
+            "forward",
+            "strafe",
+            "movement_mode",
+            "yaw",
+            "pitch",
+            "jump",
+            "fire",
+            "reload"
+          ],
+          "events": {
+            "neutral": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "start_counts": [
+              4,
+              1,
+              0,
+              37,
+              29,
+              0,
+              2,
+              0
+            ],
+            "start_correct": [
+              3,
+              1,
+              0,
+              32,
+              24,
+              0,
+              2,
+              0
+            ],
+            "stop_counts": [
+              0,
+              1,
+              0,
+              38,
+              30,
+              0,
+              2,
+              0
+            ],
+            "stop_correct": [
+              0,
+              1,
+              0,
+              36,
+              30,
+              0,
+              1,
+              0
+            ],
+            "active_counts": [
+              243,
+              8,
+              0,
+              194,
+              81,
+              0,
+              6,
+              0
+            ],
+            "active_exact_correct": [
+              241,
+              8,
+              0,
+              180,
+              72,
+              0,
+              6,
+              0
+            ],
+            "definition": "per-head actual neutral/nonneutral transitions; exact action class, expert valid frames only"
+          },
+          "fire": {
+            "true_positive": 6,
+            "false_positive": 12,
+            "false_negative": 0,
+            "true_negative": 443,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "expert_onsets": 2,
+            "correct_onsets": 2
+          }
+        },
+        "directions": {
+          "yaw": {
+            "active": 194,
+            "direction_correct": 185,
+            "starts": 37,
+            "start_direction_correct": 32
+          },
+          "pitch": {
+            "active": 81,
+            "direction_correct": 73,
+            "starts": 29,
+            "start_direction_correct": 24
+          }
+        },
+        "games": [
+          {
+            "split": "train",
+            "strict_successes": 1,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 89,
+            "noop_steps": 8,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "0": 17,
+                "1": 72
+              },
+              "strafe": {
+                "0": 89
+              },
+              "movement_mode": {
+                "0": 89
+              },
+              "yaw": {
+                "4": 75,
+                "6": 8,
+                "7": 1,
+                "3": 2,
+                "5": 3
+              },
+              "pitch": {
+                "4": 89
+              },
+              "jump": {
+                "0": 89
+              },
+              "fire": {
+                "0": 89
+              },
+              "reload": {
+                "0": 89
+              }
+            },
+            "course": "lotus-route-v1",
+            "engine_seed": 42,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 89,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": 1,
+              "first_sustained_step": 20,
+              "first_sustained_seconds": 1.0,
+              "near_level_steps": 89,
+              "longest_near_level_seconds": 4.45,
+              "sustained_near_level": true,
+              "final_pitch": 0.0,
+              "final_near_level": true,
+              "min_abs_pitch": 0.0,
+              "max_abs_pitch": 0.0,
+              "goal_and_sustained_level_finish": true
+            },
+            "inference_p95_ms": 22.36634269356727,
+            "artifact": "comparison-r1/balanced_events-train-route/episode-0000"
+          },
+          {
+            "split": "train",
+            "strict_successes": 0,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 1200,
+            "noop_steps": 1199,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "0": 1200
+              },
+              "strafe": {
+                "0": 1200
+              },
+              "movement_mode": {
+                "0": 1200
+              },
+              "yaw": {
+                "4": 1199,
+                "6": 1
+              },
+              "pitch": {
+                "4": 1200
+              },
+              "jump": {
+                "0": 1200
+              },
+              "fire": {
+                "0": 1200
+              },
+              "reload": {
+                "0": 1200
+              }
+            },
+            "course": "lotus-shooting-v1",
+            "engine_seed": 50,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 1200,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": 1,
+              "first_sustained_step": 20,
+              "first_sustained_seconds": 1.0,
+              "near_level_steps": 1200,
+              "longest_near_level_seconds": 60.0,
+              "sustained_near_level": true,
+              "final_pitch": 0.0,
+              "final_near_level": true,
+              "min_abs_pitch": 0.0,
+              "max_abs_pitch": 0.0,
+              "goal_and_sustained_level_finish": false
+            },
+            "inference_p95_ms": 21.76899053156376,
+            "artifact": "comparison-r1/balanced_events-train-shooting/episode-0000"
+          },
+          {
+            "split": "dev",
+            "strict_successes": 0,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 1200,
+            "noop_steps": 1200,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "0": 1200
+              },
+              "strafe": {
+                "0": 1200
+              },
+              "movement_mode": {
+                "0": 1200
+              },
+              "yaw": {
+                "4": 1200
+              },
+              "pitch": {
+                "4": 1200
+              },
+              "jump": {
+                "0": 1200
+              },
+              "fire": {
+                "0": 1200
+              },
+              "reload": {
+                "0": 1200
+              }
+            },
+            "course": "lotus-route-v1",
+            "engine_seed": 200144,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 1200,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": 1,
+              "first_sustained_step": 20,
+              "first_sustained_seconds": 1.0,
+              "near_level_steps": 1200,
+              "longest_near_level_seconds": 60.0,
+              "sustained_near_level": true,
+              "final_pitch": 0.0,
+              "final_near_level": true,
+              "min_abs_pitch": 0.0,
+              "max_abs_pitch": 0.0,
+              "goal_and_sustained_level_finish": false
+            },
+            "inference_p95_ms": 21.198654547333717,
+            "artifact": "comparison-r1/balanced_events-dev-route/episode-0000"
+          },
+          {
+            "split": "dev",
+            "strict_successes": 0,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 1200,
+            "noop_steps": 1200,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "0": 1200
+              },
+              "strafe": {
+                "0": 1200
+              },
+              "movement_mode": {
+                "0": 1200
+              },
+              "yaw": {
+                "4": 1200
+              },
+              "pitch": {
+                "4": 1200
+              },
+              "jump": {
+                "0": 1200
+              },
+              "fire": {
+                "0": 1200
+              },
+              "reload": {
+                "0": 1200
+              }
+            },
+            "course": "lotus-shooting-v1",
+            "engine_seed": 200144,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 1200,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": 1,
+              "first_sustained_step": 20,
+              "first_sustained_seconds": 1.0,
+              "near_level_steps": 1200,
+              "longest_near_level_seconds": 60.0,
+              "sustained_near_level": true,
+              "final_pitch": 0.0,
+              "final_near_level": true,
+              "min_abs_pitch": 0.0,
+              "max_abs_pitch": 0.0,
+              "goal_and_sustained_level_finish": false
+            },
+            "inference_p95_ms": 21.806614566594362,
+            "artifact": "comparison-r1/balanced_events-dev-shooting/episode-0000"
+          },
+          {
+            "split": "train",
+            "strict_successes": 0,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 1200,
+            "noop_steps": 1135,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "1": 65,
+                "0": 1135
+              },
+              "strafe": {
+                "0": 1200
+              },
+              "movement_mode": {
+                "0": 1200
+              },
+              "yaw": {
+                "4": 1200
+              },
+              "pitch": {
+                "4": 1200
+              },
+              "jump": {
+                "0": 1200
+              },
+              "fire": {
+                "0": 1200
+              },
+              "reload": {
+                "0": 1200
+              }
+            },
+            "course": "lotus-capture-right-v1",
+            "engine_seed": 517,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 1200,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": 1,
+              "first_sustained_step": 20,
+              "first_sustained_seconds": 1.0,
+              "near_level_steps": 1200,
+              "longest_near_level_seconds": 60.0,
+              "sustained_near_level": true,
+              "final_pitch": 0.0,
+              "final_near_level": true,
+              "min_abs_pitch": 0.0,
+              "max_abs_pitch": 0.0,
+              "goal_and_sustained_level_finish": false
+            },
+            "inference_p95_ms": 21.917914412915707,
+            "artifact": "comparison-r1/balanced_events-train-capture_right/episode-0000"
+          },
+          {
+            "split": "train",
+            "strict_successes": 0,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 1200,
+            "noop_steps": 1200,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "0": 1200
+              },
+              "strafe": {
+                "0": 1200
+              },
+              "movement_mode": {
+                "0": 1200
+              },
+              "yaw": {
+                "4": 1200
+              },
+              "pitch": {
+                "4": 1200
+              },
+              "jump": {
+                "0": 1200
+              },
+              "fire": {
+                "0": 1200
+              },
+              "reload": {
+                "0": 1200
+              }
+            },
+            "course": "lotus-recovery-v1",
+            "engine_seed": 514,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 1200,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": null,
+              "first_sustained_step": null,
+              "first_sustained_seconds": null,
+              "near_level_steps": 0,
+              "longest_near_level_seconds": 0.0,
+              "sustained_near_level": false,
+              "final_pitch": 60.0,
+              "final_near_level": false,
+              "min_abs_pitch": 60.0,
+              "max_abs_pitch": 60.0,
+              "goal_and_sustained_level_finish": false
+            },
+            "inference_p95_ms": 23.16663051024079,
+            "artifact": "comparison-r1/balanced_events-train-recovery/episode-0000"
+          },
+          {
+            "split": "dev",
+            "strict_successes": 0,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 1200,
+            "noop_steps": 1134,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "1": 66,
+                "0": 1134
+              },
+              "strafe": {
+                "0": 1200
+              },
+              "movement_mode": {
+                "0": 1200
+              },
+              "yaw": {
+                "4": 1200
+              },
+              "pitch": {
+                "4": 1200
+              },
+              "jump": {
+                "0": 1200
+              },
+              "fire": {
+                "0": 1200
+              },
+              "reload": {
+                "0": 1200
+              }
+            },
+            "course": "lotus-capture-right-v1",
+            "engine_seed": 200144,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 1200,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": 1,
+              "first_sustained_step": 20,
+              "first_sustained_seconds": 1.0,
+              "near_level_steps": 1200,
+              "longest_near_level_seconds": 60.0,
+              "sustained_near_level": true,
+              "final_pitch": 0.0,
+              "final_near_level": true,
+              "min_abs_pitch": 0.0,
+              "max_abs_pitch": 0.0,
+              "goal_and_sustained_level_finish": false
+            },
+            "inference_p95_ms": 22.149736993014812,
+            "artifact": "comparison-r1/balanced_events-dev-capture_right/episode-0000"
+          },
+          {
+            "split": "dev",
+            "strict_successes": 0,
+            "strict_episodes": 1,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "steps": 1200,
+            "noop_steps": 1200,
+            "no_target_shots": 0,
+            "blocked_windows": 0,
+            "look_limit_steps": 0,
+            "head_counts": {
+              "forward": {
+                "0": 1200
+              },
+              "strafe": {
+                "0": 1200
+              },
+              "movement_mode": {
+                "0": 1200
+              },
+              "yaw": {
+                "4": 1200
+              },
+              "pitch": {
+                "4": 1200
+              },
+              "jump": {
+                "0": 1200
+              },
+              "fire": {
+                "0": 1200
+              },
+              "reload": {
+                "0": 1200
+              }
+            },
+            "course": "lotus-recovery-v1",
+            "engine_seed": 200144,
+            "movement_after_last_kill_steps": null,
+            "camera_quality": {
+              "available": true,
+              "measured_steps": 1200,
+              "missing_steps": 0,
+              "tolerance_degrees": 10.0,
+              "required_hold_steps": 20,
+              "first_near_level_step": null,
+              "first_sustained_step": null,
+              "first_sustained_seconds": null,
+              "near_level_steps": 0,
+              "longest_near_level_seconds": 0.0,
+              "sustained_near_level": false,
+              "final_pitch": 60.0,
+              "final_near_level": false,
+              "min_abs_pitch": 60.0,
+              "max_abs_pitch": 60.0,
+              "goal_and_sustained_level_finish": false
+            },
+            "inference_p95_ms": 22.617945447564125,
+            "artifact": "comparison-r1/balanced_events-dev-recovery/episode-0000"
+          }
+        ]
+      }
+    }
+  },
+  "first_divergence": {
+    "course": "train shooting50",
+    "recorded_first_turn_step": 11,
+    "recorded_first_turn_action": [
+      0,
+      0,
+      0,
+      6,
+      5,
+      0,
+      0,
+      0
+    ],
+    "policy_first_turn_step": 9,
+    "policy_first_turn_action": [
+      0,
+      0,
+      0,
+      6,
+      4,
+      0,
+      0,
+      0
+    ],
+    "policy_all_game_noop_steps": 1199,
+    "interpretation": "Early time/pitch deviation followed by standstill; not proof of a single causal mechanism."
+  },
+  "start_comparison": {
+    "rgb_mae": 0.8277633101851852,
+    "rgb_p99": 17.0,
+    "changed_fraction": 0.4418402777777778,
+    "state_fields": {
+      "position": {
+        "native": [
+          -17.860996,
+          0,
+          30.495302
+        ],
+        "linux": [
+          -17.860996,
+          0,
+          30.495302
+        ]
+      },
+      "view_yaw": {
+        "native": 15.818132,
+        "linux": 15.818132
+      },
+      "view_pitch": {
+        "native": 0,
+        "linux": 0
+      },
+      "hp": {
+        "native": 100,
+        "linux": 100
+      },
+      "shield": {
+        "native": 50,
+        "linux": 50
+      },
+      "ammo": {
+        "native": 25,
+        "linux": 25
+      },
+      "equip_left": {
+        "native": null,
+        "linux": 0
+      },
+      "simulation_time": {
+        "native": 0,
+        "linux": 0
+      }
+    }
+  },
+  "coverage_application": {
+    "experiment_id": "sequence-onsets-20261201/coverage-r2",
+    "overall_candidate": 3,
+    "status": "completed_verified",
+    "episodes": 73,
+    "max_updates": 640,
+    "max_expert_presentations": 32768,
+    "max_train_seconds": 900,
+    "max_total_seconds": 1500,
+    "max_candidates": 1,
+    "automatic_retries": 0,
+    "effects_not_available": false,
+    "last_checked_at_server": 1796119947.9802644,
+    "actual_updates_at_check": 120,
+    "expert_presentations_at_check": 5832,
+    "data_identity": "52005286dbf592bb9b25525768acd887ca90acd92780f7a4efbf7d325e6aaa23",
+    "training_identity": "2dee37df77593a335b7f9902ce8bf7edeb46f0e28479d66bf10596e815f373c5",
+    "absolute_deadline_server": 1796121335.7435956,
+    "final_updates": 640,
+    "final_expert_presentations": 30596,
+    "active_training": false,
+    "active_evaluation": false
+  },
+  "availability": "Summary ready locally; raw models/episodes/videos retained privately; not yet pushed or published.",
+  "old65k_preserved_sha256": "b29326b0db93ac8eda04de1bd31680bfe0bc37c235dd7165790f349dd6ab562e",
+  "coverage_result": {
+    "experiment_id": "sequence-onsets-20261201/coverage-r2",
+    "checked_at_server": 1796121007.395347,
+    "status": "completed",
+    "source_sha256": "4d8a683a4c364f2fa1ce97aee63cccbc615f11dbd9d84bb5328673fa9c01770d",
+    "source_intact": true,
+    "dataset_identity": "52005286dbf592bb9b25525768acd887ca90acd92780f7a4efbf7d325e6aaa23",
+    "training": {
+      "updates": 640,
+      "expert_frames": 30596,
+      "context_frames": 19283,
+      "epoch": 3,
+      "episode": 62,
+      "offset": 384,
+      "read_seconds": 6.48572669364512,
+      "update_seconds": 322.57172706350684,
+      "validation_seconds": 0.0,
+      "started_at": 1796119890.1261392,
+      "deadline": 1796120790.1261396,
+      "last_loss": 0.3555511236190796,
+      "gradient_norm": 4.061664581298828,
+      "status": "completed",
+      "checkpoint": {
+        "file": "checkpoint-u000640-e003-i062-s000384.pt",
+        "sha256": "636ad3baa5815493b6f8e7f7ee6a9b0f7afd486b4559bc5da42630828ac9f5d5"
+      },
+      "frozen_identity": "2dee37df77593a335b7f9902ce8bf7edeb46f0e28479d66bf10596e815f373c5",
+      "call_seconds": 340.6587760038674,
+      "ppo_updates": 0,
+      "device": "cuda",
+      "peak_allocated_bytes": 325168640,
+      "requires_closed_loop_evaluation": true
+    },
+    "games": [
+      {
+        "split": "train",
+        "strict_successes": 1,
+        "strict_episodes": 1,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "steps": 81,
+        "noop_steps": 2,
+        "no_target_shots": 0,
+        "blocked_windows": 0,
+        "look_limit_steps": 0,
+        "course": "lotus-route-v1",
+        "engine_seed": 42,
+        "movement_after_last_kill_steps": null,
+        "camera_quality": {
+          "available": true,
+          "measured_steps": 81,
+          "missing_steps": 0,
+          "tolerance_degrees": 10.0,
+          "required_hold_steps": 20,
+          "first_near_level_step": 1,
+          "first_sustained_step": 20,
+          "first_sustained_seconds": 1.0,
+          "near_level_steps": 81,
+          "longest_near_level_seconds": 4.05,
+          "sustained_near_level": true,
+          "final_pitch": -0.5,
+          "final_near_level": true,
+          "min_abs_pitch": 0.0,
+          "max_abs_pitch": 0.5,
+          "goal_and_sustained_level_finish": true
+        },
+        "completed_episode": true
+      },
+      {
+        "split": "train",
+        "strict_successes": 0,
+        "strict_episodes": 1,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "steps": 1200,
+        "noop_steps": 1200,
+        "no_target_shots": 0,
+        "blocked_windows": 0,
+        "look_limit_steps": 0,
+        "course": "lotus-shooting-v1",
+        "engine_seed": 50,
+        "movement_after_last_kill_steps": null,
+        "camera_quality": {
+          "available": true,
+          "measured_steps": 1200,
+          "missing_steps": 0,
+          "tolerance_degrees": 10.0,
+          "required_hold_steps": 20,
+          "first_near_level_step": 1,
+          "first_sustained_step": 20,
+          "first_sustained_seconds": 1.0,
+          "near_level_steps": 1200,
+          "longest_near_level_seconds": 60.0,
+          "sustained_near_level": true,
+          "final_pitch": 0.0,
+          "final_near_level": true,
+          "min_abs_pitch": 0.0,
+          "max_abs_pitch": 0.0,
+          "goal_and_sustained_level_finish": false
+        },
+        "completed_episode": true
+      },
+      {
+        "split": "dev",
+        "strict_successes": 1,
+        "strict_episodes": 1,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "steps": 80,
+        "noop_steps": 1,
+        "no_target_shots": 0,
+        "blocked_windows": 0,
+        "look_limit_steps": 0,
+        "course": "lotus-route-v1",
+        "engine_seed": 200144,
+        "movement_after_last_kill_steps": null,
+        "camera_quality": {
+          "available": true,
+          "measured_steps": 80,
+          "missing_steps": 0,
+          "tolerance_degrees": 10.0,
+          "required_hold_steps": 20,
+          "first_near_level_step": 1,
+          "first_sustained_step": 20,
+          "first_sustained_seconds": 1.0,
+          "near_level_steps": 80,
+          "longest_near_level_seconds": 4.0,
+          "sustained_near_level": true,
+          "final_pitch": 0.5000001,
+          "final_near_level": true,
+          "min_abs_pitch": 0.0,
+          "max_abs_pitch": 1.0,
+          "goal_and_sustained_level_finish": true
+        },
+        "completed_episode": true
+      },
+      {
+        "split": "dev",
+        "strict_successes": 0,
+        "strict_episodes": 1,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "steps": 1200,
+        "noop_steps": 1094,
+        "no_target_shots": 0,
+        "blocked_windows": 0,
+        "look_limit_steps": 0,
+        "course": "lotus-shooting-v1",
+        "engine_seed": 200144,
+        "movement_after_last_kill_steps": null,
+        "camera_quality": {
+          "available": true,
+          "measured_steps": 1200,
+          "missing_steps": 0,
+          "tolerance_degrees": 10.0,
+          "required_hold_steps": 20,
+          "first_near_level_step": 1,
+          "first_sustained_step": 20,
+          "first_sustained_seconds": 1.0,
+          "near_level_steps": 1200,
+          "longest_near_level_seconds": 60.0,
+          "sustained_near_level": true,
+          "final_pitch": 0.2500001,
+          "final_near_level": true,
+          "min_abs_pitch": 0.0,
+          "max_abs_pitch": 1.0,
+          "goal_and_sustained_level_finish": false
+        },
+        "completed_episode": true
+      },
+      {
+        "split": "train",
+        "strict_successes": 0,
+        "strict_episodes": 1,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "steps": 1200,
+        "noop_steps": 1151,
+        "no_target_shots": 0,
+        "blocked_windows": 0,
+        "look_limit_steps": 0,
+        "course": "lotus-capture-right-v1",
+        "engine_seed": 517,
+        "movement_after_last_kill_steps": null,
+        "camera_quality": {
+          "available": true,
+          "measured_steps": 1200,
+          "missing_steps": 0,
+          "tolerance_degrees": 10.0,
+          "required_hold_steps": 20,
+          "first_near_level_step": 1,
+          "first_sustained_step": 20,
+          "first_sustained_seconds": 1.0,
+          "near_level_steps": 1200,
+          "longest_near_level_seconds": 60.0,
+          "sustained_near_level": true,
+          "final_pitch": 0.0,
+          "final_near_level": true,
+          "min_abs_pitch": 0.0,
+          "max_abs_pitch": 0.0,
+          "goal_and_sustained_level_finish": false
+        },
+        "completed_episode": true
+      },
+      {
+        "split": "train",
+        "strict_successes": 0,
+        "strict_episodes": 1,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "steps": 1200,
+        "noop_steps": 1200,
+        "no_target_shots": 0,
+        "blocked_windows": 0,
+        "look_limit_steps": 0,
+        "course": "lotus-recovery-v1",
+        "engine_seed": 514,
+        "movement_after_last_kill_steps": null,
+        "camera_quality": {
+          "available": true,
+          "measured_steps": 1200,
+          "missing_steps": 0,
+          "tolerance_degrees": 10.0,
+          "required_hold_steps": 20,
+          "first_near_level_step": null,
+          "first_sustained_step": null,
+          "first_sustained_seconds": null,
+          "near_level_steps": 0,
+          "longest_near_level_seconds": 0.0,
+          "sustained_near_level": false,
+          "final_pitch": 60.0,
+          "final_near_level": false,
+          "min_abs_pitch": 60.0,
+          "max_abs_pitch": 60.0,
+          "goal_and_sustained_level_finish": false
+        },
+        "completed_episode": true
+      },
+      {
+        "split": "dev",
+        "strict_successes": 1,
+        "strict_episodes": 1,
+        "shots": 2,
+        "hits": 1,
+        "kills": 1,
+        "steps": 75,
+        "noop_steps": 0,
+        "no_target_shots": 0,
+        "blocked_windows": 0,
+        "look_limit_steps": 0,
+        "course": "lotus-capture-right-v1",
+        "engine_seed": 200144,
+        "movement_after_last_kill_steps": 12,
+        "camera_quality": {
+          "available": true,
+          "measured_steps": 75,
+          "missing_steps": 0,
+          "tolerance_degrees": 10.0,
+          "required_hold_steps": 20,
+          "first_near_level_step": 1,
+          "first_sustained_step": 20,
+          "first_sustained_seconds": 1.0,
+          "near_level_steps": 75,
+          "longest_near_level_seconds": 3.75,
+          "sustained_near_level": true,
+          "final_pitch": 0.0,
+          "final_near_level": true,
+          "min_abs_pitch": 0.0,
+          "max_abs_pitch": 2.13,
+          "goal_and_sustained_level_finish": true
+        },
+        "completed_episode": true
+      },
+      {
+        "split": "dev",
+        "strict_successes": 0,
+        "strict_episodes": 1,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "steps": 1200,
+        "noop_steps": 1200,
+        "no_target_shots": 0,
+        "blocked_windows": 0,
+        "look_limit_steps": 0,
+        "course": "lotus-recovery-v1",
+        "engine_seed": 200144,
+        "movement_after_last_kill_steps": null,
+        "camera_quality": {
+          "available": true,
+          "measured_steps": 1200,
+          "missing_steps": 0,
+          "tolerance_degrees": 10.0,
+          "required_hold_steps": 20,
+          "first_near_level_step": null,
+          "first_sustained_step": null,
+          "first_sustained_seconds": null,
+          "near_level_steps": 0,
+          "longest_near_level_seconds": 0.0,
+          "sustained_near_level": false,
+          "final_pitch": 60.0,
+          "final_near_level": false,
+          "min_abs_pitch": 60.0,
+          "max_abs_pitch": 60.0,
+          "goal_and_sustained_level_finish": false
+        },
+        "completed_episode": true
+      }
+    ],
+    "offline": {
+      "expert_frames": 8016,
+      "context_frames": 5435,
+      "head_accuracy": [
+        0.9152944111776448,
+        0.9862774451097804,
+        1.0,
+        0.5878243512974052,
+        0.7708333333333334,
+        1.0,
+        0.8779940119760479,
+        1.0
+      ],
+      "events": {
+        "neutral": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "start_counts": [
+          90,
+          19,
+          0,
+          676,
+          539,
+          0,
+          76,
+          0
+        ],
+        "start_correct": [
+          68,
+          5,
+          0,
+          236,
+          187,
+          0,
+          56,
+          0
+        ],
+        "stop_counts": [
+          22,
+          19,
+          0,
+          682,
+          544,
+          0,
+          77,
+          0
+        ],
+        "stop_correct": [
+          12,
+          17,
+          0,
+          277,
+          313,
+          0,
+          26,
+          0
+        ],
+        "active_counts": [
+          3915,
+          213,
+          0,
+          2748,
+          1244,
+          0,
+          182,
+          0
+        ],
+        "active_exact_correct": [
+          3824,
+          116,
+          0,
+          1217,
+          515,
+          0,
+          134,
+          0
+        ],
+        "definition": "per-head actual neutral/nonneutral transitions; exact action class, expert valid frames only"
+      },
+      "fire": {
+        "true_positive": 134,
+        "false_positive": 930,
+        "false_negative": 48,
+        "true_negative": 6904,
+        "recall": 0.7362637362637363,
+        "precision": 0.12593984962406016,
+        "expert_onsets": 76,
+        "correct_onsets": 56
+      },
+      "dataset": "52005286dbf592bb9b25525768acd887ca90acd92780f7a4efbf7d325e6aaa23",
+      "action_names": [
+        "forward",
+        "strafe",
+        "movement_mode",
+        "yaw",
+        "pitch",
+        "jump",
+        "fire",
+        "reload"
+      ]
+    },
+    "seconds": 771.0152015686035,
+    "gpu": {
+      "samples": 384,
+      "mean_utilization": 20.010416666666668,
+      "max_utilization": 63.0,
+      "max_memory_mib": 1810.0
+    },
+    "old65k_preserved": "b29326b0db93ac8eda04de1bd31680bfe0bc37c235dd7165790f349dd6ab562e",
+    "adopted": null,
+    "final_test_used": false,
+    "post_kill_metric_definition": "Delay until first observed displacement >=0.1m after the last kill; 12steps=0.6s in simulation, not a count of movement actions or proof of intent."
+  }
+}

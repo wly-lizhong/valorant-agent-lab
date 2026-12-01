@@ -1,5 +1,9 @@
 # VALORANT Agent Lab
 
+**12-01 当前录制批次已更新：** 使用 `windows-recorder` 分支，双击 `start_recording_batch.cmd` 自动准备/更新本机引擎，录48条训练题；独立验证12条用 `start_recording_validation.cmd`。已包含Enter后约1–2秒画面/鼠标准备修复。换电脑续录见[操作与进度迁移](docs/recording-batch-20261201.md#换电脑继续录制)，本机录像不会随git拉取搬运。
+
+本轮仅发布录制链路和[WL16–22工作记录](docs/worklog/2026-12-01.md#wl-20261201-22)；独立时序学习器实现和新训练命令仍在维护者本地。旧主线说明中的“准备中”是此前快照，最近学习结果见[当前状态](docs/worklog/STATUS.md)。未部署云端或启动训练。
+
 基于 [CA-VAL-AIM](https://github.com/Pyromesis/CA-VAL-AIM) 的视觉 FPS 智能体训练项目，使用莲华古城（Lotus）真实地图资源。运行独立训练器不需要安装官方 VALORANT。
 
 **当前版本提供第一阶段的环境和学习工具：沿路线移动 → 处理可见敌人 → 必要时换弹 → 继续到达目的地。尚未提供训练成熟、能流畅参战的模型。** 工程验证、学习效果和实时性能分别报告，见[验证记录](docs/validation.md)。

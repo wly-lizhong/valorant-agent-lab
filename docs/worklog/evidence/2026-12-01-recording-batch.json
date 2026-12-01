@@ -1,0 +1,150 @@
+{
+  "schema": "valorant-recording-batch-check-v1",
+  "checked_at": "2026-12-01T18:56:00+08:00",
+  "batch_id": "normal-view-20261201-v1",
+  "batch_sha256": "07b9071ec2add2dce9664710734fca0ae28da066b7184aa690bec7da97d3f1c6",
+  "source_type": "human_practice",
+  "counts": {
+    "train": 48,
+    "validation": 12
+  },
+  "base_commit": "7f337d8e9dbd18b1e01e6d5b224f555461d3ae38",
+  "remote_windows_recorder_observed": "c3967b23e35ac5d598328a7c1bd03fe7a9887ab1",
+  "source_state": "local_uncommitted_no_push",
+  "source_files": {
+    "src/valorant_lab/recording_batch.py": "8451ce3c4590d5d2b45a734ff0e57942d38c4e963d5bdf2262c55ec514a9bef1",
+    "src/valorant_lab/windows_app.py": "2e3118b36c6212f8d0f574d466c02a0f359bad5a0ea137020637b08388510af5",
+    "scripts/prepare_recording_batch.py": "29c664e2293b503dcd847a3dabcd8ef7515bb16a2d3a4d4762cd77fb0edb3626",
+    "scripts/record_training_batch.py": "775551e58e2a5b48b359442ca246d053a954d3ad93522299a7ced1e27ce002fa",
+    "start_recording_batch.cmd": "3ff1d102b56b8c939bfd483b95366f08539ff1a050d31ffafc13093459e372ad",
+    "start_recording_validation.cmd": "579c5d6c7d882548f714615a2b2dc4c357cfd1512565a71c255d56c3502816fe"
+  },
+  "pytest": {
+    "passed": 41,
+    "skipped": 1,
+    "skip_reason": "legacy pygame recorder UI dependency absent; native recorder exercised separately",
+    "files": [
+      "tests/test_recording_batch.py",
+      "tests/test_capture_presets.py",
+      "tests/test_native_takeover.py",
+      "tests/test_recording_ui.py"
+    ]
+  },
+  "ui_smoke": [
+    {
+      "tasks": 48,
+      "seed": "801",
+      "split": "训练示范",
+      "seed_locked": true,
+      "split_locked": true,
+      "instructions": true
+    },
+    {
+      "tasks": 12,
+      "seed": "1801",
+      "split": "独立验证",
+      "seed_locked": true,
+      "split_locked": true,
+      "instructions": true
+    }
+  ],
+  "engine_smoke": [
+    {
+      "task_id": "train-01",
+      "scenario": "lotus_shooting",
+      "split": "train",
+      "source": "script_test",
+      "steps": 40,
+      "accepted": false,
+      "issues": [],
+      "engine_seed": 801,
+      "seconds": 11.59,
+      "episode": "runs/recording-batch-20261201/engine-smoke/episodes/episode-2302f1b3b3f348d8",
+      "episode_sha256": "659edb1e041296b33fdfa45e2705850d06f4aa7876a5e2721f26c24653841e45"
+    },
+    {
+      "task_id": "train-02",
+      "scenario": "lotus_capture_right",
+      "split": "train",
+      "source": "script_test",
+      "steps": 40,
+      "accepted": false,
+      "issues": [],
+      "engine_seed": 802,
+      "seconds": 9.79,
+      "episode": "runs/recording-batch-20261201/engine-smoke/episodes/episode-dbd8e4beac3e4b6c",
+      "episode_sha256": "4b887078957c6c51a590c6735e7062dafd65251724301bb0fab8c302037b8bc9"
+    },
+    {
+      "task_id": "train-03",
+      "scenario": "lotus_capture_left",
+      "split": "train",
+      "source": "script_test",
+      "steps": 40,
+      "accepted": false,
+      "issues": [],
+      "engine_seed": 803,
+      "seconds": 9.54,
+      "episode": "runs/recording-batch-20261201/engine-smoke/episodes/episode-5b2a1e8d076b439a",
+      "episode_sha256": "5436e5ef3504fe69853a0284f5fa69489242bd6dda73df31c096fb119f1e0492"
+    },
+    {
+      "task_id": "train-04",
+      "scenario": "lotus_route",
+      "split": "train",
+      "source": "script_test",
+      "steps": 40,
+      "accepted": false,
+      "issues": [],
+      "engine_seed": 804,
+      "seconds": 10.07,
+      "episode": "runs/recording-batch-20261201/engine-smoke/episodes/episode-89afb63eae624d72",
+      "episode_sha256": "5b4c9341cb694311a1ef6011266781b9e8b6d368fe1592d8f369ad03a725821d"
+    },
+    {
+      "task_id": "train-05",
+      "scenario": "lotus_capture_clear_right",
+      "split": "train",
+      "source": "script_test",
+      "steps": 40,
+      "accepted": false,
+      "issues": [],
+      "engine_seed": 805,
+      "seconds": 10.31,
+      "episode": "runs/recording-batch-20261201/engine-smoke/episodes/episode-6d0928877fb54719",
+      "episode_sha256": "97f3aad8368d932824671fc3959baa6254bf656417ac49e29de84f1fc3feb5eb"
+    },
+    {
+      "task_id": "train-06",
+      "scenario": "lotus_capture_clear_left",
+      "split": "train",
+      "source": "script_test",
+      "steps": 40,
+      "accepted": false,
+      "issues": [],
+      "engine_seed": 806,
+      "seconds": 10.43,
+      "episode": "runs/recording-batch-20261201/engine-smoke/episodes/episode-9b31598349234954",
+      "episode_sha256": "235c109663c2445af8ba660958dec0fcf19f47fcac1060e59ee8b0200d2eb862"
+    },
+    {
+      "task_id": "validation-01",
+      "scenario": "lotus_shooting",
+      "split": "validation",
+      "source": "script_test",
+      "steps": 40,
+      "accepted": false,
+      "issues": [],
+      "engine_seed": 101801,
+      "seconds": 9.24,
+      "episode": "runs/recording-batch-20261201/engine-smoke/episodes/episode-3cf23e4d72444a55",
+      "episode_sha256": "524f56c7109b3434c2feb98707198aeabe15ace70bad9d4dd7f466cfd2232e86"
+    }
+  ],
+  "limitations": [
+    "Only six representative train seeds and one validation seed got 40-step native tests; not all 60 episodes completed by a human.",
+    "Five first-frame images visually inspected; full-route enemy can already be visible at reset, so no artificial mandatory walking delay.",
+    "No cloud, cross-platform replay, training or model improvement verification in this request.",
+    "Synthetic engine-smoke records isolated from human demonstration output."
+  ]
+}

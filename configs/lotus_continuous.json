@@ -1,0 +1,18 @@
+{
+  "id": "lotus-continuous-v1",
+  "family": "lotus-continuous-a-entry-v1",
+  "task": "Walk to the visible cyan A-entry destination. Engage visible enemies, stop firing after each kill, reload if necessary and continue walking.",
+  "public_goal": {"id": "lotus_a_entry", "name": "莲华古城 A 入口"},
+  "mode": "move_combat", "completion_rule": "goal_and_targets", "map": "lotus",
+  "start": [-18, 0, 30.5], "start_yaw": 10.6, "start_pitch": 0,
+  "start_jitter": 0.2, "yaw_jitter": 12,
+  "waypoints": [[-17.26,0,26.57],[-16,0,23],[-13,0,21],[-13,0,17],[-13,0,11.5]],
+  "goal": [-13,0,11.5], "goal_radius": 1.1,
+  "enemies": [[-14,0,18]], "enemy_probability": 0.75, "enemy_fire": true,
+  "enemy_tier": 0, "initial_ammo": 25,
+  "max_steps": 1800, "physics_hz": 60, "action_repeat": 3,
+  "yaw_bins": [-12,-4,-1,-0.25,0,0.25,1,4,12],
+  "pitch_bins": [-12,-4,-1,-0.25,0,0.25,1,4,12],
+  "width": 480, "height": 270, "render_width": 960, "render_height": 540,
+  "player_hud": true, "goal_marker": true, "require_real_map": true
+}

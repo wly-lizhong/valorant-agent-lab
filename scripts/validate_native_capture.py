@@ -21,6 +21,7 @@ CASES = {
     "capture-pause": ["--agent-human-test-stall-ms", "350", "--agent-human-test-stall-phase", "capture"],
     "repeated": ["--agent-human-test-stall-ms", "350", "--agent-human-test-stall-every", "2"],
     "severe": ["--agent-human-test-stall-ms", "900"],
+    "startup-input": ["--agent-human-test-real-input", "--agent-human-test-pointer"],
 }
 
 
@@ -55,12 +56,15 @@ def check(name, steps, *, guide=True):
         assert "[native-guide] separate_viewport=true" in log_text, job
         assert (job / "capture/teacher-guide.png").is_file(), job
     assert manifest["performance"]["fps_cap"] == 60, job
+    startup = manifest["performance"]
+    assert startup["startup_revision"] == "input-arming-v1", job
+    assert 1 <= startup["startup_wait_seconds"] <= 15 and startup["startup_readbacks"] == 3, job
     if name in ("repeated", "severe"):
         assert manifest["quality_issues"] == ["sustained_render_lag"], job
         assert 0 < manifest["steps"] < steps, job
     else:
         assert not manifest["quality_issues"] and manifest["steps"] == steps, job
-        if name != "steady":
+        if name not in ("steady", "startup-input"):
             assert manifest["performance"]["recovered_stalls"] >= 1, job
         final = manifest["final"]
         # The discarded backlog must remain missing from simulation, not catch up later.
@@ -71,11 +75,15 @@ def check(name, steps, *, guide=True):
     assert not converted["accepted"] and converted["source"] == "script_test", job
     assert converted["collection"]["visual_revision"] == manifest["visual_revision"], job
     rows = [json.loads(line) for line in (job / "capture/steps.jsonl").read_text(encoding="utf-8-sig").splitlines()]
+    assert rows[0]["before"]["step"] == 0 and rows[0]["before"]["simulation_time"] == 0, job
     for prior, current in zip(rows, rows[1:]):
         for key in ("step", "simulation_time", "position", "yaw", "pitch", "ammo"):
             assert prior["after"][key] == current["before"][key], (job, key)
     if name == "action-pause":
         assert any(row["timing"]["paused_seconds"] >= .3 for row in rows), job
+    if name == "startup-input":
+        assert any(row["action"][3] != 4 for row in rows), job
+        assert any(row["action"][0] != 0 for row in rows), job
     result = {"case": name, "guide": guide, "job": str(job), "steps": manifest["steps"],
               "visual_revision": manifest["visual_revision"],
               "wall_seconds": manifest["final"]["wall_seconds"],

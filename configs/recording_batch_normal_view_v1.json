@@ -1,0 +1,631 @@
+{
+  "schema": "valorant-recording-batch-v1",
+  "id": "normal-view-20261201-v1",
+  "title": "正常视角连续任务 · 12月1日采集批次",
+  "source_type": "human_practice",
+  "purpose": "用户主动扩充短完整任务；非模型失败接管，不证明现有数据不足。",
+  "counts": {
+    "train": 48,
+    "validation": 12
+  },
+  "group_counts": {
+    "train": {
+      "full": 20,
+      "right": 8,
+      "left": 8,
+      "route_clear": 4,
+      "clear_right": 4,
+      "clear_left": 4
+    },
+    "validation": {
+      "full": 4,
+      "right": 2,
+      "left": 2,
+      "route_clear": 2,
+      "clear_right": 1,
+      "clear_left": 1
+    }
+  },
+  "tasks": [
+    {
+      "id": "train-01",
+      "title": "本批 01/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 801,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-02",
+      "title": "本批 02/48 · 右侧接敌",
+      "scenario": "lotus_capture_right",
+      "seed": 802,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "f748719aa7a28e6708672bfc6d156775c6ef97ab519317ecace5a39811eebfa4",
+      "file_sha256": "a12a280fbf7ec907a2ed8063e241096d1f3f85c13f5f1c742ec6000c3a05ee6e"
+    },
+    {
+      "id": "train-03",
+      "title": "本批 03/48 · 左侧接敌",
+      "scenario": "lotus_capture_left",
+      "seed": 803,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "197c6039457428ed8965f5b67a056110dcc522a1e7d0cf4dd6edd75c10169e92",
+      "file_sha256": "fb233c01d79441ebc8c7c262cedfa047b057bbcc05287d8705afd75c01183ca8"
+    },
+    {
+      "id": "train-04",
+      "title": "本批 04/48 · 完整无人路线",
+      "scenario": "lotus_route",
+      "seed": 804,
+      "split": "train",
+      "instruction": "从 A Root 沿通道走到绿色终点圈；自然观察和转弯，全程不开枪，不模仿有敌人时的停枪动作。",
+      "scenario_hash": "3aefd2aafb263f9c4b8b89d8a20b7df16853b8e741f74a6ea703f5d2d398a01a",
+      "file_sha256": "e7df9d86da15f51dc85b4b38cc07010f69d227306ea963c5f483e363f96a61ed"
+    },
+    {
+      "id": "train-05",
+      "title": "本批 05/48 · 右偏无人通行",
+      "scenario": "lotus_capture_clear_right",
+      "seed": 805,
+      "split": "train",
+      "instruction": "从中段偏角开始，观察通道，调整行进方向后走到绿色终点圈；没有敌人，不开枪，不故意等待。",
+      "scenario_hash": "2394e4687428dd370f2d3d166e4ca9f65e47e27849e2089c48922f86be18a65c",
+      "file_sha256": "73824594a92ef74b9fa0471d5c95e3181c2c0e03426df8a7afd842b7178f8b3a"
+    },
+    {
+      "id": "train-06",
+      "title": "本批 06/48 · 左偏无人通行",
+      "scenario": "lotus_capture_clear_left",
+      "seed": 806,
+      "split": "train",
+      "instruction": "从中段偏角开始，观察通道，调整行进方向后走到绿色终点圈；没有敌人，不开枪，不故意等待。",
+      "scenario_hash": "3a0aa8d28cf5d215976c3ed0ebee424f86d9e5e904acdb1b366b4f8be13ceda5",
+      "file_sha256": "e66ab70a64311fd904fbe09cdeb46e4491b17d5fa8a241bb6663c6fa089bf030"
+    },
+    {
+      "id": "train-07",
+      "title": "本批 07/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 807,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-08",
+      "title": "本批 08/48 · 右侧接敌",
+      "scenario": "lotus_capture_right",
+      "seed": 808,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "f748719aa7a28e6708672bfc6d156775c6ef97ab519317ecace5a39811eebfa4",
+      "file_sha256": "a12a280fbf7ec907a2ed8063e241096d1f3f85c13f5f1c742ec6000c3a05ee6e"
+    },
+    {
+      "id": "train-09",
+      "title": "本批 09/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 809,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-10",
+      "title": "本批 10/48 · 左侧接敌",
+      "scenario": "lotus_capture_left",
+      "seed": 810,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "197c6039457428ed8965f5b67a056110dcc522a1e7d0cf4dd6edd75c10169e92",
+      "file_sha256": "fb233c01d79441ebc8c7c262cedfa047b057bbcc05287d8705afd75c01183ca8"
+    },
+    {
+      "id": "train-11",
+      "title": "本批 11/48 · 完整无人路线",
+      "scenario": "lotus_route",
+      "seed": 811,
+      "split": "train",
+      "instruction": "从 A Root 沿通道走到绿色终点圈；自然观察和转弯，全程不开枪，不模仿有敌人时的停枪动作。",
+      "scenario_hash": "3aefd2aafb263f9c4b8b89d8a20b7df16853b8e741f74a6ea703f5d2d398a01a",
+      "file_sha256": "e7df9d86da15f51dc85b4b38cc07010f69d227306ea963c5f483e363f96a61ed"
+    },
+    {
+      "id": "train-12",
+      "title": "本批 12/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 812,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-13",
+      "title": "本批 13/48 · 右偏无人通行",
+      "scenario": "lotus_capture_clear_right",
+      "seed": 813,
+      "split": "train",
+      "instruction": "从中段偏角开始，观察通道，调整行进方向后走到绿色终点圈；没有敌人，不开枪，不故意等待。",
+      "scenario_hash": "2394e4687428dd370f2d3d166e4ca9f65e47e27849e2089c48922f86be18a65c",
+      "file_sha256": "73824594a92ef74b9fa0471d5c95e3181c2c0e03426df8a7afd842b7178f8b3a"
+    },
+    {
+      "id": "train-14",
+      "title": "本批 14/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 814,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-15",
+      "title": "本批 15/48 · 左偏无人通行",
+      "scenario": "lotus_capture_clear_left",
+      "seed": 815,
+      "split": "train",
+      "instruction": "从中段偏角开始，观察通道，调整行进方向后走到绿色终点圈；没有敌人，不开枪，不故意等待。",
+      "scenario_hash": "3a0aa8d28cf5d215976c3ed0ebee424f86d9e5e904acdb1b366b4f8be13ceda5",
+      "file_sha256": "e66ab70a64311fd904fbe09cdeb46e4491b17d5fa8a241bb6663c6fa089bf030"
+    },
+    {
+      "id": "train-16",
+      "title": "本批 16/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 816,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-17",
+      "title": "本批 17/48 · 右侧接敌",
+      "scenario": "lotus_capture_right",
+      "seed": 817,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "f748719aa7a28e6708672bfc6d156775c6ef97ab519317ecace5a39811eebfa4",
+      "file_sha256": "a12a280fbf7ec907a2ed8063e241096d1f3f85c13f5f1c742ec6000c3a05ee6e"
+    },
+    {
+      "id": "train-18",
+      "title": "本批 18/48 · 左侧接敌",
+      "scenario": "lotus_capture_left",
+      "seed": 818,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "197c6039457428ed8965f5b67a056110dcc522a1e7d0cf4dd6edd75c10169e92",
+      "file_sha256": "fb233c01d79441ebc8c7c262cedfa047b057bbcc05287d8705afd75c01183ca8"
+    },
+    {
+      "id": "train-19",
+      "title": "本批 19/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 819,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-20",
+      "title": "本批 20/48 · 右侧接敌",
+      "scenario": "lotus_capture_right",
+      "seed": 820,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "f748719aa7a28e6708672bfc6d156775c6ef97ab519317ecace5a39811eebfa4",
+      "file_sha256": "a12a280fbf7ec907a2ed8063e241096d1f3f85c13f5f1c742ec6000c3a05ee6e"
+    },
+    {
+      "id": "train-21",
+      "title": "本批 21/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 821,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-22",
+      "title": "本批 22/48 · 左侧接敌",
+      "scenario": "lotus_capture_left",
+      "seed": 822,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "197c6039457428ed8965f5b67a056110dcc522a1e7d0cf4dd6edd75c10169e92",
+      "file_sha256": "fb233c01d79441ebc8c7c262cedfa047b057bbcc05287d8705afd75c01183ca8"
+    },
+    {
+      "id": "train-23",
+      "title": "本批 23/48 · 完整无人路线",
+      "scenario": "lotus_route",
+      "seed": 823,
+      "split": "train",
+      "instruction": "从 A Root 沿通道走到绿色终点圈；自然观察和转弯，全程不开枪，不模仿有敌人时的停枪动作。",
+      "scenario_hash": "3aefd2aafb263f9c4b8b89d8a20b7df16853b8e741f74a6ea703f5d2d398a01a",
+      "file_sha256": "e7df9d86da15f51dc85b4b38cc07010f69d227306ea963c5f483e363f96a61ed"
+    },
+    {
+      "id": "train-24",
+      "title": "本批 24/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 824,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-25",
+      "title": "本批 25/48 · 右偏无人通行",
+      "scenario": "lotus_capture_clear_right",
+      "seed": 825,
+      "split": "train",
+      "instruction": "从中段偏角开始，观察通道，调整行进方向后走到绿色终点圈；没有敌人，不开枪，不故意等待。",
+      "scenario_hash": "2394e4687428dd370f2d3d166e4ca9f65e47e27849e2089c48922f86be18a65c",
+      "file_sha256": "73824594a92ef74b9fa0471d5c95e3181c2c0e03426df8a7afd842b7178f8b3a"
+    },
+    {
+      "id": "train-26",
+      "title": "本批 26/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 826,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-27",
+      "title": "本批 27/48 · 左偏无人通行",
+      "scenario": "lotus_capture_clear_left",
+      "seed": 827,
+      "split": "train",
+      "instruction": "从中段偏角开始，观察通道，调整行进方向后走到绿色终点圈；没有敌人，不开枪，不故意等待。",
+      "scenario_hash": "3a0aa8d28cf5d215976c3ed0ebee424f86d9e5e904acdb1b366b4f8be13ceda5",
+      "file_sha256": "e66ab70a64311fd904fbe09cdeb46e4491b17d5fa8a241bb6663c6fa089bf030"
+    },
+    {
+      "id": "train-28",
+      "title": "本批 28/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 828,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-29",
+      "title": "本批 29/48 · 右侧接敌",
+      "scenario": "lotus_capture_right",
+      "seed": 829,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "f748719aa7a28e6708672bfc6d156775c6ef97ab519317ecace5a39811eebfa4",
+      "file_sha256": "a12a280fbf7ec907a2ed8063e241096d1f3f85c13f5f1c742ec6000c3a05ee6e"
+    },
+    {
+      "id": "train-30",
+      "title": "本批 30/48 · 左侧接敌",
+      "scenario": "lotus_capture_left",
+      "seed": 830,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "197c6039457428ed8965f5b67a056110dcc522a1e7d0cf4dd6edd75c10169e92",
+      "file_sha256": "fb233c01d79441ebc8c7c262cedfa047b057bbcc05287d8705afd75c01183ca8"
+    },
+    {
+      "id": "train-31",
+      "title": "本批 31/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 831,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-32",
+      "title": "本批 32/48 · 右侧接敌",
+      "scenario": "lotus_capture_right",
+      "seed": 832,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "f748719aa7a28e6708672bfc6d156775c6ef97ab519317ecace5a39811eebfa4",
+      "file_sha256": "a12a280fbf7ec907a2ed8063e241096d1f3f85c13f5f1c742ec6000c3a05ee6e"
+    },
+    {
+      "id": "train-33",
+      "title": "本批 33/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 833,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-34",
+      "title": "本批 34/48 · 左侧接敌",
+      "scenario": "lotus_capture_left",
+      "seed": 834,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "197c6039457428ed8965f5b67a056110dcc522a1e7d0cf4dd6edd75c10169e92",
+      "file_sha256": "fb233c01d79441ebc8c7c262cedfa047b057bbcc05287d8705afd75c01183ca8"
+    },
+    {
+      "id": "train-35",
+      "title": "本批 35/48 · 完整无人路线",
+      "scenario": "lotus_route",
+      "seed": 835,
+      "split": "train",
+      "instruction": "从 A Root 沿通道走到绿色终点圈；自然观察和转弯，全程不开枪，不模仿有敌人时的停枪动作。",
+      "scenario_hash": "3aefd2aafb263f9c4b8b89d8a20b7df16853b8e741f74a6ea703f5d2d398a01a",
+      "file_sha256": "e7df9d86da15f51dc85b4b38cc07010f69d227306ea963c5f483e363f96a61ed"
+    },
+    {
+      "id": "train-36",
+      "title": "本批 36/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 836,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-37",
+      "title": "本批 37/48 · 右偏无人通行",
+      "scenario": "lotus_capture_clear_right",
+      "seed": 837,
+      "split": "train",
+      "instruction": "从中段偏角开始，观察通道，调整行进方向后走到绿色终点圈；没有敌人，不开枪，不故意等待。",
+      "scenario_hash": "2394e4687428dd370f2d3d166e4ca9f65e47e27849e2089c48922f86be18a65c",
+      "file_sha256": "73824594a92ef74b9fa0471d5c95e3181c2c0e03426df8a7afd842b7178f8b3a"
+    },
+    {
+      "id": "train-38",
+      "title": "本批 38/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 838,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-39",
+      "title": "本批 39/48 · 左偏无人通行",
+      "scenario": "lotus_capture_clear_left",
+      "seed": 839,
+      "split": "train",
+      "instruction": "从中段偏角开始，观察通道，调整行进方向后走到绿色终点圈；没有敌人，不开枪，不故意等待。",
+      "scenario_hash": "3a0aa8d28cf5d215976c3ed0ebee424f86d9e5e904acdb1b366b4f8be13ceda5",
+      "file_sha256": "e66ab70a64311fd904fbe09cdeb46e4491b17d5fa8a241bb6663c6fa089bf030"
+    },
+    {
+      "id": "train-40",
+      "title": "本批 40/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 840,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-41",
+      "title": "本批 41/48 · 右侧接敌",
+      "scenario": "lotus_capture_right",
+      "seed": 841,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "f748719aa7a28e6708672bfc6d156775c6ef97ab519317ecace5a39811eebfa4",
+      "file_sha256": "a12a280fbf7ec907a2ed8063e241096d1f3f85c13f5f1c742ec6000c3a05ee6e"
+    },
+    {
+      "id": "train-42",
+      "title": "本批 42/48 · 左侧接敌",
+      "scenario": "lotus_capture_left",
+      "seed": 842,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "197c6039457428ed8965f5b67a056110dcc522a1e7d0cf4dd6edd75c10169e92",
+      "file_sha256": "fb233c01d79441ebc8c7c262cedfa047b057bbcc05287d8705afd75c01183ca8"
+    },
+    {
+      "id": "train-43",
+      "title": "本批 43/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 843,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-44",
+      "title": "本批 44/48 · 右侧接敌",
+      "scenario": "lotus_capture_right",
+      "seed": 844,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "f748719aa7a28e6708672bfc6d156775c6ef97ab519317ecace5a39811eebfa4",
+      "file_sha256": "a12a280fbf7ec907a2ed8063e241096d1f3f85c13f5f1c742ec6000c3a05ee6e"
+    },
+    {
+      "id": "train-45",
+      "title": "本批 45/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 845,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-46",
+      "title": "本批 46/48 · 左侧接敌",
+      "scenario": "lotus_capture_left",
+      "seed": 846,
+      "split": "train",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "197c6039457428ed8965f5b67a056110dcc522a1e7d0cf4dd6edd75c10169e92",
+      "file_sha256": "fb233c01d79441ebc8c7c262cedfa047b057bbcc05287d8705afd75c01183ca8"
+    },
+    {
+      "id": "train-47",
+      "title": "本批 47/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 847,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "train-48",
+      "title": "本批 48/48 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 848,
+      "split": "train",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "validation-01",
+      "title": "本批 01/12 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 1801,
+      "split": "validation",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "validation-02",
+      "title": "本批 02/12 · 右侧接敌",
+      "scenario": "lotus_capture_right",
+      "seed": 1802,
+      "split": "validation",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "f748719aa7a28e6708672bfc6d156775c6ef97ab519317ecace5a39811eebfa4",
+      "file_sha256": "a12a280fbf7ec907a2ed8063e241096d1f3f85c13f5f1c742ec6000c3a05ee6e"
+    },
+    {
+      "id": "validation-03",
+      "title": "本批 03/12 · 左侧接敌",
+      "scenario": "lotus_capture_left",
+      "seed": 1803,
+      "split": "validation",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "197c6039457428ed8965f5b67a056110dcc522a1e7d0cf4dd6edd75c10169e92",
+      "file_sha256": "fb233c01d79441ebc8c7c262cedfa047b057bbcc05287d8705afd75c01183ca8"
+    },
+    {
+      "id": "validation-04",
+      "title": "本批 04/12 · 完整无人路线",
+      "scenario": "lotus_route",
+      "seed": 1804,
+      "split": "validation",
+      "instruction": "从 A Root 沿通道走到绿色终点圈；自然观察和转弯，全程不开枪，不模仿有敌人时的停枪动作。",
+      "scenario_hash": "3aefd2aafb263f9c4b8b89d8a20b7df16853b8e741f74a6ea703f5d2d398a01a",
+      "file_sha256": "e7df9d86da15f51dc85b4b38cc07010f69d227306ea963c5f483e363f96a61ed"
+    },
+    {
+      "id": "validation-05",
+      "title": "本批 05/12 · 右偏无人通行",
+      "scenario": "lotus_capture_clear_right",
+      "seed": 1805,
+      "split": "validation",
+      "instruction": "从中段偏角开始，观察通道，调整行进方向后走到绿色终点圈；没有敌人，不开枪，不故意等待。",
+      "scenario_hash": "2394e4687428dd370f2d3d166e4ca9f65e47e27849e2089c48922f86be18a65c",
+      "file_sha256": "73824594a92ef74b9fa0471d5c95e3181c2c0e03426df8a7afd842b7178f8b3a"
+    },
+    {
+      "id": "validation-06",
+      "title": "本批 06/12 · 左偏无人通行",
+      "scenario": "lotus_capture_clear_left",
+      "seed": 1806,
+      "split": "validation",
+      "instruction": "从中段偏角开始，观察通道，调整行进方向后走到绿色终点圈；没有敌人，不开枪，不故意等待。",
+      "scenario_hash": "3a0aa8d28cf5d215976c3ed0ebee424f86d9e5e904acdb1b366b4f8be13ceda5",
+      "file_sha256": "e66ab70a64311fd904fbe09cdeb46e4491b17d5fa8a241bb6663c6fa089bf030"
+    },
+    {
+      "id": "validation-07",
+      "title": "本批 07/12 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 1807,
+      "split": "validation",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "validation-08",
+      "title": "本批 08/12 · 右侧接敌",
+      "scenario": "lotus_capture_right",
+      "seed": 1808,
+      "split": "validation",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "f748719aa7a28e6708672bfc6d156775c6ef97ab519317ecace5a39811eebfa4",
+      "file_sha256": "a12a280fbf7ec907a2ed8063e241096d1f3f85c13f5f1c742ec6000c3a05ee6e"
+    },
+    {
+      "id": "validation-09",
+      "title": "本批 09/12 · 左侧接敌",
+      "scenario": "lotus_capture_left",
+      "seed": 1809,
+      "split": "validation",
+      "instruction": "从路线中段开始，观察并转向画面里的敌人；停稳瞄准头或上胸，确认倒下立即停火，继续到绿色终点圈。不要为了模板先按 W。",
+      "scenario_hash": "197c6039457428ed8965f5b67a056110dcc522a1e7d0cf4dd6edd75c10169e92",
+      "file_sha256": "fb233c01d79441ebc8c7c262cedfa047b057bbcc05287d8705afd75c01183ca8"
+    },
+    {
+      "id": "validation-10",
+      "title": "本批 10/12 · 完整无人路线",
+      "scenario": "lotus_route",
+      "seed": 1810,
+      "split": "validation",
+      "instruction": "从 A Root 沿通道走到绿色终点圈；自然观察和转弯，全程不开枪，不模仿有敌人时的停枪动作。",
+      "scenario_hash": "3aefd2aafb263f9c4b8b89d8a20b7df16853b8e741f74a6ea703f5d2d398a01a",
+      "file_sha256": "e7df9d86da15f51dc85b4b38cc07010f69d227306ea963c5f483e363f96a61ed"
+    },
+    {
+      "id": "validation-11",
+      "title": "本批 11/12 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 1811,
+      "split": "validation",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    },
+    {
+      "id": "validation-12",
+      "title": "本批 12/12 · 行走接敌",
+      "scenario": "lotus_shooting",
+      "seed": 1812,
+      "split": "validation",
+      "instruction": "从 A Root 沿通道前进，看到敌人才停稳瞄准；敌人倒下立即停火，再走到绿色终点圈（A入口训练区）。不要求先走几秒，没看见敌人不开枪。",
+      "scenario_hash": "481b7c19067f791f665e2ed58cff78019029fa45d5325b716ff18b0e2367a2a6",
+      "file_sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa"
+    }
+  ]
+}
