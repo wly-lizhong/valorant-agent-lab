@@ -1,5 +1,9 @@
 # VALORANT Agent Lab
 
+**12-01 当前录制批次已更新：** 使用 `windows-recorder` 分支，双击 `start_recording_batch.cmd` 自动准备/更新本机引擎，录48条训练题；独立验证12条用 `start_recording_validation.cmd`。已包含Enter后约1–2秒画面/鼠标准备修复。换电脑续录见[操作与进度迁移](docs/recording-batch-20261201.md#换电脑继续录制)，本机录像不会随git拉取搬运。 **本分支只同步文档，录制源码请取[windows-recorder](https://github.com/wly-lizhong/valorant-agent-lab/tree/41ef66e0ebfd8b2fe4fef4b1bd4f3ca1c0a00a17)。**
+
+本轮仅发布录制链路和[WL16–22工作记录](docs/worklog/2026-12-01.md#wl-20261201-22)；独立时序学习器实现和新训练命令仍在维护者本地。旧主线说明中的“准备中”是此前快照，最近学习结果见[当前状态](docs/worklog/STATUS.md)。未部署云端或启动训练。
+
 ## 最新工作记录与训练方案
 
 2026-12-01更新：[当前状态](docs/worklog/STATUS.md)、[完整工作记录](docs/worklog/README.md)、[时序视觉策略重建方案](docs/sequence-policy-rebuild.md)、[方案选择与研究依据](docs/research/sequence-policy-decision-2026-12-01.md)、[实施提示词](docs/sequence-policy-implementation-prompt.md)。

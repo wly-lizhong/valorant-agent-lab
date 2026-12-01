@@ -1,0 +1,190 @@
+{
+  "schema": "valorant-sequence-engineering-v1",
+  "date": "2026-12-01",
+  "not_model_acceptance": true,
+  "source": {
+    "tensorflow": "2.15.1",
+    "original_loaded": true,
+    "stateful_loaded": true,
+    "source_json_sha256": "e6a3934039d3e583a59a60f69ee0650822d5dd9a0ae892d51ab3f8c769c2481a",
+    "source_h5_sha256": "6e89fa40c6c8ab3e7ef89373f1226d4622717e5476b5bef89ce9fcfa6ea46298",
+    "stateful_h5_sha256": "1545d8a42754ce558744224bdce5e8532a8b78df83f3d4ad2c5c63dcc2dd2718",
+    "steps": 4,
+    "sequence_step_max_abs": 2.6226043701171875e-06,
+    "normalization": [
+      [
+        0.48500001430511475,
+        0.4560000002384186,
+        0.4059999883174896
+      ],
+      [
+        0.2290000021457672,
+        0.2240000069141388,
+        0.22499999403953552
+      ]
+    ],
+    "imagenet_fold_max_abs": 3.3855438232421875e-05,
+    "artifacts": {
+      "csgo-weights.npz": "3dab58ae3c92a15e5b2e0322e79889fe9128711d6ca59d7b82fc81321adc56e0",
+      "reference-io.npz": "c0b15db8dfab95e2801606ce1420bed2d0c118ea284716ed5d317faaa3fdf652",
+      "architecture.json": "44eaff650e00de1836f1d09a35a84f43384ce297189849a7fd5cec5c0573aa53",
+      "imagenet-weights.npz": "2119fa853f0547e2f89fddf8b9615350598076ed62a1f0ab40562effaa8f3c50",
+      "imagenet-features.npy": "a788540228fd4d4a5f8d4ac0229672707dfbe055faa60309a1d710f321a29bbb"
+    }
+  },
+  "torch_fp32": {
+    "schema": "valorant-sequence-parity-v1",
+    "passed": true,
+    "errors": {
+      "features": {
+        "max_abs": 0.0001373291015625,
+        "allclose": true,
+        "shape": [
+          1,
+          4,
+          10,
+          18,
+          112
+        ]
+      },
+      "hidden": {
+        "max_abs": 1.633167266845703e-05,
+        "allclose": true,
+        "shape": [
+          1,
+          4,
+          8,
+          16,
+          256
+        ]
+      },
+      "cells": {
+        "max_abs": 2.2649765014648438e-05,
+        "allclose": true,
+        "shape": [
+          1,
+          4,
+          8,
+          16,
+          256
+        ]
+      },
+      "outputs": {
+        "max_abs": 2.9206275939941406e-06,
+        "allclose": true,
+        "shape": [
+          1,
+          4,
+          52
+        ]
+      },
+      "imagenet_features": {
+        "max_abs": 5.054473876953125e-05,
+        "allclose": true
+      }
+    },
+    "device": "cuda",
+    "torch": "2.8.0+cu128",
+    "dtype": "float32",
+    "reference_receipt_sha256": "ecc0d46fb616b46091199b65695b4319c71ac7696a5f7eabc67961f93c6c5310",
+    "architecture_sha256": "44eaff650e00de1836f1d09a35a84f43384ce297189849a7fd5cec5c0573aa53",
+    "tolerance": {
+      "atol": 0.0005,
+      "rtol": 0.0002
+    },
+    "random_probe_steps": 4
+  },
+  "windows_action_calibration": {
+    "engineering_only": true,
+    "executed": [
+      0,
+      0,
+      0,
+      7,
+      6,
+      0,
+      0,
+      0
+    ],
+    "yaw_delta": 3.999987599999997,
+    "pitch_delta": 1,
+    "expected_yaw": 4,
+    "expected_pitch": 1,
+    "passed": true,
+    "simulation_seconds": 0.050000004,
+    "engine_metadata": {
+      "revision": 2,
+      "render_device": "Intel(R) UHD Graphics 730",
+      "render_vendor": "Intel",
+      "clock": "lockstep",
+      "visual_revision": "fixed-step-visuals-v4"
+    }
+  },
+  "windows_native_trial": {
+    "source": "script_test",
+    "accepted": false,
+    "steps": 40,
+    "complete": false,
+    "quality_issues": [],
+    "collection": {
+      "transport": "native_window_v1",
+      "alignment": "rendered_pre_action_v1",
+      "input": "scenario_action_bins",
+      "physics_hz": 60,
+      "visual_revision": "fixed-step-visuals-v4",
+      "performance": {
+        "recovered_stalls": 0,
+        "dropped_seconds": 0,
+        "fps_cap": 60
+      }
+    }
+  },
+  "picture_review": {
+    "goal_marker_visible_in_rgb": true,
+    "enemy_visible_in_rgb": true,
+    "views_inspected": [
+      0,
+      20,
+      39
+    ],
+    "raw_geometry": [
+      270,
+      480
+    ],
+    "policy_geometry": [
+      150,
+      280
+    ],
+    "note": "Visual spot check only; human long recording and tiny/distant targets not certified."
+  },
+  "tests": {
+    "core_sequence": 31,
+    "related_before_final_guard": {
+      "passed": 125,
+      "skipped": 4
+    },
+    "windows_build_errors": 0,
+    "windows_build_warnings": 0,
+    "core_skipped_cpu_host": 1,
+    "gpu_resume_passed": 1,
+    "related_before_final_runner_guard": {
+      "passed": 170,
+      "skipped": 3
+    }
+  },
+  "pending": [
+    "Small trajectories must actually learn fire and closed-loop initiation; first A/B failed.",
+    "One human continuous trial, then 10-15min sustained capture only after acceptance.",
+    "Full dev comparison",
+    "Real-time acceptance",
+    "Second encounter and new 30-90sec routes"
+  ],
+  "windows_action_semantics": {
+    "opposite_strafe": true,
+    "left_moved": 0.20249826691603942,
+    "right_moved": 0.20249826691604036,
+    "jump_rose": true,
+    "fire_shot": true,
+    "reload_started": true
+  }
+}
