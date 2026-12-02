@@ -1,5 +1,11 @@
 # VALORANT Agent Lab
 
+**新版连续操作录制（WL29）：** 使用本 `windows-recorder` 分支，双击 `start_source_plan_recording.cmd`，自动准备后选择12道中文短任务（8训练＋4独立验证）。[新电脑安装与跨电脑续录](docs/source-plan-recording.md#另一台-windows-电脑如何开始)、[逐题操作](docs/source-plan-recording.md#本批只录-8-条训练4-条独立验证)。旧六条QA不用重录；此发布不表示模型实时执行门已通过。
+
+**当前本机录制安排（WL28，尚未推送）：** 先完成8条训练＋4条独立验证。中文入口、逐题操作和保存/上传步骤见[录制说明](docs/source-plan-recording.md)。先T01确认成功，再录其余题；旧六条QA无需重录。实时执行门仍待修复，不自动开始训练。以下旧发布/暂停描述按各自日期阅读。
+
+**本地开发进展（WL26，尚未推送）：** 六条真人技术片已上传并完成24次云端回放，原始复现6/6通过；派生动作仍有转向累计误差和点射多枪，正式录制扩充与学习暂不开始。接管前缀和验收漏检已修复，不需要重录这六条。见[回放报告](docs/worklog/2026-12-02-source-human-replay-report.md)与[当前状态](docs/worklog/STATUS.md)。
+
 **2026-12-02 发布快照：** `windows-recorder` 现包含独立时序 BC 学习器、服务器资源管理入口，以及截至 WL-20261202-20 的实验记录。48 条训练示范和 12 条独立验证已审核，当前不要求重新录制。正常视角下起步、转向、交战和击杀后继续移动仍是优先目标，第一阶段尚未完成。见[当前状态](docs/worklog/STATUS.md)与[本次发布记录](docs/worklog/2026-12-02.md#wl-20261202-20)。
 
 服务器实例磁盘作为近期主工作盘，网盘只存关键备份；重型测试、模型和特征留服务器，本机负责录制和小型结果查看。见[资源说明](docs/server-resources.md)。本次 GitHub 同步不恢复到期训练或更新云端服务。
@@ -12,7 +18,7 @@
 
 **近期优先级（12-01 更新）：** 先做好正常视角下的起步、转向、发现可见敌人后瞄准开火、击杀后停火并继续到终点；刻意以60°仰视开局的恢复专项后移。正常上下瞄准与视角稳定检查继续保留，主任务发生的朝天/朝地失败仍需记录；既有课程与历史成绩保留，见[范围调整记录](docs/worklog/2026-12-01.md#wl-20261201-18)。
 
-**已实现主线：[连续视觉策略 BC](docs/sequence-policy.md)。** 空间 EfficientNet＋单层 ConvLSTM、连续轨迹与自回归动作头；比较 ImageNet 初始化与 CS:GO 视觉/记忆迁移，首轮不使用 PPO。源模型转换和有界实验已执行，最新效果与失败见[夜间交接](docs/worklog/2026-12-02-sequence-cycle-handoff.md)。[完整 CS:GO 动作头迁移方案](output/doc/technical-design.md)仍待实施，不能与当前学习器混为一谈。[短试录说明](docs/sequence-recording.md)继续保留。
+**已实现主线：[连续视觉策略 BC](docs/sequence-policy.md)。** 空间 EfficientNet＋单层 ConvLSTM、连续轨迹与自回归动作头；比较 ImageNet 初始化与 CS:GO 视觉/记忆迁移，首轮不使用 PPO。源模型转换和有界实验已执行，最新效果与失败见[夜间交接](docs/worklog/2026-12-02-sequence-cycle-handoff.md)。[完整 CS:GO 动作头方案](output/doc/technical-design.md)的G0/G1及G2录制工程已在隔离工作区实现，G3学习待做，不能与当前时序BC学习器混为一谈。[短试录说明](docs/sequence-recording.md)继续保留。
 
 **已实现：** [真实失败状态接管与小步 BC](docs/failure-takeover.md)。Windows 按完整动作前缀重放、验真、暂停后真人接管；自动前缀只作为画面历史。[22 道真实失败纠错题](docs/takeover-batch-20261201.md)及真人纠正已通过[数据审核](docs/worklog/2026-12-01.md#wl-20261201-14)。用户后续授权的 **51 条旧示范＋22 条纠正、128 更新 BC** 已完成，用时约 16 分钟；三模型开发比较已完成：同组 64 局原模型 43、BC64 为 36、BC128 为 43；局部接敌改善伴随旧课程和继续移动退步，两个候选均未采用，见 [WL15 完整结果](docs/worklog/2026-12-01.md#wl-20261201-15)。接管实现已发布，原 65k 模型保留作历史基线；候选未获采用。
 
@@ -190,3 +196,11 @@ bash scripts/run_linux.sh smoke
 地图机制的完整集成检查使用 `scripts/validate_stage1.py`，见[验证记录](docs/validation.md)。其中的测试控制器读取坐标来检查环境，数据明确标为 `script_test`，普通 BC 命令会拒绝将它冒充真人示范。
 
 源码在 `engine/overlay/` 与 `src/valorant_lab/`；上游版本由 `dependencies.lock.json` 固定。`external/`、`.tools/`、本机配置、示范、日志和权重不提交 Git。GitHub Actions 模板在 `ci/checks.yml`，尚未启用；功能验证结果以实际记录为准。
+
+
+### 本地新增实验入口：完整源策略 G0/G1
+
+[完整源策略运行与证据](docs/full-source-g0g1.md)记录独立52输出、23×15源分类、平均16Hz执行器、受控距离诊断与工程门。此入口不替换既有Windows录制格式，当前验证状态以[WL21](docs/worklog/2026-12-02.md#wl-20261202-21)为准；本批零学习更新，不能视为模型能力已达标。
+
+
+**WL27连续动作表示（隔离工作区，未发布）：** [本批结果](docs/worklog/2026-12-02-source-plan-report.md)记录微调转角与逐tick按键的真实改善及实时漏期失败；[新录制说明](docs/source-plan-recording.md)和[有界学习入口](docs/source-plan-learning.md)已准备。根工作区源码没有被整支覆盖，不能仅有文档就视为已安装新入口；真实学习0次，正式批量录制与能力比较待工程门和试录验收。

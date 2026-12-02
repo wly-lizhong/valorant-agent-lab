@@ -86,6 +86,7 @@ public partial class AgentBridge
 
     public override void _Input(InputEvent e)
     {
+        if (SourceHuman) { SourceHumanInput(e); return; }
         double inputStart = Clock;
         if (humanDirectory == null) return;
         if (e is InputEventKey { Pressed: true, Echo: false } k)

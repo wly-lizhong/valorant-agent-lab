@@ -8,6 +8,9 @@ public partial class GameSession
 {
     public bool AgentControlled { get; init; }
     bool agentTicking;
+    bool sourceControl, sourceReload;
+    bool[] sourceKeys = new bool[7];
+    double sourceYaw, sourcePitch;
     HashSet<ulong>? agentStaticNodes;
     PlayerHud? agentHud;
     int[] agentAction = new[] { 0, 0, 0, 2, 1, 0, 0, 0 };
@@ -44,6 +47,8 @@ public partial class GameSession
         State = St.Running;
         CoachSuspended = true;
         ResetTransientInput();
+        sourceControl = sourceReload = false;
+        sourceKeys = new bool[7]; sourceYaw = sourcePitch = 0;
         agentAction = config.Noop;
         if (Gun != null)
         {
@@ -77,6 +82,9 @@ public partial class GameSession
     bool AgentKey(InputBinding key)
     {
         var p = Main.I.Valorant;
+        if (sourceControl) return (key == p.KeyForward && sourceKeys[0])
+            || (key == p.KeyLeft && sourceKeys[1]) || (key == p.KeyBack && sourceKeys[2])
+            || (key == p.KeyRight && sourceKeys[3]) || (key == p.KeyJump && sourceKeys[4]);
         return (key == p.KeyForward && agentAction[0] == 1)
             || (key == p.KeyBack && agentAction[0] == 2)
             || (key == p.KeyLeft && agentAction[1] == 1)
@@ -98,14 +106,40 @@ public partial class GameSession
         firePressedEdge = fireHeld && !oldFire;
     }
 
+    public void AgentSourceRelease()
+    {
+        sourceKeys = new bool[7]; sourceYaw = sourcePitch = 0; sourceReload = false;
+        fireHeld = firePressedEdge = false;
+    }
+    public void AgentSourceTick(AgentConfig config, SourceActuator.Applied action)
+    {
+        sourceControl = true; sourceKeys = action.Keys;
+        sourceYaw = action.Yaw; sourcePitch = action.Pitch;
+        if (sourceKeys[5] && !sourceReload) Gun?.StartReload(false);
+        sourceReload = sourceKeys[5];
+        bool oldFire = fireHeld; fireHeld = sourceKeys[6]; firePressedEdge = fireHeld && !oldFire;
+        AgentTick(config);
+    }
+
     public void AgentTick(AgentConfig config)
     {
         try
         {
             agentTicking = true;
             // Relative look, spread over fixed simulation substeps for continuous motion.
-            View.Yaw = Mathf.Wrap(View.Yaw + config.YawBins[agentAction[3]] / config.ActionRepeat, -180f, 180f);
-            View.Pitch = Mathf.Clamp(View.Pitch + config.PitchBins[agentAction[4]] / config.ActionRepeat, -89, 89);
+            if (sourceControl)
+            {
+                // Keep the wrap calculation in double. Float +/-180 cancellation
+                // measurably erases 0.11-degree actions spread across four ticks.
+                double angle = ((double)View.Yaw + sourceYaw + 180) % 360;
+                View.Yaw = (float)((angle < 0 ? angle + 360 : angle) - 180);
+                View.Pitch = (float)Math.Clamp((double)View.Pitch + sourcePitch, -89, 89);
+            }
+            else
+            {
+                View.Yaw = Mathf.Wrap(View.Yaw + config.YawBins[agentAction[3]] / config.ActionRepeat, -180f, 180f);
+                View.Pitch = Mathf.Clamp(View.Pitch + config.PitchBins[agentAction[4]] / config.ActionRepeat, -89, 89);
+            }
             _Process(1.0 / config.PhysicsHz);
             viewmodel?.AgentTick(1.0 / config.PhysicsHz);
             foreach (var fx in World.GetChildren().OfType<CaValAim.Game.Fx.FxWorld>())
@@ -120,4 +154,12 @@ public partial class GameSession
         foreach (var fx in World.GetChildren().OfType<CaValAim.Game.Fx.FxWorld>())
             fx.AgentRender();
     }
+
+    // Explicit diagnostic channel only; never drawn or inserted into policy RGB.
+    public object AgentViewDiagnostics() => new {
+        horizontal_fov = View.HFov,
+        viewport = new[] { GetViewport().GetVisibleRect().Size.X, GetViewport().GetVisibleRect().Size.Y },
+        eye = new[] { View.Eye.X, View.Eye.Y, View.Eye.Z },
+        targets = (Mode as MovementCombatMode)?.ViewDiagnostics(cam) ?? Array.Empty<object>()
+    };
 }

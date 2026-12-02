@@ -1,0 +1,4822 @@
+{
+  "schema": "wl27-source-plan-evidence-v1",
+  "generated_unix": 1796208091.4792683,
+  "status": "bounded_engineering_complete_with_failed_gate",
+  "real_learning_updates": 0,
+  "capability_evaluation_episodes": 0,
+  "source_base": "469377b861b4084c4bc57d7aecbb73da7fe3944e",
+  "budget": {
+    "limit_seconds": 3600,
+    "used_seconds": 501.4778747204691,
+    "active": null,
+    "technical_replays_used": 20,
+    "repair_rounds": 1
+  },
+  "jobs": [
+    {
+      "id": "offline",
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 6.032419176772237,
+      "started": 1796205739.5089223,
+      "finished": 1796205745.541333,
+      "phase_exits": {
+        "audit-exit.json": {
+          "exit_code": 0,
+          "finished": 1796205745.541058
+        }
+      }
+    },
+    {
+      "id": "engine-a",
+      "status": "failed",
+      "exit_code": 1,
+      "wall_seconds": 56.89872706308961,
+      "started": 1796206036.1096747,
+      "finished": 1796206093.0084038,
+      "source_sha256": "f8f56c26c6539f706b2e1708f2587a457b058c8173d8bd77620b65f9c17b802a",
+      "source_base": "469377b861b4084c4bc57d7aecbb73da7fe3944e",
+      "replays": 18,
+      "repair_round": 0,
+      "phase_exits": {
+        "prepare-exit.json": {
+          "exit_code": 0,
+          "finished": 1796206037.0294454
+        },
+        "build-exit.json": {
+          "exit_code": 0,
+          "finished": 1796206053.1922963
+        },
+        "actuator-exit.json": {
+          "exit_code": 0,
+          "finished": 1796206055.3161273
+        },
+        "python-exit.json": {
+          "exit_code": 0,
+          "finished": 1796206058.59203
+        },
+        "matrix-exit.json": {
+          "exit_code": 1,
+          "finished": 1796206092.9929712
+        }
+      }
+    },
+    {
+      "id": "engine-b",
+      "status": "failed",
+      "exit_code": 1,
+      "wall_seconds": 224.98740307241678,
+      "started": 1796206244.3124213,
+      "finished": 1796206469.2998264,
+      "source_sha256": "55c9965fa70fe1bddb5c6c8f375ca48ba42b625f5ea663ad3fa7d4ee31366fdd",
+      "source_base": "469377b861b4084c4bc57d7aecbb73da7fe3944e",
+      "replays": 17,
+      "repair_round": 1,
+      "phase_exits": {
+        "prepare-exit.json": {
+          "exit_code": 0,
+          "finished": 1796206245.2828295
+        },
+        "build-exit.json": {
+          "exit_code": 0,
+          "finished": 1796206255.5885942
+        },
+        "actuator-exit.json": {
+          "exit_code": 0,
+          "finished": 1796206257.91163
+        },
+        "python-exit.json": {
+          "exit_code": 0,
+          "finished": 1796206261.186319
+        },
+        "matrix-exit.json": {
+          "exit_code": 1,
+          "finished": 1796206469.2844427
+        }
+      }
+    },
+    {
+      "id": "verification",
+      "status": "failed",
+      "exit_code": 1,
+      "wall_seconds": 13.154907302930951,
+      "started": 1796206800.7882335,
+      "finished": 1796206813.943143,
+      "source_sha256": "2ba16a75e61cc92c46a90979b3740c87595101cdb0b771704222a38b367733d2",
+      "source_base": "469377b861b4084c4bc57d7aecbb73da7fe3944e",
+      "replays": 5,
+      "repair_round": 0,
+      "phase_exits": {
+        "prepare-exit.json": {
+          "exit_code": 0,
+          "finished": 1796206801.6588533
+        },
+        "build-exit.json": {
+          "exit_code": 0,
+          "finished": 1796206807.9432163
+        },
+        "python-exit.json": {
+          "exit_code": 1,
+          "finished": 1796206813.9276564
+        }
+      }
+    },
+    {
+      "id": "verification-r1",
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 169.47294633463025,
+      "started": 1796206931.1776037,
+      "finished": 1796207100.650556,
+      "source_sha256": "47b47045ab968b5c5f2f26a723077e3befefa3cd21cd60658426e62d1bfd4400",
+      "source_base": "469377b861b4084c4bc57d7aecbb73da7fe3944e",
+      "replays": 5,
+      "repair_round": 0,
+      "phase_exits": {
+        "prepare-exit.json": {
+          "exit_code": 0,
+          "finished": 1796206931.3447008
+        },
+        "torch-exit.json": {
+          "exit_code": 0,
+          "finished": 1796206935.369916
+        },
+        "model-exit.json": {
+          "exit_code": 0,
+          "finished": 1796206940.2481782
+        },
+        "matrix-exit.json": {
+          "exit_code": 0,
+          "finished": 1796207021.7095714
+        },
+        "probe-exit.json": {
+          "exit_code": 0,
+          "sampling_exit_code": 0,
+          "finished": 1796207100.6042576
+        },
+        "realtime-exit.json": {
+          "exit_code": 0,
+          "finished": 1796207100.649971
+        }
+      }
+    },
+    {
+      "id": "formal-capture-smoke",
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 28.873212544247508,
+      "started": 1796207511.3299062,
+      "finished": 1796207540.2031198,
+      "source_sha256": "4364e306f1ef267fe4a53e4d8c2bcb3800fa00f063b6d8783f3e0abf10144d28",
+      "source_base": "469377b861b4084c4bc57d7aecbb73da7fe3944e",
+      "replays": 0,
+      "repair_round": 0,
+      "phase_exits": {
+        "prepare-exit.json": {
+          "exit_code": 0,
+          "finished": 1796207511.4971893
+        },
+        "capture-exit.json": {
+          "exit_code": 0,
+          "finished": 1796207540.202834
+        }
+      }
+    },
+    {
+      "id": "final-admission-checks",
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 2.0582592263817787,
+      "started": 1796207983.5438166,
+      "finished": 1796207985.60208,
+      "source_sha256": "73e172d7d5c934620bf0751595c5faa380f90a8236dfa5d42314ee2613781cc1",
+      "source_base": "469377b861b4084c4bc57d7aecbb73da7fe3944e",
+      "replays": 0,
+      "repair_round": 0,
+      "phase_exits": {
+        "prepare-exit.json": {
+          "exit_code": 0,
+          "finished": 1796207983.7120519
+        },
+        "tests-exit.json": {
+          "exit_code": 0,
+          "finished": 1796207984.2800407
+        },
+        "identity-exit.json": {
+          "exit_code": 0,
+          "finished": 1796207985.6014457
+        }
+      }
+    }
+  ],
+  "offline": {
+    "schema": "source-plan-offline-audit-v1",
+    "rows": [
+      {
+        "clip": "source-6dac8fd9ee344d52",
+        "task": null,
+        "windows": 192,
+        "purpose": "technical_qa",
+        "train_eligible": false,
+        "residual_max_deg": 0.0,
+        "soft_max_deg": 1.7763568394002505e-15,
+        "out_of_range_axes": 0,
+        "old_any_changed_tick_keys": 8,
+        "capture_sha256": "2b79aaf4c643fa98aad3f2e693ad6b0bcaa29a673b2a7e6535873e361a2b2285"
+      },
+      {
+        "clip": "source-9e8bfba128bb449a",
+        "task": null,
+        "windows": 320,
+        "purpose": "technical_qa",
+        "train_eligible": false,
+        "residual_max_deg": 0.0,
+        "soft_max_deg": 8.881784197001252e-16,
+        "out_of_range_axes": 0,
+        "old_any_changed_tick_keys": 3,
+        "capture_sha256": "2fdedaaa1ae6be6cfd8e8b7dfc9319ee17d0dfa0ffdd02227454385b537a7e06"
+      },
+      {
+        "clip": "source-a7148c3043574baf",
+        "task": null,
+        "windows": 320,
+        "purpose": "technical_qa",
+        "train_eligible": false,
+        "residual_max_deg": 0.0,
+        "soft_max_deg": 8.881784197001252e-16,
+        "out_of_range_axes": 0,
+        "old_any_changed_tick_keys": 0,
+        "capture_sha256": "b3af394920298333887c21a5840421cce3b19dba5d96950422c14626bcbdaec6"
+      },
+      {
+        "clip": "source-aeb0c12e85c940dc",
+        "task": null,
+        "windows": 320,
+        "purpose": "technical_qa",
+        "train_eligible": false,
+        "residual_max_deg": 0.0,
+        "soft_max_deg": 1.1102230246251565e-16,
+        "out_of_range_axes": 0,
+        "old_any_changed_tick_keys": 14,
+        "capture_sha256": "03b51e1f1d4a0d2adc774bdb852f257fb10d67edea725804ef3bd4e4ce61b2fe"
+      },
+      {
+        "clip": "source-b921becd6e064c20",
+        "task": null,
+        "windows": 320,
+        "purpose": "technical_qa",
+        "train_eligible": false,
+        "residual_max_deg": 0.0,
+        "soft_max_deg": 4.440892098500626e-16,
+        "out_of_range_axes": 0,
+        "old_any_changed_tick_keys": 0,
+        "capture_sha256": "400467bdae92ff99e09620cf77ed9aec1d761e9dc9df7c819ba2e3dae0ed5115"
+      },
+      {
+        "clip": "source-bf952b418d914417",
+        "task": null,
+        "windows": 320,
+        "purpose": "technical_qa",
+        "train_eligible": false,
+        "residual_max_deg": 0.0,
+        "soft_max_deg": 0.0,
+        "out_of_range_axes": 0,
+        "old_any_changed_tick_keys": 3,
+        "capture_sha256": "4b77d75c919826cd53ad6ec1cb7787c8c76477fbd7f1bb5ac533486c4b67e134"
+      }
+    ],
+    "formal_data_inventory": {
+      "manifest_sha256": "5904e9b316278f2f223a5d3bae1a79a02a4d70ae52a4fb1f57f026e38c39c320",
+      "approved_train": 121,
+      "validation": 12,
+      "inputs": [
+        {
+          "episode_id": "episode-0187403ba5e5400e",
+          "split": "train",
+          "meta_sha256": "8e74f77b30146eb9ee255150d130937d66b94257d73a60579d87f10262cd32d3",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "f3df2925b0012d52d8a108862d5716942a203edc43e2951234ad86a322b37a19"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 59,
+              "sha256": "559e987a64b10077787f9ef31291a29c87ffb9b1e58f1c3a0ebbb8369e51e8d8"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-0187403ba5e5400e"
+        },
+        {
+          "episode_id": "episode-02ba460fc17946c9",
+          "split": "train",
+          "meta_sha256": "04d34d2b2a3f99d3f17ef2a7e205f5c81e91ff46699f0461b9c30fdc864bca4b",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 44,
+              "sha256": "27ac5e772b59abccddaa1475612cd97d1761153ff9320d12c90f88f5f71fcdd9"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-02ba460fc17946c9"
+        },
+        {
+          "episode_id": "episode-02e056bb03be465a",
+          "split": "train",
+          "meta_sha256": "23e905b5b791e8ddf398081e3bc070a7a52c248cfd1ba76a5c950727b0cf63e7",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "f91e367d6c42f68582d5cc031f378ac33d2ae07253e7caf6c84bae2defe9f129"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 37,
+              "sha256": "7c1ae06a0b22b505c8a75555afa46e0ab325aedeed3aa4511c2efb5e359907e9"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-02e056bb03be465a"
+        },
+        {
+          "episode_id": "episode-038318a5270347f6",
+          "split": "train",
+          "meta_sha256": "37dd3c138a7cb5dc0e6ebe9dbb6f555f9f9e365642322c74c41bc737d1d8abcb",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "7ed97eb76e72a11c6cad904a4d8b23133a90d60049c01b13e5b799cd6bd71d78"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 55,
+              "sha256": "cca905fb2371e159717048a91e84d494c964bbc288aaf2c14daa6e18564e515e"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-038318a5270347f6"
+        },
+        {
+          "episode_id": "episode-04f293b3d41d47e9",
+          "split": "train",
+          "meta_sha256": "decc45f2cc20a1b5b8f08719123b7dc6a71d42452835446de68522757c936985",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "69858e66b8beff0c37035edfa27dbd476d4d374bd1c9a58cdb09afbf2e6d71cb"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 58,
+              "sha256": "3f707084cd7a1ba42dff3b30d80fb7ced259a6eff8d4ae63b697f6dfac9ef1e5"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-04f293b3d41d47e9"
+        },
+        {
+          "episode_id": "episode-09d16ba41ada4391",
+          "split": "train",
+          "meta_sha256": "29d9106a7dec441e759b60e066da64a8c14a05e5bb246b81325759336e929e56",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "7e44a5577c771768cb42118f7ce8592ded745cf37fd45b6c7e259411a10e7923"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "4cec09148d3be85054b10d795004095ce3f9cf8893348102ef79c9e6340e8bd7"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "8d3fc744c8b455910b05574ccab62b5ad17bbcb59989f2e0e89399ff31143df5"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 55,
+              "sha256": "82300a78e1f2f2a670cffd8b1780eda743733ba9a87fcc70a6d4fa60fbd16d72"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-09d16ba41ada4391"
+        },
+        {
+          "episode_id": "episode-0b51fe17ed6c43ca",
+          "split": "train",
+          "meta_sha256": "55d2c2cae0b4d3cf7c5b74bc5f3c0b181a16065fe65ed71c93b052f7519502fd",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "81da90e06242a4ebcf01ce33b2d6e9aae7a861d8dc66e90040fa44c0fadc024f"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "cab74b2b8bad8a33a30268f663c060e4a1988a5b7e52664f0818b6117fc6458a"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "4d3527953d2c4f9edb2ba3d51ce6d88e8b6000963f14cd31b637e9899b71367e"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "b7da06385f8c6a638eac2e1297c56c042517bbe40df3c1b689732fdac6ea1424"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 64,
+              "sha256": "ee87c4497ec043d11ee1748e27ba81786ce8fb73b04b378597014e4bda9d5983"
+            },
+            {
+              "file": "chunk-00005.npz",
+              "steps": 19,
+              "sha256": "c14641ea918c77e3376941b873c7426c3f9b6392899831462e1ba4972ee1eae8"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-0b51fe17ed6c43ca"
+        },
+        {
+          "episode_id": "episode-0d8a02f51d064a81",
+          "split": "train",
+          "meta_sha256": "8e86f83f5394229b3c51fd6a87c20352e5a9e3af4f449591f22d39d0e17dcd9f",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "33d1bbde62e63894ec003e6f5e7a2f0faf057844835fd8396888c2f4755b2697"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 63,
+              "sha256": "692e7359ebd1558c0fcac8c72bc8542c6a65aa97323a24e9e9cbd31307379635"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-0d8a02f51d064a81"
+        },
+        {
+          "episode_id": "episode-11d214c2156c452b",
+          "split": "train",
+          "meta_sha256": "20afb8ecc175e4d5e9ee31325926ab3a33a540775d624b4d61039df7a4c5128c",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "480673c4de93a84921f55bdb0f4ea90845ce6ddd2189c1aa302fe698e0dc7d06"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 47,
+              "sha256": "a06bd7ee71ebbd1ce0f4c4ae588083c326551188692c6f1f9950cc0a1cac3ae3"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-11d214c2156c452b"
+        },
+        {
+          "episode_id": "episode-12f793efd2514d46",
+          "split": "train",
+          "meta_sha256": "274ff61508ba15a135c73718adbd0f8a9041e37345c5fcd61f7aebe3001079bd",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "bdd1d302e5d9f639b5626d72f4f568132d41f0848e46a6a0835738e44526bc8f"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "803fc11d68c6a5041391a2bced797591592d4ebdfbdeddb1c0703208ef379fed"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "546522903ebf45ccfd5f6ff258909bd585c4e4bfed65a63fb2f58a45b3a96033"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "b3f32482498309567b934356a1d674cf25b207626f83c147afba0cb81ceaaac9"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 64,
+              "sha256": "285d7b43b4e60d96180c6f7c4129c5c507a53af630026d5174805d2027504478"
+            },
+            {
+              "file": "chunk-00005.npz",
+              "steps": 64,
+              "sha256": "d0d3b8741848c2d3f240abaa09fceb5475750920c9236a799089f2379ea611d6"
+            },
+            {
+              "file": "chunk-00006.npz",
+              "steps": 45,
+              "sha256": "02635ed19bb7a26cf20ef8ea820e45c729b637a19ff9a86ace32c41dd6180cfe"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-12f793efd2514d46"
+        },
+        {
+          "episode_id": "episode-140661f6023043ab",
+          "split": "train",
+          "meta_sha256": "63cc0c57f901e17cdf85e004fcfba03fecbfc379e8162fa5247bcc93781ac80c",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "0aa916b173bc8f06cc25d9cb181c8dd7f29a893684b78f197a78f388ff4f1581"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 34,
+              "sha256": "d463d8ca38d4127872e19b6b5dfc044897db1d18f9c432f4c6ecb0a7d965a746"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-140661f6023043ab"
+        },
+        {
+          "episode_id": "episode-142764af101d4503",
+          "split": "train",
+          "meta_sha256": "9157f2094576a72adab4701d9eefe7bd8c1def88ce42d41c4fd1a4d7f2ef16ee",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "04e92069e275443f362e88ba3071a5dadd73cd0a709882c8266a85bde8c1300a"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 15,
+              "sha256": "ed33983accd79a7829d83908e16729e4831f6fb1f3a793bff6dc45528ad2b637"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-142764af101d4503"
+        },
+        {
+          "episode_id": "episode-1615cfd9fe7345fc",
+          "split": "train",
+          "meta_sha256": "d4baf05c9d9fc75f4e140f6f6cfc2b1ae05aa59ae363c85f3c5ee552fe2e0892",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "997c2025c5772dde02c3299df5a99158ed39688fca3c168f949eac380231cf34"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "532dd15034e57659da1e2a4c4c327372f6f4f503fa4804070ff73d44e2056c94"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "60d5c31edccc119b37ca4bc5bffc9adb7b6aa28257e96f63e4a0ef6874cf7bb4"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "d4598dcd29a4f07c95b32720655f56a74c7a693620fde6be11335a6bcfc1f6d6"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 64,
+              "sha256": "c251450c3b578fe674e04fcd88009088cf46b07a0cba6c4badc512d0dc758067"
+            },
+            {
+              "file": "chunk-00005.npz",
+              "steps": 56,
+              "sha256": "f5e8c5231dd0e1abd429ceb53614dfcbf445ce52b124c74020e72e468aa8c63d"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-1615cfd9fe7345fc"
+        },
+        {
+          "episode_id": "episode-18270c836e10400c",
+          "split": "train",
+          "meta_sha256": "10724fdc1ea110bfc96e40e1632776c0cd82c7cd5171fce3133dc7f08fac6ee2",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "e3b391a80259de02daaf59eb60ddaf1f5063ac279529953fcb8cf02ecbf00d61"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "4876c7e7aac3fc2c18ffcb47247311e45ded012ded569dc2dff178126038ca63"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "cc74c5f26af974467328b76012301d37ca6ff8fd4b5a846ebba9bab00c8c8241"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "f7d0d17205ae930f0a943b6924fe711d3eb1fb21bc517a58afe4850280b8aa14"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 64,
+              "sha256": "34c4424e24be1dfc1484d5e2d9316d7dbb68e060677ce884d038d6acfe983a6c"
+            },
+            {
+              "file": "chunk-00005.npz",
+              "steps": 64,
+              "sha256": "7039b84e466e5b6bc3bbc23a1f78bb4dc5ab1d5bdab36a4b8a8ef693428f91ec"
+            },
+            {
+              "file": "chunk-00006.npz",
+              "steps": 64,
+              "sha256": "ac1f62061a8534c4c417086d2982a68e3b27c996b9808cc56ba5256e40c1502d"
+            },
+            {
+              "file": "chunk-00007.npz",
+              "steps": 64,
+              "sha256": "39d7405b1a5ed81b2ca371d8de7063fc1fc7bd051c794f80b0516491863c72cf"
+            },
+            {
+              "file": "chunk-00008.npz",
+              "steps": 64,
+              "sha256": "0ae1528bb264833ca232f115780c000b15a4f22cb9f7164bb8f4134a90899072"
+            },
+            {
+              "file": "chunk-00009.npz",
+              "steps": 64,
+              "sha256": "a8052d126f34edf37df5367fcb12a266a43a59b462ac85fecda1f7c674189dd1"
+            },
+            {
+              "file": "chunk-00010.npz",
+              "steps": 64,
+              "sha256": "b96af3a8270d98422a099c56cd67e5507584990ad12f049d883856d91993b241"
+            },
+            {
+              "file": "chunk-00011.npz",
+              "steps": 64,
+              "sha256": "d14c5b290aa131a49c90f5739b566c724322b027f20a929c392aee5ee9c2876a"
+            },
+            {
+              "file": "chunk-00012.npz",
+              "steps": 64,
+              "sha256": "aec9e9e82f384807c8119f0505a57ca718a6c00128f6e3a8bb026d51b0f37f78"
+            },
+            {
+              "file": "chunk-00013.npz",
+              "steps": 64,
+              "sha256": "e041042c7845963227401f1bab8d6bf891399ff236364dc19fbb2b872197b97e"
+            },
+            {
+              "file": "chunk-00014.npz",
+              "steps": 59,
+              "sha256": "09623145e65e50c939a1acab0ad967a9bb422f1bd689a35b8d02812c266c546a"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-18270c836e10400c"
+        },
+        {
+          "episode_id": "episode-1e8cf966b08245a1",
+          "split": "train",
+          "meta_sha256": "c5b55f630adcfe64ad51784ff9e22e72cdc4e02fb0b04dcca71293c1ad1cfbda",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "f5d89e266a7dce18782bffd40e742e97134f5bef0ce2bcc4f4b6287c321c952d"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 46,
+              "sha256": "eec3d0a260d58ac06bc54411658266ed7f1b44d8432c0cd5a6cf13eeae65c63b"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-1e8cf966b08245a1"
+        },
+        {
+          "episode_id": "episode-203e35aa18ce4d03",
+          "split": "train",
+          "meta_sha256": "315ae4b8ab84a4f0564b15cc6ac25ac57c6082ee53f9994518f3d743980e29b7",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "edc9c659b2105ffaad3f3c9172dea1bbec873050b0eb40814833b16d1340a620"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "b7b4774353d3cda75d66342efa5b0806ea293466d535cbb650b107f358c343a2"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "ea1badd23734f128b7ffbcac44ddd7a3fb8083f6129fe23bc0cbdacccb71cf29"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "4481f7b079172be2ea90fe1febffc3f5f6667ea0fd90ae22695e235ddefaa2b8"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 34,
+              "sha256": "49b489a3b021b385498bc9eb4a4e46bd69b557f8217b5bdb94e82475ba131320"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-203e35aa18ce4d03"
+        },
+        {
+          "episode_id": "episode-223c0c8ce2474fc5",
+          "split": "train",
+          "meta_sha256": "15c7b290b3ceea6b3bb0ac368a6b7c8b48c7bbf57624faf8a14afc3a11216966",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "73f34dff0792e06b2e298346a3b89dc39b1f9a4f839447b54719a602978499c4"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "321a2362dab46e02c992b35c0c494eb0831b82eaf192a078646c71163a4849c7"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 17,
+              "sha256": "dc6ba401d89822fb4f286af9c54522b2416a2db14dfac31904cce7596536a182"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-223c0c8ce2474fc5"
+        },
+        {
+          "episode_id": "episode-22c594bde64746e9",
+          "split": "train",
+          "meta_sha256": "a11945372d5198c3413e6cf57e2674f6c0147f3d849bf2118f398e12fb9d4778",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "e05f767b3a290953f4d646d3ff8d9ef07cf9b1905a7629ff48ace7e64f7efc0b"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "8ec5035cc76dee68ffeca1a3169cefe53c21e8d20c5b64c8535e441ecf52b8bf"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "27294b299121af22ef59e909dd2ec274d6fbfc41874206fde109eaa0766265f7"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "a25bc1dde93b8b3fed8e78a5cbe60d4b4377281f78be84ac472d2f070149fc95"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 64,
+              "sha256": "5c9f8a16a4c1bf8bea6404844ca6653f5263450599c06fd84b160e56b7b8b9b9"
+            },
+            {
+              "file": "chunk-00005.npz",
+              "steps": 19,
+              "sha256": "8ed613e293bb6ac4696da5a2d8569482ab08b7f56b643fd9672c86fec8679e9b"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-22c594bde64746e9"
+        },
+        {
+          "episode_id": "episode-25302acde0624ca5",
+          "split": "train",
+          "meta_sha256": "6ea7b4cb7845c6e25d09c2e7355c027efffede9ab984269720b16d862b678d9c",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "761352acb94f3dacaa9c85dda5bc210e49e6004a85e42b94966b1f8e0628f9a9"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 56,
+              "sha256": "649e62d582f5d4e556cbe29f5d470abedbd918513fe5e8b63488dc343a03794f"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-25302acde0624ca5"
+        },
+        {
+          "episode_id": "episode-25b748fbfbc84956",
+          "split": "train",
+          "meta_sha256": "2d91a184f0c3f4864152ab2697fda20768cf44ae7a8bf012798e3252c25ed727",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "ed0dbbce3413827e87e186364d2d15b2eaf8c612c2110bec8f897b0d2043bf6c"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 3,
+              "sha256": "866a3a14f5397e63764ed6c8bc3269f7dd7d80d7a57a271dbdb900381c2e94aa"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-25b748fbfbc84956"
+        },
+        {
+          "episode_id": "episode-25d59106d764415e",
+          "split": "train",
+          "meta_sha256": "2595e8b4a6747e96bc3f14b76ba4c74add1c49eacf70d8240a9fdafd667e18a5",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "474e249617bfee39afe21a3bc6a1a604ffc0e09d233e611dd007ea19ca498a59"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 9,
+              "sha256": "1752ab3bb7bb81274ad5d15d1c4fb7b718302927d6fa047bc9a1ce80f7c007ca"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-25d59106d764415e"
+        },
+        {
+          "episode_id": "episode-293f1c10f52541a2",
+          "split": "train",
+          "meta_sha256": "bb314b085fd346d3c33bf49d33c14e9a3973881f0839117778613547e9423537",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "fc36c3265594acc305254edb28b64526dc0ed2d26da97dd75cee7f002c537720"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "98d9444946c2559f21b4e422b38a6aeae1c9e6dc84374e25b7081b15fbceae39"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 1,
+              "sha256": "227311a4e41b31aa6767797ca0a6975b6a349d90d84bda0adba99b25778ee8f2"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-293f1c10f52541a2"
+        },
+        {
+          "episode_id": "episode-29fa40e66cd44b45",
+          "split": "train",
+          "meta_sha256": "db7ef7e4665f5789249362b60250b334759dce0c4a36d6d60ca9af37cec28119",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "6f968858b82706b42da2b77871a8688ad41db5349f05c9f96771d766fd4ea049"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 4,
+              "sha256": "e64d5e529c991ce864cd0e1db4f30adc396a7d2c275942a99b0a921b9ec96294"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-29fa40e66cd44b45"
+        },
+        {
+          "episode_id": "episode-2ce613db344e4b13",
+          "split": "train",
+          "meta_sha256": "1afd29527a72e8c7bb83bd02f033c27bb92b33b0bd6355d41a5e909dc63d05ed",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "09aff1f8d4d8bd0d0828f3a2a88de28c7b3e0d139b859f53c91d19c98b1078e4"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 14,
+              "sha256": "2d0fa8c65bd9ce80f5195c2cc4b7d010225ac8918ee5bb6b2fce415d8a7fab6d"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-2ce613db344e4b13"
+        },
+        {
+          "episode_id": "episode-35b45deca45b4ea8",
+          "split": "train",
+          "meta_sha256": "c4de332e6900f3c8153eb389ea85848deb23f0b24929c2ba1ff015e34aedcb11",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 60,
+              "sha256": "e725d013b38ec7b24c52ff7cdade787242a71a5c75ed6242778bc8d8c74823b2"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-35b45deca45b4ea8"
+        },
+        {
+          "episode_id": "episode-35fea048d0f34888",
+          "split": "train",
+          "meta_sha256": "3b4f52a614d876baa138973c36abaeb49dfbe95840dd6400859f790e889e64a3",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "58e0d99b828c129bc782141ecb1f6f0e0d1273678306ecd59eb6229ee9204c7f"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 52,
+              "sha256": "c7fc431bd698c58a50c4fcd5c0c428196be92dd8408ef7313de17f5fc406f8d6"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-35fea048d0f34888"
+        },
+        {
+          "episode_id": "episode-36cbc9f2b2794317",
+          "split": "train",
+          "meta_sha256": "49220a00343f1a60dadfc976738c4d0ce9e469f92454d4391b7e7c3d3fa2a41d",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "00d1f225b5e5cbe034953896d77f4429c788748916d51a74be164122b844ff7b"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "ac12270c7fe6a77fd2a1775de578701261cf163683c7f5814d52a977f4d2a82a"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "f9f9c87a083e7fea15ffb1405decdb3060f7b41bb4ed3e73a80fa11077363680"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "0e0064418523056f8a818e855c655c813763b9497de542938eb88a78614b4785"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 64,
+              "sha256": "6e0d5bb1f681ad6e02d3b9535091020d24204c39f0fb8498405f37ef1a796eb3"
+            },
+            {
+              "file": "chunk-00005.npz",
+              "steps": 63,
+              "sha256": "2c5d53c97b40c78976938b60d52541a6c3361819ccd6dcc68b40c1a3502cdcbc"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-36cbc9f2b2794317"
+        },
+        {
+          "episode_id": "episode-40d1f6bb8d3443e3",
+          "split": "train",
+          "meta_sha256": "fa368a490d5815253678159291175a3b1c518e8e2fd4b24d63c3940c4313d8fa",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 54,
+              "sha256": "f963e752098c004928a3bb0e2f78c6905a5f4867e180781e4872112aa471de0f"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-40d1f6bb8d3443e3"
+        },
+        {
+          "episode_id": "episode-40d3ccae331949a2",
+          "split": "train",
+          "meta_sha256": "fc40d406b59ebc5ade5b5def3c70fdea8cb5de4364fa9298c1f4be19fb9df30a",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "4af2a7fab54321694b687631a3ccc5c2b2b35ca44bfcf63d295c05bdd54773a7"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 6,
+              "sha256": "d67c57eaf936ea47bd4c76921e60a5a6318da3949077f374c6d98052b0b02920"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-40d3ccae331949a2"
+        },
+        {
+          "episode_id": "episode-410ad10325724ed6",
+          "split": "train",
+          "meta_sha256": "91ea870498f0517322dfe93e5e26873d1b8fc8731805e36e4dbf5efb87cb243b",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "c41ac409af8534b982f84045268656ce326159bb648981980bf5fd4c26ba5120"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 16,
+              "sha256": "646cdc25f424ab815ab8e98014274cf2906b3e447d9fea5c77618ed10f9da32d"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-410ad10325724ed6"
+        },
+        {
+          "episode_id": "episode-428c5cee07274fe4",
+          "split": "train",
+          "meta_sha256": "280903dbda9b256df7652a1a9f76ceed966b171d4d309bc80224ecedf020cb80",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "26ac91679f3de76e6b156852324f4164347ff98fe220dc65340beb6e37695814"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "915d9351e0bfdd5630ed5ea629580e224768c870347d8336be4d7088f20508ec"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 7,
+              "sha256": "3fe30c57b103f9331a1caa6793fd73d8b2f0c3b404adb500265b0736b0ceca43"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-428c5cee07274fe4"
+        },
+        {
+          "episode_id": "episode-43df1df6734d4105",
+          "split": "train",
+          "meta_sha256": "30731e0d044d265bbdaf297f1958e593dd1ebd73e49e97e08bcbbaefeb6297dc",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "a4fa73d6e9df702d4c1e35327f20585783da0d3e36a20ef587c956e39f81cc57"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 40,
+              "sha256": "6f80b085c56fcde3cc38b577a23713f221722447e4a1d1165870aa0569a576f7"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-43df1df6734d4105"
+        },
+        {
+          "episode_id": "episode-472807ce47214549",
+          "split": "train",
+          "meta_sha256": "39674f55c01b488166805800a47dcd23369faa21757cd7a10cfc681b90122beb",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "5b9185acc7af4f290e011e9e1e8682e84298fd0e7f4a0a312fac2cf96a677c37"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "5ab6acccdfd830bcd2e9e48e509a3f8a2b8b5b835523e5d81ecfcc751d707ca1"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 35,
+              "sha256": "c5864544098bda6e81c7790094916a9d7f4a90ecb1d64d6c02b759d19594815b"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-472807ce47214549"
+        },
+        {
+          "episode_id": "episode-49cb918837e14e4d",
+          "split": "train",
+          "meta_sha256": "4751051b98ae849c829d36e822894655d3bfadd2d381898e315f85b927d5a58e",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 63,
+              "sha256": "75b562c43082dc86ce1a89cb120a7a831301a04b044fa724619fd2dcf1a5e9ed"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-49cb918837e14e4d"
+        },
+        {
+          "episode_id": "episode-4a69b23c63fd4e3e",
+          "split": "train",
+          "meta_sha256": "bb38fdada67f8af3973813746e5b6516482b1f1a797ea31b8b44be394206a93f",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "c0e7ded044ec60dece1bbf3ec88f479fcf987abd75774b60b2adb90413b62982"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 16,
+              "sha256": "feb694690f16f86302ed7d468e350b301120b368ecd091dc3093ebd9255b5329"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-4a69b23c63fd4e3e"
+        },
+        {
+          "episode_id": "episode-4acb20def3df4d0b",
+          "split": "train",
+          "meta_sha256": "35d744ca482659e0b93fadb32146ed80757e497bfb0278b2a7dba8d52490bfa2",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "df23f19398b4abd47f4cade9d7c8344170a843ae0c356621d6a5f3b687f5ec36"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 29,
+              "sha256": "5ff81431f51c6dca3878d957cd3c3b3ee3bf5bbd09d0444e1d2eb57b19844076"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-4acb20def3df4d0b"
+        },
+        {
+          "episode_id": "episode-4cba8fb43d7d4609",
+          "split": "train",
+          "meta_sha256": "6a9231547ce0fb1976f55be7a1573be4885dd5e92214a113b0e9c5955deaa68b",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "93b78f516b697bcc70a02ca1925a369e721a0446582c6e17417e46dbd061787e"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "94c01d4da00d101e5dea6776588b83d87ba6dd43bf3f5878be5e93973004df95"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "b910a4041cbb0fffab1be7aeb747aca9c7a5e94fe4eaa54185514779d4e29119"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "fd6928ff6f964213293841e35fdc8b69196ae40afa1183bc24a54da31b2eb75f"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 48,
+              "sha256": "4c3e60b5fd4f25c5c41581077ea218050daeaac524a6d36f1e34aa11704ac62e"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-4cba8fb43d7d4609"
+        },
+        {
+          "episode_id": "episode-4e79e801e4404925",
+          "split": "train",
+          "meta_sha256": "3f406185f5baca3e0f9475cbfc84af6b92a54fa6d3d2f8720906ea826b1ff453",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "25fc7c1e9e5f4040913871ff154398e1eadbec107efe0c657c9df22c186b81d7"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 42,
+              "sha256": "33e2f665049fd72b559cfc96452e3533cce339bb50746d516be2f4025fbf861d"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-4e79e801e4404925"
+        },
+        {
+          "episode_id": "episode-5241deb2fff344c6",
+          "split": "train",
+          "meta_sha256": "c2a35516fa7e355f7fc6ac98d960e05882e5074c7004d9b24e17896109fad69b",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "b7dcc749a58c6cb01ca11c1f2de1ae2f1726cb86d7b13364058dd9923fe9df43"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 45,
+              "sha256": "d6a6e6f3e120dcee823acaf25382b45a4be9a7957dc54f5d8b1bf0b0d11fac88"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-5241deb2fff344c6"
+        },
+        {
+          "episode_id": "episode-541bfb6466a64397",
+          "split": "train",
+          "meta_sha256": "d45cd9cbac4d7a1004a489856656c52818cff8b4e3cedec89812bb13d5917cbc",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "95ea790ce6dcbacd89dce9bb5c519ee4893efbd51dc8e9a54d5dce5dfd0e036d"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "e45545167755a4ba653d764a7147e26ac7bcfacdcc5c29c1f313dd7be3682395"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "5f378d7b09812bee1ae4c4684ce08a67d6c0c56703277582550886ae830571ee"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "72f4c301d1de602ae03b4ac6e6b523f0854e2af089f47608b365609c8e1ebb0c"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 64,
+              "sha256": "8d4b1982859aefb489353b9c9620c5239f87db4069154c094197d46a3fe6c553"
+            },
+            {
+              "file": "chunk-00005.npz",
+              "steps": 64,
+              "sha256": "7b13ac456b2e688fffcf9e48bc54a7c5e1411d0f54f9fa8fa0686805db49a54a"
+            },
+            {
+              "file": "chunk-00006.npz",
+              "steps": 50,
+              "sha256": "6631c483135eed8c6f15c667cb7f2c467b97b0ec41a62e62833446215a71c672"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-541bfb6466a64397"
+        },
+        {
+          "episode_id": "episode-542444083f8a49fb",
+          "split": "train",
+          "meta_sha256": "85c474a247a2bb4d081f43baa8224eae8a5b8257ccb19e2adfe9538b6efd658b",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "a1d30c172346fd10c2595b6b7cd74257b832de94f2b179aef0f8efcb82364808"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "56fff8a717383e6e9a99bfdb8e020f6dcd7a452dfae82136e9a5de96322be57b"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 8,
+              "sha256": "b32ebbfaae6cb1a1828c796682fcc7fbc81b83d3372d05bbfbb483052da65535"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-542444083f8a49fb"
+        },
+        {
+          "episode_id": "episode-572ada9eb73a45e2",
+          "split": "train",
+          "meta_sha256": "f8dd8981bd9d234298349d1238f415b6a2355397434e0afb14f301de1e95f5b5",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "90a8b34bd1b259c4380cba88e0160dcbfe3a6378dea477ce29aea241ef725de0"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "d3f5f3b9e25710142fe145567502dc72b09ba78de9e377b44826e0556893782b"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 11,
+              "sha256": "1622293ebd4aebd9cbf23d43c8b9544d2758fd85e5d5fab30fba6ba8c9b790aa"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-572ada9eb73a45e2"
+        },
+        {
+          "episode_id": "episode-5c63917dba094ea1",
+          "split": "train",
+          "meta_sha256": "5f07bf64182697908ec1269b191af4564f3f25b57fb9722a40cb5312f3402f9e",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "7146aba91b564daebb2c6193a29b1665f34a10cdf431defb576ee9637900e947"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 19,
+              "sha256": "3b969ea94d779ca62c4b8251d1996e1907db3b4b060620dfe145281ff4fd54ac"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-5c63917dba094ea1"
+        },
+        {
+          "episode_id": "episode-612d670ce1d741fd",
+          "split": "train",
+          "meta_sha256": "2ebcccec6a9ade00c6a0b5ed992db846ceebd0d616e4aca84416a8ae5e15575c",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "dfc5884026d68b2d257b6afb4b5806600c460b51be3b5e38c496527a3f935841"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "23a08b6fb20a80460fef7d710f30092dac27a061581b366a0236c02d028d0422"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "f90596f2ee69e062e074a9fef396fdc365177768155985dc6a1b5992e31cd542"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "f390402de0353013ddaddccd8643a7714076c74fe6026a95ec708e27473ac256"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 64,
+              "sha256": "0eabbaa3aa5bff2b45566e3efb14cfd603f53ca70a1cc60aa51329fab6cc0676"
+            },
+            {
+              "file": "chunk-00005.npz",
+              "steps": 64,
+              "sha256": "262e105a5f8b5573327d0ee4538b4afadb0c5e576e75fcb3c110b6bf6d3b4d43"
+            },
+            {
+              "file": "chunk-00006.npz",
+              "steps": 43,
+              "sha256": "9548366599255b7ae8525d7fcab833b156596fba713ff3928e308af4d81d212a"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-612d670ce1d741fd"
+        },
+        {
+          "episode_id": "episode-655ab459af7344d7",
+          "split": "train",
+          "meta_sha256": "cd31c1d845a8f1f0a8a9d4e8767adee73b163b996c67d6b227b45190608b7e3c",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "fbbb8293624d9b317a5ce92b4f9062c3a6055de77aba99d849a81903a44beea4"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 29,
+              "sha256": "cebef62806823cae66186ba6ca756b91034643b71f32f3c596fa5796bd824efd"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-655ab459af7344d7"
+        },
+        {
+          "episode_id": "episode-6a41f7d29d7b424d",
+          "split": "train",
+          "meta_sha256": "51a272854ebe348d7e7217d9c8fee1c49f9634f26044bb42c21e53cef1368655",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 62,
+              "sha256": "302c7dedec7265a55af72c2772085479681048f616d464903744e4bbe2bc5aeb"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-6a41f7d29d7b424d"
+        },
+        {
+          "episode_id": "episode-6d35f14185174458",
+          "split": "train",
+          "meta_sha256": "84902e0fa806d3f576c8ca7a193c5390706e6c7af0ddd4877dfb0e9c8749a738",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "2b653c9e24ae6fb6f17c7c92d429f7d4e3ffae6282792665098c67f4cacc79ce"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 4,
+              "sha256": "64674a16cc23b5a5e3d913769629520ed255434647d24f82084f81c0afb52181"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-6d35f14185174458"
+        },
+        {
+          "episode_id": "episode-6ed6ac925a1b4fb1",
+          "split": "train",
+          "meta_sha256": "0d2d6d9e74e767af1bc3b8d686c376e85c2f637bbd3d76aeeaac51323f7dde67",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "2c927c0383f2e81edd68cdfbde5fc812a95dd7c5d60ad3023219c543958359f5"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 30,
+              "sha256": "01aac1e68c22a39c212e58f4d156828f51b17f077c24ac1e52d7e858e6d692f3"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-6ed6ac925a1b4fb1"
+        },
+        {
+          "episode_id": "episode-73acdbdbc3a04490",
+          "split": "train",
+          "meta_sha256": "dab61b2a0cbebd679b7fe2371e5b41557c45b8de94da580dcf26c5686a32e586",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "c20d100223e106a2f838507e3377771f04110acab03ceef0ea07934783b438e8"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 46,
+              "sha256": "ba41d00be28bd0cce0175ac6893b0604a1642cb10f5e917ca42d5e0e3808f6bb"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-73acdbdbc3a04490"
+        },
+        {
+          "episode_id": "episode-74004e6c1aa346ff",
+          "split": "train",
+          "meta_sha256": "71e2476a0fa68158f79c811a3197e965401a33f0cda1ed7b89fc5469fb26dcd4",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "24063ed92bc9b7158f9ab6c1f89cd392e74e69eb67ccbb83afdebe1288085cb4"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 5,
+              "sha256": "a7e3c70fae8605ff12de9a577ab55405931a495453dc8a7d82370f123ef47e2f"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-74004e6c1aa346ff"
+        },
+        {
+          "episode_id": "episode-7519aab802584e7e",
+          "split": "train",
+          "meta_sha256": "e17ce333ec8fb259fb8f063ea1527401590b39de549f0d38b92636a60b3eda27",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "68c2f00c2b89e1aef4513e7d67d0a05d07df3865641f6f6cb9d4cafb44f2bb3b"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "8ebc19baf3e86fb2a5500ebde8e83f270bf808731464a207429d55115629b2e2"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 14,
+              "sha256": "50ca250b294fe829278d86f500670bb6504f527fd9640e14ffe0b6b5ad79f72b"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-7519aab802584e7e"
+        },
+        {
+          "episode_id": "episode-759e2f6f4c454d71",
+          "split": "train",
+          "meta_sha256": "073d601b52740d32e96feca3b83eed323852db1ec4f9a1f23b21b38dba044177",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "10d84a8f814a7b0cf1dacfe4fe2cb7025b55205b60db85284bc65ab62e29e093"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 22,
+              "sha256": "f212d7cf83250e55a547a0ceca725723db3b88d300c37a1f7dbc5eaf504f514b"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-759e2f6f4c454d71"
+        },
+        {
+          "episode_id": "episode-7a2594edf8684791",
+          "split": "train",
+          "meta_sha256": "a2eb1aaf9db280b552dff7d8ffaf086b42431ea16755319188cf38eafaf44765",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "ff91435c2c97a43398d01379802ab28ce28978400b6cb6497bbc1400ee3d5b97"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 9,
+              "sha256": "3f1717b547d6140db8f1c08a7cabced9db9946d9e4ef6a8f87f33130f9af330e"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-7a2594edf8684791"
+        },
+        {
+          "episode_id": "episode-7aa842995c7e4d8c",
+          "split": "train",
+          "meta_sha256": "069e72d29dc914f6d5bce3d431f872c4fe6a2ce3601656d2e1a8ecab9fcc1359",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "dd59e78a9b0a6f2b8fca7f032b89bc9079a660de67599889cb75325fa07b3986"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "faaa3767749a9c87f32af1d776f9178428053cb475e6df70c2add4759236aabc"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 8,
+              "sha256": "e8ed3782573d70f8a3497d76bbf920fb666e2239afbd3478031bd93f2e91f28b"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-7aa842995c7e4d8c"
+        },
+        {
+          "episode_id": "episode-7ab9932e336d4367",
+          "split": "train",
+          "meta_sha256": "ccabc41a2d88ade40b8fb37c9060d6598cff3722e681092b621e1e071eb7bc80",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "e0e08a6cfae3267ead08f69b16df34166a9f06716168229c61f75c4107d9076c"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "a3f2a94224bef6ef0f4e0569a8baf994dd49bc60b5b1b6b83d8d07d75cd03a2c"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 52,
+              "sha256": "828741b03e06dc16f18b15e32530224a0c38d41ef33c95da20e17002ca5f99f6"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-7ab9932e336d4367"
+        },
+        {
+          "episode_id": "episode-7d37f05e6317473b",
+          "split": "train",
+          "meta_sha256": "eb5fc9583b13a0046616d99ac526b62c33a30abbd856198c4a7a1b108b68e456",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "b255dfe30b6b4146425a5e31287d4fabdda9cc7a7ce6304f4b1100a3111c42fa"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 25,
+              "sha256": "1ca521d3a04ecaf41a59658bebf3a080bd6d96ea4953410853bdc30d65c41804"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-7d37f05e6317473b"
+        },
+        {
+          "episode_id": "episode-7d548fa3fec442af",
+          "split": "train",
+          "meta_sha256": "58af09ca39e45678028932ed94ce3ab81b8aed0e6f783d71d3386aaa8765f138",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 47,
+              "sha256": "ff638afa761f4455bd76d6279b6839a14c45cb1fbfd1f700ac37530797bebe3b"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-7d548fa3fec442af"
+        },
+        {
+          "episode_id": "episode-7e991d2597b64161",
+          "split": "train",
+          "meta_sha256": "aae3cfce012d26f4b6790c84579abd0001ed97a1a4afd97a883897a425d98984",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "6d6e7e3088a7606a30064718ebe9fe5fc615bc1035e457b6c3f788f1abac47a6"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "8e167df6882eb768f5ec71f8bf70055459457adbf60f2e68a3b4f39a6e8470b3"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 2,
+              "sha256": "b8645b6124384d2df02cb640447d7ee790fdc3450ca408c305bf2dfd5ef8a489"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-7e991d2597b64161"
+        },
+        {
+          "episode_id": "episode-802cd0d2e7074b0c",
+          "split": "train",
+          "meta_sha256": "d0493faf91fc760b8a58baec92f91ad4ed3f6f3542fd9a444a27ff54f062348f",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 57,
+              "sha256": "9bafdecdc64a1383880bfc87effaa91bbdb6b1767011a1dbea8c4765104e4f92"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-802cd0d2e7074b0c"
+        },
+        {
+          "episode_id": "episode-8149440a039f4e43",
+          "split": "train",
+          "meta_sha256": "66692f5f9f2315821b906cf73bf639e2d3460f27812f795529e713739edf4ffb",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "8c685f268670914559ff23fb862b7dff06853ae127fd63b7d6b6ee19dbd19f8f"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 42,
+              "sha256": "6f0f2bf386d930642a73ea3a81f52234c4b51fdf0a1c5597ed8a3ef4e9a80aba"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-8149440a039f4e43"
+        },
+        {
+          "episode_id": "episode-8466cade31b04fd2",
+          "split": "train",
+          "meta_sha256": "1157ed719038ed3c0e4ca6e1b4718894e72368975aef57d7e69786d2e75720a1",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "5b94528b6b76b8097a0d5e2831f003678c470393c9ea37662a9186eb5d96618c"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 63,
+              "sha256": "a4590e70e9ccf14f8c3ec197b9d107c61e109b1bcc7ced2ed9479ad479e8c970"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-8466cade31b04fd2"
+        },
+        {
+          "episode_id": "episode-84dfc325c1f14fd2",
+          "split": "train",
+          "meta_sha256": "7a4914706c91f6c7fbd225b8f315bda58e5472ceab891675c19696206f9c5611",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "ac1079a35a492d4cd88dcec131ded528992dd86c1c5f84dd29d5c7abcd02066e"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "87fa997b20aab2d2fe43f0e85c64f146bbaccf4486ee8aafa40c364e01d9599d"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 23,
+              "sha256": "c908041469c7996a11cb9a96538ad86ece36590ea7ec82507b9b40fc004919c6"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-84dfc325c1f14fd2"
+        },
+        {
+          "episode_id": "episode-86226b1fdafa4163",
+          "split": "train",
+          "meta_sha256": "bb76b1b1358c54466b7b9bad08e45f678c4373e74897650868f9bbbb14feda8f",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "19a3861d0d6d879f26371ba2e83a460eb6af285a75984f4522942f964110e8a1"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 21,
+              "sha256": "63d3fdd4440ae85ac71dc787837381c37d82862072dd543f9e7037657bdbad88"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-86226b1fdafa4163"
+        },
+        {
+          "episode_id": "episode-86729e0edc964b31",
+          "split": "train",
+          "meta_sha256": "d1e1c576a1bd4950335f76d28d05b01699177f5889db9a4aeaef3e126e37c0bc",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "dde86a5e72aacf2bbc8b1f7584194963e5df2574f1a4597f5d6da0614d86c0d4"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 10,
+              "sha256": "8fdf89c11e774111ce1ef80b331f257ef34e0cc072446d9ff38c7a1ebbdbaa94"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-86729e0edc964b31"
+        },
+        {
+          "episode_id": "episode-8a239f55698843d4",
+          "split": "train",
+          "meta_sha256": "b1fdc75855b32fea64b3ca664fc0ad2d263d9e0f5fd481ada000341c985e0ca5",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "3edf22346ddee238de7fbab48aedeabf3ee65ea20eab2fc5f675ef7b247b83ff"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 14,
+              "sha256": "5e656bcf6fd347b2bf7995fa4bae8af87fe5f3cb59098869ecb9479b4dac0c1d"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-8a239f55698843d4"
+        },
+        {
+          "episode_id": "episode-8bbae2f245734649",
+          "split": "train",
+          "meta_sha256": "81cdfd55ca5a2b769c2daf7403dc748116e18f30022c17456146c27bfdd4ee06",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "4ceed934465c3aae9f72ff3b9a41ce2ff94813d5b65e62bb98cd73e28231d38f"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "71c6ae598e1d26371c7075ec65df4be8152a83568b2d13c414c1d2e432a48c42"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "ca90f0b1a5f6fd328a343656e7de176010f7ca544de6d8903778f180663545da"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "508e69c700681157c08c5b3658942ca37e7b6a67c783b49d8a8ac90b06d5cbc4"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 64,
+              "sha256": "a7e0c3312335a108451cbda81039a1b8321998850200ae9413161e2a3ec37486"
+            },
+            {
+              "file": "chunk-00005.npz",
+              "steps": 64,
+              "sha256": "59d8a717c477c4bdf14dbf12a442ae3803f5f46cdd1969cc4561363662e17793"
+            },
+            {
+              "file": "chunk-00006.npz",
+              "steps": 64,
+              "sha256": "04a0fbb1c381c97886cac83d5019175e093ca942b058a2dcbb8cc2b21120971e"
+            },
+            {
+              "file": "chunk-00007.npz",
+              "steps": 6,
+              "sha256": "5f812f23679b3d9194d40527e88a2fbc3f49bd6f5a60952f52c4fa10d4d359de"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-8bbae2f245734649"
+        },
+        {
+          "episode_id": "episode-8f3413971aa64f52",
+          "split": "train",
+          "meta_sha256": "fa9a79125a26f7ef7c4d1cb0a8a8187a21f1154f612ea3f7f17de87fbff2cf6d",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 45,
+              "sha256": "134f1403f86906238e5ea42fd642484cba47b70da0b2cd1d0f80445f4ada8446"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-8f3413971aa64f52"
+        },
+        {
+          "episode_id": "episode-8f7e292e1fbc40f5",
+          "split": "train",
+          "meta_sha256": "671ad468bc73aa30db9ea8978dcf325a6a4d672e216e998c551a3be7b117e39c",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "6da3aa85495e392cf5bdb2a8b96e47fbe992ad3ba7f4026d52eed012bfd7bb0a"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 57,
+              "sha256": "b8542cdc15b74d75334c4a1c5ad98f05b93831fc5e2a4d2ec4a1187b66b7b6ed"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-8f7e292e1fbc40f5"
+        },
+        {
+          "episode_id": "episode-9090a482d1df4ea8",
+          "split": "train",
+          "meta_sha256": "d9f0e715d1e591e98e34dc9d3e14d45ccb64c7bb7f208cc5b7417e36e700e63a",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "aca2309b012b234595c3aa5128bf6d5ca8a9f5ae58c86dca119e3b8085a6996b"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "cd54a2a1e5a6c80534f4aea74959f1a1dac367c6a19a553b4bab19841cd8e421"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "9770c148c160a1c9482a559892faea3030199d8bb97299841d6979bb45db0416"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "0d3e243f6f993bb6a89969fc0f973bf1699bc8cae7a71f66d41b35539324117d"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 52,
+              "sha256": "6e4dc0e605b1104e0fa71b516eff1a78498ae6945f62023dbf66bea3bad7ef1c"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-9090a482d1df4ea8"
+        },
+        {
+          "episode_id": "episode-914af618e239434d",
+          "split": "train",
+          "meta_sha256": "90fd98923f143b48f232db9ded2d45776b6d9d73075580c68b0eac13fd782a0f",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "cc3cfdb0dab911cc8cc014abdc128db3a0558db00f99d9324b828b225c5620ef"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "10540437942919bbd204815fcaa1588a237a69bc335eb6553202673428865353"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "712c30f98d917359b8a15c3e22141bb2b708960fe321ae5a335d46d83ad1ae10"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "f56af19f24840b404fb2bb5d10ea2e6271eb15a913a8781928a70faa07a44229"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 64,
+              "sha256": "59565921906318148f6eb70de8990ec9916509e3d65fa739f4d5151f73d5f4b7"
+            },
+            {
+              "file": "chunk-00005.npz",
+              "steps": 64,
+              "sha256": "66f91eddd06ebca2a56a4e01be07d67547dcb73ac1c3d2b6dad1b5f54dc64315"
+            },
+            {
+              "file": "chunk-00006.npz",
+              "steps": 64,
+              "sha256": "cdf54c918a5967765c07992c3e6f65fc08e5643e064a1a98da76db2ab4e04aad"
+            },
+            {
+              "file": "chunk-00007.npz",
+              "steps": 64,
+              "sha256": "50844e4510af5c75632d432dff7364045b6b5d752d7d69040a8b6476416937cf"
+            },
+            {
+              "file": "chunk-00008.npz",
+              "steps": 64,
+              "sha256": "3e3956d32cfc6c245a4245f048f00b5f79f7705889989baa90c04023439d52a8"
+            },
+            {
+              "file": "chunk-00009.npz",
+              "steps": 64,
+              "sha256": "22752921240eedcee9908288339aac1947a6f5175eb6bef5ccc42927b4f5d93e"
+            },
+            {
+              "file": "chunk-00010.npz",
+              "steps": 29,
+              "sha256": "31a0e7f1e730b6188e835aff997e41f8080ac72062792b891865e878ecf8e68b"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-914af618e239434d"
+        },
+        {
+          "episode_id": "episode-915b537607c549bd",
+          "split": "train",
+          "meta_sha256": "167c631b82c5edb4ee23cf9e9795081a26767e6709867ed7d8cea494b0f639c7",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 63,
+              "sha256": "4f4fd5184d4f96a89d9ec2b84363cf68bef2f832a50027ad6af52296d2d92423"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-915b537607c549bd"
+        },
+        {
+          "episode_id": "episode-969ccd07ec884d76",
+          "split": "train",
+          "meta_sha256": "bc35b1ed9802c3096d82ee319fb45879f4cdf4299cc342982d5e0a12ff14de0c",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "4a1bd0db42048c6a1a4ce0cb818740df851feaaba211c799aa847166a3984d98"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "49236166a4fbaddcdf4a7aab08837bf5cb3637cbad73c0bd661d6ae26a6452f9"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 7,
+              "sha256": "91bb569514bd69350a17364d16345eea17837804e31203f3e20007b83d785eee"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-969ccd07ec884d76"
+        },
+        {
+          "episode_id": "episode-96ab931bdd11495b",
+          "split": "train",
+          "meta_sha256": "c351ff175d2fd6cd05d91fbd16546151b397bb3f33757a05a089f37fac294d6c",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "c521dcef6070c17e3293ba1da74961191aaf23aba27a11275cd3d511d270e5e4"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "8e555dbe430e9908d4e40449fa8726d0373fe4f673db2237c7850ddc8a831ae6"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "7cadc15ee8424fd24960cedc65c64380196868ecf9d28791bcc2a8d3f571a1da"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 40,
+              "sha256": "f2146ff74f171c23bd39a908cc5e4c8cffe838119bab76f2dd3f105cdd3857ac"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-96ab931bdd11495b"
+        },
+        {
+          "episode_id": "episode-9821a7a5b68a483f",
+          "split": "train",
+          "meta_sha256": "af990066882f39bb6dd7bda68670c26f212a4f05aa6ca3e7530eb4116e62da0f",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 63,
+              "sha256": "1cc4885fb758b9373d03c10b310fb70a0bd92bb09f46fc4af2c29ec52d6e985d"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-9821a7a5b68a483f"
+        },
+        {
+          "episode_id": "episode-9898f20b7afe4225",
+          "split": "train",
+          "meta_sha256": "6be067cc3b131c6233dc47d08d9c7b32a442c87a13eda09b7f2f837c1798c57d",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "6734bffa5b761325f59c53aa13ea59cb1b2010166dda8ddc43b7bf2e11496a74"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 46,
+              "sha256": "13e1b0aec9d1814643916d0da1eb75531cc42676f97c651560d00705ef94f298"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-9898f20b7afe4225"
+        },
+        {
+          "episode_id": "episode-9ba40385a63841e8",
+          "split": "train",
+          "meta_sha256": "132946dabc73ed4db7762c5df5a18246be77ecc751b22462000b504ec688d13b",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "4a5448c36c17100020d4f191691e22b96d3f1effc025f262c54cd8ff480b255c"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 61,
+              "sha256": "1c73fa9fabe02b786954d24f6853627b9e454970a02cfe33c174237184a1a623"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-9ba40385a63841e8"
+        },
+        {
+          "episode_id": "episode-9c2b588d7b1c4d39",
+          "split": "train",
+          "meta_sha256": "a8672c62144cdffe59b28e318089cacc151fd8c2201ba2173e9b97f5997266b1",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "01f7d8eb30f0e1b8c37f43a7195351aeba0b7c5a2b813f3d16efc798a5d2a32e"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 10,
+              "sha256": "869f966757e095ca23cc4782a5de35c79f552c7269d2ba9c4347bb9e4645da5c"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-9c2b588d7b1c4d39"
+        },
+        {
+          "episode_id": "episode-9d3a63183d324ca1",
+          "split": "train",
+          "meta_sha256": "4f65460219e41cf57165a457e5a3e99115a2d45bf010d7f6d149b17bcd6bea36",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "cd8752e33bdc9fd4c85eca462407a54880749822b1c029a452c0e7b04c35cd76"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 26,
+              "sha256": "9278a4f2fbec265417b8c858495196dcf151ee7b1136e3e86caf8e95d7b37ca2"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-9d3a63183d324ca1"
+        },
+        {
+          "episode_id": "episode-a093cb4285de4909",
+          "split": "train",
+          "meta_sha256": "5b9f2c3ac2997ddb5b6043266e34e6281a8abda55ab460ef62262d04ee42836a",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "ee060d9b4105f944c65030e6e0dcaefe10f8fdb6269027e6ff8a0a47439bb3c5"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "9f3fd98b2bf7992f9b67db5e318982e88e4910b1cd479b10830d9883e9216149"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 16,
+              "sha256": "ee77fa611a622a392ba045d5b7a6f6b0496d8de9ff2e3397b2846b63342b93aa"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-a093cb4285de4909"
+        },
+        {
+          "episode_id": "episode-a0c641d3b5244bd3",
+          "split": "train",
+          "meta_sha256": "d4585674d611b04ac4d2ef1a4efa5e1f214b4eed5249279f698a3a618af42dc4",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "1d08f3187c8249c132ea16a17bb0d0c2dedef46f31e4b0520047757a0a785e9b"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 20,
+              "sha256": "635cde81748ceb37069d2ca79f73cd0a12a45f782718c7f54246381773d32472"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-a0c641d3b5244bd3"
+        },
+        {
+          "episode_id": "episode-a13ad0b2a8b446a1",
+          "split": "train",
+          "meta_sha256": "72e3862d0e9b97365a3a0993fb0dc3c6b855e2e41168c1d33ac3c488b2215999",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "9f2ae7ee3b477ec5632b3c26636dfb7cceadc5cbc4505877ff8999e2aca4cbc9"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-a13ad0b2a8b446a1"
+        },
+        {
+          "episode_id": "episode-a22f14b421aa4ece",
+          "split": "train",
+          "meta_sha256": "105d152366c0f35ac3d1ecb74643ca8854b1137316482d5bfaed0cbe599e8354",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 41,
+              "sha256": "64e12d1e90de6b58dbced4493fdcf6cf5b3cbd37fd3b55e8d28585e819e25101"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-a22f14b421aa4ece"
+        },
+        {
+          "episode_id": "episode-a6f378e4c6d94e61",
+          "split": "train",
+          "meta_sha256": "839f51bfdd87b0122e903017f028434fc9ae2427c6232389f56d50b6c076a78c",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 43,
+              "sha256": "12ee84c014fed25ba344402ffa171eae9b37a7cda762584aa8dd2ef5bbba82bf"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-a6f378e4c6d94e61"
+        },
+        {
+          "episode_id": "episode-ac0407149b9d47c1",
+          "split": "train",
+          "meta_sha256": "98dcd6e3cf3491ffb891eb0194f1b9ba202eebaea617cff24624b0095646df23",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "01c96111c56459480a53b8350daa2897fa325974e56e27ed7c1f5f07be236e45"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 60,
+              "sha256": "f61a06a87f5ca16a526f56c5e234a5af95569369a48ed44803f7578a489b671b"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-ac0407149b9d47c1"
+        },
+        {
+          "episode_id": "episode-ad049c3f71dc429a",
+          "split": "train",
+          "meta_sha256": "d6c08fc8ce35d890a76d5805069372f50f51cdc01405b8252b1ff0079670bc3a",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "90520a0613e4e422c0f954e5484a486ac4285c85921a63131afc66ee97b2fc62"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "3a436df00b5fa418d086ae1060e81cfb5b94bdce8d6d5a04a3cc11f9501d7f49"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 3,
+              "sha256": "bef4bcdaaed33b8702ce1f1b4316ae855d61613ac63d3675ff923c99474b8c1d"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-ad049c3f71dc429a"
+        },
+        {
+          "episode_id": "episode-ad15a6f8bdbe4e01",
+          "split": "train",
+          "meta_sha256": "dcaf48d4aa5e12c7a47959d08a47fc84d5263a720862bdc0883dc53c099f0d91",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "1de538d450ab09a6136deb030fb402350e85c5d0b6aa3bb932a30880bb8d7930"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 1,
+              "sha256": "a7a3e798f54b9bbc6985f38342f40055b18435ff5f14d7b3c4b1e8aa1ec12999"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-ad15a6f8bdbe4e01"
+        },
+        {
+          "episode_id": "episode-b02e92f15b394767",
+          "split": "train",
+          "meta_sha256": "75aa7cc015cfa324db276d33642a1f1d4bb583644ef613ba596dbcbf4b90c02d",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "8faca3287569829011f2be59494bb1d6cd81cf72d20d05cb8c527530376a434d"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "b307c7f2cf0419d99726c0668201fa7df4de734272a3f0669c4015e4cafca45b"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "1fd683a83f7db7832bd5f5b3d419c98d9cdd35f5051d071fe9638d7e3c1b448f"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "a2da59e84daf5a79cf0c393b0e1b31657d9e4646a7aa79f7367906d983b01188"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 16,
+              "sha256": "33d998b33e812af21a6fed4de2537171efaf2e4b0e296f1f6c25e47276da59b4"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-b02e92f15b394767"
+        },
+        {
+          "episode_id": "episode-b0733107d6d54b47",
+          "split": "train",
+          "meta_sha256": "8433c9b52c26e2f26bff0bba379936b6ef765b5d168843dd25025332e6646093",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "77b14d72c58516ba0161c490127232788a1999eb6d01df26d941045a636f953a"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-b0733107d6d54b47"
+        },
+        {
+          "episode_id": "episode-b0b12fc965fa4c19",
+          "split": "train",
+          "meta_sha256": "a8473c8f346652eadc4fe68266aa3ed6836f8b2460428898eae115f28293b07a",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "48e26e76ce13dc7fa1326deb70e608b1bf68a7ea2e7a52738f90553ef6f8cf47"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 53,
+              "sha256": "2864e5d0f59905ca6827778609bc258efc03092bd31d0373e8d6fdbdb3d1e761"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-b0b12fc965fa4c19"
+        },
+        {
+          "episode_id": "episode-b14ee2fb8e374705",
+          "split": "train",
+          "meta_sha256": "04314e6d882f88656970eb9de6fa749e733c649eca46685c08d4f4b6a590c0df",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "0492295687239725557a22f4a8fc0ba8b1d2c510c729d573a9f66965a6ef7c30"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "977123eabaeee1a841986a76f12e5dfc40deb1a6782e95e61371026d08d25b14"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 36,
+              "sha256": "e035c1b23a6feea54128141aba51c81f50523e915be61a5c2096defbfdaba086"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-b14ee2fb8e374705"
+        },
+        {
+          "episode_id": "episode-b1f9cd592b0c4fa8",
+          "split": "train",
+          "meta_sha256": "8c450dba159309df83025731878f4c90f1192a55160bf743ae641fb593124dbf",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "9db5947f47250ee1930c38e0729a25c8c7ac2d614c3676381851d158b08c1d2d"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "e17448842ac0382ca4f5a9b2fe956d45c88c7af32027b5db374ea4b02e57d4b5"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "82d63758b23b2487bd382aa8563d4e4ff844c2755a4130d7d6925bcc19191b90"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "79f8f3553fb2608d3fb7c75da0f3c535b2e2bec9ac2938971cb50a0ea6932798"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 64,
+              "sha256": "a5589971b81de22e07974ed4506b33e3285a0a6d38b2b286ea4f33a04d06487a"
+            },
+            {
+              "file": "chunk-00005.npz",
+              "steps": 64,
+              "sha256": "21a66ce5043de4f4302c6a800c0656be6a71e7ffc6f7c0e2c829670289bec1e6"
+            },
+            {
+              "file": "chunk-00006.npz",
+              "steps": 49,
+              "sha256": "ac6e72924b3dd5995fea7aefbcbfb8607ceea821eb882813655a806fe246ce43"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-b1f9cd592b0c4fa8"
+        },
+        {
+          "episode_id": "episode-b2535618fb734c10",
+          "split": "train",
+          "meta_sha256": "d31d91353ef91c2bcdc1b649bba44f0456120124132cefdc23587f048947da9e",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "3faf4bf84353e86b6b673450391a4219e7a253197fdec3b47bdc6ff2251967d7"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 7,
+              "sha256": "adbd130aa98b8cc9bd9c9004a14f56146f5607d1f0218c3e65b0d35c771e324e"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-b2535618fb734c10"
+        },
+        {
+          "episode_id": "episode-b2ee58740efa4465",
+          "split": "train",
+          "meta_sha256": "995373b19cae780972cfa5042b866c14736cf367c0f9c90fdb84e07912f08673",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 62,
+              "sha256": "acc7605e2d285fb680590cc96221071f06bf11bcbd5297fd3679be95cd09c091"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-b2ee58740efa4465"
+        },
+        {
+          "episode_id": "episode-b7032fcf6e004994",
+          "split": "train",
+          "meta_sha256": "7feb6adf3a36e46bebb1a4fa0aff1b36b20ddfa240fa5b59bef0da83b1a475d2",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "b10d4d4468c544a9fbcc29960e21ebff4f19547484f94c064999cf1341fb41a1"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 20,
+              "sha256": "5014f15e5349fdfb9148688e02af26c94397bcaf5cd05c09cb16503ee15c4bd4"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-b7032fcf6e004994"
+        },
+        {
+          "episode_id": "episode-b8d1525b555340ae",
+          "split": "train",
+          "meta_sha256": "97eba73a6a9b63c93027766f14d04d6f59432fbdf85a5144df0ca8d197ff8c70",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "eb78cca113ae61d100f816e02f86c871661370b3796723eb4671fcaa7b389303"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 53,
+              "sha256": "bebe17b413f55a41b3971f280e8169e1abd30a577dfc397cd1fb634575d32d65"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-b8d1525b555340ae"
+        },
+        {
+          "episode_id": "episode-bab3539de0994566",
+          "split": "train",
+          "meta_sha256": "db85fcfc6a6575412f7ab393db11666df8850d7016e9525f569f1e10e667bf13",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "e5cef8d6f268e10e309ff9ba47b0b0016cfef054a3b4e4eca472361d31fa7ce7"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "63874d499ae1c2c0e440a96e6161f2d8b02cd04ba530f2689d2f5f499c9a9f1c"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 8,
+              "sha256": "7826a4d5dde79b0e5e34efc5dbfcb19b2c04b88e401ef40410386b5df898abac"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-bab3539de0994566"
+        },
+        {
+          "episode_id": "episode-babb4eec8cbe46b6",
+          "split": "train",
+          "meta_sha256": "9f7aae0cf127ed0db387b8ea9ee8fd5e8781e18a228e774334b8bf21a22f93a0",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 41,
+              "sha256": "23edb73693e5785bec31b21c4bb797e22fa912401dcc4fd5695d784a59a9a5c6"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-babb4eec8cbe46b6"
+        },
+        {
+          "episode_id": "episode-bbea71a144554917",
+          "split": "train",
+          "meta_sha256": "222be422882d1ea9357a1c157703c482d22f8fceb7a8591fd694cd0203ca1ced",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "f1e921c459c536af92bf4e666b34ea36d61d03f04cf4626e18033aa15ebf6914"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 15,
+              "sha256": "39f330d1f6daee4944b0c6963041f6f1b88b2664f9a95b2b02efa9a092f0bbe2"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-bbea71a144554917"
+        },
+        {
+          "episode_id": "episode-bd9041c21bfc4848",
+          "split": "train",
+          "meta_sha256": "ac2a2ee08a954eaa72d9b38af740c462ce3256105abf465aa0999936f516bdb5",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "bd750f570449ac577a6c157c77713eea55f09aab5f64a28937877045b3a8f6dc"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "a4524e692f8303b1731cced5c49826d1951ab561075e6f21b5e751c15958b50c"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 4,
+              "sha256": "f502268944d64737289bf03c9e2fcad32fb9599e8e6d3d253fa0f22982b58748"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-bd9041c21bfc4848"
+        },
+        {
+          "episode_id": "episode-c158c10c5193430c",
+          "split": "train",
+          "meta_sha256": "ba164dfa60b38867e36eccd8d24cd072058caa2eac0d4f7c2775443998c2442c",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "31eb564ef5cf3acd9d35ae8fd6d7a897c9861f3f9c06893f70f9b64cc81f33b0"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 25,
+              "sha256": "45cf35480aa101db89ee4ab4f4af2acea1ad9495de0fa1a88c43e9955e03b339"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-c158c10c5193430c"
+        },
+        {
+          "episode_id": "episode-c21d338f62df477e",
+          "split": "train",
+          "meta_sha256": "f13f793039707689880bd4cb45ac34d551cc77c34be6db0052b7dbfb563191fd",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "bc406150e3a73ce52875aaa4d6dd58b0ccbaa629ed29f51792f97d5466bdf26f"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 48,
+              "sha256": "400cf43330a9e15c4f24a8d1042f6ca0489385d9897bc8ef1ce588f7fe55e44d"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-c21d338f62df477e"
+        },
+        {
+          "episode_id": "episode-c39866aab23b4a10",
+          "split": "train",
+          "meta_sha256": "a2a3c41d04e638cc0cfb7ab8449034f1305ddfb829bb2ccab5f197f773dafd7d",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "07f3128cd3271d7fd6bd7dc1bae1cd0d80ba27fca30637a9f8b75778b20fb649"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 13,
+              "sha256": "631b195531e28af91fa3bfcdb6cd4db9876ab5c29f75eece2f33bc78edfb52ea"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-c39866aab23b4a10"
+        },
+        {
+          "episode_id": "episode-c67d7044db9a4bfc",
+          "split": "train",
+          "meta_sha256": "08fc29f5dfe7b5b30b1a8a80915cdb082cc7fe42760331b90920a9a0eca2db17",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "2f4947e389fece5866ada2db64c8171f4d64587a6b26da972d8b2dfa476e9efd"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 14,
+              "sha256": "467c690e47997cb13abefd69ec8d4765e4247647d797760ce6bf6eacad2f5ef3"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-c67d7044db9a4bfc"
+        },
+        {
+          "episode_id": "episode-c724ac7870cb44f5",
+          "split": "train",
+          "meta_sha256": "b5ac888253ca9b8e513544b5cb5ba543233541065ff94c89dad674f3e2e61b41",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "6991a1c745a4d34666c1e8ac579e90579cd5f688e0b273f0aaf75a6fc3d418de"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 6,
+              "sha256": "3714cdf2d4ee8cb10edce5e48df2b625ef0b7a29af289686b10542da44196566"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-c724ac7870cb44f5"
+        },
+        {
+          "episode_id": "episode-c830a3e4036f43c7",
+          "split": "train",
+          "meta_sha256": "d0c2c86eb9c769abc59c53b965d6c772bd0c5fa3418763f200d62e20f4510246",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "97634e011c52596f9ee74c6c6311658a25cc5b60e8dd85560ed85381245f79a1"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 17,
+              "sha256": "335854515975b4e8a5aba1553cde83461e32e2b54ca1ffc2f7e8deb7d1076d32"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-c830a3e4036f43c7"
+        },
+        {
+          "episode_id": "episode-c88f4eec93f84eaa",
+          "split": "train",
+          "meta_sha256": "5c8b3a25db0345687e78a8c2e124011b8338c3d211216bd54787078a4a3e422c",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "50345988f8271fc029f7965a7315ecfadf55a31d7654251996eb7f14317706d4"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 30,
+              "sha256": "58dace45cf442be50472f79734de7f302a57df42eb29675885bae523a28c9228"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-c88f4eec93f84eaa"
+        },
+        {
+          "episode_id": "episode-cc30cc9e1fd343ab",
+          "split": "train",
+          "meta_sha256": "7f0aebcd33c0f33aaeca7655a097decb6a29616f99bf66e9138972f8e42a8a39",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "7cf2401f944f0c3faeb992669d6cdc3ac2cd51599759b4af590a14340a72380c"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 17,
+              "sha256": "acb1ea2c4daa341e6ef522e7a2431d92c346a3660b6a67038006b84bf7a88259"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-cc30cc9e1fd343ab"
+        },
+        {
+          "episode_id": "episode-d2b09e5193704976",
+          "split": "train",
+          "meta_sha256": "fc0c461bf56ada93e325eeb26844fe650690d2d956acae770f741ebf00e27a50",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "d4f8f9d6f68fc5005ae3f485541ff01aecb28e403d07719b9ee34c1016eb12a9"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 54,
+              "sha256": "50a4130120b563bbaceff042934ea0b509638e55c8911da3acf46de1d8239d88"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-d2b09e5193704976"
+        },
+        {
+          "episode_id": "episode-d34de410ae5c4521",
+          "split": "train",
+          "meta_sha256": "e3edee9f3d7b7ddb5812ba9627b86de4d7c4f436a8d15bdf4d7e90a8508ca5ea",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "6f44b56cc413df1df5d8f5d9ac5bf1cae3e1bfddc5047a46ee5ba4aaec2ecca9"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 42,
+              "sha256": "fb004d739dee2838ce5ab5403c393a0af33a1e1655e873693fe4d80dfcbfb604"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-d34de410ae5c4521"
+        },
+        {
+          "episode_id": "episode-d6fa8d9067974a92",
+          "split": "train",
+          "meta_sha256": "267f34687410c36be759d3c65ecf5cbe5c3631feac072e4124caa1bc29a5ea0d",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "9be107e457d7b9f3c6d894f5247a1160a39e407ecc35d0fed4ab869c308049b0"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 54,
+              "sha256": "aa9fd0f76304d64a3e6834a223d690d6804c23634ba38deae572a12fddad86f5"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-d6fa8d9067974a92"
+        },
+        {
+          "episode_id": "episode-d7ebffca4c6f46f8",
+          "split": "train",
+          "meta_sha256": "9a8b1039402aa99ed09d68566b12d38b2e77397173729186587b53abf630a159",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "4cf21c452b4571756a6f409dc71237cde247e3cdf5a71129476d283e84285f07"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "1cd9fedb4f898f37cf7721b10a8ecb533839dc59248dcabb07c15f74bab33f11"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "e2cc2b8445ced4d8b81a2555833c112965a1898e0abe18052f299a58042ed9af"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "03b4841e654e53a4da9aa349cf4e919069a769d010e366b9435e55bb9a683d2d"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 64,
+              "sha256": "f0db9c1616f9aadf95b246e3ef22400f77e8a0c35d37191a07d5e66cd8f518df"
+            },
+            {
+              "file": "chunk-00005.npz",
+              "steps": 64,
+              "sha256": "12f86d50536a3749ec21a405e472aaea9182cd7d4ce7b918675b9da58d22f2e2"
+            },
+            {
+              "file": "chunk-00006.npz",
+              "steps": 64,
+              "sha256": "79b8a6e0f1fa5b2e4d57d9ae8dde776bec90a79fecee77a01d0325c33be9ce01"
+            },
+            {
+              "file": "chunk-00007.npz",
+              "steps": 64,
+              "sha256": "c6aaf06eefd16dca887e6f38a3af7127016065d4e095f089cec55b21f312187c"
+            },
+            {
+              "file": "chunk-00008.npz",
+              "steps": 64,
+              "sha256": "59b0ab2007d32273a12ddd7ea95a194b4f399c5a0470c7703fabd9b99dc2ed65"
+            },
+            {
+              "file": "chunk-00009.npz",
+              "steps": 64,
+              "sha256": "297ae4df840c2dce4ff6377c77c4dde7dbbc14f65c6bbd9273ca4da4d14f6e51"
+            },
+            {
+              "file": "chunk-00010.npz",
+              "steps": 64,
+              "sha256": "a68aa639dd86aeb7a01ae05f2a243616f69e08fc3a9d8785572b4da0a0a0ac75"
+            },
+            {
+              "file": "chunk-00011.npz",
+              "steps": 64,
+              "sha256": "71b26f10486afa0c45379257c34d44d1b40c3432b4f1d8eaf193f448e48091cb"
+            },
+            {
+              "file": "chunk-00012.npz",
+              "steps": 64,
+              "sha256": "334f3ae8df333ff256def9d218872a74c1c63276b1098e8b582f389833f69296"
+            },
+            {
+              "file": "chunk-00013.npz",
+              "steps": 64,
+              "sha256": "e917c0039bbe593933dc9641f9ed726551defccd0d282cfb1ee6a476fc838176"
+            },
+            {
+              "file": "chunk-00014.npz",
+              "steps": 28,
+              "sha256": "41e6b802fe250c792c5d9bd89f7048e19ff1dc4a8de5ad6fcc8347f8f19c7496"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-d7ebffca4c6f46f8"
+        },
+        {
+          "episode_id": "episode-dcd4edd313404dfb",
+          "split": "train",
+          "meta_sha256": "b79d0deeb98dca41ad28ceff0d0fd90bc59e9708f6cc9411aa3f5c1a4729c404",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "9a6333d9e800216e740cbda43c94d9ab57b0792c2419b2cc5cc458d76de54d46"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 46,
+              "sha256": "59f9b1a7bbb1757588088b7133134a4a3235bbb26febb377ed9bcc9457350833"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-dcd4edd313404dfb"
+        },
+        {
+          "episode_id": "episode-dd63cc5ec86c447f",
+          "split": "train",
+          "meta_sha256": "61e71657e0f73acbe3087fdb27afa81d6537e13f541a447100c38794bfec22ca",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "d741bba8184d22f5c1d76fef34540b723e18ca2d314017c4c1254b2f041a6dd4"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 20,
+              "sha256": "1535d579f9aab150548c5213900a62dbe8352a6e3cea34cbc02f6003ab3c0c9c"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-dd63cc5ec86c447f"
+        },
+        {
+          "episode_id": "episode-de607ad377f1444e",
+          "split": "train",
+          "meta_sha256": "18285e344ae6ae3e03297359f5b9337d348054189694f2c6602798735a83c71e",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 42,
+              "sha256": "4f5a06b034d1677de3981e3ca2cef932ae467cb34eff30ac7cbf43b4e3662759"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-de607ad377f1444e"
+        },
+        {
+          "episode_id": "episode-eb759ad9822c4630",
+          "split": "train",
+          "meta_sha256": "4a4a62d56fac6fa5895a0455ee8129070faceeaa8e17632aba517016d3fb9311",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "58ec3a58af3eeb0a40005b113647507f0b8563e5488c86ae94705f878d1b7af5"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 7,
+              "sha256": "f7ed0e088ae7a032961b16314bf4f73cfd10e8b0ca4695bcc724b8706e51157e"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-eb759ad9822c4630"
+        },
+        {
+          "episode_id": "episode-f03804092f90484d",
+          "split": "train",
+          "meta_sha256": "12a4d77b7107185047607c487df8b84c4d4de328511a4f7b6ddbec3fd900007a",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "f0a37cf1bfb59d02555c2f9d9ff6063ea1520e342646cbccc97ccf57e28cd274"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 43,
+              "sha256": "9b57799a1446b08919883968e7d4ff867650ab3c9d1d7b461f93c73e8ccb432a"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-f03804092f90484d"
+        },
+        {
+          "episode_id": "episode-f47de5e613f848a5",
+          "split": "train",
+          "meta_sha256": "5cc6e6d5c1053c51c9405d9658ba19a5de041c4c6425d9f36cc49d25e6e14a22",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "c3c71dc920206b683d73f983c42805b41e4ce6d4aa096f8f471db7bcb3372f76"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "366c36aebc29adea199884c515e5f883492d0de321c9b1a2483294bb6462bf76"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 64,
+              "sha256": "03126c3d8f1d3d102d403c956e28def9819dcc5e14e0112b37e64f4d95db4b26"
+            },
+            {
+              "file": "chunk-00003.npz",
+              "steps": 64,
+              "sha256": "0fb79e2c6ecd6959cfcd5c84d9bd7c5425c7007c85adc2ecdee35f0ce3eb0ba1"
+            },
+            {
+              "file": "chunk-00004.npz",
+              "steps": 22,
+              "sha256": "3322cf1d59a448994997c16a35951981bc8b2381015a9e0240516e4c16076d90"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-f47de5e613f848a5"
+        },
+        {
+          "episode_id": "episode-f9a3b959f4cb4f67",
+          "split": "train",
+          "meta_sha256": "86d4d09f5eba7b0355a58c058fc18dfc5021754e2db70d6a02469dda92ff653c",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "53a5aa5e4150683b2ddf339a11a1bd463bd0be52286855bc2fac61e8f5ddacc2"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 55,
+              "sha256": "51103e5bc80bcf45974b825e9de6767ee05a6fafcecaf120ee58f29b801b971d"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-f9a3b959f4cb4f67"
+        },
+        {
+          "episode_id": "episode-fade47e7589d452a",
+          "split": "train",
+          "meta_sha256": "c35037ac76c8daa8bba0ceeedd36f24b3e550a831f725c475f71f09153feeca0",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "0fc0e2133efa8c10e549bf20c662fc82aaa72161aba145b79806474805b19514"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 30,
+              "sha256": "516e4d069f4db8341d80a58646245ad4d597b6f2916c37611c9f429d4e39aea8"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-fade47e7589d452a"
+        },
+        {
+          "episode_id": "episode-fc4d552fbac04224",
+          "split": "train",
+          "meta_sha256": "78a561d0121140f286d093d1759b4854156587e9910b4f774ce38b591f6d0eb4",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "e56ff5b6adf9727efd3b97723f977fa3d910b169e7613ff9b7dbc3938b31a3ef"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "795d1338896c4a54097eb37d6eed097b141d2d29be0f1359e61f1ee94cc1d53e"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 60,
+              "sha256": "73808c97dac8603e0496a8f92d53a1e521253e5042bc633bdf72b133bc4d36ad"
+            }
+          ],
+          "source": "runs/demonstrations-v215/episode-fc4d552fbac04224"
+        },
+        {
+          "episode_id": "episode-fefd1d3b3a894ece",
+          "split": "train",
+          "meta_sha256": "0973dfef0fccf6cd46ff0f00895743a3558e79bbbdc61783e54b3945cc8b1cc8",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "57ca726078cc17bc3baaa3a42de79664a8b710c2aafde40b40018c21a1bcbec8"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "866dbeb7a3ed2844efcd48f7b05f9909a61793683a9cb705667ca71a1885b76f"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 7,
+              "sha256": "59ac5b69214cdd97d419dc8046d25a234ebd7fc77863908ab158dbde7a158497"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-fefd1d3b3a894ece"
+        },
+        {
+          "episode_id": "episode-013d624cbaf44d7e",
+          "split": "validation",
+          "meta_sha256": "ba8f9e6dacbcc8d2f43b05d4158d331e25da24ee8e1441fe0891f42cff1d90f9",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 61,
+              "sha256": "16f6126d0da9865d4c0e854d2296453c74fec5d12c42f1d80044ba7c6f743011"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-013d624cbaf44d7e"
+        },
+        {
+          "episode_id": "episode-07aae26dfed34713",
+          "split": "validation",
+          "meta_sha256": "c4f05d26fd1f2b50132d4615785a4a5e89ff8e8dd9dfccfb34ef1fa0dadb8271",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "dd71f0fa8358a83acc9c77fd922dd2222478232caddf54ff3df6ccf705d73a38"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "785d92efc84d030025f10053394af8292a2113ac8fa18efe034f853e66a87a7d"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 32,
+              "sha256": "a8f2348d763e5866ebba14069ba77f7e35490c41f335da521467edb9f5284915"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-07aae26dfed34713"
+        },
+        {
+          "episode_id": "episode-25d2cc9d36a847f3",
+          "split": "validation",
+          "meta_sha256": "63f4c537213bd2febe45b0693188bca6c21fdb9f8f1b87c7767ccb4b9d8f362e",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "b06a674b713d7c48561487f3adbc8d12ee42f688a9df2feaaaa19218a5363f81"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 58,
+              "sha256": "5ee090e6c240e2d8413a33bac5ad2463a0be7cd0e67a17953b79590fa6a46491"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-25d2cc9d36a847f3"
+        },
+        {
+          "episode_id": "episode-34fd6239c460437d",
+          "split": "validation",
+          "meta_sha256": "0fc658bd1333a1aeda8d4348db647fd5e31538b10548fd554c8932eafd020028",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "704fa622a45564441e520187ef68d0549b97d08b24d98b3cb78401bb64f0df55"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 6,
+              "sha256": "06ebddf4f869df7095e77011dc8e3b3fffd1e228587326e4ef3e05ffb99bf38c"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-34fd6239c460437d"
+        },
+        {
+          "episode_id": "episode-56665c727a8d4f9e",
+          "split": "validation",
+          "meta_sha256": "bf508101b44ee64d1fea53e988ad06f089cc10c425784a02620346a4e43149f9",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 49,
+              "sha256": "e6ea314059476e7fd4d97a11147f80419019e22b9d39934e28c718ae47df4bb2"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-56665c727a8d4f9e"
+        },
+        {
+          "episode_id": "episode-5eaefbf091944ebf",
+          "split": "validation",
+          "meta_sha256": "128a85d34142550765b29cb8e07aa1341a6dc880ba28a58836b2bd7d5cf6a276",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "42dde89f5667c95f83415da0f60a795ddaaa8a54b86642e02e8fb6520f5af73c"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "48ad5bddb35ac318ed5b9d5932a1665382d49a2af16d16338cbb533465803f6e"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 48,
+              "sha256": "be9671195954af9301713797513fb77d9888f2360a3fb9abff9e55a0ef1772e5"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-5eaefbf091944ebf"
+        },
+        {
+          "episode_id": "episode-7f6ab1e50de045ee",
+          "split": "validation",
+          "meta_sha256": "4f0ebc705aae2f9726b0b07949a579c4ae2fb075ac63f5b6f54b980ce8da6c6a",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "80bba742c842d6abd18f8a32b0cc338595044f6abbdfa573a101e3e932398bb3"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 22,
+              "sha256": "20d63d80a2b9c0d05fe480146d5204caf17f0a1c40d9cbd9bc2f673f859dc116"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-7f6ab1e50de045ee"
+        },
+        {
+          "episode_id": "episode-b0b325c94e764586",
+          "split": "validation",
+          "meta_sha256": "ac0e27e2ae20660cffa742616ee4d2c0bfccd30fff21215e0cf6e363a71a504a",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "1eeefc2520cb7dcc4991ae3520c9ec27f399218083d15fe17b675be72d6dcbcd"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 25,
+              "sha256": "e042adb541ea4ba70b6a2e20f282b6bc9e414cb90a049a93cea50602a5be986b"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-b0b325c94e764586"
+        },
+        {
+          "episode_id": "episode-b0c75cd4f5b64bf2",
+          "split": "validation",
+          "meta_sha256": "a2b5232f60b2b19f56c9857321c8b9c6b43a417b9525cb8117b3d02c55fa4c2b",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "d6a9a7681e668324abf51438f64e53c0860e46b8f029b1d474c0f05067cd045f"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "3de41aa4b64e6c2cf45746968e168e24e9ed2109cd8cca263264d713c8a3bdcb"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 19,
+              "sha256": "b4157335226d482e121c5bf2066183a35b2d9015193266b561d49dd77f6aab01"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-b0c75cd4f5b64bf2"
+        },
+        {
+          "episode_id": "episode-e4545da255924e11",
+          "split": "validation",
+          "meta_sha256": "f033aa05de64b55eb5271a662c89b0bfb7bec32e19e4ab2dd13c6845f31e3f79",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "124826727f70ca41f469ac4605145b3168fd58e8b3e196665eb2c8a912397a54"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 21,
+              "sha256": "6c1e1f303f8895d37d14b67abf9f8be24f751c39158566d97ed8a690d2d2ff1f"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-e4545da255924e11"
+        },
+        {
+          "episode_id": "episode-e51c98f55d1342c5",
+          "split": "validation",
+          "meta_sha256": "cccdb1f003c9164a8bd5f5c444a3e51637955c9493b14be1c95eb2a299f9e7c3",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "911985a99b2faffcfdde60cb59d2fade8ad846d8e43e4a80d8e4cdfe04724569"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 25,
+              "sha256": "8fcba5b46092b68822d13ecb7be2a4e7393e04e9b4ffb63559b38f3859834555"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-e51c98f55d1342c5"
+        },
+        {
+          "episode_id": "episode-ffac47d6382f4daf",
+          "split": "validation",
+          "meta_sha256": "378271e433ebb9ce19abb35e37023003b13fc91e44506025fb27ccbee268e424",
+          "chunks": [
+            {
+              "file": "chunk-00000.npz",
+              "steps": 64,
+              "sha256": "8b7b0fd01b3bb99e61e927926565edeeb86a4335e4016c3f56ace30f72786d8b"
+            },
+            {
+              "file": "chunk-00001.npz",
+              "steps": 64,
+              "sha256": "11c72184b929d7c8888899ccd43c21e3f54b87f73a307286248bf60f4d186242"
+            },
+            {
+              "file": "chunk-00002.npz",
+              "steps": 3,
+              "sha256": "5021f60c8e99eaf7880b8be21ebdd963fd5dbc3e40b6278db6438052395eb26e"
+            }
+          ],
+          "source": "runs/recording-validation-upload-audit-20261201/incoming/episode-ffac47d6382f4daf"
+        }
+      ]
+    },
+    "selected": "original class + zero-initialized learned residual",
+    "reason": "Both encodings reconstruct representable labels; residual preserves original hard decoder and multimodal selection. No inference from labels is claimed.",
+    "learning_updates": 0
+  },
+  "replays": [
+    {
+      "trial": "01",
+      "schema": "source-replay-report-v1",
+      "clip_id": "source-a7148c3043574baf",
+      "capture_sha256": "b3af394920298333887c21a5840421cce3b19dba5d96950422c14626bcbdaec6",
+      "mode": "raw",
+      "delay_ms": 0,
+      "passed": true,
+      "windows_replayed": 320,
+      "final": {
+        "index": 319,
+        "position_error": 0.0,
+        "yaw_error": 0.0,
+        "pitch_error": 0.0,
+        "shot_error": 0
+      },
+      "context_review": {
+        "windows": 0,
+        "state_mismatch_indices": [],
+        "history_indices": [],
+        "images": [],
+        "passed": true
+      },
+      "behavior_review": {
+        "passed": true,
+        "issues": [],
+        "peak_errors": {
+          "position_error": 0.0,
+          "yaw_error": 0.0,
+          "pitch_error": 0,
+          "shot_error": 0
+        },
+        "expected_shots": 0,
+        "actual_shots": 0,
+        "masked_button_windows": 0,
+        "saturated_windows": 0,
+        "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+      },
+      "wall_seconds": 20.16548448614776,
+      "job": "engine-a"
+    },
+    {
+      "trial": "01",
+      "schema": "source-plan-replay-v2",
+      "clip_id": "source-a7148c3043574baf",
+      "capture_sha256": "b3af394920298333887c21a5840421cce3b19dba5d96950422c14626bcbdaec6",
+      "mode": "expert_encoded_plan_not_model",
+      "delay_ms": 0,
+      "passed": true,
+      "windows_replayed": 320,
+      "native_shots": 0,
+      "actual_shots": 0,
+      "native_success": false,
+      "actual_success": false,
+      "final": {
+        "position_error": 0.0,
+        "yaw_error": 1.2900000001536682e-05,
+        "pitch_error": 0.0
+      },
+      "peaks": {
+        "position_error": 0.0,
+        "yaw_error": 1.3200000012147939e-05,
+        "pitch_error": 9.000000003034359e-07
+      },
+      "key_mismatch_ticks": 0,
+      "event_coverage_mismatch_indices": [],
+      "max_control_angle_error": 4.440892098500626e-16,
+      "zero_input_rotation": 0.0,
+      "saturated_axes": 0,
+      "prefix_windows": 0,
+      "prefix_mismatch_indices": [],
+      "handoff_images": [],
+      "wall_seconds": 15.804908007383347,
+      "job": "engine-b"
+    },
+    {
+      "trial": "01",
+      "schema": "source-plan-replay-v2",
+      "clip_id": "source-a7148c3043574baf",
+      "capture_sha256": "b3af394920298333887c21a5840421cce3b19dba5d96950422c14626bcbdaec6",
+      "mode": "expert_encoded_plan_not_model",
+      "delay_ms": 25,
+      "passed": true,
+      "windows_replayed": 320,
+      "native_shots": 0,
+      "actual_shots": 0,
+      "native_success": false,
+      "actual_success": false,
+      "final": {
+        "position_error": 0.0,
+        "yaw_error": 1.2900000001536682e-05,
+        "pitch_error": 0.0
+      },
+      "peaks": {
+        "position_error": 0.0,
+        "yaw_error": 1.3200000012147939e-05,
+        "pitch_error": 9.000000003034359e-07
+      },
+      "key_mismatch_ticks": 0,
+      "event_coverage_mismatch_indices": [],
+      "max_control_angle_error": 4.440892098500626e-16,
+      "zero_input_rotation": 0.0,
+      "saturated_axes": 0,
+      "prefix_windows": 0,
+      "prefix_mismatch_indices": [],
+      "handoff_images": [],
+      "wall_seconds": 20.855349861085415,
+      "job": "engine-b"
+    },
+    {
+      "trial": "02",
+      "schema": "source-replay-report-v1",
+      "clip_id": "source-b921becd6e064c20",
+      "capture_sha256": "400467bdae92ff99e09620cf77ed9aec1d761e9dc9df7c819ba2e3dae0ed5115",
+      "mode": "raw",
+      "delay_ms": 0,
+      "passed": true,
+      "windows_replayed": 320,
+      "final": {
+        "index": 319,
+        "position_error": 0.0,
+        "yaw_error": 0.0,
+        "pitch_error": 0.0,
+        "shot_error": 0
+      },
+      "context_review": {
+        "windows": 0,
+        "state_mismatch_indices": [],
+        "history_indices": [],
+        "images": [],
+        "passed": true
+      },
+      "behavior_review": {
+        "passed": true,
+        "issues": [],
+        "peak_errors": {
+          "position_error": 0.0,
+          "yaw_error": 0.0,
+          "pitch_error": 0,
+          "shot_error": 0
+        },
+        "expected_shots": 0,
+        "actual_shots": 0,
+        "masked_button_windows": 0,
+        "saturated_windows": 32,
+        "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+      },
+      "wall_seconds": 14.231763049960136,
+      "job": "engine-b"
+    },
+    {
+      "trial": "02",
+      "schema": "source-plan-replay-v2",
+      "clip_id": "source-b921becd6e064c20",
+      "capture_sha256": "400467bdae92ff99e09620cf77ed9aec1d761e9dc9df7c819ba2e3dae0ed5115",
+      "mode": "expert_encoded_plan_not_model",
+      "delay_ms": 0,
+      "passed": true,
+      "windows_replayed": 320,
+      "native_shots": 0,
+      "actual_shots": 0,
+      "native_success": false,
+      "actual_success": false,
+      "final": {
+        "position_error": 0.0,
+        "yaw_error": -4.9999999873762135e-06,
+        "pitch_error": 1.999999998503199e-06
+      },
+      "peaks": {
+        "position_error": 0.0,
+        "yaw_error": 1.1999999998124622e-05,
+        "pitch_error": 1.4999999997655777e-05
+      },
+      "key_mismatch_ticks": 0,
+      "event_coverage_mismatch_indices": [],
+      "max_control_angle_error": 4.440892098500626e-16,
+      "zero_input_rotation": 0.0,
+      "saturated_axes": 0,
+      "prefix_windows": 0,
+      "prefix_mismatch_indices": [],
+      "handoff_images": [],
+      "wall_seconds": 14.339508594945073,
+      "job": "engine-b"
+    },
+    {
+      "trial": "02",
+      "schema": "source-plan-replay-v2",
+      "clip_id": "source-b921becd6e064c20",
+      "capture_sha256": "400467bdae92ff99e09620cf77ed9aec1d761e9dc9df7c819ba2e3dae0ed5115",
+      "mode": "expert_encoded_plan_not_model",
+      "delay_ms": 25,
+      "passed": true,
+      "windows_replayed": 320,
+      "native_shots": 0,
+      "actual_shots": 0,
+      "native_success": false,
+      "actual_success": false,
+      "final": {
+        "position_error": 0.0,
+        "yaw_error": -4.9999999873762135e-06,
+        "pitch_error": 1.999999998503199e-06
+      },
+      "peaks": {
+        "position_error": 0.0,
+        "yaw_error": 1.1999999998124622e-05,
+        "pitch_error": 1.4999999997655777e-05
+      },
+      "key_mismatch_ticks": 0,
+      "event_coverage_mismatch_indices": [],
+      "max_control_angle_error": 4.440892098500626e-16,
+      "zero_input_rotation": 0.0,
+      "saturated_axes": 0,
+      "prefix_windows": 0,
+      "prefix_mismatch_indices": [],
+      "handoff_images": [],
+      "wall_seconds": 19.118447296321392,
+      "job": "engine-b"
+    },
+    {
+      "trial": "03",
+      "schema": "source-replay-report-v1",
+      "clip_id": "source-bf952b418d914417",
+      "capture_sha256": "4b77d75c919826cd53ad6ec1cb7787c8c76477fbd7f1bb5ac533486c4b67e134",
+      "mode": "raw",
+      "delay_ms": 0,
+      "passed": true,
+      "windows_replayed": 320,
+      "final": {
+        "index": 319,
+        "position_error": 0.0,
+        "yaw_error": 0.0,
+        "pitch_error": 0,
+        "shot_error": 0
+      },
+      "context_review": {
+        "windows": 0,
+        "state_mismatch_indices": [],
+        "history_indices": [],
+        "images": [],
+        "passed": true
+      },
+      "behavior_review": {
+        "passed": true,
+        "issues": [],
+        "peak_errors": {
+          "position_error": 0.0,
+          "yaw_error": 0.0,
+          "pitch_error": 0,
+          "shot_error": 0
+        },
+        "expected_shots": 0,
+        "actual_shots": 0,
+        "masked_button_windows": 2,
+        "saturated_windows": 0,
+        "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+      },
+      "wall_seconds": 15.105900892987847,
+      "job": "engine-b"
+    },
+    {
+      "trial": "03",
+      "schema": "source-plan-replay-v2",
+      "clip_id": "source-bf952b418d914417",
+      "capture_sha256": "4b77d75c919826cd53ad6ec1cb7787c8c76477fbd7f1bb5ac533486c4b67e134",
+      "mode": "expert_encoded_plan_not_model",
+      "delay_ms": 0,
+      "passed": true,
+      "windows_replayed": 320,
+      "native_shots": 0,
+      "actual_shots": 0,
+      "native_success": false,
+      "actual_success": false,
+      "final": {
+        "position_error": 0.0,
+        "yaw_error": 0.0,
+        "pitch_error": 0
+      },
+      "peaks": {
+        "position_error": 0.0,
+        "yaw_error": 0.0,
+        "pitch_error": 0
+      },
+      "key_mismatch_ticks": 0,
+      "event_coverage_mismatch_indices": [],
+      "max_control_angle_error": 0.0,
+      "zero_input_rotation": 0.0,
+      "saturated_axes": 0,
+      "prefix_windows": 0,
+      "prefix_mismatch_indices": [],
+      "handoff_images": [],
+      "wall_seconds": 13.073539948090911,
+      "job": "engine-b"
+    },
+    {
+      "trial": "03",
+      "schema": "source-plan-replay-v2",
+      "clip_id": "source-bf952b418d914417",
+      "capture_sha256": "4b77d75c919826cd53ad6ec1cb7787c8c76477fbd7f1bb5ac533486c4b67e134",
+      "mode": "expert_encoded_plan_not_model",
+      "delay_ms": 25,
+      "passed": true,
+      "windows_replayed": 320,
+      "native_shots": 0,
+      "actual_shots": 0,
+      "native_success": false,
+      "actual_success": false,
+      "final": {
+        "position_error": 0.0,
+        "yaw_error": 0.0,
+        "pitch_error": 0
+      },
+      "peaks": {
+        "position_error": 0.0,
+        "yaw_error": 0.0,
+        "pitch_error": 0
+      },
+      "key_mismatch_ticks": 0,
+      "event_coverage_mismatch_indices": [],
+      "max_control_angle_error": 0.0,
+      "zero_input_rotation": 0.0,
+      "saturated_axes": 0,
+      "prefix_windows": 0,
+      "prefix_mismatch_indices": [],
+      "handoff_images": [],
+      "wall_seconds": 16.16409981250763,
+      "job": "engine-b"
+    },
+    {
+      "trial": "04",
+      "schema": "source-replay-report-v1",
+      "clip_id": "source-6dac8fd9ee344d52",
+      "capture_sha256": "2b79aaf4c643fa98aad3f2e693ad6b0bcaa29a673b2a7e6535873e361a2b2285",
+      "mode": "raw",
+      "delay_ms": 0,
+      "passed": true,
+      "windows_replayed": 192,
+      "final": {
+        "index": 191,
+        "position_error": 0.0,
+        "yaw_error": 0.0,
+        "pitch_error": 0.0,
+        "shot_error": 0
+      },
+      "context_review": {
+        "windows": 0,
+        "state_mismatch_indices": [],
+        "history_indices": [],
+        "images": [],
+        "passed": true
+      },
+      "behavior_review": {
+        "passed": true,
+        "issues": [],
+        "peak_errors": {
+          "position_error": 0.0,
+          "yaw_error": 0.0,
+          "pitch_error": 0,
+          "shot_error": 0
+        },
+        "expected_shots": 0,
+        "actual_shots": 0,
+        "masked_button_windows": 5,
+        "saturated_windows": 0,
+        "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+      },
+      "wall_seconds": 13.076463053002954,
+      "job": "engine-b"
+    },
+    {
+      "trial": "04",
+      "schema": "source-plan-replay-v2",
+      "clip_id": "source-6dac8fd9ee344d52",
+      "capture_sha256": "2b79aaf4c643fa98aad3f2e693ad6b0bcaa29a673b2a7e6535873e361a2b2285",
+      "mode": "expert_encoded_plan_not_model",
+      "delay_ms": 0,
+      "passed": true,
+      "windows_replayed": 192,
+      "native_shots": 0,
+      "actual_shots": 0,
+      "native_success": true,
+      "actual_success": true,
+      "final": {
+        "position_error": 0.0017204084544084062,
+        "yaw_error": -5.300000000829641e-05,
+        "pitch_error": -1.1999999998124622e-06
+      },
+      "peaks": {
+        "position_error": 0.001724320445857543,
+        "yaw_error": 5.300000000829641e-05,
+        "pitch_error": 1.600000000046009e-06
+      },
+      "key_mismatch_ticks": 0,
+      "event_coverage_mismatch_indices": [],
+      "max_control_angle_error": 8.881784197001252e-16,
+      "zero_input_rotation": 0.0,
+      "saturated_axes": 0,
+      "prefix_windows": 0,
+      "prefix_mismatch_indices": [],
+      "handoff_images": [],
+      "wall_seconds": 13.084365809336305,
+      "job": "engine-b"
+    },
+    {
+      "trial": "04",
+      "schema": "source-plan-replay-v2",
+      "clip_id": "source-6dac8fd9ee344d52",
+      "capture_sha256": "2b79aaf4c643fa98aad3f2e693ad6b0bcaa29a673b2a7e6535873e361a2b2285",
+      "mode": "expert_encoded_plan_not_model",
+      "delay_ms": 25,
+      "passed": true,
+      "windows_replayed": 192,
+      "native_shots": 0,
+      "actual_shots": 0,
+      "native_success": true,
+      "actual_success": true,
+      "final": {
+        "position_error": 0.0017204084544084062,
+        "yaw_error": -5.300000000829641e-05,
+        "pitch_error": -1.1999999998124622e-06
+      },
+      "peaks": {
+        "position_error": 0.001724320445857543,
+        "yaw_error": 5.300000000829641e-05,
+        "pitch_error": 1.600000000046009e-06
+      },
+      "key_mismatch_ticks": 0,
+      "event_coverage_mismatch_indices": [],
+      "max_control_angle_error": 8.881784197001252e-16,
+      "zero_input_rotation": 0.0,
+      "saturated_axes": 0,
+      "prefix_windows": 0,
+      "prefix_mismatch_indices": [],
+      "handoff_images": [],
+      "wall_seconds": 13.287241496145725,
+      "job": "engine-b"
+    },
+    {
+      "trial": "05",
+      "schema": "source-replay-report-v1",
+      "clip_id": "source-aeb0c12e85c940dc",
+      "capture_sha256": "03b51e1f1d4a0d2adc774bdb852f257fb10d67edea725804ef3bd4e4ce61b2fe",
+      "mode": "raw",
+      "delay_ms": 0,
+      "passed": true,
+      "windows_replayed": 320,
+      "final": {
+        "index": 319,
+        "position_error": 0.0,
+        "yaw_error": 0.0,
+        "pitch_error": 0.0,
+        "shot_error": 0
+      },
+      "context_review": {
+        "windows": 0,
+        "state_mismatch_indices": [],
+        "history_indices": [],
+        "images": [],
+        "passed": true
+      },
+      "behavior_review": {
+        "passed": true,
+        "issues": [],
+        "peak_errors": {
+          "position_error": 0.0,
+          "yaw_error": 0.0,
+          "pitch_error": 0.0,
+          "shot_error": 0
+        },
+        "expected_shots": 22,
+        "actual_shots": 22,
+        "masked_button_windows": 7,
+        "saturated_windows": 0,
+        "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+      },
+      "wall_seconds": 13.73216981254518,
+      "job": "engine-b"
+    },
+    {
+      "trial": "05",
+      "schema": "source-plan-replay-v2",
+      "clip_id": "source-aeb0c12e85c940dc",
+      "capture_sha256": "03b51e1f1d4a0d2adc774bdb852f257fb10d67edea725804ef3bd4e4ce61b2fe",
+      "mode": "expert_encoded_plan_not_model",
+      "delay_ms": 0,
+      "passed": false,
+      "usable": false,
+      "windows_replayed": 320,
+      "native_shots": 22,
+      "actual_shots": 22,
+      "native_success": false,
+      "actual_success": false,
+      "final": {
+        "position_error": 0.043738092150892284,
+        "yaw_error": 0.2520240000000058,
+        "pitch_error": 0.14000009999999996
+      },
+      "peaks": {
+        "position_error": 0.043738092150892284,
+        "yaw_error": 0.25202600000000075,
+        "pitch_error": 0.1400003999999999
+      },
+      "key_mismatch_ticks": 0,
+      "event_coverage_mismatch_indices": [],
+      "max_control_angle_error": 0.252,
+      "zero_input_rotation": 0.0,
+      "saturated_axes": 0,
+      "prefix_windows": 0,
+      "prefix_mismatch_indices": [],
+      "handoff_images": [],
+      "wall_seconds": 14.889463944360614,
+      "job": "verification-r1",
+      "bootstrap_incompatibility": [
+        {
+          "index": 0,
+          "role": "human",
+          "reason": "original_first_window_not_neutral",
+          "execution": "unchanged_neutral_no_expert_warm_start",
+          "lost_requested_angles": [
+            -0.252,
+            -0.14
+          ],
+          "lost_pressed_key_ticks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "trial": "05",
+      "schema": "source-plan-replay-v2",
+      "clip_id": "source-aeb0c12e85c940dc",
+      "capture_sha256": "03b51e1f1d4a0d2adc774bdb852f257fb10d67edea725804ef3bd4e4ce61b2fe",
+      "mode": "expert_encoded_plan_not_model",
+      "delay_ms": 25,
+      "passed": false,
+      "usable": false,
+      "windows_replayed": 320,
+      "native_shots": 22,
+      "actual_shots": 22,
+      "native_success": false,
+      "actual_success": false,
+      "final": {
+        "position_error": 0.043738092150892284,
+        "yaw_error": 0.2520240000000058,
+        "pitch_error": 0.14000009999999996
+      },
+      "peaks": {
+        "position_error": 0.043738092150892284,
+        "yaw_error": 0.25202600000000075,
+        "pitch_error": 0.1400003999999999
+      },
+      "key_mismatch_ticks": 0,
+      "event_coverage_mismatch_indices": [],
+      "max_control_angle_error": 0.252,
+      "zero_input_rotation": 0.0,
+      "saturated_axes": 0,
+      "prefix_windows": 0,
+      "prefix_mismatch_indices": [],
+      "handoff_images": [],
+      "wall_seconds": 15.25792989321053,
+      "job": "verification-r1",
+      "bootstrap_incompatibility": [
+        {
+          "index": 0,
+          "role": "human",
+          "reason": "original_first_window_not_neutral",
+          "execution": "unchanged_neutral_no_expert_warm_start",
+          "lost_requested_angles": [
+            -0.252,
+            -0.14
+          ],
+          "lost_pressed_key_ticks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "trial": "06",
+      "schema": "source-replay-report-v1",
+      "clip_id": "source-9e8bfba128bb449a",
+      "capture_sha256": "2fdedaaa1ae6be6cfd8e8b7dfc9319ee17d0dfa0ffdd02227454385b537a7e06",
+      "mode": "raw",
+      "delay_ms": 0,
+      "passed": true,
+      "windows_replayed": 320,
+      "final": {
+        "index": 319,
+        "position_error": 0.0,
+        "yaw_error": 0.0,
+        "pitch_error": 0.0,
+        "shot_error": 0
+      },
+      "context_review": {
+        "windows": 32,
+        "state_mismatch_indices": [],
+        "history_indices": [
+          29,
+          30,
+          31,
+          32
+        ],
+        "images": [
+          {
+            "index": 29,
+            "coarse_mae": 0.0005815404865649964,
+            "passed": true,
+            "purpose": "handoff_history"
+          },
+          {
+            "index": 30,
+            "coarse_mae": 0.0006013979665940451,
+            "passed": true,
+            "purpose": "handoff_history"
+          },
+          {
+            "index": 31,
+            "coarse_mae": 0.0006008306100217865,
+            "passed": true,
+            "purpose": "handoff_history"
+          },
+          {
+            "index": 32,
+            "coarse_mae": 0.0006065041757443719,
+            "passed": true,
+            "purpose": "handoff_history"
+          }
+        ],
+        "passed": true
+      },
+      "behavior_review": {
+        "passed": true,
+        "issues": [],
+        "peak_errors": {
+          "position_error": 0.0,
+          "yaw_error": 0.0,
+          "pitch_error": 0,
+          "shot_error": 0
+        },
+        "expected_shots": 0,
+        "actual_shots": 0,
+        "masked_button_windows": 2,
+        "saturated_windows": 0,
+        "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+      },
+      "wall_seconds": 14.47898481041193,
+      "job": "verification-r1"
+    },
+    {
+      "trial": "06",
+      "schema": "source-plan-replay-v2",
+      "clip_id": "source-9e8bfba128bb449a",
+      "capture_sha256": "2fdedaaa1ae6be6cfd8e8b7dfc9319ee17d0dfa0ffdd02227454385b537a7e06",
+      "mode": "expert_encoded_plan_not_model",
+      "delay_ms": 0,
+      "passed": false,
+      "usable": false,
+      "windows_replayed": 320,
+      "native_shots": 0,
+      "actual_shots": 0,
+      "native_success": false,
+      "actual_success": false,
+      "final": {
+        "position_error": 0.033613360394343636,
+        "yaw_error": 0.16801169999999388,
+        "pitch_error": -0.13999921
+      },
+      "peaks": {
+        "position_error": 0.03365081973741392,
+        "yaw_error": 0.16802000000001271,
+        "pitch_error": 0.14
+      },
+      "key_mismatch_ticks": 0,
+      "event_coverage_mismatch_indices": [],
+      "max_control_angle_error": 0.168,
+      "zero_input_rotation": 0.0,
+      "saturated_axes": 0,
+      "prefix_windows": 32,
+      "prefix_mismatch_indices": [],
+      "handoff_images": [
+        {
+          "index": 29,
+          "coarse_mae": 0.0005815404865649964,
+          "passed": true
+        },
+        {
+          "index": 30,
+          "coarse_mae": 0.0006013979665940451,
+          "passed": true
+        },
+        {
+          "index": 31,
+          "coarse_mae": 0.0006008306100217865,
+          "passed": true
+        },
+        {
+          "index": 32,
+          "coarse_mae": 0.0006065041757443719,
+          "passed": true
+        }
+      ],
+      "wall_seconds": 13.77931241504848,
+      "job": "verification-r1",
+      "bootstrap_incompatibility": [
+        {
+          "index": 32,
+          "role": "human_correction",
+          "reason": "original_first_window_not_neutral",
+          "execution": "unchanged_neutral_no_expert_warm_start",
+          "lost_requested_angles": [
+            -0.168,
+            0.14
+          ],
+          "lost_pressed_key_ticks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "trial": "06",
+      "schema": "source-plan-replay-v2",
+      "clip_id": "source-9e8bfba128bb449a",
+      "capture_sha256": "2fdedaaa1ae6be6cfd8e8b7dfc9319ee17d0dfa0ffdd02227454385b537a7e06",
+      "mode": "expert_encoded_plan_not_model",
+      "delay_ms": 25,
+      "passed": false,
+      "usable": false,
+      "windows_replayed": 320,
+      "native_shots": 0,
+      "actual_shots": 0,
+      "native_success": false,
+      "actual_success": false,
+      "final": {
+        "position_error": 0.033613360394343636,
+        "yaw_error": 0.16801169999999388,
+        "pitch_error": -0.13999921
+      },
+      "peaks": {
+        "position_error": 0.03365081973741392,
+        "yaw_error": 0.16802000000001271,
+        "pitch_error": 0.14
+      },
+      "key_mismatch_ticks": 0,
+      "event_coverage_mismatch_indices": [],
+      "max_control_angle_error": 0.168,
+      "zero_input_rotation": 0.0,
+      "saturated_axes": 0,
+      "prefix_windows": 32,
+      "prefix_mismatch_indices": [],
+      "handoff_images": [
+        {
+          "index": 29,
+          "coarse_mae": 0.0005815404865649964,
+          "passed": true
+        },
+        {
+          "index": 30,
+          "coarse_mae": 0.0006013979665940451,
+          "passed": true
+        },
+        {
+          "index": 31,
+          "coarse_mae": 0.0006008306100217865,
+          "passed": true
+        },
+        {
+          "index": 32,
+          "coarse_mae": 0.0006065041757443719,
+          "passed": true
+        }
+      ],
+      "wall_seconds": 14.78327515348792,
+      "job": "verification-r1",
+      "bootstrap_incompatibility": [
+        {
+          "index": 32,
+          "role": "human_correction",
+          "reason": "original_first_window_not_neutral",
+          "execution": "unchanged_neutral_no_expert_warm_start",
+          "lost_requested_angles": [
+            -0.168,
+            0.14
+          ],
+          "lost_pressed_key_ticks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "realtime": {
+    "schema": "source-plan-engineering-v2",
+    "status": "engineering_gate_failed",
+    "learning_updates": 0,
+    "probe_seconds": 60,
+    "engineering_not_capability_score": true,
+    "forecast_contract": "observation i predicts full next 3/4-tick window i+1",
+    "legacy_50ms_gate_applicable": false,
+    "normal_miss_limit": 0.01,
+    "latency_gate": "No new latency acceptance threshold claimed; actual latency is reported.",
+    "source_model": {
+      "csgo-weights.npz": "3dab58ae3c92a15e5b2e0322e79889fe9128711d6ca59d7b82fc81321adc56e0",
+      "reference-io.npz": "c0b15db8dfab95e2801606ce1420bed2d0c118ea284716ed5d317faaa3fdf652",
+      "architecture.json": "44eaff650e00de1836f1d09a35a84f43384ce297189849a7fd5cec5c0573aa53",
+      "imagenet-weights.npz": "2119fa853f0547e2f89fddf8b9615350598076ed62a1f0ab40562effaa8f3c50",
+      "imagenet-features.npy": "a788540228fd4d4a5f8d4ac0229672707dfbe055faa60309a1d710f321a29bbb"
+    },
+    "checkpoint_sha256": null,
+    "initialization": "original full source + zero residual/timing heads",
+    "startup_seconds": 0.10404380410909653,
+    "disconnect": {
+      "actual_socket": true,
+      "observe_requires_reset": true,
+      "old_epoch": 2,
+      "new_epoch": 5,
+      "old_command_status": "stale_epoch",
+      "elapsed_seconds": 0.2621289733797312
+    },
+    "actual_probe_seconds": 60.07586494460702,
+    "episode_ends": [],
+    "execution": {
+      "all": {
+        "submissions": 936,
+        "accepted": 915,
+        "skipped_observations": 20,
+        "late": 21,
+        "accepted_unexecuted": 0,
+        "accepted_partial": 4,
+        "rejected_but_executed": 0,
+        "expired_slots": 5,
+        "mismatched_slots": 0,
+        "full_execution": 911,
+        "miss_rate": 0.04707112970711297,
+        "sample_to_first_slot_ms": {
+          "count": 915,
+          "p50": 82.67920650541782,
+          "p95": 85.88657602667809,
+          "p99": 88.11709523200989
+        },
+        "sample_to_first_effect_ms": {
+          "count": 428,
+          "p50": 82.69715122878551,
+          "p95": 85.92973668128252,
+          "p99": 87.42235504090786
+        },
+        "target_to_first_slot_ms": {
+          "count": 915,
+          "p50": 18.885379657149315,
+          "p95": 21.50400374084711,
+          "p99": 23.147430568933487
+        },
+        "target_lead_ms": {
+          "count": 936,
+          "p50": 26.378434151411057,
+          "p95": 37.672399543225765,
+          "p99": 41.76377858966589
+        }
+      },
+      "healthy": {
+        "submissions": 922,
+        "accepted": 914,
+        "skipped_observations": 1,
+        "late": 8,
+        "accepted_unexecuted": 0,
+        "accepted_partial": 3,
+        "rejected_but_executed": 0,
+        "expired_slots": 5,
+        "mismatched_slots": 0,
+        "full_execution": 911,
+        "miss_rate": 0.013001083423618635,
+        "sample_to_first_slot_ms": {
+          "count": 914,
+          "p50": 82.68718980252743,
+          "p95": 85.88896933943033,
+          "p99": 88.1220144405961
+        },
+        "sample_to_first_effect_ms": {
+          "count": 428,
+          "p50": 82.69715122878551,
+          "p95": 85.92973668128252,
+          "p99": 87.42235504090786
+        },
+        "target_to_first_slot_ms": {
+          "count": 914,
+          "p50": 18.887666054069996,
+          "p95": 21.505228150635954,
+          "p99": 23.147773407399654
+        },
+        "target_lead_ms": {
+          "count": 922,
+          "p50": 26.476196944713593,
+          "p95": 37.75088880211114,
+          "p99": 41.768234111368656
+        }
+      },
+      "slow": {
+        "submissions": 13,
+        "accepted": 0,
+        "skipped_observations": 17,
+        "late": 13,
+        "accepted_unexecuted": 0,
+        "accepted_partial": 0,
+        "rejected_but_executed": 0,
+        "expired_slots": 0,
+        "mismatched_slots": 0,
+        "full_execution": 0,
+        "miss_rate": 1.0,
+        "sample_to_first_slot_ms": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "sample_to_first_effect_ms": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "target_to_first_slot_ms": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "target_lead_ms": {
+          "count": 13,
+          "p50": -127.04437971115112,
+          "p95": -97.44833931326866,
+          "p99": -97.1408660709858
+        }
+      },
+      "disconnect": {
+        "submissions": 1,
+        "accepted": 1,
+        "skipped_observations": 0,
+        "late": 0,
+        "accepted_unexecuted": 0,
+        "accepted_partial": 1,
+        "rejected_but_executed": 0,
+        "expired_slots": 0,
+        "mismatched_slots": 0,
+        "full_execution": 0,
+        "miss_rate": 1.0,
+        "sample_to_first_slot_ms": {
+          "count": 1,
+          "p50": 81.806356087327,
+          "p95": 81.806356087327,
+          "p99": 81.806356087327
+        },
+        "sample_to_first_effect_ms": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "target_to_first_slot_ms": {
+          "count": 1,
+          "p50": 18.550164997577667,
+          "p95": 18.550164997577667,
+          "p99": 18.550164997577667
+        },
+        "target_lead_ms": {
+          "count": 1,
+          "p50": 25.496743619441986,
+          "p95": 25.496743619441986,
+          "p99": 25.496743619441986
+        }
+      }
+    },
+    "latency_denominator": "Only executed slots/effects have latency; failures remain separately counted in every group and miss_rate.",
+    "inference_ms": {
+      "count": 936,
+      "p50": 25.413009338080883,
+      "p95": 29.668358620256186,
+      "p99": 32.439430058002465
+    },
+    "max_speed": 1.1999536,
+    "wall_seconds": 72.02203055284917,
+    "policy_submissions_per_second": 15.580300023362781,
+    "effective_decisions_per_second": 15.164159531285783,
+    "gpu_peak_allocated_bytes": 137776640,
+    "execution_integrity_passed": true,
+    "normal_availability_passed": false,
+    "total_wall_seconds": 72.2111644204706
+  },
+  "normal_failures": [
+    {
+      "epoch": 2,
+      "decision": 1,
+      "disposition": "late",
+      "accepted_unexecuted": false,
+      "accepted_partial": false,
+      "expired_ticks": [],
+      "expected_ticks": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "observed_ticks": [],
+      "target_lead_ms": -10.76689176261425
+    },
+    {
+      "epoch": 2,
+      "decision": 2,
+      "disposition": "accepted",
+      "accepted_unexecuted": false,
+      "accepted_partial": true,
+      "expired_ticks": [
+        12,
+        13,
+        14
+      ],
+      "expected_ticks": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "observed_ticks": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "target_lead_ms": 27.51925028860569
+    },
+    {
+      "epoch": 2,
+      "decision": 3,
+      "disposition": "late",
+      "accepted_unexecuted": false,
+      "accepted_partial": false,
+      "expired_ticks": [],
+      "expected_ticks": [
+        15,
+        16,
+        17
+      ],
+      "observed_ticks": [],
+      "target_lead_ms": -73.51500727236271
+    },
+    {
+      "epoch": 2,
+      "decision": 4,
+      "disposition": "late",
+      "accepted_unexecuted": false,
+      "accepted_partial": false,
+      "expired_ticks": [],
+      "expected_ticks": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "observed_ticks": [],
+      "target_lead_ms": -63.0824938416481
+    },
+    {
+      "epoch": 2,
+      "decision": 5,
+      "disposition": "late",
+      "accepted_unexecuted": false,
+      "accepted_partial": false,
+      "expired_ticks": [],
+      "expected_ticks": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "observed_ticks": [],
+      "target_lead_ms": -24.647168815135956
+    },
+    {
+      "epoch": 2,
+      "decision": 36,
+      "disposition": "accepted",
+      "accepted_unexecuted": false,
+      "accepted_partial": true,
+      "expired_ticks": [
+        141
+      ],
+      "expected_ticks": [
+        138,
+        139,
+        140,
+        141
+      ],
+      "observed_ticks": [
+        138,
+        139,
+        140,
+        141
+      ],
+      "target_lead_ms": 13.07738944888115
+    },
+    {
+      "epoch": 2,
+      "decision": 56,
+      "disposition": "late",
+      "accepted_unexecuted": false,
+      "accepted_partial": false,
+      "expired_ticks": [],
+      "expected_ticks": [
+        213,
+        214,
+        215,
+        216
+      ],
+      "observed_ticks": [],
+      "target_lead_ms": -9.686395525932312
+    },
+    {
+      "epoch": 2,
+      "decision": 96,
+      "disposition": "late",
+      "accepted_unexecuted": false,
+      "accepted_partial": false,
+      "expired_ticks": [],
+      "expected_ticks": [
+        363,
+        364,
+        365,
+        366
+      ],
+      "observed_ticks": [],
+      "target_lead_ms": -9.011661633849144
+    },
+    {
+      "epoch": 2,
+      "decision": 224,
+      "disposition": "late",
+      "accepted_unexecuted": false,
+      "accepted_partial": false,
+      "expired_ticks": [],
+      "expected_ticks": [
+        843,
+        844,
+        845,
+        846
+      ],
+      "observed_ticks": [],
+      "target_lead_ms": -1.7059873789548874
+    },
+    {
+      "epoch": 2,
+      "decision": 401,
+      "disposition": "late",
+      "accepted_unexecuted": false,
+      "accepted_partial": false,
+      "expired_ticks": [],
+      "expected_ticks": [
+        1507,
+        1508,
+        1509,
+        1510
+      ],
+      "observed_ticks": [],
+      "target_lead_ms": -75.66213607788086
+    },
+    {
+      "epoch": 5,
+      "decision": 125,
+      "disposition": "accepted",
+      "accepted_unexecuted": false,
+      "accepted_partial": true,
+      "expired_ticks": [
+        473
+      ],
+      "expected_ticks": [
+        472,
+        473,
+        474,
+        475
+      ],
+      "observed_ticks": [
+        472,
+        473,
+        474,
+        475
+      ],
+      "target_lead_ms": 39.41965475678444
+    }
+  ],
+  "resource_sampling": {
+    "sampling_seconds": 76.64815878868103,
+    "samples": 37,
+    "scope": "Single 60-second inference pipeline plus its startup and teardown; not training utilization.",
+    "cpu_percent": {
+      "min": 4.611330698287219,
+      "mean": 16.383313141348523,
+      "max": 22.374429223744297
+    },
+    "gpu_percent": {
+      "min": 0.0,
+      "mean": 35.648648648648646,
+      "max": 57.0
+    },
+    "gpu_used_mib": {
+      "min": 65.0,
+      "mean": 725.8918918918919,
+      "max": 850.0
+    },
+    "ram_available_kib": {
+      "min": 60578564,
+      "mean": 61105484.324324325,
+      "max": 62516956
+    },
+    "disk_free_bytes": {
+      "min": 121116631040,
+      "mean": 121121934585.08109,
+      "max": 121123573760
+    }
+  },
+  "model_zero_auxiliary": {
+    "schema": "source-plan-model-probe-v2",
+    "source_artifacts": {
+      "csgo-weights.npz": "3dab58ae3c92a15e5b2e0322e79889fe9128711d6ca59d7b82fc81321adc56e0",
+      "reference-io.npz": "c0b15db8dfab95e2801606ce1420bed2d0c118ea284716ed5d317faaa3fdf652",
+      "architecture.json": "44eaff650e00de1836f1d09a35a84f43384ce297189849a7fd5cec5c0573aa53",
+      "imagenet-weights.npz": "2119fa853f0547e2f89fddf8b9615350598076ed62a1f0ab40562effaa8f3c50",
+      "imagenet-features.npy": "a788540228fd4d4a5f8d4ac0229672707dfbe055faa60309a1d710f321a29bbb"
+    },
+    "steps": 3,
+    "max_output_absolute_error": 0.0,
+    "max_state_absolute_error": 0.0,
+    "auxiliary_outputs_zero": true,
+    "zero_heads_same_decoded_actions": true,
+    "passed": true,
+    "elapsed_seconds": 2.46898783557117,
+    "learning_updates": 0,
+    "timing_compatibility_claimed": false,
+    "gameplay_ability_evaluated": false
+  },
+  "formal_data_audit": {
+    "approved_manifest_sha256": "5904e9b316278f2f223a5d3bae1a79a02a4d70ae52a4fb1f57f026e38c39c320",
+    "episodes": 133,
+    "groups": [
+      {
+        "schema": "valorant-demo-v1",
+        "split": "train",
+        "action_repeat": 3,
+        "count": 99
+      },
+      {
+        "schema": "valorant-demo-v2",
+        "split": "train",
+        "action_repeat": 3,
+        "count": 22
+      },
+      {
+        "schema": "valorant-demo-v1",
+        "split": "validation",
+        "action_repeat": 3,
+        "count": 12
+      }
+    ],
+    "compatible_formal_count": 0,
+    "reason": "Approved episode exports have nine-bin actions at 20Hz and no source-native 60Hz tick facts; six source clips are explicitly technical_qa, not formal expert training data."
+  },
+  "native_formal_flag_smoke": {
+    "schema": "source-plan-formal-flag-smoke-v1",
+    "status": "completed",
+    "started": 1796207513.1372268,
+    "learning_updates": 0,
+    "capture_windows": 240,
+    "human_acceptance_allowed": false,
+    "request_sha256": "49bb572d979495f5a5b7bf8e5abb283e15c0826573f6ac7da98da0df2e1d6a32",
+    "scenario_file_sha256": "7a7d76b120d426c608ca1cf2b94dd431af5f65b7907e5ff53a6a7fa4be0e777d",
+    "engine_pid": 3283341,
+    "exit_code": 0,
+    "learning_rejection": "Formal clip failed task/input quality review: initial_window_not_neutral, no_movement, not_human, task_not_completed",
+    "passed": true,
+    "clip_id": "plan-3350d6a2422e4ca4",
+    "actual_horizontal_fov": 103,
+    "windows": 240,
+    "native_sha256": "47e74316f80112548151e0c184f049aca84e24c562d68cd5a276901de58b55fd",
+    "source": "script_test",
+    "accepted": false,
+    "train_eligible": false,
+    "finished": 1796207539.9571908,
+    "wall_seconds": 26.81996440887451
+  },
+  "remaining": [
+    "Normal availability gate failed 1.30% > 1%.",
+    "Old QA05/QA06 initial human windows are not compatible with the new neutral bootstrap.",
+    "Windows real human recording, new formal cross-platform replay and learned game ability are unverified."
+  ],
+  "final_source_bundle_sha256": "73e172d7d5c934620bf0751595c5faa380f90a8236dfa5d42314ee2613781cc1",
+  "final_source_files": {
+    "configs/bc-experiments-round01.json": "4f72e65e28b8930246ba9e82c1586c14558335fb3af17d8ad418e28c65c79a63",
+    "configs/bc-experiments-round03.json": "2432f91434476b60bc5de9ddf1e87c2eb91a4b238fe426310d9d0d8cd1bdf88e",
+    "configs/combat-transfer-20261201.json": "3bf6de02d36a50c80dafb7a28f209a46864617669ca6e5977617f1624e431f8f",
+    "configs/correction-finetune-v1.json": "53d587e3209ce5af40b404fdd5aad7dd260805c2ec1b452fada923b1f967afa0",
+    "configs/curricula/lotus_mixed_v1.json": "9ac34035df878a45b20e0250e6c11c18d3384db9e778a680c1c92eb98b6c3700",
+    "configs/curricula/lotus_recovery_focus_v1.json": "9e1b5a8bfd9a7ccbbf5fb6bcb7911623a1c2b9f9f26a651b0851503b0b954925",
+    "configs/curricula/lotus_recovery_reward_v1.json": "a36dd2f7d1e7b3c420cfd05b19ffd9d005f7d1858b0019ff5b1569ecc4e82051",
+    "configs/generalization-check-20261201.json": "d267bb32bd6366b7ba959b723b17e4bd0c08c54c6548ad6fd1f1154011e77b68",
+    "configs/idle-sampling-20261130.json": "77f9246f28dc02e441e881e8f3aefd03b24acdb69accb38da638b9a96b046d62",
+    "configs/lotus_capture_clear_left.json": "e66ab70a64311fd904fbe09cdeb46e4491b17d5fa8a241bb6663c6fa089bf030",
+    "configs/lotus_capture_clear_right.json": "73824594a92ef74b9fa0471d5c95e3181c2c0e03426df8a7afd842b7178f8b3a",
+    "configs/lotus_capture_left.json": "fb233c01d79441ebc8c7c262cedfa047b057bbcc05287d8705afd75c01183ca8",
+    "configs/lotus_capture_right.json": "a12a280fbf7ec907a2ed8063e241096d1f3f85c13f5f1c742ec6000c3a05ee6e",
+    "configs/lotus_close_clear.json": "bd3dc5053f41066227338d49a126f7f2d118dc833eb5bcb5be152309b8468927",
+    "configs/lotus_close_engagement.json": "af07c24877ec87ab2be37feb3367e6f87e6b80ab5c10ff10730baee9335e4778",
+    "configs/lotus_continuous.json": "c48df4cb9fe27b02a2feff92147675b52dd94796823bab5b1bbc3e2412170ee3",
+    "configs/lotus_movement_combat.json": "ec1366b7c9f0adcba593ced2be3facca258587a9139db11f78c5359ae61306bf",
+    "configs/lotus_navigation.json": "f1f04798eca5bddfd3c3cdfc101a59930a40ed2414350281bbc106c9d4c0279c",
+    "configs/lotus_recovery.json": "499a1e0efac582640d83ad92fe25ad931681cdd2ed211f02d99dc4e6a1b97142",
+    "configs/lotus_reload.json": "cbf434335fe17f4f83b872ec26e0c6dce5393f786c5f81ed9348a7426b513807",
+    "configs/lotus_route.json": "e7df9d86da15f51dc85b4b38cc07010f69d227306ea963c5f483e363f96a61ed",
+    "configs/lotus_shooting.json": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa",
+    "configs/paired-balance-20261201.json": "e99f7d2a7c124dcce6ef3c326ba97e6ff217fcb3cb03f18a12eeda4314235ec2",
+    "configs/paired-duration-20261201.json": "567e0229469ed4690843aa1000e64bc4069f2fbcb312aa2c76ed4c02f80d5b55",
+    "configs/paired-online-20261201.json": "eef2a606fe6ae69c5d959f7a79cfbed4863065272be236c6e10ce27815d9e00f",
+    "configs/paired-replay-20261201.json": "879794beda10091672b0d33dfccaed5190b262d7e8c768199f2dcf72486dd59e",
+    "configs/pitch-history-repair-20261130.json": "3c213dcfa6e5512ac81890f712904bab5495111b25b9437710137fb378a6646d",
+    "configs/ppo-comparison-mixed-v1.json": "a74fe5dd10156ffb828fc762ed844cee4ce6509ee746e604f10f93d10afc06e0",
+    "configs/ppo-curriculum-coverage-20261130.json": "c8d880f4ba55d4e97b859ba31a9380e3ff2912e463b552e28f4805968064470d",
+    "configs/ppo-data-duration-20261130.json": "714a0b0aeaf9e8467da069588aeb6df3f919856c0c2443e9fc0584140b77a3bc",
+    "configs/ppo-followup-20261201.json": "c8fdbe7db7636415223c852901b06a0e4eb7f07a7c1ec56b6358316faca40be7",
+    "configs/range_smoke.json": "60e4f8bd0e7b39fc50df255ab190ef1fd04842051202746725aa9b4395a7ba2b",
+    "configs/recording_batch_normal_view_v1.json": "07b9071ec2add2dce9664710734fca0ae28da066b7184aa690bec7da97d3f1c6",
+    "configs/recovery-reward-20261201.json": "d1923ce25b79f7b3355c2781fd21a82dd36f7d37d2a0613f991e8cb03c440c31",
+    "configs/rehearsal-reset-repair-20261130.json": "e59d735e5df4d52e99629bb5a59d90c56ce1c6a4021989b7cd4765964a14498f",
+    "configs/reset-history-ablation-20261130.json": "9ee0fb1c7c2295d8671ef5daf1fc7cf2b6764db53d3fe2026f884878ffe4696f",
+    "configs/resume-coverage-20261201.json": "83428e434678cf3be3449d4e5fe49aa849d9477c1627599e9364eb308bc82241",
+    "configs/retention-repair-20261130.json": "559fcf2078f66ce4c4251290303cee425f123deb18816190d9a66d0ec8a511db",
+    "configs/sequence_bc_csgo_smoke.json": "dddcce95b409f2e05ee5c3072f96018b07e19f74c8392809b16b3b8acdbcd357",
+    "configs/sequence_bc_imagenet_smoke.json": "b2aa143029b38bd3c6c1c4df806112b4aa54b7fa1c55f9e2a8e10fd223616658",
+    "configs/sequence_onsets_balanced_events.json": "6876722c792346d69846a1b285f0f98bd380f7ece11d69a15792baef86f4489d",
+    "configs/sequence_onsets_existing_train.json": "aeb35c0964f22175e5aee70325df6ee54edf02e9d1dbbf958e14f5a90318cc3f",
+    "configs/sequence_onsets_plain.json": "34cc15845db23256f4cb4ae964e60527dc9c28c7cc3ecbfa371bee3f42449b5b",
+    "configs/source_plan_adaptation.json": "377a1da52d6e41f0fe7c64aded1dd5d20fc693cc36b1d2012d65245bfb96b736",
+    "configs/stability-check-20261201.json": "713fb02461f00696908eb1043c2ec23e2017acd70edbb845b2ee5b72c08708c3",
+    "configs/stationary-duration-20261130.json": "3f4bd0f40398f85c6e35c98462c274e4ee150d9fd10bd74eda1481af1d94dbfb",
+    "dependencies.lock.json": "2e0a7d22416c4c09313452afaea392b35624f1726df872294a6f9ac6a68521f5",
+    "engine/overlay/AgentBridge.Guide.cs": "beafde34c18a79d1398c4274a6e6ba81b27a1d0dbc2f95be88955da1707457a6",
+    "engine/overlay/AgentBridge.Human.cs": "2f837c37697d52e16c67200a735f3a97c2eb64dd331bb6231f35fda7c71fe597",
+    "engine/overlay/AgentBridge.Source.cs": "0b975935f62c77b569e21f9b0631e8e9b978d5cd07db28ac28256606c6b8eb56",
+    "engine/overlay/AgentBridge.SourceHuman.cs": "869c5b921442b1d4398a262e666252903ce3b364beeac1313859ed704475d02f",
+    "engine/overlay/AgentBridge.Takeover.cs": "c40ce5afca1bac711307d24a3804f15484a6fd1873c0ccd7849a6016babacf54",
+    "engine/overlay/AgentBridge.cs": "812efd8b1f0c070f70c3c665fce270ecf12536f1c03a6f0e9632279292a5733f",
+    "engine/overlay/AgentConfig.cs": "3a5d91f97d26b17ce78516177c0010c8e197b8b55c47223b6ff7a1038e58822c",
+    "engine/overlay/FxWorld.AgentLab.cs": "29818181e2a10da666a36a2cdc17ae1384f451b789e70c0c4f4bccf92bb0955e",
+    "engine/overlay/GameSession.AgentLab.cs": "03a9627c15aeb3ad2c17b5227eb927794deaa829dbb5c49dc61443f34e64e81d",
+    "engine/overlay/HumanRouteGuide.cs": "33a41543c819c8366f588a8705d7f440feca5161c1f4065e571e1df9d47cdcd0",
+    "engine/overlay/Main.AgentLab.cs": "e242f67f4245458e9b90157f0b53948ffdcae5e2f4e6fcbe3b3a9961ab59dc59",
+    "engine/overlay/MovementCombatMode.cs": "129c1b4b864954edd060ef664f79f7ce5f92055972e8b11ddfa6e4ec275ce11d",
+    "engine/overlay/MuzzleFlash.AgentLab.cs": "9cbad637f7e985b08f75596b5e1b2b8ab47fe2631bda1a3cb937e01d4cd67932",
+    "engine/overlay/NavigationMode.cs": "ecbcf511d5db444fd586b951d59f1873ecebb253bce66dcf9814b6a6b9d57214",
+    "engine/overlay/PlayerHud.cs": "b32bb60c607ab9418e30a9d017164fe24565ca8dfbd44924049aaaf1797ad81f",
+    "engine/overlay/SourceActuator.cs": "ae1cda7dc376cd4d76e4609392f3b1f2a3cac1e296991f91b2975ef7fa800241",
+    "engine/overlay/SourcePlanActuator.cs": "c72f5c5b9a42c129b37214e74fa56df7750aa8a61e63da567a55989ec89a2378",
+    "engine/overlay/Viewmodel.AgentLab.cs": "b4dca6fbbe1098fa3d44c31539580508399a0316514b18378e69ae4da45cf53f",
+    "pyproject.toml": "aa511179783dbd62de18f8408c465f6a6c64c9a743ef8d77b23a3bdf2592c247",
+    "scripts/analyze_bc_failures.py": "c4f4edde9fe38203d3c3849eb515bb846bb35f8814bfec8c4ed0be581e85f512",
+    "scripts/assets.py": "57137c97625b98df52c7eda15720bc17c85be216b10623db81e442498a161ab3",
+    "scripts/benchmark_bc.py": "e685cab46aaa470c9b29daafd55ac0852bf555bb5b1dc1399b8fbe7a136d3303",
+    "scripts/bootstrap.py": "b92ff132f9d88ed26613bf3c81f1efa9421fa3dac48e65ba2def2fe44179cfba",
+    "scripts/check_bc_policy.py": "8ec4dd9326f7edc34d37a9810b7a74e10f24cd468d996469cded47d713da4832",
+    "scripts/correction_finetune.py": "0f7345c322f7ddb20040963a7bf2ce621af87cc920a8416529d47f29473f3e05",
+    "scripts/desktop_trial/game_runner.py": "c63be6d8f92810fa05f082d18aeccf7f87fa3b08cfd2816fec3046802a80cdcb",
+    "scripts/desktop_trial/server.py": "5197ee1f6559fd0c0c0b193ef79b1e756d9a0ba0178881d54b8316b63f251514",
+    "scripts/desktop_trial/test_helper.py": "96d66dcfb85c7680b9bd083a1a3358f7a15cfd5c074e30c4c5e937aa85e28f50",
+    "scripts/download.py": "052d05db99f08652e1929624271a94f9a5b73d1f87a9a4a1ea4508cfb36d2824",
+    "scripts/evaluate_full_source.py": "ab9582fe9f348d5cea6d4d700b160af13fc321c289e3c385365ecf44b4659c3e",
+    "scripts/evaluate_source_plan.py": "c8195fd28e0978fb96cf9956f7adf37cbcd8ae377a3959a7ee8736dd80ef0877",
+    "scripts/fetch_csgo_reference.py": "f0d9a17263b8e4af97596094c921bb3d23ca27da4e97b6fbe8769306a6f6a70a",
+    "scripts/prepare_recording_batch.py": "29c664e2293b503dcd847a3dabcd8ef7515bb16a2d3a4d4762cd77fb0edb3626",
+    "scripts/prepare_source_plan_windows.py": "6b00eb6dd814e5913b7d08ad73c13b0fd2f883f341fcce1bfba84c381825331a",
+    "scripts/probe_csgo_tensorflow.py": "83a83d5a9dc878964e7695a6aad96660658b41b372d7466242d116215b7e11cd",
+    "scripts/probe_source_capture.py": "5b21d10e50f1ddd41dffc6ee3f8f07aa2a2b876b678d4845f74c8c92b572ab3b",
+    "scripts/probe_source_connection.py": "8d9809266dcfb31b4cc9f06c1a994b2f8fec97f6a0bd90e65d5db0ef5481e118",
+    "scripts/probe_source_decoder.py": "b8380c7b392cdf8efb161c6e50da796e2ec28f27e946bde734a5448566634633",
+    "scripts/probe_source_engineering.py": "6c0a1b985ec927f167eaff1ed742657e4b51a32eef0058b8011de8287fa98ff4",
+    "scripts/probe_source_plan_capture.py": "19e759f2c64d5b63bb12b57db3df847a380154a95430e1ac68065291d5409635",
+    "scripts/probe_source_plan_engineering.py": "ae33a8ccd1048d9accba72e6b66d1633c51c5a18079d780e3b6719c77508443c",
+    "scripts/probe_source_plan_model.py": "4d0afb8697133a36440981d1ce9e72216f2a7ab02fc2c4f82631e29bb229190e",
+    "scripts/record_sequence_trial.py": "96ab59ee1008b831cd4f4c7fd862d3cb0f23f0616d68663bcb2f0c4cfa4b49d7",
+    "scripts/record_source_plan.py": "4690776675ed5608bcc0f2bcef0257262952799dd0da07add1283f883bd5e5cc",
+    "scripts/record_training_batch.py": "775551e58e2a5b48b359442ca246d053a954d3ad93522299a7ced1e27ce002fa",
+    "scripts/replay_source_plan.py": "cc1f8822ed02f1cac01c21ddde9793299961e4ceb9b3d60bfdaedf75ea9792ac",
+    "scripts/resource_collect.py": "0389a51cd58377a542abd5eaaafc81745fdd1bf4b08b6ebe61fc7edf5627816a",
+    "scripts/resource_run.py": "254c51021c4634c466b07a6661090fd1c5d01fc0e62bdf95ecf306baddafe1ae",
+    "scripts/run_bc_experiments.py": "dab63573480a4af980ffb12df8beaa9cdd3ff77ea7c3fddba7fc932c1aec3c39",
+    "scripts/run_bc_experiments.sh": "15cbcdf38052e2c550ba149b28c7e1ac9eaa032c4df744050d62fe121b75d46c",
+    "scripts/run_cloud.sh": "33cf5c0d60011369017ad60af933f5d75accbc19e1f1ed67f61c9da1f39d2388",
+    "scripts/run_linux.sh": "36a86d29e94df6cae30e4fd62bf8838d4d566e2a23dde7616cf4ab2d50726892",
+    "scripts/run_ppo_comparison.sh": "1951b3209cb2f5391980335eb829c0d509c9f9f4deff62a14e530ec5a9918905",
+    "scripts/run_sequence_smoke.py": "a44ab7e832eceb472d47882fe02932040905b00578547ac625f2a8f837a717b9",
+    "scripts/sample_runtime_resources.py": "6f6d86380573f69e4b19619e4d68261dcfdc45b87533d92f5d41a05c63b7dd9b",
+    "scripts/sequence_policy.py": "fd6353309a74d7d68badf25960344bf2bc68a7325156734e11ed7c9e194a60ca",
+    "scripts/setup_cloud.sh": "5cbb8b01480d830bc819ceac7e466554db8bb1886ea24a4d8357929a5ec681ea",
+    "scripts/setup_ubuntu.sh": "12a300913bc74fbc4fa624e5d081f429436ba3870063b9690e826f63d24b19ec",
+    "scripts/source_capture.py": "8dbb498fc83bb4ac83a95f23b36dd2acd322bf19029e42f0987af54c2e04f119",
+    "scripts/start_cloud.py": "984647b83f2672058a1ddec6f16ebebe4dc228fab65b792a60d4ce80c57a6cad",
+    "scripts/start_cloud.sh": "ca33ff82e613093b398c4488525bdc0ad3f3c81fcc4691093420ea4502c7d931",
+    "scripts/start_windows.py": "44f21c7742ae394af1c622a61600da3d77110a338c337e1ee30db65c807f867d",
+    "scripts/summarize_controlled_diagnostic.py": "2de1733c5f59353267c31ebb7d4ec624fbcc0b4a7ed5ed5adb24cc6f3671abaf",
+    "scripts/summarize_source_latency.py": "556ecef976a39163cb43d596b7772a17dd9d618adc38867f3c640b5893d4e772",
+    "scripts/train_source_plan.py": "b06544e189d6f3ac97cb2ae1a3ced7f09ca093d83773b255c2cd9fb18649cf73",
+    "scripts/validate_native_capture.py": "4948bfa378d5a6a260b7ce915bad9b08b3574bc47cd1d55908c61003ca8ea9ca",
+    "scripts/validate_native_input.py": "bb92e29e8e93ac96ef467bd898bee13fde84cee80657a2f308e0308aa08aabbc",
+    "scripts/validate_route_completion.py": "834560f625a5817215a1df9a631495895c9cbba60fb11eaede5d60bfe35de56a",
+    "scripts/validate_stage1.py": "a3da191d3fbea84a611a65e8a38244ad0ade931a8348875b3ef5fb4735fd904f",
+    "scripts/validate_takeover.py": "b8fa8cba8835e62aaf75c135af0b50cdd9491d75bf5f144ae27e67ec449503b8",
+    "src/valorant_lab/__init__.py": "b2e9827b746a7cf1a7addda78abaf045c8d1dfdeb7b5578285d6b50b3d159ea8",
+    "src/valorant_lab/bc_checkpoint.py": "ee225b66c996fd414d74d2584d38bf08e72b1ad1e78b8528e5809a26a83dce66",
+    "src/valorant_lab/bc_data.py": "2c996ddad5da260363c46cddc41552310079f1e6f88407d981442681b517ae96",
+    "src/valorant_lab/bc_diagnostics.py": "3023cc3cc040335f73778c81493eb33fa69e0dc94469dceca8221738b704786a",
+    "src/valorant_lab/bc_failure_analysis.py": "a2345f67cdf166b4589effa86f07d23f7f85a8a6fdd27309881f022caed0f87d",
+    "src/valorant_lab/bc_objective.py": "cfd4c1b27212e3b8dc95fd290b21a331df4a910601fe87aef3925127bb8ffa97",
+    "src/valorant_lab/capture_presets.py": "97695da1921df4dd30fd350c5b0c4de4310a4aa6266512d3b12dde28c1980b1d",
+    "src/valorant_lab/cli.py": "6a993a51c3b799028538ded33798174a9665be77924173452a996eddfd7dc7f6",
+    "src/valorant_lab/cloud.py": "5a1a3250c6aef2ab746c716955c125c9a9ad7861a73938d30df6d094b35bd55a",
+    "src/valorant_lab/correction_finetune.py": "c0404a96c5f31b38b38aa6e87f1a073ddbb33d68dd2723663757522382d5120e",
+    "src/valorant_lab/corrections.py": "b723534a479e70dc41fde15b72199250db3406909f429b93e816771020c261ee",
+    "src/valorant_lab/curriculum.py": "e0b7012731b567d243affb75c7a3e465bef9d9e84c37f800af8b45bf0c7c5af0",
+    "src/valorant_lab/data_comparison.py": "bf39ccbf3281e70a45d9bab4afc3528ede9f8a11a2462588eefa10dbcc2d9d3e",
+    "src/valorant_lab/dataset.py": "ce011cbfa0f44dca6cfc1107c81e82db6221536f2a68bb16460fb8990eabbbe1",
+    "src/valorant_lab/demo_probe.py": "ae3f8c26c1e7b0f0ae9705f4c96bec740f1ad897dca8e166114a21c4e91cac6c",
+    "src/valorant_lab/env.py": "2eaa75e4d8cc54be919f773b70714f81fec2d8896d021357989e67dac3b386ab",
+    "src/valorant_lab/evaluation.py": "df6f9f16b7368e7c3f6d887566da4bfcf8d79db7dc23a79fc628a7a097e2223d",
+    "src/valorant_lab/evaluation_parallel.py": "58ba162c8b33930a1fdda3c5729f2829bf093acb34a721642ff35045af5c2481",
+    "src/valorant_lab/exchange.py": "8ccc6db4e45feafc101ce7c66163462543aff17e96e4c612ebcd62ed3fc19672",
+    "src/valorant_lab/experiments.py": "601c2ef1def71a9e3703db52c2577421f9ca4359f4eaccf58f7d382ab641c02b",
+    "src/valorant_lab/gameplay_diagnostics.py": "5cedbf262a3feb3ddf1c5e0bf67e96b8ac8e19aac522dff6c7b9e81ad0acd6d4",
+    "src/valorant_lab/guidance.py": "a3c773d07323b2e0a83002dcf35c03b7c846d125036e654a0bb81c57a714a22a",
+    "src/valorant_lab/learning.py": "8eb60ece6b8da87f3e5450c071c1219396ed6567fa0098b82f7ba45d76202411",
+    "src/valorant_lab/native_capture.py": "41914646610b2e0fdbc0c6d58dc34d64940b6ca62b53e29c7eb889de3b9e4f0b",
+    "src/valorant_lab/native_plan.py": "921841145fbd56373d75137c2c8e122cc24e9c5ebaad1b26d17f0e9c65fcc451",
+    "src/valorant_lab/native_source.py": "0cbcf0b09cd198ba917bf1a63b023b29b1da8cb46ce85372a8278e8f14de0e9f",
+    "src/valorant_lab/online_learning.py": "e11ef078ddc4929e5497eaaeffd82b402e48f6edb1ddf5f5989ef4c90a91dc07",
+    "src/valorant_lab/paired_replay.py": "ae4d62bb22a500a7dbee5cee94fa7a64059db4b8aa10921011ac9c1e560154b7",
+    "src/valorant_lab/plan_capture.py": "a535a643917f7b03cb3dd42374ed77deb306fb3a99e0d21eece906bef9ea31ea",
+    "src/valorant_lab/plan_metrics.py": "24b1ab41c0f0013156b0a58e60dcbcc6c6a9b7bd0b18fb01db5d45511937ef74",
+    "src/valorant_lab/plan_replay.py": "294f726fba9b0d35d4cabac6a2a2d43e730e2d1219e9da8d4ccbd3daa57f2197",
+    "src/valorant_lab/plan_rpc.py": "e3fe56f5f1436c05e041f6205c11ac655fb226cff038e56733c52d6bdf8d2c58",
+    "src/valorant_lab/policy_actions.py": "ac3df6eb0726473c9b7e6d213dc838bb6838a0d8c9559720f0175d013b699126",
+    "src/valorant_lab/ppo_experiments.py": "d6925355efa17eef47394380bc4d6e8e787cd33632efeb34e37dc5394de92a1e",
+    "src/valorant_lab/protocol.py": "c21d22117a8873603d3ab6f117c17168f9cb3ad00993f0832ca3fca05895edb3",
+    "src/valorant_lab/recording.py": "7d455850f9f27caac2d56bc9f2bf5a3569d246ac74b01ac9e786eaa7b57b8ca9",
+    "src/valorant_lab/recording_batch.py": "8451ce3c4590d5d2b45a734ff0e57942d38c4e963d5bdf2262c55ec514a9bef1",
+    "src/valorant_lab/rehearsal_sampling.py": "f58ef58be94a754cff9039d7258692aac94d2c7b7482b53c590a4127322dd177",
+    "src/valorant_lab/replay.py": "4714ad62f7fc82927963ca9357bc1cbf1bf8b317a84079cb3218bf57fc9d3eb9",
+    "src/valorant_lab/resources.py": "65aa0766b18e5c3f25a2f5bf69b02cd0c74828c28bfb4b29b5f27f0ad27f0d2a",
+    "src/valorant_lab/retention.py": "45bea6291b80c009322966e75d63069fd1b3548038022353e43329b324f57236",
+    "src/valorant_lab/scenario.py": "822b8159d76cfe46693616c213b0909ad96c425f3b3733ddeeb31b12b2061abe",
+    "src/valorant_lab/sequence/__init__.py": "73b867f33c2dd220f9a4cd17a365103a43151fa5e0aedaec3ec7b1b621c73ac2",
+    "src/valorant_lab/sequence/action_bridge.py": "f312ed2f8b4a96885b10ddf2a7e4af1ef5e5be424b9ab5e5480d68292ad321d8",
+    "src/valorant_lab/sequence/batching.py": "c9a3661b78544df7730a32f21be5887639fcabc608f5682ef7ebe7bb603bd905",
+    "src/valorant_lab/sequence/cache.py": "32b850175114b3339ba9c1b7ebc5c10d967dd109195253e229a595a3aef7caf1",
+    "src/valorant_lab/sequence/contract.py": "69256e7835fd57a9d6b0e23da7a6afa63722cb758b48ad5fd1ca7f357a38cbc5",
+    "src/valorant_lab/sequence/controlled_diagnostic.py": "b6656a871917f608feb7938b7218a685045b085f88ec4d9372a4bcc9c1cf639e",
+    "src/valorant_lab/sequence/data.py": "a1ad64bdacf22d2f0187a2d2aac266827f7e20ef9ed037f20679b3c70b26a6c4",
+    "src/valorant_lab/sequence/diagnostic_batch.py": "31e7c9f3a908ecee6c23e56985ab712852f24c58fb5fbcfbe7747a402ce62ba9",
+    "src/valorant_lab/sequence/diagnostics.py": "00417afd1386b2944206500daf851689801d023c7e1668ada5d69a93fe67f9cf",
+    "src/valorant_lab/sequence/evaluation.py": "8e7a58a20194d3bcc30873bc83e77241b2b1b96fe3b71a452d6e57c99ea2b8d8",
+    "src/valorant_lab/sequence/full_source.py": "d460e8848ea00e36fa22d89aea7018e27b26f58135791e192f0abe96d191cb2b",
+    "src/valorant_lab/sequence/initialization.py": "22bd594d70806ceb4ce96e1f6afb41808d58652ba4601856a5777d5b7c3d43de",
+    "src/valorant_lab/sequence/keras_compat.py": "8af4ee8d53ced3907adbbf39691b00764b115a1ebc03917427f5c03bb6d881c2",
+    "src/valorant_lab/sequence/objective.py": "706e771ccd8ad8d642d9f5d4748844b8a108f18bd76322b58b1e291026229fed",
+    "src/valorant_lab/sequence/plan_evaluation.py": "e04072aa297e3fc57b0c8be68c83f137885dccc33925552d151f41a6e333c37a",
+    "src/valorant_lab/sequence/plan_model.py": "6cccdba60343a619c9575f9fc3294459ced85d8eab664a1530c3ca9e9d46e29b",
+    "src/valorant_lab/sequence/plan_training.py": "bea3108d7ba265f45e14b5bd2072ddf3cde1821170406c51358016374f3971c4",
+    "src/valorant_lab/sequence/policy.py": "8b0af772de8fa2fe102e117a04f76b9af777f807a0f11e4298f62fb0a481a3aa",
+    "src/valorant_lab/sequence/source_plan.py": "8c80b45755f9955143bb4e4e05468ebf1fcfd4622a300f3de9df0ea5737d9be0",
+    "src/valorant_lab/sequence/source_runtime.py": "6aed69113cbb31c18d6d1d6c2ad6d8ee202d12dc4f11899a84f546ed87613ab5",
+    "src/valorant_lab/sequence/training.py": "00d8390c238fe735e55f5f459626efbf18938611b916ff4bef8262c9cd0e40fe",
+    "src/valorant_lab/source_capture.py": "1ae8f2df11cdb777693ce1e04f420dddf3dfb33698a66b920eeb68dc2f48c50c",
+    "src/valorant_lab/source_replay.py": "14bc60d7bf3eed2644809d54cb9a225801464305a372b45feff406ef792de548",
+    "src/valorant_lab/takeover.py": "e4beec737dc7a2dd0b25a26388f05ebad9064d74dbc86f1dae3c9ea2f05e61bc",
+    "src/valorant_lab/view_recovery.py": "c6fef8131538e4361c2f22b31de9274880930edd9b77d979667847813af40fb6",
+    "src/valorant_lab/web_control.py": "e5c1d04d4e3c7baf57bd0260a4fd03fee588b754b9ba9546eb799e391b24dcc9",
+    "src/valorant_lab/windows_app.py": "21e2340aafe572d680c2f91e4c8ada930a9608184bfcf808f218e62a5c7b3e6b",
+    "start_source_plan_recording.cmd": "ff1d9ce9f2e5ef28e59d5f7e931f9b5333716b82f311ca86e79f1f47b9c3ecfa",
+    "tests/serve_web_fixture.py": "3f9cf6acbbdfb07477677d501efb7effa6ff64247e67750ec351cc23c2b22798",
+    "tests/source_actuator/Program.cs": "0c3bcf4eed97efa5961f1aa85fb8791e82bf13cc25ebb602fa24b857fbfbff6d",
+    "tests/source_actuator/SourceActuatorCheck.csproj": "8222cc87a01717050b16e4bea07ee849e3b6e5b1eaec9c770f08db53b22260d1",
+    "tests/source_plan_actuator/Program.cs": "2d1ad048d5ff881183e7f49478188efea856ba7885da35c73b4b952f449c7007",
+    "tests/source_plan_actuator/SourcePlanCheck.csproj": "f4db0781f93e50464a93f792062dd520e45a7f798a6f3c5b513a5b4bf6419744",
+    "tests/test_bc_data.py": "b5804cb10cc8127a1f9edb7fdf3e4cff44f77707e10cca2c3c341be4ca57c487",
+    "tests/test_bc_diagnostics.py": "c177252e176109d993e4c06322650a91d5e82ac5440f465c8afa24e996e0b411",
+    "tests/test_bc_failure_analysis.py": "89cf50d40621e00124f93a497f581216f211ecce92ddbff4bd2de96643aad223",
+    "tests/test_bc_learning.py": "65ee98684ef955d52007acd277548dda5e514d3a5246fcdf1bc31b6c4943914f",
+    "tests/test_bootstrap.py": "85ca76bbe550d6c3b98e8196558909186239c77da3679b3a6ca92764336f0fea",
+    "tests/test_capture_presets.py": "ced54c9fecbdbce1987b34ea989b3df72b8084e51c7d733e291e0ebd147a348d",
+    "tests/test_cloud.py": "0e4c74e11b3345280f3a6d59b274a89cb1a57922362607569cb4e39b72d07e29",
+    "tests/test_correction_finetune.py": "7f2f6e384ef2f15f8b605c9f2618c3aeeeeaa96e122a69573ad9f38d9465c9ba",
+    "tests/test_curriculum.py": "c8684d56744074262ea9075350a97e685078ef08a2e3f5ce5516f2f2e35a5233",
+    "tests/test_data_comparison.py": "23be28ed81efb258285ad0c298170fcd8d33d8ae6d3227b78b21fee0471e4f75",
+    "tests/test_data_partitions.py": "dc6a7fa0a6b8f0deda3562e92a0e08e9cdbb011452294f10b1d79bb77ea8f20a",
+    "tests/test_demo_probe.py": "9f06308963c5f9d7b66b4dc03a4d09665272974f036d0f7da036cd5d66370230",
+    "tests/test_download_resources.py": "21935a1e2f5a420a8cc0209abd94dc7bbac77ae8ced3375298f750ddb9a7ac45",
+    "tests/test_environment.py": "c1498e58736befb8c1cdd140aba7a2fc57c648656c689b3f947dc3edcbe69411",
+    "tests/test_evaluation_parallel.py": "b6b2fa11ce2c60e5e10d20f503efa1a53f0be26d8d35004ba656c81f092d754e",
+    "tests/test_event_rehearsal.py": "bc3d9f46f49733ca02e2540a9518de6bb4289c408a726a950fce0bb3310ac4b5",
+    "tests/test_exchange_native.py": "938b46a405dc6b6d341bf9eab33801b102d92aea33d7043e6e9f292a00e7fcd6",
+    "tests/test_exchange_publish.py": "b2be43342e02a33d7d0cfbfdaeba59a26b39b011a956f739ccee891b47c3a5f2",
+    "tests/test_experiments.py": "a03e5ac03637933b39937ae707a734036fbbe801dca9e25b1e83a14484c7e009",
+    "tests/test_gameplay_diagnostics.py": "ffe718359013b7cacdec4b085606b1394e3badfdd33acb0bc8d4f5e9c2fb6945",
+    "tests/test_guidance.py": "1b58d54cd33427db8e8936aed9e82668ec7b11caee395acc12bf792e27c3984e",
+    "tests/test_history_padding.py": "d800c68bfab8c633edaec0c459fba9cf0ea866737504a3e4d56537871764460d",
+    "tests/test_idle_rehearsal.py": "d18313c49644c37ddb97340ca9b766ef2e8b3fba64a4a3c3b29323715b9df189",
+    "tests/test_learning_pipeline.py": "a59e0dbeffa4072db3dae2ec0f3f372b69b8205bf7f7da05b183eddb8d742bcb",
+    "tests/test_native_takeover.py": "74550d73bc502d04b722f660c4e697c729e2d1cf11fbf1fdec7f7f7de365a09c",
+    "tests/test_paired_replay.py": "e92a2f522b8175f87073f3be830bc9202637dd025384eee666c20f95d23403a4",
+    "tests/test_plan_capture.py": "d22d0b7abb82f8a9631ca94ff67eb039e4ad45958487cfcbcedaac065d8a0b6b",
+    "tests/test_plan_evaluation.py": "f0394a3cc7c684af654d8a46d816341ce7125c85b7bfb7eec5b0891c09492b7e",
+    "tests/test_plan_execution.py": "652b3f506fa821845fea4ec7e929ddacc92c85e2bf3387662f10d0fb26981f6c",
+    "tests/test_plan_learning_torch.py": "dca8e59b0d144ef091b35fec1c2771d71ade0c9cb6740fceea767a8c87b5826c",
+    "tests/test_plan_training.py": "bc4e8bd21d4d95c8a631db6ae5bdfbe5bb35d29b64e96d9f910a1644509366b6",
+    "tests/test_plan_windows_prepare.py": "778f8dfba656b35df80d4026e7b4d9cd34f28245f32b045151d82e360f2ed2e4",
+    "tests/test_policy_actions.py": "7497de4a4a1b1d19af29408b794cf7f032cc972b984454306f36d98309088369",
+    "tests/test_ppo_experiments.py": "e5a6c6656e9cd418a80237fd70cc5dbcf2961169bf726ba140b8e969427c879c",
+    "tests/test_quickstart.py": "8668531bdd9a2a58a27097cfeca3d661429a4999a1bc0f6403b37bcd73f76a09",
+    "tests/test_recording_batch.py": "54849e749c19788f53d7f6b4d5cfe5378ed281de107f2a5ee76c15e7e58440b8",
+    "tests/test_recording_ui.py": "4382fb75990282d7bd08ecfb7a0e376fbad4cd8edf5ca4dbe4a420b7841dad02",
+    "tests/test_rehearsal_sampling.py": "fd99f40273f0e29aec176d1bdf69fdec7e619466cdddcddacd60930388d777e4",
+    "tests/test_reset_rehearsal.py": "eb01fb07939820d13c983c039a1c367539be87fc3b5aca8f54fa9741dee47534",
+    "tests/test_resource_landing.py": "873d91f4d8fe23593143a48d31a0aec9e7f93387eb389b03b509415985e2c3af",
+    "tests/test_resources.py": "f1d5a94ed5743a19b5cb2f7c04927c7480496390dfa94a66b4985ae7b661f39a",
+    "tests/test_retention.py": "f7ff0fd57ab40634410b37207b3e09189252d1c2a5895e16d7a87951ed661661",
+    "tests/test_sequence_batching.py": "16034b5e23136ca9b92099c9acebb673d257ab0a581bee68c9e1c504138621dd",
+    "tests/test_sequence_goal_validation.py": "ef5ee910be9328b9f8869c392b3cf91a2eda987f95f32b3558e83d8364361e4e",
+    "tests/test_sequence_idle_jitter.py": "7b9e1f93a1d29d42fcd2cb8508df85c28693171c54fe3332a3ec3993dfcf2ab1",
+    "tests/test_sequence_policy.py": "7ef2551ef11286ceeda80eb46f4127d43a3d3daec2c985fa6775f4b703206fd3",
+    "tests/test_sequence_schedule.py": "16f75109c426fe0b2a5cb6bfa9e9e683f82f09f009e8d43835a89756da4013f3",
+    "tests/test_sequence_visual_checkpoint.py": "381c96f8d44d7786a39c588e34fba994d6e8a65a92f0dc226891f89dc4653544",
+    "tests/test_source_capture.py": "61fd112b2b53468b82324915593152b828a0c58fe2e0d89bb70ddb3e1f310d33",
+    "tests/test_source_plan.py": "dc2fc7191e132c78d178da94b26a1570878c1257957501862797520897bfa0e8",
+    "tests/test_source_replay.py": "8254533f8f081064ad0569ce8e04f790fcbfadb9714334d5a135c862edd40365",
+    "tests/test_source_runtime.py": "c1eac122c9ffa485691921cfc0ef0b4e6e157b6fd8972bd593adb601fc9226c3",
+    "tests/test_source_transport.py": "f47e0941500befbf510a205ff116753f7f32dca90b82902d131a724322664d59",
+    "tests/test_takeover_cases.py": "7b31c41e096de1937149a52986b2a20415acec47d4d8e6c2ffa7ad36976315ea",
+    "tests/test_takeover_dataset.py": "1716602b4330b782fd48f88aa33ffe8fa1f5986a92f0ed4e7d226c35afaf830f",
+    "tests/test_view_recovery.py": "62daec8866f602b98ad57efc16fb78a3eb01247b07a01193b7cf2aa847dad394",
+    "tests/test_web_control.py": "834166408c0f2aadc0aa892050757a463f79be7c4e5ffb6c9280c2fcdad34860"
+  },
+  "final_source_identity_scope": "Final admission/entry code; no retroactive claim of a new 60-second probe or model/game evaluation.",
+  "final_runtime_identity": {
+    "schema": "source-plan-engineering-identity-v2",
+    "runtime_sha256": "a083090a91ee88fc4f1906156bf15253f84ac5cf4b226c6d2cc9e3ea28351272",
+    "policy_execution_source": {
+      "src/valorant_lab/sequence/plan_model.py": "6cccdba60343a619c9575f9fc3294459ced85d8eab664a1530c3ca9e9d46e29b",
+      "src/valorant_lab/sequence/source_plan.py": "8c80b45755f9955143bb4e4e05468ebf1fcfd4622a300f3de9df0ea5737d9be0",
+      "src/valorant_lab/sequence/source_runtime.py": "6aed69113cbb31c18d6d1d6c2ad6d8ee202d12dc4f11899a84f546ed87613ab5",
+      "src/valorant_lab/sequence/full_source.py": "d460e8848ea00e36fa22d89aea7018e27b26f58135791e192f0abe96d191cb2b",
+      "src/valorant_lab/plan_rpc.py": "e3fe56f5f1436c05e041f6205c11ac655fb226cff038e56733c52d6bdf8d2c58",
+      "src/valorant_lab/protocol.py": "c21d22117a8873603d3ab6f117c17168f9cb3ad00993f0832ca3fca05895edb3"
+    }
+  },
+  "final_process_observation": {
+    "active_compute": [],
+    "observed_unix": 1796208091.599264,
+    "formal_training_updates": 0,
+    "capability_episodes": 0
+  },
+  "windows_prepare": {
+    "status": "ready",
+    "started": 1796207363.7869809,
+    "finished": 1796207400.1962402,
+    "expected_peak_bytes": 712376443,
+    "source_project_bytes": 443940987,
+    "dll_sha256": "d4ab91537ba529facc4943ca71db9e68714fd1c68a90c16196c719c3edca03c3"
+  },
+  "tests": {
+    "server_initial": {
+      "passed": 56,
+      "failed": 2,
+      "cause": "Synthetic RGB fixture below required actual size; production rule preserved."
+    },
+    "server_torch_after_fixture_fix": {
+      "passed": 6,
+      "real_policy_updates": 0,
+      "synthetic_tiny_model_updates": 2
+    },
+    "server_final_admission": {
+      "passed": 16,
+      "seconds": 0.25
+    },
+    "windows_prepare_light": {
+      "passed": 4
+    },
+    "counts_overlap": true
+  },
+  "storage_observation": {
+    "local_batch_bytes": 4871473,
+    "local_isolated_windows_engine_bytes": 445001464,
+    "local_c_free_bytes": 3856683008,
+    "local_d_free_bytes": 9010159616,
+    "server_instance_free_bytes": 121069682688,
+    "local_budget_bytes": 2147483648,
+    "deleted_bytes_this_batch": 0
+  },
+  "cleanup": {
+    "status": "automatic_approval_rejected",
+    "reason": "blocked by policy",
+    "retried": false
+  }
+}

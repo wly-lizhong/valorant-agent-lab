@@ -28,6 +28,28 @@ public sealed class MovementCombatMode : MovementMode
         };
     }).ToArray();
     public int MovingShotCount => MovingShots;
+    public object[] ViewDiagnostics(Camera3D camera) => bots.Select((b, i) => {
+        bool exists = GodotObject.IsInstanceValid(b.Body) && !b.Body.IsQueuedForDeletion();
+        if (!exists) return (object)new { index = i, exists = false };
+        Vector3 head = b.Body.Head, feet = b.Body.Feet;
+        Vector2 hp = camera.UnprojectPosition(head), fp = camera.UnprojectPosition(feet);
+        var eye = ((GameSession)G).View.Eye;
+        var delta = head - eye;
+        var view = ((GameSession)G).View;
+        return (object)new {
+            index = i, exists = true, dead = b.Body.Dead,
+            head_world = new[] { head.X, head.Y, head.Z },
+            head_pixel = new[] { hp.X, hp.Y }, feet_pixel = new[] { fp.X, fp.Y },
+            // Geometric proxy, NOT segmentation or measured visible-pixel area.
+            angular_head_error = view.AngleTo(head),
+            yaw_error = Mathf.Wrap(Mathf.RadToDeg(Mathf.Atan2(delta.X, -delta.Z)) - view.ViewYaw, -180f, 180f),
+            pitch_error = Mathf.RadToDeg(Mathf.Atan2(delta.Y, new Vector2(delta.X, delta.Z).Length())) - view.ViewPitch,
+            head_line_of_sight = G.LineOfSight(eye, head),
+            behind_camera = camera.IsPositionBehind(head),
+            head_in_viewport = camera.GetViewport().GetVisibleRect().HasPoint(hp),
+            horizontal_distance = new Vector2(feet.X - eye.X, feet.Z - eye.Z).Length()
+        };
+    }).ToArray();
     public int Waypoint { get; private set; }
     public bool RouteComplete => Waypoint >= config.Waypoints.Length;
     public float GoalDistance => ((GameSession)G).PlayerFeet.DistanceTo(config.GoalPosition);

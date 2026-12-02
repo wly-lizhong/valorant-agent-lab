@@ -22,6 +22,7 @@ SCHEMA = "valorant-exchange-v1"
 DEFAULT_REPO = "wly-lizhong/valorant-agent-lab"
 MAX_BUNDLE = 1800 * 1024**2
 MAX_EXPANDED = 4 * 1024**3
+KINDS = ('tasks', 'demos', 'source-clips', 'source-plans')
 
 
 def upstream():
@@ -31,6 +32,14 @@ def upstream():
 def validate_item(directory, kind, *, allow_legacy_tasks=False):
     if directory.is_symlink():
         raise ValueError("Exchange item directory may not be a symlink")
+    if kind == 'source-clips':
+        from .source_capture import load_clip
+        meta, _ = load_clip(directory, require_accepted=True)
+        return meta, ['capture.json', *sorted(meta['files'])]
+    if kind == 'source-plans':
+        from .plan_capture import load_plan_clip
+        meta, _ = load_plan_clip(directory, require_accepted=True)
+        return meta, ['capture.json', *sorted(meta['files'])]
     if kind == "tasks":
         if not re.fullmatch(r"[0-9a-f]{16}", directory.name):
             raise ValueError("Invalid correction ID")
@@ -83,14 +92,16 @@ def validate_item(directory, kind, *, allow_legacy_tasks=False):
 
 def pack(directory, kind, output):
     directory, output = Path(directory), Path(output)
-    if kind not in ("tasks", "demos"):
+    if kind not in KINDS:
         raise ValueError("Unknown exchange kind")
-    pattern = "*/case.json" if kind == "tasks" else "episode-*/episode.json"
+    patterns = {'tasks': '*/case.json', 'demos': 'episode-*/episode.json',
+                'source-clips': 'source-*/capture.json', 'source-plans': 'plan-*/capture.json'}
+    pattern = patterns[kind]
     entries = []
     for path in sorted(directory.glob(pattern)):
         if kind == "tasks" and json.loads(path.read_text(encoding="utf-8")).get("schema") == "valorant-correction-v1":
             continue  # Retain old development evidence on disk; never re-publish it for training.
-        if kind == "demos" and not json.loads(path.read_text(encoding="utf-8")).get("accepted"):
+        if kind in ("demos", 'source-clips', 'source-plans') and not json.loads(path.read_text(encoding="utf-8")).get("accepted"):
             continue
         _, names = validate_item(path.parent, kind)
         for name in names:
@@ -149,7 +160,7 @@ def unpack(archive, destination, expected_kind=None):
                 raise ValueError("Oversized bundle manifest")
             m = json.loads(z.read("bundle.json"))
             kind = m.get("kind")
-            if (m.get("schema") != SCHEMA or kind not in ("tasks", "demos")
+            if (m.get("schema") != SCHEMA or kind not in KINDS
                     or expected_kind and kind != expected_kind or m.get("upstream_sha256") != upstream()):
                 raise ValueError("Bundle format/kind/upstream version mismatch")
             names = [f["path"] for f in m["files"]]
@@ -157,7 +168,10 @@ def unpack(archive, destination, expected_kind=None):
                 raise ValueError("Archive inventory mismatch")
             for meta in m["files"]:
                 name = meta["path"]
-                if not re.fullmatch(r"items/(?:episode-)?[0-9a-f]{16}/(?:case\.json|failure-context\.json|failure\.png|replay-prefix\.json|takeover-reference\.json|history-[0-3]\.png|episode\.json|diagnostics\.jsonl|chunk-[0-9]{5}\.npz)", name):
+                old_path = re.fullmatch(r"items/(?:episode-)?[0-9a-f]{16}/(?:case\.json|failure-context\.json|failure\.png|replay-prefix\.json|takeover-reference\.json|history-[0-3]\.png|episode\.json|diagnostics\.jsonl|chunk-[0-9]{5}\.npz)", name)
+                source_path = kind == 'source-clips' and re.fullmatch(r"items/source-[0-9a-f]{16}/(?:capture\.json|native\.json|steps\.jsonl|labels\.json|prefix\.json|handoff\.json|handoff\.rgb\.gz|handoff-verification\.json|first-human-verification\.json|(?:frame|anchor)-[0-9]{6}\.rgb\.gz)", name)
+                plan_path = kind == 'source-plans' and re.fullmatch(r"items/plan-[0-9a-f]{16}/(?:capture\.json|request\.json|native\.json|steps\.jsonl|labels\.json|prefix\.json|handoff\.json|handoff\.rgb\.gz|handoff-verification\.json|first-human-verification\.json|(?:frame|anchor)-[0-9]{6}\.rgb\.gz)", name)
+                if not (source_path or plan_path or (kind not in ('source-clips', 'source-plans') and old_path)):
                     raise ValueError("Unsafe archive path")
                 info = z.getinfo(name)
                 if info.file_size != meta["size"] or ((info.external_attr >> 16) & 0o170000) == 0o120000:
@@ -245,6 +259,11 @@ def gh(*args):
 
 def push(directory, kind, repo=DEFAULT_REPO):
     tag = f"{kind}-{time.strftime('%Y%m%d-%H%M%S', time.gmtime())}-{uuid.uuid4().hex[:6]}"
+    # A first upload has no receipt directory yet. Fail before publishing if
+    # the directory cannot be created, rather than reporting a successful
+    # remote upload as a generic local FileNotFoundError afterwards.
+    published = resource_root('run') / 'exchange' / 'published'
+    published.mkdir(parents=True, exist_ok=True)
     with temporary_workspace(tag, 1024**2) as work:
         archive = pack(directory, kind, work / (tag + ".valab.zip"))
         # Explicit SHA: never let a release tag drift to an unrelated default-branch commit.
@@ -253,8 +272,14 @@ def push(directory, kind, repo=DEFAULT_REPO):
         notes.write_text("跨平台训练数据交换。导入前验证 SHA-256、上游版本和训练/验证分组。\n", encoding="utf-8")
         gh("release", "create", tag, archive, str(archive) + ".sha256", "--repo", repo,
            "--target", sha, "--prerelease", "--latest=false", "--title", f"{kind} 数据交换 {tag}", "--notes-file", notes)
-        write_json(resource_root('run')/'exchange/published'/f'{tag}.json',
-                   {'tag':tag,'repo':repo,'sha256':sha256(archive),'bytes':archive.stat().st_size})
+        try:
+            write_json(published / f'{tag}.json',
+                       {'tag':tag,'repo':repo,'sha256':sha256(archive),'bytes':archive.stat().st_size})
+        except OSError as error:
+            raise RuntimeError(
+                f'数据已上传到 GitHub（批次：{tag}），但本地上传回执保存失败。'
+                f'请勿重复上传；请先核对该批次并修复本地记录。原始错误：{error}'
+            ) from error
     return tag
 
 
@@ -276,7 +301,7 @@ def pull(destination, kind, repo=DEFAULT_REPO, tag=None):
                 total["archived"] = total.get("archived", 0) + result["archived"]
             total["batches"] += 1
         return total
-    if not tag or not re.fullmatch(r"(?:tasks|demos)-[0-9]{8}-[0-9]{6}-[0-9a-f]{6}", tag) or not tag.startswith(kind + "-"):
+    if not tag or not re.fullmatch(r"(?:tasks|demos|source-clips|source-plans)-[0-9]{8}-[0-9]{6}-[0-9a-f]{6}", tag) or not tag.startswith(kind + "-"):
         raise ValueError("未找到对应的数据 Release；也可用 --tag 指定批次")
     assets=json.loads(gh('release','view',tag,'--repo',repo,'--json','assets'))['assets']
     selected=[a for a in assets if a['name'].endswith(('.valab.zip','.valab.zip.sha256'))]
@@ -295,7 +320,7 @@ def pull(destination, kind, repo=DEFAULT_REPO, tag=None):
 def main():
     p = argparse.ArgumentParser(description="纠错题 / 示范的跨平台交换；公开仓库的附件同样公开")
     p.add_argument("action", choices=["pack", "unpack", "push", "pull"])
-    p.add_argument("--kind", choices=["tasks", "demos"], required=True)
+    p.add_argument("--kind", choices=list(KINDS), required=True)
     p.add_argument("--directory", required=True)
     p.add_argument("--archive")
     p.add_argument("--repo", default=DEFAULT_REPO)

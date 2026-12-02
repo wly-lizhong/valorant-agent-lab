@@ -13,7 +13,10 @@ public partial class AgentBridge : Node
 {
     const string EngineIdentity = "ca-val-aim-v2.15.0-lab-v3";
     const string VisualRevision = "fixed-step-visuals-v4";
-    record Request(JsonElement Data, TaskCompletionSource<string> Completion);
+    record Request(JsonElement Data, TaskCompletionSource<string> Completion, double ReceivedWall)
+    {
+        public byte[]? BinaryFrame { get; set; }
+    }
     readonly GameSession session;
     readonly AgentConfig config;
     readonly TcpListener listener;
@@ -40,7 +43,7 @@ public partial class AgentBridge : Node
     }
     public override void _Ready()
     {
-        if (humanDirectory != null) { HumanSetup(); return; }
+        if (humanDirectory != null) { if (SourceHuman) SourceHumanSetup(); else HumanSetup(); return; }
         listener.Start(1);
         File.WriteAllText(readyPath, JsonSerializer.Serialize(new {
             protocol = 1, revision = 2, port = ((IPEndPoint)listener.LocalEndpoint).Port,
@@ -48,6 +51,8 @@ public partial class AgentBridge : Node
             action_sizes = config.ActionSizes, clock = realtime ? "realtime" : "lockstep",
             completion_rule = config.CompletionRule,
             visual_revision = VisualRevision,
+            source_protocol = "csgo-full-v1",
+            source_rgb_transport = "raw-bytes-v1",
             render_device = RenderingServer.GetVideoAdapterName(),
             render_vendor = RenderingServer.GetVideoAdapterVendor()
         }));
@@ -74,14 +79,18 @@ public partial class AgentBridge : Node
                         {
                             using var parsed = JsonDocument.Parse(line);
                             var completion = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
-                            requests.Enqueue(new Request(parsed.RootElement.Clone(), completion));
+                            var request = new Request(parsed.RootElement.Clone(), completion, Clock);
+                            requests.Enqueue(request);
                             await writer.WriteLineAsync(await completion.Task.WaitAsync(cancel.Token));
+                            if (request.BinaryFrame is { } pixels)
+                                await stream.WriteAsync(pixels, cancel.Token);
                         }
                         catch (JsonException) { await writer.WriteLineAsync("{\"ok\":false,\"error\":\"Invalid JSON\"}"); }
                     }
                 }
                 catch (Exception error) when (error is IOException or SocketException)
                 { GD.PrintErr("[agent-lab] client disconnected: " + error.Message); }
+                finally { sourceDisconnected = true; }
             }
         }
         catch (Exception error) when (error is OperationCanceledException or ObjectDisposedException or SocketException)
@@ -133,6 +142,7 @@ public partial class AgentBridge : Node
     {
         if (humanDirectory != null)
         {
+            if (SourceHuman) { SourceHumanProcess(); session.AgentRender(); return; }
             double processStart = Clock;
             HumanProcess();
             HumanProfile("process", processStart);
@@ -141,7 +151,15 @@ public partial class AgentBridge : Node
             HumanProfile("render", renderStart);
             return;
         }
-        if (realtime && running && !resetRequired)
+        // Submit commands that arrived before this physics pass before consuming
+        // its next tick, not one frame afterwards at the end of _Process.
+        if (sourceMode && !busy && requests.TryDequeue(out var sourceRequest))
+        {
+            busy = true;
+            Handle(sourceRequest);
+        }
+        if (sourceMode) SourceProcess(delta);
+        if (!sourceMode && realtime && running && !resetRequired)
         {
             double now = Clock;
             double elapsed = now - lastTickWall;
@@ -174,8 +192,16 @@ public partial class AgentBridge : Node
             var data = request.Data;
             id = data.GetProperty("id").GetInt32();
             string command = data.GetProperty("command").GetString() ?? "";
+            if (command.StartsWith("source_"))
+            {
+                // Source waits complete on CaptureSource's rendering-thread callback.
+                // Re-posting to Godot would hold a finished frame until another frame.
+                await HandleSource(request, id, command, data).ConfigureAwait(false);
+                return;
+            }
             if (command == "close")
             {
+                SourceRelease();
                 running = false;
                 request.Completion.TrySetResult(JsonSerializer.Serialize(new { id, ok = true }));
                 GetTree().CreateTimer(.1).Timeout += () => GetTree().Quit();
@@ -183,10 +209,13 @@ public partial class AgentBridge : Node
             }
             if (command == "reset")
             {
+                if (sourceMode) Engine.MaxFps = 120;
+                sourceMode = false; source.Reset();
                 ResetEpisode(data.TryGetProperty("seed", out var value) ? value.GetInt32() : 0);
             }
             else if (command == "step")
             {
+                if (sourceMode) throw new InvalidOperationException("Legacy step is forbidden in source control mode");
                 // A realtime episode may finish while the client is still inferring.
                 if (resetRequired && !realtime) throw new InvalidOperationException("Call reset before step / after episode end");
                 if (!resetRequired)
@@ -210,17 +239,25 @@ public partial class AgentBridge : Node
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             using var image = GetViewport().GetTexture().GetImage();
             if (image == null || image.IsEmpty()) throw new InvalidOperationException("Renderer returned no pixels");
+            bool diagnostic = data.TryGetProperty("diagnostic", out var diag) && diag.GetBoolean();
+            image.Convert(Image.Format.Rgb8);
+            object? diagnosticFrame = diagnostic ? new {
+                width = image.GetWidth(), height = image.GetHeight(),
+                rgb = Convert.ToBase64String(image.GetData()), view = session.AgentViewDiagnostics()
+            } : null;
             image.Resize(config.Width, config.Height, Image.Interpolation.Bilinear);
             image.Convert(Image.Format.Rgb8);
             var info = Info();
             request.Completion.TrySetResult(JsonSerializer.Serialize(new {
                 id, ok = true, protocol = 1, revision = 2, rgb = Convert.ToBase64String(image.GetData()),
-                width = config.Width, height = config.Height, reward = rewardPending, terminated, truncated, info
+                width = config.Width, height = config.Height, reward = rewardPending, terminated, truncated, info,
+                diagnostic = diagnosticFrame, view = diagnostic ? null : session.AgentViewDiagnostics()
             }));
             rewardPending = 0; rewards.Clear();
         }
         catch (Exception error)
         {
+            SourceRelease();
             resetRequired = true; running = false;
             session.AgentSetAction(config, config.Noop);
             request.Completion.TrySetResult(JsonSerializer.Serialize(new { id, ok = false, error = error.Message }));
@@ -270,7 +307,8 @@ public partial class AgentBridge : Node
     }
     public override void _ExitTree()
     {
-        HumanClose();
+        sourceTrace?.Dispose();
+        if (SourceHuman) SourceHumanClose(); else HumanClose();
         cancel.Cancel(); listener.Stop(); Mover.KeyOverride = null;
     }
 }

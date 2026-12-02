@@ -1,0 +1,1066 @@
+{
+  "schema": "g2-recorder-evidence-v1",
+  "checked_at": 1796196227.0010698,
+  "learning_updates": 0,
+  "attempts": [
+    {
+      "attempt": "r1",
+      "status": "failed",
+      "phase": "tests",
+      "started": 1796195191.656923,
+      "finished": 1796195210.3436303,
+      "error": "RuntimeError('tests exit 4; first error retained')",
+      "passed": null
+    },
+    {
+      "attempt": "r2",
+      "status": "failed",
+      "phase": "engineering",
+      "started": 1796195371.7704303,
+      "finished": 1796195574.0551019,
+      "error": "RuntimeError('engineering exit 1; first error retained')",
+      "passed": null
+    },
+    {
+      "attempt": "r3",
+      "status": "completed",
+      "phase": "gate_passed",
+      "started": 1796195751.1492875,
+      "finished": 1796196027.1864824,
+      "error": null,
+      "passed": true
+    }
+  ],
+  "recipes": [
+    {
+      "trial": "01",
+      "clip_id": "source-72cf99561ca84e42",
+      "capture_sha256": "5bce2b0c443145e39958090d7912b2a6bda25cbe01b059593adf73d92e057d53",
+      "windows": 64,
+      "quality": {
+        "unstable_button_windows": 0,
+        "saturated_windows": 0,
+        "expert_windows": 64
+      },
+      "behavior": {
+        "nonzero_mouse_ticks": 16,
+        "key_ticks": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_keys": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "max_displacement": 0.0,
+        "final_shots": 0,
+        "final_ammo": 25
+      },
+      "passed": true,
+      "preparation": {
+        "kind": "unrecorded_weapon_warmup_then_seed_reset",
+        "wall_seconds": 6.053049560636282,
+        "ticks": 45,
+        "shots_before_reset": 1,
+        "reset_simulation_time": 0,
+        "reset_shots": 0
+      },
+      "conditions": [
+        {
+          "mode": "raw",
+          "delay_ms": 0,
+          "passed": true,
+          "state_mismatches": 0,
+          "final": {
+            "index": 63,
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "images": [
+            {
+              "index": 0,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 1,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 3,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 32,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 63,
+              "coarse_mae": 0.0,
+              "passed": true
+            }
+          ],
+          "wall_seconds": 9.074904628098011,
+          "max_position_error": 0.0,
+          "max_yaw_error": 0.0,
+          "max_pitch_error": 0,
+          "max_shot_error": 0
+        },
+        {
+          "mode": "derived",
+          "delay_ms": 0,
+          "passed": true,
+          "state_mismatches": 0,
+          "final": {
+            "index": 63,
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "images": [],
+          "wall_seconds": 8.86216251179576,
+          "max_position_error": 0.0,
+          "max_yaw_error": 0.0039844000000073265,
+          "max_pitch_error": 0,
+          "max_shot_error": 0
+        },
+        {
+          "mode": "derived",
+          "delay_ms": 25,
+          "passed": true,
+          "state_mismatches": 0,
+          "final": {
+            "index": 63,
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "images": [],
+          "wall_seconds": 9.666194144636393,
+          "max_position_error": 0.0,
+          "max_yaw_error": 0.003984000000002652,
+          "max_pitch_error": 0,
+          "max_shot_error": 0
+        }
+      ]
+    },
+    {
+      "trial": "02",
+      "clip_id": "source-7c3697bd22e3409d",
+      "capture_sha256": "0dd8d0db66f97d67451ca94efab03c86829f341d85cf7474114035f996cc7110",
+      "windows": 64,
+      "quality": {
+        "unstable_button_windows": 0,
+        "saturated_windows": 0,
+        "expert_windows": 64
+      },
+      "behavior": {
+        "nonzero_mouse_ticks": 16,
+        "key_ticks": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_keys": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "max_displacement": 0.0,
+        "final_shots": 0,
+        "final_ammo": 25
+      },
+      "passed": true,
+      "preparation": {
+        "kind": "unrecorded_weapon_warmup_then_seed_reset",
+        "wall_seconds": 0.9814792890101671,
+        "ticks": 45,
+        "shots_before_reset": 1,
+        "reset_simulation_time": 0,
+        "reset_shots": 0
+      },
+      "conditions": [
+        {
+          "mode": "raw",
+          "delay_ms": 0,
+          "passed": true,
+          "state_mismatches": 0,
+          "final": {
+            "index": 63,
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0.0,
+            "shot_error": 0
+          },
+          "images": [
+            {
+              "index": 0,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 1,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 3,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 32,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 63,
+              "coarse_mae": 0.0,
+              "passed": true
+            }
+          ],
+          "wall_seconds": 8.915904976427555,
+          "max_position_error": 0.0,
+          "max_yaw_error": 0.0,
+          "max_pitch_error": 0.0,
+          "max_shot_error": 0
+        },
+        {
+          "mode": "derived",
+          "delay_ms": 0,
+          "passed": true,
+          "state_mismatches": 0,
+          "final": {
+            "index": 63,
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 3.33897989e-09,
+            "shot_error": 0
+          },
+          "images": [],
+          "wall_seconds": 8.710279740393162,
+          "max_position_error": 0.0,
+          "max_yaw_error": 0.0,
+          "max_pitch_error": 0.003984199999999993,
+          "max_shot_error": 0
+        },
+        {
+          "mode": "derived",
+          "delay_ms": 25,
+          "passed": true,
+          "state_mismatches": 0,
+          "final": {
+            "index": 63,
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 3.10280107e-09,
+            "shot_error": 0
+          },
+          "images": [],
+          "wall_seconds": 9.635598938912153,
+          "max_position_error": 0.0,
+          "max_yaw_error": 0.0,
+          "max_pitch_error": 0.003984199999999993,
+          "max_shot_error": 0
+        }
+      ]
+    },
+    {
+      "trial": "03",
+      "clip_id": "source-537a9f26b9924838",
+      "capture_sha256": "1da71369916c3594043e3c512e873ec5fc8292f174d4981b238e1ac279f4aa9c",
+      "windows": 64,
+      "quality": {
+        "unstable_button_windows": 2,
+        "saturated_windows": 0,
+        "expert_windows": 64
+      },
+      "behavior": {
+        "nonzero_mouse_ticks": 0,
+        "key_ticks": [
+          30,
+          15,
+          0,
+          15,
+          4,
+          0,
+          0
+        ],
+        "final_keys": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "max_displacement": 2.4567292777541505,
+        "final_shots": 0,
+        "final_ammo": 25
+      },
+      "passed": true,
+      "preparation": {
+        "kind": "unrecorded_weapon_warmup_then_seed_reset",
+        "wall_seconds": 0.9782126843929291,
+        "ticks": 45,
+        "shots_before_reset": 1,
+        "reset_simulation_time": 0,
+        "reset_shots": 0
+      },
+      "conditions": [
+        {
+          "mode": "raw",
+          "delay_ms": 0,
+          "passed": true,
+          "state_mismatches": 0,
+          "final": {
+            "index": 63,
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "images": [
+            {
+              "index": 0,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 1,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 3,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 32,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 63,
+              "coarse_mae": 0.0,
+              "passed": true
+            }
+          ],
+          "wall_seconds": 8.593296939507127,
+          "max_position_error": 0.0,
+          "max_yaw_error": 0.0,
+          "max_pitch_error": 0,
+          "max_shot_error": 0
+        },
+        {
+          "mode": "derived",
+          "delay_ms": 0,
+          "passed": true,
+          "state_mismatches": 13,
+          "final": {
+            "index": 63,
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "images": [],
+          "wall_seconds": 9.280734907835722,
+          "max_position_error": 0.22370832999999998,
+          "max_yaw_error": 0.0,
+          "max_pitch_error": 0,
+          "max_shot_error": 0
+        },
+        {
+          "mode": "derived",
+          "delay_ms": 25,
+          "passed": true,
+          "state_mismatches": 39,
+          "final": {
+            "index": 63,
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "images": [],
+          "wall_seconds": 8.705920424312353,
+          "max_position_error": 0.18000208459070643,
+          "max_yaw_error": 0.0,
+          "max_pitch_error": 0,
+          "max_shot_error": 0
+        }
+      ]
+    },
+    {
+      "trial": "04",
+      "clip_id": "source-32f63cdc01854273",
+      "capture_sha256": "4e68947a3678b41746cb1777f283252efb42601e41216204f9d4d932e474b92f",
+      "windows": 64,
+      "quality": {
+        "unstable_button_windows": 0,
+        "saturated_windows": 0,
+        "expert_windows": 64
+      },
+      "behavior": {
+        "nonzero_mouse_ticks": 20,
+        "key_ticks": [
+          30,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_keys": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "max_displacement": 2.4401599999315637,
+        "final_shots": 0,
+        "final_ammo": 25
+      },
+      "passed": true,
+      "preparation": {
+        "kind": "unrecorded_weapon_warmup_then_seed_reset",
+        "wall_seconds": 0.9661566559225321,
+        "ticks": 45,
+        "shots_before_reset": 1,
+        "reset_simulation_time": 0,
+        "reset_shots": 0
+      },
+      "conditions": [
+        {
+          "mode": "raw",
+          "delay_ms": 0,
+          "passed": true,
+          "state_mismatches": 0,
+          "final": {
+            "index": 63,
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "images": [
+            {
+              "index": 0,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 1,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 3,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 32,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 63,
+              "coarse_mae": 0.0,
+              "passed": true
+            }
+          ],
+          "wall_seconds": 8.682071456685662,
+          "max_position_error": 0.0,
+          "max_yaw_error": 0.0,
+          "max_pitch_error": 0,
+          "max_shot_error": 0
+        },
+        {
+          "mode": "derived",
+          "delay_ms": 0,
+          "passed": true,
+          "state_mismatches": 0,
+          "final": {
+            "index": 63,
+            "position_error": 0.00042648798341705105,
+            "yaw_error": -0.00796900000000278,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "images": [],
+          "wall_seconds": 8.871716063469648,
+          "max_position_error": 0.00042648798342019985,
+          "max_yaw_error": 0.011952500000006694,
+          "max_pitch_error": 0,
+          "max_shot_error": 0
+        },
+        {
+          "mode": "derived",
+          "delay_ms": 25,
+          "passed": true,
+          "state_mismatches": 19,
+          "final": {
+            "index": 63,
+            "position_error": 0.0005079970472334247,
+            "yaw_error": -0.00796900000000278,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "images": [],
+          "wall_seconds": 9.323022866621614,
+          "max_position_error": 0.1800085978502142,
+          "max_yaw_error": 0.011952500000006694,
+          "max_pitch_error": 0,
+          "max_shot_error": 0
+        }
+      ]
+    },
+    {
+      "trial": "05",
+      "clip_id": "source-be335c405e154dff",
+      "capture_sha256": "54bf4fd9582178d6911ea563e6beb812f85dd1c479c2714f81e608c1253fa2f9",
+      "windows": 64,
+      "quality": {
+        "unstable_button_windows": 2,
+        "saturated_windows": 0,
+        "expert_windows": 64
+      },
+      "behavior": {
+        "nonzero_mouse_ticks": 0,
+        "key_ticks": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          36
+        ],
+        "final_keys": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "max_displacement": 0.0,
+        "final_shots": 7,
+        "final_ammo": 18
+      },
+      "passed": true,
+      "preparation": {
+        "kind": "unrecorded_weapon_warmup_then_seed_reset",
+        "wall_seconds": 0.9524415526539087,
+        "ticks": 45,
+        "shots_before_reset": 1,
+        "reset_simulation_time": 0,
+        "reset_shots": 0
+      },
+      "conditions": [
+        {
+          "mode": "raw",
+          "delay_ms": 0,
+          "passed": true,
+          "state_mismatches": 0,
+          "final": {
+            "index": 63,
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "images": [
+            {
+              "index": 0,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 1,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 3,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 32,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 63,
+              "coarse_mae": 0.0,
+              "passed": true
+            }
+          ],
+          "wall_seconds": 9.071907451376319,
+          "max_position_error": 0.0,
+          "max_yaw_error": 0.0,
+          "max_pitch_error": 0,
+          "max_shot_error": 0
+        },
+        {
+          "mode": "derived",
+          "delay_ms": 0,
+          "passed": true,
+          "state_mismatches": 0,
+          "final": {
+            "index": 63,
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "images": [],
+          "wall_seconds": 8.974089492112398,
+          "max_position_error": 0.0,
+          "max_yaw_error": 0.0,
+          "max_pitch_error": 0,
+          "max_shot_error": 0
+        },
+        {
+          "mode": "derived",
+          "delay_ms": 25,
+          "passed": true,
+          "state_mismatches": 52,
+          "final": {
+            "index": 63,
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "images": [],
+          "wall_seconds": 9.371570259332657,
+          "max_position_error": 0.0,
+          "max_yaw_error": 0.0,
+          "max_pitch_error": 0,
+          "max_shot_error": 1
+        }
+      ]
+    },
+    {
+      "trial": "06",
+      "clip_id": "source-6416d57d8753442d",
+      "capture_sha256": "48a0a25790c010c23938334b40010b33c6662ef110f673474bb2aa5b9f86b98a",
+      "windows": 64,
+      "quality": {
+        "unstable_button_windows": 0,
+        "saturated_windows": 0,
+        "expert_windows": 32
+      },
+      "behavior": {
+        "nonzero_mouse_ticks": 20,
+        "key_ticks": [
+          60,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_keys": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "max_displacement": 4.590429781980984,
+        "final_shots": 0,
+        "final_ammo": 25
+      },
+      "passed": true,
+      "preparation": {
+        "kind": "unrecorded_weapon_warmup_then_seed_reset",
+        "wall_seconds": 1.0059524979442358,
+        "ticks": 45,
+        "shots_before_reset": 1,
+        "reset_simulation_time": 0,
+        "reset_shots": 0
+      },
+      "conditions": [
+        {
+          "mode": "raw",
+          "delay_ms": 0,
+          "passed": true,
+          "state_mismatches": 0,
+          "final": {
+            "index": 63,
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "images": [
+            {
+              "index": 0,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 1,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 3,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 32,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 63,
+              "coarse_mae": 0.0,
+              "passed": true
+            }
+          ],
+          "wall_seconds": 8.270244684070349,
+          "max_position_error": 0.0,
+          "max_yaw_error": 0.0,
+          "max_pitch_error": 0,
+          "max_shot_error": 0
+        },
+        {
+          "mode": "derived",
+          "delay_ms": 0,
+          "passed": true,
+          "state_mismatches": 0,
+          "final": {
+            "index": 63,
+            "position_error": 0.0011120000000026664,
+            "yaw_error": -0.00796900000000278,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "images": [],
+          "wall_seconds": 8.672229927033186,
+          "max_position_error": 0.0011120000000026664,
+          "max_yaw_error": 0.011952500000006694,
+          "max_pitch_error": 0,
+          "max_shot_error": 0
+        },
+        {
+          "mode": "derived",
+          "delay_ms": 25,
+          "passed": true,
+          "state_mismatches": 36,
+          "final": {
+            "index": 63,
+            "position_error": 0.001100000000000989,
+            "yaw_error": -0.00796900000000278,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "images": [],
+          "wall_seconds": 9.326637119054794,
+          "max_position_error": 0.21914885613436455,
+          "max_yaw_error": 0.011952500000006694,
+          "max_pitch_error": 0,
+          "max_shot_error": 0
+        }
+      ],
+      "handoff": {
+        "schema": "source-handoff-check-v1",
+        "usable": true,
+        "state": {
+          "passed": true,
+          "errors": {},
+          "tolerances": {
+            "position": 0.02,
+            "yaw": 0.03,
+            "pitch": 0.03
+          }
+        },
+        "images": [
+          {
+            "index": 29,
+            "coarse_mae": 0.0,
+            "passed": true
+          },
+          {
+            "index": 30,
+            "coarse_mae": 0.0,
+            "passed": true
+          },
+          {
+            "index": 31,
+            "coarse_mae": 0.0,
+            "passed": true
+          },
+          {
+            "index": 32,
+            "coarse_mae": 0.0,
+            "passed": true
+          }
+        ],
+        "image_tolerance": {
+          "downsample": [
+            64,
+            36
+          ],
+          "normalized_mae_max": 0.08,
+          "meaning": "engineering rendering tolerance; state must independently pass"
+        },
+        "first_human": false,
+        "prefix_sha256": "b3a62de12f68769b4321beda4494d06b2492a914dd9b7cda4c70d7c24b965639",
+        "learning_updates": 0
+      },
+      "first_human": {
+        "schema": "source-handoff-check-v1",
+        "usable": true,
+        "state": {
+          "passed": true,
+          "errors": {},
+          "tolerances": {
+            "position": 0.02,
+            "yaw": 0.03,
+            "pitch": 0.03
+          }
+        },
+        "images": [
+          {
+            "index": 29,
+            "coarse_mae": 0.0,
+            "passed": true
+          },
+          {
+            "index": 30,
+            "coarse_mae": 0.0,
+            "passed": true
+          },
+          {
+            "index": 31,
+            "coarse_mae": 0.0,
+            "passed": true
+          },
+          {
+            "index": 32,
+            "coarse_mae": 0.0,
+            "passed": true
+          }
+        ],
+        "image_tolerance": {
+          "downsample": [
+            64,
+            36
+          ],
+          "normalized_mae_max": 0.08,
+          "meaning": "engineering rendering tolerance; state must independently pass"
+        },
+        "first_human": true,
+        "prefix_sha256": "b3a62de12f68769b4321beda4494d06b2492a914dd9b7cda4c70d7c24b965639",
+        "learning_updates": 0
+      }
+    }
+  ],
+  "cross_platform": {
+    "schema": "source-replay-report-v1",
+    "clip_id": "source-72ba0d0b3b0c43c9",
+    "capture_sha256": "1a950049057fda664812c0e1d0f374b48871d9d4edb7ffc29a959d7e055be11f",
+    "mode": "raw",
+    "delay_ms": 0,
+    "learning_updates": 0,
+    "status": "completed",
+    "raw_state_limits": {
+      "position": 0.02,
+      "angle_degrees": 0.03
+    },
+    "derived_limits": {
+      "final_position": 0.5,
+      "final_angle_degrees": 2.0,
+      "shot_count_error": 1
+    },
+    "labels_are_context_only": true,
+    "windows": 64,
+    "simulation_seconds": 4.0,
+    "native_state_matches": true,
+    "state_mismatches": 0,
+    "first_differences": [],
+    "final": {
+      "index": 63,
+      "position_error": 0.0,
+      "yaw_error": 0.0,
+      "pitch_error": 0,
+      "shot_error": 0
+    },
+    "images": [
+      {
+        "index": 0,
+        "coarse_mae": 0.0006774237472766885,
+        "passed": true
+      },
+      {
+        "index": 1,
+        "coarse_mae": 0.0006955791575889615,
+        "passed": true
+      },
+      {
+        "index": 2,
+        "coarse_mae": 0.0006859340958605665,
+        "passed": true
+      },
+      {
+        "index": 3,
+        "coarse_mae": 0.000677991103848947,
+        "passed": true
+      },
+      {
+        "index": 32,
+        "coarse_mae": 0.0007199754901960785,
+        "passed": true
+      },
+      {
+        "index": 63,
+        "coarse_mae": 0.000686501452432825,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "note": "Derived differences are reported, never used to rewrite raw actions or expert masks.",
+    "wall_seconds": 8.980172879993916
+  },
+  "server_free_bytes": 123218239488,
+  "gpu": "Tesla V100-SXM2-16GB, 0 %, 65 MiB",
+  "engineering_wall_seconds": 258.87970209121704,
+  "performance_sampling_seconds": 0,
+  "source_sha256": "f8566036ed3741676f205eb36721d91bd480dcf5720a52a5ab10edd13f4661d7",
+  "server_tests": "......................................................................   [100%]\n70 passed in 7.10s",
+  "observed_at_beijing": "2026-12-02 15:24:10",
+  "owned_active_processes": [],
+  "windows_checks": [
+    {
+      "source": "script_test",
+      "steps": 64,
+      "complete": true,
+      "quality_issues": [],
+      "shots": 0,
+      "preparation": null,
+      "clip_id": "source-2b1c92c519864259"
+    },
+    {
+      "source": "script_test",
+      "steps": 64,
+      "complete": true,
+      "quality_issues": [],
+      "shots": 7,
+      "preparation": {
+        "kind": "unrecorded_weapon_warmup_then_seed_reset",
+        "wall_seconds": 2.3861882998608053,
+        "ticks": 45,
+        "shots_before_reset": 1,
+        "reset_simulation_time": 0,
+        "reset_shots": 0
+      },
+      "clip_id": "source-72ba0d0b3b0c43c9"
+    }
+  ],
+  "final_local_tests": "47 passed (13 source-capture + 34 legacy/native exchange); overlaps server suite",
+  "post_engineering_change": {
+    "reason": "Include the handoff image in exchange hashes and archive; add regression. No engine or input semantics changed.",
+    "files": {
+      "src/valorant_lab/exchange.py": {
+        "r3_sha256": "56c5246890ade55c8041757965e318d31a8312171d840ccf799250fe95be1264",
+        "final_sha256": "c334b53ec5809b77a5ba34d5b742ee4067b4c94ff3ace2c538b0db45b8784f78"
+      },
+      "src/valorant_lab/source_capture.py": {
+        "r3_sha256": "04143a8011f2ba5ade6598cfd2bb1540ce1654a0996358c1df98ba75918c2674",
+        "final_sha256": "1ae8f2df11cdb777693ce1e04f420dddf3dfb33698a66b920eeb68dc2f48c50c"
+      },
+      "tests/test_source_capture.py": {
+        "r3_sha256": "9bd684f9fbeb07d04b89a08f7f018ea96558210fa9c200af3e4d318c8fdeb5e1",
+        "final_sha256": "61fd112b2b53468b82324915593152b828a0c58fe2e0d89bb70ddb3e1f310d33"
+      }
+    },
+    "local_tests": "47 passed; source capture + exchange native"
+  },
+  "limitations": [
+    "Windows human feel and 15–30s manual clips pending",
+    "Scripted technical clips are not learning data",
+    "Only one Windows-to-Linux raw replay tested; no general cross-platform determinism claim",
+    "No new policy training or model performance evaluation",
+    "Real model failure prefixes for the new protocol are not emitted in this G2 technical batch"
+  ],
+  "cleanup": {
+    "status": "cleanup_denied_not_retried",
+    "retained_synthetic_bytes": 1498337,
+    "freed_bytes": 0,
+    "C_free": 5003333632,
+    "D_free": 13564796928
+  }
+}
