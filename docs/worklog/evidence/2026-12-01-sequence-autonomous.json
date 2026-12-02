@@ -1,0 +1,126 @@
+{
+  "schema": "sequence-autonomous-cycle-v1",
+  "status": "b002_running_training",
+  "deadline_beijing": "2026-12-02T10:00:00+08:00",
+  "goal_status": "active",
+  "experiment_id": "sequence-autonomous-20261201/b001-data-coverage",
+  "source_identity": "b267f87e32f29c894fda3f7079d109309caf6e847d1ce6c43cadb555de4f41c3",
+  "train_episodes": 121,
+  "validation_episodes": 12,
+  "source_data_hashes_verified": true,
+  "local_sequence_tests": {
+    "passed": 36,
+    "skipped": 2
+  },
+  "cloud_cuda_tests": {
+    "passed": 2
+  },
+  "batch_guard_tests": {
+    "passed": 5
+  },
+  "initial_failure": "graphics wrapper PATH/LD_LIBRARY_PATH omitted; zero training updates",
+  "graphics_recovery_verified": true,
+  "infra_recoveries_used": 1,
+  "candidate_limit": 1,
+  "training_last_observed": {
+    "updates": 194,
+    "expert_frames": 9305,
+    "context_frames": 4218,
+    "epoch": 0,
+    "episode": 89,
+    "offset": 0,
+    "read_seconds": 1.9505988750606775,
+    "update_seconds": 101.09034891612828,
+    "validation_seconds": 4.789267955347896,
+    "started_at": 1796136587.6288013,
+    "deadline": 1796137487.6288018,
+    "last_loss": 0.14842334389686584,
+    "gradient_norm": 1.5692322254180908,
+    "status": "running",
+    "frozen_identity": "63f4cf3345d36edf2519831a71dd2333fad21797fd7fd92993dd099a48dfb850"
+  },
+  "training_complete": false,
+  "gameplay_evaluation_complete": false,
+  "model_adopted": false,
+  "github_pushed": false,
+  "formal_deployment_changed": false,
+  "final_test_used": false,
+  "b001": {
+    "experiment_id": "sequence-autonomous-20261201/b001-data-coverage",
+    "status": "completed_candidate_rejected",
+    "counts_and_split_verified": true,
+    "model_hash_verification": "remote targeted diagnosis verified candidate/baseline/source hashes and data identity",
+    "totals": {
+      "baseline-dev": {
+        "strict_successes": 9,
+        "strict_episodes": 12,
+        "shots": 6,
+        "hits": 3,
+        "kills": 3,
+        "no_target_shots": 0,
+        "blocked_windows": 0,
+        "noop_steps": 3459,
+        "missed_targets": 3
+      },
+      "candidate-dev": {
+        "strict_successes": 5,
+        "strict_episodes": 12,
+        "shots": 6,
+        "hits": 6,
+        "kills": 1,
+        "no_target_shots": 0,
+        "blocked_windows": 961,
+        "noop_steps": 6648,
+        "missed_targets": 5
+      },
+      "candidate-train": {
+        "strict_successes": 3,
+        "strict_episodes": 6,
+        "shots": 2,
+        "hits": 2,
+        "kills": 0,
+        "no_target_shots": 0,
+        "blocked_windows": 0,
+        "noop_steps": 3438,
+        "missed_targets": 3
+      }
+    },
+    "updates": 640,
+    "expert_frames": 30576,
+    "training_seconds": 368.66939034871757,
+    "pipeline_seconds": 1038.8132333755493,
+    "gpu": {
+      "samples": 207,
+      "utilization_mean": 25.463768115942027,
+      "utilization_max": 66.0,
+      "memory_peak_mib": 6280.0
+    },
+    "tool_wait_seconds": 600.0121,
+    "raw_data_modified": false,
+    "final_test_used": false,
+    "next": "train-only failure diagnosis, then finite experiment; no extra demos requested",
+    "diagnosis": "On791train expert frames:10fire onsets,5correct; current-head oracle6correct. Training labels still underfit; no demonstrated need for more demos."
+  },
+  "b002": {
+    "experiment_id": "sequence-autonomous-20261201/b002-underfit-duration",
+    "updates_observed": 57,
+    "planned_updates": 4096,
+    "preselected_checkpoints": [
+      1024,
+      2048,
+      4096
+    ],
+    "source_identity": "b267f87e32f29c894fda3f7079d109309caf6e847d1ce6c43cadb555de4f41c3",
+    "data_identity": "74aef44ba337caec26f17c495bfde60235cdeefb7cf4d932e1454cafc654a895",
+    "guard_tests_passed": 5
+  },
+  "cross_batch_continuation_verified": true,
+  "completion_event_interfaces": {
+    "pidfd": "unavailable ENOSYS",
+    "inotify": "unavailable EMFILE"
+  },
+  "wait_mechanism": "clock.sleep in active task",
+  "actual_tool_waits_seconds": [
+    600.0121
+  ]
+}

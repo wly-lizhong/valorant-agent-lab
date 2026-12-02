@@ -1,8 +1,8 @@
 # VALORANT Agent Lab
 
-**12-01 当前录制批次已更新：** 使用 `windows-recorder` 分支，双击 `start_recording_batch.cmd` 自动准备/更新本机引擎，录48条训练题；独立验证12条用 `start_recording_validation.cmd`。已包含Enter后约1–2秒画面/鼠标准备修复。换电脑续录见[操作与进度迁移](docs/recording-batch-20261201.md#换电脑继续录制)，本机录像不会随git拉取搬运。
+**2026-12-02 发布快照：** `windows-recorder` 现包含独立时序 BC 学习器、服务器资源管理入口，以及截至 WL-20261202-20 的实验记录。48 条训练示范和 12 条独立验证已审核，当前不要求重新录制。正常视角下起步、转向、交战和击杀后继续移动仍是优先目标，第一阶段尚未完成。见[当前状态](docs/worklog/STATUS.md)与[本次发布记录](docs/worklog/2026-12-02.md#wl-20261202-20)。
 
-本轮仅发布录制链路和[WL16–22工作记录](docs/worklog/2026-12-01.md#wl-20261201-22)；独立时序学习器实现和新训练命令仍在维护者本地。旧主线说明中的“准备中”是此前快照，最近学习结果见[当前状态](docs/worklog/STATUS.md)。未部署云端或启动训练。
+服务器实例磁盘作为近期主工作盘，网盘只存关键备份；重型测试、模型和特征留服务器，本机负责录制和小型结果查看。见[资源说明](docs/server-resources.md)。本次 GitHub 同步不恢复到期训练或更新云端服务。
 
 基于 [CA-VAL-AIM](https://github.com/Pyromesis/CA-VAL-AIM) 的视觉 FPS 智能体训练项目，使用莲华古城（Lotus）真实地图资源。运行独立训练器不需要安装官方 VALORANT。
 
@@ -10,17 +10,17 @@
 
 **开发交接：先看[当前状态](docs/worklog/STATUS.md)与[开发/实验工作记录](docs/worklog/README.md)。** 记录每次发现、改动原因、验证结果和下一步，并区分已推送代码、本地待同步修改与云端实验的最后观测。新增工作按[模板](docs/worklog/TEMPLATE.md)留记录；GitHub 只展示已推送的版本，不实时镜像本机或训练日志。
 
-**本地新增：** [真实失败状态接管与小步 BC](docs/failure-takeover.md)。Windows 按完整动作前缀重放、验真、暂停后真人接管；自动前缀只作为画面历史。[22 道真实失败纠错题](docs/takeover-batch-20261201.md)及真人纠正已通过[数据审核](docs/worklog/2026-12-01.md#wl-20261201-14)。用户后续授权的 **51 条旧示范＋22 条纠正、128 更新 BC** 已完成，用时约 16 分钟；三模型开发比较已完成：同组 64 局原模型 43、BC64 为 36、BC128 为 43；局部接敌改善伴随旧课程和继续移动退步，两个候选均未采用，见 [WL15 完整结果](docs/worklog/2026-12-01.md#wl-20261201-15)。本仓库快照包含上述实现和结果，保留原 65k 基线，未恢复旧长期训练目标。
+**近期优先级（12-01 更新）：** 先做好正常视角下的起步、转向、发现可见敌人后瞄准开火、击杀后停火并继续到终点；刻意以60°仰视开局的恢复专项后移。正常上下瞄准与视角稳定检查继续保留，主任务发生的朝天/朝地失败仍需记录；既有课程与历史成绩保留，见[范围调整记录](docs/worklog/2026-12-01.md#wl-20261201-18)。
 
-工作记录同时提供在 `main` 与 `windows-recorder`。两者源码版本不同；本轮文档同步不改变运行代码。当前 Windows 本机录制与新训练工具位于 `windows-recorder`，历史实验记录中的“已发布”需结合其明确列出的分支和提交阅读。
+**已实现主线：[连续视觉策略 BC](docs/sequence-policy.md)。** 空间 EfficientNet＋单层 ConvLSTM、连续轨迹与自回归动作头；比较 ImageNet 初始化与 CS:GO 视觉/记忆迁移，首轮不使用 PPO。源模型转换和有界实验已执行，最新效果与失败见[夜间交接](docs/worklog/2026-12-02-sequence-cycle-handoff.md)。[完整 CS:GO 动作头迁移方案](output/doc/technical-design.md)仍待实施，不能与当前学习器混为一谈。[短试录说明](docs/sequence-recording.md)继续保留。
+
+**已实现：** [真实失败状态接管与小步 BC](docs/failure-takeover.md)。Windows 按完整动作前缀重放、验真、暂停后真人接管；自动前缀只作为画面历史。[22 道真实失败纠错题](docs/takeover-batch-20261201.md)及真人纠正已通过[数据审核](docs/worklog/2026-12-01.md#wl-20261201-14)。用户后续授权的 **51 条旧示范＋22 条纠正、128 更新 BC** 已完成，用时约 16 分钟；三模型开发比较已完成：同组 64 局原模型 43、BC64 为 36、BC128 为 43；局部接敌改善伴随旧课程和继续移动退步，两个候选均未采用，见 [WL15 完整结果](docs/worklog/2026-12-01.md#wl-20261201-15)。接管实现已发布，原 65k 模型保留作历史基线；候选未获采用。
+
+工作记录同时提供在 `main` 与 `windows-recorder`。两者源码版本不同；本轮 `windows-recorder` 发布实现，`main` 仅共享工作记录与相关文档。当前 Windows 本机录制与新训练工具位于 `windows-recorder`，历史实验记录中的“已发布”需结合其明确列出的分支和提交阅读。
 
 **0.4 开发分支 `windows-recorder`：Windows 本机选关、原生窗口录制，Linux 云端训练。** 引擎与地图锁定 CA-VAL-AIM v2.15.0；网络只在交换纠错题和完成的示范时使用，不参与本机游戏控制。双击 `start_windows.cmd` 打开中文入口；两端通过 GitHub Release 附件交换数据，导入时校验与去重。详见 [Windows 本机采集指南](docs/windows-capture.md)。需要本机能运行游戏，尚不承诺所有低配电脑的帧率与鼠标手感。
 
 原浏览器示范台和云端实时试玩继续保留，见[云端指南](docs/cloud-workflow.md)与[中文选关实时试玩](docs/desktop-trial.md)。云端试玩不录制训练数据。下载 Windows 分支不会自动更新现有云端服务，也不会把旧 v2.11 示范/权重混入新训练。
-
-## 新主线与调研依据
-
-已选定“预训练空间视觉＋ConvLSTM＋连续示范＋时序BC”，首轮比较CS:GO和ImageNet初始化。参见[重建方案](docs/sequence-policy-rebuild.md)、[选型证据](docs/research/sequence-policy-decision-2026-12-01.md)和[实施提示词](docs/sequence-policy-implementation-prompt.md)。**这些是待验证的设计：本次快照只包含源模型下载准备脚本，尚无完整新策略或新训练成绩。**
 
 ## 第一阶段现在能做什么
 
@@ -39,7 +39,7 @@
 | 诊断 | 可选事件关键帧、动作概率、击杀后恢复移动时间线和离线中文检查页 |
 | 时钟 | 训练使用精确步进；独立实时评估让世界在推理期间继续运行，报告超时、丢时与按键释放 |
 
-策略只读取画面。坐标、敌人数量、路线进度等后台字段只用于评分、诊断与测试，不进入学习模型。首版任务固定，模型尚未接入图像目标导航、长期路线记忆或战术状态机。
+旧策略只读取画面；新时序策略额外读取人类同样知道的固定目的地ID与上一实际执行动作，并在回合内保留循环记忆。坐标、敌人数量、路线进度等后台字段只用于评分、诊断与测试，不进入学习模型。尚未验证多路线目标导航或战术能力。
 
 `configs/lotus_navigation.json` 中约 4 米的青色立柱任务继续保留为环境自检。**`smoke` 默认用它；`train`、`record`、`bc-train`、`evaluate` 默认用正式移动交战配置。** 旧版导航模型不能直接加载到新动作协议。
 
@@ -48,7 +48,7 @@
 1. 在云端准备地图和引擎，核验 GPU 图形渲染，完成自检、机制检查。
 2. 在 Windows 本机试采少量路线/射击示范，检查手感、画面/动作对齐与重放，再上传附件。
 3. Linux 导入示范并训练 BC，独立评估整段任务；Windows 只承担本机游戏与录制，不训练模型。
-4. 按失败队列补课，混合正常示范重新训练；再比较 PPO 微调收益。
+4. 新主线先比较纯时序BC和两种初始化；失败队列保留，短试录通过后才扩充数据。本轮不启动PPO。
 5. 在实际目标硬件上做实时评估，随后扩展跟队、守点和爆破回合。
 
 详细操作见[第一阶段使用手册](docs/stage1-guide.md)。
@@ -168,6 +168,7 @@ PPO 默认每 25,000 步做 3 个开发回合评估，不生成可训练的纠�
 - [第一阶段使用手册](docs/stage1-guide.md)：课程、录制、重放、BC/PPO、纠错、原速验收。
 - [云端工作流](docs/cloud-workflow.md)：低配开发端、无桌面 Linux、GPU 渲染与远程人工入口的分工及缺口。
 - [矩池云操作指南](docs/matpool.md)：持久化目录、实例图形验收、带平台端口的 SSH 隧道和换机恢复。
+- [服务器资源与本机空间](docs/server-resources.md)：重型测试入口、2 GiB中转预算、小型回传及持久归档边界。
 - [目标、状态与路线图](docs/research/project-status-and-roadmap.md)：工作包、能力门槛与后续安排。
 - [人工纠错与训练路线](docs/research/human-correction-plan.md)：DAgger/DART、规则协作、云端分工、选型理由。
 - [CS:GO 与具身智能参考](docs/research/reference-projects.md)、[系统设计](docs/research/system-design.md)、[数据与评估规范](docs/research/data-training-evaluation.md)、[决策记录](docs/research/decisions.md)。
@@ -177,9 +178,11 @@ PPO 默认每 25,000 步做 3 个开发回合评估，不生成可训练的纠�
 
 修改前阅读[仓库协作约定](AGENTS.md)。代码、训练配方、数据筛选或结论变化时，同时补充[工作记录](docs/worklog/README.md)，在提交说明中引用记录 ID；只有明确要求同步时才推送。
 
+下面的完整测试在服务器执行，先按[资源说明](docs/server-resources.md)配置四个目录；Windows本机只做录制与指定轻量检查。不要在本机直接运行会生成大量模型检查点的完整pytest。
+
 ```bash
 pip install -e '.[test,web]'
-python -m pytest -q
+python scripts/resource_run.py --server --pytest --expected-peak-mib 16000 --timeout 1800 -- python -m pytest -q
 python scripts/bootstrap.py
 bash scripts/run_linux.sh smoke
 ```

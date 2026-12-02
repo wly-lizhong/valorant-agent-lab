@@ -1,0 +1,121 @@
+{
+  "schema": "normal-view-validation-upload-review-v1",
+  "worklog": "WL-20261201-24",
+  "checked_at": "2026-12-01T22:03:39.423418+08:00",
+  "release": "demos-20261201-135058-25075a",
+  "release_url": "https://github.com/wly-lizhong/valorant-agent-lab/releases/tag/demos-20261201-135058-25075a",
+  "download": {
+    "schema": "exact-zip-reuse-v1",
+    "checked_at": "2026-12-01T22:00:10.594647+08:00",
+    "release": "demos-20261201-135058-25075a",
+    "archive_bytes": 738488584,
+    "archive_sha256": "7fe9f6d342f26727bcc5009040fe88a293585035952d6ecf42a573e5163b76c3",
+    "full_sha256_verified": true,
+    "reused_files": 671,
+    "reused_compressed_bytes": 689199199,
+    "new_member_bytes": 49183396,
+    "import_result": {
+      "kind": "demos",
+      "imported": 156,
+      "skipped": 0
+    }
+  },
+  "published_checksum_matches": true,
+  "downloaded_splits": {
+    "validation": 34,
+    "train": 122
+  },
+  "batch_train_tasks": 48,
+  "validation": {
+    "expected": 12,
+    "tasks_found": 12,
+    "episodes": 12,
+    "missing": [],
+    "scenarios": {
+      "lotus_capture_clear_left": 1,
+      "lotus_shooting": 4,
+      "lotus_capture_right": 2,
+      "lotus_capture_left": 2,
+      "lotus_capture_clear_right": 1,
+      "lotus_route": 2
+    },
+    "steps": 1265,
+    "simulated_seconds": 63.25,
+    "shots": 27,
+    "hits": 20,
+    "kills": 8,
+    "enemy_episodes": 8,
+    "resumed_after_kill": 8,
+    "no_target_shots": 3,
+    "moving_shots": 0,
+    "recordings_with_pauses": 0,
+    "uniform_frames": 0,
+    "startup_revision": {
+      "input-arming-v1": 12
+    },
+    "duplicate_tasks": {}
+  },
+  "reused_train_audit_sha256": "206b76ebbbfb046de4bbaccc41b30405f546ce67db11739eda5fe4dc1bcc795a",
+  "identity_conflicts": [],
+  "session_cross_split": [],
+  "case_cross_split": [],
+  "validation_max_abs_pitch": 3.7499986,
+  "post_kill_resume_range_seconds": [
+    0.5,
+    0.85
+  ],
+  "clear_episode_shots": 0,
+  "tail_shot_annotations": [
+    {
+      "task": "validation-08",
+      "seed": 101808,
+      "actual_extra_shots": 1,
+      "fire_tail_frames": 2
+    },
+    {
+      "task": "validation-03",
+      "seed": 101803,
+      "actual_extra_shots": 1,
+      "fire_tail_frames": 2
+    },
+    {
+      "task": "validation-09",
+      "seed": 101809,
+      "actual_extra_shots": 1,
+      "fire_tail_frames": 2
+    }
+  ],
+  "tail_interpretation": "Three short two-frame release tails; originals retained, not a rerecord requirement and never relabeled into train.",
+  "visual_review": {
+    "courses": 6,
+    "keyframes": 24,
+    "scope": "new validation only",
+    "result": "map/player/HUD/visible targets and end views coherent; no blank frames in sampled images",
+    "limitation": "keyframe sampling, not whole-video manual review"
+  },
+  "loader_check": {
+    "schema": "validation-loader-readiness-v1",
+    "validation_episodes": 12,
+    "validation_steps": 1265,
+    "train_ids_and_hashes_unchanged": true,
+    "train_validation_disjoint": true,
+    "validation_only_shards_rejected_by_train_loader": true,
+    "chronological_chunks_and_previous_actions_passed": true,
+    "excluded_seed162_still_excluded": true,
+    "derived_bytes": 139982370,
+    "validation_dataset_identity": "a3881a1499dd04644c8f14f804ba8cf6b7238460a5073cac41624a3420a7a024",
+    "training_updates": 0
+  },
+  "approved_train_episodes": 121,
+  "independent_validation_episodes": 12,
+  "candidate_inputs_sha256": "5904e9b316278f2f223a5d3bae1a79a02a4d70ae52a4fb1f57f026e38c39c320",
+  "no_more_recordings_required_for_current_pilot": true,
+  "training_started": false,
+  "cloud_contacted": false,
+  "pushed": false,
+  "limits": [
+    "Human recording quality is not trained policy performance",
+    "Same-map held-out seeds/sessions do not demonstrate new-map generalization",
+    "No final-test evaluation or model promotion was performed"
+  ]
+}

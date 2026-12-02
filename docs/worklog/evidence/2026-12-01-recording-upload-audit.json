@@ -1,0 +1,225 @@
+{
+  "schema": "normal-view-upload-review-v1",
+  "worklog": "WL-20261201-23",
+  "checked_at": "2026-12-01T21:39:08.381153+08:00",
+  "release": "demos-20261201-130815-d42fc3",
+  "release_url": "https://github.com/wly-lizhong/valorant-agent-lab/releases/tag/demos-20261201-130815-d42fc3",
+  "archive_sha256": "aec3f546fab4d84032ab2d04ed67c8a36cc30d79c76baeb0f2ea5d6dc4aa2499",
+  "archive_sha256_verified": true,
+  "downloaded_episodes": 144,
+  "downloaded_splits": {
+    "validation": 22,
+    "train": 122
+  },
+  "summary": {
+    "train": {
+      "expected": 48,
+      "tasks_found": 48,
+      "episodes": 48,
+      "missing": [],
+      "scenarios": {
+        "lotus_shooting": 20,
+        "lotus_capture_clear_right": 4,
+        "lotus_route": 4,
+        "lotus_capture_right": 8,
+        "lotus_capture_left": 8,
+        "lotus_capture_clear_left": 4
+      },
+      "steps": 4567,
+      "simulated_seconds": 228.35,
+      "shots": 80,
+      "hits": 66,
+      "kills": 36,
+      "enemy_episodes": 36,
+      "resumed_after_kill": 36,
+      "no_target_shots": 10,
+      "moving_shots": 0,
+      "recordings_with_pauses": 26,
+      "uniform_frames": 0,
+      "startup_revision": {
+        "pre-fix": 26,
+        "input-arming-v1": 22
+      },
+      "duplicate_tasks": {}
+    },
+    "validation": {
+      "expected": 12,
+      "tasks_found": 0,
+      "episodes": 0,
+      "missing": [
+        {
+          "task": "validation-01",
+          "seed": 1801,
+          "title": "本批 01/12 · 行走接敌"
+        },
+        {
+          "task": "validation-02",
+          "seed": 1802,
+          "title": "本批 02/12 · 右侧接敌"
+        },
+        {
+          "task": "validation-03",
+          "seed": 1803,
+          "title": "本批 03/12 · 左侧接敌"
+        },
+        {
+          "task": "validation-04",
+          "seed": 1804,
+          "title": "本批 04/12 · 完整无人路线"
+        },
+        {
+          "task": "validation-05",
+          "seed": 1805,
+          "title": "本批 05/12 · 右偏无人通行"
+        },
+        {
+          "task": "validation-06",
+          "seed": 1806,
+          "title": "本批 06/12 · 左偏无人通行"
+        },
+        {
+          "task": "validation-07",
+          "seed": 1807,
+          "title": "本批 07/12 · 行走接敌"
+        },
+        {
+          "task": "validation-08",
+          "seed": 1808,
+          "title": "本批 08/12 · 右侧接敌"
+        },
+        {
+          "task": "validation-09",
+          "seed": 1809,
+          "title": "本批 09/12 · 左侧接敌"
+        },
+        {
+          "task": "validation-10",
+          "seed": 1810,
+          "title": "本批 10/12 · 完整无人路线"
+        },
+        {
+          "task": "validation-11",
+          "seed": 1811,
+          "title": "本批 11/12 · 行走接敌"
+        },
+        {
+          "task": "validation-12",
+          "seed": 1812,
+          "title": "本批 12/12 · 行走接敌"
+        }
+      ],
+      "scenarios": {},
+      "steps": 0,
+      "simulated_seconds": 0,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "enemy_episodes": 0,
+      "resumed_after_kill": 0,
+      "no_target_shots": 0,
+      "moving_shots": 0,
+      "recordings_with_pauses": 0,
+      "uniform_frames": 0,
+      "startup_revision": {},
+      "duplicate_tasks": {}
+    }
+  },
+  "all_4567_rows_alignment_passed": true,
+  "identity_conflicts": [],
+  "session_cross_split": [],
+  "case_cross_split": [],
+  "newer_22_active_pause_count": 0,
+  "normal_view_max_abs_pitch": 5.000002,
+  "post_kill_resume_range_seconds": [
+    0.45,
+    1.05
+  ],
+  "clear_episode_shots": 0,
+  "tail_shot_annotations": [
+    {
+      "task": "train-24",
+      "seed": 824,
+      "actual_extra_shots": 1,
+      "post_kill_fire_label_steps": 2
+    },
+    {
+      "task": "train-19",
+      "seed": 819,
+      "actual_extra_shots": 1,
+      "post_kill_fire_label_steps": 2
+    },
+    {
+      "task": "train-02",
+      "seed": 802,
+      "actual_extra_shots": 1,
+      "post_kill_fire_label_steps": 2
+    },
+    {
+      "task": "train-18",
+      "seed": 818,
+      "actual_extra_shots": 1,
+      "post_kill_fire_label_steps": 3
+    },
+    {
+      "task": "train-22",
+      "seed": 822,
+      "actual_extra_shots": 1,
+      "post_kill_fire_label_steps": 2
+    },
+    {
+      "task": "train-03",
+      "seed": 803,
+      "actual_extra_shots": 1,
+      "post_kill_fire_label_steps": 2
+    },
+    {
+      "task": "train-42",
+      "seed": 842,
+      "actual_extra_shots": 1,
+      "post_kill_fire_label_steps": 2
+    },
+    {
+      "task": "train-47",
+      "seed": 847,
+      "actual_extra_shots": 1,
+      "post_kill_fire_label_steps": 2
+    },
+    {
+      "task": "train-33",
+      "seed": 833,
+      "actual_extra_shots": 1,
+      "post_kill_fire_label_steps": 2
+    },
+    {
+      "task": "train-41",
+      "seed": 841,
+      "actual_extra_shots": 1,
+      "post_kill_fire_label_steps": 2
+    }
+  ],
+  "tail_shot_interpretation": "10 episodes have one shot after the engine kill event, with 2–3 fire-label frames. Short release/reaction tails, not evidence of intentional extra firing; retained without relabeling or rerecord demand.",
+  "visual_review": {
+    "episodes": 6,
+    "keyframes": 24,
+    "selection": "one newer train recording per course",
+    "result": "map/player/HUD/visible enemy and end views consistent; no blank frames seen",
+    "limitation": "keyframes only; not a full-video review or model evaluation"
+  },
+  "old_approved_train": 73,
+  "new_train": 48,
+  "candidate_train_pool": 121,
+  "new_validation_received": 0,
+  "new_validation_expected": 12,
+  "excluded_history": [
+    {
+      "episode": "episode-2b953ea997e744cc",
+      "seed": 162,
+      "reason": "Previously requested excluded; not in approved old73 whitelist. Raw incoming data retained, never automatically added to the next train pool."
+    }
+  ],
+  "candidate_inputs_sha256": "70f5af0be3247920628733f342b5af31ad601cadb6d7118bc2cc1b500c6c10a4",
+  "training_started": false,
+  "cloud_contacted": false,
+  "pushed": false,
+  "next": "Record or upload the separate 12 validation tasks; prepare one bounded sequence-BC data comparison using121train and unchanged labels. Final test reserved."
+}

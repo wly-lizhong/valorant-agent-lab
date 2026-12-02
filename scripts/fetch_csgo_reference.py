@@ -17,6 +17,12 @@ ARCHIVE_SIZE = 383525527
 ARCHIVE_SHA256 = "0ffb33aead66b205775112cd7b5346319d4dc8f2532f945ca4ddd4f2d988b0f1"
 ARCHIVE = "https://huggingface.co/datasets/TeaPearce/CounterStrike_Deathmatch/resolve/main/trained_models.zip"
 MODEL = "ak47_sub_55k_drop_d4_dmexpert_28"
+PINNED_MEMBERS = {
+    MODEL+".json": "e6a3934039d3e583a59a60f69ee0650822d5dd9a0ae892d51ab3f8c769c2481a",
+    MODEL+".h5": "6e89fa40c6c8ab3e7ef89373f1226d4622717e5476b5bef89ce9fcfa6ea46298",
+    MODEL+"_stateful.json": "c7f1f4a13ca7a8cc86d84059684a412b79100c6dfc8c44d94046757cbaa8ea32",
+    MODEL+"_stateful.h5": "1545d8a42754ce558744224bdce5e8532a8b78df83f3d4ad2c5c63dcc2dd2718",
+}
 
 
 def fetch(url, headers=None):
@@ -90,6 +96,8 @@ def main():
                     data = z.read(name)  # Also verifies each selected member's ZIP CRC.
                     target.write_bytes(data)
                 identity["files"][target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
+                if identity["files"][target.name] != PINNED_MEMBERS[target.name]:
+                    raise ValueError("Source weight changed; preserve evidence and do not train: " + target.name)
                 print(json.dumps({"file": target.name, "bytes": target.stat().st_size}), flush=True)
     identity["range_bytes_received"] = archive.bytes_received
     (args.output / "source-identity.json").write_text(json.dumps(identity, indent=2) + "\n", encoding="utf-8")

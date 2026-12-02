@@ -257,9 +257,12 @@ def test_pull_imports_all_batches_and_remembers_receipts(tmp_path, cfg, monkeypa
     downloads = []
 
     def fake_gh(*args):
-        assert args[:2] in [('release', 'list'), ('release', 'download')]
+        assert args[:2] in [('release', 'list'), ('release', 'download'), ('release','view')]
         if args[1] == 'list':
             return json.dumps([{'tagName': tag, 'isDraft': False} for tag in reversed(tags)])
+        if args[1] == 'view':
+            bundle=archives[args[2]]
+            return json.dumps({'assets':[{'name':p.name,'size':p.stat().st_size} for p in (bundle,bundle.with_suffix('.zip.sha256'))]})
         tag = args[2]; downloads.append(tag)
         destination = Path(args[args.index('--dir') + 1])
         for path in (archives[tag], archives[tag].with_suffix('.zip.sha256')):
@@ -268,10 +271,12 @@ def test_pull_imports_all_batches_and_remembers_receipts(tmp_path, cfg, monkeypa
 
     monkeypatch.setattr(exchange, 'gh', fake_gh)
     monkeypatch.setattr(exchange, 'ROOT', tmp_path)
+    monkeypatch.setenv('VALAB_CACHE_ROOT',str(tmp_path/'managed'))
     monkeypatch.setattr(exchange, 'upstream', lambda: json.loads((ROOT/'dependencies.lock.json').read_text())['upstream']['sha256'])
     result = exchange.pull(tmp_path/'imported', 'tasks')
     assert result['imported'] == 2 and result['batches'] == 2
     assert downloads == tags
+    assert list((tmp_path/'managed/exchange').iterdir())==[]
     assert exchange.pull(tmp_path/'imported', 'tasks')['batches'] == 0
     assert downloads == tags
 

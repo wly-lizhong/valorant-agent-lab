@@ -52,6 +52,8 @@ def test_probe_failure_is_reported(monkeypatch):
 @pytest.mark.parametrize("failure", ["body", "xauth", "none"])
 def test_private_display_cleanup_never_touches_other_displays(tmp_path, monkeypatch, failure):
     monkeypatch.setattr(cloud, "ROOT", tmp_path)
+    run_root=tmp_path/'isolated'/'run'
+    monkeypatch.setenv('VALAB_RUN_ROOT',str(run_root))
     monkeypatch.setattr(os, "geteuid", lambda: 0)
     monkeypatch.setattr(os, "chown", lambda *a: None)
     monkeypatch.setattr(cloud.shutil, "which", lambda name: "/usr/bin/" + name)
@@ -74,13 +76,14 @@ def test_private_display_cleanup_never_touches_other_displays(tmp_path, monkeypa
     try:
         with cloud.gpu_display(display=99) as env:
             auth = Path(env["XAUTHORITY"])
+            assert auth.is_relative_to(run_root)
             assert auth.exists() and auth.stat().st_mode & 0o077 == 0
             assert env["DISPLAY"] == ":99"
             if failure == "body":
                 raise RuntimeError("test work failure")
     except RuntimeError:
         assert failure != "none"
-    assert not list(tmp_path.glob("runs/gpu-display-*/Xauthority"))
+    assert not list(run_root.glob("gpu-display-*/Xauthority"))
     if failure != "xauth":
         assert calls[-2:] == ["terminate-own", "wait-own"]
     else:
@@ -115,6 +118,8 @@ def test_actual_engine_renderer_is_verified(tmp_path, monkeypatch, vendor, devic
         "upstream_sha256": json.loads((module.ROOT / "dependencies.lock.json").read_text())["upstream"]["sha256"]}))
     monkeypatch.setattr(module, "validate_assets", lambda *a: {})
     monkeypatch.setenv("VALORANT_LAB_GPU_REQUIRED", "1")
+    run_root=tmp_path/'isolated-run'
+    monkeypatch.setenv('VALAB_RUN_ROOT',str(run_root))
     class Process:
         def poll(self): return None
         def wait(self, **kw): return 0
@@ -130,6 +135,7 @@ def test_actual_engine_renderer_is_verified(tmp_path, monkeypatch, vendor, devic
         socket=SimpleNamespace(settimeout=lambda x: None), call=lambda *a: None, close=lambda: None))
     if accepted:
         with module.ValorantEnv(scenario, root=tmp_path) as env:
+            assert env.run_dir.is_relative_to(run_root)
             assert env.engine_metadata["render_device"] == device
     else:
         with pytest.raises(RuntimeError, match="did not report NVIDIA"):

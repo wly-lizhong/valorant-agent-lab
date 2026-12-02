@@ -6,6 +6,9 @@ from pathlib import Path
 import time
 import urllib.error
 import urllib.request
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src'))
+from valorant_lab.resources import preflight, root as resource_root, tree_bytes
 
 
 def checksum(path: Path, algorithm: str = "sha256") -> str:
@@ -40,13 +43,24 @@ def fetch(url: str, target: Path, expected: str, algorithm: str = "sha256") -> P
                     mode = "ab"
                 else:
                     mode = "wb"  # Server may not support Range (e.g. source archive).
+                present = start if mode == 'ab' else 0
+                cache = resource_root('cache')
+                occupied = tree_bytes(cache)
+                if not partial.resolve().is_relative_to(cache): occupied += start
+                length = response.headers.get('Content-Length')
+                if length and length.isdigit():
+                    preflight(target.parent, int(length), occupied_bytes=occupied)
                 began = time.monotonic()
                 with partial.open(mode) as output:
                     while True:
                         block = response.read1(1024 * 1024)
                         if not block:
                             break
+                        if not length or not length.isdigit():
+                            # Unknown-length responses must not bypass the budget.
+                            preflight(target.parent, len(block), occupied_bytes=occupied+present-start)
                         output.write(block)
+                        present += len(block)
                         # Short connections allow continuation through proxies with hard time limits.
                         if response.status == 206 and time.monotonic() - began > 45:
                             break

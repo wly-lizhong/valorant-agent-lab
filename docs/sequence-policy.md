@@ -1,6 +1,6 @@
 # 连续视觉策略：实现与可复现入口
 
-> 发布范围说明（WL22）：本次仅发布Windows录制链路。下述独立时序学习器及训练命令仍是维护者本地实现记录，未随本次录制更新发布；不得据此认为在当前GitHub版本可以运行时序训练。工程结果与学习失败均保留为历史证据。
+> 发布状态：本页学习器和运行命令已进入 `windows-recorder`；在 `main` 阅读时请使用该实现分支。最新实验和局限见[夜间交接](worklog/2026-12-02-sequence-cycle-handoff.md)。完整源动作头迁移仍是[后续方案](../output/doc/technical-design.md)，尚未实施。
 
 本轮以独立 PyTorch BC 取代旧模型反复小步微调作为新主线；不加入 PPO。旧65k和所有数据、评估规则保留，工程实现见[WL16](worklog/2026-12-01.md#wl-20261201-16)，最近学习结果见[WL17](worklog/2026-12-01.md#wl-20261201-17)。工程通过、训练轨迹拟合、开发集闭环和实时性能是不同验收。
 
@@ -98,4 +98,16 @@ python scripts/sequence_policy.py diagnose --model <checkpoint路径> --dataset 
 - [微软游戏模仿实现](https://github.com/microsoft/imitation_learning_in_modern_video_games) / [论文](https://arxiv.org/abs/2312.02312)：视觉初始化受控比较；固定站位、降速瞄准实验不等于实时导航成功。
 - [SIMA研究说明](https://deepmind.google/blog/sima-generalist-ai-agent-for-3d-virtual-environments/) / [Learning from Play](https://sermanet.github.io/learning-from-play/)：共享任务意图和完整行为过程参考，无需LLM逐动作推理。
 
-以上来源不构成云端无限运行、推送或部署授权。本次代码、记录和模型默认仅在本地/隔离验证目录保留。
+以上来源不构成云端无限运行、推送或部署授权。学习器源码与共享记录已随 WL-20261202-20 发布；完整模型与私有运行数据留在服务器，不随 Git 同步。
+
+## 多条连续轨迹一起训练（本地新增，尚未发布）
+
+训练JSON可设置`batch_size`，范围1–16，默认1保持原来的单轨迹路径。每条轨迹按原顺序进入独立记忆槽，回合结束后才替换；不同真人接管位置分别暖机，自动前缀只作上下文。恢复使用原检查点中的所有槽位与游标，不能更换batch或增加原期限。`max_expert_frames`对整个batch累计，不按padding或自动前缀计专家样本。
+
+本轮只安排batch4/8、相同195328专家帧呈现的有界试验；GPU吞吐与学习效果分别验收。具体冻结与实际结果见[WL-20261202-02](worklog/2026-12-02.md#wl-20261202-02)。不要仅因显存富余把batch设到最大；更多轨迹意味着相同数据量下优化器更新次数减少。
+
+训练配置可选`lr_decay_start`和`lr_final_multiplier`。默认`null`、`1.0`保持恒定学习率；启用后按实际优化器更新数线性衰减各参数组，保存/恢复不重置进度和总预算。两项值都是冻结输入，恢复时不能修改；此功能工程验证与实际学习结果见[WL05](worklog/2026-12-02.md#wl-20261202-05)。
+
+视觉解冻时可设置`freeze_visual=false, checkpoint_visual=true`，用重计算减少长序列反向传播显存；不能同时提供旧视觉特征缓存。检查点保留随机深度的随机数，推理无需重计算。默认关闭，旧配置继续兼容；实际吞吐/效果需独立验收，见WL-20261202-07。
+
+可选`initial_idle_jitter`（默认0，上限20帧）仅用于train中全专家轨迹的开头静止段裁剪；纠错重放上下文不裁，原始数据不改。按epoch/episode确定随机偏移，保留动作前帧对齐并显式重置新序列；检查点记录实际裁剪数。这是待验证的训练增强，不改变推理动作或任务成功判定，见WL-20261202-08。

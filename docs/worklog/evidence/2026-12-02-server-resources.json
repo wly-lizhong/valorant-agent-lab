@@ -1,0 +1,223 @@
+{
+  "schema": "valorant-server-resource-verification-v1",
+  "date": "2026-12-02",
+  "worklog_id": "WL-20261202-18",
+  "scope": "storage and finite performance diagnosis; old training goal paused; no push/deployment",
+  "local_cleanup": {
+    "deleted_fixture_checkpoints": 116,
+    "removed_bytes": 10639794172.0,
+    "drive_free_before": [
+      {
+        "Name": "C",
+        "Free": 3524587520
+      },
+      {
+        "Name": "D",
+        "Free": 15409741824
+      }
+    ],
+    "drive_free_immediately_after": [
+      {
+        "Name": "C",
+        "Free": 6092132352
+      },
+      {
+        "Name": "D",
+        "Free": 23481643008
+      }
+    ],
+    "previously_denied_preserved": [
+      "b006-cpu-test-scratch",
+      "pytest-238"
+    ],
+    "originals_preserved": true,
+    "last_free_bytes": {
+      "C": 5770768384,
+      "D": 19523727360
+    }
+  },
+  "server_storage": {
+    "persistent_mount": "Matpool netdisk",
+    "persistent_free_bytes": 230686720,
+    "retained_models_verified": [
+      {
+        "file": "retained-b8-u713.pt",
+        "sha256_verified": true
+      },
+      {
+        "file": "experimental-average.pt",
+        "sha256_verified": true
+      }
+    ],
+    "work_volume_is_ephemeral": true,
+    "full_data_migration": "blocked by capacity; originals retained",
+    "reboot_release_test": "not performed",
+    "server_fixture_cleanup_bytes": 5692770318,
+    "server_unclassified_copies_preserved": 2,
+    "source_archive_sha256": "54cd053fc7b57984662942fc315c735b5d03092ee1f442e330d3c13afbbd5ecc"
+  },
+  "validation": {
+    "main_suite": "81 passed in 55.29s",
+    "final_entry_suite": "32 passed in 4.18s (overlaps main suite)",
+    "first_failure": "1 failed / 60 passed; test omitted deterministic mode; exact equality restored with actual frozen setting, no tolerance relaxation",
+    "windows_light_entry": "exit 0; own temp cleaned",
+    "model_numeric_parity": {
+      "model_tensors": 282,
+      "model_bitwise_equal": true,
+      "optimizer_bitwise_equal": true,
+      "recurrent_state_bitwise_equal": true,
+      "loss_sequence_equal": true
+    },
+    "engine_trace_parity": true,
+    "final_storage_engine": {
+      "completed": 2,
+      "successes": 2,
+      "seconds": 14.967629121616483,
+      "completed_per_hour": 481.0381084070054
+    }
+  },
+  "performance": {
+    "sampling_seconds": 277.84342851676047,
+    "sampling_cap_seconds": 600,
+    "fixed_recipe": {
+      "batch": 8,
+      "precision": "FP32",
+      "chunk": 64,
+      "parent_sha256": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a",
+      "dataset_sha256": "74aef44ba337caec26f17c495bfde60235cdeefb7cf4d932e1454cafc654a895"
+    },
+    "cpu_collation_candidate": "rejected and reverted; 372.88 vs353.84 expert frames/s in initial sample",
+    "paired_goal_validation": {
+      "runs": [
+        {
+          "variant": "old",
+          "seconds": 7.892020042985678,
+          "expert_frames": 2128,
+          "expert_frames_per_second": 269.63945712369775
+        },
+        {
+          "variant": "new",
+          "seconds": 7.833548652008176,
+          "expert_frames": 2128,
+          "expert_frames_per_second": 271.65210743338844
+        },
+        {
+          "variant": "new",
+          "seconds": 7.662996873259544,
+          "expert_frames": 2128,
+          "expert_frames_per_second": 277.69814280177707
+        },
+        {
+          "variant": "old",
+          "seconds": 8.146078549325466,
+          "expert_frames": 2128,
+          "expert_frames_per_second": 261.22998779286365
+        }
+      ],
+      "model_bitwise_equal": true,
+      "batch": 8,
+      "precision": "FP32",
+      "chunk_length": 64,
+      "warming_updates": 2,
+      "timed_updates": 32,
+      "status": "completed",
+      "aggregate_rates": {
+        "old": 265.3681155221466,
+        "new": 274.64185440945056
+      },
+      "relative_change": 0.034946696098198116
+    },
+    "same_optimized_recipe_single_probe_rates": [
+      353.56379911418895,
+      427.5322286917587
+    ],
+    "pure_training_gpu": {
+      "samples": 17,
+      "mean_utilization": 29.058823529411764,
+      "peak_utilization": 40.0,
+      "peak_used_mib": 1716.0
+    },
+    "phase_totals": {
+      "read_and_chunk": {
+        "wall_seconds": 0.2049390971660614,
+        "cuda_seconds": 0.20466745948791504,
+        "calls": 6
+      },
+      "collate_and_h2d": {
+        "wall_seconds": 0.15531054884195328,
+        "cuda_seconds": 0.15514313888549802,
+        "calls": 6
+      },
+      "forward": {
+        "wall_seconds": 2.7994077894836664,
+        "cuda_seconds": 2.7992504882812503,
+        "calls": 6
+      },
+      "backward": {
+        "wall_seconds": 2.1917873304337263,
+        "cuda_seconds": 2.1915955047607425,
+        "calls": 6
+      },
+      "optimizer": {
+        "wall_seconds": 0.09370435029268265,
+        "cuda_seconds": 0.09325773167610169,
+        "calls": 6
+      },
+      "scalar_state_status": {
+        "wall_seconds": 0.00590522401034832,
+        "cuda_seconds": 0.005743295937776566,
+        "calls": 6
+      },
+      "validation": {
+        "wall_seconds": 4.033322220668197,
+        "cuda_seconds": 4.03325146484375,
+        "calls": 1
+      },
+      "checkpoint_save": {
+        "wall_seconds": 0.12018742598593235,
+        "cuda_seconds": 0.12015628814697266,
+        "calls": 1
+      }
+    },
+    "phase_definition": "first six diagnostic updates; CUDA event span includes CPU feeding idle, not GPU busy time",
+    "profile_h2d_ms": 8.042756999999998,
+    "scalar_check_counts": {
+      "per_frame_reference": 8,
+      "sequence_validated": 0
+    },
+    "game_rates": {
+      "game-reference": {
+        "episodes": 2,
+        "completed": 2,
+        "successes": 2,
+        "game_seconds": 19.578003827482462,
+        "complete_episodes_per_hour": 367.75965841282857,
+        "including_startup_episodes_per_hour": 296.7760020173686,
+        "seeds": [
+          200160,
+          200161
+        ]
+      },
+      "game-optimized": {
+        "episodes": 2,
+        "completed": 2,
+        "successes": 2,
+        "game_seconds": 16.516028217971325,
+        "complete_episodes_per_hour": 435.9401609743908,
+        "including_startup_episodes_per_hour": 339.1397144221595,
+        "seeds": [
+          200160,
+          200161
+        ]
+      }
+    }
+  },
+  "limits": [
+    "Short throughput tests; not proven whole-run acceleration or learning improvement",
+    "First game reference overlaps a short CPU-only numeric check; game speedup not asserted",
+    "Only route dev160-161 in this resource check, not combat/regression capability acceptance",
+    "HF unused/uninstalled; env configured, no HF cache download tested",
+    "Original recording quality and final test unchanged",
+    "Complete archive requires more persistent capacity"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "initialization": "csgo", "seed": 12042, "chunk_length": 64,
+  "max_updates": 640, "max_epochs": 8, "max_expert_frames": 32768,
+  "max_seconds": 900, "head_lr": 0.0003, "memory_lr": 0.00003,
+  "visual_lr": 0.000001, "freeze_visual": true, "related": true,
+  "grad_clip": 1.0, "checkpoint_interval": 128, "validation_interval": 128,
+  "deterministic": true, "objective": "balanced_events",
+  "max_class_ratio": 12.0, "transition_weight": 4.0
+}

@@ -109,9 +109,9 @@ def gpu_display(*, gpu=0, display=None, timeout=25):
         raise RuntimeError("Cannot query the selected NVIDIA GPU: " + card["output"])
     bus = pci_bus_id(card["output"].strip())
     uid = int(os.environ.get("SUDO_UID", "0")); gid = int(os.environ.get("SUDO_GID", "0"))
-    runs = ROOT / "runs"
+    runs = Path(os.environ.get('VALAB_RUN_ROOT', ROOT / 'runs'))
     if not runs.exists():
-        runs.mkdir()
+        runs.mkdir(parents=True)
         os.chown(runs, uid, gid)
     directory = runs / ("gpu-display-" + uuid.uuid4().hex[:12])
     directory.mkdir(mode=0o700)

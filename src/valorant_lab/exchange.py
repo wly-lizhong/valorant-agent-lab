@@ -16,6 +16,7 @@ from .dataset import (sha256, write_json, validate_seed_split,
                       validate_episode_supervision, read_demonstration_chunk)
 from .corrections import load_case
 from .scenario import validate_scenario, digest, contract
+from .resources import preflight, temporary_workspace, tree_bytes, root as resource_root
 
 SCHEMA = "valorant-exchange-v1"
 DEFAULT_REPO = "wly-lizhong/valorant-agent-lab"
@@ -103,17 +104,22 @@ def pack(directory, kind, output):
                 "files": [{"path": name, "size": p.stat().st_size, "sha256": sha256(p)} for p, name in entries]}
     if sum(x["size"] for x in manifest["files"]) > MAX_EXPANDED:
         raise ValueError("数据过多，请按批次打包")
+    # Conservative ZIP peak (source files remain untouched). Do not fill the
+    # recorder disk with another full copy just to discover it cannot fit.
+    preflight(output.parent, int(sum(x["size"] for x in manifest["files"]) * 1.01) + 1024**2)
     output.parent.mkdir(parents=True, exist_ok=True)
     if output.exists():
         raise FileExistsError(output)
-    with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as z:
+    partial = output.with_name(output.name + '.partial')
+    with zipfile.ZipFile(partial, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as z:
         z.writestr("bundle.json", json.dumps(manifest, ensure_ascii=False))
         for (p, name), meta in zip(entries, manifest["files"]):
             z.write(p, name)
             if sha256(p) != meta["sha256"]:
                 raise ValueError("Source changed while packing; retry after recording finishes")
-    if output.stat().st_size > MAX_BUNDLE:
+    if partial.stat().st_size > MAX_BUNDLE:
         raise ValueError("附件超过 1800 MiB，请拆成多批")
+    partial.replace(output)
     output.with_suffix(output.suffix + ".sha256").write_text(sha256(output) + "  " + output.name + "\n", encoding="ascii")
     return output
 
@@ -126,6 +132,12 @@ def unpack(archive, destination, expected_kind=None):
     if not checksum_path.is_file() or checksum_path.read_text().split()[0] != sha256(archive):
         raise ValueError("Missing/mismatched bundle SHA-256")
     destination.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(archive) as z:
+        expanded = sum(x.file_size for x in z.infolist())
+    managed = resource_root('cache')
+    used = tree_bytes(managed)
+    if not archive.resolve().is_relative_to(managed): used += archive.stat().st_size
+    preflight(destination.parent, expanded, occupied_bytes=used)
     with tempfile.TemporaryDirectory(prefix=".valab-import-", dir=destination.parent) as temporary:
         stage = Path(temporary)
         with zipfile.ZipFile(archive) as z:
@@ -233,14 +245,16 @@ def gh(*args):
 
 def push(directory, kind, repo=DEFAULT_REPO):
     tag = f"{kind}-{time.strftime('%Y%m%d-%H%M%S', time.gmtime())}-{uuid.uuid4().hex[:6]}"
-    work = ROOT / "runs/exchange" / tag; work.mkdir(parents=True)
-    archive = pack(directory, kind, work / (tag + ".valab.zip"))
-    # Explicit SHA: never let a release tag drift to an unrelated default-branch commit.
-    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    notes = work / "release-notes.txt"
-    notes.write_text("跨平台训练数据交换。导入前验证 SHA-256、上游版本和训练/验证分组。\n", encoding="utf-8")
-    gh("release", "create", tag, archive, str(archive) + ".sha256", "--repo", repo,
-       "--target", sha, "--prerelease", "--latest=false", "--title", f"{kind} 数据交换 {tag}", "--notes-file", notes)
+    with temporary_workspace(tag, 1024**2) as work:
+        archive = pack(directory, kind, work / (tag + ".valab.zip"))
+        # Explicit SHA: never let a release tag drift to an unrelated default-branch commit.
+        sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        notes = work / "release-notes.txt"
+        notes.write_text("跨平台训练数据交换。导入前验证 SHA-256、上游版本和训练/验证分组。\n", encoding="utf-8")
+        gh("release", "create", tag, archive, str(archive) + ".sha256", "--repo", repo,
+           "--target", sha, "--prerelease", "--latest=false", "--title", f"{kind} 数据交换 {tag}", "--notes-file", notes)
+        write_json(resource_root('run')/'exchange/published'/f'{tag}.json',
+                   {'tag':tag,'repo':repo,'sha256':sha256(archive),'bytes':archive.stat().st_size})
     return tag
 
 
@@ -264,12 +278,18 @@ def pull(destination, kind, repo=DEFAULT_REPO, tag=None):
         return total
     if not tag or not re.fullmatch(r"(?:tasks|demos)-[0-9]{8}-[0-9]{6}-[0-9a-f]{6}", tag) or not tag.startswith(kind + "-"):
         raise ValueError("未找到对应的数据 Release；也可用 --tag 指定批次")
-    work = ROOT / "runs/exchange/downloads" / (tag + "-" + uuid.uuid4().hex[:6]); work.mkdir(parents=True)
-    gh("release", "download", tag, "--repo", repo, "--dir", work,
-       "--pattern", "*.valab.zip", "--pattern", "*.valab.zip.sha256")
-    archives = list(work.glob("*.valab.zip"))
-    if len(archives) != 1: raise ValueError("Expected exactly one bundle")
-    return unpack(archives[0], destination, kind)
+    assets=json.loads(gh('release','view',tag,'--repo',repo,'--json','assets'))['assets']
+    selected=[a for a in assets if a['name'].endswith(('.valab.zip','.valab.zip.sha256'))]
+    if sum(a['name'].endswith('.valab.zip') for a in selected)!=1:
+        raise ValueError('Expected exactly one release bundle')
+    size=sum(a['size'] for a in selected)
+    if size > MAX_BUNDLE + 1024: raise ValueError('Release bundle too large')
+    with temporary_workspace(tag,size) as work:
+        gh("release", "download", tag, "--repo", repo, "--dir", work,
+           "--pattern", "*.valab.zip", "--pattern", "*.valab.zip.sha256")
+        archives = list(work.glob("*.valab.zip"))
+        if len(archives) != 1: raise ValueError("Expected exactly one bundle")
+        return unpack(archives[0], destination, kind)
 
 
 def main():

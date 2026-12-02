@@ -108,7 +108,8 @@ class ValorantNavigationEnv(gym.Env):
             if not local.get("maps_dir"):
                 raise ValueError("No maps_dir configured. Real-map training never falls back to a blockout.")
             validate_assets(Path(local["maps_dir"]), map_key)
-        self.run_dir = self.root / "runs" / ("engine-" + uuid.uuid4().hex[:12])
+        run_root = Path(os.environ.get('VALAB_RUN_ROOT', self.root / 'runs'))
+        self.run_dir = run_root / ("engine-" + uuid.uuid4().hex[:12])
         self.run_dir.mkdir(parents=True)
         ready = self.run_dir / "ready.json"
         self.log = (self.run_dir / "engine.log").open("wb")
