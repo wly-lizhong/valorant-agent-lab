@@ -1,0 +1,224 @@
+{
+  "schema": "valorant-transfer-comparison-analysis-v1",
+  "reviewed_at": "2026-12-02T12:02:21.985980+08:00",
+  "analysis_only": true,
+  "new_training_updates": 0,
+  "new_game_evaluations": 0,
+  "source_summary": "2026-12-02-sequence-autonomous.json",
+  "source_summary_sha256": "10d9e92b205683683589cb15a3c372e4bd109e3025c78c886a44f1f7aafb30f5",
+  "data_identity": "74aef44ba337caec26f17c495bfde60235cdeefb7cf4d932e1454cafc654a895",
+  "comparison": {
+    "panel": "dev144-151; six courses; historical selection panel, not final test",
+    "source_sections_csgo": [
+      "b003_review.gameplay.8-final-dev",
+      "b004_review.results.candidate_b8"
+    ],
+    "source_section_imagenet": "b009_review.gameplay.713-dev",
+    "csgo": {
+      "strict_successes": 41,
+      "strict_episodes": 48,
+      "shots": 44,
+      "hits": 31,
+      "kills": 18,
+      "no_target_shots": 0,
+      "noop_steps": 9100,
+      "steps": 12219,
+      "killed_but_failed_episodes": 0
+    },
+    "imagenet": {
+      "strict_successes": 40,
+      "strict_episodes": 48,
+      "shots": 27,
+      "hits": 22,
+      "kills": 16,
+      "no_target_shots": 0,
+      "noop_steps": 9518,
+      "steps": 13148,
+      "killed_but_failed_episodes": 0
+    },
+    "courses": [
+      {
+        "course": "capture_clear_left",
+        "csgo": {
+          "successes": 8,
+          "episodes": 8
+        },
+        "imagenet": {
+          "successes": 8,
+          "episodes": 8
+        }
+      },
+      {
+        "course": "capture_clear_right",
+        "csgo": {
+          "successes": 8,
+          "episodes": 8
+        },
+        "imagenet": {
+          "successes": 8,
+          "episodes": 8
+        }
+      },
+      {
+        "course": "capture_left",
+        "csgo": {
+          "successes": 8,
+          "episodes": 8
+        },
+        "imagenet": {
+          "successes": 8,
+          "episodes": 8
+        }
+      },
+      {
+        "course": "capture_right",
+        "csgo": {
+          "successes": 7,
+          "episodes": 8
+        },
+        "imagenet": {
+          "successes": 8,
+          "episodes": 8
+        }
+      },
+      {
+        "course": "route",
+        "csgo": {
+          "successes": 7,
+          "episodes": 8
+        },
+        "imagenet": {
+          "successes": 8,
+          "episodes": 8
+        }
+      },
+      {
+        "course": "shooting",
+        "csgo": {
+          "successes": 3,
+          "episodes": 8
+        },
+        "imagenet": {
+          "successes": 0,
+          "episodes": 8
+        }
+      }
+    ],
+    "paired_success_counts": {
+      "both_success": 38,
+      "both_failed": 5,
+      "csgo_only_success": 3,
+      "imagenet_only_success": 2
+    },
+    "absolute_success_percentage_point_gap": 2.0833333333333335,
+    "matched_declared_recipe": {
+      "train_episodes": 121,
+      "validation_episodes": 12,
+      "batch_size": 8,
+      "chunk_length": 64,
+      "updates": 713,
+      "expert_presentations": 195328,
+      "visual_frozen": true
+    },
+    "csgo_source_identity": "48b6bcece2ca039f865e6b9bf9aa266e9e33836e0b4b68f48ed6b6c4716bbf5c",
+    "imagenet_source_identity": "c0b07f3b24ae8ac84b09bb06ce6271078e9e22d45cf9d56937c65405248576e2",
+    "limits": [
+      "Changes vision and memory initialization together; not a vision-only ablation",
+      "Both use newly initialized target decoder; neither is full-source-head finetuning",
+      "Single training seed per compared arm; dev used in selection",
+      "Source code snapshots differ; matched recipe according to frozen experiment records"
+    ]
+  },
+  "scenario_audit": [
+    {
+      "config": "configs/lotus_shooting.json",
+      "sha256": "86370af73d7ad52822449dd44d810d0f0955ece17fe794ab55cd54486a1ff1aa",
+      "archive_bytes_equal": {
+        "source-b003.zip": true,
+        "source-b008.zip": true
+      },
+      "start": [
+        -18.0,
+        0.0,
+        30.5
+      ],
+      "enemy": [
+        -14,
+        0,
+        18
+      ],
+      "initial_horizontal_distance": 13.124404748406688,
+      "start_yaw": 10.6,
+      "yaw_jitter": 12,
+      "observation_size": [
+        256,
+        144
+      ],
+      "render_size": [
+        960,
+        540
+      ]
+    },
+    {
+      "config": "configs/lotus_capture_right.json",
+      "sha256": "a12a280fbf7ec907a2ed8063e241096d1f3f85c13f5f1c742ec6000c3a05ee6e",
+      "archive_bytes_equal": {
+        "source-b003.zip": true,
+        "source-b008.zip": true
+      },
+      "start": [
+        -15.6,
+        0,
+        20.4
+      ],
+      "enemy": [
+        -14,
+        0,
+        18
+      ],
+      "initial_horizontal_distance": 2.88444102037119,
+      "start_yaw": 8,
+      "yaw_jitter": 3,
+      "observation_size": [
+        256,
+        144
+      ],
+      "render_size": [
+        960,
+        540
+      ]
+    },
+    {
+      "config": "configs/lotus_capture_left.json",
+      "sha256": "fb233c01d79441ebc8c7c262cedfa047b057bbcc05287d8705afd75c01183ca8",
+      "archive_bytes_equal": {
+        "source-b003.zip": true,
+        "source-b008.zip": true
+      },
+      "start": [
+        -15.6,
+        0,
+        20.4
+      ],
+      "enemy": [
+        -14,
+        0,
+        18
+      ],
+      "initial_horizontal_distance": 2.88444102037119,
+      "start_yaw": 60,
+      "yaw_jitter": 3,
+      "observation_size": [
+        256,
+        144
+      ],
+      "render_size": [
+        960,
+        540
+      ]
+    }
+  ],
+  "far_to_near_base_horizontal_distance_ratio": 4.550068680800327,
+  "distance_limits": "Scene coordinate horizontal distance; excludes jitter, camera height, occlusion and original-client calibration",
+  "evidence_boundary": "Scenario differences suggest candidate confounders; no new causal game experiment was run."
+}

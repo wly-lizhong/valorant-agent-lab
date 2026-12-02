@@ -1,14 +1,18 @@
 # VALORANT Agent Lab
 
-**12-01 当前录制批次已更新：** 使用 `windows-recorder` 分支，双击 `start_recording_batch.cmd` 自动准备/更新本机引擎，录48条训练题；独立验证12条用 `start_recording_validation.cmd`。已包含Enter后约1–2秒画面/鼠标准备修复。换电脑续录见[操作与进度迁移](docs/recording-batch-20261201.md#换电脑继续录制)，本机录像不会随git拉取搬运。 **本分支只同步文档，录制源码请取[windows-recorder](https://github.com/wly-lizhong/valorant-agent-lab/tree/41ef66e0ebfd8b2fe4fef4b1bd4f3ca1c0a00a17)。**
+**2026-12-02 当前共享版本：** 最新录制、连续时序 BC 与服务器资源管理实现位于 [windows-recorder 的本次固定提交](https://github.com/wly-lizhong/valorant-agent-lab/tree/469377b861b4084c4bc57d7aecbb73da7fe3944e)。本 `main` 分支只同步工作记录、研究、设计和使用文档，保留原有运行代码。获取新版录制与训练工具请使用 `windows-recorder`。
 
-本轮仅发布录制链路和[WL16–22工作记录](docs/worklog/2026-12-01.md#wl-20261201-22)；独立时序学习器实现和新训练命令仍在维护者本地。旧主线说明中的“准备中”是此前快照，最近学习结果见[当前状态](docs/worklog/STATUS.md)。未部署云端或启动训练。
+48 条训练示范与 12 条独立验证已审核，当前无需重录；第一阶段尚未完成，完整 CS:GO 原动作头迁移仍是待实施方案。本次推送未恢复训练或更新云端服务。
 
-## 最新工作记录与训练方案
+## 最新记录与使用入口
 
-2026-12-01更新：[当前状态](docs/worklog/STATUS.md)、[完整工作记录](docs/worklog/README.md)、[时序视觉策略重建方案](docs/sequence-policy-rebuild.md)、[方案选择与研究依据](docs/research/sequence-policy-decision-2026-12-01.md)、[实施提示词](docs/sequence-policy-implementation-prompt.md)。
+- [当前状态](docs/worklog/STATUS.md)、[工作记录索引](docs/worklog/README.md)、[本次发布 WL20](docs/worklog/2026-12-02.md#wl-20261202-20)。
+- [连续时序学习器](docs/sequence-policy.md)、[夜间训练交接](docs/worklog/2026-12-02-sequence-cycle-handoff.md)、[两种初始化的复核分析](docs/research/transfer-options-20261202.md)。
+- [实例磁盘与网盘分工](docs/server-resources.md)：实例盘作为近期主工作盘，网盘仅关键备份；本机负责录制与小型结果。
+- [完整 CS:GO 策略设计](output/doc/technical-design.md)及[评审](output/doc/technical-design-review.md)：后续实施依据，尚未改变当前动作协议。
+- [Windows 录制指南](docs/windows-capture.md)、[题单及跨电脑进度迁移](docs/recording-batch-20261201.md#换电脑继续录制)。
 
-本分支共享最新文档，保持原有运行代码；真实接管与训练实现位于[本次Windows分支实现快照](https://github.com/wly-lizhong/valorant-agent-lab/tree/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1)。新ConvLSTM主线尚在准备，未发布已训练完成的新模型；本次同步未更新云端服务。
+下文保留本分支原有环境说明；新实现和最近实验以以上入口及其明确源码身份为准。
 
 基于 [CA-VAL-AIM](https://github.com/Pyromesis/CA-VAL-AIM) 的视觉 FPS 智能体训练项目，使用莲华古城（Lotus）真实地图资源。运行独立训练器不需要安装官方 VALORANT。
 

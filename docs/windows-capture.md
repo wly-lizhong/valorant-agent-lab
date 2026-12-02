@@ -1,12 +1,12 @@
 # Windows 本机示范与 Linux 训练
 
-**当前批次（WL22）：** 使用`windows-recorder`更新后的`start_recording_batch.cmd`，会自动准备/更新引擎，打开48条训练题单；验证另用`start_recording_validation.cmd`。Enter后等待准备提示消失再操作。换电脑保留原示范并按[26条进度迁移步骤](recording-batch-20261201.md#换电脑继续录制)导入，之后续录27/827。下面各旧批次说明保留为历史，不要求重录。
+**当前录制状态（12-02）：** 本批 48 条训练示范与 12 条独立验证已收齐并审核，当前无需重录。既有题单和换电脑进度迁移入口继续保留，后续只按明确的新题单录制。见[审核与训练交接](worklog/2026-12-02-sequence-cycle-handoff.md)。
 
-> 2026-12-01同步说明：本文适用于 `windows-recorder` 的采集/接管实现。22条真人纠正和首轮BC已经完成，但候选未获采用；下文保留各批操作背景，不要求重复录制。新主线尚在实施准备，见[当前状态](worklog/STATUS.md)与[时序方案](sequence-policy-rebuild.md)。
+> 2026-12-01同步说明：本文适用于 `windows-recorder` 的采集/接管实现。22条真人纠正和首轮BC已经完成，但候选未获采用；下文保留各批操作背景，不要求重复录制。时序主线已实现并完成有界实验，见[当前状态](worklog/STATUS.md)与[时序方案](sequence-policy-rebuild.md)。
 
-**2026-12-01 本地新增：** [真实失败处接管操作](failure-takeover.md)。新 v3 纠错题自动重放到错误附近，验真后松开按键并按 Enter 接管；旧题仍从起点重做。此次不要求重复录制下方历史批次。代码尚未推送，当前仅完成本机工程验证，首次真实 65k 题和人工录制待后续安排。
+**2026-12-01 本地新增：** [真实失败处接管操作](failure-takeover.md)。新 v3 纠错题自动重放到错误附近，验真后松开按键并按 Enter 接管；旧题仍从起点重做。此次不要求重复录制下方历史批次。接管实现及首轮 22 条真人纠正已完成，结果见上方当前状态；以下历史批次无需重复录制。
 
-**2026-11-30 本机准备：** 新增“本轮 01–08”试录入口、固定训练分区与编号、本地保存进度和“本轮操作说明”。当前操作请看[8 条清单与逐步示范](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/local-capture-20261130.md)；下文旧的 12 条说明属于此前批次，不要重复执行。新增入口暂保留在本地开发分支，尚未推送 GitHub。
+**2026-11-30 本机准备：** 新增“本轮 01–08”试录入口、固定训练分区与编号、本地保存进度和“本轮操作说明”。当前操作请看[8 条清单与逐步示范](https://github.com/wly-lizhong/valorant-agent-lab/blob/469377b861b4084c4bc57d7aecbb73da7fe3944e/docs/local-capture-20261130.md)；下文旧的 12 条说明属于此前批次，不要重复执行。新增入口暂保留在本地开发分支，尚未推送 GitHub。
 
 这条流程让游戏在 Windows 本机运行，直接接收本机键鼠。操作期间不经过云服务器、SSH、浏览器画面传输；网络只用于下载代码、接收题目和上传完成的示范。Windows 不需要安装 VALORANT、PyTorch 或 CUDA，但需要能运行 CA-VAL-AIM 的图形硬件。
 
@@ -45,14 +45,14 @@ git pull --ff-only origin windows-recorder
 `runs/` 内的录制文件是本地数据，不会因正常更新被删除；它们也不会随 `git pull` 自动搬到另一台电脑。
 如果原目录是下载 ZIP 解压得到的、没有 Git 信息，请在新目录克隆，保留旧目录中的记录。
 
-更新后，课程列表应出现 **“补录 · 近距有敌”和“补录 · 近距无人”**。本轮按[12 条补录清单](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/next-capture-batch.md)
+更新后，课程列表应出现 **“补录 · 近距有敌”和“补录 · 近距无人”**。本轮按[12 条补录清单](https://github.com/wly-lizhong/valorant-agent-lab/blob/469377b861b4084c4bc57d7aecbb73da7fe3944e/docs/next-capture-batch.md)
 录制“停稳射击”和“补录 · 近距有敌”各 6 条，全部选择训练示范；既有独立验证继续保留。
-旧的[第二批说明](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/targeted-demonstrations.md)仅作历史批次参考。首次运行会自动准备本机工具和构建，无需复制原电脑的虚拟环境或 `local.windows.json`。
+旧的[第二批说明](https://github.com/wly-lizhong/valorant-agent-lab/blob/469377b861b4084c4bc57d7aecbb73da7fe3944e/docs/targeted-demonstrations.md)仅作历史批次参考。首次运行会自动准备本机工具和构建，无需复制原电脑的虚拟环境或 `local.windows.json`。
 新电脑上传示范前，需要安装 GitHub CLI，并运行 `gh auth login` 登录对本仓库有写入权限的账号。
 
 ## 2. Windows：选关并录制
 
-**先读[真人示范录制操作规范](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/recording-operation-standard.md)**：七门课程分别规定起步、瞄准、停止、射击、换弹和完成流程，并说明哪些失误可保留、哪些要重录。游戏显示成功与操作过程符合采集要求是两项检查；当前程序不会自动审核所有行为。
+**先读[真人示范录制操作规范](https://github.com/wly-lizhong/valorant-agent-lab/blob/469377b861b4084c4bc57d7aecbb73da7fe3944e/docs/recording-operation-standard.md)**：七门课程分别规定起步、瞄准、停止、射击、换弹和完成流程，并说明哪些失误可保留、哪些要重录。游戏显示成功与操作过程符合采集要求是两项检查；当前程序不会自动审核所有行为。
 
 1. 选择“路线行走”“停稳射击”等课程，或下载来的“纠错”题目。
 2. 选择“训练示范”或“独立验证”。纠错题自动使用原题的种子和训练分组，不能改成验证题。
@@ -66,7 +66,7 @@ git pull --ff-only origin windows-recorder
 
 引导窗口仅作真人教学辅助，使用独立原生窗口和独立视口，不进入训练 RGB；不增加第二份 3D 场景渲染。新的课程以 `completion_rule: goal_and_targets` 标明完成条件，数据合同也记录规则与终点半径。没有此字段的旧题仍沿用按顺序通过检查点的规则，旧数据保留，不能改标签后混入新数据。
 
-第一次先只录“路线行走 / 训练示范 / 42”这一条，确认出现“任务完成”并按 Enter 保存，再按[首批采集与训练安排](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/first-batch-training.md)扩大。
+第一次先只录“路线行走 / 训练示范 / 42”这一条，确认出现“任务完成”并按 Enter 保存，再按[首批采集与训练安排](https://github.com/wly-lizhong/valorant-agent-lab/blob/469377b861b4084c4bc57d7aecbb73da7fe3944e/docs/first-batch-training.md)扩大。
 
 偶发短暂停顿会自动恢复，窗口标题显示恢复次数；不需要重新选关。失焦、未完成、持续或严重卡顿、写盘跟不上仍会使本段记录不进入训练。拒绝的记录保留在本地供诊断，上传器不会把它当作成功示范。独立验证的数据不会用于 BC 参数学习；应另外录不同种子的验证示范。
 
@@ -168,7 +168,7 @@ python -m valorant_lab.exchange unpack --kind demos \
 
 本轮更新统一了枪械动画、枪口火光和粒子效果的模拟时钟，采集会记录 `fixed-step-visuals-v3` 来源版本；移速、弹道、奖励和任务完成判定没有因这项修复改变。旧示范仍保留原版本信息，缺失版本不冒充新版。
 
-验证结果与尚未验收项见[验证记录](https://github.com/wly-lizhong/valorant-agent-lab/blob/c3967b23e35ac5d598328a7c1bd03fe7a9887ab1/docs/validation.md)。
+验证结果与尚未验收项见[验证记录](validation.md)。
 
 ### 本机提示卡顿时
 
