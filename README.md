@@ -1,16 +1,14 @@
 # VALORANT Agent Lab
 
-**2026-12-02 当前共享版本：** 最新录制、连续时序 BC 与服务器资源管理实现位于 [windows-recorder 的本次固定提交](https://github.com/wly-lizhong/valorant-agent-lab/tree/469377b861b4084c4bc57d7aecbb73da7fe3944e)。本 `main` 分支只同步工作记录、研究、设计和使用文档，保留原有运行代码。获取新版录制与训练工具请使用 `windows-recorder`。
+**2026-12-02 新版录制已具备发布条件（WL29）：** 最新连续操作录制与工程实现位于[windows-recorder的固定提交](https://github.com/wly-lizhong/valorant-agent-lab/tree/4453df35ea0acad2fc149523fddc5c53bdadcda1)。本main分支只共享工作记录、研究和使用文档，保留原有运行代码。其他Windows电脑请拉取windows-recorder后双击`start_source_plan_recording.cmd`。
 
-48 条训练示范与 12 条独立验证已审核，当前无需重录；第一阶段尚未完成，完整 CS:GO 原动作头迁移仍是待实施方案。本次推送未恢复训练或更新云端服务。
+本批为8条训练＋4条独立验证：走转、左/右近距瞄准、行走接敌后继续到终点。旧六条QA无需重录；实时模型执行门仍有未通过项，第一阶段尚未完成。本次发布不启动训练或更新服务器。
 
 ## 最新记录与使用入口
 
-- [当前状态](docs/worklog/STATUS.md)、[工作记录索引](docs/worklog/README.md)、[本次发布 WL20](docs/worklog/2026-12-02.md#wl-20261202-20)。
-- [连续时序学习器](docs/sequence-policy.md)、[夜间训练交接](docs/worklog/2026-12-02-sequence-cycle-handoff.md)、[两种初始化的复核分析](docs/research/transfer-options-20261202.md)。
-- [实例磁盘与网盘分工](docs/server-resources.md)：实例盘作为近期主工作盘，网盘仅关键备份；本机负责录制与小型结果。
-- [完整 CS:GO 策略设计](output/doc/technical-design.md)及[评审](output/doc/technical-design-review.md)：后续实施依据，尚未改变当前动作协议。
-- [Windows 录制指南](docs/windows-capture.md)、[题单及跨电脑进度迁移](docs/recording-batch-20261201.md#换电脑继续录制)。
+- [新电脑安装、逐题操作与跨电脑续录](docs/source-plan-recording.md)、[当前状态](docs/worklog/STATUS.md)、[本次记录WL29](docs/worklog/2026-12-02.md#wl-20261202-29)。
+- [连续动作表示与执行](docs/source-plan-v2.md)、[WL27结果与限制](docs/worklog/2026-12-02-source-plan-report.md)、[待执行有界学习](docs/source-plan-learning.md)。
+- [工作记录索引](docs/worklog/README.md)、[完整源策略方案](output/doc/technical-design.md)、[资源分工](docs/server-resources.md)。
 
 下文保留本分支原有环境说明；新实现和最近实验以以上入口及其明确源码身份为准。
 

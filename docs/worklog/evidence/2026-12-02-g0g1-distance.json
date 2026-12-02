@@ -1,0 +1,2223 @@
+{
+  "status": "completed",
+  "seconds": 485.8668046724051,
+  "profiles": [
+    {
+      "environments": 1,
+      "frames": 20,
+      "seconds": 0.9840233400464058,
+      "frames_per_second": 20.324721158602614,
+      "inference_batch_seconds": 0.5133976601064205,
+      "engine_batch_seconds": 0.4705322775989771,
+      "precheck_context_only": true
+    },
+    {
+      "environments": 2,
+      "frames": 40,
+      "seconds": 1.1618444174528122,
+      "frames_per_second": 34.42801755478985,
+      "inference_batch_seconds": 0.6888776831328869,
+      "engine_batch_seconds": 0.4728966746479273,
+      "precheck_context_only": true
+    },
+    {
+      "environments": 4,
+      "frames": 80,
+      "seconds": 1.3073864709585905,
+      "frames_per_second": 61.190781591416574,
+      "inference_batch_seconds": 0.7984634563326836,
+      "engine_batch_seconds": 0.5088463947176933,
+      "precheck_context_only": true
+    }
+  ],
+  "episodes": [
+    {
+      "model": "B003",
+      "distance": 3,
+      "offset": -2,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 173,
+      "stationary_steps": 200,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 1.2829845,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          173
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          14
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            0
+          ],
+          12
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 3,
+      "offset": -1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 169,
+      "stationary_steps": 200,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.3000144,
+      "aligned_observations": 3,
+      "aligned_fire_probability_mean": 0.004382583778351545,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          169
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          16
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            0
+          ],
+          15
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 3,
+      "offset": 0,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 165,
+      "stationary_steps": 200,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.7306137,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          165
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          17
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            0
+          ],
+          15
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 3,
+      "offset": 1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 192,
+      "stationary_steps": 200,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 1.7247632,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          192
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            3,
+            0,
+            0,
+            0
+          ],
+          8
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 3,
+      "offset": 2,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 191,
+      "stationary_steps": 200,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 2.7230422,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          191
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            3,
+            0,
+            0,
+            0
+          ],
+          9
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 6,
+      "offset": -2,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 99,
+      "stationary_steps": 102,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 1.6410367,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          99
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          37
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            2,
+            5,
+            0,
+            0,
+            0
+          ],
+          14
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 6,
+      "offset": -1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 93,
+      "stationary_steps": 96,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.6425489,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          93
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          42
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            2,
+            5,
+            0,
+            0,
+            0
+          ],
+          14
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 6,
+      "offset": 0,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 111,
+      "stationary_steps": 117,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.36476895,
+      "aligned_observations": 2,
+      "aligned_fire_probability_mean": 0.0076240780763328075,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          111
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          32
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            2,
+            5,
+            0,
+            0,
+            0
+          ],
+          13
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 6,
+      "offset": 1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 92,
+      "stationary_steps": 96,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.47395253,
+      "aligned_observations": 1,
+      "aligned_fire_probability_mean": 0.008356297388672829,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          92
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          42
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            3,
+            4,
+            0,
+            0,
+            0
+          ],
+          14
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 6,
+      "offset": 2,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 109,
+      "stationary_steps": 117,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.7994187,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          109
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          27
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            2,
+            5,
+            0,
+            0,
+            0
+          ],
+          12
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 9,
+      "offset": -2,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 83,
+      "stationary_steps": 85,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 1.7608088,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          83
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          54
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            2,
+            5,
+            0,
+            0,
+            0
+          ],
+          16
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 9,
+      "offset": -1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 69,
+      "stationary_steps": 84,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.7615615,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          69
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          60
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          18
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 9,
+      "offset": 0,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 87,
+      "stationary_steps": 112,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.24389328,
+      "aligned_observations": 2,
+      "aligned_fire_probability_mean": 0.002430683351121843,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          87
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          42
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          20
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 9,
+      "offset": 1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 69,
+      "stationary_steps": 127,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.9153573,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          69
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          55
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          19
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 9,
+      "offset": 2,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 98,
+      "stationary_steps": 120,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 1.1391793,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          98
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          58
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          18
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 13,
+      "offset": -2,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 68,
+      "stationary_steps": 71,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.776825,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          68
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          48
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          14
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 13,
+      "offset": 2,
+      "steps": 111,
+      "first_shot": 0.65000004,
+      "zero_steps": 23,
+      "stationary_steps": 38,
+      "shots": 4,
+      "hits": 4,
+      "kills": 1,
+      "success": true,
+      "min_observed_head_angle": 0.13988231,
+      "aligned_observations": 9,
+      "aligned_fire_probability_mean": 0.22143023212750754,
+      "common_actions": [
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          47
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          23
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          7
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 13,
+      "offset": -1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 73,
+      "stationary_steps": 71,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.63025004,
+      "aligned_observations": 7,
+      "aligned_fire_probability_mean": 0.10571200606812324,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          73
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          60
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            3,
+            4,
+            0,
+            0,
+            0
+          ],
+          14
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 13,
+      "offset": 0,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 75,
+      "stationary_steps": 71,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.15450507,
+      "aligned_observations": 62,
+      "aligned_fire_probability_mean": 0.18268806588058661,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          75
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          64
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            3,
+            4,
+            0,
+            0,
+            0
+          ],
+          14
+        ]
+      ]
+    },
+    {
+      "model": "B003",
+      "distance": 13,
+      "offset": 1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 70,
+      "stationary_steps": 69,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.8409316,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          74
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          70
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          9
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 3,
+      "offset": -2,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 200,
+      "stationary_steps": 200,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 1.1398662,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          200
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 3,
+      "offset": -1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 200,
+      "stationary_steps": 200,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.14803752,
+      "aligned_observations": 200,
+      "aligned_fire_probability_mean": 0.028794789854437113,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          200
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 3,
+      "offset": 0,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 200,
+      "stationary_steps": 200,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.67376614,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          200
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 3,
+      "offset": 1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 200,
+      "stationary_steps": 200,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 1.673276,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          200
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 3,
+      "offset": 2,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 200,
+      "stationary_steps": 200,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 2.6731288,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          200
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 6,
+      "offset": -2,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 113,
+      "stationary_steps": 132,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 1.6412753,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          113
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          43
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          8
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 6,
+      "offset": -1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 110,
+      "stationary_steps": 132,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.6428534,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          110
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          40
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          11
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 6,
+      "offset": 0,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 114,
+      "stationary_steps": 133,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.36476895,
+      "aligned_observations": 1,
+      "aligned_fire_probability_mean": 0.020717428997159004,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          114
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          40
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          11
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 6,
+      "offset": 1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 60,
+      "stationary_steps": 96,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.40686354,
+      "aligned_observations": 2,
+      "aligned_fire_probability_mean": 0.005440546665340662,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          60
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          59
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          18
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 6,
+      "offset": 2,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 113,
+      "stationary_steps": 133,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.40926114,
+      "aligned_observations": 1,
+      "aligned_fire_probability_mean": 0.005455395672470331,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          113
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          36
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          11
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 9,
+      "offset": -2,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 105,
+      "stationary_steps": 123,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 1.7608088,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          105
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          41
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          15
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 9,
+      "offset": -1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 104,
+      "stationary_steps": 122,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.7615615,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          104
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          43
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          12
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 9,
+      "offset": 0,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 104,
+      "stationary_steps": 122,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.24389328,
+      "aligned_observations": 1,
+      "aligned_fire_probability_mean": 0.011246305890381336,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          104
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          42
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          12
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 9,
+      "offset": 1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 101,
+      "stationary_steps": 122,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.3763854,
+      "aligned_observations": 1,
+      "aligned_fire_probability_mean": 0.009839068166911602,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          101
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          43
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          11
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 9,
+      "offset": 2,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 105,
+      "stationary_steps": 123,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.58950305,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          105
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          43
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          8
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 13,
+      "offset": -2,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 188,
+      "stationary_steps": 200,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.1701742,
+      "aligned_observations": 3,
+      "aligned_fire_probability_mean": 0.14094571769237518,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          188
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            5,
+            5,
+            0,
+            0,
+            0
+          ],
+          4
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            5,
+            3,
+            0,
+            0,
+            0
+          ],
+          3
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 13,
+      "offset": -1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 78,
+      "stationary_steps": 81,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.48173293,
+      "aligned_observations": 36,
+      "aligned_fire_probability_mean": 0.23403608164274678,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          78
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          50
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            3,
+            4,
+            0,
+            0,
+            0
+          ],
+          15
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 13,
+      "offset": 0,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 200,
+      "stationary_steps": 200,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.15323341,
+      "aligned_observations": 200,
+      "aligned_fire_probability_mean": 0.18726256154477597,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          200
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 13,
+      "offset": 1,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 198,
+      "stationary_steps": 200,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.6549156,
+      "aligned_observations": 0,
+      "aligned_fire_probability_mean": null,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          198
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            0
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "model": "B009",
+      "distance": 13,
+      "offset": 2,
+      "steps": 200,
+      "first_shot": null,
+      "zero_steps": 195,
+      "stationary_steps": 199,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "success": false,
+      "min_observed_head_angle": 0.40493527,
+      "aligned_observations": 196,
+      "aligned_fire_probability_mean": 0.13650255110494944,
+      "common_actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          195
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            0
+          ],
+          2
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            2,
+            3,
+            0,
+            0,
+            0
+          ],
+          1
+        ]
+      ]
+    }
+  ],
+  "aggregate": [
+    {
+      "model": "B003",
+      "distance": 3,
+      "episodes": 5,
+      "shooting_episodes": 0,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "successes": 0
+    },
+    {
+      "model": "B003",
+      "distance": 6,
+      "episodes": 5,
+      "shooting_episodes": 0,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "successes": 0
+    },
+    {
+      "model": "B003",
+      "distance": 9,
+      "episodes": 5,
+      "shooting_episodes": 0,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "successes": 0
+    },
+    {
+      "model": "B003",
+      "distance": 13,
+      "episodes": 5,
+      "shooting_episodes": 1,
+      "shots": 4,
+      "hits": 4,
+      "kills": 1,
+      "successes": 1
+    },
+    {
+      "model": "B009",
+      "distance": 3,
+      "episodes": 5,
+      "shooting_episodes": 0,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "successes": 0
+    },
+    {
+      "model": "B009",
+      "distance": 6,
+      "episodes": 5,
+      "shooting_episodes": 0,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "successes": 0
+    },
+    {
+      "model": "B009",
+      "distance": 9,
+      "episodes": 5,
+      "shooting_episodes": 0,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "successes": 0
+    },
+    {
+      "model": "B009",
+      "distance": 13,
+      "episodes": 5,
+      "shooting_episodes": 0,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "successes": 0
+    }
+  ],
+  "alignment": "Each action probability uses the preceding observation state; effect counters use the following state.",
+  "limits": [
+    "Single seed and fresh recurrent state, not previous dev panel.",
+    "Nominal offsets are relative to body position. Actual head offset is measured and differs with idle animation.",
+    "Changing distance also changes visible scenery. This is diagnostic evidence, not unique causal identification."
+  ],
+  "completed_episodes_per_hour": 296.3775228420714,
+  "effective_decision_frames_per_second": 16.282240161136297
+}

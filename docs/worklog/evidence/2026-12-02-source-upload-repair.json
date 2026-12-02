@@ -1,0 +1,72 @@
+{
+  "schema": "source-upload-receipt-recovery-v1",
+  "checked_at": "2026-12-02T08:11:01.347927+00:00",
+  "release_tag": "source-clips-20261202-075925-bcb6b8",
+  "release_url": "https://github.com/wly-lizhong/valorant-agent-lab/releases/tag/source-clips-20261202-075925-bcb6b8",
+  "release_target": "469377b861b4084c4bc57d7aecbb73da7fe3944e",
+  "published_at": "2026-12-02T08:00:37Z",
+  "assets": [
+    {
+      "name": "source-clips-20261202-075925-bcb6b8.valab.zip",
+      "bytes": 295618296,
+      "sha256": "020ab1ce6d9a5deca14a7419485ebbf90a03c68929b535e9c5b4e8eff07c4db5",
+      "remote_asset_id": 821228407,
+      "remote_state": "uploaded"
+    },
+    {
+      "name": "source-clips-20261202-075925-bcb6b8.valab.zip.sha256",
+      "bytes": 113,
+      "sha256": "c2a843d2538b028f5b0bea0f3faba65c5dd988eded75f9a634e5cc64481baafe",
+      "remote_asset_id": 821228406,
+      "remote_state": "uploaded"
+    }
+  ],
+  "clips": [
+    {
+      "clip_id": "source-6dac8fd9ee344d52",
+      "trial": "04",
+      "capture_sha256": "2b79aaf4c643fa98aad3f2e693ad6b0bcaa29a673b2a7e6535873e361a2b2285"
+    },
+    {
+      "clip_id": "source-9e8bfba128bb449a",
+      "trial": "06",
+      "capture_sha256": "2fdedaaa1ae6be6cfd8e8b7dfc9319ee17d0dfa0ffdd02227454385b537a7e06"
+    },
+    {
+      "clip_id": "source-a7148c3043574baf",
+      "trial": "01",
+      "capture_sha256": "b3af394920298333887c21a5840421cce3b19dba5d96950422c14626bcbdaec6"
+    },
+    {
+      "clip_id": "source-aeb0c12e85c940dc",
+      "trial": "05",
+      "capture_sha256": "03b51e1f1d4a0d2adc774bdb852f257fb10d67edea725804ef3bd4e4ce61b2fe"
+    },
+    {
+      "clip_id": "source-b921becd6e064c20",
+      "trial": "02",
+      "capture_sha256": "400467bdae92ff99e09620cf77ed9aec1d761e9dc9df7c819ba2e3dae0ed5115"
+    },
+    {
+      "clip_id": "source-bf952b418d914417",
+      "trial": "03",
+      "capture_sha256": "4b77d75c919826cd53ad6ec1cb7787c8c76477fbd7f1bb5ac533486c4b67e134"
+    }
+  ],
+  "receipt_recovered": true,
+  "new_release_created": false,
+  "data_reuploaded": false,
+  "code_pushed": false,
+  "learning_updates": 0,
+  "server_import_verified": false,
+  "full_human_engine_replay_verified": false,
+  "regression_tests": {
+    "passed": 53,
+    "seconds": 5.36,
+    "new_tests": 6
+  },
+  "source_files": {
+    "src/valorant_lab/exchange.py": "01869c4fb1266e4aeae6555be457676000cadde3df812c70e3cecd6d6826f607",
+    "tests/test_exchange_publish.py": "b2be43342e02a33d7d0cfbfdaeba59a26b39b011a956f739ccee891b47c3a5f2"
+  }
+}

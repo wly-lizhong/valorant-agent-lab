@@ -1,0 +1,345 @@
+{
+  "schema": "g0g1-batch-report-v1",
+  "status": "stopped_with_engineering_gap",
+  "finished_unix": 1796191094.7301543,
+  "learning_updates": 0,
+  "github_push": false,
+  "formal_service_changed": false,
+  "source_base_commit": "469377b861b4084c4bc57d7aecbb73da7fe3944e",
+  "source_archives": {
+    "source-a1.zip": "9d6673df482f93614047e3f0b7cfc56407325cf5576da00a73fee038f72952e5",
+    "source-b2.zip": "f6d50f21928ab7434f411c2787c1f5796ae795d8a1ad44fbc4545250653a5fc1",
+    "source-b3.zip": "61baee10b8215c06d23c62ba71e411cddd1dcf4fb7a9a94aae42256712222b3b",
+    "source-b4.zip": "f5c472cc09fd7f284eca7d99a46d976d41dfe743fb5a0a5ad7863ead45bdd82a"
+  },
+  "models": {
+    "B003": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a",
+    "B009": "69abf1a16814b30f807551c331e1e19da78c85a531809050fed1aaa56643e3d1"
+  },
+  "A": {
+    "episodes": 40,
+    "prechecks": 4,
+    "seconds": 485.8668046724051,
+    "aggregate": [
+      {
+        "model": "B003",
+        "distance": 3,
+        "episodes": 5,
+        "shooting_episodes": 0,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "successes": 0
+      },
+      {
+        "model": "B003",
+        "distance": 6,
+        "episodes": 5,
+        "shooting_episodes": 0,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "successes": 0
+      },
+      {
+        "model": "B003",
+        "distance": 9,
+        "episodes": 5,
+        "shooting_episodes": 0,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "successes": 0
+      },
+      {
+        "model": "B003",
+        "distance": 13,
+        "episodes": 5,
+        "shooting_episodes": 1,
+        "shots": 4,
+        "hits": 4,
+        "kills": 1,
+        "successes": 1
+      },
+      {
+        "model": "B009",
+        "distance": 3,
+        "episodes": 5,
+        "shooting_episodes": 0,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "successes": 0
+      },
+      {
+        "model": "B009",
+        "distance": 6,
+        "episodes": 5,
+        "shooting_episodes": 0,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "successes": 0
+      },
+      {
+        "model": "B009",
+        "distance": 9,
+        "episodes": 5,
+        "shooting_episodes": 0,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "successes": 0
+      },
+      {
+        "model": "B009",
+        "distance": 13,
+        "episodes": 5,
+        "shooting_episodes": 0,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "successes": 0
+      }
+    ],
+    "complete_episodes_per_hour": 296.3775228420714,
+    "effective_frames_per_second": 16.282240161136297,
+    "parallelism_probe": [
+      {
+        "environments": 1,
+        "frames": 20,
+        "seconds": 0.9840233400464058,
+        "frames_per_second": 20.324721158602614,
+        "inference_batch_seconds": 0.5133976601064205,
+        "engine_batch_seconds": 0.4705322775989771,
+        "precheck_context_only": true
+      },
+      {
+        "environments": 2,
+        "frames": 40,
+        "seconds": 1.1618444174528122,
+        "frames_per_second": 34.42801755478985,
+        "inference_batch_seconds": 0.6888776831328869,
+        "engine_batch_seconds": 0.4728966746479273,
+        "precheck_context_only": true
+      },
+      {
+        "environments": 4,
+        "frames": 80,
+        "seconds": 1.3073864709585905,
+        "frames_per_second": 61.190781591416574,
+        "inference_batch_seconds": 0.7984634563326836,
+        "engine_batch_seconds": 0.5088463947176933,
+        "precheck_context_only": true
+      }
+    ],
+    "limitations": [
+      "Single seed and fresh recurrent state, not previous dev panel.",
+      "Nominal offsets are relative to body position. Actual head offset is measured and differs with idle animation.",
+      "Changing distance also changes visible scenery. This is diagnostic evidence, not unique causal identification."
+    ]
+  },
+  "source_forward": {
+    "schema": "valorant-sequence-parity-v1",
+    "passed": true,
+    "errors": {
+      "features": {
+        "max_abs": 0.0001373291015625,
+        "allclose": true,
+        "shape": [
+          1,
+          4,
+          10,
+          18,
+          112
+        ]
+      },
+      "hidden": {
+        "max_abs": 1.633167266845703e-05,
+        "allclose": true,
+        "shape": [
+          1,
+          4,
+          8,
+          16,
+          256
+        ]
+      },
+      "cells": {
+        "max_abs": 2.2649765014648438e-05,
+        "allclose": true,
+        "shape": [
+          1,
+          4,
+          8,
+          16,
+          256
+        ]
+      },
+      "outputs": {
+        "max_abs": 2.9206275939941406e-06,
+        "allclose": true,
+        "shape": [
+          1,
+          4,
+          52
+        ]
+      },
+      "imagenet_features": {
+        "max_abs": 5.054473876953125e-05,
+        "allclose": true
+      }
+    },
+    "device": "cuda",
+    "torch": "2.8.0+cu128",
+    "dtype": "float32",
+    "reference_receipt_sha256": "ecc0d46fb616b46091199b65695b4319c71ac7696a5f7eabc67961f93c6c5310",
+    "architecture_sha256": "44eaff650e00de1836f1d09a35a84f43384ce297189849a7fd5cec5c0573aa53",
+    "tolerance": {
+      "atol": 0.0005,
+      "rtol": 0.0002
+    },
+    "random_probe_steps": 4
+  },
+  "source_model_identity": {
+    "csgo-weights.npz": "3dab58ae3c92a15e5b2e0322e79889fe9128711d6ca59d7b82fc81321adc56e0",
+    "reference-io.npz": "c0b15db8dfab95e2801606ce1420bed2d0c118ea284716ed5d317faaa3fdf652",
+    "architecture.json": "44eaff650e00de1836f1d09a35a84f43384ce297189849a7fd5cec5c0573aa53",
+    "imagenet-weights.npz": "2119fa853f0547e2f89fddf8b9615350598076ed62a1f0ab40562effaa8f3c50",
+    "imagenet-features.npy": "a788540228fd4d4a5f8d4ac0229672707dfbe055faa60309a1d710f321a29bbb"
+  },
+  "source_decoder": {
+    "passed": true,
+    "steps": 400,
+    "script_sha256": "065a8272130bd92f6cf9c4c0e5c1491d73517e018667e381f876eba892a3e495",
+    "tested": "buttons, X/Y indices, idle counter, resets and exact RNG state"
+  },
+  "angle_clock": {
+    "passed": true,
+    "ticks": 60,
+    "actual_yaw": 1.760136000000001,
+    "expected_yaw": 1.760126346641889,
+    "actual_pitch": -0.1100079
+  },
+  "execution_faults": {
+    "passed": true,
+    "checks": [
+      "duplicate",
+      "late",
+      "deadline release",
+      "reset epoch",
+      "pause invalidation"
+    ]
+  },
+  "batch_parity": {
+    "passed": true,
+    "max_abs": 7.748603820800781e-07,
+    "environments": 4
+  },
+  "projection": {
+    "version": "source_projection_v1",
+    "source_fov_assumption": 90.0,
+    "actual_horizontal_fov": 103,
+    "raw_size": [
+      640,
+      360
+    ],
+    "crop_box": [
+      115.17525145803418,
+      56.21028546856921,
+      524.8247485419658,
+      303.7897145314308
+    ],
+    "output_size": [
+      280,
+      150
+    ],
+    "engine_pixel_error": 2.1027657510330755e-05
+  },
+  "realtime_before": {
+    "healthy_submissions": 122,
+    "healthy_late": 80,
+    "healthy_skipped_windows": 5,
+    "slow_late": 10,
+    "p95_ms": 66.87739687040448,
+    "p99_ms": 69.15679030120371,
+    "max_tick_yaw": 0.10998535,
+    "max_speed": 4.413146,
+    "simulation_seconds": 10.000019,
+    "wall_seconds": 10.026133744046092,
+    "first_effects": 42,
+    "timing_load": "one full source policy, one 640x360 engine; scripted control",
+    "miss_rate": 0.6692913385826772,
+    "passed": false
+  },
+  "realtime_after": {
+    "healthy_submissions": 128,
+    "healthy_late": 47,
+    "healthy_skipped_windows": 0,
+    "slow_late": 11,
+    "p95_ms": 68.24308261275291,
+    "p99_ms": 69.0986093133688,
+    "max_tick_yaw": 0.10998535,
+    "max_speed": 5.400001,
+    "simulation_seconds": 10.000019,
+    "wall_seconds": 10.03138456121087,
+    "first_effects": 81,
+    "timing_load": "one full source policy, one 640x360 engine; scripted control",
+    "miss_rate": 0.3671875,
+    "passed": false
+  },
+  "socket_probe": {
+    "passed": true,
+    "actual_socket_disconnect": true,
+    "cross_environment_rejected": true,
+    "fresh_episode_required": true,
+    "command_status": "accepted",
+    "total_requested_yaw_consumed": 0.11,
+    "ticks": 4,
+    "learning_updates": 0
+  },
+  "python_tests": "16 passed; includes 6 source tests and 10 legacy environment tests",
+  "F0": {
+    "planned": 12,
+    "completed": 0,
+    "status": "blocked_by_realtime_gate",
+    "model_score": null
+  },
+  "resources": [],
+  "missing_resource_telemetry": [
+    "resource-samples.jsonl",
+    "resource-samples-b3.jsonl",
+    "resource-samples-b4.jsonl"
+  ],
+  "resource_limit": "Telemetry helper failed; no continuous GPU/CPU average can be claimed. A one-off nvidia-smi observation during A showed 86%,1657 MiB.",
+  "performance_sampling_conservative_upper_seconds": 112.09633593261242,
+  "performance_sampling_scopes": [
+    {
+      "scope": "engineering-b2-exit.json",
+      "seconds": 15.93872332572937
+    },
+    {
+      "scope": "engineering-b3-exit.json",
+      "seconds": 34.5869824886322
+    },
+    {
+      "scope": "engineering-b4-exit.json",
+      "seconds": 33.05662393569946
+    },
+    {
+      "scope": "connection-probe-exit.json",
+      "seconds": 10.851308345794678
+    },
+    {
+      "scope": "connection-probe-v2-exit.json",
+      "seconds": 10.951807975769043
+    },
+    {
+      "scope": "A_parity_and_parallelism",
+      "seconds": 4.589218661189079
+    }
+  ],
+  "next": "Instrument capture, serialization/transport, preprocessing, inference and main-thread application separately; fix realtime before F0. No new demonstrations yet.",
+  "sampler_selfcheck_seconds": 2.121671199798584,
+  "sampler_selfcheck": "New standard-library sampler passed on idle server; NOT a replacement for missing run telemetry."
+}

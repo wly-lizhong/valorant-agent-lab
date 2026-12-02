@@ -1,0 +1,1849 @@
+{
+  "schema": "human-source-replay-review-v1",
+  "batch": "g2-human-replay-20261202",
+  "learning_updates": 0,
+  "rounds": [
+    {
+      "id": "r1",
+      "exit": {
+        "exit_code": 0,
+        "finished": 1796200657.3020117
+      },
+      "source_sha256": "f20b9fbe45691911ab11b9ee5b35e0b762376817163fbcd8d69f893f2b1d55e3",
+      "data_sha256": "020ab1ce6d9a5deca14a7419485ebbf90a03c68929b535e9c5b4e8eff07c4db5",
+      "source_files_unchanged": true,
+      "wall_seconds": 272.06817626953125,
+      "results": [
+        {
+          "trial": "01",
+          "mode": "raw",
+          "delay_ms": 0,
+          "recorded_passed": true,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": true,
+            "issues": [],
+            "peak_errors": {
+              "position_error": 0.0,
+              "yaw_error": 0.0,
+              "pitch_error": 0,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 0,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": true,
+          "state_mismatches": 0,
+          "final": {
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0.0,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": 0.0007602578068264342,
+          "context_review": null,
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [],
+            "replay": []
+          }
+        },
+        {
+          "trial": "01",
+          "mode": "derived",
+          "delay_ms": 0,
+          "recorded_passed": false,
+          "endpoint_passed": false,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "intermediate_angle_exceeds_final_tolerance"
+            ],
+            "peak_errors": {
+              "position_error": 0.0,
+              "yaw_error": 4.8557203000000015,
+              "pitch_error": 0.5338821,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 0,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": false,
+          "state_mismatches": 311,
+          "final": {
+            "position_error": 0.0,
+            "yaw_error": -2.3600650999999857,
+            "pitch_error": 0.4578506,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": null,
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [],
+            "replay": []
+          }
+        },
+        {
+          "trial": "01",
+          "mode": "derived",
+          "delay_ms": 25,
+          "recorded_passed": false,
+          "endpoint_passed": false,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "intermediate_angle_exceeds_final_tolerance"
+            ],
+            "peak_errors": {
+              "position_error": 0.0,
+              "yaw_error": 4.855737500000004,
+              "pitch_error": 0.5338811000000001,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 0,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": false,
+          "state_mismatches": 311,
+          "final": {
+            "position_error": 0.0,
+            "yaw_error": -2.3600845999999933,
+            "pitch_error": 0.45784959999999986,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": null,
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [],
+            "replay": []
+          }
+        },
+        {
+          "trial": "02",
+          "mode": "raw",
+          "delay_ms": 0,
+          "recorded_passed": true,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": true,
+            "issues": [],
+            "peak_errors": {
+              "position_error": 0.0,
+              "yaw_error": 0.0,
+              "pitch_error": 0,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 0,
+            "saturated_windows": 32,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": true,
+          "state_mismatches": 0,
+          "final": {
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0.0,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": 0.0007551515976761075,
+          "context_review": null,
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [],
+            "replay": []
+          }
+        },
+        {
+          "trial": "02",
+          "mode": "derived",
+          "delay_ms": 0,
+          "recorded_passed": true,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "intermediate_angle_exceeds_final_tolerance"
+            ],
+            "peak_errors": {
+              "position_error": 0.0,
+              "yaw_error": 0.5902209999999855,
+              "pitch_error": 7.6711230000000015,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 0,
+            "saturated_windows": 32,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": false,
+          "state_mismatches": 318,
+          "final": {
+            "position_error": 0.0,
+            "yaw_error": -0.15427700000000755,
+            "pitch_error": 0.6811989999999994,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": null,
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [],
+            "replay": []
+          }
+        },
+        {
+          "trial": "02",
+          "mode": "derived",
+          "delay_ms": 25,
+          "recorded_passed": true,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "intermediate_angle_exceeds_final_tolerance"
+            ],
+            "peak_errors": {
+              "position_error": 0.0,
+              "yaw_error": 0.5902269999999987,
+              "pitch_error": 7.671122000000002,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 0,
+            "saturated_windows": 32,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": false,
+          "state_mismatches": 318,
+          "final": {
+            "position_error": 0.0,
+            "yaw_error": -0.15428600000001325,
+            "pitch_error": 0.6811909999999983,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": null,
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [],
+            "replay": []
+          }
+        },
+        {
+          "trial": "03",
+          "mode": "raw",
+          "delay_ms": 0,
+          "recorded_passed": true,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": true,
+            "issues": [],
+            "peak_errors": {
+              "position_error": 0.0,
+              "yaw_error": 0.0,
+              "pitch_error": 0,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 2,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": true,
+          "state_mismatches": 0,
+          "final": {
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": 0.0008283405954974583,
+          "context_review": null,
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [
+              91,
+              113,
+              209,
+              233
+            ],
+            "replay": [
+              91,
+              113,
+              209,
+              233
+            ]
+          }
+        },
+        {
+          "trial": "03",
+          "mode": "derived",
+          "delay_ms": 0,
+          "recorded_passed": true,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": true,
+            "issues": [],
+            "peak_errors": {
+              "position_error": 0.26488125413475194,
+              "yaw_error": 0.0,
+              "pitch_error": 0,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 2,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": false,
+          "state_mismatches": 290,
+          "final": {
+            "position_error": 0.2648802565783272,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": null,
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [
+              91,
+              113,
+              209,
+              233
+            ],
+            "replay": [
+              91,
+              113,
+              209,
+              233
+            ]
+          }
+        },
+        {
+          "trial": "03",
+          "mode": "derived",
+          "delay_ms": 25,
+          "recorded_passed": true,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": true,
+            "issues": [],
+            "peak_errors": {
+              "position_error": 0.5474295439095336,
+              "yaw_error": 0.0,
+              "pitch_error": 0,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 2,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": false,
+          "state_mismatches": 300,
+          "final": {
+            "position_error": 0.2724796963903897,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": null,
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [
+              91,
+              113,
+              209,
+              233
+            ],
+            "replay": [
+              91,
+              113,
+              209,
+              233
+            ]
+          }
+        },
+        {
+          "trial": "04",
+          "mode": "raw",
+          "delay_ms": 0,
+          "recorded_passed": true,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": true,
+            "issues": [],
+            "peak_errors": {
+              "position_error": 0.0,
+              "yaw_error": 0.0,
+              "pitch_error": 0,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 5,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": true,
+          "state_mismatches": 0,
+          "final": {
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0.0,
+            "shot_error": 0
+          },
+          "native_success": true,
+          "replay_success": true,
+          "image_max_mae": 0.0009576978939724038,
+          "context_review": null,
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [
+              56
+            ],
+            "replay": [
+              56
+            ]
+          }
+        },
+        {
+          "trial": "04",
+          "mode": "derived",
+          "delay_ms": 0,
+          "recorded_passed": false,
+          "endpoint_passed": false,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "intermediate_angle_exceeds_final_tolerance",
+              "original_task_success_lost"
+            ],
+            "peak_errors": {
+              "position_error": 1.8928147105393078,
+              "yaw_error": 10.711168960000009,
+              "pitch_error": 0.4182294,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 5,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": false,
+          "state_mismatches": 165,
+          "final": {
+            "position_error": 1.8928147105393078,
+            "yaw_error": -9.02131700000001,
+            "pitch_error": -0.018151200000000145,
+            "shot_error": 0
+          },
+          "native_success": true,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": null,
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [
+              56
+            ],
+            "replay": [
+              56
+            ]
+          }
+        },
+        {
+          "trial": "04",
+          "mode": "derived",
+          "delay_ms": 25,
+          "recorded_passed": false,
+          "endpoint_passed": false,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "intermediate_angle_exceeds_final_tolerance",
+              "original_task_success_lost"
+            ],
+            "peak_errors": {
+              "position_error": 1.894335191797112,
+              "yaw_error": 10.711163959999993,
+              "pitch_error": 0.41822839999999983,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 5,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": false,
+          "state_mismatches": 178,
+          "final": {
+            "position_error": 1.894335191797112,
+            "yaw_error": -9.02131700000001,
+            "pitch_error": -0.0181496000000001,
+            "shot_error": 0
+          },
+          "native_success": true,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": null,
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [
+              56
+            ],
+            "replay": [
+              57
+            ]
+          }
+        },
+        {
+          "trial": "05",
+          "mode": "raw",
+          "delay_ms": 0,
+          "recorded_passed": true,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": true,
+            "issues": [],
+            "peak_errors": {
+              "position_error": 0.0,
+              "yaw_error": 0.0,
+              "pitch_error": 0.0,
+              "shot_error": 0
+            },
+            "expected_shots": 22,
+            "actual_shots": 22,
+            "masked_button_windows": 7,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": true,
+          "state_mismatches": 0,
+          "final": {
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0.0,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": 0.0008476307189542484,
+          "context_review": null,
+          "shot_windows": {
+            "native": [
+              50,
+              65,
+              118,
+              119,
+              121,
+              123,
+              124,
+              126,
+              127,
+              129,
+              131,
+              133,
+              271,
+              282,
+              299,
+              301,
+              302,
+              304,
+              305,
+              307,
+              309,
+              310
+            ],
+            "replay": [
+              50,
+              65,
+              118,
+              119,
+              121,
+              123,
+              124,
+              126,
+              127,
+              129,
+              131,
+              133,
+              271,
+              282,
+              299,
+              301,
+              302,
+              304,
+              305,
+              307,
+              309,
+              310
+            ]
+          },
+          "reload_starts": {
+            "native": [
+              152
+            ],
+            "replay": [
+              152
+            ]
+          },
+          "airborne_starts": {
+            "native": [],
+            "replay": []
+          }
+        },
+        {
+          "trial": "05",
+          "mode": "derived",
+          "delay_ms": 0,
+          "recorded_passed": true,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "shot_count_changed"
+            ],
+            "peak_errors": {
+              "position_error": 0.45210061203342633,
+              "yaw_error": 0.8697610000000111,
+              "pitch_error": 0.29992109999999994,
+              "shot_error": 1
+            },
+            "expected_shots": 22,
+            "actual_shots": 23,
+            "masked_button_windows": 7,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": false,
+          "state_mismatches": 320,
+          "final": {
+            "position_error": 0.45210061203342633,
+            "yaw_error": 0.3377610000000004,
+            "pitch_error": -0.1798428000000003,
+            "shot_error": 1
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": null,
+          "shot_windows": {
+            "native": [
+              50,
+              65,
+              118,
+              119,
+              121,
+              123,
+              124,
+              126,
+              127,
+              129,
+              131,
+              133,
+              271,
+              282,
+              299,
+              301,
+              302,
+              304,
+              305,
+              307,
+              309,
+              310
+            ],
+            "replay": [
+              50,
+              65,
+              66,
+              118,
+              119,
+              121,
+              123,
+              124,
+              126,
+              127,
+              129,
+              131,
+              133,
+              271,
+              282,
+              299,
+              301,
+              302,
+              304,
+              305,
+              307,
+              309,
+              310
+            ]
+          },
+          "reload_starts": {
+            "native": [
+              152
+            ],
+            "replay": [
+              152
+            ]
+          },
+          "airborne_starts": {
+            "native": [],
+            "replay": []
+          }
+        },
+        {
+          "trial": "05",
+          "mode": "derived",
+          "delay_ms": 25,
+          "recorded_passed": true,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "shot_count_changed"
+            ],
+            "peak_errors": {
+              "position_error": 0.4528250785115575,
+              "yaw_error": 0.8697510000000079,
+              "pitch_error": 0.29992109999999994,
+              "shot_error": 1
+            },
+            "expected_shots": 22,
+            "actual_shots": 23,
+            "masked_button_windows": 7,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": false,
+          "state_mismatches": 320,
+          "final": {
+            "position_error": 0.4528250785115575,
+            "yaw_error": 0.33775099999999725,
+            "pitch_error": -0.1798424999999999,
+            "shot_error": 1
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": null,
+          "shot_windows": {
+            "native": [
+              50,
+              65,
+              118,
+              119,
+              121,
+              123,
+              124,
+              126,
+              127,
+              129,
+              131,
+              133,
+              271,
+              282,
+              299,
+              301,
+              302,
+              304,
+              305,
+              307,
+              309,
+              310
+            ],
+            "replay": [
+              50,
+              65,
+              67,
+              118,
+              120,
+              122,
+              123,
+              125,
+              126,
+              128,
+              130,
+              131,
+              133,
+              271,
+              282,
+              299,
+              301,
+              303,
+              304,
+              306,
+              307,
+              309,
+              311
+            ]
+          },
+          "reload_starts": {
+            "native": [
+              152
+            ],
+            "replay": [
+              152
+            ]
+          },
+          "airborne_starts": {
+            "native": [],
+            "replay": []
+          }
+        },
+        {
+          "trial": "06",
+          "mode": "raw",
+          "delay_ms": 0,
+          "recorded_passed": true,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": true,
+            "issues": [],
+            "peak_errors": {
+              "position_error": 0.0,
+              "yaw_error": 0.0,
+              "pitch_error": 0,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 2,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": true,
+          "state_mismatches": 0,
+          "final": {
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0.0,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": 0.0007846541394335512,
+          "context_review": null,
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [
+              55
+            ],
+            "replay": [
+              55
+            ]
+          }
+        },
+        {
+          "trial": "06",
+          "mode": "derived",
+          "delay_ms": 0,
+          "recorded_passed": false,
+          "endpoint_passed": false,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "intermediate_angle_exceeds_final_tolerance"
+            ],
+            "peak_errors": {
+              "position_error": 0.9061907765332854,
+              "yaw_error": 6.636878999999993,
+              "pitch_error": 0.30799926504086,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 2,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": false,
+          "state_mismatches": 293,
+          "final": {
+            "position_error": 0.6159322595099255,
+            "yaw_error": 4.620547700000003,
+            "pitch_error": -0.30799926504086,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": null,
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [
+              55
+            ],
+            "replay": [
+              56,
+              62
+            ]
+          }
+        },
+        {
+          "trial": "06",
+          "mode": "derived",
+          "delay_ms": 25,
+          "recorded_passed": false,
+          "endpoint_passed": false,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "intermediate_angle_exceeds_final_tolerance"
+            ],
+            "peak_errors": {
+              "position_error": 1.0570750415008394,
+              "yaw_error": 6.636898000000002,
+              "pitch_error": 0.30799965610777,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 2,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "retrospective_diagnostic",
+          "native_state_matches": false,
+          "state_mismatches": 306,
+          "final": {
+            "position_error": 0.6148097847822527,
+            "yaw_error": 4.6205646999999885,
+            "pitch_error": -0.30799965610777,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": null,
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [
+              55
+            ],
+            "replay": [
+              57,
+              63
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "exit": {
+        "exit_code": 0,
+        "finished": 1796201292.8762674
+      },
+      "source_sha256": "4df24e2c137322377682635486f728d57e29937b14d9b4df0d0ef7cec6ecaa42",
+      "data_sha256": "020ab1ce6d9a5deca14a7419485ebbf90a03c68929b535e9c5b4e8eff07c4db5",
+      "source_files_unchanged": true,
+      "wall_seconds": 96.9574887752533,
+      "results": [
+        {
+          "trial": "02",
+          "mode": "derived",
+          "delay_ms": 0,
+          "recorded_passed": false,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "intermediate_angle_exceeds_final_tolerance"
+            ],
+            "peak_errors": {
+              "position_error": 0.0,
+              "yaw_error": 0.5902209999999855,
+              "pitch_error": 7.6711230000000015,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 0,
+            "saturated_windows": 32,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "executed_gate",
+          "native_state_matches": false,
+          "state_mismatches": 318,
+          "final": {
+            "position_error": 0.0,
+            "yaw_error": -0.15427700000000755,
+            "pitch_error": 0.6811989999999994,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": {
+            "windows": 0,
+            "state_mismatch_indices": [],
+            "history_indices": [],
+            "images": [],
+            "passed": true
+          },
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [],
+            "replay": []
+          }
+        },
+        {
+          "trial": "02",
+          "mode": "derived",
+          "delay_ms": 25,
+          "recorded_passed": false,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "intermediate_angle_exceeds_final_tolerance"
+            ],
+            "peak_errors": {
+              "position_error": 0.0,
+              "yaw_error": 0.5902269999999987,
+              "pitch_error": 7.671122000000002,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 0,
+            "saturated_windows": 32,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "executed_gate",
+          "native_state_matches": false,
+          "state_mismatches": 318,
+          "final": {
+            "position_error": 0.0,
+            "yaw_error": -0.15428600000001325,
+            "pitch_error": 0.6811909999999983,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": {
+            "windows": 0,
+            "state_mismatch_indices": [],
+            "history_indices": [],
+            "images": [],
+            "passed": true
+          },
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [],
+            "replay": []
+          }
+        },
+        {
+          "trial": "05",
+          "mode": "derived",
+          "delay_ms": 0,
+          "recorded_passed": false,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "shot_count_changed"
+            ],
+            "peak_errors": {
+              "position_error": 0.45210061203342633,
+              "yaw_error": 0.8697610000000111,
+              "pitch_error": 0.29992109999999994,
+              "shot_error": 1
+            },
+            "expected_shots": 22,
+            "actual_shots": 23,
+            "masked_button_windows": 7,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "executed_gate",
+          "native_state_matches": false,
+          "state_mismatches": 320,
+          "final": {
+            "position_error": 0.45210061203342633,
+            "yaw_error": 0.3377610000000004,
+            "pitch_error": -0.1798428000000003,
+            "shot_error": 1
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": {
+            "windows": 0,
+            "state_mismatch_indices": [],
+            "history_indices": [],
+            "images": [],
+            "passed": true
+          },
+          "shot_windows": {
+            "native": [
+              50,
+              65,
+              118,
+              119,
+              121,
+              123,
+              124,
+              126,
+              127,
+              129,
+              131,
+              133,
+              271,
+              282,
+              299,
+              301,
+              302,
+              304,
+              305,
+              307,
+              309,
+              310
+            ],
+            "replay": [
+              50,
+              65,
+              66,
+              118,
+              119,
+              121,
+              123,
+              124,
+              126,
+              127,
+              129,
+              131,
+              133,
+              271,
+              282,
+              299,
+              301,
+              302,
+              304,
+              305,
+              307,
+              309,
+              310
+            ]
+          },
+          "reload_starts": {
+            "native": [
+              152
+            ],
+            "replay": [
+              152
+            ]
+          },
+          "airborne_starts": {
+            "native": [],
+            "replay": []
+          }
+        },
+        {
+          "trial": "05",
+          "mode": "derived",
+          "delay_ms": 25,
+          "recorded_passed": false,
+          "endpoint_passed": true,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "shot_count_changed"
+            ],
+            "peak_errors": {
+              "position_error": 0.4528250785115575,
+              "yaw_error": 0.8697510000000079,
+              "pitch_error": 0.29992109999999994,
+              "shot_error": 1
+            },
+            "expected_shots": 22,
+            "actual_shots": 23,
+            "masked_button_windows": 7,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "executed_gate",
+          "native_state_matches": false,
+          "state_mismatches": 320,
+          "final": {
+            "position_error": 0.4528250785115575,
+            "yaw_error": 0.33775099999999725,
+            "pitch_error": -0.1798424999999999,
+            "shot_error": 1
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": null,
+          "context_review": {
+            "windows": 0,
+            "state_mismatch_indices": [],
+            "history_indices": [],
+            "images": [],
+            "passed": true
+          },
+          "shot_windows": {
+            "native": [
+              50,
+              65,
+              118,
+              119,
+              121,
+              123,
+              124,
+              126,
+              127,
+              129,
+              131,
+              133,
+              271,
+              282,
+              299,
+              301,
+              302,
+              304,
+              305,
+              307,
+              309,
+              310
+            ],
+            "replay": [
+              50,
+              65,
+              67,
+              118,
+              120,
+              122,
+              123,
+              125,
+              126,
+              128,
+              130,
+              131,
+              133,
+              271,
+              282,
+              299,
+              301,
+              303,
+              304,
+              306,
+              307,
+              309,
+              311
+            ]
+          },
+          "reload_starts": {
+            "native": [
+              152
+            ],
+            "replay": [
+              152
+            ]
+          },
+          "airborne_starts": {
+            "native": [],
+            "replay": []
+          }
+        },
+        {
+          "trial": "06",
+          "mode": "derived",
+          "delay_ms": 0,
+          "recorded_passed": false,
+          "endpoint_passed": false,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "intermediate_angle_exceeds_final_tolerance"
+            ],
+            "peak_errors": {
+              "position_error": 0.4806309120780735,
+              "yaw_error": 6.612865999999997,
+              "pitch_error": 0.2819914,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 2,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "executed_gate",
+          "native_state_matches": false,
+          "state_mismatches": 288,
+          "final": {
+            "position_error": 0.4806309120780735,
+            "yaw_error": 4.5965347000000065,
+            "pitch_error": -0.2819914,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": 0.0006065041757443719,
+          "context_review": {
+            "windows": 32,
+            "state_mismatch_indices": [],
+            "history_indices": [
+              29,
+              30,
+              31,
+              32
+            ],
+            "images": [
+              {
+                "index": 29,
+                "coarse_mae": 0.0005815404865649964,
+                "passed": true,
+                "purpose": "handoff_history"
+              },
+              {
+                "index": 30,
+                "coarse_mae": 0.0006013979665940451,
+                "passed": true,
+                "purpose": "handoff_history"
+              },
+              {
+                "index": 31,
+                "coarse_mae": 0.0006008306100217865,
+                "passed": true,
+                "purpose": "handoff_history"
+              },
+              {
+                "index": 32,
+                "coarse_mae": 0.0006065041757443719,
+                "passed": true,
+                "purpose": "handoff_history"
+              }
+            ],
+            "passed": true
+          },
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [
+              55
+            ],
+            "replay": [
+              55
+            ]
+          },
+          "prefix_max_error": {
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          }
+        },
+        {
+          "trial": "06",
+          "mode": "derived",
+          "delay_ms": 25,
+          "recorded_passed": false,
+          "endpoint_passed": false,
+          "behavior_review": {
+            "passed": false,
+            "issues": [
+              "intermediate_angle_exceeds_final_tolerance"
+            ],
+            "peak_errors": {
+              "position_error": 0.45085857726009915,
+              "yaw_error": 6.612881000000016,
+              "pitch_error": 0.28199176600000003,
+              "shot_error": 0
+            },
+            "expected_shots": 0,
+            "actual_shots": 0,
+            "masked_button_windows": 2,
+            "saturated_windows": 0,
+            "note": "Stricter diagnostic review; does not change labels, old end-state limits, or task success."
+          },
+          "behavior_review_kind": "executed_gate",
+          "native_state_matches": false,
+          "state_mismatches": 288,
+          "final": {
+            "position_error": 0.45085857726009915,
+            "yaw_error": 4.596547700000002,
+            "pitch_error": -0.28199176600000003,
+            "shot_error": 0
+          },
+          "native_success": false,
+          "replay_success": false,
+          "image_max_mae": 0.0006065041757443719,
+          "context_review": {
+            "windows": 32,
+            "state_mismatch_indices": [],
+            "history_indices": [
+              29,
+              30,
+              31,
+              32
+            ],
+            "images": [
+              {
+                "index": 29,
+                "coarse_mae": 0.0005815404865649964,
+                "passed": true,
+                "purpose": "handoff_history"
+              },
+              {
+                "index": 30,
+                "coarse_mae": 0.0006013979665940451,
+                "passed": true,
+                "purpose": "handoff_history"
+              },
+              {
+                "index": 31,
+                "coarse_mae": 0.0006008306100217865,
+                "passed": true,
+                "purpose": "handoff_history"
+              },
+              {
+                "index": 32,
+                "coarse_mae": 0.0006065041757443719,
+                "passed": true,
+                "purpose": "handoff_history"
+              }
+            ],
+            "passed": true
+          },
+          "shot_windows": {
+            "native": [],
+            "replay": []
+          },
+          "reload_starts": {
+            "native": [],
+            "replay": []
+          },
+          "airborne_starts": {
+            "native": [
+              55
+            ],
+            "replay": [
+              55
+            ]
+          },
+          "prefix_max_error": {
+            "position_error": 0.0,
+            "yaw_error": 0.0,
+            "pitch_error": 0,
+            "shot_error": 0
+          }
+        }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "trial": "01",
+      "clip_id": "source-a7148c3043574baf",
+      "capture_sha256": "b3af394920298333887c21a5840421cce3b19dba5d96950422c14626bcbdaec6",
+      "steps": 320,
+      "purpose": "technical_qa",
+      "train_eligible": false,
+      "prefix_windows": 0,
+      "native_shots": 0,
+      "native_success": false,
+      "saturated_windows": [
+        0,
+        0
+      ],
+      "unstable_button_windows": 0,
+      "summed_quantization_error_degrees": [
+        -2.3600789666511814,
+        0.4578499633627568
+      ]
+    },
+    {
+      "trial": "02",
+      "clip_id": "source-b921becd6e064c20",
+      "capture_sha256": "400467bdae92ff99e09620cf77ed9aec1d761e9dc9df7c819ba2e3dae0ed5115",
+      "steps": 320,
+      "purpose": "technical_qa",
+      "train_eligible": false,
+      "prefix_windows": 0,
+      "native_shots": 0,
+      "native_success": false,
+      "saturated_windows": [
+        0,
+        32
+      ],
+      "unstable_button_windows": 0,
+      "summed_quantization_error_degrees": [
+        -0.15427638327913198,
+        0.6811844997677109
+      ]
+    },
+    {
+      "trial": "03",
+      "clip_id": "source-bf952b418d914417",
+      "capture_sha256": "4b77d75c919826cd53ad6ec1cb7787c8c76477fbd7f1bb5ac533486c4b67e134",
+      "steps": 320,
+      "purpose": "technical_qa",
+      "train_eligible": false,
+      "prefix_windows": 0,
+      "native_shots": 0,
+      "native_success": false,
+      "saturated_windows": [
+        0,
+        0
+      ],
+      "unstable_button_windows": 2,
+      "summed_quantization_error_degrees": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "trial": "04",
+      "clip_id": "source-6dac8fd9ee344d52",
+      "capture_sha256": "2b79aaf4c643fa98aad3f2e693ad6b0bcaa29a673b2a7e6535873e361a2b2285",
+      "steps": 192,
+      "purpose": "technical_qa",
+      "train_eligible": false,
+      "prefix_windows": 0,
+      "native_shots": 0,
+      "native_success": true,
+      "saturated_windows": [
+        0,
+        0
+      ],
+      "unstable_button_windows": 5,
+      "summed_quantization_error_degrees": [
+        -9.021312990134728,
+        -0.018150036637243464
+      ]
+    },
+    {
+      "trial": "05",
+      "clip_id": "source-aeb0c12e85c940dc",
+      "capture_sha256": "03b51e1f1d4a0d2adc774bdb852f257fb10d67edea725804ef3bd4e4ce61b2fe",
+      "steps": 320,
+      "purpose": "technical_qa",
+      "train_eligible": false,
+      "prefix_windows": 0,
+      "native_shots": 22,
+      "native_success": false,
+      "saturated_windows": [
+        0,
+        0
+      ],
+      "unstable_button_windows": 7,
+      "summed_quantization_error_degrees": [
+        0.3377709967115761,
+        -0.1798420666976387
+      ]
+    },
+    {
+      "trial": "06",
+      "clip_id": "source-9e8bfba128bb449a",
+      "capture_sha256": "2fdedaaa1ae6be6cfd8e8b7dfc9319ee17d0dfa0ffdd02227454385b537a7e06",
+      "steps": 320,
+      "purpose": "technical_qa",
+      "train_eligible": false,
+      "prefix_windows": 32,
+      "native_shots": 0,
+      "native_success": false,
+      "saturated_windows": [
+        0,
+        0
+      ],
+      "unstable_button_windows": 2,
+      "summed_quantization_error_degrees": [
+        4.620552766558264,
+        -0.30799999999999994
+      ]
+    }
+  ],
+  "second_single_shot_evidence": [
+    {
+      "index": 64,
+      "fire_keys": [
+        false,
+        false,
+        false
+      ],
+      "native_shots_before": 1,
+      "native_shots_after": 1,
+      "fire_label": false,
+      "fire_expert_mask": true
+    },
+    {
+      "index": 65,
+      "fire_keys": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "native_shots_before": 1,
+      "native_shots_after": 2,
+      "fire_label": true,
+      "fire_expert_mask": true
+    },
+    {
+      "index": 66,
+      "fire_keys": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "native_shots_before": 2,
+      "native_shots_after": 2,
+      "fire_label": true,
+      "fire_expert_mask": false
+    },
+    {
+      "index": 67,
+      "fire_keys": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "native_shots_before": 2,
+      "native_shots_after": 2,
+      "fire_label": false,
+      "fire_expert_mask": true
+    }
+  ],
+  "airborne_note": "Grounded-to-airborne transitions may include walking off a ledge; they are not all intentional jump presses.",
+  "tests": {
+    "r1_linux": 67,
+    "r2_linux": 72,
+    "r2_windows_lightweight": 18,
+    "counts_overlap": true
+  },
+  "resource_after": {
+    "instance_free_bytes": 122538610688,
+    "gpu": "Tesla V100-SXM2-16GB, 0, 65, 16384",
+    "owned_processes_present": false
+  },
+  "decision": "G2 human raw replay passed; derived behavior gate failed. Preserve data; do not expand formal recording or start learning.",
+  "server_reviewed_at_epoch": 1796201343.929336,
+  "client_recorded_at": "2026-12-02T08:52:31Z",
+  "version": "WL-20261202-26",
+  "active_training": false,
+  "active_evaluation": false,
+  "github_push": false,
+  "formal_service_changed": false,
+  "code_changes": {
+    "src/valorant_lab/source_replay.py": "14bc60d7bf3eed2644809d54cb9a225801464305a372b45feff406ef792de548",
+    "tests/test_source_replay.py": "8254533f8f081064ad0569ce8e04f790fcbfadb9714334d5a135c862edd40365"
+  },
+  "representative_frames": {
+    "route-raw-end.png": "5cc11f8005326ee8542fc92d28f57fb5b5293fdc71247bc911b630afe77ee841",
+    "route-derived-end.png": "dd9171239ac53931d628be90320250e9d43143692900bd41f5e33cc04f89d908"
+  },
+  "local_cleanup": {
+    "status": "blocked_by_automatic_approval",
+    "reason": "blocked by policy",
+    "deleted_bytes": 0,
+    "targets": [
+      {
+        "relative_path": "local-r2-tests",
+        "files": 138,
+        "bytes": 359883
+      },
+      {
+        "relative_path": "local-r2-cache",
+        "files": 4,
+        "bytes": 2212
+      }
+    ],
+    "no_bypass_attempted": true
+  },
+  "limits": {
+    "deadline": "2026-12-02T09:18:31Z",
+    "initial_replays": 18,
+    "repair_rounds_max": 2,
+    "replays_max": 30,
+    "actual_replays": 24
+  }
+}
