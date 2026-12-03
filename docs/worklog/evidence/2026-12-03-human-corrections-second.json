@@ -1,0 +1,317 @@
+{
+  "schema": "source-plan-C03-C04-approved-v1",
+  "observed_at_beijing": "2026-12-03 15:14:01",
+  "release": {
+    "tag": "source-plans-20261203-065131-67c587",
+    "url": "https://github.com/wly-lizhong/valorant-agent-lab/releases/tag/source-plans-20261203-065131-67c587",
+    "sha256": "8f4101a41b4e3a3cc11082df214879d981eb4a5b528591e7e74ab2f264324107",
+    "bytes": 96775814
+  },
+  "transport": "Exact same GitHub bundle SHA via local network then SSH; full audit only on server",
+  "train": 12,
+  "validation": 4,
+  "data_identity": "ead41e20970457fe7196ebb87ef44a31b1ea41e21ebd2b0108f0e705acf4c52e",
+  "clips": [
+    {
+      "id": "plan-cb673c8265bf4cf9",
+      "case_id": "plan-case-2575179fc8e341ca",
+      "roles": {
+        "replay_context": 24,
+        "human_correction": 79
+      },
+      "expert_pairs": 78,
+      "prefix_supervised": 0,
+      "crossing_supervised": 0,
+      "capture_sha256": "aa6d23d0c973e9d5af6c294e2e17c34b0de860bad2e1254bd737020d9a9a64d8",
+      "steps_sha256": "fb4115158a5e98b4be1936c25532bf058e52b1bc5ba410e5e6e306b759d54c07",
+      "audit": {
+        "issues": [],
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "is_success": true,
+        "first_move_tick": 168,
+        "first_fire_tick": null,
+        "post_kill_moving_ticks": 0,
+        "post_kill_firing_ticks": 0,
+        "simultaneous_moving_firing_ticks": 0,
+        "post_kill_release_tolerance_ticks": 18,
+        "source": "native_facts_not_policy_input"
+      },
+      "handoff": {
+        "schema": "source-handoff-check-v1",
+        "usable": true,
+        "state": {
+          "passed": true,
+          "errors": {},
+          "tolerances": {
+            "position": 0.02,
+            "yaw": 0.03,
+            "pitch": 0.03
+          }
+        },
+        "images": [
+          {
+            "index": 21,
+            "coarse_mae": 0.0007823847131445171,
+            "passed": true
+          },
+          {
+            "index": 22,
+            "coarse_mae": 0.0007608251633986928,
+            "passed": true
+          },
+          {
+            "index": 23,
+            "coarse_mae": 0.0007534495279593319,
+            "passed": true
+          },
+          {
+            "index": 24,
+            "coarse_mae": 0.0007540168845315904,
+            "passed": true
+          }
+        ],
+        "image_tolerance": {
+          "downsample": [
+            64,
+            36
+          ],
+          "normalized_mae_max": 0.08,
+          "meaning": "engineering rendering tolerance; state must independently pass"
+        },
+        "first_human": false,
+        "prefix_sha256": "4fbd4e49fcbd25896016e5c14a6851913c81409ad3f52ee8921782dec3f707f2",
+        "learning_updates": 0
+      },
+      "first_human": {
+        "schema": "source-handoff-check-v1",
+        "usable": true,
+        "state": {
+          "passed": true,
+          "errors": {},
+          "tolerances": {
+            "position": 0.02,
+            "yaw": 0.03,
+            "pitch": 0.03
+          }
+        },
+        "images": [
+          {
+            "index": 21,
+            "coarse_mae": 0.0007823847131445171,
+            "passed": true
+          },
+          {
+            "index": 22,
+            "coarse_mae": 0.0007608251633986928,
+            "passed": true
+          },
+          {
+            "index": 23,
+            "coarse_mae": 0.0007534495279593319,
+            "passed": true
+          },
+          {
+            "index": 24,
+            "coarse_mae": 0.0007540168845315904,
+            "passed": true
+          }
+        ],
+        "image_tolerance": {
+          "downsample": [
+            64,
+            36
+          ],
+          "normalized_mae_max": 0.08,
+          "meaning": "engineering rendering tolerance; state must independently pass"
+        },
+        "first_human": true,
+        "prefix_sha256": "4fbd4e49fcbd25896016e5c14a6851913c81409ad3f52ee8921782dec3f707f2",
+        "learning_updates": 0
+      }
+    },
+    {
+      "id": "plan-db2c0aaefd0e4f33",
+      "case_id": "plan-case-7cc50f0c38a3ca5d",
+      "roles": {
+        "replay_context": 40,
+        "human_correction": 87
+      },
+      "expert_pairs": 86,
+      "prefix_supervised": 0,
+      "crossing_supervised": 0,
+      "capture_sha256": "36ce611250f899e1d043a382b9960af1511a9fbce31f4926b994ee124da7dd77",
+      "steps_sha256": "38b64f44459ed82a0e548b39b17bea7853a20904bf7ac9120674d4563aa570bb",
+      "audit": {
+        "issues": [],
+        "shots": 3,
+        "hits": 3,
+        "kills": 1,
+        "is_success": true,
+        "first_move_tick": 374,
+        "first_fire_tick": 269,
+        "post_kill_moving_ticks": 102,
+        "post_kill_firing_ticks": 3,
+        "simultaneous_moving_firing_ticks": 0,
+        "post_kill_release_tolerance_ticks": 18,
+        "source": "native_facts_not_policy_input"
+      },
+      "handoff": {
+        "schema": "source-handoff-check-v1",
+        "usable": true,
+        "state": {
+          "passed": true,
+          "errors": {},
+          "tolerances": {
+            "position": 0.02,
+            "yaw": 0.03,
+            "pitch": 0.03
+          }
+        },
+        "images": [
+          {
+            "index": 37,
+            "coarse_mae": 0.0007863562091503268,
+            "passed": true
+          },
+          {
+            "index": 38,
+            "coarse_mae": 0.0007852214960058098,
+            "passed": true
+          },
+          {
+            "index": 39,
+            "coarse_mae": 0.000790895061728395,
+            "passed": true
+          },
+          {
+            "index": 40,
+            "coarse_mae": 0.000805646332607117,
+            "passed": true
+          }
+        ],
+        "image_tolerance": {
+          "downsample": [
+            64,
+            36
+          ],
+          "normalized_mae_max": 0.08,
+          "meaning": "engineering rendering tolerance; state must independently pass"
+        },
+        "first_human": false,
+        "prefix_sha256": "4ef0965dafb8de429fc8862cf85a528a930b3a20ae2c1e4d3fa0cf9276ecb558",
+        "learning_updates": 0
+      },
+      "first_human": {
+        "schema": "source-handoff-check-v1",
+        "usable": true,
+        "state": {
+          "passed": true,
+          "errors": {},
+          "tolerances": {
+            "position": 0.02,
+            "yaw": 0.03,
+            "pitch": 0.03
+          }
+        },
+        "images": [
+          {
+            "index": 37,
+            "coarse_mae": 0.0007863562091503268,
+            "passed": true
+          },
+          {
+            "index": 38,
+            "coarse_mae": 0.0007852214960058098,
+            "passed": true
+          },
+          {
+            "index": 39,
+            "coarse_mae": 0.000790895061728395,
+            "passed": true
+          },
+          {
+            "index": 40,
+            "coarse_mae": 0.000805646332607117,
+            "passed": true
+          }
+        ],
+        "image_tolerance": {
+          "downsample": [
+            64,
+            36
+          ],
+          "normalized_mae_max": 0.08,
+          "meaning": "engineering rendering tolerance; state must independently pass"
+        },
+        "first_human": true,
+        "prefix_sha256": "4ef0965dafb8de429fc8862cf85a528a930b3a20ae2c1e4d3fa0cf9276ecb558",
+        "learning_updates": 0
+      }
+    }
+  ],
+  "epochs": 8,
+  "maximum_updates": 656,
+  "expert_presentations": 9208,
+  "config": {
+    "seed": 12042,
+    "chunk_length": 16,
+    "max_updates": 656,
+    "max_epochs": 8,
+    "max_seconds": 600.0,
+    "head_lr": 3e-05,
+    "memory_lr": 1e-05,
+    "auxiliary_lr": 0.0003,
+    "grad_clip": 1.0,
+    "checkpoint_interval": 82,
+    "validation_interval": 82,
+    "budget_profile": "bounded_bc",
+    "fire_positive_weight": 6.0,
+    "event_weight": 6.0,
+    "initial_idle_context": true,
+    "observation_projection": "source_projection_v1",
+    "handoff_idle_context": true,
+    "parallel_trajectories": 1
+  },
+  "parent": {
+    "kind": "verified_plan_checkpoint",
+    "checkpoint_name": "checkpoint-001152.pt",
+    "checkpoint_sha256": "e3bb64170777e5b1c2d07a48adb61b836c60dd51f69127eaed3a652be6554c56",
+    "frozen_sha256": "b4252404aefbf1b6d4ee300d1c43d078d5c2d8de888ce96da8ce4f086edfe428",
+    "training_identity": "e6dbdb13dfb4918d01665f030968ef935fc55a243025889366ff1b51ead67c1d",
+    "data_identity": "e79855bf3019be5773074637f9e5f778285cb2af61ba4ef90868c82d118a8939",
+    "updates": 1152,
+    "expert_windows": 16192,
+    "observation_projection": "source_projection_v1",
+    "optimizer_resumed": false,
+    "recurrent_state_resumed": false
+  },
+  "old_clips_preserved": true,
+  "raw_originals_preserved": true,
+  "excluded_attempts": [
+    {
+      "id": "plan-1b0e27142af24430",
+      "issues": [
+        "incomplete_capture",
+        "sustained_render_lag",
+        "task_not_completed",
+        "user_aborted"
+      ]
+    },
+    {
+      "id": "plan-5556e65306d34fa5",
+      "issues": [
+        "final_state_disagrees",
+        "incomplete_capture",
+        "sustained_render_lag",
+        "task_not_completed",
+        "user_aborted"
+      ]
+    }
+  ],
+  "limitations": [
+    "New human data passed engineering and quality audit; learned improvement not established.",
+    "Goal tool remains paused because no resume action exists; current-turn execution authorized until 16:00."
+  ]
+}

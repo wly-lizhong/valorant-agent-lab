@@ -1,0 +1,16 @@
+{
+  "seed": 12042,
+  "chunk_length": 16,
+  "max_updates": 1056,
+  "max_epochs": 16,
+  "max_seconds": 600,
+  "head_lr": 3e-05,
+  "memory_lr": 1e-05,
+  "auxiliary_lr": 0.0003,
+  "grad_clip": 1.0,
+  "checkpoint_interval": 264,
+  "validation_interval": 264,
+  "budget_profile": "bounded_bc",
+  "fire_positive_weight": 6.0,
+  "event_weight": 6.0
+}

@@ -22,7 +22,7 @@ SCHEMA = "valorant-exchange-v1"
 DEFAULT_REPO = "wly-lizhong/valorant-agent-lab"
 MAX_BUNDLE = 1800 * 1024**2
 MAX_EXPANDED = 4 * 1024**3
-KINDS = ('tasks', 'demos', 'source-clips', 'source-plans')
+KINDS = ('tasks', 'demos', 'source-clips', 'source-plans', 'source-plan-tasks')
 
 
 def upstream():
@@ -32,6 +32,10 @@ def upstream():
 def validate_item(directory, kind, *, allow_legacy_tasks=False):
     if directory.is_symlink():
         raise ValueError("Exchange item directory may not be a symlink")
+    if kind == 'source-plan-tasks':
+        from .plan_takeover import load_case as load_plan_case
+        case=load_plan_case(directory/'case.json')
+        return case,['case.json','prefix.json',*sorted(case['anchor_files'])]
     if kind == 'source-clips':
         from .source_capture import load_clip
         meta, _ = load_clip(directory, require_accepted=True)
@@ -95,7 +99,8 @@ def pack(directory, kind, output):
     if kind not in KINDS:
         raise ValueError("Unknown exchange kind")
     patterns = {'tasks': '*/case.json', 'demos': 'episode-*/episode.json',
-                'source-clips': 'source-*/capture.json', 'source-plans': 'plan-*/capture.json'}
+                'source-clips': 'source-*/capture.json', 'source-plans': 'plan-*/capture.json',
+                'source-plan-tasks':'plan-case-*/case.json'}
     pattern = patterns[kind]
     entries = []
     for path in sorted(directory.glob(pattern)):
@@ -170,8 +175,9 @@ def unpack(archive, destination, expected_kind=None):
                 name = meta["path"]
                 old_path = re.fullmatch(r"items/(?:episode-)?[0-9a-f]{16}/(?:case\.json|failure-context\.json|failure\.png|replay-prefix\.json|takeover-reference\.json|history-[0-3]\.png|episode\.json|diagnostics\.jsonl|chunk-[0-9]{5}\.npz)", name)
                 source_path = kind == 'source-clips' and re.fullmatch(r"items/source-[0-9a-f]{16}/(?:capture\.json|native\.json|steps\.jsonl|labels\.json|prefix\.json|handoff\.json|handoff\.rgb\.gz|handoff-verification\.json|first-human-verification\.json|(?:frame|anchor)-[0-9]{6}\.rgb\.gz)", name)
-                plan_path = kind == 'source-plans' and re.fullmatch(r"items/plan-[0-9a-f]{16}/(?:capture\.json|request\.json|native\.json|steps\.jsonl|labels\.json|prefix\.json|handoff\.json|handoff\.rgb\.gz|handoff-verification\.json|first-human-verification\.json|(?:frame|anchor)-[0-9]{6}\.rgb\.gz)", name)
-                if not (source_path or plan_path or (kind not in ('source-clips', 'source-plans') and old_path)):
+                plan_path = kind == 'source-plans' and re.fullmatch(r"items/plan-[0-9a-f]{16}/(?:case\.json|capture\.json|request\.json|native\.json|steps\.jsonl|labels\.json|prefix\.json|handoff\.json|handoff\.rgb\.gz|handoff-verification\.json|first-human-verification\.json|(?:frame|anchor)-[0-9]{6}\.rgb\.gz)", name)
+                plan_case_path = kind == 'source-plan-tasks' and re.fullmatch(r"items/plan-case-[0-9a-f]{16}/(?:case\.json|prefix\.json|anchor-[0-9]{6}\.rgb\.gz)", name)
+                if not (source_path or plan_path or plan_case_path or (kind in ('tasks','demos') and old_path)):
                     raise ValueError("Unsafe archive path")
                 info = z.getinfo(name)
                 if info.file_size != meta["size"] or ((info.external_attr >> 16) & 0o170000) == 0o120000:
@@ -301,7 +307,7 @@ def pull(destination, kind, repo=DEFAULT_REPO, tag=None):
                 total["archived"] = total.get("archived", 0) + result["archived"]
             total["batches"] += 1
         return total
-    if not tag or not re.fullmatch(r"(?:tasks|demos|source-clips|source-plans)-[0-9]{8}-[0-9]{6}-[0-9a-f]{6}", tag) or not tag.startswith(kind + "-"):
+    if not tag or not re.fullmatch(r"(?:tasks|demos|source-clips|source-plans|source-plan-tasks)-[0-9]{8}-[0-9]{6}-[0-9a-f]{6}", tag) or not tag.startswith(kind + "-"):
         raise ValueError("未找到对应的数据 Release；也可用 --tag 指定批次")
     assets=json.loads(gh('release','view',tag,'--repo',repo,'--json','assets'))['assets']
     selected=[a for a in assets if a['name'].endswith(('.valab.zip','.valab.zip.sha256'))]

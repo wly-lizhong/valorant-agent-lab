@@ -18,11 +18,16 @@ def main():
     a.add_argument("--initialization",choices=["imagenet","csgo"],required=True)
     a.add_argument("--split",choices=["train","validation"],default="train"); a.add_argument("--device",default="cpu")
     a.add_argument("--batch-size",type=int,default=16)
+    a.add_argument("--parent-checkpoint",type=Path);a.add_argument("--parent-sha256")
     a=sub.add_parser("train"); a.add_argument("--dataset",type=Path,required=True)
     a.add_argument("--reference",type=Path,required=True); a.add_argument("--output",type=Path,required=True)
     a.add_argument("--config",type=Path,required=True); a.add_argument("--device",default="cpu")
     a.add_argument("--features",type=Path); a.add_argument("--validation-features",type=Path)
     a.add_argument("--resume",type=Path)
+    a.add_argument("--parent-checkpoint",type=Path)
+    a.add_argument("--parent-sha256",help="Required exact parent SHA; starts a fresh optimizer/budget")
+    a.add_argument("--objective-dataset",type=Path,help="Optional frozen train-only counts for matched A/B losses")
+    a.add_argument("--objective-sha256")
     a=sub.add_parser("offline"); a.add_argument("--dataset",type=Path,required=True)
     a.add_argument("--output",type=Path,required=True); a.add_argument("--features",type=Path)
     a.add_argument("--device",default="cpu"); a.add_argument("--split",choices=["train","validation"],default="train")
@@ -54,13 +59,20 @@ def main():
         from valorant_lab.sequence.initialization import initialized_policy
         from valorant_lab.sequence.cache import build_features
         data=SequenceDataset(args.dataset,split=args.split)
-        model,_=initialized_policy(args.reference,args.initialization)
+        if args.parent_checkpoint is not None or args.parent_sha256 is not None:
+            if args.parent_checkpoint is None or args.parent_sha256 is None:
+                raise ValueError("Parent checkpoint and SHA must be provided together")
+            from valorant_lab.sequence.training import initialize_parent,TrainConfig
+            model,_=initialize_parent(args.parent_checkpoint,args.parent_sha256,TrainConfig(initialization=args.initialization))
+        else:model,_=initialized_policy(args.reference,args.initialization)
         result=build_features(data,model,args.output,batch_size=args.batch_size,device=args.device)
     elif args.command=="train":
         from valorant_lab.sequence.training import train,TrainConfig
         config=TrainConfig(**json.loads(args.config.read_text(encoding="utf-8")))
         result=train(args.dataset,args.reference,args.output,config,device=args.device,features=args.features,
-                     validation_features=args.validation_features,resume=args.resume)
+                     validation_features=args.validation_features,resume=args.resume,
+                     parent_checkpoint=args.parent_checkpoint,parent_sha256=args.parent_sha256,
+                     objective_dataset=args.objective_dataset,objective_sha256=args.objective_sha256)
     elif args.command=="offline":
         from valorant_lab.sequence.training import load_policy,offline_evaluate
         from valorant_lab.sequence.initialization import initialized_policy

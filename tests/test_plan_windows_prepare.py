@@ -84,3 +84,13 @@ def test_failed_build_preserves_old_runtime_and_never_blindly_retries(tmp_path, 
     assert (engine/'src/Main.cs').read_text() == 'old source'
     with pytest.raises(ValueError, match='Previous preparation is incomplete'): prepare_module.prepare(work)
     assert sum(args[1] == 'build' for args in calls) == 1
+def test_runtime_copy_omits_editor_layout_but_keeps_imports_and_restore(tmp_path):
+    source=tmp_path/'source';target=tmp_path/'deeper'/'runtime'
+    for name in ('.godot/editor/long-folding.cfg','.godot/imported/map.ctex','.godot/mono/temp/obj/project.assets.json','src/Editor.cs'):
+        file=source/name;file.parent.mkdir(parents=True,exist_ok=True);file.write_text('small fixture')
+    prepare_module.copy_runtime(source,target)
+    assert not (target/'.godot/editor').exists()
+    assert (target/'.godot/imported/map.ctex').is_file()
+    assert (target/'.godot/mono/temp/obj/project.assets.json').is_file()
+    assert (target/'src/Editor.cs').is_file()
+

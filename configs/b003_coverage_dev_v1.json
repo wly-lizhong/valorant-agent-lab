@@ -1,0 +1,4900 @@
+{
+  "cases": [
+    {
+      "id": "dev-aim_offset-04",
+      "category": "aim_offset",
+      "title": "瞄偏修正",
+      "instruction": "先观察敌人，停稳后用小幅转向把准星移到头部或上半身，再点射；确认倒下立即停火，继续到终点。",
+      "split": "dev",
+      "seed": 4601,
+      "scenario": {
+        "id": "b003-aim_offset-dev-04",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.6525,
+          0,
+          20.445
+        ],
+        "start_yaw": 42.053546213467094,
+        "start_pitch": 5,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-aim_offset-05",
+      "category": "aim_offset",
+      "title": "瞄偏修正",
+      "instruction": "先观察敌人，停稳后用小幅转向把准星移到头部或上半身，再点射；确认倒下立即停火，继续到终点。",
+      "split": "dev",
+      "seed": 4602,
+      "scenario": {
+        "id": "b003-aim_offset-dev-05",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.6175,
+          0,
+          20.669999999999998
+        ],
+        "start_yaw": 22.207700829894684,
+        "start_pitch": -6,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-aim_offset-06",
+      "category": "aim_offset",
+      "title": "瞄偏修正",
+      "instruction": "先观察敌人，停稳后用小幅转向把准星移到头部或上半身，再点射；确认倒下立即停火，继续到终点。",
+      "split": "dev",
+      "seed": 4603,
+      "scenario": {
+        "id": "b003-aim_offset-dev-06",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.5825,
+          0,
+          20.31
+        ],
+        "start_yaw": 41.41367559821942,
+        "start_pitch": 4,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-aim_offset-07",
+      "category": "aim_offset",
+      "title": "瞄偏修正",
+      "instruction": "先观察敌人，停稳后用小幅转向把准星移到头部或上半身，再点射；确认倒下立即停火，继续到终点。",
+      "split": "dev",
+      "seed": 4604,
+      "scenario": {
+        "id": "b003-aim_offset-dev-07",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.5475,
+          0,
+          20.535
+        ],
+        "start_yaw": 23.40213058424875,
+        "start_pitch": -5,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-aim_offset-08",
+      "category": "aim_offset",
+      "title": "瞄偏修正",
+      "instruction": "先观察敌人，停稳后用小幅转向把准星移到头部或上半身，再点射；确认倒下立即停火，继续到终点。",
+      "split": "dev",
+      "seed": 4605,
+      "scenario": {
+        "id": "b003-aim_offset-dev-08",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.5125,
+          0,
+          20.174999999999997
+        ],
+        "start_yaw": 43.81484015409872,
+        "start_pitch": 6,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-aim_offset-09",
+      "category": "aim_offset",
+      "title": "瞄偏修正",
+      "instruction": "先观察敌人，停稳后用小幅转向把准星移到头部或上半身，再点射；确认倒下立即停火，继续到终点。",
+      "split": "dev",
+      "seed": 4606,
+      "scenario": {
+        "id": "b003-aim_offset-dev-09",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.4775,
+          0,
+          20.4
+        ],
+        "start_yaw": 24.617491050107446,
+        "start_pitch": -4,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-aim_offset-10",
+      "category": "aim_offset",
+      "title": "瞄偏修正",
+      "instruction": "先观察敌人，停稳后用小幅转向把准星移到头部或上半身，再点射；确认倒下立即停火，继续到终点。",
+      "split": "dev",
+      "seed": 4607,
+      "scenario": {
+        "id": "b003-aim_offset-dev-10",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.442499999999999,
+          0,
+          20.625
+        ],
+        "start_yaw": 36.789842349050744,
+        "start_pitch": 5,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-aim_offset-11",
+      "category": "aim_offset",
+      "title": "瞄偏修正",
+      "instruction": "先观察敌人，停稳后用小幅转向把准星移到头部或上半身，再点射；确认倒下立即停火，继续到终点。",
+      "split": "dev",
+      "seed": 4608,
+      "scenario": {
+        "id": "b003-aim_offset-dev-11",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.407499999999999,
+          0,
+          20.264999999999997
+        ],
+        "start_yaw": 22.857347140063673,
+        "start_pitch": -6,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-turn_back-04",
+      "category": "turn_back",
+      "title": "转过头后回调",
+      "instruction": "准星起初偏过目标，先反向回调；不要来回大幅甩动。停稳点射，击杀后松开左键并继续走。",
+      "split": "dev",
+      "seed": 4609,
+      "scenario": {
+        "id": "b003-turn_back-dev-04",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.6525,
+          0,
+          20.445
+        ],
+        "start_yaw": 52.053546213467094,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-turn_back-05",
+      "category": "turn_back",
+      "title": "转过头后回调",
+      "instruction": "准星起初偏过目标，先反向回调；不要来回大幅甩动。停稳点射，击杀后松开左键并继续走。",
+      "split": "dev",
+      "seed": 4610,
+      "scenario": {
+        "id": "b003-turn_back-dev-05",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.6175,
+          0,
+          20.669999999999998
+        ],
+        "start_yaw": 12.207700829894684,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-turn_back-06",
+      "category": "turn_back",
+      "title": "转过头后回调",
+      "instruction": "准星起初偏过目标，先反向回调；不要来回大幅甩动。停稳点射，击杀后松开左键并继续走。",
+      "split": "dev",
+      "seed": 4611,
+      "scenario": {
+        "id": "b003-turn_back-dev-06",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.5825,
+          0,
+          20.31
+        ],
+        "start_yaw": 54.41367559821942,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-turn_back-07",
+      "category": "turn_back",
+      "title": "转过头后回调",
+      "instruction": "准星起初偏过目标，先反向回调；不要来回大幅甩动。停稳点射，击杀后松开左键并继续走。",
+      "split": "dev",
+      "seed": 4612,
+      "scenario": {
+        "id": "b003-turn_back-dev-07",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.5475,
+          0,
+          20.535
+        ],
+        "start_yaw": 10.402130584248749,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-turn_back-08",
+      "category": "turn_back",
+      "title": "转过头后回调",
+      "instruction": "准星起初偏过目标，先反向回调；不要来回大幅甩动。停稳点射，击杀后松开左键并继续走。",
+      "split": "dev",
+      "seed": 4613,
+      "scenario": {
+        "id": "b003-turn_back-dev-08",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.5125,
+          0,
+          20.174999999999997
+        ],
+        "start_yaw": 52.81484015409872,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-turn_back-09",
+      "category": "turn_back",
+      "title": "转过头后回调",
+      "instruction": "准星起初偏过目标，先反向回调；不要来回大幅甩动。停稳点射，击杀后松开左键并继续走。",
+      "split": "dev",
+      "seed": 4614,
+      "scenario": {
+        "id": "b003-turn_back-dev-09",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.4775,
+          0,
+          20.4
+        ],
+        "start_yaw": 12.617491050107446,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-turn_back-10",
+      "category": "turn_back",
+      "title": "转过头后回调",
+      "instruction": "准星起初偏过目标，先反向回调；不要来回大幅甩动。停稳点射，击杀后松开左键并继续走。",
+      "split": "dev",
+      "seed": 4615,
+      "scenario": {
+        "id": "b003-turn_back-dev-10",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.442499999999999,
+          0,
+          20.625
+        ],
+        "start_yaw": 48.789842349050744,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-turn_back-11",
+      "category": "turn_back",
+      "title": "转过头后回调",
+      "instruction": "准星起初偏过目标，先反向回调；不要来回大幅甩动。停稳点射，击杀后松开左键并继续走。",
+      "split": "dev",
+      "seed": 4616,
+      "scenario": {
+        "id": "b003-turn_back-dev-11",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.407499999999999,
+          0,
+          20.264999999999997
+        ],
+        "start_yaw": 10.857347140063673,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-clear_route-04",
+      "category": "clear_route",
+      "title": "无人停火与转向",
+      "instruction": "这里没有敌人，全程不要开枪。先找到通道，小幅转向后沿路线走到终点。",
+      "split": "dev",
+      "seed": 4617,
+      "scenario": {
+        "id": "b003-clear_route-dev-04",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.6525,
+          0,
+          20.445
+        ],
+        "start_yaw": 24,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-clear_route-05",
+      "category": "clear_route",
+      "title": "无人停火与转向",
+      "instruction": "这里没有敌人，全程不要开枪。先找到通道，小幅转向后沿路线走到终点。",
+      "split": "dev",
+      "seed": 4618,
+      "scenario": {
+        "id": "b003-clear_route-dev-05",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.6175,
+          0,
+          20.669999999999998
+        ],
+        "start_yaw": -25,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-clear_route-06",
+      "category": "clear_route",
+      "title": "无人停火与转向",
+      "instruction": "这里没有敌人，全程不要开枪。先找到通道，小幅转向后沿路线走到终点。",
+      "split": "dev",
+      "seed": 4619,
+      "scenario": {
+        "id": "b003-clear_route-dev-06",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.5825,
+          0,
+          20.31
+        ],
+        "start_yaw": 26,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-clear_route-07",
+      "category": "clear_route",
+      "title": "无人停火与转向",
+      "instruction": "这里没有敌人，全程不要开枪。先找到通道，小幅转向后沿路线走到终点。",
+      "split": "dev",
+      "seed": 4620,
+      "scenario": {
+        "id": "b003-clear_route-dev-07",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.5475,
+          0,
+          20.535
+        ],
+        "start_yaw": -27,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-clear_route-08",
+      "category": "clear_route",
+      "title": "无人停火与转向",
+      "instruction": "这里没有敌人，全程不要开枪。先找到通道，小幅转向后沿路线走到终点。",
+      "split": "dev",
+      "seed": 4621,
+      "scenario": {
+        "id": "b003-clear_route-dev-08",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.5125,
+          0,
+          20.174999999999997
+        ],
+        "start_yaw": 24,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-clear_route-09",
+      "category": "clear_route",
+      "title": "无人停火与转向",
+      "instruction": "这里没有敌人，全程不要开枪。先找到通道，小幅转向后沿路线走到终点。",
+      "split": "dev",
+      "seed": 4622,
+      "scenario": {
+        "id": "b003-clear_route-dev-09",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.4775,
+          0,
+          20.4
+        ],
+        "start_yaw": -25,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-clear_route-10",
+      "category": "clear_route",
+      "title": "无人停火与转向",
+      "instruction": "这里没有敌人，全程不要开枪。先找到通道，小幅转向后沿路线走到终点。",
+      "split": "dev",
+      "seed": 4623,
+      "scenario": {
+        "id": "b003-clear_route-dev-10",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.442499999999999,
+          0,
+          20.625
+        ],
+        "start_yaw": 26,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-clear_route-11",
+      "category": "clear_route",
+      "title": "无人停火与转向",
+      "instruction": "这里没有敌人，全程不要开枪。先找到通道，小幅转向后沿路线走到终点。",
+      "split": "dev",
+      "seed": 4624,
+      "scenario": {
+        "id": "b003-clear_route-dev-11",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.407499999999999,
+          0,
+          20.264999999999997
+        ],
+        "start_yaw": -27,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-startup_recovery-04",
+      "category": "startup_recovery",
+      "title": "偏向通道边缘后起步",
+      "instruction": "先看清通道方向；必要时侧移离开边缘，再转回通道前进。不要一直顶墙，也不要无目标开枪。",
+      "split": "dev",
+      "seed": 4625,
+      "scenario": {
+        "id": "b003-startup_recovery-dev-04",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -17.3125,
+          0,
+          26.615000000000002
+        ],
+        "start_yaw": 52.6,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 1
+      }
+    },
+    {
+      "id": "dev-startup_recovery-05",
+      "category": "startup_recovery",
+      "title": "偏向通道边缘后起步",
+      "instruction": "先看清通道方向；必要时侧移离开边缘，再转回通道前进。不要一直顶墙，也不要无目标开枪。",
+      "split": "dev",
+      "seed": 4626,
+      "scenario": {
+        "id": "b003-startup_recovery-dev-05",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -17.2775,
+          0,
+          26.84
+        ],
+        "start_yaw": -32.4,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 1
+      }
+    },
+    {
+      "id": "dev-startup_recovery-06",
+      "category": "startup_recovery",
+      "title": "偏向通道边缘后起步",
+      "instruction": "先看清通道方向；必要时侧移离开边缘，再转回通道前进。不要一直顶墙，也不要无目标开枪。",
+      "split": "dev",
+      "seed": 4627,
+      "scenario": {
+        "id": "b003-startup_recovery-dev-06",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -17.242500000000003,
+          0,
+          26.48
+        ],
+        "start_yaw": 54.6,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 1
+      }
+    },
+    {
+      "id": "dev-startup_recovery-07",
+      "category": "startup_recovery",
+      "title": "偏向通道边缘后起步",
+      "instruction": "先看清通道方向；必要时侧移离开边缘，再转回通道前进。不要一直顶墙，也不要无目标开枪。",
+      "split": "dev",
+      "seed": 4628,
+      "scenario": {
+        "id": "b003-startup_recovery-dev-07",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -17.207500000000003,
+          0,
+          26.705000000000002
+        ],
+        "start_yaw": -34.4,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 1
+      }
+    },
+    {
+      "id": "dev-startup_recovery-08",
+      "category": "startup_recovery",
+      "title": "偏向通道边缘后起步",
+      "instruction": "先看清通道方向；必要时侧移离开边缘，再转回通道前进。不要一直顶墙，也不要无目标开枪。",
+      "split": "dev",
+      "seed": 4629,
+      "scenario": {
+        "id": "b003-startup_recovery-dev-08",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -17.172500000000003,
+          0,
+          26.345
+        ],
+        "start_yaw": 52.6,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 1
+      }
+    },
+    {
+      "id": "dev-startup_recovery-09",
+      "category": "startup_recovery",
+      "title": "偏向通道边缘后起步",
+      "instruction": "先看清通道方向；必要时侧移离开边缘，再转回通道前进。不要一直顶墙，也不要无目标开枪。",
+      "split": "dev",
+      "seed": 4630,
+      "scenario": {
+        "id": "b003-startup_recovery-dev-09",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -17.137500000000003,
+          0,
+          26.57
+        ],
+        "start_yaw": -32.4,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 1
+      }
+    },
+    {
+      "id": "dev-startup_recovery-10",
+      "category": "startup_recovery",
+      "title": "偏向通道边缘后起步",
+      "instruction": "先看清通道方向；必要时侧移离开边缘，再转回通道前进。不要一直顶墙，也不要无目标开枪。",
+      "split": "dev",
+      "seed": 4631,
+      "scenario": {
+        "id": "b003-startup_recovery-dev-10",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -17.102500000000003,
+          0,
+          26.795
+        ],
+        "start_yaw": 54.6,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 1
+      }
+    },
+    {
+      "id": "dev-startup_recovery-11",
+      "category": "startup_recovery",
+      "title": "偏向通道边缘后起步",
+      "instruction": "先看清通道方向；必要时侧移离开边缘，再转回通道前进。不要一直顶墙，也不要无目标开枪。",
+      "split": "dev",
+      "seed": 4632,
+      "scenario": {
+        "id": "b003-startup_recovery-dev-11",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -17.067500000000003,
+          0,
+          26.435
+        ],
+        "start_yaw": -34.4,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 0.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 1
+      }
+    },
+    {
+      "id": "dev-move_engage-04",
+      "category": "move_engage",
+      "title": "走路接敌再前进",
+      "instruction": "先朝通道前进约0.5至1秒，看见敌人后松开移动、瞄准再点射；敌人倒下立即停火，继续走完。",
+      "split": "dev",
+      "seed": 4633,
+      "scenario": {
+        "id": "b003-move_engage-dev-04",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -18.0525,
+          0,
+          30.545
+        ],
+        "start_yaw": 15.6,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 0
+      }
+    },
+    {
+      "id": "dev-move_engage-05",
+      "category": "move_engage",
+      "title": "走路接敌再前进",
+      "instruction": "先朝通道前进约0.5至1秒，看见敌人后松开移动、瞄准再点射；敌人倒下立即停火，继续走完。",
+      "split": "dev",
+      "seed": 4634,
+      "scenario": {
+        "id": "b003-move_engage-dev-05",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -18.0175,
+          0,
+          30.77
+        ],
+        "start_yaw": 4.6,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 0
+      }
+    },
+    {
+      "id": "dev-move_engage-06",
+      "category": "move_engage",
+      "title": "走路接敌再前进",
+      "instruction": "先朝通道前进约0.5至1秒，看见敌人后松开移动、瞄准再点射；敌人倒下立即停火，继续走完。",
+      "split": "dev",
+      "seed": 4635,
+      "scenario": {
+        "id": "b003-move_engage-dev-06",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -17.9825,
+          0,
+          30.41
+        ],
+        "start_yaw": 17.6,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 0
+      }
+    },
+    {
+      "id": "dev-move_engage-07",
+      "category": "move_engage",
+      "title": "走路接敌再前进",
+      "instruction": "先朝通道前进约0.5至1秒，看见敌人后松开移动、瞄准再点射；敌人倒下立即停火，继续走完。",
+      "split": "dev",
+      "seed": 4636,
+      "scenario": {
+        "id": "b003-move_engage-dev-07",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -17.9475,
+          0,
+          30.635
+        ],
+        "start_yaw": 2.5999999999999996,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 0
+      }
+    },
+    {
+      "id": "dev-move_engage-08",
+      "category": "move_engage",
+      "title": "走路接敌再前进",
+      "instruction": "先朝通道前进约0.5至1秒，看见敌人后松开移动、瞄准再点射；敌人倒下立即停火，继续走完。",
+      "split": "dev",
+      "seed": 4637,
+      "scenario": {
+        "id": "b003-move_engage-dev-08",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -17.9125,
+          0,
+          30.275
+        ],
+        "start_yaw": 15.6,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 0
+      }
+    },
+    {
+      "id": "dev-move_engage-09",
+      "category": "move_engage",
+      "title": "走路接敌再前进",
+      "instruction": "先朝通道前进约0.5至1秒，看见敌人后松开移动、瞄准再点射；敌人倒下立即停火，继续走完。",
+      "split": "dev",
+      "seed": 4638,
+      "scenario": {
+        "id": "b003-move_engage-dev-09",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -17.8775,
+          0,
+          30.5
+        ],
+        "start_yaw": 4.6,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 0
+      }
+    },
+    {
+      "id": "dev-move_engage-10",
+      "category": "move_engage",
+      "title": "走路接敌再前进",
+      "instruction": "先朝通道前进约0.5至1秒，看见敌人后松开移动、瞄准再点射；敌人倒下立即停火，继续走完。",
+      "split": "dev",
+      "seed": 4639,
+      "scenario": {
+        "id": "b003-move_engage-dev-10",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -17.8425,
+          0,
+          30.725
+        ],
+        "start_yaw": 17.6,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 0
+      }
+    },
+    {
+      "id": "dev-move_engage-11",
+      "category": "move_engage",
+      "title": "走路接敌再前进",
+      "instruction": "先朝通道前进约0.5至1秒，看见敌人后松开移动、瞄准再点射；敌人倒下立即停火，继续走完。",
+      "split": "dev",
+      "seed": 4640,
+      "scenario": {
+        "id": "b003-move_engage-dev-11",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -17.8075,
+          0,
+          30.365
+        ],
+        "start_yaw": 2.5999999999999996,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 0
+      }
+    },
+    {
+      "id": "dev-kill_continue-04",
+      "category": "kill_continue",
+      "title": "停火后继续走",
+      "instruction": "调整准星并停稳射击；确认敌人倒下后不要补枪，不要原地等，立即沿通道继续走到任务完成。",
+      "split": "dev",
+      "seed": 4641,
+      "scenario": {
+        "id": "b003-kill_continue-dev-04",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.6525,
+          0,
+          20.445
+        ],
+        "start_yaw": 38.053546213467094,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-kill_continue-05",
+      "category": "kill_continue",
+      "title": "停火后继续走",
+      "instruction": "调整准星并停稳射击；确认敌人倒下后不要补枪，不要原地等，立即沿通道继续走到任务完成。",
+      "split": "dev",
+      "seed": 4642,
+      "scenario": {
+        "id": "b003-kill_continue-dev-05",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.6175,
+          0,
+          20.669999999999998
+        ],
+        "start_yaw": 26.207700829894684,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-kill_continue-06",
+      "category": "kill_continue",
+      "title": "停火后继续走",
+      "instruction": "调整准星并停稳射击；确认敌人倒下后不要补枪，不要原地等，立即沿通道继续走到任务完成。",
+      "split": "dev",
+      "seed": 4643,
+      "scenario": {
+        "id": "b003-kill_continue-dev-06",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.5825,
+          0,
+          20.31
+        ],
+        "start_yaw": 37.41367559821942,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-kill_continue-07",
+      "category": "kill_continue",
+      "title": "停火后继续走",
+      "instruction": "调整准星并停稳射击；确认敌人倒下后不要补枪，不要原地等，立即沿通道继续走到任务完成。",
+      "split": "dev",
+      "seed": 4644,
+      "scenario": {
+        "id": "b003-kill_continue-dev-07",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.5475,
+          0,
+          20.535
+        ],
+        "start_yaw": 27.40213058424875,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-kill_continue-08",
+      "category": "kill_continue",
+      "title": "停火后继续走",
+      "instruction": "调整准星并停稳射击；确认敌人倒下后不要补枪，不要原地等，立即沿通道继续走到任务完成。",
+      "split": "dev",
+      "seed": 4645,
+      "scenario": {
+        "id": "b003-kill_continue-dev-08",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.5125,
+          0,
+          20.174999999999997
+        ],
+        "start_yaw": 39.81484015409872,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-kill_continue-09",
+      "category": "kill_continue",
+      "title": "停火后继续走",
+      "instruction": "调整准星并停稳射击；确认敌人倒下后不要补枪，不要原地等，立即沿通道继续走到任务完成。",
+      "split": "dev",
+      "seed": 4646,
+      "scenario": {
+        "id": "b003-kill_continue-dev-09",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.4775,
+          0,
+          20.4
+        ],
+        "start_yaw": 28.617491050107446,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-kill_continue-10",
+      "category": "kill_continue",
+      "title": "停火后继续走",
+      "instruction": "调整准星并停稳射击；确认敌人倒下后不要补枪，不要原地等，立即沿通道继续走到任务完成。",
+      "split": "dev",
+      "seed": 4647,
+      "scenario": {
+        "id": "b003-kill_continue-dev-10",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.442499999999999,
+          0,
+          20.625
+        ],
+        "start_yaw": 32.789842349050744,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    },
+    {
+      "id": "dev-kill_continue-11",
+      "category": "kill_continue",
+      "title": "停火后继续走",
+      "instruction": "调整准星并停稳射击；确认敌人倒下后不要补枪，不要原地等，立即沿通道继续走到任务完成。",
+      "split": "dev",
+      "seed": 4648,
+      "scenario": {
+        "id": "b003-kill_continue-dev-11",
+        "family": "lotus-a-root-entry-v1",
+        "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+        "mode": "move_combat",
+        "completion_rule": "goal_and_targets",
+        "map": "lotus",
+        "start": [
+          -15.407499999999999,
+          0,
+          20.264999999999997
+        ],
+        "start_yaw": 26.857347140063673,
+        "start_pitch": 0,
+        "start_jitter": 0,
+        "yaw_jitter": 0,
+        "waypoints": [
+          [
+            -17.26,
+            0,
+            26.57
+          ],
+          [
+            -16,
+            0,
+            23
+          ],
+          [
+            -13,
+            0,
+            21
+          ],
+          [
+            -13,
+            0,
+            17
+          ],
+          [
+            -13,
+            0,
+            11.5
+          ]
+        ],
+        "goal": [
+          -13,
+          0,
+          11.5
+        ],
+        "goal_radius": 1.1,
+        "enemies": [
+          [
+            -14,
+            0,
+            18
+          ]
+        ],
+        "enemy_probability": 1.0,
+        "enemy_fire": false,
+        "enemy_tier": 0,
+        "initial_ammo": 25,
+        "max_steps": 1200,
+        "physics_hz": 60,
+        "action_repeat": 3,
+        "yaw_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "pitch_bins": [
+          -12,
+          -4,
+          -1,
+          -0.25,
+          0,
+          0.25,
+          1,
+          4,
+          12
+        ],
+        "width": 256,
+        "height": 144,
+        "render_width": 960,
+        "render_height": 540,
+        "player_hud": true,
+        "goal_marker": false,
+        "require_real_map": true,
+        "teacher_waypoint_start": 3
+      }
+    }
+  ]
+}

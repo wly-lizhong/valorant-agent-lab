@@ -49,7 +49,7 @@ def state_difference(expected, actual):
         value = float(np.max(np.abs(d)))
         if not math.isfinite(value) or value > limit:
             errors[name] = value
-    for name in ('ammo', 'reserve', 'hp', 'shield', 'shots', 'hits', 'kills', 'waypoint', 'grounded', 'reloading', 'crouching'):
+    for name in ('ammo', 'reserve', 'hp', 'shield', 'shots', 'hits', 'kills', 'waypoint', 'grounded', 'reloading', 'crouching', 'is_success', 'termination_reason'):
         if expected.get(name) != actual.get(name):
             errors[name] = [expected.get(name), actual.get(name)]
     for name,limit in (('velocity',.02),('view_yaw',.03),('view_pitch',.03),('reload_left',.002),('equip_left',.002)):
@@ -161,6 +161,15 @@ def validate_rows(rows, manifest):
         if abs(row['after']['simulation_time']-row['before']['simulation_time']-n/60) > .002:
             raise ValueError('Unexpected physics time')
     return True
+
+
+def load_replay_clip(directory, *, require_accepted=False):
+    """Read either native format for QA without converting labels or provenance."""
+    meta = read_json(Path(directory)/'capture.json')
+    if meta.get('schema') == 'valorant-source-plan-clip-v2':
+        from .plan_capture import load_plan_clip
+        return load_plan_clip(directory, require_accepted=require_accepted)
+    return load_clip(directory, require_accepted=require_accepted)
 
 
 def load_clip(directory, *, require_accepted=False, for_learning=False, verify_frames=True):
@@ -288,7 +297,7 @@ def prepare_prefix(directory, output, *, windows=32):
 
 def validate_prefix(path):
     path=Path(path);p=read_json(path)
-    if p.get('schema')!='valorant-source-prefix-v1' or p.get('split')!='train' or p.get('source_type')!='technical_native_replay':
+    if p.get('schema')!='valorant-source-prefix-v1' or p.get('split')!='train' or p.get('source_type') not in ('technical_native_replay','model_rollout_source_plan_v2'):
         raise ValueError('Unverified/old source prefix')
     validate_seed_split('train',p['engine_seed']);validate_scenario(p['scenario'])
     k=p['windows']
@@ -307,6 +316,9 @@ def validate_prefix(path):
                 raise ValueError('Invalid prefix tick or buttons')
             if not all(isinstance(t[v],(int,float)) and math.isfinite(t[v]) for v in ('requested_yaw','requested_pitch')) or abs(t['requested_yaw'])>360 or abs(t['requested_pitch'])>180:
                 raise ValueError('Invalid prefix angle')
+    if p['source_type']=='model_rollout_source_plan_v2':
+        from .plan_takeover import validate_model_prefix
+        validate_model_prefix(p)
     return p
 
 

@@ -1,0 +1,265 @@
+{
+  "schema": "valorant-recording-batch-v1",
+  "source_type": "human_practice",
+  "id": "b003-coverage-20261203",
+  "title": "B003 状态覆盖短题",
+  "view_policy": "moderate_offset_v1",
+  "counts": {
+    "train": 18,
+    "validation": 6
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "T01 · 瞄偏修正 · 真实接管",
+      "scenario": "lotus_b003_train_aim_offset_00",
+      "seed": 2601,
+      "split": "train",
+      "instruction": "先等自动重放与校验完成，松开所有按键和鼠标，看到中文提示后按 Enter 接管。观察当前局面后纠正；先观察敌人，停稳后用小幅转向把准星移到头部或上半身，再点射；确认倒下立即停火，继续到终点。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "2553af0175f93387fb8405bf0fb7ff4af0347253e2122203f3828082620d6d36",
+      "file_sha256": "6a231b56b55bdfc504cae724bcc77efa48c8e1dffedf1f89825fec1952cb0df9",
+      "case_id": "46afb1b3d697bc00",
+      "case_identity": "c5e16a19be789381f7842eea32a07a5f177d510dc0feb80f2691421124dfe19a"
+    },
+    {
+      "id": "T02",
+      "title": "T02 · 瞄偏修正",
+      "scenario": "lotus_b003_train_aim_offset_01",
+      "seed": 2602,
+      "split": "train",
+      "instruction": "先观察敌人，停稳后用小幅转向把准星移到头部或上半身，再点射；确认倒下立即停火，继续到终点。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "79dd27ad40afc5e4df721419701235a37e0a3db52a778a2f642bdcc64a21df37",
+      "file_sha256": "61adea41efcf929939a8201ad344c09591a0c00bbc3aa4a5fe707fd9a0095564"
+    },
+    {
+      "id": "T03",
+      "title": "T03 · 瞄偏修正 · 真实接管",
+      "scenario": "lotus_b003_train_aim_offset_02",
+      "seed": 2603,
+      "split": "train",
+      "instruction": "先等自动重放与校验完成，松开所有按键和鼠标，看到中文提示后按 Enter 接管。观察当前局面后纠正；先观察敌人，停稳后用小幅转向把准星移到头部或上半身，再点射；确认倒下立即停火，继续到终点。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "0f64a5f2ff79a75a654e2b1e23f60b7b675aa48bde86d12c0df7deeed3f4dfff",
+      "file_sha256": "0f32a6f674ece463df2a5abe106369c410bc811ce77752148b309ad326185c36",
+      "case_id": "79c3ba95605dda0e",
+      "case_identity": "e5d7aecc8ea0facf3ddc12dd17512d70aba5c9646417120fefb8f70ed60b15f8"
+    },
+    {
+      "id": "T04",
+      "title": "T04 · 转过头后回调",
+      "scenario": "lotus_b003_train_turn_back_00",
+      "seed": 2604,
+      "split": "train",
+      "instruction": "准星起初偏过目标，先反向回调；不要来回大幅甩动。停稳点射，击杀后松开左键并继续走。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "1a6496af3b3a2b451d653e2b9c7375333d3cbc96810c674996a178efa51be325",
+      "file_sha256": "c0f22bcd5601a8f9aa607ffd2ed094895ba31a864c0fc101aa3e44f78d90df37"
+    },
+    {
+      "id": "T05",
+      "title": "T05 · 转过头后回调 · 真实接管",
+      "scenario": "lotus_b003_train_turn_back_01",
+      "seed": 2605,
+      "split": "train",
+      "instruction": "先等自动重放与校验完成，松开所有按键和鼠标，看到中文提示后按 Enter 接管。观察当前局面后纠正；准星起初偏过目标，先反向回调；不要来回大幅甩动。停稳点射，击杀后松开左键并继续走。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "a6cb1d7c6e5dbf459d127e62ff99cd4fa9c6ab937d451c50da7e2a405cfef831",
+      "file_sha256": "1c756eeb2e2a3eef3e3c08a831db5964398dd6e7a0fd1b57fb7c07ca8451935a",
+      "case_id": "827d4bfd527648fb",
+      "case_identity": "493fa885357731b7067bf6b2daaa4f1d0f302dccbc253693e0a41163e7d82f29"
+    },
+    {
+      "id": "T06",
+      "title": "T06 · 转过头后回调",
+      "scenario": "lotus_b003_train_turn_back_02",
+      "seed": 2606,
+      "split": "train",
+      "instruction": "准星起初偏过目标，先反向回调；不要来回大幅甩动。停稳点射，击杀后松开左键并继续走。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "86473ebf4b69e048a650d1f08fbbb1fc86a8bf262f43b6a77a553d1de61ff312",
+      "file_sha256": "500cab55a1ee2b6cd358f7ce6e6bb575ebcdc5b9ab0492d6975ef7739f2d8017"
+    },
+    {
+      "id": "T07",
+      "title": "T07 · 无人停火与转向",
+      "scenario": "lotus_b003_train_clear_route_00",
+      "seed": 2607,
+      "split": "train",
+      "instruction": "这里没有敌人，全程不要开枪。先找到通道，小幅转向后沿路线走到终点。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "0cad16a7293762a9e51fb8ad2a8d762ac6144548a9e49a57f4072d3595c219d0",
+      "file_sha256": "dfa4418aba451972dc8ae03fb217f3a59e3e3ed0229b3873f1e4522712137d84"
+    },
+    {
+      "id": "T08",
+      "title": "T08 · 无人停火与转向 · 真实接管",
+      "scenario": "lotus_b003_train_clear_route_01",
+      "seed": 2608,
+      "split": "train",
+      "instruction": "先等自动重放与校验完成，松开所有按键和鼠标，看到中文提示后按 Enter 接管。观察当前局面后纠正；这里没有敌人，全程不要开枪。先找到通道，小幅转向后沿路线走到终点。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "7751c0e8446858170d968576ce5914272990dc2e35becd18670678c4c04f028e",
+      "file_sha256": "ef5fbc483a0cfab1f1174e155ffd9824667bf071fc08c1f621059b4e0c4fe38e",
+      "case_id": "ad7c148b7cba3183",
+      "case_identity": "e51deef7f02a6cd694fb93e68b1fa02f5f9af80e94cc86a74850bcace34e2b1e"
+    },
+    {
+      "id": "T09",
+      "title": "T09 · 无人停火与转向",
+      "scenario": "lotus_b003_train_clear_route_02",
+      "seed": 2609,
+      "split": "train",
+      "instruction": "这里没有敌人，全程不要开枪。先找到通道，小幅转向后沿路线走到终点。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "0a6818ef623f49c04b5d9cdddfce8bab327c84396091409579965787eb6e0003",
+      "file_sha256": "7a3438d39b761a34538b5ace53ed3c51fa3011ee59f0dfd04eeac8faf6c37902"
+    },
+    {
+      "id": "T10",
+      "title": "T10 · 偏向通道边缘后起步",
+      "scenario": "lotus_b003_train_startup_recovery_00",
+      "seed": 2610,
+      "split": "train",
+      "instruction": "先看清通道方向；必要时侧移离开边缘，再转回通道前进。不要一直顶墙，也不要无目标开枪。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "d87e03f88939143c31bddb088b64f9a514fd7abafee2e5c40a596b31e9b210b5",
+      "file_sha256": "9e08c9506dc999515bc60ab212eba33ef49460a4db1893c00f2677bb78f11414"
+    },
+    {
+      "id": "T11",
+      "title": "T11 · 偏向通道边缘后起步 · 真实接管",
+      "scenario": "lotus_b003_train_startup_recovery_01",
+      "seed": 2611,
+      "split": "train",
+      "instruction": "先等自动重放与校验完成，松开所有按键和鼠标，看到中文提示后按 Enter 接管。观察当前局面后纠正；先看清通道方向；必要时侧移离开边缘，再转回通道前进。不要一直顶墙，也不要无目标开枪。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "5023cee35f02065445d879ae0a8c5b8431c398eea0ceee87912c904d076efb9e",
+      "file_sha256": "1c2be4e18624ca1ecbd2355a9e46b3aeb18a537e0a461bcabda108432e395f84",
+      "case_id": "65f36e7c6578a015",
+      "case_identity": "f8bb75655da27cf0909524337a2d968f9cf99cee7f15aa85cda0f5c4c1caee44"
+    },
+    {
+      "id": "T12",
+      "title": "T12 · 偏向通道边缘后起步",
+      "scenario": "lotus_b003_train_startup_recovery_02",
+      "seed": 2612,
+      "split": "train",
+      "instruction": "先看清通道方向；必要时侧移离开边缘，再转回通道前进。不要一直顶墙，也不要无目标开枪。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "5231004881711d7610adec880a2f693635dd9e4226e248a211e9983a0ac83637",
+      "file_sha256": "b4ced8ba2e7f0a40d9654a9153d444834b934ad88505c89b6893f9125b4efe26"
+    },
+    {
+      "id": "T13",
+      "title": "T13 · 走路接敌再前进",
+      "scenario": "lotus_b003_train_move_engage_00",
+      "seed": 2613,
+      "split": "train",
+      "instruction": "这条练习移动与射击切换：先沿通道短移约0.5秒，松开移动键，停稳后瞄准可见敌人点射；击杀后立即停火，再走到终点。敌人可能一开始就可见；不要原地挂机凑时长。成功后 Enter 确认保存。",
+      "scenario_hash": "36d22918da2241f9be0d771391575a54dcaa8ecb784f297dcdb26de3ec481f58",
+      "file_sha256": "7d09f1644883e57698f28dab14d5d5b190e66fc81478a56613c70a7612047121"
+    },
+    {
+      "id": "T14",
+      "title": "T14 · 走路接敌再前进",
+      "scenario": "lotus_b003_train_move_engage_01",
+      "seed": 2614,
+      "split": "train",
+      "instruction": "这条练习移动与射击切换：先沿通道短移约0.5秒，松开移动键，停稳后瞄准可见敌人点射；击杀后立即停火，再走到终点。敌人可能一开始就可见；不要原地挂机凑时长。成功后 Enter 确认保存。",
+      "scenario_hash": "164a22979268dee2b59043c418ea7a82a8b9214b7051f25ffeca8ef98bd3176f",
+      "file_sha256": "3ea72cb474fccce778a5f70ec4a4d6070f48cf3cbe53797c5a7c3e71a41e2ffa"
+    },
+    {
+      "id": "T15",
+      "title": "T15 · 走路接敌再前进 · 真实接管",
+      "scenario": "lotus_b003_train_move_engage_02",
+      "seed": 2615,
+      "split": "train",
+      "instruction": "先等自动重放与校验完成，松开所有按键和鼠标，看到中文提示后按 Enter 接管。观察当前局面后纠正；看清可见敌人就停稳瞄准，不必强行先走0.5秒；根据接管时的实际局面瞄准、点射；敌人倒下立即停火，继续走完。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "28ac86a4d1b2d3334e6bde9f535e2210f7babaf15518b65ac5b39ccb502c29c4",
+      "file_sha256": "0a07ac543cea0bdcd9660961c768f385cdb915e4ffd78e443489857fd331edb8",
+      "case_id": "fac58851ba405c08",
+      "case_identity": "ea99ed8f6575c2b300094d33cfeceb01ddfb196f786279b846b06850f1ddd0d5"
+    },
+    {
+      "id": "T16",
+      "title": "T16 · 停火后继续走",
+      "scenario": "lotus_b003_train_kill_continue_00",
+      "seed": 2616,
+      "split": "train",
+      "instruction": "调整准星并停稳射击；确认敌人倒下后不要补枪，不要原地等，立即沿通道继续走到任务完成。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "ad6a53404227c0ae42d5ed75008f7bc5d9f26aebc2c305ab1a5b5fcdeb8c95af",
+      "file_sha256": "d0b7bba7e7f83f004f800d4ebc9ac24b651f2e233c849ee4890d004c0f53af39"
+    },
+    {
+      "id": "T17",
+      "title": "T17 · 停火后继续走",
+      "scenario": "lotus_b003_train_kill_continue_01",
+      "seed": 2617,
+      "split": "train",
+      "instruction": "调整准星并停稳射击；确认敌人倒下后不要补枪，不要原地等，立即沿通道继续走到任务完成。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "9b8303d7f21687edc397d995d713b470744a2ed3ce03d3a002647adb90e6e386",
+      "file_sha256": "580eb7ad6c3683fb5333450137e4d900beeda7039fb60d865ed134722ac95771"
+    },
+    {
+      "id": "T18",
+      "title": "T18 · 停火后继续走",
+      "scenario": "lotus_b003_train_kill_continue_02",
+      "seed": 2618,
+      "split": "train",
+      "instruction": "调整准星并停稳射击；确认敌人倒下后不要补枪，不要原地等，立即沿通道继续走到任务完成。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "04f6aa2cfd177e391214e202ca69ec9eacfcc7d46ca3ddfe6c1e9755531266b8",
+      "file_sha256": "91c3a2fb6fb9cae982d6ba554451760411df2e85dcb94782cd6ed0ab1463e149"
+    },
+    {
+      "id": "V01",
+      "title": "V01 · 瞄偏修正",
+      "scenario": "lotus_b003_validation_aim_offset_03",
+      "seed": 3601,
+      "split": "validation",
+      "instruction": "先观察敌人，停稳后用小幅转向把准星移到头部或上半身，再点射；确认倒下立即停火，继续到终点。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "49c05d4f4be2fc5b7d68d0d5e369b446ab38076e5a1e4f28ee7d428254b2435c",
+      "file_sha256": "84a0e3dd56487aed42b7ce2c56d8db30797eec9938175332fa537803f37df56d"
+    },
+    {
+      "id": "V02",
+      "title": "V02 · 转过头后回调",
+      "scenario": "lotus_b003_validation_turn_back_03",
+      "seed": 3602,
+      "split": "validation",
+      "instruction": "准星起初偏过目标，先反向回调；不要来回大幅甩动。停稳点射，击杀后松开左键并继续走。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "6e7d9268cb0895f5d1636e74e902beed31a258e998a68afdf0664d86dbfc9dbc",
+      "file_sha256": "75caed9801a9ef85acb275c51e9c5e3986f78ef626c4499d842648c2159ec471"
+    },
+    {
+      "id": "V03",
+      "title": "V03 · 无人停火与转向",
+      "scenario": "lotus_b003_validation_clear_route_03",
+      "seed": 3603,
+      "split": "validation",
+      "instruction": "这里没有敌人，全程不要开枪。先找到通道，小幅转向后沿路线走到终点。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "730d30d7ddc368b893dd2036107e5ed082b07f42a2a999d117dafd7001a2a5dc",
+      "file_sha256": "8cc159967acef7eb7f42f33187427e3e3c92f0fa6b941ecbc9da8b1ecaa673cf"
+    },
+    {
+      "id": "V04",
+      "title": "V04 · 偏向通道边缘后起步",
+      "scenario": "lotus_b003_validation_startup_recovery_03",
+      "seed": 3604,
+      "split": "validation",
+      "instruction": "先看清通道方向；必要时侧移离开边缘，再转回通道前进。不要一直顶墙，也不要无目标开枪。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "9561bafa89f1e8d628e9a1771f8b68275ae7e949bb83feaa6bdda013ef062534",
+      "file_sha256": "e276b1e4b201f8f465b13ba54bb1cac6fca359e189f2c0e51847977d10c7bc76"
+    },
+    {
+      "id": "V05",
+      "title": "V05 · 走路接敌再前进",
+      "scenario": "lotus_b003_validation_move_engage_03",
+      "seed": 3605,
+      "split": "validation",
+      "instruction": "这条练习移动与射击切换：先沿通道短移约0.5秒，松开移动键，停稳后瞄准可见敌人点射；击杀后立即停火，再走到终点。敌人可能一开始就可见；不要原地挂机凑时长。成功后 Enter 确认保存。",
+      "scenario_hash": "267156a6732ae8de89cc1b760ac72d1a468af46459956e02c35811b07d37f56f",
+      "file_sha256": "6fbdee2d6920a6fd565f052d1b34ad815db79862c0a2bda5b992045db3042da5"
+    },
+    {
+      "id": "V06",
+      "title": "V06 · 停火后继续走",
+      "scenario": "lotus_b003_validation_kill_continue_03",
+      "seed": 3606,
+      "split": "validation",
+      "instruction": "调整准星并停稳射击；确认敌人倒下后不要补枪，不要原地等，立即沿通道继续走到任务完成。 无需凑固定时长；出现任务完成后确认保存。失败或失去鼠标控制时放弃本段。",
+      "scenario_hash": "ffde3392557c5fc71e75b361bb491bb522f7d428cac429f79a6811ba733d1bcf",
+      "file_sha256": "f5a1f059c6eae1fae3b9ca20d8e227f864aded506ef8c3dc1dd5118116de5bda"
+    }
+  ]
+}

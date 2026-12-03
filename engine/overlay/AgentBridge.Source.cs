@@ -8,6 +8,8 @@ public partial class AgentBridge
     readonly SourceActuator source = new();
     readonly SourcePlanActuator sourcePlan = new();
     bool sourcePlanMode;
+    bool sourcePrimed;
+    object? sourcePreparation;
     bool sourceMode, sourceCapturing;
     volatile bool sourceDisconnected;
     int sourceObservation = -1, sourceIssued = -1;
@@ -21,6 +23,11 @@ public partial class AgentBridge
     readonly Dictionary<int, double> sourceSampleTimes = new();
     TaskCompletionSource<bool>? sourceFrameSignal;
     int? SourceWallTick => realtime && running ? (int)Math.Floor(Math.Max(0, Clock - startedWall) * 60) : null;
+    // Formal v2 capture scores at each completed 16 Hz observation window.
+    // Keep legacy v1's configured cadence; do not reinterpret its checkpoints.
+    bool SourceScoreBoundary => sourcePlanMode
+        ? ticks == SourceActuator.Boundary(SourceActuator.Window(ticks))
+        : ticks % config.ActionRepeat == 0;
 
     async Task WaitForSource(int after)
     {
@@ -36,6 +43,35 @@ public partial class AgentBridge
     void SourceRelease()
     {
         source.Release(); sourcePlan.Release(); session.AgentSourceRelease();
+    }
+
+    async Task PrimeSourceOnce()
+    {
+        // Same first-use weapon/render preparation as native capture. This is
+        // outside the episode clock; no expert labels or policy actions exist yet.
+        if (sourcePrimed || !sourcePlanMode || !realtime) return;
+        double began = Clock;
+        try
+        {
+            for (int i = 0; i < 45; i++)
+            {
+                if (Clock - began > 15) throw new TimeoutException("Source preparation exceeded 15 seconds");
+                var keys = new bool[7]; keys[6] = i < 6; keys[5] = i == 18;
+                session.AgentSourceTick(config, new SourceActuator.Applied(i, 0, keys, 0, 0));
+                session.AgentRender();
+                await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+                using var image = GetViewport().GetTexture().GetImage();
+                if (image == null || image.IsEmpty()) throw new IOException("Empty source preparation viewport");
+                _ = image.GetData();
+            }
+            int shots = session.Mode.Shots;
+            ResetEpisode(seed);
+            sourcePreparation = new { kind = "unrecorded_weapon_warmup_then_seed_reset", ticks = 45,
+                wall_seconds = Clock - began, shots_before_reset = shots,
+                reset_simulation_time = session.Now, reset_shots = session.Mode.Shots };
+            sourcePrimed = true;
+        }
+        finally { SourceRelease(); }
     }
     void SourceTick()
     {
@@ -54,7 +90,7 @@ public partial class AgentBridge
         sourceEvents.Add(record);
         sourceTrace?.WriteLine(JsonSerializer.Serialize(record));
         if (sourceEvents.Count > 256) sourceEvents.RemoveAt(0);
-        if (ticks % config.ActionRepeat == 0) ScoreStep();
+        if (SourceScoreBoundary) ScoreStep();
         if (resetRequired) SourceRelease();
     }
     void SourceProcess(double delta)
@@ -110,7 +146,7 @@ public partial class AgentBridge
                 capture_wall = readbackWall, draw_wall = drawWall, encode_wall = encodedWall, rgb,
                 rgb_transport = sourceBinaryRgb ? "raw-bytes-v1" : "base64-json-v1", rgb_sha256 = digest,
                 width = image.GetWidth(), height = image.GetHeight(), info, view, events,
-                render_fps_limit = Engine.MaxFps,
+                render_fps_limit = Engine.MaxFps, preparation = sourcePreparation,
                 terminated, truncated, dropped_seconds = droppedSeconds };
             sourceSampleWall = sampledWall; sourceObservation = observation;
             sourceSampleTimes[observation] = sampledWall;
@@ -146,6 +182,7 @@ public partial class AgentBridge
             sourceSampleTimes.Clear();
             sourceObservation = sourceIssued = -1; sourceFrame = null; sourcePixels = null; sourceError = ""; sourceEvents.Clear();
             ResetEpisode(data.GetProperty("seed").GetInt32());
+            await PrimeSourceOnce();
             await CaptureSource(0);
         }
         else
@@ -257,7 +294,7 @@ public partial class AgentBridge
                 {
                     if (resetRequired) throw new InvalidOperationException("Replay episode ended early");
                     source.Next(); session.AgentSourceTick(config,action); ticks++;
-                    if (ticks%config.ActionRepeat==0) ScoreStep();
+                    if (SourceScoreBoundary) ScoreStep();
                 }
                 if(sourcePlanMode)sourcePlan.Reset(source.Epoch,source.Episode,ticks);
                 await CaptureSource(SourceActuator.Window(ticks));

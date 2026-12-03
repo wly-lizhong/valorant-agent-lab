@@ -19,13 +19,14 @@ from valorant_lab.dataset import write_json,sha256
 from valorant_lab.plan_metrics import execution_audit,percentiles
 from valorant_lab.plan_rpc import PlanEnv
 from valorant_lab.protocol import RpcClient
-from valorant_lab.sequence.plan_model import load_plan,PlanBatch
+from valorant_lab.sequence.plan_model import load_plan,PlanBatch,prepare_inference
 from valorant_lab.sequence.plan_evaluation import engineering_identity
+from valorant_lab.sequence.plan_observation import PROJECTIONS
 
 
 def run(args):
     out=Path(args.output);out.mkdir(parents=True,exist_ok=False)
-    root=Path(args.root);rows=[];frames=[];run_dir=None;started=time.monotonic()
+    root=Path(args.root);rows=[];max_speed=0.;run_dir=None;started=time.monotonic()
     report=dict(schema='source-plan-engineering-v2',status='running',learning_updates=0,
                 probe_seconds=60,engineering_not_capability_score=True,
                 forecast_contract='observation i predicts full next 3/4-tick window i+1',
@@ -37,9 +38,11 @@ def run(args):
         # New probes bind the real engine and execution modules at both ends.
         # Never backfill this field into historical reports.
         report['verification_identity']=engineering_identity(root)
-        model,identity=load_plan(args.reference,getattr(args,'checkpoint',None),device='cuda')
+        model,identity=load_plan(args.reference,getattr(args,'checkpoint',None),device='cuda',
+                                observation_projection=getattr(args,'observation_projection',None))
+        report['observation_projection']=model.observation_projection
         report['source_model']=identity['artifacts']
-        report['checkpoint_sha256']=sha256(args.checkpoint) if getattr(args,'checkpoint',None) else None
+        report['checkpoint_sha256']=sha256(Path(args.checkpoint)) if getattr(args,'checkpoint',None) else None
         report['initialization']='specified candidate' if getattr(args,'checkpoint',None) else 'original full source + zero residual/timing heads'
         cfg=json.loads((root/'configs/lotus_shooting.json').read_text())
         cfg.update(id='source-plan-engineering-v2',width=640,height=360,render_width=640,render_height=360,
@@ -47,8 +50,14 @@ def run(args):
         scenario=out/'scenario.json';write_json(scenario,cfg)
         with PlanEnv(scenario,root=root,realtime=True) as env, (out/'realtime-rows.jsonl').open('w') as rowfile:
             run_dir=env.env.run_dir
-            frame=env.reset(12042);warm=PlanBatch(model);warm.reset(0,frame,12042)
-            warm.act([0],[frame]);torch.cuda.synchronize();del warm
+            frame=env.reset(12042)
+            preparation=frame.get('preparation')
+            if (not preparation or preparation['reset_shots'] != 0
+                    or preparation['reset_simulation_time'] != 0 or frame['tick'] != 0
+                    or frame['info']['shots'] != 0 or frame['events']):
+                raise AssertionError('Preparation leaked actions/state into the episode')
+            report['engine_preparation']=preparation
+            report['model_preparation']=prepare_inference(model,frame)
             startup=time.perf_counter();frame=env.start();report['startup_seconds']=time.perf_counter()-startup
             actor=PlanBatch(model);actor.reset(0,frame,12042)
             begin=time.monotonic();disconnected=False;resets=[]
@@ -87,7 +96,7 @@ def run(args):
                     receipt=reply['receipt'],frame_timing={k:frame[k] for k in ('sample_wall','draw_wall','capture_wall','encode_wall')},
                     frame_rpc=frame_rpc,frame_transport=frame_transport,submit_rpc=dict(env.env.client.last_timing or {}))
                 rows.append(record);rowfile.write(json.dumps(record)+'\n');rowfile.flush()
-                next_frame=reply['frame'];frames.append(next_frame)
+                next_frame=reply['frame'];max_speed=max(max_speed,next_frame['info']['speed'])
                 if next_frame['terminated'] or next_frame['truncated']:
                     # A real end is retained in all metrics; don't pretend the
                     # future plan executed after terminal state.
@@ -112,7 +121,7 @@ def run(args):
             raise RuntimeError('Execution identity changed during the engineering probe')
         report['execution']=audit['groups'];report['latency_denominator']=audit['latency_denominator']
         report['inference_ms']=percentiles([r['inference_ms'] for r in rows])
-        report['max_speed']=max((f['info']['speed'] for f in frames),default=None)
+        report['max_speed']=max_speed
         report['wall_seconds']=time.monotonic()-started
         report['policy_submissions_per_second']=len(rows)/report['actual_probe_seconds']
         report['effective_decisions_per_second']=audit['groups']['all']['full_execution']/report['actual_probe_seconds']
@@ -142,6 +151,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--root',required=True);parser.add_argument('--reference',required=True)
     parser.add_argument('--output',required=True);parser.add_argument('--checkpoint')
+    parser.add_argument('--observation-projection',choices=PROJECTIONS)
     args=parser.parse_args()
     with gpu_display() as env:
         os.environ.update(env);os.environ['VALORANT_LAB_GPU_REQUIRED']='1';run(args)

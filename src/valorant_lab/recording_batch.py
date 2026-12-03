@@ -19,6 +19,8 @@ class RecordingTask:
     instruction: str
     scenario_hash: str
     file_sha256: str
+    case_id: str | None = None
+    case_identity: str | None = None
 
 
 @dataclass(frozen=True)
@@ -49,7 +51,26 @@ def _check_task(task, root):
     config = load_scenario(path)
     if sha256(path) != task.file_sha256 or digest(config) != task.scenario_hash:
         raise ValueError("本批场景文件已变化，请核对题单版本；不能悄悄换题继续录制。")
+    case_path(task,root,config=config)
     return path, config
+
+
+def case_path(task,root,*,config=None):
+    if task.case_id is None and task.case_identity is None:return None
+    if (task.split!="train" or not isinstance(task.case_id,str) or len(task.case_id)!=16
+            or any(c not in "0123456789abcdef" for c in task.case_id) or not task.case_identity):
+        raise ValueError("Invalid train takeover task identity")
+    from .takeover import load_takeover_case,immutable_identity
+    directory=(Path(root)/"runs/corrections-v215").resolve()
+    path=directory/task.case_id/"case.json"
+    if not path.resolve().is_relative_to(directory):raise ValueError("Takeover must stay inside corrections")
+    if not path.exists():raise ValueError("本批纠错题附件缺失，请使用配套题包；不要改成从起点重录。")
+    case=load_takeover_case(path)
+    if (digest(immutable_identity(case))!=task.case_identity or case["source_type"]!="model_rollout"
+            or case["engine_seed"]!=split_seed(task.split,task.seed) or case["scenario_hash"]!=task.scenario_hash
+            or (config is not None and case["scenario"]!=config)):
+        raise ValueError("Frozen takeover origin, scenario or prefix changed")
+    return path
 
 
 def load_batch(path, root, split="train"):
@@ -63,6 +84,9 @@ def load_batch(path, root, split="train"):
     if not batch_id or len(batch_id) > 48 or not batch_id.replace('-', '').isalnum():
         raise ValueError("Invalid recording batch identity")
     tasks, ids, identities, expected = [], set(), set(), None
+    view_policy = data.get("view_policy", "normal_view_v1")
+    if view_policy not in ("normal_view_v1", "moderate_offset_v1"):
+        raise ValueError("Unknown recording view policy")
     for item in data["tasks"]:
         task = RecordingTask(**item)
         if task.split not in ("train", "validation"):
@@ -76,8 +100,10 @@ def load_batch(path, root, split="train"):
         if identity in identities:
             raise ValueError("Duplicate recording scene/seed")
         identities.add(identity)
-        if config.get("start_pitch", 0) != 0:
+        if view_policy == "normal_view_v1" and config.get("start_pitch", 0) != 0:
             raise ValueError("This batch is for normal-view starts only")
+        if view_policy == "moderate_offset_v1" and abs(config.get("start_pitch", 0)) > 12:
+            raise ValueError("Coverage batch pitch must remain within12degrees")
         current = contract(config)
         if expected is None:
             expected = current
@@ -96,7 +122,7 @@ def task_request(batch, task, root, session_id):
     if not session_id.startswith(batch.session_prefix):
         raise ValueError("Recording session belongs to another batch or partition")
     path, _ = _check_task(task, root)
-    return dict(scenario=path, seed=task.seed, split=task.split, case=None,
+    return dict(scenario=path, seed=task.seed, split=task.split, case=case_path(task,root),
                 recording_session_id=session_id)
 
 
@@ -105,7 +131,7 @@ def _matches(batch, task, meta):
             and meta.get("engine_seed") == split_seed(task.split, task.seed)
             and meta.get("scenario_hash") == task.scenario_hash
             and meta.get("recording_session_id", "").startswith(batch.session_prefix)
-            and meta.get("case_id") is None)
+            and meta.get("case_id") == task.case_id)
 
 
 def completed_tasks(batch, root):

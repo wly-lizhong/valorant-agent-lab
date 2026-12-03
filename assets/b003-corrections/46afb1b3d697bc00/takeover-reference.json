@@ -1,0 +1,110 @@
+{
+  "schema": "valorant-takeover-reference-v1",
+  "takeover_step": 22,
+  "state": {
+    "scenario": "b003-aim_offset-train-00",
+    "family": "lotus-a-root-entry-v1",
+    "map": "lotus",
+    "mode": "move_combat",
+    "visual_revision": "fixed-step-visuals-v4",
+    "seed": 2601,
+    "step": 22,
+    "frame_id": 22,
+    "simulation_time": 1.0999997,
+    "is_success": false,
+    "termination_reason": "",
+    "distance_to_goal": 6.6050863,
+    "position": [
+      -15.7925,
+      0,
+      20.13
+    ],
+    "yaw": 14.083008,
+    "pitch": -0.24999815,
+    "view_yaw": 14.083008,
+    "view_pitch": -0.24999815,
+    "speed": 0,
+    "accurate": true,
+    "ammo": 25,
+    "hp": 100,
+    "shield": 50,
+    "reserve": 50,
+    "reload_left": 0,
+    "equip_left": 0,
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "grounded": true,
+    "crouching": false,
+    "reloading": false,
+    "shots": 0,
+    "hits": 0,
+    "kills": 0,
+    "moving_shots": 0,
+    "waypoint": 0,
+    "enemies_spawned": 1,
+    "enemy_states": [
+      {
+        "index": 0,
+        "exists": true,
+        "hp": 150,
+        "dead": false,
+        "position": [
+          -14,
+          0,
+          18
+        ],
+        "yaw": -140.18199,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "variant": 2
+      }
+    ],
+    "reward_terms": {
+      "progress": 0,
+      "hit": 0,
+      "kill": 0,
+      "shot_cost": 0,
+      "moving_shot": 0,
+      "time": -0.002
+    },
+    "action_applied": [
+      0,
+      0,
+      0,
+      6,
+      4,
+      0,
+      0,
+      0
+    ],
+    "clock": "lockstep",
+    "wall_seconds": 25.796630827710032,
+    "realtime_factor": 0.042641214411317616,
+    "dropped_seconds": 0,
+    "watchdog_releases": 0
+  },
+  "history": [
+    {
+      "file": "history-0.png",
+      "observation_step": 19
+    },
+    {
+      "file": "history-1.png",
+      "observation_step": 20
+    },
+    {
+      "file": "history-2.png",
+      "observation_step": 21
+    },
+    {
+      "file": "history-3.png",
+      "observation_step": 22
+    }
+  ]
+}

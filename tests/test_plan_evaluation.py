@@ -12,6 +12,42 @@ from valorant_lab.sequence.source_runtime import boundary
 from valorant_lab.scenario import digest
 
 
+def test_event_weights_keep_masks_boundaries_and_original_targets():
+    from valorant_lab.sequence.plan_training import event_weights
+    def label(i,keys=(False,False,False),yaw=0.,expert=True):
+        return dict(target_window=i,keys=[[w,False,False,False,False,False,False] for w in keys]+[[False]*7],
+            key_mask=[[expert]*7]*3+[[False]*7],angle_mask=[expert,expert],requested_angles=[yaw,0.])
+    labels=[label(1),label(2,(True,True,True)),label(3,(True,True,True)),label(4),
+            None,label(6,expert=False),label(7),label(8,yaw=.5),label(9,yaw=.6),label(10)]
+    original=copy.deepcopy(labels)
+    assert event_weights(labels,1.)==[1.]*len(labels)
+    assert event_weights(labels,6.)==[1.,6.,6.,6.,1.,1.,1.,6.,6.,6.]
+    assert labels==original
+    # A press and release within one window must not disappear into any/last.
+    assert event_weights([label(1),label(2,(False,True,False))],6.)==[1.,6.]
+    # Invalid padding/unknown keys are never evidence of an expert transition.
+    masked=label(1,expert=False);masked['keys'][3][0]=True
+    assert event_weights([masked,label(2)],6.)==[1.,1.]
+
+
+def test_event_weight_requires_finite_small_config_budget():
+    assert PlanTrainConfig().event_weight==1.
+    PlanTrainConfig(event_weight=6.).validate()
+    for value in (0.,8.01,float('nan'),float('inf')):
+        with pytest.raises(ValueError):PlanTrainConfig(event_weight=value).validate()
+
+
+def test_longer_bc_requires_explicit_finite_budget_profile():
+    with pytest.raises(ValueError):PlanTrainConfig(max_updates=264).validate()
+    PlanTrainConfig(budget_profile='bounded_bc',max_updates=1056,max_epochs=16,
+                    checkpoint_interval=264,validation_interval=264).validate()
+    for changes in (dict(max_updates=4097),dict(max_seconds=1201),dict(max_epochs=129),
+                    dict(budget_profile='unlimited'),dict(validation_interval=4097)):
+        options=dict(budget_profile='bounded_bc',max_updates=1056)
+        options.update(changes)
+        with pytest.raises(ValueError):PlanTrainConfig(**options).validate()
+
+
 def test_pair_budget_and_dev_seed_contract():
     plan=default_plan();validate_plan(plan)
     assert len(plan['cases'])*2==24 and plan['max_simulation_seconds']==30 and plan['max_seconds']==1200
@@ -36,6 +72,24 @@ def provenance():
                  frozen_identity=frozen['identity_sha256'],source_artifacts=frozen['source_artifacts'],
                  updates=32,config=frozen['config'])
     return payload,frozen
+
+
+def test_candidate_budget_matches_explicit_profile_and_keeps_legacy_128_cap():
+    p,f=provenance()
+    f['config'].pop('budget_profile')
+    f['identity_sha256']=digest({k:v for k,v in f.items() if k!='identity_sha256'})
+    p.update(frozen_identity=f['identity_sha256'],config=f['config'])
+    assert validate_candidate_provenance(p,f)==f['identity_sha256']
+    for profile,maximum,updates,valid in [('bounded_bc',1056,1056,True),
+            ('bounded_bc',1056,1057,False),('bounded_bc',4097,4097,False),
+            ('technical_smoke',1056,1056,False)]:
+        cp,cf=copy.deepcopy((p,f))
+        cf['config'].update(budget_profile=profile,max_updates=maximum)
+        cf['identity_sha256']=digest({k:v for k,v in cf.items() if k!='identity_sha256'})
+        cp.update(config=cf['config'],updates=updates,frozen_identity=cf['identity_sha256'])
+        if valid:assert validate_candidate_provenance(cp,cf)==cf['identity_sha256']
+        else:
+            with pytest.raises(ValueError):validate_candidate_provenance(cp,cf)
 
 
 @pytest.mark.parametrize('fault',['zero','budget','schema','data_hash','test_seed','qa','request','source'])
@@ -159,6 +213,60 @@ def test_old_or_different_runtime_gate_cannot_authorize_current_comparison():
     with pytest.raises(ValueError,match='Passed source-plan'):require_engineering_gate(gate,artifacts,identity)
 
 
+def test_explicit_offline_only_keeps_integrity_identity_and_failed_realtime_record():
+    identity=dict(schema='source-plan-engineering-identity-v2',runtime_sha256='1'*64,
+                  policy_execution_source={'decoder':'2'*64})
+    artifacts={'source':'3'*64}
+    gate=dict(schema='source-plan-engineering-v2',status='engineering_gate_failed',
+              source_model=artifacts,verification_identity=identity,
+              execution_integrity_passed=True,normal_availability_passed=False)
+    original=copy.deepcopy(gate)
+    with pytest.raises(ValueError):require_engineering_gate(gate,artifacts,identity)
+    admission=require_engineering_gate(gate,artifacts,identity,allow_offline_only=True)
+    assert admission==dict(scope='offline_lockstep_only',realtime_gate_passed=False,
+                           gate_status='engineering_gate_failed',offline_only_requested=True)
+    assert gate==original
+    for field,value in [('execution_integrity_passed',False),('execution_integrity_passed',None),
+                        ('normal_availability_passed',None),('status','failed'),
+                        ('source_model',{'other':'x'}),('verification_identity',{'changed':True})]:
+        bad=copy.deepcopy(gate);bad[field]=value
+        with pytest.raises(ValueError):require_engineering_gate(bad,artifacts,identity,allow_offline_only=True)
+
+
+def test_runtime_identity_tracks_real_config_file_across_isolated_roots(tmp_path):
+    import json
+    import os
+    import shutil
+    from valorant_lab.correction_finetune import _engine_runtime_identity
+    from valorant_lab.dataset import sha256
+    original=tmp_path/'original';copy_root=tmp_path/'copy'
+    project=tmp_path/'engine';maps=tmp_path/'maps';tools=tmp_path/'tools'
+    build=project/'.godot/mono/temp/bin/Debug'
+    for path in (original/'engine/overlay',project/'src/AgentLab',build,maps/'maps/lotus',tools):
+        path.mkdir(parents=True)
+    for path in (original/'engine/overlay/Bridge.cs',project/'src/AgentLab/Bridge.cs'):
+        path.write_text('// fixture')
+    (project/'project.godot').write_text('project/assembly_name="CaValAim"\nrun/main_scene="res://Main.tscn"\n')
+    for name in ('CaValAim.csproj','Main.tscn'):(project/name).write_text('fixture')
+    for name in ('CaValAim.dll','CaValAim.deps.json','CaValAim.runtimeconfig.json'):(build/name).write_text('fixture')
+    for name in ('godot','dotnet'):(tools/name).write_text('fixture')
+    for name in ('manifest.json','collision.json'):(maps/'maps/lotus'/name).write_text('{}')
+    lock=dict(upstream={'sha256':'a'*64},assets=dict(map='lotus',files={
+        'maps/lotus/'+name:sha256(maps/'maps/lotus'/name) for name in ('manifest.json','collision.json')}))
+    (original/'dependencies.lock.json').write_text(json.dumps(lock))
+    config=dict(upstream_sha256='a'*64,godot=str(tools/'godot'),dotnet=str(tools/'dotnet'),
+                project=str(project),maps_dir=str(maps))
+    (original/'local.json').write_text(json.dumps(config))
+    shutil.copytree(original,copy_root,ignore=shutil.ignore_patterns('local.json'))
+    try:(copy_root/'local.json').symlink_to(original/'local.json')
+    except OSError as error:pytest.skip('Symlink support required: '+str(error))
+    future=time.time()+2;os.utime(build/'CaValAim.dll',(future,future))
+    expected=_engine_runtime_identity(original)
+    assert _engine_runtime_identity(copy_root)==expected
+    (original/'local.json').write_text(json.dumps(config,indent=2))
+    assert _engine_runtime_identity(copy_root)!=expected
+
+
 def test_only_unreached_terminal_suffix_may_be_missing():
     r=dict(epoch=1,decision=0,expected_ticks=[3,4,5,6],observed_ticks=[3,4],accepted=True,
            full_execution=False,mismatch_slots=0,expired_ticks=[],rejected_but_executed=False)
@@ -180,3 +288,34 @@ def test_execution_mismatch_cannot_be_counted_as_valid_strict_success(tmp_path):
     result=aggregate([r,other],1)
     assert not result['complete'] and result['models']['candidate']['invalid_episodes']==1
     assert result['models']['candidate']['success_rate'] is None and result['pairs'][0]['regression'] is None
+def test_initial_idle_context_preserves_action_alignment_and_middle_stops():
+    from copy import deepcopy
+    from valorant_lab.sequence.plan_training import initial_idle_labels
+    from valorant_lab.sequence.source_plan import derive_plan
+    from valorant_lab.sequence.source_runtime import boundary
+    def make(i, move=False, yaw=0.):
+        return derive_plan(dict(index=i, role='human', ticks=[
+            dict(keys=[move]+[False]*6, requested_yaw=yaw, requested_pitch=0.)
+            for _ in range(boundary(i+1)-boundary(i))]))
+    labels=[make(1),make(2),make(3,move=True),make(4),make(5,yaw=.001),None]
+    saved=deepcopy(labels)
+    untouched,end=initial_idle_labels(labels, enabled=False)
+    assert untouched==labels and end==0
+    effective,end=initial_idle_labels(labels, enabled=True)
+    assert end==2 and effective[:2]==[None,None]
+    assert effective[2:]==labels[2:] and effective[2]['target_window']==3
+    assert labels==saved  # Raw expert facts are never rewritten.
+    micro,end=initial_idle_labels([make(1,yaw=.001),make(2)],enabled=True)
+    assert end==0 and micro[0]['requested_angles'][0]>0
+    for ambiguous in ([make(1),None,make(3,move=True)], [make(1),make(2),None]):
+        effective,end=initial_idle_labels(ambiguous,enabled=True)
+        assert effective==ambiguous and end==0
+
+
+def test_initial_idle_context_config_is_explicit_and_boolean():
+    from valorant_lab.sequence.plan_training import PlanTrainConfig
+    import pytest
+    assert PlanTrainConfig().initial_idle_context is False
+    PlanTrainConfig(initial_idle_context=True).validate()
+    for value in (1, 'true', None):
+        with pytest.raises(ValueError):PlanTrainConfig(initial_idle_context=value).validate()

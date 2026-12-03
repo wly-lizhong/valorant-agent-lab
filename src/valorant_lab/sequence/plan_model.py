@@ -4,15 +4,17 @@ import numpy as np
 import torch
 from torch import nn
 from .full_source import load_source,raw_frame
-from .source_runtime import OrderedMemory,projection,boundary
+from .source_runtime import OrderedMemory,boundary
+from .plan_observation import LEGACY_PROJECTION,project_observation,validate_projection,checkpoint_projection
 from .source_plan import SCHEMA,LABEL_VERSION,PlanDecoder,KEY_COLUMNS
 
 CHECKPOINT_SCHEMA='source-plan-checkpoint-v2'
 
 
 class PlanPolicy(nn.Module):
-    def __init__(self,source):
+    def __init__(self,source,*,observation_projection=LEGACY_PROJECTION):
         super().__init__();self.source=source
+        self.observation_projection=validate_projection(observation_projection)
         self.residual=nn.Linear(256,38);self.timing=nn.Linear(256,28)
         for head in (self.residual,self.timing):nn.init.zeros_(head.weight);nn.init.zeros_(head.bias)
         for p in self.source.vision.parameters():p.requires_grad_(False)
@@ -22,6 +24,13 @@ class PlanPolicy(nn.Module):
 
     def forward(self,rgb,state=None):
         original,state,_=self.source(rgb,state)
+        return self._heads(original,state)
+
+    def forward_features(self,features,state=None):
+        original,state=self.source.forward_features(features,state)
+        return self._heads(original,state)
+
+    def _heads(self,original,state):
         pooled=state[0].mean((-2,-1))
         return dict(original=original,residual=self.residual(pooled).tanh(),
                     key_offsets=self.timing(pooled).reshape(-1,4,7)),state
@@ -48,15 +57,46 @@ def plan_loss(pred,target):
     return sum(losses)
 
 
-def load_plan(reference,checkpoint=None,device='cuda'):
-    source,receipt=load_source(reference,device=device);model=PlanPolicy(source).to(device)
+def load_plan(reference,checkpoint=None,device='cuda',*,observation_projection=None):
+    source,receipt=load_source(reference,device=device)
+    version=validate_projection(observation_projection if observation_projection is not None else LEGACY_PROJECTION)
     if checkpoint is not None:
         payload=torch.load(checkpoint,map_location=device,weights_only=True)
         if payload.get('schema')!=CHECKPOINT_SCHEMA or payload.get('protocol')!=SCHEMA or payload.get('label_version')!=LABEL_VERSION:
             raise ValueError('Wrong checkpoint generation')
         if payload['source_artifacts']!=receipt['artifacts']:raise ValueError('Source model identity mismatch')
+        stored=checkpoint_projection(payload)
+        if observation_projection is not None and stored!=version:
+            raise ValueError('Cannot override checkpoint observation projection')
+        version=stored
+    model=PlanPolicy(source,observation_projection=version).to(device)
+    if checkpoint is not None:
         model.load_state_dict(payload['model'],strict=True)
     return model.eval(),receipt
+
+
+def prepare_inference(model, frame, *, device='cuda', passes=4):
+    """Prime stateless/stateful kernels outside gameplay; retain no actor history."""
+    import time
+    if model.training or type(passes) is not int or not 2 <= passes <= 8:
+        raise ValueError('Preparation requires eval mode and 2-8 bounded passes')
+    began = time.perf_counter()
+    cuda = torch.device(device).type == 'cuda'
+    devices = [torch.device(device).index or torch.cuda.current_device()] if cuda else []
+    rgb, _ = project_observation(raw_frame(frame, protocol=SCHEMA),
+                        horizontal_fov=frame['view']['horizontal_fov'],version=model.observation_projection)
+    # Do not advance global RNG, a live PlanBatch decoder, or its recurrent state.
+    with torch.random.fork_rng(devices=devices), torch.inference_mode():
+        x = torch.from_numpy(np.array(rgb, copy=True)).permute(2, 0, 1).unsqueeze(0).to(device)
+        scratch = None
+        for _ in range(passes):
+            prediction, scratch = model(x, scratch)
+            for value in prediction.values():
+                value.cpu().numpy()
+        if cuda:
+            torch.cuda.synchronize(device)
+    return dict(passes=passes, stateful_passes=passes-1, actions_emitted=0,
+                actor_history_retained=False, seconds=time.perf_counter()-began)
 
 
 class PlanBatch:
@@ -106,7 +146,8 @@ class PlanBatch:
         self.reset(slot,next_frame,seed)
         for frame in history:
             ticket,state=self.memory[slot].begin(frame['observation'])
-            rgb,_=projection(raw_frame(frame,protocol=SCHEMA),horizontal_fov=frame['view']['horizontal_fov'])
+            rgb,_=project_observation(raw_frame(frame,protocol=SCHEMA),horizontal_fov=frame['view']['horizontal_fov'],
+                                      version=self.model.observation_projection)
             inputs=torch.from_numpy(np.array(rgb,copy=True)).permute(2,0,1).unsqueeze(0).to(self.device)
             _,state=self.model(inputs,state)
             if not self.memory[slot].commit(ticket,tuple(s.clone() for s in state)):
@@ -120,7 +161,8 @@ class PlanBatch:
         for slot,frame in zip(slots,frames):
             if (frame['episode'],frame['epoch'])!=self.epochs[slot]:raise ValueError('Reset memory after generation change')
             ticket,state=self.memory[slot].begin(frame['observation']);tickets.append(ticket);states.append(state)
-            rgb,_=projection(raw_frame(frame,protocol=SCHEMA),horizontal_fov=frame['view']['horizontal_fov'])
+            rgb,_=project_observation(raw_frame(frame,protocol=SCHEMA),horizontal_fov=frame['view']['horizontal_fov'],
+                                      version=self.model.observation_projection)
             pixels.append(rgb)
         x=torch.from_numpy(np.stack(pixels)).permute(0,3,1,2).to(self.device)
         combined=None if all(s is None for s in states) else tuple(torch.cat([

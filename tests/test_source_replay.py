@@ -46,7 +46,7 @@ def test_context_uses_actual_ticks_and_expert_suffix_uses_derived_control(tmp_pa
     rows=facts();calls=[];directory=tmp_path/'clip';directory.mkdir()
     (directory/'capture.json').write_text('{}')
     meta=dict(clip_id='fixture',scenario={'height':4,'width':4},engine_seed=26004,purpose='technical_qa')
-    monkeypatch.setattr(replay,'load_clip',lambda p:(meta,rows))
+    monkeypatch.setattr(replay,'load_replay_clip',lambda p:(meta,rows))
     monkeypatch.setattr(replay,'frame_at',lambda *args:np.zeros((4,4,3),np.uint8))
 
     class Client:
@@ -80,7 +80,7 @@ def test_engine_error_preserves_completed_prefix_trace(tmp_path,monkeypatch):
     rows=facts(n=2,prefix=0);directory=tmp_path/'clip';directory.mkdir()
     (directory/'capture.json').write_text('{}')
     meta=dict(clip_id='fixture',scenario={'height':4,'width':4},engine_seed=26004,purpose='technical_qa')
-    monkeypatch.setattr(replay,'load_clip',lambda p:(meta,rows))
+    monkeypatch.setattr(replay,'load_replay_clip',lambda p:(meta,rows))
     monkeypatch.setattr(replay,'frame_at',lambda *args:np.zeros((4,4,3),np.uint8))
 
     class Client:
@@ -102,3 +102,27 @@ def test_engine_error_preserves_completed_prefix_trace(tmp_path,monkeypatch):
     report=json.loads((output/'report.json').read_text())
     assert report['status']=='failed' and report['windows_replayed']==1
     assert len(json.loads((output/'trajectory.json').read_text()))==1
+
+
+@pytest.mark.parametrize('protocol,reset_command', [('csgo-full-v1','source_reset'),
+                                                  ('source-plan-v2','source_plan_reset')])
+def test_raw_replay_uses_matching_clock_and_rejects_lost_completion(tmp_path,monkeypatch,protocol,reset_command):
+    rows=facts(n=1,prefix=0);rows[0]['after']['is_success']=True
+    directory=tmp_path/'clip';directory.mkdir();(directory/'capture.json').write_text('{}')
+    meta=dict(clip_id='fixture',scenario={'height':4,'width':4},engine_seed=26004,
+              purpose='supervised_demonstration',protocol=protocol)
+    calls=[]
+    monkeypatch.setattr(replay,'load_replay_clip',lambda p:(meta,rows))
+    monkeypatch.setattr(replay,'frame_at',lambda *args:np.zeros((4,4,3),np.uint8))
+    class Client:
+        def call(self,command,**kwargs):
+            calls.append(command)
+            return {'frame':dict(info=state(),episode='test',epoch=1,_rgb_bytes=bytes(48))}
+    class Env:
+        def __init__(self,*args,**kwargs):self.client=Client()
+        def close(self):pass
+    monkeypatch.setattr(replay,'ValorantEnv',Env)
+    report=replay.replay_clip(directory,tmp_path/'replay',mode='raw')
+    assert calls[0]==reset_command
+    assert not report['passed'] and not report['native_state_matches']
+    assert 'is_success' in report['first_differences'][0]['after']['errors']

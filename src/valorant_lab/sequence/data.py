@@ -7,7 +7,7 @@ import numpy as np
 from ..dataset import (SCHEMA, TAKEOVER_SCHEMA, expert_sample_mask, read_demonstration_chunk,
                        sha256, validate_episode_supervision, validate_seed_split, write_json)
 from ..scenario import contract, digest
-from .contract import ACTION_NAMES, ACTION_SIZES, NOOP, FIRE, RELOAD
+from .contract import ACTION_NAMES, ACTION_SIZES, NOOP, FIRE, RELOAD, require_sequence_contract
 
 SIZES = list(ACTION_SIZES)
 ZERO = np.array(NOOP, np.int64)
@@ -56,10 +56,7 @@ def build_shards(roots, output, *, max_bytes=8*1024**3, allow_episode_ids=None):
                     or meta["case_key"] != digest([meta["scenario"], meta["engine_seed"]])):
                 raise ValueError("Recording identity changed")
             c = meta["contract"]
-            if (c["action_sizes"] != SIZES or c["physics_hz"] != 60 or c["action_repeat"] != 3
-                    or c["yaw_bins"] != [-12,-4,-1,-.25,0,.25,1,4,12]
-                    or c["pitch_bins"] != c["yaw_bins"]):
-                raise ValueError("Sequence learner action/time contract mismatch")
+            require_sequence_contract(c)
             public_goal(meta)
             for group in (meta["case_key"], meta.get("recording_session_id", meta["episode_id"])):
                 if groups.setdefault(group, meta["split"]) != meta["split"]:

@@ -1,0 +1,33 @@
+{
+  "batch": "turn-b011",
+  "status": "completed_not_promoted",
+  "training_updates": 1200,
+  "expert_presentations": 17136,
+  "train": 10,
+  "validation": 4,
+  "train_diagnostic_episodes": 1,
+  "dev_episodes": 0,
+  "source_zip_sha256": "8ca40609e1d128d21c41a51c867b8d00f8f421d841989e9ff5be89f03925a408",
+  "frozen_identity": "e1b2ea371e6805a056006e86839fb787252a02c26210d6b66caa0bb7c1edc5c2",
+  "data_identity": "e79855bf3019be5773074637f9e5f778285cb2af61ba4ef90868c82d118a8939",
+  "candidate": {
+    "path": "checkpoint-001200.pt",
+    "sha256": "06f12279191f5d0c1f95f8b75ff8a4ba23a2f68522d78ec97f2710a7c8080b96",
+    "updates": 1200
+  },
+  "metrics": {
+    "strict_success": false,
+    "shots": 0,
+    "hits": 0,
+    "kills": 0,
+    "movement_ticks": 842,
+    "blocked_windows": 116,
+    "final_pitch": 0.6468855
+  },
+  "training_seconds": 453.7121123187244,
+  "batch_seconds": 518.1640247981995,
+  "wait_seconds": 420.0307855606079,
+  "dev_skipped": true,
+  "decision": "Do not promote or sweep more turn weights; diagnose actual visual coverage",
+  "real_time_gate_passed": false
+}

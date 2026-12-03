@@ -5,7 +5,7 @@ import time
 import numpy as np
 from .env import ROOT, ValorantEnv
 from .dataset import write_json, sha256
-from .source_capture import load_clip, derive_window, KEY_COLUMNS, state_difference, frame_at
+from .source_capture import load_replay_clip, derive_window, KEY_COLUMNS, state_difference, frame_at
 from .sequence.source_runtime import boundary
 
 
@@ -33,7 +33,10 @@ def replay_clip(directory, output, *, root=ROOT, mode='raw', delay_ms=0):
     if mode not in ('raw','derived') or delay_ms not in (0,25) or mode=='raw' and delay_ms:
         raise ValueError('Use frozen raw / derived / derived+25ms conditions')
     directory,output=Path(directory),Path(output)
-    meta,rows=load_clip(directory);output.mkdir(parents=True,exist_ok=False)
+    meta,rows=load_replay_clip(directory)
+    if meta.get('protocol') == 'source-plan-v2' and mode != 'raw':
+        raise ValueError('Use replay_source_plan for formal v2 derived actions')
+    output.mkdir(parents=True,exist_ok=False)
     scenario=output/'scenario.json';write_json(scenario,meta['scenario'])
     started=time.monotonic();differences=[];track=[];frame=None;pictures=[];context_differences=[]
     prefix_windows=sum(row['role']=='replay_context' for row in rows)
@@ -46,7 +49,8 @@ def replay_clip(directory, output, *, root=ROOT, mode='raw', delay_ms=0):
     try:
         with closing(ValorantEnv(scenario,root=root)) as env:
             env.client.allow_binary_rgb=True
-            frame=env.client.call('source_reset',seed=meta['engine_seed'],rgb_transport='raw-bytes-v1')['frame']
+            reset_command='source_plan_reset' if meta.get('protocol')=='source-plan-v2' else 'source_reset'
+            frame=env.client.call(reset_command,seed=meta['engine_seed'],rgb_transport='raw-bytes-v1')['frame']
             for i,row in enumerate(rows):
                 if time.monotonic()-started>180:raise TimeoutError('Replay 180-second wall limit')
                 actual_before=frame['info']

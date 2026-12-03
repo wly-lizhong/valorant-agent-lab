@@ -1,0 +1,91 @@
+{
+  "schema": "valorant-takeover-reference-v1",
+  "takeover_step": 3,
+  "state": {
+    "scenario": "b003-startup_recovery-train-01",
+    "family": "lotus-a-root-entry-v1",
+    "map": "lotus",
+    "mode": "move_combat",
+    "visual_revision": "fixed-step-visuals-v4",
+    "seed": 2611,
+    "step": 3,
+    "frame_id": 3,
+    "simulation_time": 0.15,
+    "is_success": false,
+    "termination_reason": "",
+    "distance_to_goal": 3.8320918,
+    "position": [
+      -17.4175,
+      0.5,
+      26.525
+    ],
+    "yaw": -32.399994,
+    "pitch": 0,
+    "view_yaw": -32.399994,
+    "view_pitch": 0,
+    "speed": 0,
+    "accurate": true,
+    "ammo": 25,
+    "hp": 100,
+    "shield": 50,
+    "reserve": 50,
+    "reload_left": 0,
+    "equip_left": 0,
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "grounded": true,
+    "crouching": false,
+    "reloading": false,
+    "shots": 0,
+    "hits": 0,
+    "kills": 0,
+    "moving_shots": 0,
+    "waypoint": 1,
+    "enemies_spawned": 0,
+    "enemy_states": [],
+    "reward_terms": {
+      "progress": 0,
+      "hit": 0,
+      "kill": 0,
+      "shot_cost": 0,
+      "moving_shot": 0,
+      "time": -0.002
+    },
+    "action_applied": [
+      0,
+      0,
+      0,
+      4,
+      4,
+      0,
+      0,
+      0
+    ],
+    "clock": "lockstep",
+    "wall_seconds": 9.833672290667892,
+    "realtime_factor": 0.015253712095207176,
+    "dropped_seconds": 0,
+    "watchdog_releases": 0
+  },
+  "history": [
+    {
+      "file": "history-0.png",
+      "observation_step": 0
+    },
+    {
+      "file": "history-1.png",
+      "observation_step": 1
+    },
+    {
+      "file": "history-2.png",
+      "observation_step": 2
+    },
+    {
+      "file": "history-3.png",
+      "observation_step": 3
+    }
+  ]
+}

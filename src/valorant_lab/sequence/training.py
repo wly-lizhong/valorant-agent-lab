@@ -190,14 +190,40 @@ def _restore_rng(state):
     if state["cuda"]: torch.cuda.set_rng_state_all([value.cpu() for value in state["cuda"]])
 
 
+def initialize_parent(checkpoint, expected_sha256, config):
+    """Load exact retained weights only; do not inherit optimizer, RNG or h/c."""
+    if (not isinstance(expected_sha256, str) or len(expected_sha256) != 64
+            or any(c not in "0123456789abcdef" for c in expected_sha256)
+            or sha256(Path(checkpoint)) != expected_sha256):
+        raise ValueError("Parent checkpoint identity mismatch")
+    model, parent = load_policy(checkpoint, "cpu")
+    if parent["config"]["initialization"] != config.initialization:
+        raise ValueError("Parent preprocessing must remain unchanged")
+    if parent["config"].get("related", True) != config.related:
+        raise ValueError("Parent action architecture must remain unchanged")
+    model.set_visual_trainable(not config.freeze_visual)
+    return model, {"kind": "sequence_checkpoint", "sha256": expected_sha256,
+                   "parent_frozen_identity": parent["frozen_identity"],
+                   "parent_updates": parent["progress"]["updates"],
+                   "optimizer": "fresh", "recurrent_state": "fresh",
+                   "preprocessing": config.initialization}
+
+
 def train(dataset, reference, output, config: TrainConfig, *, device="cpu", features=None,
-          validation_features=None, resume=None, stop_after_updates=None):
+          validation_features=None, resume=None, stop_after_updates=None,
+          parent_checkpoint=None, parent_sha256=None, objective_dataset=None, objective_sha256=None):
     """Resume the SAME frozen budget. stop_after_updates simulates a graceful pause.
 
     checkpoints are internal state_dict artifacts, loaded weights_only=True.
     A deadline stored before the first update is never extended by resume.
     """
     config.validate(); output = Path(output)
+    if (parent_checkpoint is None) != (parent_sha256 is None):
+        raise ValueError("Parent checkpoint and SHA must be provided together")
+    if (objective_dataset is None) != (objective_sha256 is None):
+        raise ValueError("Objective dataset and SHA must be provided together")
+    if parent_checkpoint is not None and Path(parent_checkpoint).resolve().is_relative_to(output.resolve()):
+        raise ValueError("Parent model must remain outside the new output directory")
     if output.exists() and resume is None: raise FileExistsError("Never overwrite an existing run")
     output.mkdir(parents=True, exist_ok=True)
     lock = output/"RUNNING.lock"
@@ -206,7 +232,9 @@ def train(dataset, reference, output, config: TrainConfig, *, device="cpu", feat
     try:
         return _train_locked(dataset, reference, output, config, device=device, features=features,
                              validation_features=validation_features, resume=resume,
-                             stop_after_updates=stop_after_updates)
+                             stop_after_updates=stop_after_updates, parent_checkpoint=parent_checkpoint,
+                             parent_sha256=parent_sha256, objective_dataset=objective_dataset,
+                             objective_sha256=objective_sha256)
     except BaseException as e:
         if not (output/"first-error.json").exists():
             write_json(output/"first-error.json", {"type": type(e).__name__, "message": str(e), "time": time.time()})
@@ -215,7 +243,8 @@ def train(dataset, reference, output, config: TrainConfig, *, device="cpu", feat
         lock.unlink()
 
 
-def _train_locked(dataset, reference, output, config, *, device, features, validation_features, resume, stop_after_updates):
+def _train_locked(dataset, reference, output, config, *, device, features, validation_features, resume, stop_after_updates,
+                  parent_checkpoint=None, parent_sha256=None, objective_dataset=None, objective_sha256=None):
     began = time.perf_counter()
     if config.deterministic:
         os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
@@ -232,10 +261,18 @@ def _train_locked(dataset, reference, output, config, *, device, features, valid
     from .batching import initial_idle_limits
     idle_limits = initial_idle_limits(data, config.initial_idle_jitter) if config.initial_idle_jitter else None
     from .objective import count_expert_actions,SequenceObjective
-    objective=SequenceObjective(count_expert_actions(data),mode=config.objective,max_class_ratio=config.max_class_ratio,
+    weighting_data=SequenceDataset(objective_dataset) if objective_dataset is not None else data
+    if objective_dataset is not None and weighting_data.manifest["identity_sha256"]!=objective_sha256:
+        raise ValueError("Objective reference dataset identity mismatch")
+    objective=SequenceObjective(count_expert_actions(weighting_data),mode=config.objective,max_class_ratio=config.max_class_ratio,
                                 transition_weight=config.transition_weight,device=device)
-    model, identity = initialized_policy(reference, config.initialization, related=config.related,
-                                         seed=config.seed, freeze_visual=config.freeze_visual)
+    if objective_dataset is not None:
+        objective.description["reference_train_dataset"]=objective_sha256
+    if parent_checkpoint is not None:
+        model, identity = initialize_parent(parent_checkpoint, parent_sha256, config)
+    else:
+        model, identity = initialized_policy(reference, config.initialization, related=config.related,
+                                             seed=config.seed, freeze_visual=config.freeze_visual)
     model = model.to(device).train()
     model.checkpoint_visual = config.checkpoint_visual
     cache = FeatureCache(features, data, model) if features else None

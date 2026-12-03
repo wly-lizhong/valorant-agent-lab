@@ -1,0 +1,382 @@
+{
+  "status": "completed",
+  "updates": 1152,
+  "training_seconds": 469.57543652690947,
+  "selection": {
+    "updates": 1152,
+    "rule": "Predeclared: prefer final16 if strict train T03 succeeds; otherwise epoch8 if succeeds; else skip dev",
+    "independent_dev_not_used_for_selection": true
+  },
+  "data_identity": "e79855bf3019be5773074637f9e5f778285cb2af61ba4ef90868c82d118a8939",
+  "checkpoints": {
+    "576": {
+      "kind": "verified_plan_checkpoint",
+      "checkpoint_name": "checkpoint-000576.pt",
+      "checkpoint_sha256": "b6fdb784d6519ca78ffc05fe8a631fd88d3fca140b6dfcf0b94a75d10169bf70",
+      "frozen_sha256": "b4252404aefbf1b6d4ee300d1c43d078d5c2d8de888ce96da8ce4f086edfe428",
+      "training_identity": "e6dbdb13dfb4918d01665f030968ef935fc55a243025889366ff1b51ead67c1d",
+      "data_identity": "e79855bf3019be5773074637f9e5f778285cb2af61ba4ef90868c82d118a8939",
+      "updates": 576,
+      "expert_windows": 8096,
+      "observation_projection": "source_projection_v1",
+      "optimizer_resumed": false,
+      "recurrent_state_resumed": false
+    },
+    "1152": {
+      "kind": "verified_plan_checkpoint",
+      "checkpoint_name": "checkpoint-001152.pt",
+      "checkpoint_sha256": "e3bb64170777e5b1c2d07a48adb61b836c60dd51f69127eaed3a652be6554c56",
+      "frozen_sha256": "b4252404aefbf1b6d4ee300d1c43d078d5c2d8de888ce96da8ce4f086edfe428",
+      "training_identity": "e6dbdb13dfb4918d01665f030968ef935fc55a243025889366ff1b51ead67c1d",
+      "data_identity": "e79855bf3019be5773074637f9e5f778285cb2af61ba4ef90868c82d118a8939",
+      "updates": 1152,
+      "expert_windows": 16192,
+      "observation_projection": "source_projection_v1",
+      "optimizer_resumed": false,
+      "recurrent_state_resumed": false
+    }
+  },
+  "comparison": {
+    "models": {
+      "baseline": {
+        "episodes": 12,
+        "strict_successes": 0,
+        "success_rate": 0.0,
+        "complete": true,
+        "invalid_episodes": 0,
+        "shots": 29,
+        "hits": 0,
+        "kills": 0,
+        "no_target_shots": 4,
+        "no_visible_head_target_shots": 4,
+        "zero_action_ticks": 36,
+        "blocked_windows": 0,
+        "never_shot_episodes": 2,
+        "moved_after_last_kill": 0,
+        "per_scene": {
+          "lotus_route": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_shooting": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_close_engagement": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_capture_left": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_capture_right": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_reload": {
+            "episodes": 2,
+            "successes": 0
+          }
+        }
+      },
+      "candidate": {
+        "episodes": 12,
+        "strict_successes": 1,
+        "success_rate": 0.08333333333333333,
+        "complete": true,
+        "invalid_episodes": 0,
+        "shots": 1,
+        "hits": 0,
+        "kills": 0,
+        "no_target_shots": 0,
+        "no_visible_head_target_shots": 0,
+        "zero_action_ticks": 36,
+        "blocked_windows": 0,
+        "never_shot_episodes": 11,
+        "moved_after_last_kill": 0,
+        "per_scene": {
+          "lotus_route": {
+            "episodes": 2,
+            "successes": 1
+          },
+          "lotus_shooting": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_close_engagement": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_capture_left": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_capture_right": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_reload": {
+            "episodes": 2,
+            "successes": 0
+          }
+        }
+      }
+    },
+    "paired_cases": 12,
+    "pairs": [
+      {
+        "case_key": "lotus_capture_left-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_capture_left-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_capture_right-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_capture_right-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_close_engagement-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_close_engagement-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_reload-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_reload-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_route-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": true,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_route-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_shooting-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_shooting-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      }
+    ],
+    "regressions": 0,
+    "complete": true,
+    "automatic_promotion": false
+  },
+  "new_dev_episodes": 12,
+  "reused_baseline_episodes": 12,
+  "baseline_source_sha256": "00f413192620ef3be0ad2898b8ae9d1f367c0f9a833f0cafed4bcb861e2fd13b",
+  "verification": {
+    "status": "verified",
+    "observed_at": "2026-12-03T05:37:38.181462+00:00",
+    "immutable_inputs": 311,
+    "updates": 1152,
+    "expert_presentations": 16192,
+    "new_train_episodes": 2,
+    "new_dev_episodes": 12,
+    "cached_baseline_episodes": 12,
+    "equivalence": {
+      "exact_weights": true,
+      "exact_optimizer": true,
+      "baseline_sha256": "50a120276bb0e9f84ac4b29f03a421c053fafdf23224e885e7d90a9ef28476fa",
+      "new_checkpoint_sha256": "2a33ae5452b65619d2b8acda080a4ec9e0290eba05005d7f11cf2e86369a5f23",
+      "same_artifact_sha_expected": false
+    },
+    "validation": [
+      {
+        "updates": 288,
+        "complete": true,
+        "expert_windows": 472,
+        "loss_sum": 1665.2213652916253,
+        "angle_absolute_error_sum": [
+          265.0294698847771,
+          47.509457263824665
+        ],
+        "angle_count": [
+          472,
+          472
+        ],
+        "class_correct": [
+          236,
+          324
+        ],
+        "fire_tp": 17,
+        "fire_fp": 127,
+        "fire_fn": 40,
+        "fire_tn": 1588,
+        "key_correct": 11902,
+        "key_count": 12404,
+        "closed_loop": false,
+        "loss": 3.528011367143274,
+        "angle_mae_degrees": [
+          0.5615031141626633,
+          0.1006556297962387
+        ]
+      },
+      {
+        "updates": 576,
+        "complete": true,
+        "expert_windows": 472,
+        "loss_sum": 1619.5748559618369,
+        "angle_absolute_error_sum": [
+          252.75312801963713,
+          48.14792103003943
+        ],
+        "angle_count": [
+          472,
+          472
+        ],
+        "class_correct": [
+          241,
+          323
+        ],
+        "fire_tp": 13,
+        "fire_fp": 66,
+        "fire_fn": 44,
+        "fire_tn": 1649,
+        "key_correct": 12036,
+        "key_count": 12404,
+        "closed_loop": false,
+        "loss": 3.4313026609360953,
+        "angle_mae_degrees": [
+          0.5354939152958413,
+          0.10200830726703268
+        ]
+      },
+      {
+        "updates": 864,
+        "complete": true,
+        "expert_windows": 472,
+        "loss_sum": 1678.6447569625452,
+        "angle_absolute_error_sum": [
+          253.1911661317818,
+          49.04261696388811
+        ],
+        "angle_count": [
+          472,
+          472
+        ],
+        "class_correct": [
+          256,
+          321
+        ],
+        "fire_tp": 13,
+        "fire_fp": 88,
+        "fire_fn": 44,
+        "fire_tn": 1627,
+        "key_correct": 12047,
+        "key_count": 12404,
+        "closed_loop": false,
+        "loss": 3.556450756276579,
+        "angle_mae_degrees": [
+          0.5364219621436055,
+          0.10390384949976295
+        ]
+      },
+      {
+        "updates": 1152,
+        "complete": true,
+        "expert_windows": 472,
+        "loss_sum": 1690.6276851831935,
+        "angle_absolute_error_sum": [
+          245.3232294966415,
+          45.46803954411831
+        ],
+        "angle_count": [
+          472,
+          472
+        ],
+        "class_correct": [
+          253,
+          323
+        ],
+        "fire_tp": 9,
+        "fire_fp": 55,
+        "fire_fn": 48,
+        "fire_tn": 1660,
+        "key_correct": 12093,
+        "key_count": 12404,
+        "closed_loop": false,
+        "loss": 3.581838316066088,
+        "angle_mae_degrees": [
+          0.5197526048657659,
+          0.09633059225448795
+        ]
+      }
+    ]
+  },
+  "train_gates": {
+    "576": {
+      "strict_success": false,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "movement_ticks": 22,
+      "post_last_kill_move_seconds": null,
+      "simulation_seconds": 30.0
+    },
+    "1152": {
+      "strict_success": true,
+      "shots": 5,
+      "hits": 3,
+      "kills": 1,
+      "movement_ticks": 105,
+      "post_last_kill_move_seconds": 1.3166666666666669,
+      "simulation_seconds": 6.433333333333334
+    }
+  },
+  "used_seconds": 837.7157629523426,
+  "wait_seconds": 758.0618481636047,
+  "promoted": false
+}

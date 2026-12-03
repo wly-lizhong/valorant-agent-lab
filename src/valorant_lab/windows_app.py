@@ -11,7 +11,7 @@ from .native_capture import record_native
 from .corrections import load_case
 from .exchange import pull, push, DEFAULT_REPO
 from .capture_presets import PRESETS, completed_presets, preset_request
-from .recording_batch import completed_tasks, save_receipt, selection_index, task_request
+from .recording_batch import completed_tasks, save_receipt, selection_index, task_request, case_path
 
 COURSES = [
     ("连续任务 · 短试录（90秒上限）", "lotus_continuous", "前往 A 入口青色立柱。自然移动，看到敌人就停稳瞄准，倒下后立即停火并继续；不额外补枪。无需故意等满30秒，不看后台方向和距离。本轮先录短样本验收。"),
@@ -108,7 +108,7 @@ def main(*, batch=None):
         if batch:
             for task in batch.tasks:
                 items.append((task.title, ROOT / "configs" / (task.scenario + ".json"),
-                              None, task.instruction, task))
+                              case_path(task,ROOT), task.instruction, task))
             done = completed_tasks(batch, ROOT)
             partition = "训练示范" if batch.split == "train" else "独立验证（不用于学习）"
             batch_progress.set(f"{partition}：本地已保存 {len(done)}/{len(batch.tasks)} 条。"
@@ -245,7 +245,8 @@ def main(*, batch=None):
         table_headers = None
         selected_case = items[picker.current()][2] if picker.current() >= 0 else None
         selected_scenario = items[picker.current()][1] if picker.current() >= 0 else None
-        guide = ("recording-batch-20261201.md" if batch else
+        guide = ("b003-coverage-recording.md" if batch and batch.id.startswith("b003-coverage-") else
+                 "recording-batch-20261201.md" if batch else
                  "sequence-recording.md" if selected_scenario and selected_scenario.stem == "lotus_continuous"
                  else "takeover-operator-guide.md" if selected_case else "local-capture-20261130.md")
         for line in (ROOT / "docs" / guide).read_text(encoding="utf-8").splitlines():

@@ -1,4 +1,4 @@
-"""One bounded dev comparison: zero-head source baseline vs one fixed candidate."""
+"""Bounded dev comparison: explicit parent (or zero-head source) vs one candidate."""
 import argparse
 import json
 import os
@@ -14,10 +14,14 @@ def main():
     parser.add_argument('--reference',type=Path,required=True)
     parser.add_argument('--candidate',type=Path,required=True)
     parser.add_argument('--candidate-sha256',required=True)
+    parser.add_argument('--baseline-checkpoint',type=Path)
+    parser.add_argument('--baseline-checkpoint-sha256')
     parser.add_argument('--gate',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--plan',type=Path)
     parser.add_argument('--device',default='cuda')
+    parser.add_argument('--allow-offline-only',action='store_true',
+                        help='Explicitly allow lockstep comparison after a timing-only gate failure; integrity and identities remain required')
     parser.add_argument('--_worker',action='store_true',help=argparse.SUPPRESS)
     args=parser.parse_args()
     from valorant_lab.sequence.plan_evaluation import compare,default_plan,validate_plan
@@ -28,7 +32,9 @@ def main():
             os.environ.update(env);os.environ['VALORANT_LAB_GPU_REQUIRED']='1'
             result=compare(root=args.root,reference=args.reference,candidate=args.candidate,
                            candidate_sha256=args.candidate_sha256,gate=args.gate,output=args.output,
-                           plan=plan,device=args.device)
+                           plan=plan,device=args.device,allow_offline_only=args.allow_offline_only,
+                           baseline_checkpoint=args.baseline_checkpoint,
+                           baseline_checkpoint_sha256=args.baseline_checkpoint_sha256)
         print(json.dumps({'status':result['status'],'episodes':len(result['episodes']),'output':str(args.output)}))
         return
     if args.output.exists():raise FileExistsError('Use a new comparison output; preserve previous results')

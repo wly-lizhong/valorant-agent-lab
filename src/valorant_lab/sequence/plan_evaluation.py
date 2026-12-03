@@ -15,11 +15,13 @@ from ..scenario import digest, load_scenario
 from ..plan_metrics import execution_audit, percentiles
 from .source_plan import SCHEMA, LABEL_VERSION
 from .source_runtime import boundary
+from .plan_observation import LEGACY_PROJECTION,checkpoint_projection,validate_projection
 
 PLAN_SCHEMA = 'source-plan-comparison-v2'
 SCENES = ('lotus_route', 'lotus_shooting', 'lotus_close_engagement',
           'lotus_capture_left', 'lotus_capture_right', 'lotus_reload')
 EXECUTION_MODULES = ('src/valorant_lab/sequence/plan_model.py',
+    'src/valorant_lab/sequence/plan_observation.py',
     'src/valorant_lab/sequence/source_plan.py', 'src/valorant_lab/sequence/source_runtime.py',
     'src/valorant_lab/sequence/full_source.py', 'src/valorant_lab/plan_rpc.py',
     'src/valorant_lab/protocol.py')
@@ -39,12 +41,26 @@ def engineering_identity(root, *, runtime=None):
                 policy_execution_source={name:sha256(root/name) for name in EXECUTION_MODULES})
 
 
-def require_engineering_gate(gate, source_artifacts, identity):
-    if (gate.get('schema')!='source-plan-engineering-v2' or gate.get('status')!='passed_engineering'
+def require_engineering_gate(gate, source_artifacts, identity, *, allow_offline_only=False,
+                             observation_projection=LEGACY_PROJECTION):
+    """A timing waiver never waives execution integrity or frozen identities."""
+    if (gate.get('schema')!='source-plan-engineering-v2'
             or gate.get('source_model')!=source_artifacts):
-        raise ValueError('Passed source-plan engineering gate with matching source identity required')
+        raise ValueError('Source-plan engineering gate with matching source identity required')
     if gate.get('verification_identity')!=identity:
         raise ValueError('Engineering gate lacks matching actual runtime/decoder identity; revalidation required')
+    if (validate_projection(gate.get('observation_projection',LEGACY_PROJECTION))
+            !=validate_projection(observation_projection)):
+        raise ValueError('Engineering gate observation projection mismatch; revalidation required')
+    passed=gate.get('status')=='passed_engineering'
+    if not passed and not (allow_offline_only
+            and gate.get('status')=='engineering_gate_failed'
+            and gate.get('execution_integrity_passed') is True
+            and gate.get('normal_availability_passed') is False):
+        raise ValueError('Passed source-plan engineering gate required, or explicit offline-only admission for a timing-only failure')
+    return dict(scope='lockstep_with_realtime_gate' if passed else 'offline_lockstep_only',
+                realtime_gate_passed=passed,gate_status=gate['status'],
+                offline_only_requested=bool(allow_offline_only))
 
 
 def comparison_execution_validity(audit, *, final_tick, terminal):
@@ -106,9 +122,12 @@ def validate_candidate_provenance(payload, frozen):
             or frozen.get('identity_sha256')!=digest(body) or payload.get('frozen_identity')!=frozen['identity_sha256']
             or payload.get('source_artifacts')!=frozen.get('source_artifacts')
             or not frozen.get('source_artifacts')
-            or type(payload.get('updates')) is not int or not 1<=payload['updates']<=128):
+            or type(payload.get('updates')) is not int or payload['updates']<1):
         raise ValueError('Candidate lacks verified bounded adaptation provenance')
     config=PlanTrainConfig(**frozen['config']);config.validate()
+    if (checkpoint_projection(payload)!=config.observation_projection
+            or frozen.get('observation_projection',LEGACY_PROJECTION)!=config.observation_projection):
+        raise ValueError('Frozen observation projection mismatch')
     if payload.get('config')!=frozen['config'] or payload['updates']>config.max_updates:
         raise ValueError('Checkpoint update/config identity mismatch')
     data=frozen['data'];data_body={k:v for k,v in data.items() if k!='sha256'}
@@ -333,13 +352,16 @@ def aggregate(episodes, planned_cases):
                 automatic_promotion=False)
 
 
-def compare(*, root, reference, candidate, candidate_sha256, gate, output, plan=None, device='cuda'):
+def compare(*, root, reference, candidate, candidate_sha256, gate, output, plan=None, device='cuda',
+            allow_offline_only=False, baseline_checkpoint=None, baseline_checkpoint_sha256=None):
     """Exactly one baseline and one explicitly identified candidate, no updates."""
     import torch
     from ..correction_finetune import _engine_runtime_identity
     from ..plan_rpc import PlanEnv
     from .plan_model import load_plan, PlanBatch
+    from .plan_initialization import checkpoint_request, load_verified_plan
 
+    baseline_path=checkpoint_request(baseline_checkpoint,baseline_checkpoint_sha256)
     plan=validate_plan(default_plan() if plan is None else plan)
     root=Path(root).resolve(); candidate=Path(candidate).resolve(); output=Path(output).resolve()
     if output.exists():raise FileExistsError('Preserve previous comparison')
@@ -360,8 +382,16 @@ def compare(*, root, reference, candidate, candidate_sha256, gate, output, plan=
         gate_value=json.loads(Path(gate).read_text())
         runtime=_engine_runtime_identity(root)
         verification_identity=engineering_identity(root,runtime=runtime)
-        require_engineering_gate(gate_value,receipt['artifacts'],verification_identity)
-        baseline,base_receipt=load_plan(reference,device=device)
+        report['engineering_admission']=require_engineering_gate(
+            gate_value,receipt['artifacts'],verification_identity,allow_offline_only=allow_offline_only,
+            observation_projection=candidate_model.observation_projection)
+        if baseline_path is None:
+            baseline,base_receipt=load_plan(reference,device=device)
+            baseline_identity=dict(kind='full_source_zero_auxiliary')
+        else:
+            baseline,base_receipt,baseline_identity=load_verified_plan(reference,baseline_path,
+                baseline_checkpoint_sha256,device=device,
+                observation_projection=candidate_model.observation_projection)
         if base_receipt['artifacts']!=receipt['artifacts']:raise ValueError('Comparison initialization differs')
         torch.set_num_threads(4);torch.backends.cudnn.benchmark=False;torch.backends.cudnn.deterministic=True
         torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
@@ -377,7 +407,11 @@ def compare(*, root, reference, candidate, candidate_sha256, gate, output, plan=
                       candidate_frozen_sha256=sha256(frozen_path),candidate_training_identity=frozen['identity_sha256'],
                       runtime_identity=runtime,verification_identity=verification_identity,gate_sha256=sha256(Path(gate)),
                       cases=[{k:str(v) if isinstance(v,Path) else v for k,v in c.items()} for c in cases],
-                      baseline='full source with zero auxiliary heads',precision='FP32',parallelism=1,
+                      baseline=('full source with zero auxiliary heads' if baseline_path is None
+                                else 'explicit verified parent checkpoint'),
+                      baseline_identity=baseline_identity,precision='FP32',parallelism=1,
+                      observation_projections=dict(baseline=baseline.observation_projection,
+                                                   candidate=candidate_model.observation_projection),
                       data_boundary='dev only; neither side updates weights or labels')
         report['evaluation_source']={name:sha256(root/name) for name in (
             'src/valorant_lab/sequence/plan_evaluation.py','src/valorant_lab/sequence/plan_model.py',
@@ -389,6 +423,9 @@ def compare(*, root, reference, candidate, candidate_sha256, gate, output, plan=
             if engineering_identity(root,runtime=runtime)!=verification_identity:
                 raise ValueError('Policy execution code changed between model conditions')
             if sha256(candidate)!=candidate_sha256:raise ValueError('Candidate file changed')
+            if baseline_path is not None and (sha256(baseline_path)!=baseline_checkpoint_sha256
+                    or sha256(baseline_path.parent/'frozen.json')!=baseline_identity['frozen_sha256']):
+                raise ValueError('Baseline changed during comparison')
             for case in cases:
                 if time.monotonic()>=deadline:raise TimeoutError('Comparison wall budget exhausted')
                 if sha256(case['path'])!=case['scenario_sha256']:raise ValueError('Frozen scenario changed')
@@ -404,6 +441,9 @@ def compare(*, root, reference, candidate, candidate_sha256, gate, output, plan=
                 if result['stop_reason']=='wall_budget':raise TimeoutError('Partial episode retained at wall budget')
         if engineering_identity(root)!=verification_identity:
             raise ValueError('Runtime/decoder identity changed during comparison')
+        if baseline_path is not None and (sha256(baseline_path)!=baseline_checkpoint_sha256
+                or sha256(baseline_path.parent/'frozen.json')!=baseline_identity['frozen_sha256']):
+            raise ValueError('Baseline changed during comparison')
         report['status']='completed'
     except BaseException as error:
         report.update(status='failed',first_error=repr(error),traceback=traceback.format_exc())

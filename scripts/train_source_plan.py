@@ -22,6 +22,8 @@ def main():
     train.add_argument('--output', type=Path, required=True)
     train.add_argument('--config', type=Path, required=True)
     train.add_argument('--device', default='cuda')
+    train.add_argument('--initial-checkpoint', type=Path)
+    train.add_argument('--initial-checkpoint-sha256')
     train.add_argument('--_worker', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
     from valorant_lab.dataset import write_json
@@ -38,7 +40,9 @@ def main():
     config.validate()
     if args._worker:
         from valorant_lab.sequence.plan_training import train as run
-        result = run(args.dataset, args.reference, args.output, config, device=args.device)
+        result = run(args.dataset, args.reference, args.output, config, device=args.device,
+                     initial_checkpoint=args.initial_checkpoint,
+                     initial_checkpoint_sha256=args.initial_checkpoint_sha256)
         print(json.dumps(result, ensure_ascii=False))
         return
     if args.output.exists():

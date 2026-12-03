@@ -45,6 +45,37 @@ def test_masked_prefix_is_not_an_expert_target():
     assert not has_supervision(target)
 
 
+def test_key_edges_weight_exact_press_release_ticks_without_relabeling():
+    from valorant_lab.sequence.plan_training import key_edge_weights
+    from valorant_lab.sequence.source_plan import derive_plan
+    rows=[row(i) for i in range(1,5)]
+    rows[0]['ticks'][-1]['keys'][0]=True
+    for tick in rows[1]['ticks']:tick['keys'][0]=True
+    rows[2]['ticks'][0]['keys'][0]=True
+    labels=[derive_plan(r) for r in rows];before=copy.deepcopy(labels)
+    weights=np.asarray(key_edge_weights(labels,8.))
+    assert weights[0,-1,0]==8. and weights[2,1,0]==8.
+    assert np.count_nonzero(weights!=1)==2
+    assert labels==before
+    assert np.all(np.asarray(key_edge_weights(labels,1.))==1)
+
+
+def test_key_edges_reset_unknown_context_gap_and_ignore_padding():
+    from valorant_lab.sequence.plan_training import key_edge_weights
+    from valorant_lab.sequence.source_plan import derive_plan
+    a=derive_plan(row(1));b=derive_plan(row(2));c=derive_plan(row(4))
+    for k in range(4):b['keys'][k][0]=True;c['keys'][k][0]=True
+    a['key_mask'][-1][0]=False
+    labels=[a,b,None,c]
+    assert np.all(np.asarray(key_edge_weights(labels,8.))==1)
+    b['target_window']=7
+    assert np.all(np.asarray(key_edge_weights([a,b],8.))==1)
+    c['keys'][3][0]=False  # Three-tick padding is not a release.
+    assert np.all(np.asarray(key_edge_weights([c],8.))==1)
+    for value in (0,8.01,float('nan')):
+        with pytest.raises(ValueError):PlanTrainConfig(key_edge_weight=value).validate()
+
+
 def test_formal_dataset_keeps_actual_image_and_future_action_separate(tmp_path):
     from test_plan_capture import formal_clip
     from valorant_lab.dataset import write_json

@@ -96,7 +96,7 @@ def test_incompatible_bootstrap_keeps_neutral_execution_collects_suffix_and_fail
                         requested_pitch=-.14/n if i==0 else 0.) for j in range(n)]))
     clip=tmp_path/'clip';clip.mkdir();(clip/'capture.json').write_text('{}')
     meta=dict(clip_id='fixture',scenario=dict(width=4,height=4),engine_seed=26005)
-    monkeypatch.setattr(replay,'load_clip',lambda *a,**k:(meta,rows))
+    monkeypatch.setattr(replay,'load_replay_clip',lambda *a,**k:(meta,rows))
     calls=[]
     class Env:
         def __init__(self,*a,**k):self.tick=0;self.yaw=0.;self.pending=None

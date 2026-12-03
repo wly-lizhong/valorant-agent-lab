@@ -1,0 +1,164 @@
+{
+  "batch": "handoff-b014",
+  "status": "completed_not_promoted",
+  "updates": 1152,
+  "expert_presentations": 16192,
+  "checkpoint": {
+    "sha256": "cc1b3c857bb2763e313b211c0d5ef31d02e660a45a208e7a7c500332a337e1fd",
+    "bytes": 64945845
+  },
+  "frozen_identity": "785f6bca0ec6b5ab8cf518bd891ded19ec489571eda7eff9f571c44b67e76a68",
+  "data_identity": "e79855bf3019be5773074637f9e5f778285cb2af61ba4ef90868c82d118a8939",
+  "train_gate": {
+    "strict_success": false,
+    "shots": 0,
+    "hits": 0,
+    "kills": 0,
+    "movement_ticks": 5,
+    "blocked_windows": 0
+  },
+  "dev_episodes": 0,
+  "training_seconds": 404.5568996015936,
+  "batch_seconds_at_training_end": 479.2037568297237,
+  "handoff_mask": {
+    "schema": "handoff-initial-idle-context-v1",
+    "enabled": true,
+    "original_labels_preserved": true,
+    "all_observations_warm_memory": true,
+    "validation_unchanged": true,
+    "clips": [
+      {
+        "clip_id": "plan-3e2c9471f161434f",
+        "excluded_idle_windows": 0,
+        "excluded_observations": [],
+        "effective_expert_windows": 84,
+        "supervision_mask_sha256": "0b786b5a65887c771cadba6444c8ee496b545bc2ad2c746dfdd0a3d9dddf6751"
+      },
+      {
+        "clip_id": "plan-3e615217b6034335",
+        "excluded_idle_windows": 0,
+        "excluded_observations": [],
+        "effective_expert_windows": 93,
+        "supervision_mask_sha256": "d3d31eba44d89e02230d52a5210e85a2dcddf28a601c396d819b307b1f9eb054"
+      },
+      {
+        "clip_id": "plan-47bcaecbb4664b0e",
+        "excluded_idle_windows": 0,
+        "excluded_observations": [],
+        "effective_expert_windows": 92,
+        "supervision_mask_sha256": "dd958ab5353b84011874f95b61a2cb3ff2943bacbd9a29d520a8fb5e8c033cc5"
+      },
+      {
+        "clip_id": "plan-580e53e8edef42cd",
+        "excluded_idle_windows": 0,
+        "excluded_observations": [],
+        "effective_expert_windows": 85,
+        "supervision_mask_sha256": "1e11456f152f8282ef6e1ca283e1efa4f27ed0892ce3aa961c7922a9d567634d"
+      },
+      {
+        "clip_id": "plan-916f31413ab84f2a",
+        "excluded_idle_windows": 0,
+        "excluded_observations": [],
+        "effective_expert_windows": 151,
+        "supervision_mask_sha256": "bc7fe467815d4de2231b8b8f170054bf3d1d69934c79dd913a5c905db41d506c"
+      },
+      {
+        "clip_id": "plan-df0b05d1ac75490b",
+        "excluded_idle_windows": 0,
+        "excluded_observations": [],
+        "effective_expert_windows": 80,
+        "supervision_mask_sha256": "c1335a71927dff83d5ca67a215b24b85a0a5b37b24c6eea34b5ed0fe6840ec80"
+      },
+      {
+        "clip_id": "plan-f955f7c6c0014af5",
+        "excluded_idle_windows": 0,
+        "excluded_observations": [],
+        "effective_expert_windows": 121,
+        "supervision_mask_sha256": "27de552ed174ecd6492ad69e4007dce0939cf45f0fb55a79ebb9af65d2befe35"
+      },
+      {
+        "clip_id": "plan-f9c156c0566a4d1b",
+        "excluded_idle_windows": 0,
+        "excluded_observations": [],
+        "effective_expert_windows": 113,
+        "supervision_mask_sha256": "80e22a73a4f21e2011872c2288cf08fe38b1546ad384b3753b207c900daca143"
+      },
+      {
+        "clip_id": "plan-15d21eb4ae6a4c9f",
+        "excluded_idle_windows": 28,
+        "excluded_observations": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67
+        ],
+        "effective_expert_windows": 94,
+        "supervision_mask_sha256": "b4b0a23e9c5a46331283413b38ceda931515df0df065ae6c40ffc0bc33884b5e"
+      },
+      {
+        "clip_id": "plan-e0f41ee7ce484ca9",
+        "excluded_idle_windows": 31,
+        "excluded_observations": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62
+        ],
+        "effective_expert_windows": 99,
+        "supervision_mask_sha256": "d012df449a23e7871f53668161c593e3d92ceced353a91030b2963c7909f9c43"
+      }
+    ]
+  },
+  "wait_seconds": 370.02592182159424
+}

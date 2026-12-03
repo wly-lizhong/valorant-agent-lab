@@ -1,0 +1,26 @@
+{
+  "schema": "fixed-W-timing-result-v1",
+  "status": "completed",
+  "parent_sha256": "1d2ae8dd96520c28fc96c16532b2569e7c07233557b6d145bd94fd2c1869988f",
+  "checkpoint_sha256": "e43cfdf5d7673ce912b9cb47f7ff5ae46101a7ae187fcc79fbbacb3d09f96820",
+  "W": {
+    "tp": 105,
+    "fp": 0,
+    "fn": 0
+  },
+  "iterations": 26,
+  "closure_evaluations": 27,
+  "fit_seconds": 0.47772298380732536,
+  "fusion_max_logit_error": 4.57763671875e-05,
+  "partition": "train_diagnostic_not_acceptance",
+  "automatic_promotion": false,
+  "rollout": {
+    "strict_success": false,
+    "shots": 0,
+    "hits": 0,
+    "kills": 0,
+    "movement_ticks": 1648,
+    "blocked_windows": 258,
+    "engine_seed": 27003
+  }
+}

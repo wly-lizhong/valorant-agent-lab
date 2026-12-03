@@ -1,0 +1,239 @@
+{
+  "schema": "parent-adaptation-review-v1",
+  "identity_verified": {
+    "verified": true,
+    "immutable_inputs_count": 285,
+    "episodes": 24,
+    "candidate_sha256": "50a120276bb0e9f84ac4b29f03a421c053fafdf23224e885e7d90a9ef28476fa",
+    "parent_sha256": "1d2ae8dd96520c28fc96c16532b2569e7c07233557b6d145bd94fd2c1869988f",
+    "runtime_same": 1
+  },
+  "updates": 288,
+  "training_seconds": 123.82193555310369,
+  "data_identity": "e79855bf3019be5773074637f9e5f778285cb2af61ba4ef90868c82d118a8939",
+  "candidate": {
+    "path": "checkpoint-000288.pt",
+    "sha256": "50a120276bb0e9f84ac4b29f03a421c053fafdf23224e885e7d90a9ef28476fa",
+    "updates": 288
+  },
+  "parent": {
+    "kind": "verified_plan_checkpoint",
+    "checkpoint_name": "checkpoint-000448.pt",
+    "checkpoint_sha256": "1d2ae8dd96520c28fc96c16532b2569e7c07233557b6d145bd94fd2c1869988f",
+    "frozen_sha256": "ce810608ff519c99b48d119be8a3ccb55ef329353185b482b7fc8fd88f3c6d9f",
+    "training_identity": "4168a3321acd5e0d90bff9e2388792eed2d82b3863beb6c2f2c8e2f315a297fe",
+    "data_identity": "08fe5a6939a6755993a13780e11af4b618b51d72e18c824425611bff1be98945",
+    "updates": 448,
+    "expert_windows": 7040,
+    "observation_projection": "source_projection_v1",
+    "optimizer_resumed": false,
+    "recurrent_state_resumed": false
+  },
+  "train_gate": {
+    "parent": {
+      "strict_success": false,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "movement_ticks": 22,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "simulation_seconds": 30.0,
+      "no_visible_head_target_shots": 0
+    },
+    "candidate": {
+      "strict_success": true,
+      "shots": 12,
+      "hits": 3,
+      "kills": 1,
+      "movement_ticks": 105,
+      "post_last_kill_distance": 6.569559980055374,
+      "post_last_kill_move_seconds": 4.800000000000001,
+      "simulation_seconds": 10.3,
+      "no_visible_head_target_shots": 7
+    }
+  },
+  "comparison": {
+    "models": {
+      "baseline": {
+        "episodes": 12,
+        "strict_successes": 0,
+        "success_rate": 0.0,
+        "complete": true,
+        "invalid_episodes": 0,
+        "shots": 59,
+        "hits": 1,
+        "kills": 1,
+        "no_target_shots": 4,
+        "no_visible_head_target_shots": 26,
+        "zero_action_ticks": 36,
+        "blocked_windows": 0,
+        "never_shot_episodes": 4,
+        "moved_after_last_kill": 0,
+        "per_scene": {
+          "lotus_route": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_shooting": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_close_engagement": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_capture_left": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_capture_right": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_reload": {
+            "episodes": 2,
+            "successes": 0
+          }
+        }
+      },
+      "candidate": {
+        "episodes": 12,
+        "strict_successes": 0,
+        "success_rate": 0.0,
+        "complete": true,
+        "invalid_episodes": 0,
+        "shots": 29,
+        "hits": 0,
+        "kills": 0,
+        "no_target_shots": 4,
+        "no_visible_head_target_shots": 4,
+        "zero_action_ticks": 36,
+        "blocked_windows": 0,
+        "never_shot_episodes": 2,
+        "moved_after_last_kill": 0,
+        "per_scene": {
+          "lotus_route": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_shooting": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_close_engagement": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_capture_left": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_capture_right": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_reload": {
+            "episodes": 2,
+            "successes": 0
+          }
+        }
+      }
+    },
+    "paired_cases": 12,
+    "pairs": [
+      {
+        "case_key": "lotus_capture_left-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_capture_left-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_capture_right-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_capture_right-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_close_engagement-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_close_engagement-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_reload-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_reload-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_route-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_route-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_shooting-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_shooting-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      }
+    ],
+    "regressions": 0,
+    "complete": true,
+    "automatic_promotion": false
+  },
+  "comparison_seconds": 589.4753990918398,
+  "used_seconds": 917.8227828405797,
+  "wait_seconds": 554.0473480224609,
+  "promoted": false,
+  "limitation": "Train T03 recovered, fixed dev still 0/12; original parent had one dev kill lost by candidate."
+}

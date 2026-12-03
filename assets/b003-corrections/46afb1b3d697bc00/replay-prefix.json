@@ -1,0 +1,2333 @@
+{
+  "schema": "valorant-action-prefix-v1",
+  "clock": "lockstep",
+  "physics_hz": 60,
+  "action_repeat": 3,
+  "initial_state": {
+    "scenario": "b003-aim_offset-train-00",
+    "family": "lotus-a-root-entry-v1",
+    "map": "lotus",
+    "mode": "move_combat",
+    "visual_revision": "fixed-step-visuals-v4",
+    "seed": 2601,
+    "step": 0,
+    "frame_id": 0,
+    "simulation_time": 0,
+    "is_success": false,
+    "termination_reason": "",
+    "distance_to_goal": 6.6050863,
+    "position": [
+      -15.7925,
+      0,
+      20.13
+    ],
+    "yaw": 47.082264,
+    "pitch": 4,
+    "view_yaw": 47.082264,
+    "view_pitch": 4,
+    "speed": 0,
+    "accurate": true,
+    "ammo": 25,
+    "hp": 100,
+    "shield": 50,
+    "reserve": 50,
+    "reload_left": 0,
+    "equip_left": 0,
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "grounded": true,
+    "crouching": false,
+    "reloading": false,
+    "shots": 0,
+    "hits": 0,
+    "kills": 0,
+    "moving_shots": 0,
+    "waypoint": 0,
+    "enemies_spawned": 1,
+    "enemy_states": [
+      {
+        "index": 0,
+        "exists": true,
+        "hp": 150,
+        "dead": false,
+        "position": [
+          -14,
+          0,
+          18
+        ],
+        "yaw": -140.18199,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "variant": 2
+      }
+    ],
+    "reward_terms": {},
+    "action_applied": [
+      0,
+      0,
+      0,
+      4,
+      4,
+      0,
+      0,
+      0
+    ],
+    "clock": "lockstep",
+    "wall_seconds": 0.16919035650789738,
+    "realtime_factor": 0,
+    "dropped_seconds": 0,
+    "watchdog_releases": 0
+  },
+  "actions": [
+    {
+      "step": 0,
+      "action": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 1,
+        "frame_id": 1,
+        "simulation_time": 0.050000004,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 47.082275,
+        "pitch": 4,
+        "view_yaw": 47.082275,
+        "view_pitch": 4,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 24.496713489294052,
+        "realtime_factor": 0.002041090307571265,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 1,
+      "action": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 2,
+        "frame_id": 2,
+        "simulation_time": 0.1,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 43.082336,
+        "pitch": 3.7500002,
+        "view_yaw": 43.082336,
+        "view_pitch": 3.7500002,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 24.562725653871894,
+        "realtime_factor": 0.004071209478104187,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 2,
+      "action": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 3,
+        "frame_id": 3,
+        "simulation_time": 0.15,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 39.082397,
+        "pitch": 3.5000005,
+        "view_yaw": 39.082397,
+        "view_pitch": 3.5000005,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 24.61427236534655,
+        "realtime_factor": 0.006094025601652295,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 3,
+      "action": [
+        0,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 4,
+        "frame_id": 4,
+        "simulation_time": 0.2,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 38.08246,
+        "pitch": 3.2500007,
+        "view_yaw": 38.08246,
+        "view_pitch": 3.2500007,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 24.663453156128526,
+        "realtime_factor": 0.00810916467025766,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 4,
+      "action": [
+        0,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 5,
+        "frame_id": 5,
+        "simulation_time": 0.25,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 37.08252,
+        "pitch": 3.000001,
+        "view_yaw": 37.08252,
+        "view_pitch": 3.000001,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 24.70917584374547,
+        "realtime_factor": 0.010117698849242738,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 5,
+      "action": [
+        0,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 6,
+        "frame_id": 6,
+        "simulation_time": 0.30000004,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 36.08258,
+        "pitch": 2.7500012,
+        "view_yaw": 36.08258,
+        "view_pitch": 2.7500012,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 24.77390124462545,
+        "realtime_factor": 0.012109519560966788,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 6,
+      "action": [
+        0,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 7,
+        "frame_id": 7,
+        "simulation_time": 0.35000008,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 35.08264,
+        "pitch": 2.5000014,
+        "view_yaw": 35.08264,
+        "view_pitch": 2.5000014,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 24.832876283675432,
+        "realtime_factor": 0.01409422249151963,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 7,
+      "action": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 8,
+        "frame_id": 8,
+        "simulation_time": 0.40000013,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 31.082703,
+        "pitch": 2.2500017,
+        "view_yaw": 31.082703,
+        "view_pitch": 2.2500017,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 24.89334005303681,
+        "realtime_factor": 0.016068559876558506,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 8,
+      "action": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 9,
+        "frame_id": 9,
+        "simulation_time": 0.45000017,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 27.082764,
+        "pitch": 2.000002,
+        "view_yaw": 27.082764,
+        "view_pitch": 2.000002,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 24.945948095992208,
+        "realtime_factor": 0.018039008385706615,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 9,
+      "action": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 10,
+        "frame_id": 10,
+        "simulation_time": 0.5000002,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 23.082825,
+        "pitch": 1.0000018,
+        "view_yaw": 23.082825,
+        "view_pitch": 1.0000018,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 25.00572807341814,
+        "realtime_factor": 0.019995425741890314,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 10,
+      "action": [
+        0,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 11,
+        "frame_id": 11,
+        "simulation_time": 0.55000013,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 22.082886,
+        "pitch": 0.75000185,
+        "view_yaw": 22.082886,
+        "view_pitch": 0.75000185,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 25.0660117007792,
+        "realtime_factor": 0.021942067916337932,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 11,
+      "action": [
+        0,
+        0,
+        0,
+        1,
+        4,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 12,
+        "frame_id": 12,
+        "simulation_time": 0.6000001,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 18.082947,
+        "pitch": 0.75000185,
+        "view_yaw": 18.082947,
+        "view_pitch": 0.75000185,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          1,
+          4,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 25.125802313908935,
+        "realtime_factor": 0.02387983778390072,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 12,
+      "action": [
+        0,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 13,
+        "frame_id": 13,
+        "simulation_time": 0.65000004,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 17.083008,
+        "pitch": 0.5000019,
+        "view_yaw": 17.083008,
+        "view_pitch": 0.5000019,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 25.189285250380635,
+        "realtime_factor": 0.02580462404160375,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 13,
+      "action": [
+        0,
+        0,
+        0,
+        1,
+        4,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 14,
+        "frame_id": 14,
+        "simulation_time": 0.7,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 13.083069,
+        "pitch": 0.5000019,
+        "view_yaw": 13.083069,
+        "view_pitch": 0.5000019,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          1,
+          4,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 25.261673729866743,
+        "realtime_factor": 0.02770996077158042,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 14,
+      "action": [
+        0,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 15,
+        "frame_id": 15,
+        "simulation_time": 0.74999994,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 12.08313,
+        "pitch": 0.25000188,
+        "view_yaw": 12.08313,
+        "view_pitch": 0.25000188,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 25.32437806017697,
+        "realtime_factor": 0.02961572989524838,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 15,
+      "action": [
+        0,
+        0,
+        0,
+        1,
+        4,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 16,
+        "frame_id": 16,
+        "simulation_time": 0.7999999,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 8.083191,
+        "pitch": 0.25000188,
+        "view_yaw": 8.083191,
+        "view_pitch": 0.25000188,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          1,
+          4,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 25.393788365647197,
+        "realtime_factor": 0.03150376309325638,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 16,
+      "action": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 17,
+        "frame_id": 17,
+        "simulation_time": 0.84999985,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 8.083191,
+        "pitch": 0.25000188,
+        "view_yaw": 8.083191,
+        "view_pitch": 0.25000188,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 25.450240394100547,
+        "realtime_factor": 0.03339849965523141,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 17,
+      "action": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 18,
+        "frame_id": 18,
+        "simulation_time": 0.8999998,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 8.083191,
+        "pitch": 0.25000188,
+        "view_yaw": 8.083191,
+        "view_pitch": 0.25000188,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 25.497448639944196,
+        "realtime_factor": 0.035297641346525625,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 18,
+      "action": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 19,
+        "frame_id": 19,
+        "simulation_time": 0.94999975,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 8.083191,
+        "pitch": 0.25000188,
+        "view_yaw": 8.083191,
+        "view_pitch": 0.25000188,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 25.547030989080667,
+        "realtime_factor": 0.03718630748389281,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 19,
+      "action": [
+        0,
+        0,
+        0,
+        6,
+        3,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 20,
+        "frame_id": 20,
+        "simulation_time": 0.9999997,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 9.08313,
+        "pitch": 1.8626451e-06,
+        "view_yaw": 9.08313,
+        "view_pitch": 1.8626451e-06,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          6,
+          3,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 25.652001939713955,
+        "realtime_factor": 0.03898330057540636,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 20,
+      "action": [
+        0,
+        0,
+        0,
+        7,
+        3,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 21,
+        "frame_id": 21,
+        "simulation_time": 1.0499997,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 13.083069,
+        "pitch": -0.24999815,
+        "view_yaw": 13.083069,
+        "view_pitch": -0.24999815,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          7,
+          3,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 25.719776710495353,
+        "realtime_factor": 0.040824604572450914,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    },
+    {
+      "step": 21,
+      "action": [
+        0,
+        0,
+        0,
+        6,
+        4,
+        0,
+        0,
+        0
+      ],
+      "repeat": 3,
+      "after": {
+        "scenario": "b003-aim_offset-train-00",
+        "family": "lotus-a-root-entry-v1",
+        "map": "lotus",
+        "mode": "move_combat",
+        "visual_revision": "fixed-step-visuals-v4",
+        "seed": 2601,
+        "step": 22,
+        "frame_id": 22,
+        "simulation_time": 1.0999997,
+        "is_success": false,
+        "termination_reason": "",
+        "distance_to_goal": 6.6050863,
+        "position": [
+          -15.7925,
+          0,
+          20.13
+        ],
+        "yaw": 14.083008,
+        "pitch": -0.24999815,
+        "view_yaw": 14.083008,
+        "view_pitch": -0.24999815,
+        "speed": 0,
+        "accurate": true,
+        "ammo": 25,
+        "hp": 100,
+        "shield": 50,
+        "reserve": 50,
+        "reload_left": 0,
+        "equip_left": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "grounded": true,
+        "crouching": false,
+        "reloading": false,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "moving_shots": 0,
+        "waypoint": 0,
+        "enemies_spawned": 1,
+        "enemy_states": [
+          {
+            "index": 0,
+            "exists": true,
+            "hp": 150,
+            "dead": false,
+            "position": [
+              -14,
+              0,
+              18
+            ],
+            "yaw": -140.18199,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "variant": 2
+          }
+        ],
+        "reward_terms": {
+          "progress": 0,
+          "hit": 0,
+          "kill": 0,
+          "shot_cost": 0,
+          "moving_shot": 0,
+          "time": -0.002
+        },
+        "action_applied": [
+          0,
+          0,
+          0,
+          6,
+          4,
+          0,
+          0,
+          0
+        ],
+        "clock": "lockstep",
+        "wall_seconds": 25.796630827710032,
+        "realtime_factor": 0.042641214411317616,
+        "dropped_seconds": 0,
+        "watchdog_releases": 0
+      }
+    }
+  ]
+}

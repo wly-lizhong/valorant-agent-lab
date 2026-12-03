@@ -1,0 +1,236 @@
+{
+  "schema": "source-plan-feature-cache-evidence-v1",
+  "observed_at": "2026-12-03T15:53:04.479642+08:00",
+  "batch16_rejected": {
+    "passed": false,
+    "checks": [
+      {
+        "clip": "plan-3e2c9471f161434f",
+        "start": 0,
+        "frames": 16,
+        "passed": true,
+        "max_output_abs_difference": 7.152557373046875e-07,
+        "loss_abs_difference": 1.7881393432617188e-07
+      },
+      {
+        "clip": "plan-47bcaecbb4664b0e",
+        "start": 16,
+        "frames": 16,
+        "passed": true,
+        "max_output_abs_difference": 6.556510925292969e-07,
+        "loss_abs_difference": 5.364418029785156e-07
+      },
+      {
+        "clip": "plan-580e53e8edef42cd",
+        "start": 16,
+        "frames": 16,
+        "passed": true,
+        "max_output_abs_difference": 1.7285346984863281e-06,
+        "loss_abs_difference": 2.384185791015625e-07
+      },
+      {
+        "clip": "plan-15d21eb4ae6a4c9f",
+        "start": 64,
+        "frames": 16,
+        "passed": false,
+        "max_output_abs_difference": 1.3560056686401367e-06,
+        "loss_abs_difference": 1.430511474609375e-06
+      },
+      {
+        "clip": "plan-e0f41ee7ce484ca9",
+        "start": 48,
+        "frames": 16,
+        "passed": true,
+        "max_output_abs_difference": 1.1920928955078125e-06,
+        "loss_abs_difference": 2.384185791015625e-07
+      },
+      {
+        "clip": "plan-cb673c8265bf4cf9",
+        "start": 32,
+        "frames": 16,
+        "passed": false,
+        "max_output_abs_difference": 1.2814998626708984e-06,
+        "loss_abs_difference": 1.430511474609375e-06
+      }
+    ]
+  },
+  "tests": {
+    "red_expected_failure": true,
+    "green_exit_code": 0,
+    "output": "........................................................                 [100%]\n56 passed in 3.79s\n",
+    "source_files": {
+      "src/valorant_lab/sequence/keras_compat.py": "b0c486776bdec1e7a63fe91c62210609d6ec4f6b47e8da66ecdcfdb32ddb1f4a",
+      "src/valorant_lab/sequence/plan_model.py": "27e9b04839f6f273648a0f6d28bd398364c7ae7115fb03bdd9aeddc58828d5a3",
+      "src/valorant_lab/sequence/plan_training.py": "2f2e3a704a03e0dfe71aa7e18a61438755c671a94d32094925cf210d1fa6253f",
+      "src/valorant_lab/sequence/plan_feature_cache.py": "b6494393681d835f272a8f5f2acc70cb222a55e6ed6e9ef74f9a98f48facf9fc",
+      "tests/test_plan_feature_cache.py": "cfd8daabcdc8882f009867a89c9772844a36022a470673d579cc802df02b1c29"
+    },
+    "wall_seconds": 7.109440915286541
+  },
+  "integrated_profile": {
+    "schema": "source-plan-feature-cache-integrated-v1",
+    "equivalence": [
+      {
+        "clip": "plan-3e2c9471f161434f",
+        "through": 16,
+        "passed": true,
+        "state_abs_max": 0.0
+      },
+      {
+        "clip": "plan-47bcaecbb4664b0e",
+        "through": 32,
+        "passed": true,
+        "state_abs_max": 0.0
+      },
+      {
+        "clip": "plan-580e53e8edef42cd",
+        "through": 32,
+        "passed": true,
+        "state_abs_max": 0.0
+      },
+      {
+        "clip": "plan-15d21eb4ae6a4c9f",
+        "through": 80,
+        "passed": true,
+        "state_abs_max": 0.0
+      },
+      {
+        "clip": "plan-e0f41ee7ce484ca9",
+        "through": 64,
+        "passed": true,
+        "state_abs_max": 0.0
+      },
+      {
+        "clip": "plan-cb673c8265bf4cf9",
+        "through": 48,
+        "passed": true,
+        "state_abs_max": 0.0
+      },
+      {
+        "clip": "plan-db2c0aaefd0e4f33",
+        "through": 64,
+        "passed": true,
+        "state_abs_max": 0.0
+      }
+    ],
+    "equivalence_passed": true,
+    "optimizer_updates": 0,
+    "game_episodes": 0,
+    "parent_sha256": "e3bb64170777e5b1c2d07a48adb61b836c60dd51f69127eaed3a652be6554c56",
+    "cache": {
+      "schema": "serial-frozen-features-v1",
+      "bytes": 27095040,
+      "max_bytes": 536870912,
+      "hits": 21,
+      "misses": 21,
+      "evictions": 0,
+      "visual_batch": 1,
+      "recurrent_states_cached": 0
+    },
+    "cold_sequence_seconds": 4.831445900723338,
+    "warm_speedup": 2.789321841217343,
+    "serial_seconds": 5.383377535268664,
+    "warm_seconds": 1.9299951177090406,
+    "measured_chunk_pairs": 21,
+    "precision": "FP32",
+    "visual_batch": 1,
+    "peak_allocated_mib": 279.3740234375,
+    "wall_seconds": 27.945426804944873,
+    "timing": "Synchronized chunk boundaries; includes raw hash check, decode/projection when needed, transfer, forward, loss and backward.",
+    "limitations": [
+      "Warm speed excludes initial cache construction, checkpoints and game evaluation.",
+      "No real optimizer updates; this does not demonstrate improved learning or whole-run throughput."
+    ]
+  },
+  "paired_training": {
+    "schema": "source-plan-cache-pair-v1",
+    "status": "passed",
+    "model_tensors_bitwise_equal": true,
+    "optimizer_tensors_bitwise_equal": true,
+    "real_optimizer_updates": 328,
+    "new_game_episodes": 0,
+    "automatic_promotion": false,
+    "training_speedup": 1.4001887478730894,
+    "process_speedup": 1.381071445559664,
+    "wall_seconds": 140.5755112171173,
+    "parent_sha256": "e3bb64170777e5b1c2d07a48adb61b836c60dd51f69127eaed3a652be6554c56",
+    "limitations": [
+      "Two epochs, one paired run, uncached then cached; no convergence or gameplay improvement claim.",
+      "Includes training data admission, two validations, checkpoint saving; excludes game evaluation.",
+      "GPU samples span worker startup/validation/saving; not pure forward/backward utilization."
+    ]
+  },
+  "paired_runs": [
+    {
+      "kind": "uncached",
+      "updates": 164,
+      "expert_windows": 2302,
+      "training_seconds": 78.28657852299511,
+      "process_seconds": 81.0737261082977,
+      "expert_windows_per_second": 29.404784874125436,
+      "gpu_mean": 14.527777777777779,
+      "gpu_peak": 26.0,
+      "memory_peak_mib": 770.0,
+      "cache": null,
+      "selected": {
+        "path": "checkpoint-000164.pt",
+        "sha256": "f7273a505b8d1dc9a1f90f393416db0c5987644ae96e5c945326754e63144716",
+        "updates": 164
+      }
+    },
+    {
+      "kind": "cached",
+      "updates": 164,
+      "expert_windows": 2302,
+      "training_seconds": 55.91144668310881,
+      "process_seconds": 58.70349891670048,
+      "expert_windows_per_second": 41.17224891437925,
+      "gpu_mean": 14.377358490566039,
+      "gpu_peak": 27.0,
+      "memory_peak_mib": 938.0,
+      "cache": {
+        "schema": "serial-frozen-features-v1",
+        "bytes": 164263680,
+        "max_bytes": 536870912,
+        "hits": 134,
+        "misses": 134,
+        "evictions": 0,
+        "visual_batch": 1,
+        "recurrent_states_cached": 0
+      },
+      "selected": {
+        "path": "checkpoint-000164.pt",
+        "sha256": "1ff75b08c7a64a47943fabe43111ea578028198720ac0231507c71f651ce65be",
+        "updates": 164
+      }
+    }
+  ],
+  "no_push": true,
+  "old_models_preserved": true,
+  "game_evaluation_speedup_measured": false,
+  "final_check": {
+    "checked_epoch": 1796284607.0055737,
+    "input_count": 1091,
+    "changed": [],
+    "ledger_active": null,
+    "used_seconds": 1521.738162111491,
+    "limit_seconds": 1800,
+    "cleanup": {
+      "cache-acceptance-r1": {
+        "observed": [],
+        "remaining": []
+      },
+      "cache-pair": {
+        "observed": [],
+        "remaining": []
+      },
+      "teacher-readout": {
+        "observed": [],
+        "remaining": []
+      }
+    },
+    "gpu_snapshot": "0, 65, 16384",
+    "disk_free_bytes": 111558135808,
+    "training_running": false
+  }
+}

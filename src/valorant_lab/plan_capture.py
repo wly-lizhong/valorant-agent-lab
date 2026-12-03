@@ -77,13 +77,23 @@ def scenario_bytes(scenario):
 
 
 def validate_request(request):
-    if (request.get('schema') != REQUEST_SCHEMA or request.get('batch_version') != BATCH_VERSION
+    from .plan_takeover import BATCH_VERSION as CORRECTION_BATCH
+    correction = request.get('batch_version') == CORRECTION_BATCH
+    if (request.get('schema') != REQUEST_SCHEMA or request.get('batch_version') not in (BATCH_VERSION,CORRECTION_BATCH)
             or request.get('protocol') != PROTOCOL or request.get('label_version') != LABEL_VERSION
             or request.get('engine') != ENGINE or request.get('visual_revision') != VISUAL_REVISION):
         raise ValueError('Formal recording request version mismatch')
-    spec = trials().get(request.get('trial'))
+    spec = trials().get(request.get('source_trial') if correction else request.get('trial'))
     if spec is None or any(request.get(k) != v for k, v in spec.items()):
         raise ValueError('Formal task/seed/partition differs from the predeclared starter set')
+    if correction:
+        case_id=request.get('takeover_case_id','')
+        if (request.get('split')!='train' or not re.fullmatch('plan-case-[0-9a-f]{16}',str(case_id))
+                or request.get('trial')!='C-'+case_id[10:]
+                or any(not re.fullmatch('[0-9a-f]{64}',str(request.get(k,''))) for k in ('prefix_sha256','takeover_case_sha256'))):
+            raise ValueError('Missing train correction case/predeclared prefix identity')
+    elif request.get('prefix_sha256') is not None or any(k in request for k in ('takeover_case_id','takeover_case_sha256','source_trial')):
+        raise ValueError('Starter requests cannot silently become correction data')
     validate_seed_split(request['split'], request['engine_seed'])
     if request.get('purpose') != PURPOSES[request['split']]:
         raise ValueError('QA/evaluation cannot be promoted to formal train')
@@ -136,6 +146,8 @@ def audit_operation(raw, rows, request):
     moved = [t['tick'] for t in ticks if any(t['keys'][:4])]
     fired = [t['tick'] for t in ticks if t['keys'][6]]
     final = raw.get('final', {})
+    correction = request.get('batch_version') == 'source-plan-takeover-v1'
+    initial = human[0]['before'] if human else {}
     kill_rows = [r for r in human if r['after'].get('kills', 0) > r['before'].get('kills', 0)]
     after_kill_ticks = [t for t in ticks if kill_rows and t['tick'] >= kill_rows[-1]['end_tick']]
     after_kill = [t['tick'] for t in after_kill_ticks if any(t['keys'][:4]) and not t['keys'][6]]
@@ -143,12 +155,23 @@ def audit_operation(raw, rows, request):
     moving_fire = [t['tick'] for t in ticks if t['keys'][6] and any(t['keys'][:4])]
     if not moved: issues.append('no_movement')
     if request['task'] == 'walk':
-        if fired or final.get('shots', 0): issues.append('no_target_firing')
+        if fired or final.get('shots', 0)-(initial.get('shots',0) if correction else 0): issues.append('no_target_firing')
         if sum(abs(t['requested_yaw']) for t in ticks) < 1: issues.append('no_turning')
     else:
-        if not moved or not fired or moved[0] >= fired[0]: issues.append('move_before_fire_missing')
-        if not final.get('hits', 0) or not final.get('kills', 0): issues.append('engagement_not_completed')
-        if not after_kill: issues.append('post_kill_movement_missing')
+        if not correction and (not moved or not fired or moved[0] >= fired[0]): issues.append('move_before_fire_missing')
+        if correction:
+            alive = any(e.get('exists',True) and not e.get('dead',False) for e in initial.get('enemy_states',[]))
+            # The human may begin already stopped in front of an enemy. Do not
+            # demand an artificial W tap merely to satisfy the starter recipe.
+            needs_kill = alive or initial.get('kills',0)==0
+            if needs_kill and (not fired or final.get('kills',0)<=initial.get('kills',0)
+                               or final.get('hits',0)<=initial.get('hits',0)):
+                issues.append('human_engagement_not_completed')
+            if needs_kill and not after_kill: issues.append('post_kill_movement_missing')
+            if not needs_kill and fired: issues.append('no_target_firing')
+        else:
+            if not final.get('hits', 0) or not final.get('kills', 0): issues.append('engagement_not_completed')
+            if not after_kill: issues.append('post_kill_movement_missing')
         if len(moving_fire) > 2: issues.append('sustained_firing_while_moving')
         if kill_rows and any(t >= kill_rows[-1]['end_tick']+POST_KILL_RELEASE_TICKS for t in post_kill_fire):
             issues.append('post_kill_fire_not_released')
@@ -192,6 +215,23 @@ def _prefix_files(directory, raw, request, meta, *, verify_frames):
         raise ValueError('Formal prefix identity differs')
     if request['split'] != 'train':
         raise ValueError('This prefix implementation only supports isolated train provenance')
+    if request.get('batch_version') == 'source-plan-takeover-v1':
+        from .plan_takeover import load_case, SOURCE_TYPE, verify_replayed_prefix
+        if ('case.json' not in meta['files'] or request.get('takeover_case_sha256')!=sha256(directory/'case.json')
+                or prefix['source_type']!=SOURCE_TYPE):
+            raise ValueError('Formal correction case is missing or differs')
+        case=load_case(directory/'case.json',require_directory_id=False)
+        if (case['id']!=request.get('takeover_case_id') or case['source_trial']!=request.get('source_trial')
+                or case['task']!=request['task'] or meta.get('correction_case_id')!=case['id']):
+            raise ValueError('Formal correction origin differs')
+        origin=prefix['provenance']
+        expected_origin=dict(clip_id=origin['origin_clip_id'],capture_sha256=origin['origin_capture_sha256'])
+        if meta.get('correction_origin')!=expected_origin:raise ValueError('Correction parent recording changed')
+        rows=[json.loads(line) for line in (directory/'steps.jsonl').read_text(encoding='utf-8-sig').splitlines()]
+        if not verify_replayed_prefix(directory/'prefix.json',rows)['passed']:
+            raise ValueError('Actual model prefix was not reproduced consistently')
+    else:
+        raise ValueError('Replay prefix requires a predeclared correction request')
     for name in ('handoff-verification.json', 'first-human-verification.json'):
         receipt = read_json(directory/name)
         if receipt.get('usable') is not True or receipt.get('prefix_sha256') != request['prefix_sha256']:
@@ -203,6 +243,28 @@ def _prefix_files(directory, raw, request, meta, *, verify_frames):
 def finalize_plan_clip(directory):
     """Only a capture whose engine saved the declaration can be finalized."""
     directory = Path(directory)
+    try:
+        return _finalize_plan_clip(directory)
+    except Exception as error:
+        reject_plan_clip(directory,error)
+        raise
+
+
+def reject_plan_clip(directory, error):
+    """Invalidate derived admission only; retain native facts and first evidence."""
+    directory=Path(directory);path=directory/'capture.json'
+    if path.is_file() and not (directory/'capture-before-rejection.json').exists():
+        (directory/'capture-before-rejection.json').write_bytes(path.read_bytes())
+    try:meta=read_json(path)
+    except (ValueError,OSError):meta=dict(schema=SCHEMA,clip_id=directory.name)
+    meta.update(accepted=False,train_eligible=False,validation_error=repr(error))
+    write_json(path,meta)
+    if not (directory/'finalization-error.json').exists():
+        write_json(directory/'finalization-error.json',dict(error=repr(error),raw_facts_preserved=True))
+
+
+def _finalize_plan_clip(directory):
+    directory = Path(directory)
     request = validate_request(read_json(directory/'request.json'))
     raw = read_json(directory/'native.json')
     _check_native(raw, request, directory)
@@ -212,7 +274,7 @@ def finalize_plan_clip(directory):
     write_json(directory/'labels.json', pairs)
     audit = audit_operation(raw, rows, request)
     names = ['request.json', 'native.json', 'steps.jsonl', 'labels.json']+[f'frame-{i:06d}.rgb.gz' for i in range(len(rows))]
-    for extra in ('prefix.json', 'handoff.json', 'handoff.rgb.gz', 'handoff-verification.json', 'first-human-verification.json'):
+    for extra in ('case.json', 'prefix.json', 'handoff.json', 'handoff.rgb.gz', 'handoff-verification.json', 'first-human-verification.json'):
         if (directory/extra).is_file(): names.append(extra)
     names.extend(p.name for p in sorted(directory.glob('anchor-*.rgb.gz')))
     accepted = bool(raw.get('accepted') is True and not audit['issues'])
@@ -226,16 +288,25 @@ def finalize_plan_clip(directory):
                 physics_hz=60, decision_hz_average=16, horizontal_fov=raw['horizontal_fov'],
                 projection_version='source_projection_v1', forecast_windows=1,
                 files={name:sha256(directory/name) for name in names}, audit=audit)
+    if request.get('takeover_case_id'):
+        meta['correction_case_id']=request['takeover_case_id']
+        origin=validate_prefix(directory/'prefix.json')['provenance']
+        meta['correction_origin']=dict(clip_id=origin['origin_clip_id'],capture_sha256=origin['origin_capture_sha256'])
+    # Publish accepted=true only after every file, frame and handoff is valid.
+    _validate_plan_clip(directory,meta)
     write_json(directory/'capture.json', meta)
-    load_plan_clip(directory)
     return directory
 
 
 def load_plan_clip(directory, *, require_accepted=False, for_learning=False, verify_frames=True):
     directory = Path(directory)
+    return _validate_plan_clip(directory,read_json(directory/'capture.json'),
+                               require_accepted=require_accepted,for_learning=for_learning,verify_frames=verify_frames)
+
+
+def _validate_plan_clip(directory, meta, *, require_accepted=False, for_learning=False, verify_frames=True):
     if directory.is_symlink() or not re.fullmatch(r'plan-[0-9a-f]{16}', directory.name):
         raise ValueError('Formal clip identity mismatch; QA/old clips are not learning data')
-    meta = read_json(directory/'capture.json')
     if (meta.get('schema') != SCHEMA or meta.get('protocol') != PROTOCOL
             or meta.get('label_version') != LABEL_VERSION or meta.get('clip_id') != directory.name
             or meta.get('forecast_windows') != 1 or meta.get('projection_version') != 'source_projection_v1'):
@@ -247,6 +318,8 @@ def load_plan_clip(directory, *, require_accepted=False, for_learning=False, ver
         if sha256(path) != expected:
             raise ValueError('Formal capture content changed')
     request = validate_request(read_json(directory/'request.json'))
+    if request['batch_version']==BATCH_VERSION and any(k in meta for k in ('correction_case_id','correction_origin')):
+        raise ValueError('Starter metadata cannot claim a correction origin')
     raw = read_json(directory/'native.json')
     _check_native(raw, request, directory)
     for key in ('scenario', 'scenario_hash', 'source_identity', 'recording_session', 'split', 'purpose', 'trial', 'task', 'engine_seed'):

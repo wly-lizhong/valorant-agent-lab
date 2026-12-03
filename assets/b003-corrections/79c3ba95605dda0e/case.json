@@ -1,0 +1,330 @@
+{
+  "schema": "valorant-correction-v3",
+  "id": "79c3ba95605dda0e",
+  "split": "train",
+  "origin_split": "train",
+  "purpose": "training_correction",
+  "status": "pending",
+  "occurrences": 1,
+  "scenario": {
+    "id": "b003-aim_offset-train-02",
+    "family": "lotus-a-root-entry-v1",
+    "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+    "mode": "move_combat",
+    "completion_rule": "goal_and_targets",
+    "map": "lotus",
+    "start": [
+      -15.7225,
+      0,
+      20.58
+    ],
+    "start_yaw": 42.728486683954245,
+    "start_pitch": 6,
+    "start_jitter": 0,
+    "yaw_jitter": 0,
+    "waypoints": [
+      [
+        -17.26,
+        0,
+        26.57
+      ],
+      [
+        -16,
+        0,
+        23
+      ],
+      [
+        -13,
+        0,
+        21
+      ],
+      [
+        -13,
+        0,
+        17
+      ],
+      [
+        -13,
+        0,
+        11.5
+      ]
+    ],
+    "goal": [
+      -13,
+      0,
+      11.5
+    ],
+    "goal_radius": 1.1,
+    "enemies": [
+      [
+        -14,
+        0,
+        18
+      ]
+    ],
+    "enemy_probability": 1.0,
+    "enemy_fire": false,
+    "enemy_tier": 0,
+    "initial_ammo": 25,
+    "max_steps": 1200,
+    "physics_hz": 60,
+    "action_repeat": 3,
+    "yaw_bins": [
+      -12,
+      -4,
+      -1,
+      -0.25,
+      0,
+      0.25,
+      1,
+      4,
+      12
+    ],
+    "pitch_bins": [
+      -12,
+      -4,
+      -1,
+      -0.25,
+      0,
+      0.25,
+      1,
+      4,
+      12
+    ],
+    "width": 256,
+    "height": 144,
+    "render_width": 960,
+    "render_height": 540,
+    "player_hud": true,
+    "goal_marker": false,
+    "require_real_map": true,
+    "teacher_waypoint_start": 3
+  },
+  "engine_contract": {
+    "version": 3,
+    "engine": "ca-val-aim-v2.15.0-lab-v3",
+    "map": "lotus",
+    "mode": "move_combat",
+    "family": "lotus-a-root-entry-v1",
+    "task": "Follow A Root toward the A entrance. Stop to engage visible enemies, reload as needed, then continue to the entrance.",
+    "waypoints": [
+      [
+        -17.26,
+        0,
+        26.57
+      ],
+      [
+        -16,
+        0,
+        23
+      ],
+      [
+        -13,
+        0,
+        21
+      ],
+      [
+        -13,
+        0,
+        17
+      ],
+      [
+        -13,
+        0,
+        11.5
+      ]
+    ],
+    "goal": [
+      -13,
+      0,
+      11.5
+    ],
+    "shape": [
+      144,
+      256,
+      3
+    ],
+    "stack": 4,
+    "physics_hz": 60,
+    "action_repeat": 3,
+    "yaw_bins": [
+      -12,
+      -4,
+      -1,
+      -0.25,
+      0,
+      0.25,
+      1,
+      4,
+      12
+    ],
+    "pitch_bins": [
+      -12,
+      -4,
+      -1,
+      -0.25,
+      0,
+      0.25,
+      1,
+      4,
+      12
+    ],
+    "action_sizes": [
+      3,
+      3,
+      3,
+      9,
+      9,
+      2,
+      2,
+      2
+    ],
+    "player_hud": true,
+    "goal_marker": false,
+    "weapon": "Vandal",
+    "completion_rule": "goal_and_targets",
+    "goal_radius": 1.1
+  },
+  "engine_seed": 2603,
+  "replay": "action_prefix_v1",
+  "source_type": "model_rollout",
+  "source_model_hash": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a",
+  "model_hash": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a",
+  "last_model_hash": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a",
+  "takeover_step": 20,
+  "prefix_file": "replay-prefix.json",
+  "reference_file": "takeover-reference.json",
+  "reason": "noop_stall",
+  "title": "从真实失败前状态接管纠正",
+  "failure_evidence": {
+    "rule": "first_failure_onset_v1",
+    "onset_step": 22,
+    "detected_step": 41,
+    "window_steps": 20
+  },
+  "source_final": {
+    "scenario": "b003-aim_offset-train-02",
+    "family": "lotus-a-root-entry-v1",
+    "map": "lotus",
+    "mode": "move_combat",
+    "visual_revision": "fixed-step-visuals-v4",
+    "seed": 2603,
+    "step": 1200,
+    "frame_id": 1200,
+    "simulation_time": 59.999256,
+    "is_success": false,
+    "termination_reason": "timeout",
+    "distance_to_goal": 6.1841736,
+    "position": [
+      -15.7225,
+      0,
+      20.58
+    ],
+    "yaw": 9.479492,
+    "pitch": 1.9999982,
+    "view_yaw": 9.479492,
+    "view_pitch": 1.9999982,
+    "speed": 0,
+    "accurate": true,
+    "ammo": 25,
+    "hp": 100,
+    "shield": 50,
+    "reserve": 50,
+    "reload_left": 0,
+    "equip_left": 0,
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "grounded": true,
+    "crouching": false,
+    "reloading": false,
+    "shots": 0,
+    "hits": 0,
+    "kills": 0,
+    "moving_shots": 0,
+    "waypoint": 0,
+    "enemies_spawned": 1,
+    "enemy_states": [
+      {
+        "index": 0,
+        "exists": true,
+        "hp": 150,
+        "dead": false,
+        "position": [
+          -14,
+          0,
+          18
+        ],
+        "yaw": -146.59499,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "variant": 1
+      }
+    ],
+    "reward_terms": {
+      "progress": 0,
+      "hit": 0,
+      "kill": 0,
+      "shot_cost": 0,
+      "moving_shot": 0,
+      "time": -0.002
+    },
+    "action_applied": [
+      0,
+      0,
+      0,
+      4,
+      4,
+      0,
+      0,
+      0
+    ],
+    "clock": "lockstep",
+    "wall_seconds": 66.16873352788389,
+    "realtime_factor": 0.9067614405639057,
+    "dropped_seconds": 0,
+    "watchdog_releases": 0
+  },
+  "source_trace_sha256": "630cc3ce9bad7ccb8777f2e257fb14c229ae55aea3445e8ce61cf4f5b64dc13e",
+  "history_padding": "zero",
+  "limits": {
+    "position_m": 0.02,
+    "angle_degrees": 0.05,
+    "velocity_m_s": 0.02,
+    "speed_m_s": 0.02,
+    "simulation_seconds": 0.002,
+    "timer_seconds": 0.002,
+    "health": 0.01,
+    "rgb_mae": 3.0,
+    "rgb_p99": 16.0,
+    "rgb_changed_pixel_fraction": 0.02,
+    "rgb_changed_channel_threshold": 16,
+    "rgb_max_tile_mae": 8.0,
+    "rgb_tile_grid": 8
+  },
+  "validation_note": "Conservative engineering tolerances; cross-platform rendering has not been accepted. Both state and all four RGB comparisons must pass.",
+  "scenario_hash": "0f64a5f2ff79a75a654e2b1e23f60b7b675aa48bde86d12c0df7deeed3f4dfff",
+  "engine_identity": {
+    "engine": "ca-val-aim-v2.15.0-lab-v3",
+    "upstream_sha256": "d47e65cb2c4c5d8e2e82b2aae4faddf9a578f5278a7f511379aef140a5820b5c",
+    "visual_revision": "fixed-step-visuals-v4"
+  },
+  "map_identity": {
+    "map": "lotus",
+    "bundle_sha256": "479c756ee440f91dbaad8f9da649c7f671a0b3271605d33159d96971706d0727",
+    "files_digest": "de986bf0dd7eed9ac5a83eee5b7a711df3c914a263d84e24034c940c459b1d30"
+  },
+  "files": {
+    "replay-prefix.json": "7a591180884557b06f0afde70b58fa4d1e4ec798e6a2f01812ffb0916d7b98d4",
+    "takeover-reference.json": "68f566b4c6dbf6b7cc9c69db92107d0735c3d04d3560695430ff9078b21ddcfe",
+    "history-0.png": "b5ed4908382a267dc0ee6f878edfb0b456b2c632daa5db7373ae4349e44cd21b",
+    "history-1.png": "25f1d567c5d8305a5c480b6531b1093c9c061910aad78e9c1f6f2d4d7d5543ed",
+    "history-2.png": "23f452c15ced346432952a3606e06547b4a4acd0288f9518aa4073bc8a338059",
+    "history-3.png": "056f4e09e7d586bde7261594023671523bf35f75f444dc0a4158a7e66f853fa5"
+  }
+}

@@ -224,7 +224,7 @@ def _engine_runtime_identity(root):
         if not path.is_file() or sha256(path) != lock["assets"]["files"].get(relative):
             raise ValueError("Pinned map manifest/collision is missing or changed")
         small_assets[relative] = sha256(path)
-    return {"local_config": {"path": str(local_path), "sha256": sha256(local_path)},
+    return {"local_config": {"path": str(local_path.resolve()), "sha256": sha256(local_path)},
             "tools": tools, "project": str(project),
             "project_files": {p.relative_to(project).as_posix(): sha256(p) for p in sorted(files)},
             "maps_dir": str(paths["maps_dir"]), "small_map_files": small_assets,

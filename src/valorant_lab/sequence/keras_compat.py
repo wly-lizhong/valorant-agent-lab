@@ -176,9 +176,16 @@ class SourcePolicy(nn.Module):
             self.heads.append(head); self.activations.append(config["activation"])
 
     def forward(self, rgb, state=None):
-        features = self.vision(rgb[:, [2, 1, 0]].float())
+        features = self.encode(rgb)
+        out, state = self.forward_features(features, state)
+        return out, state, features
+
+    def encode(self, rgb):
+        return self.vision(rgb[:, [2, 1, 0]].float())
+
+    def forward_features(self, features, state=None):
         state = self.memory(features, state)
         # Keras Flatten sees NHWC, not the PyTorch contiguous NCHW order.
-        flat = state[0].permute(0, 2, 3, 1).reshape(len(rgb), -1)
+        flat = state[0].permute(0, 2, 3, 1).reshape(len(features), -1)
         out = torch.cat([activate(h(flat), a) for h, a in zip(self.heads, self.activations)], -1)
-        return out, state, features
+        return out, state

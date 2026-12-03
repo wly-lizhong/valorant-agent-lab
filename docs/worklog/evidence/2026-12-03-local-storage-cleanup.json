@@ -1,0 +1,62 @@
+{
+  "schema": "valab-local-cleanup-summary-v1",
+  "observed_at": "2026-12-03T09:47:00+08:00",
+  "status": "completed",
+  "authorization": "2026-12-03 user explicitly authorized project-owned unused files on C and D",
+  "phases": [
+    {
+      "phase": "synthetic",
+      "targets": 40,
+      "deleted_logical_bytes": 3668318424
+    },
+    {
+      "phase": "redundant",
+      "targets": 94,
+      "deleted_logical_bytes": 4719365145
+    },
+    {
+      "phase": "packages",
+      "targets": 45,
+      "deleted_logical_bytes": 4865652219
+    }
+  ],
+  "deleted_logical_bytes": 13253335788,
+  "disk_free_before_bytes": {
+    "C": 1853190144,
+    "D": 3639808000
+  },
+  "disk_free_after_bytes": {
+    "C": 4178853888,
+    "D": 13653630976
+  },
+  "disk_free_net_change_bytes": {
+    "C": 2325663744,
+    "D": 10013822976
+  },
+  "size_note": "Logical removed bytes and disk free-space change are distinct; other processes may change disk usage during cleanup.",
+  "verification": {
+    "recorder_prepare": "exit_0_existing_runtime_reused",
+    "source_files_checked": 260,
+    "source_mismatches": [],
+    "case_ids": [
+      "plan-case-3db350b6eebdbc92",
+      "plan-case-75d852e009e3fb97"
+    ],
+    "dll_matches": true,
+    "tracked_deletions": 0,
+    "new_engine_gameplay_or_training_run": false
+  },
+  "preserved": [
+    "raw recordings",
+    "real models",
+    "unique failure evidence",
+    "current and historical source",
+    "all Git worktrees",
+    "installed game/runtime/map assets",
+    "one unproven duplicate task archive"
+  ],
+  "server_changed": false,
+  "git_commit_or_push": false,
+  "training_resumed": false,
+  "private_audit_relative_path": "runs/storage-cleanup-20261203"
+}

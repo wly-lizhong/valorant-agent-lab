@@ -3,7 +3,7 @@ from pathlib import Path
 import time
 import numpy as np
 from .plan_rpc import PlanEnv
-from .source_capture import load_clip,frame_at,state_difference
+from .source_capture import load_replay_clip,frame_at,state_difference
 from .sequence.source_plan import derive_plan,command_from_label
 from .sequence.source_runtime import boundary
 from .dataset import write_json,sha256
@@ -35,7 +35,7 @@ def audit_window(row,events,end_tick,*,terminal=False):
 
 def replay_plan(directory,output,*,root,delay_ms=0):
     if delay_ms not in (0,25):raise ValueError('Frozen delay conditions only')
-    directory,output=Path(directory),Path(output);meta,rows=load_clip(directory,require_accepted=True)
+    directory,output=Path(directory),Path(output);meta,rows=load_replay_clip(directory,require_accepted=True)
     output.mkdir(parents=True,exist_ok=False);scenario=output/'scenario.json';write_json(scenario,meta['scenario'])
     prefix=sum(r['role']=='replay_context' for r in rows);shape=(meta['scenario']['height'],meta['scenario']['width'],3)
     report=dict(schema='source-plan-replay-v2',clip_id=meta['clip_id'],capture_sha256=sha256(directory/'capture.json'),

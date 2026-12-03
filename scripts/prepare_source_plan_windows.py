@@ -41,6 +41,20 @@ def _linked(path):
     return path.is_symlink() or (hasattr(os.path, 'isjunction') and os.path.isjunction(path))
 
 
+def copy_runtime(source, destination):
+    """Editor layout/folding cache is disposable and can exceed MAX_PATH.
+
+    Keep imported assets and the existing NuGet restore for the offline build.
+    Skipping only .godot/editor does not hide real editor-named project sources.
+    """
+    ordinary=shutil.ignore_patterns('.git','.vs','*.log')
+    def ignored(directory,names):
+        skip=set(ordinary(directory,names))
+        if Path(directory).name=='.godot':skip.add('editor')
+        return skip
+    shutil.copytree(source,destination,ignore=ignored)
+
+
 def _check_project(project):
     project = Path(project)
     if _linked(project): raise ValueError('Engine source must not be a link or junction')
@@ -97,7 +111,7 @@ def build_plan(root=ROOT):
     config_path, local = selected
     source = Path(local['project']).resolve()
     _check_project(source)
-    identity = {'upstream_sha256': expected,
+    identity = {'upstream_sha256': expected, 'runtime_copy_version':'no-editor-layout-cache-v2',
                 'overlays': {p.name:checksum(p) for p in sorted((root/'engine/overlay').glob('*.cs'))},
                 'base_sources': {p.relative_to(source).as_posix():checksum(p) for p in sorted((source/'src').rglob('*.cs'))},
                 'csproj':checksum(source/'CaValAim.csproj'), 'project_godot':checksum(source/'project.godot')}
@@ -142,7 +156,7 @@ def prepare(root=ROOT):
         state = {**plan, 'status': 'preparing', 'started': time.time()}
         write_json(receipt, state)
         try:
-            shutil.copytree(plan['source_project'], project, ignore=shutil.ignore_patterns('.git', '.vs', '*.log'))
+            copy_runtime(plan['source_project'], project)
             overlays = project/'src/AgentLab'; overlays.mkdir(parents=True, exist_ok=True)
             for path in sorted((root/'engine/overlay').glob('*.cs')):
                 shutil.copyfile(path, overlays/path.name)
@@ -182,6 +196,7 @@ if __name__ == '__main__':
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--plan-only', action='store_true', help='Read-only runtime/space plan; no copy or build')
     parser.add_argument('--prepare-only', action='store_true')
+    parser.add_argument('--corrections',action='store_true',help='Open verified model-failure takeover cases')
     args = parser.parse_args()
     if args.plan_only:
         print(json.dumps(build_plan(args.root), ensure_ascii=False, indent=2))
@@ -189,5 +204,5 @@ if __name__ == '__main__':
         python = prepare(args.root)
         if not args.prepare_only:
             env = os.environ.copy(); env['PYTHONPATH'] = str(args.root.resolve()/'src')
-            subprocess.run([str(python), str(args.root/'scripts/record_source_plan.py'), 'gui', '--root', str(args.root.resolve())],
+            subprocess.run([str(python), str(args.root/'scripts/record_source_plan.py'), 'gui-corrections' if args.corrections else 'gui', '--root', str(args.root.resolve())],
                            cwd=args.root, env=env, check=True)
