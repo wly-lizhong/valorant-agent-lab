@@ -1,3 +1,7 @@
 * text=auto eol=lf
 *.png binary
 *.zip binary
+
+# Preserve bytes for hash-bound recording assets across platforms
+configs/*b003*.json -text
+assets/b003-corrections/** -text
