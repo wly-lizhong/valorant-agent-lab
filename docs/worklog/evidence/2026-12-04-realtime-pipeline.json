@@ -1,0 +1,166 @@
+{
+  "schema": "realtime-pipeline-evidence-v1",
+  "status": "engineering_passed_gameplay_regressed",
+  "learning_updates": 0,
+  "model_sha256": {
+    "E8": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+    "readout013": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907"
+  },
+  "episodes": [
+    {
+      "mode": "legacy",
+      "id": "E01",
+      "strict_success": true,
+      "wall_seconds": 6.538043417036533,
+      "simulation_seconds": 6.4500294,
+      "observations": 66,
+      "effective_observation_hz": 10.094763186799927,
+      "skipped_observations": 63,
+      "late_commands": 0,
+      "accepted_commands": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [],
+      "expired_slots": 0,
+      "first_motion": 2.849998,
+      "first_shot": 0.55000013,
+      "first_hit": 0.55000013,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": 2.29999787,
+      "longest_stopped_seconds": 2.749998,
+      "turn_reversals": 2,
+      "inference_ms": {
+        "50": 33.06715842336416,
+        "95": 42.727576568722725,
+        "99": 44.87124895676969
+      },
+      "cycle_ms": {
+        "50": 99.46767892688513,
+        "95": 108.5587996058166,
+        "99": 117.59074525907624
+      }
+    },
+    {
+      "mode": "legacy",
+      "id": "dev-kill_continue-21",
+      "strict_success": true,
+      "wall_seconds": 27.73333946056664,
+      "simulation_seconds": 27.64975,
+      "observations": 277,
+      "effective_observation_hz": 9.987978562547779,
+      "skipped_observations": 276,
+      "late_commands": 0,
+      "accepted_commands": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [],
+      "expired_slots": 0,
+      "first_motion": 26.049774,
+      "first_shot": 25.04979,
+      "first_hit": 25.04979,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": 0.9999839999999978,
+      "longest_stopped_seconds": 25.949776,
+      "turn_reversals": 44,
+      "inference_ms": {
+        "50": 35.04866547882557,
+        "95": 47.223664820194244,
+        "99": 49.89926606416703
+      },
+      "cycle_ms": {
+        "50": 99.68847222626209,
+        "95": 102.18882225453854,
+        "99": 109.44543272256853
+      }
+    },
+    {
+      "mode": "pipeline",
+      "id": "E01",
+      "strict_success": true,
+      "wall_seconds": 5.0637587904930115,
+      "simulation_seconds": 5.0500107,
+      "observations": 101,
+      "effective_observation_hz": 19.945657796659496,
+      "skipped_observations": 0,
+      "late_commands": 2,
+      "accepted_commands": 99,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        101
+      ],
+      "expired_slots": 0,
+      "first_motion": 1.1499996,
+      "first_shot": 0.35000008,
+      "first_hit": 0.35000008,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": 0.7999995199999999,
+      "longest_stopped_seconds": 1.0999997,
+      "turn_reversals": 6,
+      "inference_ms": {
+        "50": 24.050286039710045,
+        "95": 35.65789945423603,
+        "99": 39.34999741613865
+      },
+      "cycle_ms": {
+        "50": 49.636734649538994,
+        "95": 51.034608855843544,
+        "99": 54.49904873967171
+      }
+    },
+    {
+      "mode": "pipeline",
+      "id": "dev-kill_continue-21",
+      "strict_success": true,
+      "wall_seconds": 53.6618111114949,
+      "simulation_seconds": 53.649353,
+      "observations": 1073,
+      "effective_observation_hz": 19.995597945261164,
+      "skipped_observations": 0,
+      "late_commands": 10,
+      "accepted_commands": 1063,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        1073
+      ],
+      "expired_slots": 0,
+      "first_motion": 51.749382,
+      "first_shot": 43.9495,
+      "first_hit": 51.19939,
+      "shots": 2,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": 0.549991999999996,
+      "longest_stopped_seconds": 51.699383,
+      "turn_reversals": 148,
+      "inference_ms": {
+        "50": 25.63091367483139,
+        "95": 32.01504908502101,
+        "99": 37.99605190753937
+      },
+      "cycle_ms": {
+        "50": 49.591194838285446,
+        "95": 51.84885002672672,
+        "99": 54.96545799076555
+      }
+    }
+  ],
+  "limitations": [
+    "Same model hybrid control, not end-to-end learning gain",
+    "Two scenarios per mode only",
+    "Near target first hit regressed; not promoted",
+    "False fire uses sampled state interval",
+    "No long unattended wait certification"
+  ]
+}

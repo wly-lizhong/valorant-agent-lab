@@ -1,0 +1,286 @@
+{
+  "schema": "b003-prefix-diagnostic-v1",
+  "model_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "seconds": 130.88546298071742,
+  "planned_cases": 8,
+  "learning_updates": 0,
+  "autonomous_score_eligible": false,
+  "runtime_verified_at_end": true,
+  "cases": [
+    {
+      "id": "T11-prefix-23",
+      "task": "T11",
+      "labels": [
+        "first_expert_action"
+      ],
+      "prefix_steps": 23,
+      "assisted_task_success": true,
+      "autonomous_score_eligible": false,
+      "boundary_verified": true,
+      "after_handoff": {
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.05,
+        "first_shot_seconds": null,
+        "first_hit_seconds": null,
+        "longest_noop_seconds": 0.0,
+        "longest_blocked_seconds": 0.0,
+        "turn_direction_changes": 4,
+        "postkill_displacement": 0.0,
+        "moved_after_kill": false,
+        "killed_then_failed": false,
+        "steps": 93,
+        "simulation_seconds": 4.65
+      },
+      "post_handoff_shots": 0,
+      "post_handoff_hits": 0,
+      "post_handoff_kills": 0,
+      "total_simulation_seconds": 5.8000207,
+      "completed_episode": true
+    },
+    {
+      "id": "T11-prefix-3",
+      "task": "T11",
+      "labels": [
+        "recorded_context"
+      ],
+      "prefix_steps": 3,
+      "assisted_task_success": true,
+      "autonomous_score_eligible": false,
+      "boundary_verified": true,
+      "after_handoff": {
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 20.0,
+        "first_shot_seconds": null,
+        "first_hit_seconds": null,
+        "longest_noop_seconds": 19.95,
+        "longest_blocked_seconds": 0.0,
+        "turn_direction_changes": 16,
+        "postkill_displacement": 0.0,
+        "moved_after_kill": false,
+        "killed_then_failed": false,
+        "steps": 505,
+        "simulation_seconds": 25.25
+      },
+      "post_handoff_shots": 0,
+      "post_handoff_hits": 0,
+      "post_handoff_kills": 0,
+      "total_simulation_seconds": 25.399784,
+      "completed_episode": true
+    },
+    {
+      "id": "T11-prefix-70",
+      "task": "T11",
+      "labels": [
+        "first_shot_or_forward"
+      ],
+      "prefix_steps": 70,
+      "assisted_task_success": false,
+      "autonomous_score_eligible": false,
+      "boundary_verified": true,
+      "after_handoff": {
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.05,
+        "first_shot_seconds": null,
+        "first_hit_seconds": null,
+        "longest_noop_seconds": 52.4,
+        "longest_blocked_seconds": 0.0,
+        "turn_direction_changes": 3,
+        "postkill_displacement": 0.0,
+        "moved_after_kill": false,
+        "killed_then_failed": false,
+        "steps": 1130,
+        "simulation_seconds": 56.5
+      },
+      "post_handoff_shots": 0,
+      "post_handoff_hits": 0,
+      "post_handoff_kills": 0,
+      "total_simulation_seconds": 59.999256,
+      "completed_episode": true
+    },
+    {
+      "id": "T13-prefix-30",
+      "task": "T13",
+      "labels": [
+        "first_expert_action"
+      ],
+      "prefix_steps": 30,
+      "assisted_task_success": false,
+      "autonomous_score_eligible": false,
+      "boundary_verified": true,
+      "after_handoff": {
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.05,
+        "first_shot_seconds": null,
+        "first_hit_seconds": null,
+        "longest_noop_seconds": 52.95,
+        "longest_blocked_seconds": 0.0,
+        "turn_direction_changes": 6,
+        "postkill_displacement": 0.0,
+        "moved_after_kill": false,
+        "killed_then_failed": false,
+        "steps": 1170,
+        "simulation_seconds": 58.5
+      },
+      "post_handoff_shots": 0,
+      "post_handoff_hits": 0,
+      "post_handoff_kills": 0,
+      "total_simulation_seconds": 59.999256,
+      "completed_episode": true
+    },
+    {
+      "id": "T15-prefix-8",
+      "task": "T15",
+      "labels": [
+        "recorded_context"
+      ],
+      "prefix_steps": 8,
+      "assisted_task_success": true,
+      "autonomous_score_eligible": false,
+      "boundary_verified": true,
+      "after_handoff": {
+        "shots": 4,
+        "hits": 4,
+        "kills": 1,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.15,
+        "first_shot_seconds": 0.15,
+        "first_hit_seconds": 0.15,
+        "longest_noop_seconds": 1.75,
+        "longest_blocked_seconds": 0.0,
+        "turn_direction_changes": 4,
+        "postkill_displacement": 19.078244470948682,
+        "moved_after_kill": true,
+        "killed_then_failed": false,
+        "steps": 126,
+        "simulation_seconds": 6.3
+      },
+      "post_handoff_shots": 4,
+      "post_handoff_hits": 4,
+      "post_handoff_kills": 1,
+      "total_simulation_seconds": 6.7000327,
+      "completed_episode": true
+    },
+    {
+      "id": "T15-prefix-39",
+      "task": "T15",
+      "labels": [
+        "first_expert_action"
+      ],
+      "prefix_steps": 39,
+      "assisted_task_success": true,
+      "autonomous_score_eligible": false,
+      "boundary_verified": true,
+      "after_handoff": {
+        "shots": 5,
+        "hits": 4,
+        "kills": 1,
+        "shots_without_live_target": 1,
+        "first_action_seconds": 0.05,
+        "first_shot_seconds": 0.05,
+        "first_hit_seconds": 0.05,
+        "longest_noop_seconds": 0.4,
+        "longest_blocked_seconds": 0.0,
+        "turn_direction_changes": 8,
+        "postkill_displacement": 18.954534249179876,
+        "moved_after_kill": true,
+        "killed_then_failed": false,
+        "steps": 101,
+        "simulation_seconds": 5.05
+      },
+      "post_handoff_shots": 5,
+      "post_handoff_hits": 4,
+      "post_handoff_kills": 1,
+      "total_simulation_seconds": 7.0000367,
+      "completed_episode": true
+    },
+    {
+      "id": "T15-prefix-55",
+      "task": "T15",
+      "labels": [
+        "first_shot_or_forward"
+      ],
+      "prefix_steps": 55,
+      "assisted_task_success": true,
+      "autonomous_score_eligible": false,
+      "boundary_verified": true,
+      "after_handoff": {
+        "shots": 2,
+        "hits": 2,
+        "kills": 1,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.1,
+        "first_shot_seconds": 0.1,
+        "first_hit_seconds": 0.1,
+        "longest_noop_seconds": 0.55,
+        "longest_blocked_seconds": 0.0,
+        "turn_direction_changes": 5,
+        "postkill_displacement": 18.974380284918713,
+        "moved_after_kill": true,
+        "killed_then_failed": false,
+        "steps": 88,
+        "simulation_seconds": 4.4
+      },
+      "post_handoff_shots": 1,
+      "post_handoff_hits": 1,
+      "post_handoff_kills": 1,
+      "total_simulation_seconds": 7.1500387,
+      "completed_episode": true
+    },
+    {
+      "id": "T13-prefix-64",
+      "task": "T13",
+      "labels": [
+        "first_shot_or_forward"
+      ],
+      "prefix_steps": 64,
+      "assisted_task_success": true,
+      "autonomous_score_eligible": false,
+      "boundary_verified": true,
+      "after_handoff": {
+        "shots": 9,
+        "hits": 4,
+        "kills": 1,
+        "shots_without_live_target": 5,
+        "first_action_seconds": 0.1,
+        "first_shot_seconds": 0.1,
+        "first_hit_seconds": 0.1,
+        "longest_noop_seconds": 2.15,
+        "longest_blocked_seconds": 0.0,
+        "turn_direction_changes": 2,
+        "postkill_displacement": 15.387202102733038,
+        "moved_after_kill": true,
+        "killed_then_failed": false,
+        "steps": 144,
+        "simulation_seconds": 7.2
+      },
+      "post_handoff_shots": 8,
+      "post_handoff_hits": 3,
+      "post_handoff_kills": 1,
+      "total_simulation_seconds": 10.400013,
+      "completed_episode": true
+    }
+  ],
+  "wait": {
+    "started": 1796333253.2469184,
+    "planned": 1796335053.2469184,
+    "returned": 1796333358.2518115,
+    "trigger": "completion_file"
+  },
+  "limitations": [
+    "Train-only assisted intervention; none count as autonomous successes",
+    "Prefix endpoints preserve observed history; target geometry is diagnostic only",
+    "A successful long prefix does not prove startup or target acquisition learned"
+  ]
+}

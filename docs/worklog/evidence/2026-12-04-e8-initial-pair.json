@@ -1,0 +1,232 @@
+{
+  "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "models": {
+    "E8": {
+      "sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+      "old_failure_from_start": 0,
+      "new_validation": 3,
+      "empty_target_shots": 1,
+      "fixed_prefix_success": 0,
+      "episodes": [
+        {
+          "task": "V01",
+          "success": true,
+          "shots": 2,
+          "hits": 2,
+          "kills": 1,
+          "longest_noop_seconds": 0.1
+        },
+        {
+          "task": "E01",
+          "success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "longest_noop_seconds": 60.0
+        },
+        {
+          "task": "E02",
+          "success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "longest_noop_seconds": 28.5
+        },
+        {
+          "task": "V02",
+          "success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "longest_noop_seconds": 42.5
+        },
+        {
+          "task": "V06",
+          "success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "longest_noop_seconds": 0.6
+        },
+        {
+          "task": "V05",
+          "success": true,
+          "shots": 4,
+          "hits": 2,
+          "kills": 1,
+          "longest_noop_seconds": 0.35
+        },
+        {
+          "task": "V03",
+          "success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "longest_noop_seconds": 60.0
+        },
+        {
+          "task": "V04",
+          "success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "longest_noop_seconds": 60.0
+        }
+      ]
+    },
+    "A-review": {
+      "sha256": "2ca9134531703682d88870f87c34b8816526e14680d5709d5e5d862bc5843567",
+      "old_failure_from_start": 0,
+      "new_validation": 3,
+      "empty_target_shots": 2,
+      "fixed_prefix_success": 0,
+      "episodes": [
+        {
+          "task": "V01",
+          "success": true,
+          "shots": 2,
+          "hits": 2,
+          "kills": 1,
+          "longest_noop_seconds": 0.1
+        },
+        {
+          "task": "E01",
+          "success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "longest_noop_seconds": 60.0
+        },
+        {
+          "task": "E02",
+          "success": false,
+          "shots": 2,
+          "hits": 2,
+          "kills": 0,
+          "longest_noop_seconds": 54.55
+        },
+        {
+          "task": "V02",
+          "success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "longest_noop_seconds": 51.2
+        },
+        {
+          "task": "V06",
+          "success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "longest_noop_seconds": 0.55
+        },
+        {
+          "task": "V05",
+          "success": true,
+          "shots": 6,
+          "hits": 2,
+          "kills": 1,
+          "longest_noop_seconds": 0.3
+        },
+        {
+          "task": "V03",
+          "success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "longest_noop_seconds": 60.0
+        },
+        {
+          "task": "V04",
+          "success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "longest_noop_seconds": 60.0
+        }
+      ]
+    },
+    "B-correct": {
+      "sha256": "df86d852d58a7fe419311357f2ba4c1e7e0a112e616e13225098750c607602ee",
+      "old_failure_from_start": 0,
+      "new_validation": 3,
+      "empty_target_shots": 3,
+      "fixed_prefix_success": 0,
+      "episodes": [
+        {
+          "task": "V01",
+          "success": true,
+          "shots": 2,
+          "hits": 2,
+          "kills": 1,
+          "longest_noop_seconds": 0.2
+        },
+        {
+          "task": "E01",
+          "success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "longest_noop_seconds": 60.0
+        },
+        {
+          "task": "E02",
+          "success": false,
+          "shots": 2,
+          "hits": 2,
+          "kills": 0,
+          "longest_noop_seconds": 54.5
+        },
+        {
+          "task": "V02",
+          "success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "longest_noop_seconds": 51.2
+        },
+        {
+          "task": "V06",
+          "success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "longest_noop_seconds": 0.6
+        },
+        {
+          "task": "V05",
+          "success": true,
+          "shots": 5,
+          "hits": 2,
+          "kills": 1,
+          "longest_noop_seconds": 0.25
+        },
+        {
+          "task": "V03",
+          "success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "longest_noop_seconds": 60.0
+        },
+        {
+          "task": "V04",
+          "success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "longest_noop_seconds": 60.0
+        }
+      ]
+    }
+  },
+  "wait": {
+    "planned_interval_seconds": 2400,
+    "actual_wait_seconds": 390.01408,
+    "return_reason": "completion_file",
+    "next_job": "prefix-job001",
+    "client_stream_read_limit_seconds": 60,
+    "zero_sampling_for_40_minutes_verified": false
+  }
+}

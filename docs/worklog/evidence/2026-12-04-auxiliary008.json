@@ -1,0 +1,33 @@
+{
+  "audit": {
+    "status": "completed",
+    "admission_passed": true,
+    "learning_gate": false,
+    "counts": {
+      "fit": {
+        "samples": 3255,
+        "positive": 91,
+        "negative": 3164,
+        "false_negative": 0,
+        "false_positive": 15
+      },
+      "holdout": {
+        "samples": 2155,
+        "positive": 35,
+        "negative": 2120,
+        "false_negative": 0,
+        "false_positive": 1
+      }
+    },
+    "manifest_sha256": "2cdc9712ccae6f99a206aca5ad9a5095f2c69087d9208d21dac36c869b1b5393",
+    "policy_expert_labels": 0,
+    "dev_validation_test_samples": 0,
+    "model_updates": 0,
+    "reason": "Proceed only if model encountered new positive errors in approved fit sources",
+    "rows": 5410
+  },
+  "compute_seconds": 156.68298366852105,
+  "engines": 9,
+  "learning_updates": 0,
+  "decision": "not trained: no positive errors in new fit frames"
+}

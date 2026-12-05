@@ -1,0 +1,105 @@
+{
+  "status": "completed",
+  "wall_seconds": 81.2598227802664,
+  "learning_updates": 0,
+  "model": {
+    "kind": "verified_plan_checkpoint",
+    "checkpoint_name": "checkpoint-001152.pt",
+    "checkpoint_sha256": "e3bb64170777e5b1c2d07a48adb61b836c60dd51f69127eaed3a652be6554c56",
+    "frozen_sha256": "b4252404aefbf1b6d4ee300d1c43d078d5c2d8de888ce96da8ce4f086edfe428",
+    "training_identity": "e6dbdb13dfb4918d01665f030968ef935fc55a243025889366ff1b51ead67c1d",
+    "data_identity": "e79855bf3019be5773074637f9e5f778285cb2af61ba4ef90868c82d118a8939",
+    "updates": 1152,
+    "expert_windows": 16192,
+    "observation_projection": "source_projection_v1",
+    "optimizer_resumed": false,
+    "recurrent_state_resumed": false
+  },
+  "verification": {
+    "observed_at": "2026-12-03T06:12:13.234105+00:00",
+    "verified_files": 604,
+    "changed": []
+  },
+  "runs": [
+    {
+      "trial": "T01",
+      "cut": 21,
+      "assisted_engine_success": true,
+      "prefix_check": {
+        "passed": true,
+        "errors": {},
+        "tolerances": {
+          "position": 0.02,
+          "yaw": 0.03,
+          "pitch": 0.03
+        }
+      },
+      "suffix_counters": {
+        "shots": 0,
+        "hits": 0,
+        "kills": 0
+      },
+      "movement_ticks": 224
+    },
+    {
+      "trial": "T01",
+      "cut": 29,
+      "assisted_engine_success": true,
+      "prefix_check": {
+        "passed": true,
+        "errors": {},
+        "tolerances": {
+          "position": 0.02,
+          "yaw": 0.03,
+          "pitch": 0.03
+        }
+      },
+      "suffix_counters": {
+        "shots": 0,
+        "hits": 0,
+        "kills": 0
+      },
+      "movement_ticks": 225
+    },
+    {
+      "trial": "T07",
+      "cut": 28,
+      "assisted_engine_success": false,
+      "prefix_check": {
+        "passed": true,
+        "errors": {},
+        "tolerances": {
+          "position": 0.02,
+          "yaw": 0.03,
+          "pitch": 0.03
+        }
+      },
+      "suffix_counters": {
+        "shots": 0,
+        "hits": 0,
+        "kills": 0
+      },
+      "movement_ticks": 0
+    },
+    {
+      "trial": "T07",
+      "cut": 36,
+      "assisted_engine_success": false,
+      "prefix_check": {
+        "passed": true,
+        "errors": {},
+        "tolerances": {
+          "position": 0.02,
+          "yaw": 0.03,
+          "pitch": 0.03
+        }
+      },
+      "suffix_counters": {
+        "shots": 0,
+        "hits": 0,
+        "kills": 0
+      },
+      "movement_ticks": 12
+    }
+  ]
+}

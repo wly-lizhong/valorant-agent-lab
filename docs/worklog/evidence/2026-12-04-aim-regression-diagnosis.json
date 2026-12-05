@@ -1,0 +1,565 @@
+{
+  "status": "completed",
+  "seconds": 0.2731113191694021,
+  "learning_updates": 0,
+  "engine_sessions": 0,
+  "train_eligible": false,
+  "episodes": [
+    {
+      "id": "dev-aim_offset-20",
+      "condition": "baseline",
+      "pre_first_shot_frames": 75,
+      "mode_counts": {
+        "combat": 32,
+        "observation_hold": 25,
+        "navigation": 18
+      },
+      "accepted": 32,
+      "rejected_with_proposal": 43,
+      "acceptance_changes": 20,
+      "aligned": 5,
+      "stable2": 2,
+      "probability": {
+        "50": 0.3479587733745575,
+        "90": 0.8610714077949524,
+        "95": 0.9519574224948884,
+        "99": 0.9695324456691743
+      },
+      "accepted_pixel_error": [
+        {
+          "50": 2.648015873015865,
+          "90": 6.900000000000002,
+          "95": 14.816568627450978,
+          "99": 19.22638431372549
+        },
+        {
+          "50": 2.3599999999999994,
+          "90": 4.803999999999998,
+          "95": 12.97599999999999,
+          "99": 20.72
+        }
+      ],
+      "combat_turn_sign_flips": {
+        "yaw": 8,
+        "pitch": 14
+      },
+      "stationary_adjacent": 21,
+      "low_overlap_changes": 8,
+      "static_target_innovation_degrees": [
+        {
+          "50": 0.36772084953876316,
+          "90": 0.7714977264771894,
+          "95": 0.7744427600964432,
+          "99": 0.8006067045789799
+        },
+        {
+          "50": 0.9914994110155415,
+          "90": 2.777790453976387,
+          "95": 2.8188843208704926,
+          "99": 5.355049571392665
+        }
+      ],
+      "high_iou_innovation_degrees": [
+        {
+          "50": 0.2641983598190045,
+          "90": 0.5106830708867695,
+          "95": 0.536110795596218,
+          "99": 0.5564529753637769
+        },
+        {
+          "50": 0.0004445044823769839,
+          "90": 0.6334533982843246,
+          "95": 0.8114569756657097,
+          "99": 0.9538598375708185
+        }
+      ],
+      "warning": "No full diagnostic head projections stored; innovations are diagnostic hypothesis, not ground truth aim error. No RGB history reconstruction."
+    },
+    {
+      "id": "dev-aim_offset-20",
+      "condition": "combined",
+      "pre_first_shot_frames": 488,
+      "mode_counts": {
+        "combat": 107,
+        "observation_hold": 199,
+        "navigation": 182
+      },
+      "accepted": 107,
+      "rejected_with_proposal": 381,
+      "acceptance_changes": 120,
+      "aligned": 3,
+      "stable2": 2,
+      "probability": {
+        "50": 0.14711949229240417,
+        "90": 0.8457251489162445,
+        "95": 0.9467874616384505,
+        "99": 0.9888745498657227
+      },
+      "accepted_pixel_error": [
+        {
+          "50": 4.440815448760986,
+          "90": 14.770458522666189,
+          "95": 19.505768403751837,
+          "99": 23.16600271526067
+        },
+        {
+          "50": 2.5814659212529705,
+          "90": 7.2058694994449635,
+          "95": 7.945368790328503,
+          "99": 8.728927068710327
+        }
+      ],
+      "combat_turn_sign_flips": {
+        "yaw": 34,
+        "pitch": 38
+      },
+      "stationary_adjacent": 36,
+      "low_overlap_changes": 9,
+      "static_target_innovation_degrees": [
+        {
+          "50": 0.5984343625591675,
+          "90": 2.2522125168354403,
+          "95": 2.683302844910646,
+          "99": 3.9145486513245418
+        },
+        {
+          "50": 0.7975165937789719,
+          "90": 2.8018649821478148,
+          "95": 3.3687095967130385,
+          "99": 5.4012227238030475
+        }
+      ],
+      "high_iou_innovation_degrees": [
+        {
+          "50": 0.24533364669280444,
+          "90": 0.8486043229063681,
+          "95": 1.3344196296008657,
+          "99": 2.04079516462557
+        },
+        {
+          "50": 0.06053414132869461,
+          "90": 1.0820546697378568,
+          "95": 1.273953325911806,
+          "99": 1.5722721035576463
+        }
+      ],
+      "warning": "No full diagnostic head projections stored; innovations are diagnostic hypothesis, not ground truth aim error. No RGB history reconstruction."
+    },
+    {
+      "id": "dev-aim_offset-21",
+      "condition": "baseline",
+      "pre_first_shot_frames": 414,
+      "mode_counts": {
+        "combat": 151,
+        "observation_hold": 183,
+        "navigation": 80
+      },
+      "accepted": 151,
+      "rejected_with_proposal": 263,
+      "acceptance_changes": 144,
+      "aligned": 13,
+      "stable2": 3,
+      "probability": {
+        "50": 0.41128773987293243,
+        "90": 0.8429363012313843,
+        "95": 0.9077096283435819,
+        "99": 0.9616335743665695
+      },
+      "accepted_pixel_error": [
+        {
+          "50": 3.0,
+          "90": 7.342857142857156,
+          "95": 10.0,
+          "99": 12.200000000000003
+        },
+        {
+          "50": 2.0799999999999983,
+          "90": 5.640000000000001,
+          "95": 8.200000000000003,
+          "99": 13.579999999999998
+        }
+      ],
+      "combat_turn_sign_flips": {
+        "yaw": 48,
+        "pitch": 51
+      },
+      "stationary_adjacent": 75,
+      "low_overlap_changes": 32,
+      "static_target_innovation_degrees": [
+        {
+          "50": 0.7651857005858458,
+          "90": 3.3142684474657016,
+          "95": 4.211359795921408,
+          "99": 5.8026091992820055
+        },
+        {
+          "50": 0.9407279021971409,
+          "90": 2.7141436545521564,
+          "95": 3.3175278567116377,
+          "99": 6.546688396920164
+        }
+      ],
+      "high_iou_innovation_degrees": [
+        {
+          "50": 0.19968344038360714,
+          "90": 1.2409430979593008,
+          "95": 1.3563759449033903,
+          "99": 3.672111413922652
+        },
+        {
+          "50": 0.0006629792402520485,
+          "90": 0.41332702423453127,
+          "95": 1.0375231469959891,
+          "99": 3.563166352153876
+        }
+      ],
+      "warning": "No full diagnostic head projections stored; innovations are diagnostic hypothesis, not ground truth aim error. No RGB history reconstruction."
+    },
+    {
+      "id": "dev-aim_offset-21",
+      "condition": "combined",
+      "pre_first_shot_frames": 330,
+      "mode_counts": {
+        "combat": 120,
+        "observation_hold": 146,
+        "navigation": 64
+      },
+      "accepted": 120,
+      "rejected_with_proposal": 210,
+      "acceptance_changes": 119,
+      "aligned": 10,
+      "stable2": 2,
+      "probability": {
+        "50": 0.32165972888469696,
+        "90": 0.9137613773345947,
+        "95": 0.9610205680131912,
+        "99": 0.9909480482339859
+      },
+      "accepted_pixel_error": [
+        {
+          "50": 3.1139758082904976,
+          "90": 9.991108502713699,
+          "95": 12.54063663451001,
+          "99": 14.407437652479858
+        },
+        {
+          "50": 1.469169020354741,
+          "90": 3.651524756431582,
+          "95": 4.223575918376448,
+          "99": 5.282318243086337
+        }
+      ],
+      "combat_turn_sign_flips": {
+        "yaw": 41,
+        "pitch": 43
+      },
+      "stationary_adjacent": 55,
+      "low_overlap_changes": 12,
+      "static_target_innovation_degrees": [
+        {
+          "50": 0.24124672319613683,
+          "90": 2.123618100451589,
+          "95": 2.9208348284908134,
+          "99": 3.2487847280280953
+        },
+        {
+          "50": 0.31404681998377787,
+          "90": 1.4638131145379014,
+          "95": 1.973548155362337,
+          "99": 3.1051021477615905
+        }
+      ],
+      "high_iou_innovation_degrees": [
+        {
+          "50": 0.11780245230572572,
+          "90": 0.2914174586813477,
+          "95": 0.3303272124314556,
+          "99": 0.8809550794091787
+        },
+        {
+          "50": 0.08450799412659152,
+          "90": 0.2833239432927967,
+          "95": 0.3120813442001656,
+          "99": 0.5439348287982801
+        }
+      ],
+      "warning": "No full diagnostic head projections stored; innovations are diagnostic hypothesis, not ground truth aim error. No RGB history reconstruction."
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "condition": "baseline",
+      "pre_first_shot_frames": 136,
+      "mode_counts": {
+        "combat": 27,
+        "observation_hold": 62,
+        "navigation": 47
+      },
+      "accepted": 27,
+      "rejected_with_proposal": 109,
+      "acceptance_changes": 34,
+      "aligned": 3,
+      "stable2": 2,
+      "probability": {
+        "50": 0.27704721689224243,
+        "90": 0.7607852816581726,
+        "95": 0.9186194241046906,
+        "99": 0.9633732497692109
+      },
+      "accepted_pixel_error": [
+        {
+          "50": 2.25,
+          "90": 4.290909090909095,
+          "95": 4.864893617021286,
+          "99": 5.267615248226947
+        },
+        {
+          "50": 2.3599999999999994,
+          "90": 6.447999999999997,
+          "95": 7.032000000000002,
+          "99": 7.525600000000001
+        }
+      ],
+      "combat_turn_sign_flips": {
+        "yaw": 4,
+        "pitch": 8
+      },
+      "stationary_adjacent": 9,
+      "low_overlap_changes": 1,
+      "static_target_innovation_degrees": [
+        {
+          "50": 0.13559053720399938,
+          "90": 0.5789328787810564,
+          "95": 0.6960138468847453,
+          "99": 0.7896786213676966
+        },
+        {
+          "50": 0.14513593722474805,
+          "90": 2.710383103638578,
+          "95": 3.8838357411746816,
+          "99": 4.822597851203566
+        }
+      ],
+      "high_iou_innovation_degrees": [
+        {
+          "50": 0.13559053720399938,
+          "90": 0.52212340513517,
+          "95": 0.6676091100618018,
+          "99": 0.7839976740031078
+        },
+        {
+          "50": 1.9832612929648885e-05,
+          "90": 0.999748667568261,
+          "95": 1.5617027262193912,
+          "99": 2.011265973140297
+        }
+      ],
+      "warning": "No full diagnostic head projections stored; innovations are diagnostic hypothesis, not ground truth aim error. No RGB history reconstruction."
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "condition": "combined",
+      "pre_first_shot_frames": 115,
+      "mode_counts": {
+        "navigation": 41,
+        "combat": 27,
+        "observation_hold": 47
+      },
+      "accepted": 27,
+      "rejected_with_proposal": 88,
+      "acceptance_changes": 32,
+      "aligned": 2,
+      "stable2": 1,
+      "probability": {
+        "50": 0.16077078878879547,
+        "90": 0.7899046063423159,
+        "95": 0.9159301578998564,
+        "99": 0.9845123815536498
+      },
+      "accepted_pixel_error": [
+        {
+          "50": 2.942652903497219,
+          "90": 7.566006901966684,
+          "95": 8.35610896189298,
+          "99": 10.224141322060987
+        },
+        {
+          "50": 1.5970492482185392,
+          "90": 3.9983113110065487,
+          "95": 4.118785265088084,
+          "99": 5.4232807296752945
+        }
+      ],
+      "combat_turn_sign_flips": {
+        "yaw": 8,
+        "pitch": 8
+      },
+      "stationary_adjacent": 11,
+      "low_overlap_changes": 2,
+      "static_target_innovation_degrees": [
+        {
+          "50": 0.38214793379074186,
+          "90": 0.9350214684715494,
+          "95": 1.0633381512236142,
+          "99": 1.165991497425266
+        },
+        {
+          "50": 0.11023455739044064,
+          "90": 1.6942395018131626,
+          "95": 1.6977470463759443,
+          "99": 1.7005530820261696
+        }
+      ],
+      "high_iou_innovation_degrees": [
+        {
+          "50": 0.3108171847149992,
+          "90": 1.0120114781227882,
+          "95": 1.1018331560492336,
+          "99": 1.1736904983903897
+        },
+        {
+          "50": 0.064536441890378,
+          "90": 0.7141170452601637,
+          "95": 0.7479783002115021,
+          "99": 0.775067304172573
+        }
+      ],
+      "warning": "No full diagnostic head projections stored; innovations are diagnostic hypothesis, not ground truth aim error. No RGB history reconstruction."
+    },
+    {
+      "id": "old-capture_right-145",
+      "condition": "baseline",
+      "pre_first_shot_frames": 465,
+      "mode_counts": {
+        "combat": 465
+      },
+      "accepted": 465,
+      "rejected_with_proposal": 0,
+      "acceptance_changes": 0,
+      "aligned": 92,
+      "stable2": 2,
+      "probability": {
+        "50": 0.996905505657196,
+        "90": 0.9997275710105896,
+        "95": 0.9998840808868408,
+        "99": 0.999971685409546
+      },
+      "accepted_pixel_error": [
+        {
+          "50": 20.89090909090909,
+          "90": 21.971206896551717,
+          "95": 22.198075380914183,
+          "99": 22.456944444444442
+        },
+        {
+          "50": 1.3199999999999932,
+          "90": 3.480000000000004,
+          "95": 3.991999999999997,
+          "99": 5.6288
+        }
+      ],
+      "combat_turn_sign_flips": {
+        "yaw": 153,
+        "pitch": 131
+      },
+      "stationary_adjacent": 464,
+      "low_overlap_changes": 269,
+      "static_target_innovation_degrees": [
+        {
+          "50": 0.12163794705137494,
+          "90": 0.36352689685242373,
+          "95": 0.44178745898048827,
+          "99": 0.5760436661526511
+        },
+        {
+          "50": 0.44276833276761346,
+          "90": 1.4903317468781532,
+          "95": 1.7372102223135482,
+          "99": 2.278877496309922
+        }
+      ],
+      "high_iou_innovation_degrees": [
+        {
+          "50": 0.059090551035768435,
+          "90": 0.21322814280258928,
+          "95": 0.24444320970688294,
+          "99": 0.3490882819174993
+        },
+        {
+          "50": 0.06622203315331746,
+          "90": 0.5399330627360388,
+          "95": 0.6468184655639659,
+          "99": 0.7981563388620219
+        }
+      ],
+      "warning": "No full diagnostic head projections stored; innovations are diagnostic hypothesis, not ground truth aim error. No RGB history reconstruction."
+    },
+    {
+      "id": "old-capture_right-145",
+      "condition": "combined",
+      "pre_first_shot_frames": 26,
+      "mode_counts": {
+        "combat": 26
+      },
+      "accepted": 26,
+      "rejected_with_proposal": 0,
+      "acceptance_changes": 0,
+      "aligned": 5,
+      "stable2": 1,
+      "probability": {
+        "50": 0.9988449811935425,
+        "90": 0.9997933506965637,
+        "95": 0.9999011904001236,
+        "99": 0.999953955411911
+      },
+      "accepted_pixel_error": [
+        {
+          "50": 7.031685692754131,
+          "90": 22.439090730656503,
+          "95": 40.37051858393504,
+          "99": 46.27930160810831
+        },
+        {
+          "50": 0.4046728645265105,
+          "90": 1.1441894166171593,
+          "95": 1.2836140434444019,
+          "99": 1.3464312050119034
+        }
+      ],
+      "combat_turn_sign_flips": {
+        "yaw": 7,
+        "pitch": 6
+      },
+      "stationary_adjacent": 25,
+      "low_overlap_changes": 9,
+      "static_target_innovation_degrees": [
+        {
+          "50": 0.22560899774794585,
+          "90": 0.4290234096362135,
+          "95": 0.5589027054261194,
+          "99": 0.7009551559357247
+        },
+        {
+          "50": 0.34729070728630684,
+          "90": 0.692811651338326,
+          "95": 0.7108246330089448,
+          "99": 0.7439135252785307
+        }
+      ],
+      "high_iou_innovation_degrees": [
+        {
+          "50": 0.12426821182810854,
+          "90": 0.22413016075050018,
+          "95": 0.229868795173523,
+          "99": 0.23445970271194125
+        },
+        {
+          "50": 0.056350550713179785,
+          "90": 0.2104266902404513,
+          "95": 0.2788586987633791,
+          "99": 0.3336043055817213
+        }
+      ],
+      "warning": "No full diagnostic head projections stored; innovations are diagnostic hypothesis, not ground truth aim error. No RGB history reconstruction."
+    }
+  ]
+}

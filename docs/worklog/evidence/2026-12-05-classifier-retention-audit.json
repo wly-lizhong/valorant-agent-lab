@@ -1,0 +1,40 @@
+{
+  "status": "completed",
+  "updates": 0,
+  "groups": {
+    "old": {
+      "new_fit_false_positive": 62,
+      "reason": {
+        "off_head": 35,
+        "no_visible_head": 27
+      },
+      "source_counts": {
+        "episode-8561c3e5b9fc4b48": 3,
+        "episode-baa446cf715445e8": 24,
+        "episode-7432a2c8c1c04bab": 4,
+        "episode-407a41c7d2084ebc": 2,
+        "episode-350346b25fdc4424": 9,
+        "episode-54bf36103285413d": 7,
+        "episode-c1d4a17799b04a73": 8,
+        "episode-610f451cc3a9497f": 3,
+        "episode-3022554e21da4cea": 2
+      },
+      "initial_fit_negative_below_threshold": 7972
+    },
+    "rollout": {
+      "new_fit_false_positive": 84,
+      "reason": {
+        "no_visible_head": 22,
+        "off_head": 62
+      },
+      "source_counts": {
+        "episode-c1d4a17799b04a73": 30,
+        "episode-baa446cf715445e8": 36,
+        "episode-8561c3e5b9fc4b48": 17,
+        "episode-3022554e21da4cea": 1
+      },
+      "initial_fit_negative_below_threshold": 6201
+    }
+  },
+  "wall_seconds": 1.4151310212910175
+}

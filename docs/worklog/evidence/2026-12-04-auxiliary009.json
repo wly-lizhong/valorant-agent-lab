@@ -1,0 +1,536 @@
+{
+  "audit": {
+    "status": "completed",
+    "admission_passed": true,
+    "learning_gate": true,
+    "counts": {
+      "fit": {
+        "samples": 6930,
+        "positive": 622,
+        "negative": 6308,
+        "false_negative": 281,
+        "false_positive": 50
+      },
+      "holdout": {
+        "samples": 5408,
+        "positive": 288,
+        "negative": 5120,
+        "false_negative": 3,
+        "false_positive": 20
+      }
+    },
+    "manifest_sha256": "d05abcb63b879ab7cbbf1b7042567a3a5c27533b59a50450c780a19569772075",
+    "per_origin": {
+      "episode-0d48fda96b024dae": {
+        "role": "holdout",
+        "positive": 0,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "episode-28c1e3c028f04cdc": {
+        "role": "holdout",
+        "positive": 161,
+        "false_negative": 3,
+        "false_positive": 12
+      },
+      "episode-3022554e21da4cea": {
+        "role": "fit",
+        "positive": 91,
+        "false_negative": 15,
+        "false_positive": 29
+      },
+      "episode-535bc0a3ab9d4b3e": {
+        "role": "holdout",
+        "positive": 127,
+        "false_negative": 0,
+        "false_positive": 8
+      },
+      "episode-7a26c8f3fae641e3": {
+        "role": "holdout",
+        "positive": 0,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "episode-8561c3e5b9fc4b48": {
+        "role": "fit",
+        "positive": 210,
+        "false_negative": 83,
+        "false_positive": 8
+      },
+      "episode-9dd812b96f2246be": {
+        "role": "fit",
+        "positive": 0,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "episode-baa446cf715445e8": {
+        "role": "fit",
+        "positive": 160,
+        "false_negative": 87,
+        "false_positive": 8
+      },
+      "episode-c1d4a17799b04a73": {
+        "role": "fit",
+        "positive": 161,
+        "false_negative": 96,
+        "false_positive": 5
+      }
+    },
+    "policy_expert_labels": 0,
+    "dev_validation_test_samples": 0,
+    "model_updates": 0,
+    "reason": "Proceed only if model encountered new positive errors in approved fit sources",
+    "rows": 12338
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewed_at": "2026-12-04T19:06:00.054530+08:00",
+    "manifest_sha256": "d05abcb63b879ab7cbbf1b7042567a3a5c27533b59a50450c780a19569772075",
+    "contact_sha256": "046f2890573a75dbdfb563a42c6ecd398950fe738b2b70919dd172c190339a22",
+    "visual_examples": 15,
+    "positive_examples": "Visible head projection agrees with rendered target in inspected examples",
+    "negative_examples": "Weapon/environment and death animation; no action labels",
+    "limit": "Not a manual audit of every candidate; frozen machine provenance and image SHA enforced"
+  },
+  "compute_seconds": 245.4935206156224,
+  "actual_updates": 128,
+  "checkpoint_sha256": "cef4c08c4e079b5915c27844ff4d032578e104af3e71649d36b477cc077f1a4b",
+  "before": {
+    "old_fit": {
+      "classification": {
+        "total": {
+          "n": 8925,
+          "positive": 813,
+          "negative": 8112,
+          "true_positive": 813,
+          "false_negative": 0,
+          "false_positive": 75,
+          "true_negative": 8037
+        },
+        "by_reason": {
+          "no_visible_head": {
+            "n": 3985,
+            "positive": 0,
+            "negative": 3985,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 45,
+            "true_negative": 3940
+          },
+          "off_head": {
+            "n": 4127,
+            "positive": 0,
+            "negative": 4127,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 30,
+            "true_negative": 4097
+          },
+          "visible_head": {
+            "n": 813,
+            "positive": 813,
+            "negative": 0,
+            "true_positive": 813,
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 0
+          }
+        }
+      },
+      "localization": {
+        "n": 813,
+        "median_error_pixels": [
+          -0.033477783203125,
+          0.11574554443359375
+        ],
+        "abs_p95_pixels": [
+          1.1830962896347046,
+          0.9855141639709473
+        ],
+        "within_2px_fraction": 0.9790897908979089
+      }
+    },
+    "old_holdout": {
+      "classification": {
+        "total": {
+          "n": 2380,
+          "positive": 160,
+          "negative": 2220,
+          "true_positive": 160,
+          "false_negative": 0,
+          "false_positive": 6,
+          "true_negative": 2214
+        },
+        "by_reason": {
+          "no_visible_head": {
+            "n": 1018,
+            "positive": 0,
+            "negative": 1018,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 4,
+            "true_negative": 1014
+          },
+          "off_head": {
+            "n": 1202,
+            "positive": 0,
+            "negative": 1202,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 2,
+            "true_negative": 1200
+          },
+          "visible_head": {
+            "n": 160,
+            "positive": 160,
+            "negative": 0,
+            "true_positive": 160,
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 0
+          }
+        }
+      },
+      "localization": {
+        "n": 160,
+        "median_error_pixels": [
+          0.171478271484375,
+          0.14127159118652344
+        ],
+        "abs_p95_pixels": [
+          1.0335644483566284,
+          1.3799694776535034
+        ],
+        "within_2px_fraction": 0.9875
+      }
+    },
+    "rollout_fit": {
+      "classification": {
+        "total": {
+          "n": 6930,
+          "positive": 622,
+          "negative": 6308,
+          "true_positive": 341,
+          "false_negative": 281,
+          "false_positive": 50,
+          "true_negative": 6258
+        },
+        "by_reason": {
+          "no_visible_head": {
+            "n": 3199,
+            "positive": 0,
+            "negative": 3199,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 38,
+            "true_negative": 3161
+          },
+          "off_head": {
+            "n": 3109,
+            "positive": 0,
+            "negative": 3109,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 12,
+            "true_negative": 3097
+          },
+          "visible_head": {
+            "n": 622,
+            "positive": 622,
+            "negative": 0,
+            "true_positive": 341,
+            "false_negative": 281,
+            "false_positive": 0,
+            "true_negative": 0
+          }
+        }
+      },
+      "localization": {
+        "n": 622,
+        "median_error_pixels": [
+          -0.044345855712890625,
+          -1.1434822082519531
+        ],
+        "abs_p95_pixels": [
+          2.824876546859741,
+          3.5148534774780273
+        ],
+        "within_2px_fraction": 0.567524115755627
+      }
+    },
+    "rollout_holdout": {
+      "classification": {
+        "total": {
+          "n": 5408,
+          "positive": 288,
+          "negative": 5120,
+          "true_positive": 285,
+          "false_negative": 3,
+          "false_positive": 20,
+          "true_negative": 5100
+        },
+        "by_reason": {
+          "no_visible_head": {
+            "n": 3414,
+            "positive": 0,
+            "negative": 3414,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 12,
+            "true_negative": 3402
+          },
+          "off_head": {
+            "n": 1706,
+            "positive": 0,
+            "negative": 1706,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 8,
+            "true_negative": 1698
+          },
+          "visible_head": {
+            "n": 288,
+            "positive": 288,
+            "negative": 0,
+            "true_positive": 285,
+            "false_negative": 3,
+            "false_positive": 0,
+            "true_negative": 0
+          }
+        }
+      },
+      "localization": {
+        "n": 288,
+        "median_error_pixels": [
+          0.035419464111328125,
+          -0.7614212036132812
+        ],
+        "abs_p95_pixels": [
+          1.431105613708496,
+          3.462568998336792
+        ],
+        "within_2px_fraction": 0.7083333333333334
+      }
+    }
+  },
+  "after": {
+    "old_fit": {
+      "classification": {
+        "total": {
+          "n": 8925,
+          "positive": 813,
+          "negative": 8112,
+          "true_positive": 813,
+          "false_negative": 0,
+          "false_positive": 116,
+          "true_negative": 7996
+        },
+        "by_reason": {
+          "no_visible_head": {
+            "n": 3985,
+            "positive": 0,
+            "negative": 3985,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 70,
+            "true_negative": 3915
+          },
+          "off_head": {
+            "n": 4127,
+            "positive": 0,
+            "negative": 4127,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 46,
+            "true_negative": 4081
+          },
+          "visible_head": {
+            "n": 813,
+            "positive": 813,
+            "negative": 0,
+            "true_positive": 813,
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 0
+          }
+        }
+      },
+      "localization": {
+        "n": 813,
+        "median_error_pixels": [
+          -0.09246826171875,
+          -0.18201446533203125
+        ],
+        "abs_p95_pixels": [
+          1.1488336324691772,
+          1.0498992204666138
+        ],
+        "within_2px_fraction": 0.97539975399754
+      }
+    },
+    "old_holdout": {
+      "classification": {
+        "total": {
+          "n": 2380,
+          "positive": 160,
+          "negative": 2220,
+          "true_positive": 160,
+          "false_negative": 0,
+          "false_positive": 12,
+          "true_negative": 2208
+        },
+        "by_reason": {
+          "no_visible_head": {
+            "n": 1018,
+            "positive": 0,
+            "negative": 1018,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 9,
+            "true_negative": 1009
+          },
+          "off_head": {
+            "n": 1202,
+            "positive": 0,
+            "negative": 1202,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 3,
+            "true_negative": 1199
+          },
+          "visible_head": {
+            "n": 160,
+            "positive": 160,
+            "negative": 0,
+            "true_positive": 160,
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 0
+          }
+        }
+      },
+      "localization": {
+        "n": 160,
+        "median_error_pixels": [
+          -0.060710906982421875,
+          -0.05535888671875
+        ],
+        "abs_p95_pixels": [
+          0.7761906385421753,
+          1.6533513069152832
+        ],
+        "within_2px_fraction": 0.9875
+      }
+    },
+    "rollout_fit": {
+      "classification": {
+        "total": {
+          "n": 6930,
+          "positive": 622,
+          "negative": 6308,
+          "true_positive": 620,
+          "false_negative": 2,
+          "false_positive": 94,
+          "true_negative": 6214
+        },
+        "by_reason": {
+          "no_visible_head": {
+            "n": 3199,
+            "positive": 0,
+            "negative": 3199,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 63,
+            "true_negative": 3136
+          },
+          "off_head": {
+            "n": 3109,
+            "positive": 0,
+            "negative": 3109,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 31,
+            "true_negative": 3078
+          },
+          "visible_head": {
+            "n": 622,
+            "positive": 622,
+            "negative": 0,
+            "true_positive": 620,
+            "false_negative": 2,
+            "false_positive": 0,
+            "true_negative": 0
+          }
+        }
+      },
+      "localization": {
+        "n": 622,
+        "median_error_pixels": [
+          -0.07753753662109375,
+          -0.2592811584472656
+        ],
+        "abs_p95_pixels": [
+          2.4096243381500244,
+          2.0303759574890137
+        ],
+        "within_2px_fraction": 0.8794212218649518
+      }
+    },
+    "rollout_holdout": {
+      "classification": {
+        "total": {
+          "n": 5408,
+          "positive": 288,
+          "negative": 5120,
+          "true_positive": 288,
+          "false_negative": 0,
+          "false_positive": 62,
+          "true_negative": 5058
+        },
+        "by_reason": {
+          "no_visible_head": {
+            "n": 3414,
+            "positive": 0,
+            "negative": 3414,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 43,
+            "true_negative": 3371
+          },
+          "off_head": {
+            "n": 1706,
+            "positive": 0,
+            "negative": 1706,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 19,
+            "true_negative": 1687
+          },
+          "visible_head": {
+            "n": 288,
+            "positive": 288,
+            "negative": 0,
+            "true_positive": 288,
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 0
+          }
+        }
+      },
+      "localization": {
+        "n": 288,
+        "median_error_pixels": [
+          -0.05689239501953125,
+          -0.5413284301757812
+        ],
+        "abs_p95_pixels": [
+          1.4315921068191528,
+          2.00014328956604
+        ],
+        "within_2px_fraction": 0.9270833333333334
+      }
+    }
+  },
+  "train_seconds": 1.058554019778967,
+  "policy_updates": 0
+}

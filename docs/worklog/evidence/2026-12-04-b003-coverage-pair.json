@@ -1,0 +1,614 @@
+{
+  "schema": "b003-coverage-pair-review-v1",
+  "comparison": {
+    "baseline012": {
+      "newdev48": {
+        "success": 19,
+        "n": 48,
+        "categories": {
+          "aim_offset": {
+            "success": 2,
+            "n": 8,
+            "shots": 3,
+            "hits": 2,
+            "kills": 2,
+            "unnecessary_shots": 1,
+            "no_shots": 6,
+            "killed_then_failed": 0,
+            "moved_after_kill": 2,
+            "noop_over3": 6,
+            "blocked_over3": 0
+          },
+          "clear_route": {
+            "success": 4,
+            "n": 8,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 8,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 4,
+            "blocked_over3": 0
+          },
+          "kill_continue": {
+            "success": 5,
+            "n": 8,
+            "shots": 12,
+            "hits": 6,
+            "kills": 5,
+            "unnecessary_shots": 2,
+            "no_shots": 3,
+            "killed_then_failed": 0,
+            "moved_after_kill": 5,
+            "noop_over3": 3,
+            "blocked_over3": 0
+          },
+          "move_engage": {
+            "success": 1,
+            "n": 8,
+            "shots": 81,
+            "hits": 8,
+            "kills": 1,
+            "unnecessary_shots": 0,
+            "no_shots": 4,
+            "killed_then_failed": 0,
+            "moved_after_kill": 1,
+            "noop_over3": 6,
+            "blocked_over3": 0
+          },
+          "startup_recovery": {
+            "success": 3,
+            "n": 8,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 8,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 5,
+            "blocked_over3": 0
+          },
+          "turn_back": {
+            "success": 4,
+            "n": 8,
+            "shots": 6,
+            "hits": 4,
+            "kills": 4,
+            "unnecessary_shots": 2,
+            "no_shots": 4,
+            "killed_then_failed": 0,
+            "moved_after_kill": 4,
+            "noop_over3": 4,
+            "blocked_over3": 0
+          }
+        },
+        "episodes_per_hour": 164.4092747880953
+      },
+      "old12": {
+        "success": 10,
+        "n": 12,
+        "categories": {
+          "capture_clear_left": {
+            "success": 2,
+            "n": 2,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 2,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 0,
+            "blocked_over3": 0
+          },
+          "capture_clear_right": {
+            "success": 2,
+            "n": 2,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 2,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 0,
+            "blocked_over3": 0
+          },
+          "capture_left": {
+            "success": 2,
+            "n": 2,
+            "shots": 4,
+            "hits": 2,
+            "kills": 2,
+            "unnecessary_shots": 2,
+            "no_shots": 0,
+            "killed_then_failed": 0,
+            "moved_after_kill": 2,
+            "noop_over3": 0,
+            "blocked_over3": 0
+          },
+          "capture_right": {
+            "success": 2,
+            "n": 2,
+            "shots": 2,
+            "hits": 2,
+            "kills": 2,
+            "unnecessary_shots": 0,
+            "no_shots": 0,
+            "killed_then_failed": 0,
+            "moved_after_kill": 2,
+            "noop_over3": 0,
+            "blocked_over3": 0
+          },
+          "route": {
+            "success": 2,
+            "n": 2,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 2,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 0,
+            "blocked_over3": 0
+          },
+          "shooting": {
+            "success": 0,
+            "n": 2,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 2,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 2,
+            "blocked_over3": 0
+          }
+        },
+        "episodes_per_hour": 272.52125859378657
+      }
+    },
+    "eval025-A-old": {
+      "newdev48": {
+        "success": 22,
+        "n": 48,
+        "categories": {
+          "aim_offset": {
+            "success": 2,
+            "n": 8,
+            "shots": 2,
+            "hits": 2,
+            "kills": 2,
+            "unnecessary_shots": 0,
+            "no_shots": 6,
+            "killed_then_failed": 0,
+            "moved_after_kill": 2,
+            "noop_over3": 6,
+            "blocked_over3": 0
+          },
+          "clear_route": {
+            "success": 4,
+            "n": 8,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 8,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 4,
+            "blocked_over3": 0
+          },
+          "kill_continue": {
+            "success": 7,
+            "n": 8,
+            "shots": 12,
+            "hits": 7,
+            "kills": 7,
+            "unnecessary_shots": 1,
+            "no_shots": 1,
+            "killed_then_failed": 0,
+            "moved_after_kill": 7,
+            "noop_over3": 1,
+            "blocked_over3": 0
+          },
+          "move_engage": {
+            "success": 4,
+            "n": 8,
+            "shots": 16,
+            "hits": 8,
+            "kills": 4,
+            "unnecessary_shots": 6,
+            "no_shots": 3,
+            "killed_then_failed": 0,
+            "moved_after_kill": 4,
+            "noop_over3": 4,
+            "blocked_over3": 0
+          },
+          "startup_recovery": {
+            "success": 1,
+            "n": 8,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 8,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 7,
+            "blocked_over3": 0
+          },
+          "turn_back": {
+            "success": 4,
+            "n": 8,
+            "shots": 6,
+            "hits": 4,
+            "kills": 4,
+            "unnecessary_shots": 2,
+            "no_shots": 4,
+            "killed_then_failed": 0,
+            "moved_after_kill": 4,
+            "noop_over3": 4,
+            "blocked_over3": 0
+          }
+        },
+        "episodes_per_hour": 178.20301492164205
+      },
+      "old12": {
+        "success": 10,
+        "n": 12,
+        "categories": {
+          "capture_clear_left": {
+            "success": 2,
+            "n": 2,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 2,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 1,
+            "blocked_over3": 0
+          },
+          "capture_clear_right": {
+            "success": 2,
+            "n": 2,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 2,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 0,
+            "blocked_over3": 0
+          },
+          "capture_left": {
+            "success": 2,
+            "n": 2,
+            "shots": 5,
+            "hits": 2,
+            "kills": 2,
+            "unnecessary_shots": 2,
+            "no_shots": 0,
+            "killed_then_failed": 0,
+            "moved_after_kill": 2,
+            "noop_over3": 0,
+            "blocked_over3": 0
+          },
+          "capture_right": {
+            "success": 2,
+            "n": 2,
+            "shots": 2,
+            "hits": 2,
+            "kills": 2,
+            "unnecessary_shots": 0,
+            "no_shots": 0,
+            "killed_then_failed": 0,
+            "moved_after_kill": 2,
+            "noop_over3": 0,
+            "blocked_over3": 0
+          },
+          "route": {
+            "success": 2,
+            "n": 2,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 2,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 0,
+            "blocked_over3": 0
+          },
+          "shooting": {
+            "success": 0,
+            "n": 2,
+            "shots": 5,
+            "hits": 4,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 0,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 2,
+            "blocked_over3": 0
+          }
+        },
+        "episodes_per_hour": 266.38136184209145
+      },
+      "paired_changes": {
+        "newdev48": {
+          "gained": [
+            "dev-aim_offset-09",
+            "dev-move_engage-05",
+            "dev-move_engage-07",
+            "dev-move_engage-11",
+            "dev-kill_continue-07",
+            "dev-kill_continue-11"
+          ],
+          "lost": [
+            "dev-aim_offset-04",
+            "dev-startup_recovery-06",
+            "dev-startup_recovery-08"
+          ]
+        },
+        "old12": {
+          "gained": [],
+          "lost": []
+        }
+      }
+    },
+    "eval025-B-coverage": {
+      "newdev48": {
+        "success": 21,
+        "n": 48,
+        "categories": {
+          "aim_offset": {
+            "success": 4,
+            "n": 8,
+            "shots": 8,
+            "hits": 7,
+            "kills": 4,
+            "unnecessary_shots": 1,
+            "no_shots": 4,
+            "killed_then_failed": 0,
+            "moved_after_kill": 4,
+            "noop_over3": 4,
+            "blocked_over3": 0
+          },
+          "clear_route": {
+            "success": 4,
+            "n": 8,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 8,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 5,
+            "blocked_over3": 0
+          },
+          "kill_continue": {
+            "success": 7,
+            "n": 8,
+            "shots": 69,
+            "hits": 7,
+            "kills": 7,
+            "unnecessary_shots": 1,
+            "no_shots": 1,
+            "killed_then_failed": 0,
+            "moved_after_kill": 7,
+            "noop_over3": 1,
+            "blocked_over3": 0
+          },
+          "move_engage": {
+            "success": 2,
+            "n": 8,
+            "shots": 92,
+            "hits": 4,
+            "kills": 3,
+            "unnecessary_shots": 7,
+            "no_shots": 3,
+            "killed_then_failed": 1,
+            "moved_after_kill": 2,
+            "noop_over3": 5,
+            "blocked_over3": 0
+          },
+          "startup_recovery": {
+            "success": 0,
+            "n": 8,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 8,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 8,
+            "blocked_over3": 0
+          },
+          "turn_back": {
+            "success": 4,
+            "n": 8,
+            "shots": 16,
+            "hits": 4,
+            "kills": 4,
+            "unnecessary_shots": 3,
+            "no_shots": 4,
+            "killed_then_failed": 0,
+            "moved_after_kill": 4,
+            "noop_over3": 4,
+            "blocked_over3": 0
+          }
+        },
+        "episodes_per_hour": 175.095493201944
+      },
+      "old12": {
+        "success": 11,
+        "n": 12,
+        "categories": {
+          "capture_clear_left": {
+            "success": 1,
+            "n": 2,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 2,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 1,
+            "blocked_over3": 0
+          },
+          "capture_clear_right": {
+            "success": 2,
+            "n": 2,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 2,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 0,
+            "blocked_over3": 0
+          },
+          "capture_left": {
+            "success": 2,
+            "n": 2,
+            "shots": 6,
+            "hits": 2,
+            "kills": 2,
+            "unnecessary_shots": 2,
+            "no_shots": 0,
+            "killed_then_failed": 0,
+            "moved_after_kill": 2,
+            "noop_over3": 0,
+            "blocked_over3": 0
+          },
+          "capture_right": {
+            "success": 2,
+            "n": 2,
+            "shots": 5,
+            "hits": 5,
+            "kills": 2,
+            "unnecessary_shots": 0,
+            "no_shots": 0,
+            "killed_then_failed": 0,
+            "moved_after_kill": 2,
+            "noop_over3": 0,
+            "blocked_over3": 0
+          },
+          "route": {
+            "success": 2,
+            "n": 2,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "unnecessary_shots": 0,
+            "no_shots": 2,
+            "killed_then_failed": 0,
+            "moved_after_kill": 0,
+            "noop_over3": 1,
+            "blocked_over3": 0
+          },
+          "shooting": {
+            "success": 2,
+            "n": 2,
+            "shots": 18,
+            "hits": 3,
+            "kills": 2,
+            "unnecessary_shots": 13,
+            "no_shots": 0,
+            "killed_then_failed": 0,
+            "moved_after_kill": 2,
+            "noop_over3": 0,
+            "blocked_over3": 0
+          }
+        },
+        "episodes_per_hour": 275.30215117418646
+      },
+      "paired_changes": {
+        "newdev48": {
+          "gained": [
+            "dev-aim_offset-06",
+            "dev-aim_offset-09",
+            "dev-aim_offset-10",
+            "dev-move_engage-08",
+            "dev-kill_continue-07",
+            "dev-kill_continue-11"
+          ],
+          "lost": [
+            "dev-aim_offset-05",
+            "dev-startup_recovery-06",
+            "dev-startup_recovery-08",
+            "dev-startup_recovery-10"
+          ]
+        },
+        "old12": {
+          "gained": [
+            "old-shooting-144",
+            "old-shooting-145"
+          ],
+          "lost": [
+            "old-capture_clear_left-145"
+          ]
+        }
+      }
+    }
+  },
+  "training": {
+    "A-old": {
+      "training_call_seconds": 125.08903721533716,
+      "expert_frames_per_second_including_validation_and_save": 261.95740833459956,
+      "core_update_expert_frames_per_second": 382.65720867301064,
+      "gpu_samples": 124,
+      "gpu_mean_percent": 24.508064516129032,
+      "peak_allocated_mib": 1022.89892578125,
+      "gpu_timestamp_timezone": "+08:00 verified by server date",
+      "sampling_bounds": {
+        "start": 1796316271.37489,
+        "end": 1796316396.4639273,
+        "basis": "done.json server mtime minus training call_seconds; +08:00 GPU timestamps; approximation excludes subprocess shell start"
+      }
+    },
+    "B-coverage": {
+      "training_call_seconds": 129.26279694400728,
+      "expert_frames_per_second_including_validation_and_save": 253.49907919905294,
+      "core_update_expert_frames_per_second": 370.9333356742651,
+      "gpu_samples": 129,
+      "gpu_mean_percent": 23.06201550387597,
+      "peak_allocated_mib": 1021.896484375,
+      "gpu_timestamp_timezone": "+08:00 verified by server date",
+      "sampling_bounds": {
+        "start": 1796316399.4932349,
+        "end": 1796316528.7560318,
+        "basis": "done.json server mtime minus training call_seconds; +08:00 GPU timestamps; approximation excludes subprocess shell start"
+      }
+    }
+  },
+  "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+  "status": "no_promotion",
+  "limitations": [
+    "single_training_seed",
+    "18 train present; six new validation not uploaded",
+    "lockstep only; not realtime acceptance"
+  ],
+  "wait": {
+    "started": 1796316673.4821515,
+    "planned_return": 1796319073.4821515,
+    "returned": 1796318828.6512392,
+    "reason": "queue024 completion file",
+    "seconds": 2155.1690876483917,
+    "mode": "server Python file wait every5seconds; no log reads"
+  }
+}

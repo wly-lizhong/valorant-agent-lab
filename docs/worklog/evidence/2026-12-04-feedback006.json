@@ -1,0 +1,446 @@
+{
+  "schema": "realtime-feedback006-review-v1",
+  "source_base_sha": "e07c848e0810d33bcfe6bd749fea05148ccf7ded",
+  "status": "completed_not_adopted",
+  "learning_updates": 0,
+  "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "head_sha256": "9469a0a713d080a055f2165d1a9e9757f8200fb01331c597f15ecd355479c392",
+  "gate": {
+    "passed": false,
+    "reasons": [
+      "dev-kill_continue-21:hit-regressed",
+      "no-material-hit-benefit"
+    ],
+    "defined_before_results": true
+  },
+  "episodes": [
+    {
+      "id": "E01",
+      "condition": "current",
+      "strict_success": true,
+      "first_hit": 0.35000008,
+      "kill_to_motion_seconds": 3.49999692,
+      "simulation_seconds": 7.5000434,
+      "turn_reversals": 5,
+      "late_commands": 1,
+      "expired_slots": 0,
+      "skipped_observations": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        150
+      ],
+      "effective_observation_hz": 19.96393135895301,
+      "cycle_ms": {
+        "50": 49.547288566827774,
+        "95": 52.74590943008661,
+        "99": 54.09430317580699
+      },
+      "image_age_ms": {
+        "50": 4.27877064794302,
+        "95": 5.318895354866981,
+        "99": 7.811439614742972
+      },
+      "observation_to_effect_ms": {
+        "50": 66.44610967487097,
+        "95": 68.76952964812517,
+        "99": 69.8682895116508
+      }
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "condition": "current",
+      "strict_success": true,
+      "first_hit": 7.5000434,
+      "kill_to_motion_seconds": 0.5000065999999999,
+      "simulation_seconds": 9.800022,
+      "turn_reversals": 18,
+      "late_commands": 1,
+      "expired_slots": 0,
+      "skipped_observations": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        196
+      ],
+      "effective_observation_hz": 19.972405046912193,
+      "cycle_ms": {
+        "50": 49.53362885862589,
+        "95": 51.17566278204322,
+        "99": 52.66343541443349
+      },
+      "image_age_ms": {
+        "50": 4.22013271600008,
+        "95": 4.964373540133238,
+        "99": 5.776729434728683
+      },
+      "observation_to_effect_ms": {
+        "50": 66.36191252619028,
+        "95": 66.66131000965834,
+        "99": 68.96644812077284
+      }
+    },
+    {
+      "id": "old-route-144",
+      "condition": "current",
+      "strict_success": true,
+      "first_hit": null,
+      "kill_to_motion_seconds": null,
+      "simulation_seconds": 5.00001,
+      "turn_reversals": 3,
+      "late_commands": 1,
+      "expired_slots": 0,
+      "skipped_observations": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        100
+      ],
+      "effective_observation_hz": 19.95609682511785,
+      "cycle_ms": {
+        "50": 49.62340369820595,
+        "95": 51.23919490724802,
+        "99": 54.80000641196982
+      },
+      "image_age_ms": {
+        "50": 4.313441924750805,
+        "95": 4.946111049503087,
+        "99": 10.797736849635907
+      },
+      "observation_to_effect_ms": {
+        "50": 61.937082558870316,
+        "95": 66.54076995328069,
+        "99": 67.02576896175744
+      }
+    },
+    {
+      "id": "old-capture_right-144",
+      "condition": "current",
+      "strict_success": true,
+      "first_hit": 0.84999985,
+      "kill_to_motion_seconds": 1.09999905,
+      "simulation_seconds": 3.5999973,
+      "turn_reversals": 5,
+      "late_commands": 4,
+      "expired_slots": 1,
+      "skipped_observations": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        7,
+        72
+      ],
+      "effective_observation_hz": 19.90926987124024,
+      "cycle_ms": {
+        "50": 49.48796797543764,
+        "95": 56.13998388871551,
+        "99": 78.20333087816847
+      },
+      "image_age_ms": {
+        "50": 4.65735699981451,
+        "95": 9.520286135375502,
+        "99": 21.7563448660076
+      },
+      "observation_to_effect_ms": {
+        "50": 66.37201551347971,
+        "95": 67.99283344298601,
+        "99": 79.08144136890762
+      }
+    },
+    {
+      "id": "E01",
+      "condition": "predictive",
+      "strict_success": true,
+      "first_hit": 0.35000008,
+      "kill_to_motion_seconds": 1.34999902,
+      "simulation_seconds": 5.3500147,
+      "turn_reversals": 1,
+      "late_commands": 1,
+      "expired_slots": 0,
+      "skipped_observations": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        107
+      ],
+      "effective_observation_hz": 19.935569907398488,
+      "cycle_ms": {
+        "50": 49.59963634610176,
+        "95": 51.386355608701706,
+        "99": 55.61693485826253
+      },
+      "image_age_ms": {
+        "50": 4.046659916639328,
+        "95": 4.810120537877083,
+        "99": 8.166209049522871
+      },
+      "observation_to_effect_ms": {
+        "50": 61.048081144690514,
+        "95": 66.49771071970463,
+        "99": 67.9215135425329
+      }
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "condition": "predictive",
+      "strict_success": true,
+      "first_hit": 9.95002,
+      "kill_to_motion_seconds": 0.4999919999999989,
+      "simulation_seconds": 12.049988,
+      "turn_reversals": 35,
+      "late_commands": 2,
+      "expired_slots": 0,
+      "skipped_observations": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        241
+      ],
+      "effective_observation_hz": 19.970813346231832,
+      "cycle_ms": {
+        "50": 49.59659092128277,
+        "95": 52.6475515216589,
+        "99": 56.47272653877735
+      },
+      "image_age_ms": {
+        "50": 4.068378359079361,
+        "95": 5.057863891124725,
+        "99": 9.34302583336828
+      },
+      "observation_to_effect_ms": {
+        "50": 66.39418564736843,
+        "95": 67.97044267877936,
+        "99": 69.57672717049718
+      }
+    },
+    {
+      "id": "old-route-144",
+      "condition": "predictive",
+      "strict_success": true,
+      "first_hit": null,
+      "kill_to_motion_seconds": null,
+      "simulation_seconds": 4.9500093,
+      "turn_reversals": 3,
+      "late_commands": 0,
+      "expired_slots": 0,
+      "skipped_observations": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        99
+      ],
+      "effective_observation_hz": 19.9292476798601,
+      "cycle_ms": {
+        "50": 49.66149106621742,
+        "95": 51.730987429618835,
+        "99": 53.804399855434774
+      },
+      "image_age_ms": {
+        "50": 4.1112396866083145,
+        "95": 4.871970601379871,
+        "99": 5.657598972320502
+      },
+      "observation_to_effect_ms": {
+        "50": 61.460996977984905,
+        "95": 66.51629954576492,
+        "99": 66.95731163024904
+      }
+    },
+    {
+      "id": "old-capture_right-144",
+      "condition": "predictive",
+      "strict_success": true,
+      "first_hit": 0.45000017,
+      "kill_to_motion_seconds": 1.3499988299999999,
+      "simulation_seconds": 3.5499973,
+      "turn_reversals": 1,
+      "late_commands": 1,
+      "expired_slots": 0,
+      "skipped_observations": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        71
+      ],
+      "effective_observation_hz": 19.936310816531446,
+      "cycle_ms": {
+        "50": 49.56630617380142,
+        "95": 52.1994112059474,
+        "99": 64.472060650587
+      },
+      "image_age_ms": {
+        "50": 4.439445212483406,
+        "95": 6.340133957564831,
+        "99": 14.302738197147807
+      },
+      "observation_to_effect_ms": {
+        "50": 66.31157360970974,
+        "95": 68.01807582378387,
+        "99": 72.57156565785401
+      }
+    }
+  ],
+  "histories": {
+    "current-pipeline-E01": {
+      "phases": {
+        "combat": 15,
+        "observation_hold": 4,
+        "navigation": 131
+      },
+      "probability_threshold_flips": 1,
+      "physical_ticks": 450,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 150,
+          "start": 450,
+          "end": 453
+        }
+      ],
+      "unexecuted_only_future": true
+    },
+    "current-pipeline-dev-kill_continue-21": {
+      "phases": {
+        "navigation": 87,
+        "combat": 41,
+        "observation_hold": 68
+      },
+      "probability_threshold_flips": 44,
+      "physical_ticks": 588,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 196,
+          "start": 588,
+          "end": 591
+        }
+      ],
+      "unexecuted_only_future": true
+    },
+    "current-pipeline-old-route-144": {
+      "phases": {
+        "navigation": 100
+      },
+      "probability_threshold_flips": 0,
+      "physical_ticks": 300,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 100,
+          "start": 300,
+          "end": 303
+        }
+      ],
+      "unexecuted_only_future": true
+    },
+    "current-pipeline-old-capture_right-144": {
+      "phases": {
+        "combat": 19,
+        "observation_hold": 8,
+        "navigation": 45
+      },
+      "probability_threshold_flips": 3,
+      "physical_ticks": 216,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 7,
+          "start": 21,
+          "end": 24
+        },
+        {
+          "action_id": 72,
+          "start": 216,
+          "end": 219
+        }
+      ],
+      "unexecuted_only_future": false
+    },
+    "predictive-pipeline-E01": {
+      "phases": {
+        "combat": 15,
+        "observation_hold": 4,
+        "navigation": 88
+      },
+      "probability_threshold_flips": 1,
+      "physical_ticks": 321,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 107,
+          "start": 321,
+          "end": 324
+        }
+      ],
+      "unexecuted_only_future": true
+    },
+    "predictive-pipeline-dev-kill_continue-21": {
+      "phases": {
+        "navigation": 100,
+        "combat": 53,
+        "observation_hold": 88
+      },
+      "probability_threshold_flips": 56,
+      "physical_ticks": 723,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 241,
+          "start": 723,
+          "end": 726
+        }
+      ],
+      "unexecuted_only_future": true
+    },
+    "predictive-pipeline-old-route-144": {
+      "phases": {
+        "navigation": 99
+      },
+      "probability_threshold_flips": 0,
+      "physical_ticks": 297,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 99,
+          "start": 297,
+          "end": 300
+        }
+      ],
+      "unexecuted_only_future": true
+    },
+    "predictive-pipeline-old-capture_right-144": {
+      "phases": {
+        "combat": 9,
+        "observation_hold": 4,
+        "navigation": 58
+      },
+      "probability_threshold_flips": 1,
+      "physical_ticks": 213,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 71,
+          "start": 213,
+          "end": 216
+        }
+      ],
+      "unexecuted_only_future": true
+    }
+  },
+  "resource": {
+    "evaluation_seconds": 121.30961576849222,
+    "cpu_seconds": 36.649820000000005,
+    "peak_rss_kib": 1317252,
+    "gpu_samples": 61,
+    "gpu_mean_percent": 13.344262295081966,
+    "peak_memory_mib": 864.0,
+    "episodes_per_hour": 237.40904476164562
+  },
+  "compute_seconds": 134.83560745045543,
+  "engine_sessions": 8,
+  "limitations": [
+    "8 development episodes, no final-test or model-learning claim",
+    "One wholly cancelled command is accepted but unexecuted, not a missing record",
+    "No support for resetting navigation memory"
+  ]
+}

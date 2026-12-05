@@ -1,0 +1,173 @@
+{
+  "batch": "rt028",
+  "source": "source-rt028",
+  "models": [
+    "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+    "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+    "9469a0a713d080a055f2165d1a9e9757f8200fb01331c597f15ecd355479c392"
+  ],
+  "compute_seconds": 191.03614130616188,
+  "learning_updates": 0,
+  "promoted": false,
+  "episodes": {
+    "sentinels": [
+      {
+        "id": "dev-aim_offset-20",
+        "strict_success": true,
+        "first_hit_seconds": 0.65,
+        "longest_stopped_seconds": 1.2,
+        "kill_to_motion_seconds": 0.6,
+        "turn_direction_changes": 6,
+        "shots_without_live_target": 0,
+        "simulation_seconds": 3.05
+      },
+      {
+        "id": "dev-kill_continue-21",
+        "strict_success": true,
+        "first_hit_seconds": 4.85,
+        "longest_stopped_seconds": 4.25,
+        "kill_to_motion_seconds": 0.5,
+        "turn_direction_changes": 32,
+        "shots_without_live_target": 0,
+        "simulation_seconds": 7.05
+      },
+      {
+        "id": "dev-kill_continue-20",
+        "strict_success": true,
+        "first_hit_seconds": 1.55,
+        "longest_stopped_seconds": 1.95,
+        "kill_to_motion_seconds": 0.44999999999999996,
+        "turn_direction_changes": 14,
+        "shots_without_live_target": 0,
+        "simulation_seconds": 4.1
+      }
+    ],
+    "old": [
+      {
+        "id": "old-route-145",
+        "strict_success": true,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 0.3,
+        "kill_to_motion_seconds": null,
+        "turn_direction_changes": 6,
+        "shots_without_live_target": 0,
+        "simulation_seconds": 4.0
+      },
+      {
+        "id": "old-route-144",
+        "strict_success": true,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 1.15,
+        "kill_to_motion_seconds": null,
+        "turn_direction_changes": 9,
+        "shots_without_live_target": 0,
+        "simulation_seconds": 5.0
+      },
+      {
+        "id": "old-shooting-145",
+        "strict_success": true,
+        "first_hit_seconds": 0.5,
+        "longest_stopped_seconds": 1.15,
+        "kill_to_motion_seconds": 0.7,
+        "turn_direction_changes": 4,
+        "shots_without_live_target": 0,
+        "simulation_seconds": 4.75
+      },
+      {
+        "id": "old-shooting-144",
+        "strict_success": true,
+        "first_hit_seconds": 1.05,
+        "longest_stopped_seconds": 1.65,
+        "kill_to_motion_seconds": 0.6499999999999999,
+        "turn_direction_changes": 12,
+        "shots_without_live_target": 0,
+        "simulation_seconds": 5.65
+      },
+      {
+        "id": "old-capture_left-144",
+        "strict_success": true,
+        "first_hit_seconds": 0.7,
+        "longest_stopped_seconds": 1.55,
+        "kill_to_motion_seconds": 0.9000000000000001,
+        "turn_direction_changes": 8,
+        "shots_without_live_target": 0,
+        "simulation_seconds": 3.35
+      },
+      {
+        "id": "old-capture_left-145",
+        "strict_success": true,
+        "first_hit_seconds": 0.8,
+        "longest_stopped_seconds": 1.6,
+        "kill_to_motion_seconds": 0.8499999999999999,
+        "turn_direction_changes": 5,
+        "shots_without_live_target": 0,
+        "simulation_seconds": 3.6
+      },
+      {
+        "id": "old-capture_right-145",
+        "strict_success": true,
+        "first_hit_seconds": 0.7,
+        "longest_stopped_seconds": 1.55,
+        "kill_to_motion_seconds": 0.9000000000000001,
+        "turn_direction_changes": 5,
+        "shots_without_live_target": 0,
+        "simulation_seconds": 3.25
+      },
+      {
+        "id": "old-capture_right-144",
+        "strict_success": true,
+        "first_hit_seconds": 0.8,
+        "longest_stopped_seconds": 1.5,
+        "kill_to_motion_seconds": 0.75,
+        "turn_direction_changes": 9,
+        "shots_without_live_target": 0,
+        "simulation_seconds": 3.35
+      },
+      {
+        "id": "old-capture_clear_left-144",
+        "strict_success": true,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 1.3,
+        "kill_to_motion_seconds": null,
+        "turn_direction_changes": 8,
+        "shots_without_live_target": 0,
+        "simulation_seconds": 3.3
+      },
+      {
+        "id": "old-capture_clear_left-145",
+        "strict_success": true,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 2.45,
+        "kill_to_motion_seconds": null,
+        "turn_direction_changes": 7,
+        "shots_without_live_target": 0,
+        "simulation_seconds": 4.55
+      },
+      {
+        "id": "old-capture_clear_right-145",
+        "strict_success": true,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 0.35,
+        "kill_to_motion_seconds": null,
+        "turn_direction_changes": 3,
+        "shots_without_live_target": 0,
+        "simulation_seconds": 2.05
+      },
+      {
+        "id": "old-capture_clear_right-144",
+        "strict_success": true,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 0.5,
+        "kill_to_motion_seconds": null,
+        "turn_direction_changes": 4,
+        "shots_without_live_target": 0,
+        "simulation_seconds": 2.3
+      }
+    ]
+  },
+  "flow_pass": {
+    "sentinels": true,
+    "old": true
+  },
+  "decision": "eligible_for_fresh_and_realtime_confirmation"
+}

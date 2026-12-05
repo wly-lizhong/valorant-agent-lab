@@ -1,0 +1,62 @@
+{
+  "updates": 64,
+  "expert_presentations": 8192,
+  "checkpoint_sha256": "083b304f45c9800935295f335b4b959b016c4c5a7bec7ca78b76ad648264408a",
+  "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "before": {
+    "target": {
+      "frames": 339,
+      "head_accuracy": [
+        0.8643068075180054,
+        0.9262536764144897,
+        0.3539822995662689,
+        0.41887906193733215
+      ]
+    },
+    "old": {
+      "frames": 14437,
+      "head_accuracy": [
+        0.9843457937240601,
+        0.9939738512039185,
+        0.6605250239372253,
+        0.7090115547180176
+      ]
+    }
+  },
+  "after": {
+    "target": {
+      "frames": 339,
+      "head_accuracy": [
+        0.8584070801734924,
+        0.9439527988433838,
+        0.43067845702171326,
+        0.6106194853782654
+      ]
+    },
+    "old": {
+      "frames": 14437,
+      "head_accuracy": [
+        0.9879476428031921,
+        0.9956362247467041,
+        0.7384498119354248,
+        0.8217774033546448
+      ]
+    }
+  },
+  "changed_tensors": [
+    "decoder.heads.0.weight",
+    "decoder.heads.0.bias",
+    "decoder.heads.1.weight",
+    "decoder.heads.1.bias",
+    "decoder.heads.3.weight",
+    "decoder.heads.3.bias",
+    "decoder.heads.4.weight",
+    "decoder.heads.4.bias"
+  ],
+  "cache_seconds": 67.61601542122662,
+  "train_seconds": 1.313668554648757,
+  "expert_frames_per_train_second": 6235.97175330907,
+  "encoder_updates": 0,
+  "memory_updates": 0,
+  "promoted": false
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "rt048-spatial-navigation-summary-v1",
+  "observed_at": "2026-12-04T19:35:03.284480+00:00",
+  "source": "rt048",
+  "episodes": [
+    {
+      "id": "train-r048-1de0c3ca82514558-1",
+      "split": "train",
+      "strict_success": true,
+      "first_action_seconds": 2.15,
+      "longest_stopped_seconds": 2.75,
+      "turn_direction_changes": 12,
+      "simulation_seconds": 10.8
+    },
+    {
+      "id": "train-r048-1de0c3ca82514558-0",
+      "split": "train",
+      "strict_success": true,
+      "first_action_seconds": 0.3,
+      "longest_stopped_seconds": 8.9,
+      "turn_direction_changes": 11,
+      "simulation_seconds": 27.0
+    },
+    {
+      "id": "train-r048-460da26fe389493f-0",
+      "split": "train",
+      "strict_success": true,
+      "first_action_seconds": 0.25,
+      "longest_stopped_seconds": 1.15,
+      "turn_direction_changes": 6,
+      "simulation_seconds": 4.3
+    },
+    {
+      "id": "train-r048-460da26fe389493f-1",
+      "split": "train",
+      "strict_success": true,
+      "first_action_seconds": 0.4,
+      "longest_stopped_seconds": 0.9,
+      "turn_direction_changes": 3,
+      "simulation_seconds": 9.3
+    }
+  ],
+  "learning_updates": 0,
+  "promoted": false,
+  "games": 4,
+  "physical_prechecks": 4,
+  "wall_seconds": 121.49387028627098,
+  "stall": {
+    "episode": "train-r048-1de0c3ca82514558-0",
+    "actual_noop_frames": [
+      94,
+      272
+    ],
+    "actual_noop_windows": 179,
+    "navigation_mode_windows": 179,
+    "stationary_after_state_span_seconds": 8.9,
+    "window_count_seconds": 8.95,
+    "enemies_spawned": 0,
+    "position": [
+      -17.255972,
+      0,
+      26.412172
+    ],
+    "yaw": -19.401123,
+    "pitch": -1
+  },
+  "new_dev_confirmation": "Four distinct states frozen before results; not run, not expert train",
+  "limit": "Success does not establish smooth navigation. No newly generated expert action labels."
+}

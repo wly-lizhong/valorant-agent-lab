@@ -1,0 +1,177 @@
+{
+  "schema": "b003-matched-event8-control-v1",
+  "observed_at": "2026-12-04T05:23:52.718634+08:00",
+  "results": {
+    "old_only": {
+      "newdev48": {
+        "model_sha256": "0b0d520496c4cc771562c77bf6aec69c5fc3c29774afec36bea6d54d96ce683d",
+        "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+        "panel_sha256": "bc89dc6022967039d7b517ffdbb41fea7769aa815f4ff4ea32a3acc82308b0b9",
+        "strict_successes": 24,
+        "seconds": 963.6551040410995,
+        "categories": {
+          "aim_offset": {
+            "success": 1,
+            "count": 8
+          },
+          "clear_route": {
+            "success": 5,
+            "count": 8
+          },
+          "kill_continue": {
+            "success": 7,
+            "count": 8
+          },
+          "move_engage": {
+            "success": 4,
+            "count": 8
+          },
+          "startup_recovery": {
+            "success": 3,
+            "count": 8
+          },
+          "turn_back": {
+            "success": 4,
+            "count": 8
+          }
+        },
+        "shots_without_live_target": 5
+      },
+      "old12": {
+        "model_sha256": "0b0d520496c4cc771562c77bf6aec69c5fc3c29774afec36bea6d54d96ce683d",
+        "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+        "panel_sha256": "e21d053d77813a3bf949ef473c17a15a4334a2a53c217b2fda3280e51f71e4d3",
+        "strict_successes": 11,
+        "seconds": 152.80839520134032,
+        "categories": {
+          "capture_clear_left": {
+            "success": 2,
+            "count": 2
+          },
+          "capture_clear_right": {
+            "success": 2,
+            "count": 2
+          },
+          "capture_left": {
+            "success": 2,
+            "count": 2
+          },
+          "capture_right": {
+            "success": 2,
+            "count": 2
+          },
+          "route": {
+            "success": 2,
+            "count": 2
+          },
+          "shooting": {
+            "success": 1,
+            "count": 2
+          }
+        },
+        "shots_without_live_target": 1
+      }
+    },
+    "mixed": {
+      "newdev48": {
+        "model_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+        "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+        "panel_sha256": "bc89dc6022967039d7b517ffdbb41fea7769aa815f4ff4ea32a3acc82308b0b9",
+        "strict_successes": 36,
+        "seconds": 763.0869264323264,
+        "categories": {
+          "aim_offset": {
+            "success": 6,
+            "count": 8
+          },
+          "clear_route": {
+            "success": 7,
+            "count": 8
+          },
+          "kill_continue": {
+            "success": 8,
+            "count": 8
+          },
+          "move_engage": {
+            "success": 4,
+            "count": 8
+          },
+          "startup_recovery": {
+            "success": 6,
+            "count": 8
+          },
+          "turn_back": {
+            "success": 5,
+            "count": 8
+          }
+        },
+        "shots_without_live_target": 15
+      },
+      "old12": {
+        "model_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+        "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+        "panel_sha256": "e21d053d77813a3bf949ef473c17a15a4334a2a53c217b2fda3280e51f71e4d3",
+        "strict_successes": 12,
+        "seconds": 109.83964821696281,
+        "categories": {
+          "capture_clear_left": {
+            "success": 2,
+            "count": 2
+          },
+          "capture_clear_right": {
+            "success": 2,
+            "count": 2
+          },
+          "capture_left": {
+            "success": 2,
+            "count": 2
+          },
+          "capture_right": {
+            "success": 2,
+            "count": 2
+          },
+          "route": {
+            "success": 2,
+            "count": 2
+          },
+          "shooting": {
+            "success": 2,
+            "count": 2
+          }
+        },
+        "shots_without_live_target": 2
+      }
+    }
+  },
+  "gains": [
+    "dev-aim_offset-06",
+    "dev-aim_offset-04",
+    "dev-aim_offset-05",
+    "dev-aim_offset-07",
+    "dev-aim_offset-11",
+    "dev-turn_back-07",
+    "dev-clear_route-07",
+    "dev-clear_route-09",
+    "dev-startup_recovery-05",
+    "dev-startup_recovery-09",
+    "dev-startup_recovery-11",
+    "dev-kill_continue-09"
+  ],
+  "losses": [],
+  "control": {
+    "updates": 357,
+    "expert_frames": 98304,
+    "call_seconds": 347.1872411854565,
+    "device": "cuda",
+    "peak_allocated_bytes": 1072587264
+  },
+  "compute_seconds": 1480.871130850166,
+  "wait_seconds": 1265.0999178886414,
+  "conclusion": "Added coverage improves the fixed development panel under matched exposure/objective. Not a final-test or fluent-play certification.",
+  "limitations": [
+    "One training seed; fixed dev panel reused for development",
+    "Mixed model has more shots without live targets (15 vs 5)",
+    "New validation V01-V06 still absent",
+    "Real-time deployment not evaluated"
+  ]
+}

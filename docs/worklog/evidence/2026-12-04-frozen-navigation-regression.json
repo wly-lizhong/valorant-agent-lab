@@ -1,0 +1,56 @@
+{
+  "decision": "reject_train_gameplay_regression",
+  "learning_updates": 64,
+  "candidate_sha256": "083b304f45c9800935295f335b4b959b016c4c5a7bec7ca78b76ad648264408a",
+  "panels": {
+    "train-baseline": {
+      "n": 6,
+      "success": 5,
+      "sampled_false_shots": 0,
+      "failures": [
+        "episode-7a26c8f3fae641e3"
+      ]
+    },
+    "train-candidate": {
+      "n": 6,
+      "success": 1,
+      "sampled_false_shots": 0,
+      "failures": [
+        "episode-0d48fda96b024dae",
+        "episode-1de0c3ca82514558",
+        "episode-460da26fe389493f",
+        "episode-4c9ecfe8bd9044bb",
+        "episode-7a26c8f3fae641e3"
+      ]
+    },
+    "old-baseline": {
+      "n": 12,
+      "success": 12,
+      "sampled_false_shots": 0,
+      "failures": []
+    },
+    "fresh-baseline": {
+      "n": 12,
+      "success": 8,
+      "sampled_false_shots": 0,
+      "failures": [
+        "dev-aim_offset-21",
+        "dev-startup_recovery-20",
+        "dev-startup_recovery-21",
+        "dev-kill_continue-21"
+      ]
+    }
+  },
+  "transition_exact": {
+    "baseline": 1,
+    "candidate": 1,
+    "total": 10
+  },
+  "gpu": {
+    "samples": 210,
+    "mean_eval_utilization": 29.914285714285715,
+    "peak_memory_mib": 1038.0
+  },
+  "evaluation_games_per_hour": 102.75216835784987,
+  "engine_sessions": 12
+}

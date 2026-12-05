@@ -1,0 +1,353 @@
+{
+  "schema": "b003-coverage-stage1-evidence-v1",
+  "observed_at": "2026-12-03T13:52:29.181518+00:00",
+  "parent_sha256": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a",
+  "parent_updates": 713,
+  "original_train": 121,
+  "original_validation": 12,
+  "unique_old_expert_frames": 12583,
+  "newly_approved_compatible_train": 0,
+  "new_candidate_updates": 0,
+  "physical_cases": 72,
+  "physical_passed": 72,
+  "physical_controller": "privileged_script_test_not_a_policy",
+  "train_origin_rollouts": {
+    "episodes": 18,
+    "success": 9,
+    "groups": {
+      "aim_offset": {
+        "episodes": 3,
+        "success": 0,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "noop_over_5s": 3
+      },
+      "turn_back": {
+        "episodes": 3,
+        "success": 1,
+        "shots": 7,
+        "hits": 1,
+        "kills": 1,
+        "noop_over_5s": 2
+      },
+      "clear_route": {
+        "episodes": 3,
+        "success": 2,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "noop_over_5s": 1
+      },
+      "startup_recovery": {
+        "episodes": 3,
+        "success": 2,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "noop_over_5s": 2
+      },
+      "kill_continue": {
+        "episodes": 3,
+        "success": 3,
+        "shots": 5,
+        "hits": 4,
+        "kills": 3,
+        "noop_over_5s": 0
+      },
+      "move_engage": {
+        "episodes": 3,
+        "success": 1,
+        "shots": 5,
+        "hits": 2,
+        "kills": 1,
+        "noop_over_5s": 2
+      }
+    },
+    "source": "unmodified_retained_B003",
+    "not_independent_validation": true,
+    "seconds": 383.01610646769404
+  },
+  "dev48_status": "completed",
+  "retention12_status": "completed",
+  "engineering": {
+    "parent_and_context_tests": 116,
+    "parent_mixture_followup_tests": 11,
+    "local_takeover_batch_tests": 22,
+    "post_review_server_tests": 12
+  },
+  "limitations": [
+    "No new human coverage or candidate training yet",
+    "Real human mouse feel pending first recording",
+    "This baseline runtime identity was collected after evaluation",
+    "Future A/B shared-runtime actual comparison pending",
+    "Lockstep does not certify realtime timing",
+    "No complete40minute event-wait continuation acceptance in this batch"
+  ],
+  "panels": {
+    "baseline-dev48": {
+      "model_sha256": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a",
+      "panel_sha256": "bc89dc6022967039d7b517ffdbb41fea7769aa815f4ff4ea32a3acc82308b0b9",
+      "planned_cases": 48,
+      "strict_successes": 19,
+      "seconds": 1053.668692322448,
+      "evaluation_episodes_per_hour": 163.99842052018215,
+      "summary_sha256": "dd707baa52a5a25d43585b854199c65ae9ec1f52176a4b687a66b5fa39c36771",
+      "all_episodes_terminal": true,
+      "categories": {
+        "aim_offset": {
+          "n": 8,
+          "successes": 2,
+          "shots": 3,
+          "hits": 2,
+          "kills": 2,
+          "no_target_shots": 1,
+          "episodes_noop_ge_2s": 6,
+          "episodes_blocked_ge_2s": 0,
+          "moved_after_kill": 2,
+          "killed_then_failed": 0
+        },
+        "turn_back": {
+          "n": 8,
+          "successes": 4,
+          "shots": 6,
+          "hits": 4,
+          "kills": 4,
+          "no_target_shots": 2,
+          "episodes_noop_ge_2s": 4,
+          "episodes_blocked_ge_2s": 0,
+          "moved_after_kill": 4,
+          "killed_then_failed": 0
+        },
+        "clear_route": {
+          "n": 8,
+          "successes": 4,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 0,
+          "episodes_noop_ge_2s": 4,
+          "episodes_blocked_ge_2s": 0,
+          "moved_after_kill": 0,
+          "killed_then_failed": 0
+        },
+        "startup_recovery": {
+          "n": 8,
+          "successes": 3,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 0,
+          "episodes_noop_ge_2s": 5,
+          "episodes_blocked_ge_2s": 0,
+          "moved_after_kill": 0,
+          "killed_then_failed": 0
+        },
+        "move_engage": {
+          "n": 8,
+          "successes": 1,
+          "shots": 81,
+          "hits": 8,
+          "kills": 1,
+          "no_target_shots": 0,
+          "episodes_noop_ge_2s": 6,
+          "episodes_blocked_ge_2s": 0,
+          "moved_after_kill": 1,
+          "killed_then_failed": 0
+        },
+        "kill_continue": {
+          "n": 8,
+          "successes": 5,
+          "shots": 12,
+          "hits": 6,
+          "kills": 5,
+          "no_target_shots": 2,
+          "episodes_noop_ge_2s": 3,
+          "episodes_blocked_ge_2s": 0,
+          "moved_after_kill": 5,
+          "killed_then_failed": 0
+        }
+      },
+      "inference_batch_ms": {
+        "median_episode_p95": 29.95368749834597,
+        "max_episode_p95": 58.242466766387224,
+        "max_episode_p99": 160.69573437794907,
+        "meaning": "policy batch call only; excludes engine step and display/network latency"
+      }
+    },
+    "baseline-retention12": {
+      "model_sha256": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a",
+      "panel_sha256": "e21d053d77813a3bf949ef473c17a15a4334a2a53c217b2fda3280e51f71e4d3",
+      "planned_cases": 12,
+      "strict_successes": 10,
+      "seconds": 155.57265261374414,
+      "evaluation_episodes_per_hour": 277.6837762283227,
+      "summary_sha256": "8e90f02afa9fdd0f89f148bbf59be8e161c910c2371ce1405600ab44f6760afd",
+      "all_episodes_terminal": true,
+      "categories": {
+        "route": {
+          "n": 2,
+          "successes": 2,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 0,
+          "episodes_noop_ge_2s": 0,
+          "episodes_blocked_ge_2s": 0,
+          "moved_after_kill": 0,
+          "killed_then_failed": 0
+        },
+        "shooting": {
+          "n": 2,
+          "successes": 0,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 0,
+          "episodes_noop_ge_2s": 2,
+          "episodes_blocked_ge_2s": 0,
+          "moved_after_kill": 0,
+          "killed_then_failed": 0
+        },
+        "capture_right": {
+          "n": 2,
+          "successes": 2,
+          "shots": 2,
+          "hits": 2,
+          "kills": 2,
+          "no_target_shots": 0,
+          "episodes_noop_ge_2s": 0,
+          "episodes_blocked_ge_2s": 0,
+          "moved_after_kill": 2,
+          "killed_then_failed": 0
+        },
+        "capture_left": {
+          "n": 2,
+          "successes": 2,
+          "shots": 4,
+          "hits": 2,
+          "kills": 2,
+          "no_target_shots": 2,
+          "episodes_noop_ge_2s": 0,
+          "episodes_blocked_ge_2s": 0,
+          "moved_after_kill": 2,
+          "killed_then_failed": 0
+        },
+        "capture_clear_right": {
+          "n": 2,
+          "successes": 2,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 0,
+          "episodes_noop_ge_2s": 0,
+          "episodes_blocked_ge_2s": 0,
+          "moved_after_kill": 0,
+          "killed_then_failed": 0
+        },
+        "capture_clear_left": {
+          "n": 2,
+          "successes": 2,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "no_target_shots": 0,
+          "episodes_noop_ge_2s": 0,
+          "episodes_blocked_ge_2s": 0,
+          "moved_after_kill": 0,
+          "killed_then_failed": 0
+        }
+      },
+      "inference_batch_ms": {
+        "median_episode_p95": 28.58954612165689,
+        "max_episode_p95": 46.147910878062234,
+        "max_episode_p99": 184.89482227713106,
+        "meaning": "policy batch call only; excludes engine step and display/network latency"
+      }
+    }
+  },
+  "training_running": false,
+  "evaluation_running": false,
+  "next_step": "18train+6validation human coverage; audit before pairedBC",
+  "native_windows": {
+    "passed": 6,
+    "total": 6,
+    "model_loaded": false,
+    "expert_labels": 0,
+    "all_state_and_history_verified": true
+  },
+  "windows_ui": {
+    "passed": true,
+    "ui_results": [
+      {
+        "split": "train",
+        "title": "Agent Lab · B003 状态覆盖短题 · 训练",
+        "tasks": 18,
+        "guide_correct": true,
+        "model_loaded": false
+      },
+      {
+        "split": "validation",
+        "title": "Agent Lab · B003 状态覆盖短题 · 独立验证",
+        "tasks": 6,
+        "guide_correct": true,
+        "model_loaded": false
+      }
+    ],
+    "errors": []
+  },
+  "cloud_compute_seconds": 1963.1001447644085,
+  "cloud_compute_limit": 7200,
+  "final_gpu_snapshot": "Tesla V100-SXM2-16GB, 0 %, 65 MiB, 16384 MiB",
+  "instance_free_gib": 103.2687759399414,
+  "runtime_after_evaluation_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+  "runtime_attestation_boundary": "post-evaluation only for this baseline; next B003/A/B comparison must all pass shared runtime gate",
+  "code_package_sha256": "208382213d98c50a88c163ba81deea2ea7ddc9e3a9114ff90b60a8d79e130484",
+  "actual_replay_counts": {
+    "short_engine_prechecks": 6,
+    "full_physical_QA": 72,
+    "model_train_origin": 18,
+    "model_dev": 60,
+    "windows_native_script_test": 6
+  },
+  "ledger_counter_note": "Legacy technical_replays_used was not connected to coverage reports; use explicit verified per-stage counts, never interpret its zero as no engine work",
+  "processed_experiment_ids": [
+    "audit001",
+    "parent-red",
+    "engineering002",
+    "engineering003",
+    "graphics004",
+    "qa005",
+    "baseline006",
+    "evaluation007",
+    "verification008"
+  ],
+  "no_github_push": true,
+  "no_formal_deploy": true,
+  "resource_sampling": {
+    "phase": "lockstep-evaluation",
+    "duration_seconds_approx": 5.5,
+    "samples": 6,
+    "gpu_utilization_min_max": [
+      12,
+      64
+    ],
+    "gpu_memory_peak_mib": 1631,
+    "not_full_stage_average": true,
+    "learning_expert_frames_per_second": null,
+    "reason": "No candidate learning in this batch"
+  },
+  "goal_status": "paused",
+  "goal_status_observed_at": "2026-12-03 13:55:36 UTC",
+  "waiting_task_active": false,
+  "cleanup": {
+    "local_temporary_delete": "automatic_review_rejected_blocked_by_policy",
+    "bypass": false,
+    "deleted": false
+  },
+  "local_batch_bytes_at_check": 15830740,
+  "local_free_bytes_at_check": {
+    "C": 8617250816,
+    "D": 3619569664
+  }
+}

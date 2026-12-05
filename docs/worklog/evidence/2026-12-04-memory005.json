@@ -1,0 +1,155 @@
+{
+  "status": "completed",
+  "learning_updates": 0,
+  "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "train_eligible": false,
+  "autonomous_evaluation": false,
+  "cases": [
+    {
+      "id": "baseline-E01",
+      "cached_reuse": true,
+      "frames": 101,
+      "intervention_step": 19,
+      "intervention_basis": "observable_handoff",
+      "state_mismatches": [],
+      "prediction_mismatch_steps": [
+        16
+      ],
+      "reconstructed_image_limitation": "Original realtime RGB not archived losslessly; same-state re-render, not pixel-identical certification",
+      "summary": {
+        "factual": {
+          "first_forward_step": 21,
+          "forward_frames": 56,
+          "mean_forward_probability": 0.9380532557765643,
+          "noop_frames": 1,
+          "mean_h_saturation": 0.04199981689453125
+        },
+        "reset-memory": {
+          "first_forward_step": 27,
+          "forward_frames": 52,
+          "mean_forward_probability": 0.8687562270478035,
+          "noop_frames": 7,
+          "mean_h_saturation": 0.03762257893880208
+        },
+        "eight-frame-memory": {
+          "first_forward_step": 23,
+          "forward_frames": 54,
+          "mean_forward_probability": 0.9003184070189794,
+          "noop_frames": 2,
+          "mean_h_saturation": 0.04073689778645833
+        }
+      },
+      "source_trace_sha256": "24f383074a1d2859aad8bc35f312b7d955ed3ed619026c57ec1680d33cf5c987",
+      "source_scenario_sha256": "98ed964f832d45cf2a8accc16e93a78e129beee4ebb122bc86e8fc2f2dec0ff5"
+    },
+    {
+      "id": "aim-E01",
+      "cached_reuse": false,
+      "frames": 150,
+      "intervention_step": 19,
+      "intervention_basis": "observable_handoff",
+      "state_mismatches": [],
+      "prediction_mismatch_steps": [
+        10
+      ],
+      "reconstructed_image_limitation": "Original realtime RGB not archived losslessly; same-state re-render, not pixel-identical certification",
+      "summary": {
+        "factual": {
+          "first_forward_step": 75,
+          "forward_frames": 4,
+          "mean_forward_probability": 0.343364961942037,
+          "noop_frames": 0,
+          "mean_h_saturation": 0.04447580973307292
+        },
+        "reset-memory": {
+          "first_forward_step": 77,
+          "forward_frames": 2,
+          "mean_forward_probability": 0.1618382609410522,
+          "noop_frames": 7,
+          "mean_h_saturation": 0.041302490234375
+        },
+        "eight-frame-memory": {
+          "first_forward_step": 77,
+          "forward_frames": 2,
+          "mean_forward_probability": 0.21631961142023404,
+          "noop_frames": 2,
+          "mean_h_saturation": 0.044260660807291664
+        }
+      },
+      "source_trace_sha256": "246c7418d2207d0a553618f5358dcaa5f8282cef9be81de414e7d3a9e08dd24c",
+      "source_scenario_sha256": "98ed964f832d45cf2a8accc16e93a78e129beee4ebb122bc86e8fc2f2dec0ff5"
+    },
+    {
+      "id": "empty-V03",
+      "cached_reuse": false,
+      "frames": 120,
+      "intervention_step": 20,
+      "intervention_basis": "fixed_1s_diagnostic_only",
+      "state_mismatches": [],
+      "prediction_mismatch_steps": [],
+      "reconstructed_image_limitation": "Original realtime RGB not archived losslessly; same-state re-render, not pixel-identical certification",
+      "summary": {
+        "factual": {
+          "first_forward_step": null,
+          "forward_frames": 0,
+          "mean_forward_probability": 0.35281707942485807,
+          "noop_frames": 60,
+          "mean_h_saturation": 0.04817403157552083
+        },
+        "reset-memory": {
+          "first_forward_step": null,
+          "forward_frames": 0,
+          "mean_forward_probability": 0.29631151671831807,
+          "noop_frames": 60,
+          "mean_h_saturation": 0.04353383382161458
+        },
+        "eight-frame-memory": {
+          "first_forward_step": null,
+          "forward_frames": 0,
+          "mean_forward_probability": 0.32770276367664336,
+          "noop_frames": 60,
+          "mean_h_saturation": 0.047118123372395834
+        }
+      },
+      "source_trace_sha256": "a202649bc3b9bc9c3d0c1f98312a455652bdecb19f3f65e268ffe06709b8150a",
+      "source_scenario_sha256": "d03e24c5ebf898d28e2345b99d450a50a6bf23686156507db662b352b0fc404e"
+    },
+    {
+      "id": "old-route144",
+      "cached_reuse": false,
+      "frames": 103,
+      "intervention_step": 20,
+      "intervention_basis": "fixed_1s_diagnostic_only",
+      "state_mismatches": [],
+      "prediction_mismatch_steps": [],
+      "reconstructed_image_limitation": "Original realtime RGB not archived losslessly; same-state re-render, not pixel-identical certification",
+      "summary": {
+        "factual": {
+          "first_forward_step": 29,
+          "forward_frames": 51,
+          "mean_forward_probability": 0.8647583846002818,
+          "noop_frames": 0,
+          "mean_h_saturation": 0.040864054361979166
+        },
+        "reset-memory": {
+          "first_forward_step": 30,
+          "forward_frames": 50,
+          "mean_forward_probability": 0.8300934521791835,
+          "noop_frames": 6,
+          "mean_h_saturation": 0.037591044108072916
+        },
+        "eight-frame-memory": {
+          "first_forward_step": 29,
+          "forward_frames": 51,
+          "mean_forward_probability": 0.8816791986425717,
+          "noop_frames": 2,
+          "mean_h_saturation": 0.040070597330729166
+        }
+      },
+      "source_trace_sha256": "d3c4e8ea3f829f7639853ba4166efc3a8f4c4a1a324eb190d618768a911c9a35",
+      "source_scenario_sha256": "3a535f1df713c4ee31c7da3cd478dd0d8d699603dc747b7e1875d3c1b2dec2ff"
+    }
+  ],
+  "hypothesis": "postcombat memory versus current-image/prior context",
+  "actual_engine_sessions": 3
+}

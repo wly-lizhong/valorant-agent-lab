@@ -1,0 +1,100 @@
+{
+  "status": "completed",
+  "updates": 72,
+  "game_episodes": 0,
+  "diagnostic_seconds": 89.8657913915813,
+  "batch_seconds": 98.44554708711803,
+  "checkpoint_sha256": "cc1b3c857bb2763e313b211c0d5ef31d02e660a45a208e7a7c500332a337e1fd",
+  "data_identity": "e79855bf3019be5773074637f9e5f778285cb2af61ba4ef90868c82d118a8939",
+  "chunks": 69,
+  "yaw_argmax_changes": 0,
+  "max_yaw_tv": 0.03274057060480118,
+  "mean_yaw_tv": 0.005740547990237668,
+  "max_key_probability_difference": 0.028232336044311523,
+  "key_threshold_flips": 0,
+  "original_unchanged": true,
+  "weights_saved": false,
+  "interpretation": "No decision-level evidence for state-recompute rewrite; some within-epoch interference",
+  "per_clip": [
+    {
+      "trial": "C-75d852e009e3fb97",
+      "updates": 7,
+      "turn_detected": 18,
+      "turn_windows": 33,
+      "w_detected": 29,
+      "fire_detected": 3
+    },
+    {
+      "trial": "T03",
+      "updates": 13,
+      "turn_detected": 20,
+      "turn_windows": 33,
+      "w_detected": 29,
+      "fire_detected": 3
+    },
+    {
+      "trial": "T06",
+      "updates": 21,
+      "turn_detected": 27,
+      "turn_windows": 33,
+      "w_detected": 28,
+      "fire_detected": 3
+    },
+    {
+      "trial": "T07",
+      "updates": 27,
+      "turn_detected": 26,
+      "turn_windows": 33,
+      "w_detected": 28,
+      "fire_detected": 3
+    },
+    {
+      "trial": "T05",
+      "updates": 33,
+      "turn_detected": 26,
+      "turn_windows": 33,
+      "w_detected": 28,
+      "fire_detected": 3
+    },
+    {
+      "trial": "T08",
+      "updates": 41,
+      "turn_detected": 26,
+      "turn_windows": 33,
+      "w_detected": 29,
+      "fire_detected": 3
+    },
+    {
+      "trial": "T04",
+      "updates": 51,
+      "turn_detected": 27,
+      "turn_windows": 33,
+      "w_detected": 29,
+      "fire_detected": 3
+    },
+    {
+      "trial": "T01",
+      "updates": 57,
+      "turn_detected": 28,
+      "turn_windows": 33,
+      "w_detected": 29,
+      "fire_detected": 3
+    },
+    {
+      "trial": "T02",
+      "updates": 64,
+      "turn_detected": 28,
+      "turn_windows": 33,
+      "w_detected": 29,
+      "fire_detected": 3
+    },
+    {
+      "trial": "C-3db350b6eebdbc92",
+      "updates": 72,
+      "turn_detected": 22,
+      "turn_windows": 33,
+      "w_detected": 29,
+      "fire_detected": 3
+    }
+  ]
+}

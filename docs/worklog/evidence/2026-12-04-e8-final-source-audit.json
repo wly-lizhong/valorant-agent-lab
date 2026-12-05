@@ -1,0 +1,85 @@
+{
+  "observed_at": "2026-12-04T07:52:54.162362+00:00",
+  "base_sha": "e07c848e0810d33bcfe6bd749fea05148ccf7ded",
+  "uncommitted_source_sha256": {
+    "src/valorant_lab/sequence/policy.py": "49eec5154474c0e3de5eb3dce6d404e1ca6e0fcdba08fec16fed7741db987e7c",
+    "src/valorant_lab/sequence/batching.py": "11052579921bf67d26d1ac3de58f1ca9d65a1323cc6faff30d118d44958a0774",
+    "src/valorant_lab/sequence/training.py": "7902c82a46e4a25fdda493e1a156de66d9192e9bbdc022c8d2e3882e45edca59",
+    "src/valorant_lab/sequence/supervision.py": "45645e0d2d9e26e83c540146691c7ad1569560969b6a11fb661d054a769ef08e",
+    "src/valorant_lab/sequence/sampling.py": "209a9ffd9e87e8571028c72b56e0c49931baf0e720beb9d1509d885df6571e8a",
+    "src/valorant_lab/sequence/visual_combat_probe.py": "c6bcc3d1c0a37757ddd431921b0194184257b9fa05da8388703e7944669ab5da",
+    "src/valorant_lab/sequence/candidate_annotations.py": "c8aa96f361b6cb22a0eec31f35cba831ae035615cc1a01a90692b6e362101aea",
+    "src/valorant_lab/sequence/candidate_readout.py": "482cb9dd903d34a735bcfcdb9407e39d68c1a5b4939339dc46f17588a0e153b9",
+    "src/valorant_lab/sequence/candidate_training.py": "c0dee50d3a9ad4cd1242f24c27d294f19101592bdd0a9c51cb042a4f5b074a36",
+    "src/valorant_lab/sequence/combat_handoff.py": "5f7510eec81eab67e1dd613d94fdd92305555ce8fc6d0c843f01ac145e59b8fb",
+    "src/valorant_lab/sequence/combat_probe_evaluation.py": "9e5702a83ce390c88bc286af16618ab826f401756823b65708ce56496946f741",
+    "src/valorant_lab/sequence/diagnostic_batch.py": "104ef85b708f791478c8b8414d5bea45bec44a3119c845505f8971df0c3ce9d9",
+    "src/valorant_lab/sequence/serial_inference.py": "8665fadb2b1c9b1c9221812e412bb7b39a1b30ac51b0a53c7f1befb1f6719ac4",
+    "src/valorant_lab/sequence/coverage_evaluation.py": "2c33adec4c619b894ba3e3831145ed6954cdbc5d1294b09e371eea8e64b44ab9",
+    "engine/overlay/RelativeLookWindow.cs": "35a109b78f92215bdbe95014c461ae64ebc572101c3c43b0046182380487a470",
+    "engine/overlay/GameSession.AgentLab.cs": "e7bcdcafbc88ce8bc7d61b2bec66a3753b798bcb86b7eda7de9c4363de5ccfd5",
+    "engine/overlay/AgentBridge.cs": "10c139ee6dedcae748f0b4f5be2984bbcefd6b9b17dce951c59d91d90981e257",
+    "tests/test_shared_visual_context.py": "c3f2818e7fe8bcec4abfb35f2220c327c6c0dd07de45ba371bf0962ebd25b05a",
+    "tests/test_component_backend.py": "db6f3cfeacc05d12947e1a509e2f29258bf7c371fcb73a04620c5ca309f3db80",
+    "tests/test_multiscale_proposals.py": "9d936ef8e6d537e81d3cc09a0a0ff0440b694ab95ae88f96314b1b1216340639",
+    "tests/relative_look_window/Program.cs": "33c17858ec54ede69fd9e582080db7d04d1645ca0737e29a7fc35f69e511a484",
+    "tests/relative_look_window/RelativeLookWindowTests.csproj": "53e599575827cf0cc2d16b6c26c4575deb2a86fc733526a33f3fb8f252f7e06b"
+  },
+  "python_ast_parsed": 17,
+  "relative_links_resolved": 28,
+  "errors": [],
+  "no_new_engine_or_training_test": true,
+  "limitations": "Static final audit only; prior frozen batch engine/learning evidence retained; Windows new engine not validated",
+  "representative_visual_review": {
+    "observed_at": "2026-12-04T07:54:30.020999+00:00",
+    "reviewer": "assistant_visual_inspection",
+    "source": "realtime022-failure-kill21.webp",
+    "source_sha256": "8233c2b6c6015007384566c812131db35397ee7db765d785eb06ec35553a8aa3",
+    "samples_seconds_approx": [
+      0,
+      15.01,
+      21.95,
+      30.06,
+      45.06,
+      58.86
+    ],
+    "finding": "Visible close target remains in front; minimal displacement; HUD25to22 bullets. Consistent with3shots0hits and prolonged indecision; sampled animation cannot certify frame cadence or exact crosshair hit geometry.",
+    "not_training_data": true
+  },
+  "runtime_predeadline": {
+    "observed_at": "2026-12-04T07:56:59.958486+00:00",
+    "models": {
+      "E8": {
+        "sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+        "expected": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485"
+      },
+      "readout013": {
+        "sha256": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+        "expected": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907"
+      }
+    },
+    "ledger_count": 25,
+    "owned_compute_or_wait_processes": [],
+    "total_guarded_seconds": 8204.445718368515,
+    "all_owned_jobs_finished": true,
+    "gpu": "utilization.gpu [%], memory.used [MiB]\n0 %, 65 MiB",
+    "instance_free_bytes": 94471254016,
+    "services_modified": false,
+    "github_pushed": false,
+    "history_deleted": false
+  },
+  "local_disk_recheck": {
+    "c_free_bytes": 14008811520,
+    "d_free_bytes": 3847544832,
+    "deleted_by_this_check": false
+  },
+  "clock_note": "Server receipt UTC appears about65s ahead of client clock; no NTP/settings modified. Durations use monotonic clocks. No owned jobs remain.",
+  "final_stop": {
+    "at": "2026-12-04T08:00:41.620358+00:00",
+    "native_goal_status": "paused",
+    "reason": "user_absolute_deadline",
+    "capability_complete": false,
+    "active_compute": false,
+    "active_wait": false
+  }
+}

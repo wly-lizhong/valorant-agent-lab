@@ -1,0 +1,647 @@
+{
+  "decision": "reject_wide_flow",
+  "engine_sessions": 46,
+  "compute_seconds": 591.9956561438739,
+  "failure": "dev-turn_back-11 navigation reversals3to11",
+  "postmortem": {
+    "013": {
+      "frames": 60,
+      "flips": [
+        {
+          "frame": 17,
+          "time": 0.8999998,
+          "axis": 1,
+          "mode": "combat",
+          "kills": 1,
+          "actual": [
+            0,
+            0,
+            0,
+            4,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          "control": {
+            "visible_target": true,
+            "kill_inferred": false,
+            "box": [
+              113,
+              70,
+              143,
+              109
+            ],
+            "aim": [
+              128.05889668189255,
+              73.57798506721855
+            ],
+            "error_pixels": [
+              0.058896681892548486,
+              1.577985067218549
+            ],
+            "aligned": false,
+            "stable_frames": 0,
+            "current_aligned": false,
+            "queued_look": [
+              0.0,
+              0.0
+            ],
+            "decision_reason": "not_aligned",
+            "eligible_on_observation": false,
+            "observed_control_frames": 17,
+            "cooldown_before_decision": 5,
+            "predicted_error_degrees": [
+              0.033143490614920945,
+              -0.8879234240166362
+            ],
+            "queued_look_is_estimate": true,
+            "response": "delayed-damped-v1"
+          },
+          "filter": null
+        },
+        {
+          "frame": 23,
+          "time": 1.1999996,
+          "axis": 0,
+          "mode": "navigation",
+          "kills": 1,
+          "actual": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          "control": null,
+          "filter": null
+        },
+        {
+          "frame": 40,
+          "time": 2.0499988,
+          "axis": 1,
+          "mode": "navigation",
+          "kills": 1,
+          "actual": [
+            1,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            1,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            0
+          ],
+          "control": null,
+          "filter": null
+        }
+      ],
+      "mode_counts": {
+        "combat": 15,
+        "observation_hold": 6,
+        "visual_tracking_no_fire": 1,
+        "navigation": 38
+      }
+    },
+    "039": {
+      "frames": 60,
+      "flips": [
+        {
+          "frame": 17,
+          "time": 0.8999998,
+          "axis": 1,
+          "mode": "combat",
+          "kills": 1,
+          "actual": [
+            0,
+            0,
+            0,
+            4,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          "control": {
+            "visible_target": true,
+            "kill_inferred": false,
+            "box": [
+              113,
+              70,
+              143,
+              109
+            ],
+            "aim": [
+              128.05889668189255,
+              73.57798506721855
+            ],
+            "error_pixels": [
+              0.058896681892548486,
+              1.577985067218549
+            ],
+            "aligned": false,
+            "stable_frames": 0,
+            "current_aligned": false,
+            "queued_look": [
+              0.0,
+              0.0
+            ],
+            "decision_reason": "not_aligned",
+            "eligible_on_observation": false,
+            "observed_control_frames": 17,
+            "cooldown_before_decision": 5,
+            "predicted_error_degrees": [
+              0.033143490614920945,
+              -0.8879234240166362
+            ],
+            "queued_look_is_estimate": true,
+            "response": "delayed-damped-v1"
+          },
+          "filter": null
+        },
+        {
+          "frame": 23,
+          "time": 1.1999996,
+          "axis": 0,
+          "mode": "navigation",
+          "kills": 1,
+          "actual": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          "control": null,
+          "filter": null
+        },
+        {
+          "frame": 40,
+          "time": 2.0499988,
+          "axis": 1,
+          "mode": "navigation",
+          "kills": 1,
+          "actual": [
+            1,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            1,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            0
+          ],
+          "control": null,
+          "filter": null
+        }
+      ],
+      "mode_counts": {
+        "combat": 15,
+        "observation_hold": 6,
+        "visual_tracking_no_fire": 1,
+        "navigation": 38
+      }
+    },
+    "filter": {
+      "frames": 80,
+      "flips": [
+        {
+          "frame": 19,
+          "time": 0.9999997,
+          "axis": 0,
+          "mode": "navigation",
+          "kills": 1,
+          "actual": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          "control": null,
+          "filter": {
+            "version": "actual-motion-two-observation-v1",
+            "used": false,
+            "raw_aim": null
+          }
+        },
+        {
+          "frame": 19,
+          "time": 0.9999997,
+          "axis": 1,
+          "mode": "navigation",
+          "kills": 1,
+          "actual": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          "control": null,
+          "filter": {
+            "version": "actual-motion-two-observation-v1",
+            "used": false,
+            "raw_aim": null
+          }
+        },
+        {
+          "frame": 26,
+          "time": 1.3499994,
+          "axis": 1,
+          "mode": "navigation",
+          "kills": 1,
+          "actual": [
+            1,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            1,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            0
+          ],
+          "control": null,
+          "filter": {
+            "version": "actual-motion-two-observation-v1",
+            "used": false,
+            "raw_aim": null
+          }
+        },
+        {
+          "frame": 27,
+          "time": 1.3999994,
+          "axis": 1,
+          "mode": "navigation",
+          "kills": 1,
+          "actual": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          "control": null,
+          "filter": {
+            "version": "actual-motion-two-observation-v1",
+            "used": false,
+            "raw_aim": null
+          }
+        },
+        {
+          "frame": 28,
+          "time": 1.4499993,
+          "axis": 0,
+          "mode": "navigation",
+          "kills": 1,
+          "actual": [
+            0,
+            0,
+            0,
+            6,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            0,
+            0,
+            0,
+            6,
+            3,
+            0,
+            0,
+            0
+          ],
+          "control": null,
+          "filter": {
+            "version": "actual-motion-two-observation-v1",
+            "used": false,
+            "raw_aim": null
+          }
+        },
+        {
+          "frame": 29,
+          "time": 1.4999993,
+          "axis": 1,
+          "mode": "navigation",
+          "kills": 1,
+          "actual": [
+            0,
+            0,
+            0,
+            7,
+            5,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            0,
+            0,
+            0,
+            7,
+            5,
+            0,
+            0,
+            0
+          ],
+          "control": null,
+          "filter": {
+            "version": "actual-motion-two-observation-v1",
+            "used": false,
+            "raw_aim": null
+          }
+        },
+        {
+          "frame": 34,
+          "time": 1.749999,
+          "axis": 0,
+          "mode": "navigation",
+          "kills": 1,
+          "actual": [
+            1,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            1,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            0
+          ],
+          "control": null,
+          "filter": {
+            "version": "actual-motion-two-observation-v1",
+            "used": false,
+            "raw_aim": null
+          }
+        },
+        {
+          "frame": 35,
+          "time": 1.799999,
+          "axis": 0,
+          "mode": "navigation",
+          "kills": 1,
+          "actual": [
+            1,
+            0,
+            0,
+            5,
+            5,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            1,
+            0,
+            0,
+            5,
+            5,
+            0,
+            0,
+            0
+          ],
+          "control": null,
+          "filter": {
+            "version": "actual-motion-two-observation-v1",
+            "used": false,
+            "raw_aim": null
+          }
+        },
+        {
+          "frame": 37,
+          "time": 1.8999989,
+          "axis": 1,
+          "mode": "navigation",
+          "kills": 1,
+          "actual": [
+            0,
+            0,
+            0,
+            6,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            0,
+            0,
+            0,
+            6,
+            3,
+            0,
+            0,
+            0
+          ],
+          "control": null,
+          "filter": {
+            "version": "actual-motion-two-observation-v1",
+            "used": false,
+            "raw_aim": null
+          }
+        },
+        {
+          "frame": 41,
+          "time": 2.0999987,
+          "axis": 0,
+          "mode": "navigation",
+          "kills": 1,
+          "actual": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          "control": null,
+          "filter": {
+            "version": "actual-motion-two-observation-v1",
+            "used": false,
+            "raw_aim": null
+          }
+        },
+        {
+          "frame": 65,
+          "time": 3.2999976,
+          "axis": 1,
+          "mode": "navigation",
+          "kills": 1,
+          "actual": [
+            1,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            0
+          ],
+          "nav": [
+            1,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            0
+          ],
+          "control": null,
+          "filter": {
+            "version": "actual-motion-two-observation-v1",
+            "used": false,
+            "raw_aim": null
+          }
+        }
+      ],
+      "mode_counts": {
+        "combat": 14,
+        "observation_hold": 4,
+        "navigation": 62
+      }
+    }
+  },
+  "old_extra_started": false,
+  "realtime_started": false
+}

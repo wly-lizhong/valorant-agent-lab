@@ -1,0 +1,61 @@
+{
+  "status": "completed",
+  "updates": 739,
+  "expert_presentations": 16192,
+  "training_seconds": 434.7957821357995,
+  "data_identity": "e79855bf3019be5773074637f9e5f778285cb2af61ba4ef90868c82d118a8939",
+  "candidate": {
+    "kind": "verified_plan_checkpoint",
+    "checkpoint_name": "checkpoint-000739.pt",
+    "checkpoint_sha256": "944ab85275a088519e0889cb747a8c13064bc155cfeaadc7ab0923c552aefc0a",
+    "frozen_sha256": "fc31911aed5a63d335cea28e41d24efc8319fa3d5639267a79c11deb219c3c4d",
+    "training_identity": "8a785b5df3c6968b3d50990535412053c443b05edfef185f042c8e568501c352",
+    "data_identity": "e79855bf3019be5773074637f9e5f778285cb2af61ba4ef90868c82d118a8939",
+    "updates": 739,
+    "expert_windows": 16192,
+    "observation_projection": "source_projection_v1",
+    "optimizer_resumed": false,
+    "recurrent_state_resumed": false
+  },
+  "gate_passed": false,
+  "new_dev_episodes": 0,
+  "verification": {
+    "observed_at": "2026-12-03T06:06:33.654122+00:00",
+    "verified_files": 598,
+    "changed": [],
+    "checkpoint_sha256": "944ab85275a088519e0889cb747a8c13064bc155cfeaadc7ab0923c552aefc0a",
+    "all_three_execution_valid": true
+  },
+  "train_gates": {
+    "T03": {
+      "strict_success": false,
+      "shots": 10,
+      "hits": 4,
+      "kills": 1,
+      "movement_ticks": 25,
+      "post_last_kill_distance": 0.0,
+      "first_shot_seconds_upper_bound": 25.866666666666667
+    },
+    "T01": {
+      "strict_success": false,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "movement_ticks": 0,
+      "post_last_kill_distance": 0.0,
+      "first_shot_seconds_upper_bound": null
+    },
+    "T07": {
+      "strict_success": false,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "movement_ticks": 5,
+      "post_last_kill_distance": 0.0,
+      "first_shot_seconds_upper_bound": null
+    }
+  },
+  "used_seconds": 539.1559586580843,
+  "wait_seconds": 270.02716088294983,
+  "promoted": false
+}

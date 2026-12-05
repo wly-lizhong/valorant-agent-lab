@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "kind": "planning_review_promotion",
+  "event_date": "2026-12-03",
+  "documented_at": "2026-12-04T09:32:54+08:00",
+  "timezone": "Asia/Shanghai",
+  "source_type": "existing_local_reports_and_recorded_tool_receipts",
+  "new_training_or_remote_evaluation": false,
+  "baseline": {
+    "name": "sequence B003 batch8 / 713 updates",
+    "sha256": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a",
+    "action_hz": 20,
+    "mouse_bins": [
+      9,
+      9
+    ],
+    "train_trajectories": 121,
+    "validation_trajectories": 12,
+    "unique_expert_frames": 12583,
+    "historical_development_scores": [
+      [
+        41,
+        48
+      ],
+      [
+        40,
+        48
+      ],
+      [
+        44,
+        48
+      ]
+    ],
+    "different_start_diagnostic": {
+      "successes": 1,
+      "episodes": 20,
+      "comparable_to_old_development": false
+    }
+  },
+  "goal_history": {
+    "user_authorized": true,
+    "observed_on_december_3": "active",
+    "deadline": "2026-12-04T10:00:00+08:00",
+    "token_budget": null,
+    "requested_check_interval_seconds": 2400,
+    "recorded_wait_seconds": 2400.0005,
+    "wait_context": "download; not proof of all training wakeup requirements",
+    "all_scheduler_requirements_verified": false,
+    "latest_recorded_state": "paused",
+    "latest_recorded_at": "2026-12-04T06:28:32+08:00",
+    "pending_human_input": [
+      "E01",
+      "E02"
+    ],
+    "resumed_by_documentation_update": false
+  },
+  "december_4_followup": {
+    "new_train_trajectories": 18,
+    "new_expert_frames": 2145,
+    "total_train_trajectories": 139,
+    "original_validation_retained": 12,
+    "new_validation_received": 0,
+    "new_validation_expected": 6,
+    "baseline_new_development": [
+      19,
+      48
+    ],
+    "baseline_old_courses": [
+      10,
+      12
+    ],
+    "e8_new_development": [
+      36,
+      48
+    ],
+    "e8_old_courses": [
+      12,
+      12
+    ],
+    "e8_fresh_confirmation": [
+      14,
+      24
+    ],
+    "baseline_same_confirmation": [
+      10,
+      24
+    ],
+    "matched_event8_old_data": [
+      24,
+      48
+    ],
+    "matched_event8_old_courses": [
+      11,
+      12
+    ],
+    "adopted_as_default_deployed_policy": false
+  },
+  "evidence_refs": [
+    "../2026-12-02-sequence-cycle-handoff.md",
+    "../2026-12-02-g0g1-report.md",
+    "../2026-12-03.md#wl-20261203-22",
+    "../2026-12-03.md#wl-20261203-23",
+    "../2026-12-04.md#wl-20261204-01",
+    "../2026-12-04.md#wl-20261204-07",
+    "../2026-12-04.md#wl-20261204-08",
+    "../2026-12-04.md#wl-20261204-11",
+    "../2026-12-04.md#wl-20261204-14",
+    "2026-12-02-sequence-autonomous.json",
+    "2026-12-02-g0g1-distance.json",
+    "2026-12-04-b003-events-confirmation.json",
+    "2026-12-04-b003-matched-event8.json"
+  ],
+  "publication": "local only; no commit, push, deployment, or resumed training"
+}

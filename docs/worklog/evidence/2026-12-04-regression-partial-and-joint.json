@@ -1,0 +1,55 @@
+{
+  "rt011": {
+    "compute_seconds": 2261.551726359874,
+    "engine_starts": 130,
+    "complete_games": 125,
+    "interrupted": 1,
+    "parity_engines": 4,
+    "old": [
+      12,
+      12,
+      12
+    ],
+    "fresh": [
+      8,
+      10,
+      12
+    ],
+    "matched_partial_dev": [
+      26,
+      25,
+      29
+    ],
+    "regression": "dev-turn_back-08: kills, briefly moves, then long stop; candidate not promoted"
+  },
+  "rt012": {
+    "compute_seconds": 20.784775534644723,
+    "learning_updates": 0,
+    "engine_starts": 0,
+    "exact_navigation_labels": {
+      "greedy": 1,
+      "joint": 2,
+      "total": 10
+    },
+    "strict_match_caveat": "Some differences are look magnitude, not total inactivity; four of ten transition points are complete NOOP predictions",
+    "failed_dev_starts": "Both remain NOOP under exact joint maximum, as does successful old-route initial frame",
+    "decision": "No evidence to adopt joint search; first-frame NOOP alone is not a failure criterion"
+  },
+  "rt013": {
+    "id": "rt013-regression-completion",
+    "compute_budget_seconds": 1500,
+    "max_engine_sessions": 40,
+    "max_candidates": 1,
+    "max_engineering_recoveries": 1,
+    "learning_updates": 0,
+    "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+    "baseline_sha256": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+    "candidate_sha256": "20ea412270ea9ffb712d5e9808054280def2365cc4554c7485640e9e746e85cd",
+    "source": "source-rt011 unchanged; runtime-rt011; existing four-engine parity reused",
+    "purpose": "Finish only unrun same-condition comparisons after rt011 wall budget; no new candidate or recipe",
+    "cases": "19 uncompleted dev candidate + 8 current baseline + 8 current candidate; 125 complete games reused",
+    "limits": "One interrupted rt011 case may restart, preserve its partial trace; no completed case rerun",
+    "clock": "same explicit one-window delay, B1 FP32 shared vision, two engines; not realtime certification",
+    "selection": "No promotion unless complete net-benefit and regression analysis; final test sealed"
+  }
+}

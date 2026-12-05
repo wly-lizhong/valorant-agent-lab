@@ -1,0 +1,107 @@
+{
+  "status": "completed",
+  "learning_updates": 0,
+  "expert_action_labels": false,
+  "training_eligible": false,
+  "cases": [
+    {
+      "id": "current-pipeline-dev-kill_continue-21",
+      "counts": {
+        "frames": 196,
+        "visible_frames": 150,
+        "validity_rejected": 109,
+        "saved:validity_rejected": 3,
+        "accepted_head": 13,
+        "saved:accepted_head": 3,
+        "aim_error": 25,
+        "saved:aim_error": 3,
+        "wrong_region": 3,
+        "saved:wrong_region": 3,
+        "no_visible_head": 46,
+        "saved:no_visible_head": 3
+      },
+      "matched_width_distribution": {
+        "16-31": 129,
+        "4-7": 1,
+        "8-15": 21
+      },
+      "aim_abs_p95": [
+        2.2980032831833705,
+        3.9570545446271566
+      ],
+      "original_acceptance_mismatch_steps": [],
+      "state_errors": [],
+      "source_trace_sha256": "82b2218b0f7963eeea2831438b4435a330494aa7c8e691927bdfa16feb29fa3e",
+      "source_scenario_sha256": "8d95a481935947837568b99684117d12dd4b936e609cf2079c44d5f55a83bc8b",
+      "diagnostic_trace_sha256": "32d3dd683483a6d3eba0bdab2cad1345c195224381406d4748ef1428113e4350"
+    },
+    {
+      "id": "predictive-pipeline-dev-kill_continue-21",
+      "counts": {
+        "frames": 241,
+        "visible_frames": 199,
+        "validity_rejected": 147,
+        "saved:validity_rejected": 3,
+        "accepted_head": 18,
+        "saved:accepted_head": 3,
+        "aim_error": 34,
+        "saved:aim_error": 3,
+        "no_visible_head": 41,
+        "saved:no_visible_head": 3,
+        "false_accept": 1,
+        "saved:false_accept": 1
+      },
+      "matched_width_distribution": {
+        "16-31": 178,
+        "4-7": 1,
+        "8-15": 21
+      },
+      "aim_abs_p95": [
+        2.798352942081275,
+        3.9885065244470423
+      ],
+      "original_acceptance_mismatch_steps": [
+        201,
+        202
+      ],
+      "state_errors": [],
+      "source_trace_sha256": "c3a25e6b3216382fd2ec8bde95e7186f0c04da1cbbb8e79a5fefb3dbce27a7c6",
+      "source_scenario_sha256": "8d95a481935947837568b99684117d12dd4b936e609cf2079c44d5f55a83bc8b",
+      "diagnostic_trace_sha256": "87b12a08edf3c1661a896a987e5633413ae86b2283ee53420acb5731a665baaf"
+    },
+    {
+      "id": "current-pipeline-E01",
+      "counts": {
+        "frames": 150,
+        "visible_frames": 7,
+        "accepted_head": 7,
+        "saved:accepted_head": 2,
+        "false_accept": 8,
+        "no_visible_head": 135
+      },
+      "matched_width_distribution": {
+        "4-7": 7
+      },
+      "aim_abs_p95": [
+        0.2925922232654955,
+        0.1893184134742867
+      ],
+      "original_acceptance_mismatch_steps": [],
+      "state_errors": [],
+      "source_trace_sha256": "091e4d7e2c1330ed3d9931b3db7433a6fcaa56295a3e085411309a2c0e6d1cfe",
+      "source_scenario_sha256": "98ed964f832d45cf2a8accc16e93a78e129beee4ebb122bc86e8fc2f2dec0ff5",
+      "diagnostic_trace_sha256": "b000790a0a13dd07a4b4b7d24c9f36f6f26c3d0209f30559aae5438df3d56d72"
+    }
+  ],
+  "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "head_sha256": "9469a0a713d080a055f2165d1a9e9757f8200fb01331c597f15ecd355479c392",
+  "limitation": "Same-state Linux re-render; source realtime pixels were not all saved losslessly. Geometric LOS is not segmentation.",
+  "old_train_positive_width_distribution": {
+    "4-7": 303,
+    "16-31": 528,
+    "8-15": 137,
+    "0-3": 5
+  },
+  "engine_sessions": 3,
+  "wall_seconds": 55.109244445338845
+}

@@ -1,0 +1,38 @@
+{
+  "success": 4,
+  "total": 4,
+  "compute_seconds": 63.90242087841034,
+  "updates": 0,
+  "engines": 4,
+  "episodes": [
+    {
+      "id": "train-r047-1de0c3ca82514558",
+      "strict_success": true,
+      "first_action_seconds": 0.8,
+      "longest_noop_seconds": 1.0,
+      "simulation_seconds": 7.65
+    },
+    {
+      "id": "episode-1de0c3ca82514558",
+      "strict_success": true,
+      "first_action_seconds": 2.95,
+      "longest_noop_seconds": 2.9,
+      "simulation_seconds": 8.25
+    },
+    {
+      "id": "train-r047-7a26c8f3fae641e3",
+      "strict_success": true,
+      "first_action_seconds": 0.25,
+      "longest_noop_seconds": 0.2,
+      "simulation_seconds": 3.25
+    },
+    {
+      "id": "episode-7a26c8f3fae641e3",
+      "strict_success": true,
+      "first_action_seconds": 1.75,
+      "longest_noop_seconds": 1.7,
+      "simulation_seconds": 5.8
+    }
+  ],
+  "teacher_requests": 0
+}

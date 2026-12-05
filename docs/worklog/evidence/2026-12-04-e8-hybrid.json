@@ -1,0 +1,5564 @@
+{
+  "schema": "e8-hybrid-diagnostic-v1",
+  "checked_at": "2026-12-04T05:29:46.215613+00:00",
+  "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "head_sha256": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+  "control": "learned navigation + learned RGB validity + unlearned aim/stop/fire feedback",
+  "promoted": false,
+  "learning_updates": 0,
+  "panels": {
+    "current8": {
+      "strict_successes": 6,
+      "planned_cases": 8,
+      "seconds": 203.9103778451681,
+      "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+      "evaluation_episodes_per_hour": 141.2385230524607
+    },
+    "old12": {
+      "strict_successes": 12,
+      "planned_cases": 12,
+      "seconds": 130.80679672770202,
+      "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+      "evaluation_episodes_per_hour": 330.2580768276062
+    }
+  },
+  "seconds": 338.3594329915941,
+  "cpu_self_seconds": 144.451237,
+  "gpu": {
+    "mean_utilization_percent": 16.0237,
+    "max_utilization_percent": 33,
+    "peak_process_memory_mib": 864
+  },
+  "parity": {
+    "status": "completed",
+    "frames_per_mode": 128,
+    "learning_updates": 0,
+    "precision": "FP32",
+    "h_c_atol": 1e-05,
+    "h_c_rtol": 1e-05,
+    "modes": {
+      "1": {
+        "seconds": 2.5890460666269064,
+        "effective_frames_per_second": 49.43905852040809,
+        "actions_identical": true,
+        "h_c_max_abs": 0.0,
+        "h_c_within_bound": true
+      },
+      "2": {
+        "seconds": 1.6210989858955145,
+        "effective_frames_per_second": 78.9587811192734,
+        "actions_identical": true,
+        "h_c_max_abs": 0.0001316070556640625,
+        "h_c_within_bound": false
+      }
+    },
+    "selected_workers": 1,
+    "warmup": "One frame per stream per mode, reset before measurement",
+    "selection": "At least3percent throughput gain and identical actions, bounded numerical h/c agreement",
+    "peak_cuda_allocated_bytes": 226750976
+  },
+  "limitations": [
+    "Different inference batch vs historical baseline; matched rerun pending",
+    "V03/V04 remain no-op60s",
+    "E01 longest pause2.1s",
+    "Not realtime verified",
+    "Not end-to-end learned"
+  ],
+  "parallel015": {
+    "status": "completed",
+    "learning_updates": 0,
+    "inference_batch_size": 1,
+    "modes": {
+      "1": {
+        "seconds": 53.219483871012926,
+        "frames": 417,
+        "effective_frames_per_second": 7.835476214137573,
+        "episodes_per_hour": 270.57763518451276,
+        "strict_successes": 4,
+        "trajectory_exact": true,
+        "per_case_exact": {
+          "E01": true,
+          "E02": true,
+          "old-route-144": true,
+          "old-shooting-144": true
+        },
+        "inference_batch_p99_ms": 39.82228595763445
+      },
+      "2": {
+        "seconds": 49.09309672564268,
+        "frames": 417,
+        "effective_frames_per_second": 8.494065923981312,
+        "episodes_per_hour": 293.3202899564466,
+        "strict_successes": 4,
+        "trajectory_exact": true,
+        "per_case_exact": {
+          "E01": true,
+          "E02": true,
+          "old-route-144": true,
+          "old-shooting-144": true
+        },
+        "inference_batch_p99_ms": 72.10569977760315
+      },
+      "4": {
+        "seconds": 49.411458974704146,
+        "frames": 417,
+        "effective_frames_per_second": 8.439337931986186,
+        "episodes_per_hour": 291.43041085039084,
+        "strict_successes": 4,
+        "trajectory_exact": true,
+        "per_case_exact": {
+          "E01": true,
+          "E02": true,
+          "old-route-144": true,
+          "old-shooting-144": true
+        },
+        "inference_batch_p99_ms": 234.26539894193408
+      }
+    },
+    "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+    "head_sha256": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+    "selected_workers": 2,
+    "seconds": 156.63199236430228,
+    "peak_cuda_allocated_bytes": 147942400,
+    "selection": "Exact full traces except wall clock plus >5 percent complete-panel throughput gain",
+    "runtime_scope": "Lockstep; not a realtime latency certificate"
+  },
+  "matched016": {
+    "panels": {
+      "current8-E8": {
+        "successes": 3,
+        "episodes": 8,
+        "seconds": 253.6656818650663,
+        "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+        "shots": 7,
+        "hits": 5,
+        "kills": 3,
+        "shots_without_live_target": 1,
+        "categories": {
+          "aim_offset": {
+            "successes": 1,
+            "episodes": 1
+          },
+          "clear_route": {
+            "successes": 0,
+            "episodes": 1
+          },
+          "kill_continue": {
+            "successes": 1,
+            "episodes": 1
+          },
+          "move_engage": {
+            "successes": 1,
+            "episodes": 3
+          },
+          "startup_recovery": {
+            "successes": 0,
+            "episodes": 1
+          },
+          "turn_back": {
+            "successes": 0,
+            "episodes": 1
+          }
+        },
+        "failures": [
+          {
+            "id": "E01",
+            "kills": 0,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "E02",
+            "kills": 0,
+            "longest_noop_seconds": 28.5,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "V02",
+            "kills": 0,
+            "longest_noop_seconds": 42.5,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "V03",
+            "kills": 0,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "V04",
+            "kills": 0,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0
+          }
+        ]
+      },
+      "current8-hybrid": {
+        "successes": 6,
+        "episodes": 8,
+        "seconds": 174.69767429493368,
+        "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+        "shots": 6,
+        "hits": 6,
+        "kills": 6,
+        "shots_without_live_target": 0,
+        "categories": {
+          "aim_offset": {
+            "successes": 1,
+            "episodes": 1
+          },
+          "clear_route": {
+            "successes": 0,
+            "episodes": 1
+          },
+          "kill_continue": {
+            "successes": 1,
+            "episodes": 1
+          },
+          "move_engage": {
+            "successes": 3,
+            "episodes": 3
+          },
+          "startup_recovery": {
+            "successes": 0,
+            "episodes": 1
+          },
+          "turn_back": {
+            "successes": 1,
+            "episodes": 1
+          }
+        },
+        "failures": [
+          {
+            "id": "V03",
+            "kills": 0,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "V04",
+            "kills": 0,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0
+          }
+        ]
+      },
+      "dev48-E8": {
+        "successes": 36,
+        "episodes": 48,
+        "seconds": 1040.7933275271207,
+        "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+        "shots": 71,
+        "hits": 37,
+        "kills": 23,
+        "shots_without_live_target": 15,
+        "categories": {
+          "aim_offset": {
+            "successes": 6,
+            "episodes": 8
+          },
+          "clear_route": {
+            "successes": 7,
+            "episodes": 8
+          },
+          "kill_continue": {
+            "successes": 8,
+            "episodes": 8
+          },
+          "move_engage": {
+            "successes": 4,
+            "episodes": 8
+          },
+          "startup_recovery": {
+            "successes": 6,
+            "episodes": 8
+          },
+          "turn_back": {
+            "successes": 5,
+            "episodes": 8
+          }
+        },
+        "failures": [
+          {
+            "id": "dev-aim_offset-08",
+            "kills": 0,
+            "longest_noop_seconds": 47.15,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "dev-aim_offset-10",
+            "kills": 0,
+            "longest_noop_seconds": 54.75,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "dev-turn_back-05",
+            "kills": 0,
+            "longest_noop_seconds": 54.2,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "dev-turn_back-09",
+            "kills": 0,
+            "longest_noop_seconds": 55.8,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "dev-turn_back-11",
+            "kills": 0,
+            "longest_noop_seconds": 54.65,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "dev-clear_route-05",
+            "kills": 0,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "dev-startup_recovery-04",
+            "kills": 0,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "dev-startup_recovery-07",
+            "kills": 0,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "dev-move_engage-06",
+            "kills": 0,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "dev-move_engage-08",
+            "kills": 0,
+            "longest_noop_seconds": 54.75,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "dev-move_engage-09",
+            "kills": 0,
+            "longest_noop_seconds": 53.85,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "dev-move_engage-10",
+            "kills": 0,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0
+          }
+        ]
+      },
+      "dev48-hybrid": {
+        "successes": 45,
+        "episodes": 48,
+        "seconds": 693.0320972874761,
+        "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+        "shots": 37,
+        "hits": 32,
+        "kills": 32,
+        "shots_without_live_target": 0,
+        "categories": {
+          "aim_offset": {
+            "successes": 8,
+            "episodes": 8
+          },
+          "clear_route": {
+            "successes": 7,
+            "episodes": 8
+          },
+          "kill_continue": {
+            "successes": 8,
+            "episodes": 8
+          },
+          "move_engage": {
+            "successes": 8,
+            "episodes": 8
+          },
+          "startup_recovery": {
+            "successes": 6,
+            "episodes": 8
+          },
+          "turn_back": {
+            "successes": 8,
+            "episodes": 8
+          }
+        },
+        "failures": [
+          {
+            "id": "dev-clear_route-05",
+            "kills": 0,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "dev-startup_recovery-04",
+            "kills": 0,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0
+          },
+          {
+            "id": "dev-startup_recovery-07",
+            "kills": 0,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0
+          }
+        ]
+      }
+    },
+    "unique_gains": 9,
+    "regressions": 0,
+    "compute_seconds": 2178.795333614573,
+    "timeout_recoveries": 1
+  },
+  "fresh017": {
+    "status": "completed",
+    "phase": "done",
+    "learning_updates": 0,
+    "panel_sha256": "b7ee825dd43fc0b512588342fdea4a1aaac25724c7e5bcf8f9adc3d77ee2c2d6",
+    "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+    "head_sha256": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+    "panels": {
+      "E8": {
+        "status": "completed",
+        "strict_successes": 4,
+        "planned_cases": 12,
+        "episodes": [
+          {
+            "id": "dev-aim_offset-21",
+            "category": "aim_offset",
+            "split": "dev",
+            "strict_success": true,
+            "shots": 75,
+            "hits": 1,
+            "kills": 1,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.25,
+            "first_shot_seconds": 0.95,
+            "first_hit_seconds": 43.6,
+            "longest_noop_seconds": 9.35,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 3,
+            "postkill_displacement": 8.0995229880551,
+            "moved_after_kill": true,
+            "killed_then_failed": false,
+            "steps": 913,
+            "simulation_seconds": 45.65,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-aim_offset-dev-21",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207602,
+              "step": 913,
+              "frame_id": 913,
+              "simulation_time": 45.649475,
+              "is_success": true,
+              "termination_reason": "success",
+              "distance_to_goal": 0.97788984,
+              "position": [
+                -13.691437,
+                0,
+                12.191508
+              ],
+              "yaw": 9.429626,
+              "pitch": 1.4999987,
+              "view_yaw": 9.429626,
+              "view_pitch": 1.4999987,
+              "speed": 5.4,
+              "accurate": false,
+              "ammo": 0,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 0,
+              "reload_left": -0.016664958,
+              "equip_left": 0,
+              "velocity": [
+                0.88471484,
+                0,
+                -5.327033
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 75,
+              "hits": 1,
+              "kills": 1,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": true,
+                  "hp": -10,
+                  "dead": true,
+                  "position": [
+                    -14,
+                    0,
+                    18
+                  ],
+                  "yaw": -154.62148,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": 2
+                }
+              ],
+              "reward_terms": {
+                "waypoint": 1.5,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002,
+                "completion": 5
+              },
+              "action_applied": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 52.74945432133973,
+              "realtime_factor": 0.865401845099065,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 37.19440847635269,
+            "inference_batch_p99_ms": 39.25955079495907,
+            "wall_seconds": 52.477281387895346,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            }
+          },
+          {
+            "id": "dev-aim_offset-20",
+            "category": "aim_offset",
+            "split": "dev",
+            "strict_success": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.15,
+            "first_shot_seconds": null,
+            "first_hit_seconds": null,
+            "longest_noop_seconds": 54.0,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 13,
+            "postkill_displacement": 0.0,
+            "moved_after_kill": false,
+            "killed_then_failed": false,
+            "steps": 1200,
+            "simulation_seconds": 60.0,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-aim_offset-dev-20",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207601,
+              "step": 1200,
+              "frame_id": 1200,
+              "simulation_time": 59.999256,
+              "is_success": false,
+              "termination_reason": "timeout",
+              "distance_to_goal": 4.706976,
+              "position": [
+                -13.221548,
+                0,
+                6.7982407
+              ],
+              "yaw": -70.68097,
+              "pitch": -1.0000021,
+              "view_yaw": -70.68097,
+              "view_pitch": -1.0000021,
+              "speed": 0,
+              "accurate": true,
+              "ammo": 25,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": true,
+                  "hp": 150,
+                  "dead": false,
+                  "position": [
+                    -14,
+                    0,
+                    18
+                  ],
+                  "yaw": -157.20627,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": 0
+                }
+              ],
+              "reward_terms": {
+                "progress": 0,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002
+              },
+              "action_applied": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 72.79937519319355,
+              "realtime_factor": 0.8241726797078732,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 36.943886522203684,
+            "inference_batch_p99_ms": 38.30898882821202,
+            "wall_seconds": 72.53856165148318,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            }
+          },
+          {
+            "id": "dev-turn_back-20",
+            "category": "turn_back",
+            "split": "dev",
+            "strict_success": false,
+            "shots": 5,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.15,
+            "first_shot_seconds": 2.15,
+            "first_hit_seconds": null,
+            "longest_noop_seconds": 38.2,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 41,
+            "postkill_displacement": 0.0,
+            "moved_after_kill": false,
+            "killed_then_failed": false,
+            "steps": 1200,
+            "simulation_seconds": 60.0,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-turn_back-dev-20",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207603,
+              "step": 1200,
+              "frame_id": 1200,
+              "simulation_time": 59.999256,
+              "is_success": false,
+              "termination_reason": "timeout",
+              "distance_to_goal": 5.751064,
+              "position": [
+                -12.93958,
+                0,
+                5.7492537
+              ],
+              "yaw": -81.931366,
+              "pitch": -0.7499995,
+              "view_yaw": -81.931366,
+              "view_pitch": -0.7499995,
+              "speed": 0,
+              "accurate": true,
+              "ammo": 20,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 5,
+              "hits": 0,
+              "kills": 0,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": true,
+                  "hp": 150,
+                  "dead": false,
+                  "position": [
+                    -14,
+                    0,
+                    18
+                  ],
+                  "yaw": -157.20627,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": 0
+                }
+              ],
+              "reward_terms": {
+                "progress": 0,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002
+              },
+              "action_applied": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 74.04940618947148,
+              "realtime_factor": 0.8102597876411335,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 36.75370942801237,
+            "inference_batch_p99_ms": 38.895922005176544,
+            "wall_seconds": 73.7427178286016,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            }
+          },
+          {
+            "id": "dev-turn_back-21",
+            "category": "turn_back",
+            "split": "dev",
+            "strict_success": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.3,
+            "first_shot_seconds": null,
+            "first_hit_seconds": null,
+            "longest_noop_seconds": 55.5,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 5,
+            "postkill_displacement": 0.0,
+            "moved_after_kill": false,
+            "killed_then_failed": false,
+            "steps": 1200,
+            "simulation_seconds": 60.0,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-turn_back-dev-21",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207604,
+              "step": 1200,
+              "frame_id": 1200,
+              "simulation_time": 59.999256,
+              "is_success": false,
+              "termination_reason": "timeout",
+              "distance_to_goal": 12.579662,
+              "position": [
+                -16.874434,
+                0,
+                -0.46815193
+              ],
+              "yaw": -38.0672,
+              "pitch": -0.5000001,
+              "view_yaw": -38.0672,
+              "view_pitch": -0.5000001,
+              "speed": 0,
+              "accurate": true,
+              "ammo": 25,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": true,
+                  "hp": 150,
+                  "dead": false,
+                  "position": [
+                    -14,
+                    0,
+                    18
+                  ],
+                  "yaw": -154.62294,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": 1
+                }
+              ],
+              "reward_terms": {
+                "progress": 0,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002
+              },
+              "action_applied": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 67.21822518482804,
+              "realtime_factor": 0.8926039919836466,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 36.75370942801237,
+            "inference_batch_p99_ms": 38.895922005176544,
+            "wall_seconds": 67.40685749053955,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            }
+          },
+          {
+            "id": "dev-clear_route-20",
+            "category": "clear_route",
+            "split": "dev",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.3,
+            "first_shot_seconds": null,
+            "first_hit_seconds": null,
+            "longest_noop_seconds": 0.25,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 5,
+            "postkill_displacement": 0.0,
+            "moved_after_kill": false,
+            "killed_then_failed": false,
+            "steps": 45,
+            "simulation_seconds": 2.25,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-clear_route-dev-20",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207605,
+              "step": 45,
+              "frame_id": 45,
+              "simulation_time": 2.2499986,
+              "is_success": true,
+              "termination_reason": "success",
+              "distance_to_goal": 1.0530216,
+              "position": [
+                -13.70262,
+                0,
+                12.284334
+              ],
+              "yaw": 7.501831,
+              "pitch": 7.4505806e-08,
+              "view_yaw": 7.501831,
+              "view_pitch": 7.4505806e-08,
+              "speed": 5.4,
+              "accurate": false,
+              "ammo": 25,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0.7050125,
+                0,
+                -5.35378
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 0,
+              "enemy_states": [],
+              "reward_terms": {
+                "waypoint": 1.5,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002,
+                "completion": 5
+              },
+              "action_applied": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 9.618066849187016,
+              "realtime_factor": 0.23393459462997082,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 35.723164305090904,
+            "inference_batch_p99_ms": 39.389776587486274,
+            "wall_seconds": 9.48080376163125,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            }
+          },
+          {
+            "id": "dev-clear_route-21",
+            "category": "clear_route",
+            "split": "dev",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.5,
+            "first_shot_seconds": null,
+            "first_hit_seconds": null,
+            "longest_noop_seconds": 0.45,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 4,
+            "postkill_displacement": 0.0,
+            "moved_after_kill": false,
+            "killed_then_failed": false,
+            "steps": 47,
+            "simulation_seconds": 2.35,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-clear_route-dev-21",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207606,
+              "step": 47,
+              "frame_id": 47,
+              "simulation_time": 2.3499985,
+              "is_success": true,
+              "termination_reason": "success",
+              "distance_to_goal": 0.95608056,
+              "position": [
+                -13.621593,
+                0,
+                12.226438
+              ],
+              "yaw": 11.749084,
+              "pitch": -0.4999999,
+              "view_yaw": 11.749084,
+              "view_pitch": -0.4999999,
+              "speed": 5.4,
+              "accurate": false,
+              "ammo": 25,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                1.099581,
+                0,
+                -5.2868633
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 0,
+              "enemy_states": [],
+              "reward_terms": {
+                "waypoint": 1.5,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002,
+                "completion": 5
+              },
+              "action_applied": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 2.9033164214342833,
+              "realtime_factor": 0.8094186554285937,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 35.68362761288881,
+            "inference_batch_p99_ms": 39.34052497148514,
+            "wall_seconds": 2.6903114933520555,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            }
+          },
+          {
+            "id": "dev-startup_recovery-20",
+            "category": "startup_recovery",
+            "split": "dev",
+            "strict_success": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": null,
+            "first_shot_seconds": null,
+            "first_hit_seconds": null,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 0,
+            "postkill_displacement": 0.0,
+            "moved_after_kill": false,
+            "killed_then_failed": false,
+            "steps": 1200,
+            "simulation_seconds": 60.0,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-startup_recovery-dev-20",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207607,
+              "step": 1200,
+              "frame_id": 1200,
+              "simulation_time": 59.999256,
+              "is_success": false,
+              "termination_reason": "timeout",
+              "distance_to_goal": 3.7806456,
+              "position": [
+                -16.7525,
+                0,
+                26.705
+              ],
+              "yaw": 52.599976,
+              "pitch": 0,
+              "view_yaw": 52.599976,
+              "view_pitch": 0,
+              "speed": 0,
+              "accurate": true,
+              "ammo": 25,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "moving_shots": 0,
+              "waypoint": 1,
+              "enemies_spawned": 0,
+              "enemy_states": [],
+              "reward_terms": {
+                "progress": 0,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002
+              },
+              "action_applied": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 73.13730938918889,
+              "realtime_factor": 0.8203645531278221,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 36.33183659985661,
+            "inference_batch_p99_ms": 38.9883729442954,
+            "wall_seconds": 72.93124579638243,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            }
+          },
+          {
+            "id": "dev-startup_recovery-21",
+            "category": "startup_recovery",
+            "split": "dev",
+            "strict_success": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": null,
+            "first_shot_seconds": null,
+            "first_hit_seconds": null,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 0,
+            "postkill_displacement": 0.0,
+            "moved_after_kill": false,
+            "killed_then_failed": false,
+            "steps": 1200,
+            "simulation_seconds": 60.0,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-startup_recovery-dev-21",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207608,
+              "step": 1200,
+              "frame_id": 1200,
+              "simulation_time": 59.999256,
+              "is_success": false,
+              "termination_reason": "timeout",
+              "distance_to_goal": 3.4210856,
+              "position": [
+                -16.7175,
+                0,
+                26.345
+              ],
+              "yaw": -32.399994,
+              "pitch": 0,
+              "view_yaw": -32.399994,
+              "view_pitch": 0,
+              "speed": 0,
+              "accurate": true,
+              "ammo": 25,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "moving_shots": 0,
+              "waypoint": 1,
+              "enemies_spawned": 0,
+              "enemy_states": [],
+              "reward_terms": {
+                "progress": 0,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002
+              },
+              "action_applied": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 66.42638945020735,
+              "realtime_factor": 0.9032442773215625,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 36.33183659985661,
+            "inference_batch_p99_ms": 38.9883729442954,
+            "wall_seconds": 66.59921953082085,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            }
+          },
+          {
+            "id": "dev-move_engage-20",
+            "category": "move_engage",
+            "split": "dev",
+            "strict_success": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 1.55,
+            "first_shot_seconds": null,
+            "first_hit_seconds": null,
+            "longest_noop_seconds": 53.2,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 3,
+            "postkill_displacement": 0.0,
+            "moved_after_kill": false,
+            "killed_then_failed": false,
+            "steps": 1200,
+            "simulation_seconds": 60.0,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-move_engage-dev-20",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207609,
+              "step": 1200,
+              "frame_id": 1200,
+              "simulation_time": 59.999256,
+              "is_success": false,
+              "termination_reason": "timeout",
+              "distance_to_goal": 4.5608997,
+              "position": [
+                -12.8656435,
+                0,
+                6.9410796
+              ],
+              "yaw": -20.647766,
+              "pitch": 2.7499998,
+              "view_yaw": -20.647766,
+              "view_pitch": 2.7499998,
+              "speed": 0,
+              "accurate": true,
+              "ammo": 25,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": true,
+                  "hp": 150,
+                  "dead": false,
+                  "position": [
+                    -14,
+                    0,
+                    18
+                  ],
+                  "yaw": -164.67809,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": 2
+                }
+              ],
+              "reward_terms": {
+                "progress": 0,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002
+              },
+              "action_applied": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 74.60292061977088,
+              "realtime_factor": 0.804248086208739,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 37.30264315381646,
+            "inference_batch_p99_ms": 40.06517304107547,
+            "wall_seconds": 74.3130267560482,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            }
+          },
+          {
+            "id": "dev-move_engage-21",
+            "category": "move_engage",
+            "split": "dev",
+            "strict_success": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.25,
+            "first_shot_seconds": null,
+            "first_hit_seconds": null,
+            "longest_noop_seconds": 59.3,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 1,
+            "postkill_displacement": 0.0,
+            "moved_after_kill": false,
+            "killed_then_failed": false,
+            "steps": 1200,
+            "simulation_seconds": 60.0,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-move_engage-dev-21",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207610,
+              "step": 1200,
+              "frame_id": 1200,
+              "simulation_time": 59.999256,
+              "is_success": false,
+              "termination_reason": "timeout",
+              "distance_to_goal": 4.4290824,
+              "position": [
+                -15.179085,
+                0,
+                30.479803
+              ],
+              "yaw": 4.8500977,
+              "pitch": -0.74999994,
+              "view_yaw": 4.8500977,
+              "view_pitch": -0.74999994,
+              "speed": 0,
+              "accurate": true,
+              "ammo": 25,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "moving_shots": 0,
+              "waypoint": 0,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": true,
+                  "hp": 150,
+                  "dead": false,
+                  "position": [
+                    -14,
+                    0,
+                    18
+                  ],
+                  "yaw": -164.40271,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": 0
+                }
+              ],
+              "reward_terms": {
+                "progress": 0,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002
+              },
+              "action_applied": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 67.73569961450994,
+              "realtime_factor": 0.8857848442622496,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 37.30264315381646,
+            "inference_batch_p99_ms": 40.06517304107547,
+            "wall_seconds": 67.83740244433284,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            }
+          },
+          {
+            "id": "dev-kill_continue-21",
+            "category": "kill_continue",
+            "split": "dev",
+            "strict_success": true,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.25,
+            "first_shot_seconds": 1.2,
+            "first_hit_seconds": 1.2,
+            "longest_noop_seconds": 0.35,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 7,
+            "postkill_displacement": 8.095966070109053,
+            "moved_after_kill": true,
+            "killed_then_failed": false,
+            "steps": 62,
+            "simulation_seconds": 3.1,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-kill_continue-dev-21",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207612,
+              "step": 62,
+              "frame_id": 62,
+              "simulation_time": 3.0999978,
+              "is_success": true,
+              "termination_reason": "success",
+              "distance_to_goal": 0.96424174,
+              "position": [
+                -13.663131,
+                0,
+                12.200014
+              ],
+              "yaw": 10.928772,
+              "pitch": 0.74999946,
+              "view_yaw": 10.928772,
+              "view_pitch": 0.74999946,
+              "speed": 5.4,
+              "accurate": false,
+              "ammo": 24,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                1.0237781,
+                0,
+                -5.3020635
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 1,
+              "hits": 1,
+              "kills": 1,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": true,
+                  "hp": -10,
+                  "dead": true,
+                  "position": [
+                    -14,
+                    0,
+                    18
+                  ],
+                  "yaw": -154.62294,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": 0
+                }
+              ],
+              "reward_terms": {
+                "waypoint": 1.5,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002,
+                "completion": 5
+              },
+              "action_applied": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 4.015270754694939,
+              "realtime_factor": 0.7720519855953972,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 40.07351789623499,
+            "inference_batch_p99_ms": 43.08938331902027,
+            "wall_seconds": 3.8368628695607185,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            }
+          },
+          {
+            "id": "dev-kill_continue-20",
+            "category": "kill_continue",
+            "split": "dev",
+            "strict_success": false,
+            "shots": 1,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.4,
+            "first_shot_seconds": 1.3,
+            "first_hit_seconds": null,
+            "longest_noop_seconds": 53.8,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 9,
+            "postkill_displacement": 0.0,
+            "moved_after_kill": false,
+            "killed_then_failed": false,
+            "steps": 1200,
+            "simulation_seconds": 60.0,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-kill_continue-dev-20",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207611,
+              "step": 1200,
+              "frame_id": 1200,
+              "simulation_time": 59.999256,
+              "is_success": false,
+              "termination_reason": "timeout",
+              "distance_to_goal": 10.3317585,
+              "position": [
+                -18.82079,
+                0,
+                2.963979
+              ],
+              "yaw": -57.180054,
+              "pitch": -2.7499995,
+              "view_yaw": -57.180054,
+              "view_pitch": -2.7499995,
+              "speed": 0,
+              "accurate": true,
+              "ammo": 24,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 1,
+              "hits": 0,
+              "kills": 0,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": true,
+                  "hp": 150,
+                  "dead": false,
+                  "position": [
+                    -14,
+                    0,
+                    18
+                  ],
+                  "yaw": -157.20398,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": 2
+                }
+              ],
+              "reward_terms": {
+                "progress": 0,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002
+              },
+              "action_applied": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 60.038524415344,
+              "realtime_factor": 0.9993459485939538,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 28.657754324376583,
+            "inference_batch_p99_ms": 35.097027607262135,
+            "wall_seconds": 59.77789720520377,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            }
+          }
+        ],
+        "seconds": 415.1057452894747,
+        "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675"
+      },
+      "hybrid": {
+        "status": "completed",
+        "strict_successes": 10,
+        "planned_cases": 12,
+        "episodes": [
+          {
+            "id": "dev-aim_offset-20",
+            "category": "aim_offset",
+            "split": "dev",
+            "strict_success": true,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.05,
+            "first_shot_seconds": 0.8,
+            "first_hit_seconds": 0.8,
+            "longest_noop_seconds": 0.25,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 4,
+            "postkill_displacement": 8.369955479611704,
+            "moved_after_kill": true,
+            "killed_then_failed": false,
+            "steps": 64,
+            "simulation_seconds": 3.2,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-aim_offset-dev-20",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207601,
+              "step": 64,
+              "frame_id": 64,
+              "simulation_time": 3.1999977,
+              "is_success": true,
+              "termination_reason": "success",
+              "distance_to_goal": 1.087245,
+              "position": [
+                -13.766911,
+                0,
+                12.270681
+              ],
+              "yaw": 9.31543,
+              "pitch": 0.9999994,
+              "view_yaw": 9.31543,
+              "view_pitch": 0.9999994,
+              "speed": 5.4000006,
+              "accurate": false,
+              "ammo": 24,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0.8740957,
+                0,
+                -5.328786
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 1,
+              "hits": 1,
+              "kills": 1,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": true,
+                  "hp": -10,
+                  "dead": true,
+                  "position": [
+                    -14,
+                    0,
+                    18
+                  ],
+                  "yaw": -157.20627,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": 0
+                }
+              ],
+              "reward_terms": {
+                "waypoint": 1.5,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002,
+                "completion": 5
+              },
+              "action_applied": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 13.294117072597146,
+              "realtime_factor": 0.24070779924858685,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 73.17191734910011,
+            "inference_batch_p99_ms": 98.22380390018213,
+            "wall_seconds": 13.027049768716097,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            },
+            "control_mode_steps": {
+              "combat": 9,
+              "observation_hold": 8,
+              "navigation": 47
+            }
+          },
+          {
+            "id": "dev-aim_offset-21",
+            "category": "aim_offset",
+            "split": "dev",
+            "strict_success": true,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.05,
+            "first_shot_seconds": 3.95,
+            "first_hit_seconds": 3.95,
+            "longest_noop_seconds": 0.2,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 28,
+            "postkill_displacement": 8.099827141598333,
+            "moved_after_kill": true,
+            "killed_then_failed": false,
+            "steps": 130,
+            "simulation_seconds": 6.5,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-aim_offset-dev-21",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207602,
+              "step": 130,
+              "frame_id": 130,
+              "simulation_time": 6.50003,
+              "is_success": true,
+              "termination_reason": "success",
+              "distance_to_goal": 1.0585018,
+              "position": [
+                -13.819142,
+                0,
+                12.170397
+              ],
+              "yaw": 8.680786,
+              "pitch": 1.2500035,
+              "view_yaw": 8.680786,
+              "view_pitch": 1.2500035,
+              "speed": 5.4000006,
+              "accurate": false,
+              "ammo": 24,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0.8150184,
+                0,
+                -5.338141
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 1,
+              "hits": 1,
+              "kills": 1,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": true,
+                  "hp": -10,
+                  "dead": true,
+                  "position": [
+                    -14,
+                    0,
+                    18
+                  ],
+                  "yaw": -154.62148,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": 2
+                }
+              ],
+              "reward_terms": {
+                "waypoint": 1.5,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002,
+                "completion": 5
+              },
+              "action_applied": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 9.490121008828282,
+              "realtime_factor": 0.6849259387413761,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 71.95749683305621,
+            "inference_batch_p99_ms": 79.80661209672684,
+            "wall_seconds": 9.231190854683518,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            },
+            "control_mode_steps": {
+              "combat": 23,
+              "observation_hold": 48,
+              "navigation": 59
+            }
+          },
+          {
+            "id": "dev-turn_back-21",
+            "category": "turn_back",
+            "split": "dev",
+            "strict_success": true,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.05,
+            "first_shot_seconds": 0.75,
+            "first_hit_seconds": 0.75,
+            "longest_noop_seconds": 0.2,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 11,
+            "postkill_displacement": 8.099777827898306,
+            "moved_after_kill": true,
+            "killed_then_failed": false,
+            "steps": 63,
+            "simulation_seconds": 3.15,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-turn_back-dev-21",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207604,
+              "step": 63,
+              "frame_id": 63,
+              "simulation_time": 3.1499977,
+              "is_success": true,
+              "termination_reason": "success",
+              "distance_to_goal": 1.0547727,
+              "position": [
+                -13.813563,
+                0,
+                12.171312
+              ],
+              "yaw": 8.680176,
+              "pitch": 0.75000024,
+              "view_yaw": 8.680176,
+              "view_pitch": 0.75000024,
+              "speed": 5.4,
+              "accurate": false,
+              "ammo": 24,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0.8149615,
+                0,
+                -5.3381495
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 1,
+              "hits": 1,
+              "kills": 1,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": true,
+                  "hp": -10,
+                  "dead": true,
+                  "position": [
+                    -14,
+                    0,
+                    18
+                  ],
+                  "yaw": -154.62294,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": 1
+                }
+              ],
+              "reward_terms": {
+                "waypoint": 1.5,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002,
+                "completion": 5
+              },
+              "action_applied": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 5.986399551853538,
+              "realtime_factor": 0.5261923605159838,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 73.78122098743916,
+            "inference_batch_p99_ms": 80.63654884696008,
+            "wall_seconds": 5.739910056814551,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            },
+            "control_mode_steps": {
+              "combat": 16,
+              "observation_hold": 9,
+              "navigation": 38
+            }
+          },
+          {
+            "id": "dev-turn_back-20",
+            "category": "turn_back",
+            "split": "dev",
+            "strict_success": true,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.05,
+            "first_shot_seconds": 1.6,
+            "first_hit_seconds": 1.6,
+            "longest_noop_seconds": 0.2,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 15,
+            "postkill_displacement": 8.369416793656892,
+            "moved_after_kill": true,
+            "killed_then_failed": false,
+            "steps": 89,
+            "simulation_seconds": 4.45,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-turn_back-dev-20",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207603,
+              "step": 89,
+              "frame_id": 89,
+              "simulation_time": 4.4500027,
+              "is_success": true,
+              "termination_reason": "success",
+              "distance_to_goal": 0.9649373,
+              "position": [
+                -13.515955,
+                0,
+                12.315411
+              ],
+              "yaw": 11.06543,
+              "pitch": 1.5000031,
+              "view_yaw": 11.06543,
+              "view_pitch": 1.5000031,
+              "speed": 5.4,
+              "accurate": false,
+              "ammo": 24,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                1.0364213,
+                0,
+                -5.299607
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 1,
+              "hits": 1,
+              "kills": 1,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": false,
+                  "hp": 0,
+                  "dead": true,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "yaw": 0,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": -1
+                }
+              ],
+              "reward_terms": {
+                "waypoint": 1.5,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002,
+                "completion": 5
+              },
+              "action_applied": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 14.259792510420084,
+              "realtime_factor": 0.31206643904785625,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 73.003900796175,
+            "inference_batch_p99_ms": 78.63658383488658,
+            "wall_seconds": 13.977358266711235,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            },
+            "control_mode_steps": {
+              "combat": 13,
+              "observation_hold": 16,
+              "navigation": 60
+            }
+          },
+          {
+            "id": "dev-clear_route-20",
+            "category": "clear_route",
+            "split": "dev",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.3,
+            "first_shot_seconds": null,
+            "first_hit_seconds": null,
+            "longest_noop_seconds": 0.25,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 5,
+            "postkill_displacement": 0.0,
+            "moved_after_kill": false,
+            "killed_then_failed": false,
+            "steps": 45,
+            "simulation_seconds": 2.25,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-clear_route-dev-20",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207605,
+              "step": 45,
+              "frame_id": 45,
+              "simulation_time": 2.2499986,
+              "is_success": true,
+              "termination_reason": "success",
+              "distance_to_goal": 1.0530216,
+              "position": [
+                -13.70262,
+                0,
+                12.284334
+              ],
+              "yaw": 7.501831,
+              "pitch": 7.4505806e-08,
+              "view_yaw": 7.501831,
+              "view_pitch": 7.4505806e-08,
+              "speed": 5.4,
+              "accurate": false,
+              "ammo": 25,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0.7050125,
+                0,
+                -5.35378
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 0,
+              "enemy_states": [],
+              "reward_terms": {
+                "waypoint": 1.5,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002,
+                "completion": 5
+              },
+              "action_applied": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 10.96225762926042,
+              "realtime_factor": 0.20524956132054742,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 67.23255328834057,
+            "inference_batch_p99_ms": 78.08652602136135,
+            "wall_seconds": 10.737807990983129,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            },
+            "control_mode_steps": {
+              "navigation": 45
+            }
+          },
+          {
+            "id": "dev-clear_route-21",
+            "category": "clear_route",
+            "split": "dev",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.5,
+            "first_shot_seconds": null,
+            "first_hit_seconds": null,
+            "longest_noop_seconds": 0.45,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 4,
+            "postkill_displacement": 0.0,
+            "moved_after_kill": false,
+            "killed_then_failed": false,
+            "steps": 47,
+            "simulation_seconds": 2.35,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-clear_route-dev-21",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207606,
+              "step": 47,
+              "frame_id": 47,
+              "simulation_time": 2.3499985,
+              "is_success": true,
+              "termination_reason": "success",
+              "distance_to_goal": 0.95608056,
+              "position": [
+                -13.621593,
+                0,
+                12.226438
+              ],
+              "yaw": 11.749084,
+              "pitch": -0.4999999,
+              "view_yaw": 11.749084,
+              "view_pitch": -0.4999999,
+              "speed": 5.4,
+              "accurate": false,
+              "ammo": 25,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                1.099581,
+                0,
+                -5.2868633
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 0,
+              "enemy_states": [],
+              "reward_terms": {
+                "waypoint": 1.5,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002,
+                "completion": 5
+              },
+              "action_applied": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 4.134483523666859,
+              "realtime_factor": 0.5683898510343774,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 67.19004884362221,
+            "inference_batch_p99_ms": 78.04777279496193,
+            "wall_seconds": 3.9259090423583984,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            },
+            "control_mode_steps": {
+              "navigation": 47
+            }
+          },
+          {
+            "id": "dev-startup_recovery-20",
+            "category": "startup_recovery",
+            "split": "dev",
+            "strict_success": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": null,
+            "first_shot_seconds": null,
+            "first_hit_seconds": null,
+            "longest_noop_seconds": 60.0,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 0,
+            "postkill_displacement": 0.0,
+            "moved_after_kill": false,
+            "killed_then_failed": false,
+            "steps": 1200,
+            "simulation_seconds": 60.0,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-startup_recovery-dev-20",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207607,
+              "step": 1200,
+              "frame_id": 1200,
+              "simulation_time": 59.999256,
+              "is_success": false,
+              "termination_reason": "timeout",
+              "distance_to_goal": 3.7806456,
+              "position": [
+                -16.7525,
+                0,
+                26.705
+              ],
+              "yaw": 52.599976,
+              "pitch": 0,
+              "view_yaw": 52.599976,
+              "view_pitch": 0,
+              "speed": 0,
+              "accurate": true,
+              "ammo": 25,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "moving_shots": 0,
+              "waypoint": 1,
+              "enemies_spawned": 0,
+              "enemy_states": [],
+              "reward_terms": {
+                "progress": 0,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002
+              },
+              "action_applied": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 102.92519597709179,
+              "realtime_factor": 0.5829404118636541,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 67.519267834723,
+            "inference_batch_p99_ms": 69.37423538416624,
+            "wall_seconds": 102.7291541043669,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            },
+            "control_mode_steps": {
+              "navigation": 1200
+            }
+          },
+          {
+            "id": "dev-startup_recovery-21",
+            "category": "startup_recovery",
+            "split": "dev",
+            "strict_success": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 7.6,
+            "first_shot_seconds": null,
+            "first_hit_seconds": null,
+            "longest_noop_seconds": 52.4,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 0,
+            "postkill_displacement": 0.0,
+            "moved_after_kill": false,
+            "killed_then_failed": false,
+            "steps": 1200,
+            "simulation_seconds": 60.0,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-startup_recovery-dev-21",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207608,
+              "step": 1200,
+              "frame_id": 1200,
+              "simulation_time": 59.999256,
+              "is_success": false,
+              "termination_reason": "timeout",
+              "distance_to_goal": 3.4210856,
+              "position": [
+                -16.7175,
+                0,
+                26.345
+              ],
+              "yaw": -20.400024,
+              "pitch": -4,
+              "view_yaw": -20.400024,
+              "view_pitch": -4,
+              "speed": 0,
+              "accurate": true,
+              "ammo": 25,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 0,
+              "hits": 0,
+              "kills": 0,
+              "moving_shots": 0,
+              "waypoint": 1,
+              "enemies_spawned": 0,
+              "enemy_states": [],
+              "reward_terms": {
+                "progress": 0,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002
+              },
+              "action_applied": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 96.1174325440079,
+              "realtime_factor": 0.6242286601503032,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 67.519267834723,
+            "inference_batch_p99_ms": 69.37423538416624,
+            "wall_seconds": 96.14927693456411,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            },
+            "control_mode_steps": {
+              "navigation": 1195,
+              "combat": 1,
+              "observation_hold": 4
+            }
+          },
+          {
+            "id": "dev-move_engage-20",
+            "category": "move_engage",
+            "split": "dev",
+            "strict_success": true,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.3,
+            "first_shot_seconds": 0.3,
+            "first_hit_seconds": 0.3,
+            "longest_noop_seconds": 0.35,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 6,
+            "postkill_displacement": 18.889928593575206,
+            "moved_after_kill": true,
+            "killed_then_failed": false,
+            "steps": 93,
+            "simulation_seconds": 4.65,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-move_engage-dev-20",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207609,
+              "step": 93,
+              "frame_id": 93,
+              "simulation_time": 4.6500053,
+              "is_success": true,
+              "termination_reason": "success",
+              "distance_to_goal": 0.9689336,
+              "position": [
+                -13.743991,
+                0,
+                12.120733
+              ],
+              "yaw": 10.350891,
+              "pitch": 0.5,
+              "view_yaw": 10.350891,
+              "view_pitch": 0.5,
+              "speed": 5.4,
+              "accurate": false,
+              "ammo": 24,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0.9702507,
+                0,
+                -5.3121195
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 1,
+              "hits": 1,
+              "kills": 1,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": false,
+                  "hp": 0,
+                  "dead": true,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "yaw": 0,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": -1
+                }
+              ],
+              "reward_terms": {
+                "waypoint": 0.90000004,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002,
+                "completion": 5
+              },
+              "action_applied": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 15.482026489451528,
+              "realtime_factor": 0.30034862320797545,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 70.95657400786877,
+            "inference_batch_p99_ms": 73.42339791357516,
+            "wall_seconds": 15.206512229517102,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            },
+            "control_mode_steps": {
+              "combat": 16,
+              "observation_hold": 4,
+              "navigation": 73
+            }
+          },
+          {
+            "id": "dev-move_engage-21",
+            "category": "move_engage",
+            "split": "dev",
+            "strict_success": true,
+            "shots": 2,
+            "hits": 1,
+            "kills": 1,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.05,
+            "first_shot_seconds": 0.35,
+            "first_hit_seconds": 1.0,
+            "longest_noop_seconds": 0.2,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 12,
+            "postkill_displacement": 18.349099031968024,
+            "moved_after_kill": true,
+            "killed_then_failed": false,
+            "steps": 103,
+            "simulation_seconds": 5.15,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-move_engage-dev-21",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207610,
+              "step": 103,
+              "frame_id": 103,
+              "simulation_time": 5.150012,
+              "is_success": true,
+              "termination_reason": "success",
+              "distance_to_goal": 1.0872626,
+              "position": [
+                -13.726047,
+                0,
+                12.309319
+              ],
+              "yaw": 10.600403,
+              "pitch": -0.24999964,
+              "view_yaw": 10.600403,
+              "view_pitch": -0.24999964,
+              "speed": 5.4000006,
+              "accurate": false,
+              "ammo": 23,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0.9933745,
+                0,
+                -5.307844
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 2,
+              "hits": 1,
+              "kills": 1,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": false,
+                  "hp": 0,
+                  "dead": true,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "yaw": 0,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": -1
+                }
+              ],
+              "reward_terms": {
+                "waypoint": 0.90000004,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002,
+                "completion": 5
+              },
+              "action_applied": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 8.53330028988421,
+              "realtime_factor": 0.6035193701552332,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 70.74045464396475,
+            "inference_batch_p99_ms": 73.07129040360451,
+            "wall_seconds": 8.320675130933523,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            },
+            "control_mode_steps": {
+              "combat": 28,
+              "observation_hold": 4,
+              "navigation": 71
+            }
+          },
+          {
+            "id": "dev-kill_continue-20",
+            "category": "kill_continue",
+            "split": "dev",
+            "strict_success": true,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.05,
+            "first_shot_seconds": 2.55,
+            "first_hit_seconds": 2.55,
+            "longest_noop_seconds": 0.2,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 16,
+            "postkill_displacement": 8.639823996013636,
+            "moved_after_kill": true,
+            "killed_then_failed": false,
+            "steps": 100,
+            "simulation_seconds": 5.0,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-kill_continue-dev-20",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207611,
+              "step": 100,
+              "frame_id": 100,
+              "simulation_time": 5.00001,
+              "is_success": true,
+              "termination_reason": "success",
+              "distance_to_goal": 0.92717636,
+              "position": [
+                -13.784097,
+                0,
+                11.994822
+              ],
+              "yaw": 8.565735,
+              "pitch": 1.2500018,
+              "view_yaw": 8.565735,
+              "view_pitch": 1.2500018,
+              "speed": 5.4,
+              "accurate": false,
+              "ammo": 24,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0.8042976,
+                0,
+                -5.3397665
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 1,
+              "hits": 1,
+              "kills": 1,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": true,
+                  "hp": -10,
+                  "dead": true,
+                  "position": [
+                    -14,
+                    0,
+                    18
+                  ],
+                  "yaw": -157.20398,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": 2
+                }
+              ],
+              "reward_terms": {
+                "waypoint": 1.5,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002,
+                "completion": 5
+              },
+              "action_applied": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 16.49178972840309,
+              "realtime_factor": 0.30318177080374864,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 71.93120950832963,
+            "inference_batch_p99_ms": 74.20400185510516,
+            "wall_seconds": 16.23329428769648,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            },
+            "control_mode_steps": {
+              "combat": 15,
+              "observation_hold": 28,
+              "navigation": 57
+            }
+          },
+          {
+            "id": "dev-kill_continue-21",
+            "category": "kill_continue",
+            "split": "dev",
+            "strict_success": true,
+            "shots": 2,
+            "hits": 1,
+            "kills": 1,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.05,
+            "first_shot_seconds": 28.5,
+            "first_hit_seconds": 36.55,
+            "longest_noop_seconds": 0.3,
+            "longest_blocked_seconds": 0.0,
+            "turn_direction_changes": 278,
+            "postkill_displacement": 8.09542531205001,
+            "moved_after_kill": true,
+            "killed_then_failed": false,
+            "steps": 772,
+            "simulation_seconds": 38.6,
+            "completed_episode": true,
+            "final": {
+              "scenario": "b003-kill_continue-dev-21",
+              "family": "lotus-a-root-entry-v1",
+              "map": "lotus",
+              "mode": "move_combat",
+              "visual_revision": "fixed-step-visuals-v4",
+              "seed": 207612,
+              "step": 772,
+              "frame_id": 772,
+              "simulation_time": 38.599583,
+              "is_success": true,
+              "termination_reason": "success",
+              "distance_to_goal": 1.0045887,
+              "position": [
+                -13.731102,
+                0,
+                12.188976
+              ],
+              "yaw": 10.432068,
+              "pitch": 0.7500131,
+              "view_yaw": 10.432068,
+              "view_pitch": 0.7500131,
+              "speed": 5.4000006,
+              "accurate": false,
+              "ammo": 23,
+              "hp": 100,
+              "shield": 50,
+              "reserve": 50,
+              "reload_left": 0,
+              "equip_left": 0,
+              "velocity": [
+                0.977776,
+                0,
+                -5.31074
+              ],
+              "grounded": true,
+              "crouching": false,
+              "reloading": false,
+              "shots": 2,
+              "hits": 1,
+              "kills": 1,
+              "moving_shots": 0,
+              "waypoint": 5,
+              "enemies_spawned": 1,
+              "enemy_states": [
+                {
+                  "index": 0,
+                  "exists": true,
+                  "hp": -10,
+                  "dead": true,
+                  "position": [
+                    -14,
+                    0,
+                    18
+                  ],
+                  "yaw": -154.62294,
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "variant": 0
+                }
+              ],
+              "reward_terms": {
+                "waypoint": 1.5,
+                "hit": 0,
+                "kill": 0,
+                "shot_cost": 0,
+                "moving_shot": 0,
+                "time": -0.002,
+                "completion": 5
+              },
+              "action_applied": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "clock": "lockstep",
+              "wall_seconds": 45.475785395130515,
+              "realtime_factor": 0.8487941953445037,
+              "dropped_seconds": 0,
+              "watchdog_releases": 0
+            },
+            "inference_batch_p95_ms": 66.63506738841534,
+            "inference_batch_p99_ms": 71.73265613615513,
+            "wall_seconds": 45.208537047728896,
+            "engine_metadata": {
+              "revision": 2,
+              "render_device": "Tesla V100-SXM2-16GB",
+              "render_vendor": "NVIDIA",
+              "clock": "lockstep",
+              "visual_revision": "fixed-step-visuals-v4"
+            },
+            "control_mode_steps": {
+              "combat": 177,
+              "observation_hold": 394,
+              "navigation": 201
+            }
+          }
+        ],
+        "seconds": 260.51497462950647,
+        "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675"
+      }
+    },
+    "not_end_to_end_learned": true,
+    "promoted": false,
+    "physical_valid": 12,
+    "seconds": 769.6736946757883
+  },
+  "realtime018": {
+    "status": "completed",
+    "clock": "realtime",
+    "learning_updates": 0,
+    "training_eligible": false,
+    "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+    "head_sha256": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+    "episodes": [
+      {
+        "id": "E01",
+        "strict_success": true,
+        "steps": 123,
+        "observations": 62,
+        "skipped_observation_steps": 61,
+        "requests_spanning_multiple_steps": 60,
+        "terminal_request_races": 0,
+        "wall_seconds": 6.193128293380141,
+        "simulation_seconds": 6.1500254,
+        "realtime_factor": 0.9930402066066976,
+        "inference_p95_ms": 49.41309178248048,
+        "inference_p99_ms": 55.26389885693789,
+        "cycle_p95_ms": 108.0600912682712,
+        "cycle_p99_ms": 133.0754741281271,
+        "rpc_p95_ms": 68.01136313006282,
+        "cycle_over50ms": 62,
+        "shots": 2,
+        "hits": 1,
+        "kills": 1,
+        "first_shot_seconds": 0.5666668,
+        "first_hit_seconds": 0.5666668,
+        "first_motion_seconds": 0.050000004,
+        "shots_without_live_target": 1,
+        "watchdog_releases": 0,
+        "dropped_seconds": 0,
+        "engine": {
+          "revision": 2,
+          "render_device": "Tesla V100-SXM2-16GB",
+          "render_vendor": "NVIDIA",
+          "clock": "realtime",
+          "visual_revision": "fixed-step-visuals-v4"
+        },
+        "note": "Action_applied is latest held action; skipped intervals do not have complete executed-action history and cannot enter BC"
+      },
+      {
+        "id": "dev-kill_continue-21",
+        "strict_success": false,
+        "steps": 1200,
+        "observations": 600,
+        "skipped_observation_steps": 600,
+        "requests_spanning_multiple_steps": 599,
+        "terminal_request_races": 0,
+        "wall_seconds": 60.03734720684588,
+        "simulation_seconds": 59.999256,
+        "realtime_factor": 0.9993655414734658,
+        "inference_p95_ms": 52.234016079455614,
+        "inference_p99_ms": 54.235626719892025,
+        "cycle_p95_ms": 101.99738088995218,
+        "cycle_p99_ms": 105.62550093978642,
+        "rpc_p95_ms": 65.23346910253167,
+        "cycle_over50ms": 600,
+        "shots": 2,
+        "hits": 0,
+        "kills": 0,
+        "first_shot_seconds": 14.183289,
+        "first_hit_seconds": null,
+        "first_motion_seconds": 0.050000004,
+        "shots_without_live_target": 0,
+        "watchdog_releases": 0,
+        "dropped_seconds": 0,
+        "engine": {
+          "revision": 2,
+          "render_device": "Tesla V100-SXM2-16GB",
+          "render_vendor": "NVIDIA",
+          "clock": "realtime",
+          "visual_revision": "fixed-step-visuals-v4"
+        },
+        "note": "Action_applied is latest held action; skipped intervals do not have complete executed-action history and cannot enter BC"
+      }
+    ],
+    "control": "learned navigation/validity + unlearned feedback",
+    "source_mode": false,
+    "timing_warning": "As-is legacy step RPC; measure skipped20Hz observations and held actions, not a timing certification",
+    "seconds": 84.0378656219691,
+    "runtime_verified_at_end": true,
+    "realtime_certified": false
+  },
+  "speed019": {
+    "status": "completed",
+    "learning_updates": 0,
+    "scipy_version": "1.15.3",
+    "numpy_version": "2.2.6",
+    "modes": {
+      "python": {
+        "seconds": 2.585506897419691,
+        "frames_per_second": 49.50673313915452,
+        "component_seconds": 0.49023284018039703,
+        "outputs_and_state_exact": true,
+        "navigation_p95_ms": 9.51343309134245,
+        "detector_p95_ms": 13.065223675221205
+      },
+      "scipy": {
+        "seconds": 2.5347095131874084,
+        "frames_per_second": 50.498883337144,
+        "component_seconds": 0.40700399316847324,
+        "outputs_and_state_exact": true,
+        "navigation_p95_ms": 9.922228753566742,
+        "detector_p95_ms": 11.728125531226397
+      }
+    },
+    "dependency": {
+      "path": "<private-cycle>/deps019/scipy/ndimage/_nd_image.cpython-313-x86_64-linux-gnu.so",
+      "sha256": "cf61f4869132992dde5450159b5171a7720d83446af273cfe49b6490b4722aeb"
+    },
+    "adopt": false
+  },
+  "shared_visual020": {
+    "status": "completed",
+    "learning_updates": 0,
+    "component_backend": "python",
+    "modes": {
+      "separate": {
+        "seconds": 2.504363652318716,
+        "frames_per_second": 51.11078811636984,
+        "encoder_calls": 256,
+        "encoder_seconds": 1.5423618230819702,
+        "outputs_and_state_exact": true
+      },
+      "shared": {
+        "seconds": 1.7542910613119602,
+        "frames_per_second": 72.9639469885198,
+        "encoder_calls": 128,
+        "encoder_seconds": 0.7833763842582703,
+        "outputs_and_state_exact": true
+      }
+    },
+    "adopt": true,
+    "timing_note": "CUDA events attribute encoder time; one completion sync per full measured mode, existing output synchronization preserved"
+  },
+  "realtime020": {
+    "share_current_visual": true,
+    "status": "completed",
+    "clock": "realtime",
+    "learning_updates": 0,
+    "training_eligible": false,
+    "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+    "head_sha256": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+    "episodes": [
+      {
+        "id": "E01",
+        "strict_success": true,
+        "steps": 128,
+        "observations": 65,
+        "skipped_observation_steps": 63,
+        "requests_spanning_multiple_steps": 63,
+        "terminal_request_races": 0,
+        "wall_seconds": 6.448080917820334,
+        "simulation_seconds": 6.4000287,
+        "realtime_factor": 0.9925478264877952,
+        "inference_p95_ms": 42.58151687681675,
+        "inference_p99_ms": 44.95491720736027,
+        "cycle_p95_ms": 103.03428396582603,
+        "cycle_p99_ms": 124.79977883398533,
+        "rpc_p95_ms": 72.93026149272919,
+        "cycle_over50ms": 65,
+        "shots": 1,
+        "hits": 1,
+        "kills": 1,
+        "first_shot_seconds": 0.58333343,
+        "first_hit_seconds": 0.58333343,
+        "first_motion_seconds": 0.050000004,
+        "shots_without_live_target": 0,
+        "watchdog_releases": 0,
+        "dropped_seconds": 0,
+        "engine": {
+          "revision": 2,
+          "render_device": "Tesla V100-SXM2-16GB",
+          "render_vendor": "NVIDIA",
+          "clock": "realtime",
+          "visual_revision": "fixed-step-visuals-v4"
+        },
+        "note": "Action_applied is latest held action; skipped intervals do not have complete executed-action history and cannot enter BC"
+      },
+      {
+        "id": "dev-kill_continue-21",
+        "strict_success": false,
+        "steps": 1200,
+        "observations": 600,
+        "skipped_observation_steps": 600,
+        "requests_spanning_multiple_steps": 599,
+        "terminal_request_races": 0,
+        "wall_seconds": 60.03327996842563,
+        "simulation_seconds": 59.999256,
+        "realtime_factor": 0.9994332482175966,
+        "inference_p95_ms": 42.61817177757621,
+        "inference_p99_ms": 48.51749077439308,
+        "cycle_p95_ms": 101.56152211129665,
+        "cycle_p99_ms": 103.82461247965693,
+        "rpc_p95_ms": 71.18088686838746,
+        "cycle_over50ms": 600,
+        "shots": 2,
+        "hits": 0,
+        "kills": 0,
+        "first_shot_seconds": 48.682762,
+        "first_hit_seconds": null,
+        "first_motion_seconds": 0.050000004,
+        "shots_without_live_target": 0,
+        "watchdog_releases": 0,
+        "dropped_seconds": 0,
+        "engine": {
+          "revision": 2,
+          "render_device": "Tesla V100-SXM2-16GB",
+          "render_vendor": "NVIDIA",
+          "clock": "realtime",
+          "visual_revision": "fixed-step-visuals-v4"
+        },
+        "note": "Action_applied is latest held action; skipped intervals do not have complete executed-action history and cannot enter BC"
+      }
+    ],
+    "control": "learned navigation/validity + unlearned feedback",
+    "source_mode": false,
+    "timing_warning": "As-is legacy step RPC; measure skipped20Hz observations and held actions, not a timing certification",
+    "seconds": 84.20300456136465,
+    "runtime_verified_at_end": true,
+    "realtime_certified": false
+  },
+  "multiscale021": {
+    "fit": {
+      "status": "completed",
+      "schema": "visible-candidate-fit-result-v1",
+      "updates": 256,
+      "policy_updates": 0,
+      "presentations": 16384,
+      "train_seconds": 1.131161093711853,
+      "seconds": 6.783401854336262,
+      "checkpoint": "<private-cycle>/multiscale021/readout-final.pt",
+      "checkpoint_sha256": "fe1312001ffb7db251298c705b71a972731931f72bf97a0ccecad8f8ab779d79",
+      "config_sha256": "a109692e106aad9078e66a9db5e5b0e72a47c98470513227d9d0ab83eca0d913",
+      "samples_sha256": "c927535c3dfed7bc1e37430bf90531d9ff5ff3c37b448315655f37da36610785",
+      "fit": {
+        "total": {
+          "n": 19886,
+          "positive": 2016,
+          "negative": 17870,
+          "true_positive": 1994,
+          "false_negative": 22,
+          "false_positive": 236,
+          "true_negative": 17634
+        },
+        "by_reason": {
+          "dead": {
+            "n": 4769,
+            "positive": 0,
+            "negative": 4769,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 86,
+            "true_negative": 4683
+          },
+          "empty": {
+            "n": 1672,
+            "positive": 0,
+            "negative": 1672,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 1672
+          },
+          "off_target": {
+            "n": 11429,
+            "positive": 0,
+            "negative": 11429,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 150,
+            "true_negative": 11279
+          },
+          "positive": {
+            "n": 2016,
+            "positive": 2016,
+            "negative": 0,
+            "true_positive": 1994,
+            "false_negative": 22,
+            "false_positive": 0,
+            "true_negative": 0
+          }
+        }
+      },
+      "internal_holdout": {
+        "total": {
+          "n": 5056,
+          "positive": 419,
+          "negative": 4637,
+          "true_positive": 339,
+          "false_negative": 80,
+          "false_positive": 118,
+          "true_negative": 4519
+        },
+        "by_reason": {
+          "dead": {
+            "n": 833,
+            "positive": 0,
+            "negative": 833,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 13,
+            "true_negative": 820
+          },
+          "empty": {
+            "n": 736,
+            "positive": 0,
+            "negative": 736,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 736
+          },
+          "off_target": {
+            "n": 3068,
+            "positive": 0,
+            "negative": 3068,
+            "true_positive": 0,
+            "false_negative": 0,
+            "false_positive": 105,
+            "true_negative": 2963
+          },
+          "positive": {
+            "n": 419,
+            "positive": 419,
+            "negative": 0,
+            "true_positive": 339,
+            "false_negative": 80,
+            "false_positive": 0,
+            "true_negative": 0
+          }
+        }
+      },
+      "selection": "Only final checkpoint; fixed0.5 decision, no validation tuning",
+      "weak_label_limit": "Offline projection/live state labels; visually ambiguous death transition may be irreducible",
+      "final_loss": 0.06031695008277893,
+      "peak_cuda_allocated_bytes": 576465920,
+      "not_promoted": true
+    },
+    "local": {
+      "schema": "image-only-local-combat-comparison-v1",
+      "status": "completed",
+      "learning_updates": 0,
+      "baseline_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+      "probe": "frozen-vision-learned-validity-with-unlearned-feedback-v1",
+      "panel_sha256": "b5bb6a05c799ece7bbbc184e311741bd60b265715ba92b796b6303929aa9ff1e",
+      "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+      "max_steps": 200,
+      "policy_inputs": "RGB only for probe; unchanged RGB/own-history for E8",
+      "full_task_success_rule_changed": false,
+      "not_promotable": true,
+      "realtime_certified": false,
+      "controller_configs": {
+        "learned-validity": {
+          "shot_interval_frames": 10
+        }
+      },
+      "episodes": [
+        {
+          "controller": "learned-validity",
+          "id": "E01",
+          "split": "train",
+          "category": "move_engage",
+          "strict_success": false,
+          "shots": 2,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_action_seconds": 0.05,
+          "first_shot_seconds": 0.3,
+          "first_hit_seconds": 2.65,
+          "longest_noop_seconds": 7.0,
+          "longest_blocked_seconds": 0.0,
+          "turn_direction_changes": 73,
+          "postkill_displacement": 0.0,
+          "moved_after_kill": false,
+          "killed_then_failed": true,
+          "steps": 200,
+          "simulation_seconds": 10.0,
+          "look_steps_without_live_enemy": 3,
+          "detections_without_live_enemy": 7,
+          "completed_episode": false,
+          "bounded_prefix_only": true,
+          "local_combat_kill": true,
+          "inference_batch_p95_ms": 38.21954615414142,
+          "inference_batch_p99_ms": 41.227526776492596,
+          "final": {
+            "scenario": "b003-move_engage-train-02",
+            "family": "lotus-a-root-entry-v1",
+            "map": "lotus",
+            "mode": "move_combat",
+            "visual_revision": "fixed-step-visuals-v4",
+            "seed": 2615,
+            "step": 200,
+            "frame_id": 200,
+            "simulation_time": 10.000019,
+            "is_success": false,
+            "termination_reason": "",
+            "distance_to_goal": 4.199525,
+            "position": [
+              -18.1225,
+              0,
+              30.68
+            ],
+            "yaw": 17.350037,
+            "pitch": -1.7500001,
+            "view_yaw": 17.350037,
+            "view_pitch": -1.7500001,
+            "speed": 0,
+            "accurate": true,
+            "ammo": 23,
+            "hp": 100,
+            "shield": 50,
+            "reserve": 50,
+            "reload_left": 0,
+            "equip_left": 0,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "grounded": true,
+            "crouching": false,
+            "reloading": false,
+            "shots": 2,
+            "hits": 1,
+            "kills": 1,
+            "moving_shots": 0,
+            "waypoint": 0,
+            "enemies_spawned": 1,
+            "enemy_states": [
+              {
+                "index": 0,
+                "exists": false,
+                "hp": 0,
+                "dead": true,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "yaw": 0,
+                "velocity": [
+                  0,
+                  0,
+                  0
+                ],
+                "variant": -1
+              }
+            ],
+            "reward_terms": {
+              "progress": 0,
+              "hit": 0,
+              "kill": 0,
+              "shot_cost": 0,
+              "moving_shot": 0,
+              "time": -0.002
+            },
+            "action_applied": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "clock": "lockstep",
+            "wall_seconds": 19.60667864792049,
+            "realtime_factor": 0.5100312629720661,
+            "dropped_seconds": 0,
+            "watchdog_releases": 0
+          }
+        },
+        {
+          "controller": "learned-validity",
+          "id": "E02",
+          "split": "train",
+          "category": "move_engage",
+          "strict_success": false,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_action_seconds": 0.05,
+          "first_shot_seconds": 1.2,
+          "first_hit_seconds": 1.2,
+          "longest_noop_seconds": 8.4,
+          "longest_blocked_seconds": 0.0,
+          "turn_direction_changes": 43,
+          "postkill_displacement": 0.0,
+          "moved_after_kill": false,
+          "killed_then_failed": true,
+          "steps": 200,
+          "simulation_seconds": 10.0,
+          "look_steps_without_live_enemy": 7,
+          "detections_without_live_enemy": 7,
+          "completed_episode": false,
+          "bounded_prefix_only": true,
+          "local_combat_kill": true,
+          "inference_batch_p95_ms": 38.21954615414142,
+          "inference_batch_p99_ms": 41.227526776492596,
+          "final": {
+            "scenario": "b003-move_engage-train-00",
+            "family": "lotus-a-root-entry-v1",
+            "map": "lotus",
+            "mode": "move_combat",
+            "visual_revision": "fixed-step-visuals-v4",
+            "seed": 2613,
+            "step": 200,
+            "frame_id": 200,
+            "simulation_time": 10.000019,
+            "is_success": false,
+            "termination_reason": "",
+            "distance_to_goal": 3.7769237,
+            "position": [
+              -18.1925,
+              0,
+              30.23
+            ],
+            "yaw": 18.599854,
+            "pitch": -0.4999999,
+            "view_yaw": 18.599854,
+            "view_pitch": -0.4999999,
+            "speed": 0,
+            "accurate": true,
+            "ammo": 24,
+            "hp": 100,
+            "shield": 50,
+            "reserve": 50,
+            "reload_left": 0,
+            "equip_left": 0,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "grounded": true,
+            "crouching": false,
+            "reloading": false,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "moving_shots": 0,
+            "waypoint": 0,
+            "enemies_spawned": 1,
+            "enemy_states": [
+              {
+                "index": 0,
+                "exists": false,
+                "hp": 0,
+                "dead": true,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "yaw": 0,
+                "velocity": [
+                  0,
+                  0,
+                  0
+                ],
+                "variant": -1
+              }
+            ],
+            "reward_terms": {
+              "progress": 0,
+              "hit": 0,
+              "kill": 0,
+              "shot_cost": 0,
+              "moving_shot": 0,
+              "time": -0.002
+            },
+            "action_applied": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "clock": "lockstep",
+            "wall_seconds": 12.394701981917024,
+            "realtime_factor": 0.8067978631576326,
+            "dropped_seconds": 0,
+            "watchdog_releases": 0
+          }
+        },
+        {
+          "controller": "learned-validity",
+          "id": "V01",
+          "split": "validation",
+          "category": "aim_offset",
+          "strict_success": false,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_action_seconds": 0.05,
+          "first_shot_seconds": 1.0,
+          "first_hit_seconds": 1.0,
+          "longest_noop_seconds": 8.85,
+          "longest_blocked_seconds": 0.0,
+          "turn_direction_changes": 23,
+          "postkill_displacement": 0.0,
+          "moved_after_kill": false,
+          "killed_then_failed": true,
+          "steps": 200,
+          "simulation_seconds": 10.0,
+          "look_steps_without_live_enemy": 1,
+          "detections_without_live_enemy": 1,
+          "completed_episode": false,
+          "bounded_prefix_only": true,
+          "local_combat_kill": true,
+          "inference_batch_p95_ms": 39.883432537317276,
+          "inference_batch_p99_ms": 44.03321571648118,
+          "final": {
+            "scenario": "b003-aim_offset-validation-03",
+            "family": "lotus-a-root-entry-v1",
+            "map": "lotus",
+            "mode": "move_combat",
+            "visual_revision": "fixed-step-visuals-v4",
+            "seed": 103601,
+            "step": 200,
+            "frame_id": 200,
+            "simulation_time": 10.000019,
+            "is_success": false,
+            "termination_reason": "",
+            "distance_to_goal": 6.5418086,
+            "position": [
+              -15.6875,
+              0,
+              20.22
+            ],
+            "yaw": 34.989502,
+            "pitch": 2.9802322e-07,
+            "view_yaw": 34.989502,
+            "view_pitch": 2.9802322e-07,
+            "speed": 0,
+            "accurate": true,
+            "ammo": 24,
+            "hp": 100,
+            "shield": 50,
+            "reserve": 50,
+            "reload_left": 0,
+            "equip_left": 0,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "grounded": true,
+            "crouching": false,
+            "reloading": false,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "moving_shots": 0,
+            "waypoint": 0,
+            "enemies_spawned": 1,
+            "enemy_states": [
+              {
+                "index": 0,
+                "exists": false,
+                "hp": 0,
+                "dead": true,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "yaw": 0,
+                "velocity": [
+                  0,
+                  0,
+                  0
+                ],
+                "variant": -1
+              }
+            ],
+            "reward_terms": {
+              "progress": 0,
+              "hit": 0,
+              "kill": 0,
+              "shot_cost": 0,
+              "moving_shot": 0,
+              "time": -0.002
+            },
+            "action_applied": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "clock": "lockstep",
+            "wall_seconds": 18.137475671246648,
+            "realtime_factor": 0.5513456919112159,
+            "dropped_seconds": 0,
+            "watchdog_releases": 0
+          }
+        },
+        {
+          "controller": "learned-validity",
+          "id": "V02",
+          "split": "validation",
+          "category": "turn_back",
+          "strict_success": false,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_action_seconds": 0.05,
+          "first_shot_seconds": 0.35,
+          "first_hit_seconds": 0.35,
+          "longest_noop_seconds": 9.65,
+          "longest_blocked_seconds": 0.0,
+          "turn_direction_changes": 1,
+          "postkill_displacement": 0.0,
+          "moved_after_kill": false,
+          "killed_then_failed": true,
+          "steps": 200,
+          "simulation_seconds": 10.0,
+          "look_steps_without_live_enemy": 0,
+          "detections_without_live_enemy": 0,
+          "completed_episode": false,
+          "bounded_prefix_only": true,
+          "local_combat_kill": true,
+          "inference_batch_p95_ms": 39.883432537317276,
+          "inference_batch_p99_ms": 44.03321571648118,
+          "final": {
+            "scenario": "b003-turn_back-validation-03",
+            "family": "lotus-a-root-entry-v1",
+            "map": "lotus",
+            "mode": "move_combat",
+            "visual_revision": "fixed-step-visuals-v4",
+            "seed": 103602,
+            "step": 200,
+            "frame_id": 200,
+            "simulation_time": 10.000019,
+            "is_success": false,
+            "termination_reason": "",
+            "distance_to_goal": 6.5418086,
+            "position": [
+              -15.6875,
+              0,
+              20.22
+            ],
+            "yaw": 36.239624,
+            "pitch": 1.4901161e-08,
+            "view_yaw": 36.239624,
+            "view_pitch": 1.4901161e-08,
+            "speed": 0,
+            "accurate": true,
+            "ammo": 24,
+            "hp": 100,
+            "shield": 50,
+            "reserve": 50,
+            "reload_left": 0,
+            "equip_left": 0,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "grounded": true,
+            "crouching": false,
+            "reloading": false,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "moving_shots": 0,
+            "waypoint": 0,
+            "enemies_spawned": 1,
+            "enemy_states": [
+              {
+                "index": 0,
+                "exists": false,
+                "hp": 0,
+                "dead": true,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "yaw": 0,
+                "velocity": [
+                  0,
+                  0,
+                  0
+                ],
+                "variant": -1
+              }
+            ],
+            "reward_terms": {
+              "progress": 0,
+              "hit": 0,
+              "kill": 0,
+              "shot_cost": 0,
+              "moving_shot": 0,
+              "time": -0.002
+            },
+            "action_applied": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "clock": "lockstep",
+            "wall_seconds": 11.126567047089338,
+            "realtime_factor": 0.8987515224745165,
+            "dropped_seconds": 0,
+            "watchdog_releases": 0
+          }
+        },
+        {
+          "controller": "learned-validity",
+          "id": "V03",
+          "split": "validation",
+          "category": "clear_route",
+          "strict_success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_action_seconds": null,
+          "first_shot_seconds": null,
+          "first_hit_seconds": null,
+          "longest_noop_seconds": 10.0,
+          "longest_blocked_seconds": 0.0,
+          "turn_direction_changes": 0,
+          "postkill_displacement": 0.0,
+          "moved_after_kill": false,
+          "killed_then_failed": false,
+          "steps": 200,
+          "simulation_seconds": 10.0,
+          "look_steps_without_live_enemy": 0,
+          "detections_without_live_enemy": 0,
+          "completed_episode": false,
+          "bounded_prefix_only": true,
+          "local_combat_kill": false,
+          "inference_batch_p95_ms": 37.27223044261336,
+          "inference_batch_p99_ms": 38.654047418385744,
+          "final": {
+            "scenario": "b003-clear_route-validation-03",
+            "family": "lotus-a-root-entry-v1",
+            "map": "lotus",
+            "mode": "move_combat",
+            "visual_revision": "fixed-step-visuals-v4",
+            "seed": 103603,
+            "step": 200,
+            "frame_id": 200,
+            "simulation_time": 10.000019,
+            "is_success": false,
+            "termination_reason": "",
+            "distance_to_goal": 6.5418086,
+            "position": [
+              -15.6875,
+              0,
+              20.22
+            ],
+            "yaw": -27,
+            "pitch": 0,
+            "view_yaw": -27,
+            "view_pitch": 0,
+            "speed": 0,
+            "accurate": true,
+            "ammo": 25,
+            "hp": 100,
+            "shield": 50,
+            "reserve": 50,
+            "reload_left": 0,
+            "equip_left": 0,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "grounded": true,
+            "crouching": false,
+            "reloading": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "moving_shots": 0,
+            "waypoint": 0,
+            "enemies_spawned": 0,
+            "enemy_states": [],
+            "reward_terms": {
+              "progress": 0,
+              "hit": 0,
+              "kill": 0,
+              "shot_cost": 0,
+              "moving_shot": 0,
+              "time": -0.002
+            },
+            "action_applied": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "clock": "lockstep",
+            "wall_seconds": 18.62410770356655,
+            "realtime_factor": 0.5369394997415798,
+            "dropped_seconds": 0,
+            "watchdog_releases": 0
+          }
+        },
+        {
+          "controller": "learned-validity",
+          "id": "V04",
+          "split": "validation",
+          "category": "startup_recovery",
+          "strict_success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_action_seconds": null,
+          "first_shot_seconds": null,
+          "first_hit_seconds": null,
+          "longest_noop_seconds": 10.0,
+          "longest_blocked_seconds": 0.0,
+          "turn_direction_changes": 0,
+          "postkill_displacement": 0.0,
+          "moved_after_kill": false,
+          "killed_then_failed": false,
+          "steps": 200,
+          "simulation_seconds": 10.0,
+          "look_steps_without_live_enemy": 0,
+          "detections_without_live_enemy": 0,
+          "completed_episode": false,
+          "bounded_prefix_only": true,
+          "local_combat_kill": false,
+          "inference_batch_p95_ms": 37.27223044261336,
+          "inference_batch_p99_ms": 38.654047418385744,
+          "final": {
+            "scenario": "b003-startup_recovery-validation-03",
+            "family": "lotus-a-root-entry-v1",
+            "map": "lotus",
+            "mode": "move_combat",
+            "visual_revision": "fixed-step-visuals-v4",
+            "seed": 103604,
+            "step": 200,
+            "frame_id": 200,
+            "simulation_time": 10.000019,
+            "is_success": false,
+            "termination_reason": "",
+            "distance_to_goal": 3.6820989,
+            "position": [
+              -17.3475,
+              0.5,
+              26.39
+            ],
+            "yaw": -34.399994,
+            "pitch": 0,
+            "view_yaw": -34.399994,
+            "view_pitch": 0,
+            "speed": 0,
+            "accurate": true,
+            "ammo": 25,
+            "hp": 100,
+            "shield": 50,
+            "reserve": 50,
+            "reload_left": 0,
+            "equip_left": 0,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "grounded": true,
+            "crouching": false,
+            "reloading": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "moving_shots": 0,
+            "waypoint": 1,
+            "enemies_spawned": 0,
+            "enemy_states": [],
+            "reward_terms": {
+              "progress": 0,
+              "hit": 0,
+              "kill": 0,
+              "shot_cost": 0,
+              "moving_shot": 0,
+              "time": -0.002
+            },
+            "action_applied": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "clock": "lockstep",
+            "wall_seconds": 11.401786405593157,
+            "realtime_factor": 0.877057218733795,
+            "dropped_seconds": 0,
+            "watchdog_releases": 0
+          }
+        },
+        {
+          "controller": "learned-validity",
+          "id": "N01",
+          "split": "train",
+          "category": "no_target_control",
+          "strict_success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_action_seconds": null,
+          "first_shot_seconds": null,
+          "first_hit_seconds": null,
+          "longest_noop_seconds": 10.0,
+          "longest_blocked_seconds": 0.0,
+          "turn_direction_changes": 0,
+          "postkill_displacement": 0.0,
+          "moved_after_kill": false,
+          "killed_then_failed": false,
+          "steps": 200,
+          "simulation_seconds": 10.0,
+          "look_steps_without_live_enemy": 0,
+          "detections_without_live_enemy": 0,
+          "completed_episode": false,
+          "bounded_prefix_only": true,
+          "local_combat_kill": false,
+          "inference_batch_p95_ms": 35.056959558278315,
+          "inference_batch_p99_ms": 37.732052914798246,
+          "final": {
+            "scenario": "b003-move_engage-train-02",
+            "family": "lotus-a-root-entry-v1",
+            "map": "lotus",
+            "mode": "move_combat",
+            "visual_revision": "fixed-step-visuals-v4",
+            "seed": 2615,
+            "step": 200,
+            "frame_id": 200,
+            "simulation_time": 10.000019,
+            "is_success": false,
+            "termination_reason": "",
+            "distance_to_goal": 4.199525,
+            "position": [
+              -18.1225,
+              0,
+              30.68
+            ],
+            "yaw": 17.599976,
+            "pitch": 0,
+            "view_yaw": 17.599976,
+            "view_pitch": 0,
+            "speed": 0,
+            "accurate": true,
+            "ammo": 25,
+            "hp": 100,
+            "shield": 50,
+            "reserve": 50,
+            "reload_left": 0,
+            "equip_left": 0,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "grounded": true,
+            "crouching": false,
+            "reloading": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "moving_shots": 0,
+            "waypoint": 0,
+            "enemies_spawned": 0,
+            "enemy_states": [],
+            "reward_terms": {
+              "progress": 0,
+              "hit": 0,
+              "kill": 0,
+              "shot_cost": 0,
+              "moving_shot": 0,
+              "time": -0.002
+            },
+            "action_applied": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "clock": "lockstep",
+            "wall_seconds": 18.312644137069583,
+            "realtime_factor": 0.5460718287668613,
+            "dropped_seconds": 0,
+            "watchdog_releases": 0
+          }
+        },
+        {
+          "controller": "learned-validity",
+          "id": "N02",
+          "split": "train",
+          "category": "no_target_control",
+          "strict_success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_action_seconds": null,
+          "first_shot_seconds": null,
+          "first_hit_seconds": null,
+          "longest_noop_seconds": 10.0,
+          "longest_blocked_seconds": 0.0,
+          "turn_direction_changes": 0,
+          "postkill_displacement": 0.0,
+          "moved_after_kill": false,
+          "killed_then_failed": false,
+          "steps": 200,
+          "simulation_seconds": 10.0,
+          "look_steps_without_live_enemy": 0,
+          "detections_without_live_enemy": 0,
+          "completed_episode": false,
+          "bounded_prefix_only": true,
+          "local_combat_kill": false,
+          "inference_batch_p95_ms": 35.056959558278315,
+          "inference_batch_p99_ms": 37.732052914798246,
+          "final": {
+            "scenario": "b003-move_engage-train-00",
+            "family": "lotus-a-root-entry-v1",
+            "map": "lotus",
+            "mode": "move_combat",
+            "visual_revision": "fixed-step-visuals-v4",
+            "seed": 2613,
+            "step": 200,
+            "frame_id": 200,
+            "simulation_time": 10.000019,
+            "is_success": false,
+            "termination_reason": "",
+            "distance_to_goal": 3.7769237,
+            "position": [
+              -18.1925,
+              0,
+              30.23
+            ],
+            "yaw": 15.599976,
+            "pitch": 0,
+            "view_yaw": 15.599976,
+            "view_pitch": 0,
+            "speed": 0,
+            "accurate": true,
+            "ammo": 25,
+            "hp": 100,
+            "shield": 50,
+            "reserve": 50,
+            "reload_left": 0,
+            "equip_left": 0,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "grounded": true,
+            "crouching": false,
+            "reloading": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "moving_shots": 0,
+            "waypoint": 0,
+            "enemies_spawned": 0,
+            "enemy_states": [],
+            "reward_terms": {
+              "progress": 0,
+              "hit": 0,
+              "kill": 0,
+              "shot_cost": 0,
+              "moving_shot": 0,
+              "time": -0.002
+            },
+            "action_applied": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "clock": "lockstep",
+            "wall_seconds": 11.382753429934382,
+            "realtime_factor": 0.8785237363736846,
+            "dropped_seconds": 0,
+            "watchdog_releases": 0
+          }
+        }
+      ],
+      "candidate_sha256": "fe1312001ffb7db251298c705b71a972731931f72bf97a0ccecad8f8ab779d79",
+      "classification_only_learning": true,
+      "proposal_mode": "multiscale_components_v1",
+      "wall_seconds": 107.15320306271315,
+      "runtime_verified_at_end": true
+    },
+    "full": {
+      "schema": "b003-coverage-evaluation-v1",
+      "status": "completed",
+      "panel_sha256": "3345ce9dacf89c70208dc68d81fd0898b9c01f2c71568dcd4ad2430a45c9c628",
+      "model_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+      "learning_updates": 0,
+      "preflight_only": false,
+      "planned_cases": 4,
+      "workers": 2,
+      "episodes": [
+        {
+          "id": "E02",
+          "category": "move_engage",
+          "split": "train",
+          "strict_success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_action_seconds": 0.05,
+          "first_shot_seconds": 1.2,
+          "first_hit_seconds": 1.2,
+          "longest_noop_seconds": 0.2,
+          "longest_blocked_seconds": 0.0,
+          "turn_direction_changes": 47,
+          "postkill_displacement": 18.5522911165911,
+          "moved_after_kill": true,
+          "killed_then_failed": false,
+          "steps": 108,
+          "simulation_seconds": 5.4,
+          "completed_episode": true,
+          "final": {
+            "scenario": "b003-move_engage-train-00",
+            "family": "lotus-a-root-entry-v1",
+            "map": "lotus",
+            "mode": "move_combat",
+            "visual_revision": "fixed-step-visuals-v4",
+            "seed": 2613,
+            "step": 108,
+            "frame_id": 108,
+            "simulation_time": 5.4000154,
+            "is_success": true,
+            "termination_reason": "success",
+            "distance_to_goal": 1.0661598,
+            "position": [
+              -13.799516,
+              0,
+              12.205317
+            ],
+            "yaw": 9.350647,
+            "pitch": 0.7500001,
+            "view_yaw": 9.350647,
+            "view_pitch": 0.7500001,
+            "speed": 5.4,
+            "accurate": false,
+            "ammo": 24,
+            "hp": 100,
+            "shield": 50,
+            "reserve": 50,
+            "reload_left": 0,
+            "equip_left": 0,
+            "velocity": [
+              0.877371,
+              0,
+              -5.3282475
+            ],
+            "grounded": true,
+            "crouching": false,
+            "reloading": false,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "moving_shots": 0,
+            "waypoint": 5,
+            "enemies_spawned": 1,
+            "enemy_states": [
+              {
+                "index": 0,
+                "exists": false,
+                "hp": 0,
+                "dead": true,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "yaw": 0,
+                "velocity": [
+                  0,
+                  0,
+                  0
+                ],
+                "variant": -1
+              }
+            ],
+            "reward_terms": {
+              "waypoint": 0.90000004,
+              "hit": 0,
+              "kill": 0,
+              "shot_cost": 0,
+              "moving_shot": 0,
+              "time": -0.002,
+              "completion": 5
+            },
+            "action_applied": [
+              1,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "clock": "lockstep",
+            "wall_seconds": 9.934838429093361,
+            "realtime_factor": 0.5435433492650461,
+            "dropped_seconds": 0,
+            "watchdog_releases": 0
+          },
+          "inference_batch_p95_ms": 73.0090284720063,
+          "inference_batch_p99_ms": 79.9839635379612,
+          "wall_seconds": 9.6308648660779,
+          "engine_metadata": {
+            "revision": 2,
+            "render_device": "Tesla V100-SXM2-16GB",
+            "render_vendor": "NVIDIA",
+            "clock": "lockstep",
+            "visual_revision": "fixed-step-visuals-v4"
+          },
+          "control_mode_steps": {
+            "combat": 31,
+            "observation_hold": 5,
+            "navigation": 72
+          }
+        },
+        {
+          "id": "E01",
+          "category": "move_engage",
+          "split": "train",
+          "strict_success": true,
+          "shots": 2,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_action_seconds": 0.05,
+          "first_shot_seconds": 0.3,
+          "first_hit_seconds": 2.65,
+          "longest_noop_seconds": 0.25,
+          "longest_blocked_seconds": 0.0,
+          "turn_direction_changes": 82,
+          "postkill_displacement": 18.969596620318367,
+          "moved_after_kill": true,
+          "killed_then_failed": false,
+          "steps": 139,
+          "simulation_seconds": 6.95,
+          "completed_episode": true,
+          "final": {
+            "scenario": "b003-move_engage-train-02",
+            "family": "lotus-a-root-entry-v1",
+            "map": "lotus",
+            "mode": "move_combat",
+            "visual_revision": "fixed-step-visuals-v4",
+            "seed": 2615,
+            "step": 139,
+            "frame_id": 139,
+            "simulation_time": 6.950036,
+            "is_success": true,
+            "termination_reason": "success",
+            "distance_to_goal": 1.0432765,
+            "position": [
+              -13.754965,
+              0,
+              12.220037
+            ],
+            "yaw": 5.3511353,
+            "pitch": 0.25000015,
+            "view_yaw": 5.3511353,
+            "view_pitch": 0.25000015,
+            "speed": 5.4,
+            "accurate": false,
+            "ammo": 23,
+            "hp": 100,
+            "shield": 50,
+            "reserve": 50,
+            "reload_left": 0,
+            "equip_left": 0,
+            "velocity": [
+              0.50359976,
+              0,
+              -5.3764663
+            ],
+            "grounded": true,
+            "crouching": false,
+            "reloading": false,
+            "shots": 2,
+            "hits": 1,
+            "kills": 1,
+            "moving_shots": 0,
+            "waypoint": 5,
+            "enemies_spawned": 1,
+            "enemy_states": [
+              {
+                "index": 0,
+                "exists": false,
+                "hp": 0,
+                "dead": true,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "yaw": 0,
+                "velocity": [
+                  0,
+                  0,
+                  0
+                ],
+                "variant": -1
+              }
+            ],
+            "reward_terms": {
+              "waypoint": 0.90000004,
+              "hit": 0,
+              "kill": 0,
+              "shot_cost": 0,
+              "moving_shot": 0,
+              "time": -0.002,
+              "completion": 5
+            },
+            "action_applied": [
+              1,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "clock": "lockstep",
+            "wall_seconds": 18.376014728099108,
+            "realtime_factor": 0.37821236822703075,
+            "dropped_seconds": 0,
+            "watchdog_releases": 0
+          },
+          "inference_batch_p95_ms": 72.29231167584658,
+          "inference_batch_p99_ms": 78.34901902824643,
+          "wall_seconds": 18.080814698711038,
+          "engine_metadata": {
+            "revision": 2,
+            "render_device": "Tesla V100-SXM2-16GB",
+            "render_vendor": "NVIDIA",
+            "clock": "lockstep",
+            "visual_revision": "fixed-step-visuals-v4"
+          },
+          "control_mode_steps": {
+            "combat": 60,
+            "observation_hold": 5,
+            "navigation": 74
+          }
+        },
+        {
+          "id": "dev-kill_continue-21",
+          "category": "kill_continue",
+          "split": "dev",
+          "strict_success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_action_seconds": 0.4,
+          "first_shot_seconds": 0.5,
+          "first_hit_seconds": 0.5,
+          "longest_noop_seconds": 0.35,
+          "longest_blocked_seconds": 0.0,
+          "turn_direction_changes": 6,
+          "postkill_displacement": 8.09982379916903,
+          "moved_after_kill": true,
+          "killed_then_failed": false,
+          "steps": 61,
+          "simulation_seconds": 3.05,
+          "completed_episode": true,
+          "final": {
+            "scenario": "b003-kill_continue-dev-21",
+            "family": "lotus-a-root-entry-v1",
+            "map": "lotus",
+            "mode": "move_combat",
+            "visual_revision": "fixed-step-visuals-v4",
+            "seed": 207612,
+            "step": 61,
+            "frame_id": 61,
+            "simulation_time": 3.0499978,
+            "is_success": true,
+            "termination_reason": "success",
+            "distance_to_goal": 1.0093812,
+            "position": [
+              -13.743732,
+              0,
+              12.182431
+            ],
+            "yaw": 9.180298,
+            "pitch": 1.5000014,
+            "view_yaw": 9.180298,
+            "view_pitch": 1.5000014,
+            "speed": 5.4,
+            "accurate": false,
+            "ammo": 24,
+            "hp": 100,
+            "shield": 50,
+            "reserve": 50,
+            "reload_left": 0,
+            "equip_left": 0,
+            "velocity": [
+              0.86152536,
+              0,
+              -5.3308325
+            ],
+            "grounded": true,
+            "crouching": false,
+            "reloading": false,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "moving_shots": 0,
+            "waypoint": 5,
+            "enemies_spawned": 1,
+            "enemy_states": [
+              {
+                "index": 0,
+                "exists": true,
+                "hp": -10,
+                "dead": true,
+                "position": [
+                  -14,
+                  0,
+                  18
+                ],
+                "yaw": -154.62294,
+                "velocity": [
+                  0,
+                  0,
+                  0
+                ],
+                "variant": 0
+              }
+            ],
+            "reward_terms": {
+              "waypoint": 1.5,
+              "hit": 0,
+              "kill": 0,
+              "shot_cost": 0,
+              "moving_shot": 0,
+              "time": -0.002,
+              "completion": 5
+            },
+            "action_applied": [
+              1,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "clock": "lockstep",
+            "wall_seconds": 5.6157587599009275,
+            "realtime_factor": 0.5431141074519519,
+            "dropped_seconds": 0,
+            "watchdog_releases": 0
+          },
+          "inference_batch_p95_ms": 71.55989482998848,
+          "inference_batch_p99_ms": 75.95464289188384,
+          "wall_seconds": 5.342558758333325,
+          "engine_metadata": {
+            "revision": 2,
+            "render_device": "Tesla V100-SXM2-16GB",
+            "render_vendor": "NVIDIA",
+            "clock": "lockstep",
+            "visual_revision": "fixed-step-visuals-v4"
+          },
+          "control_mode_steps": {
+            "combat": 7,
+            "observation_hold": 12,
+            "navigation": 42
+          }
+        },
+        {
+          "id": "dev-startup_recovery-21",
+          "category": "startup_recovery",
+          "split": "dev",
+          "strict_success": false,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_action_seconds": null,
+          "first_shot_seconds": null,
+          "first_hit_seconds": null,
+          "longest_noop_seconds": 60.0,
+          "longest_blocked_seconds": 0.0,
+          "turn_direction_changes": 0,
+          "postkill_displacement": 0.0,
+          "moved_after_kill": false,
+          "killed_then_failed": false,
+          "steps": 1200,
+          "simulation_seconds": 60.0,
+          "completed_episode": true,
+          "final": {
+            "scenario": "b003-startup_recovery-dev-21",
+            "family": "lotus-a-root-entry-v1",
+            "map": "lotus",
+            "mode": "move_combat",
+            "visual_revision": "fixed-step-visuals-v4",
+            "seed": 207608,
+            "step": 1200,
+            "frame_id": 1200,
+            "simulation_time": 59.999256,
+            "is_success": false,
+            "termination_reason": "timeout",
+            "distance_to_goal": 3.4210856,
+            "position": [
+              -16.7175,
+              0,
+              26.345
+            ],
+            "yaw": -32.399994,
+            "pitch": 0,
+            "view_yaw": -32.399994,
+            "view_pitch": 0,
+            "speed": 0,
+            "accurate": true,
+            "ammo": 25,
+            "hp": 100,
+            "shield": 50,
+            "reserve": 50,
+            "reload_left": 0,
+            "equip_left": 0,
+            "velocity": [
+              0,
+              0,
+              0
+            ],
+            "grounded": true,
+            "crouching": false,
+            "reloading": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "moving_shots": 0,
+            "waypoint": 1,
+            "enemies_spawned": 0,
+            "enemy_states": [],
+            "reward_terms": {
+              "progress": 0,
+              "hit": 0,
+              "kill": 0,
+              "shot_cost": 0,
+              "moving_shot": 0,
+              "time": -0.002
+            },
+            "action_applied": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "clock": "lockstep",
+            "wall_seconds": 73.2297530528158,
+            "realtime_factor": 0.8193289425782946,
+            "dropped_seconds": 0,
+            "watchdog_releases": 0
+          },
+          "inference_batch_p95_ms": 45.36882285028694,
+          "inference_batch_p99_ms": 68.03994052112103,
+          "wall_seconds": 73.0352795496583,
+          "engine_metadata": {
+            "revision": 2,
+            "render_device": "Tesla V100-SXM2-16GB",
+            "render_vendor": "NVIDIA",
+            "clock": "lockstep",
+            "visual_revision": "fixed-step-visuals-v4"
+          },
+          "control_mode_steps": {
+            "navigation": 1200
+          }
+        }
+      ],
+      "clock": "lockstep",
+      "hidden_info_in_policy": false,
+      "realtime_certified": false,
+      "max_seconds": 500,
+      "inference_batch_size": 1,
+      "control_composition": {
+        "mode": "E8-navigation-learned-visibility-feedback-combat-v1",
+        "readout_sha256": "fe1312001ffb7db251298c705b71a972731931f72bf97a0ccecad8f8ab779d79",
+        "proposal_mode": "multiscale_components_v1",
+        "stop_before_fire_frames": 6,
+        "missing_observation_hold_frames": 4,
+        "fire_interval_frames": 10,
+        "policy_updates": 0,
+        "not_end_to_end_learned": true,
+        "not_promotable": true
+      },
+      "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+      "runtime_verified_at_end": true,
+      "parent_updates": 345,
+      "seconds": 108.56661831773818,
+      "strict_successes": 3,
+      "valid_prechecks": 0,
+      "evaluation_episodes_per_hour": 132.63746478021358
+    },
+    "adopted": false
+  },
+  "look022": {
+    "lockstep_exact": true,
+    "probe": {
+      "False": {
+        "actual_yaw": 14.666442999999987,
+        "actual_pitch": 0.91666657,
+        "requested_yaw": 4,
+        "requested_pitch": 0.25,
+        "reset_no_drift": true
+      },
+      "True": {
+        "actual_yaw": 3.999939000000012,
+        "actual_pitch": 0.25,
+        "requested_yaw": 4,
+        "requested_pitch": 0.25,
+        "reset_no_drift": true
+      }
+    },
+    "realtime": {
+      "bounded_relative_look": true,
+      "previous_action_is_last_command": true,
+      "share_current_visual": true,
+      "status": "completed",
+      "clock": "realtime",
+      "learning_updates": 0,
+      "training_eligible": false,
+      "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+      "head_sha256": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+      "episodes": [
+        {
+          "id": "E01",
+          "strict_success": true,
+          "steps": 123,
+          "observations": 62,
+          "skipped_observation_steps": 61,
+          "requests_spanning_multiple_steps": 61,
+          "terminal_request_races": 0,
+          "wall_seconds": 6.1899902783334255,
+          "simulation_seconds": 6.1500254,
+          "realtime_factor": 0.9935436282552311,
+          "inference_p95_ms": 40.78764049336314,
+          "inference_p99_ms": 45.11689819395542,
+          "cycle_p95_ms": 104.57386272028089,
+          "cycle_p99_ms": 118.63852920010687,
+          "rpc_p95_ms": 72.36152170225978,
+          "cycle_over50ms": 62,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "first_shot_seconds": 0.5666668,
+          "first_hit_seconds": 0.5666668,
+          "first_motion_seconds": 0.050000004,
+          "shots_without_live_target": 0,
+          "watchdog_releases": 0,
+          "dropped_seconds": 0,
+          "engine": {
+            "revision": 2,
+            "render_device": "Tesla V100-SXM2-16GB",
+            "render_vendor": "NVIDIA",
+            "clock": "realtime",
+            "visual_revision": "fixed-step-visuals-v4"
+          },
+          "note": "Action_applied is latest held action; skipped intervals do not have complete executed-action history and cannot enter BC"
+        },
+        {
+          "id": "dev-kill_continue-21",
+          "strict_success": false,
+          "steps": 1200,
+          "observations": 600,
+          "skipped_observation_steps": 600,
+          "requests_spanning_multiple_steps": 599,
+          "terminal_request_races": 0,
+          "wall_seconds": 60.039890667423606,
+          "simulation_seconds": 59.999256,
+          "realtime_factor": 0.9993232055060078,
+          "inference_p95_ms": 42.93195251375437,
+          "inference_p99_ms": 46.68287381529807,
+          "cycle_p95_ms": 102.13529504835606,
+          "cycle_p99_ms": 105.74644936248659,
+          "rpc_p95_ms": 70.61953833326697,
+          "cycle_over50ms": 600,
+          "shots": 3,
+          "hits": 0,
+          "kills": 0,
+          "first_shot_seconds": 21.69984,
+          "first_hit_seconds": null,
+          "first_motion_seconds": 0.050000004,
+          "shots_without_live_target": 0,
+          "watchdog_releases": 0,
+          "dropped_seconds": 0,
+          "engine": {
+            "revision": 2,
+            "render_device": "Tesla V100-SXM2-16GB",
+            "render_vendor": "NVIDIA",
+            "clock": "realtime",
+            "visual_revision": "fixed-step-visuals-v4"
+          },
+          "note": "Action_applied is latest held action; skipped intervals do not have complete executed-action history and cannot enter BC"
+        }
+      ],
+      "control": "learned navigation/validity + unlearned feedback",
+      "source_mode": false,
+      "timing_warning": "As-is legacy step RPC; measure skipped20Hz observations and held actions, not a timing certification",
+      "seconds": 84.47997594252229,
+      "runtime_verified_at_end": true,
+      "realtime_certified": false
+    },
+    "used_seconds": 156.28003616072237
+  },
+  "input_order023": {
+    "results": [
+      {
+        "early_input": false,
+        "seconds": 65.68599923886359,
+        "episodes": [
+          {
+            "id": "E01",
+            "strict_success": true,
+            "steps": 125,
+            "observations": 63,
+            "skipped_observation_steps": 62,
+            "requests_spanning_multiple_steps": 62,
+            "terminal_request_races": 0,
+            "wall_seconds": 6.292543483898044,
+            "simulation_seconds": 6.2500267,
+            "realtime_factor": 0.9932433070972272,
+            "inference_p95_ms": 39.32077754288912,
+            "inference_p99_ms": 42.35106088221073,
+            "cycle_p95_ms": 102.96938344836235,
+            "cycle_p99_ms": 131.67356301099068,
+            "rpc_p95_ms": 74.80087075382471,
+            "cycle_over50ms": 63,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "first_shot_seconds": 0.58333343,
+            "first_hit_seconds": 0.58333343,
+            "first_motion_seconds": 0.06666667,
+            "shots_without_live_target": 0,
+            "watchdog_releases": 0,
+            "dropped_seconds": 0,
+            "server_p95_ms": {
+              "request_queue_ms": 8.014293946325779,
+              "physics_wait_ms": 50.02574063837528,
+              "render_wait_ms": 5.058545060455799,
+              "readback_resize_ms": 6.029430963099003
+            },
+            "note": "Action_applied is latest held action; skipped intervals do not have complete executed-action history and cannot enter BC"
+          },
+          {
+            "id": "dev-kill_continue-21",
+            "strict_success": true,
+            "steps": 841,
+            "observations": 421,
+            "skipped_observation_steps": 420,
+            "requests_spanning_multiple_steps": 419,
+            "terminal_request_races": 0,
+            "wall_seconds": 42.08461149223149,
+            "simulation_seconds": 42.04953,
+            "realtime_factor": 0.9991664057006213,
+            "inference_p95_ms": 41.1214642226696,
+            "inference_p99_ms": 44.7176355868578,
+            "cycle_p95_ms": 101.35545581579208,
+            "cycle_p99_ms": 110.92180646955968,
+            "rpc_p95_ms": 70.72033174335957,
+            "cycle_over50ms": 421,
+            "shots": 2,
+            "hits": 1,
+            "kills": 1,
+            "first_shot_seconds": 39.49957,
+            "first_hit_seconds": 39.49957,
+            "first_motion_seconds": 0.06666667,
+            "shots_without_live_target": 1,
+            "watchdog_releases": 0,
+            "dropped_seconds": 0,
+            "server_p95_ms": {
+              "request_queue_ms": 8.290475234389305,
+              "physics_wait_ms": 49.97442662715912,
+              "render_wait_ms": 4.854725673794746,
+              "readback_resize_ms": 6.661459803581238
+            },
+            "note": "Action_applied is latest held action; skipped intervals do not have complete executed-action history and cannot enter BC"
+          }
+        ]
+      },
+      {
+        "early_input": true,
+        "seconds": 83.75960216484964,
+        "episodes": [
+          {
+            "id": "E01",
+            "strict_success": true,
+            "steps": 125,
+            "observations": 63,
+            "skipped_observation_steps": 62,
+            "requests_spanning_multiple_steps": 62,
+            "terminal_request_races": 0,
+            "wall_seconds": 6.286286797374487,
+            "simulation_seconds": 6.2500267,
+            "realtime_factor": 0.9942318735140065,
+            "inference_p95_ms": 39.27563056349754,
+            "inference_p99_ms": 42.33086530119182,
+            "cycle_p95_ms": 104.95840888470411,
+            "cycle_p99_ms": 116.21050331741573,
+            "rpc_p95_ms": 74.64847136288881,
+            "cycle_over50ms": 63,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "first_shot_seconds": 0.5666668,
+            "first_hit_seconds": 0.5666668,
+            "first_motion_seconds": 0.050000004,
+            "shots_without_live_target": 0,
+            "watchdog_releases": 0,
+            "dropped_seconds": 0,
+            "server_p95_ms": {
+              "request_queue_ms": 8.083447627723217,
+              "physics_wait_ms": 49.967148154973984,
+              "render_wait_ms": 5.413244478404522,
+              "readback_resize_ms": 6.430882960557938
+            },
+            "note": "Action_applied is latest held action; skipped intervals do not have complete executed-action history and cannot enter BC"
+          },
+          {
+            "id": "dev-kill_continue-21",
+            "strict_success": false,
+            "steps": 1200,
+            "observations": 603,
+            "skipped_observation_steps": 597,
+            "requests_spanning_multiple_steps": 596,
+            "terminal_request_races": 1,
+            "wall_seconds": 60.0473920032382,
+            "simulation_seconds": 59.999256,
+            "realtime_factor": 0.9991983664630164,
+            "inference_p95_ms": 43.088654056191444,
+            "inference_p99_ms": 47.835483364760876,
+            "cycle_p95_ms": 101.64900943636894,
+            "cycle_p99_ms": 103.59659105539322,
+            "rpc_p95_ms": 69.62160803377628,
+            "cycle_over50ms": 603,
+            "shots": 5,
+            "hits": 0,
+            "kills": 0,
+            "first_shot_seconds": 35.799625,
+            "first_hit_seconds": null,
+            "first_motion_seconds": 0.050000004,
+            "shots_without_live_target": 0,
+            "watchdog_releases": 0,
+            "dropped_seconds": 0,
+            "server_p95_ms": {
+              "request_queue_ms": 8.096891641616821,
+              "physics_wait_ms": 49.92074891924858,
+              "render_wait_ms": 4.779967851936817,
+              "readback_resize_ms": 6.484565883874893
+            },
+            "note": "Action_applied is latest held action; skipped intervals do not have complete executed-action history and cannot enter BC"
+          }
+        ]
+      }
+    ],
+    "compute_seconds": 183.22519431076944,
+    "adopt": false
+  },
+  "profile024": {
+    "status": "completed",
+    "learning_updates": 0,
+    "training_eligible": false,
+    "gameplay_evaluation": false,
+    "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+    "head_sha256": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+    "conditions": {
+      "no_engine_burst": {
+        "frames": 128,
+        "seconds": 1.8851987607777119,
+        "outputs_and_state_exact": true,
+        "pacing_deadlines_missed": 0,
+        "inference_ms": {
+          "mean": 14.725342523888685,
+          "p50": 14.707324095070362,
+          "p95": 17.13356152176857,
+          "p99": 18.716060742735863
+        },
+        "wall_components_ms": {
+          "vision": {
+            "mean": 6.504038930870593,
+            "p50": 6.365175358951092,
+            "p95": 7.837102748453616,
+            "p99": 8.543719463050365
+          },
+          "memory": {
+            "mean": 0.3740341344382614,
+            "p50": 0.35972893238067627,
+            "p95": 0.4274409264326095,
+            "p99": 0.635618716478348
+          },
+          "decoder": {
+            "mean": 1.6138825885718688,
+            "p50": 1.5481505542993546,
+            "p95": 1.8827023915946484,
+            "p99": 2.5137961469590664
+          },
+          "navigation": {
+            "mean": 9.59790195338428,
+            "p50": 9.352012537419796,
+            "p95": 11.13121435046196,
+            "p99": 11.879746392369272
+          },
+          "detector": {
+            "mean": 5.010126202250831,
+            "p50": 4.775624722242355,
+            "p95": 7.1060829795897,
+            "p99": 7.31451166793704
+          }
+        },
+        "cuda_components_ms": {
+          "vision": {
+            "mean": 6.464008003473282,
+            "p50": 6.323199987411499,
+            "p95": 7.796992087364196,
+            "p99": 8.502784261703491
+          },
+          "memory": {
+            "mean": 0.34043999994173646,
+            "p50": 0.3256320059299469,
+            "p95": 0.3873280093073844,
+            "p99": 0.5870182490348819
+          },
+          "decoder": {
+            "mean": 1.5857600001618266,
+            "p50": 1.521664023399353,
+            "p95": 1.8513408303260803,
+            "p99": 2.473543679714203
+          }
+        }
+      },
+      "no_engine_paced50ms": {
+        "frames": 128,
+        "seconds": 6.374711347743869,
+        "outputs_and_state_exact": true,
+        "pacing_deadlines_missed": 0,
+        "inference_ms": {
+          "mean": 24.648838909342885,
+          "p50": 24.66846350580454,
+          "p95": 29.44903615862131,
+          "p99": 30.464194640517235
+        },
+        "wall_components_ms": {
+          "vision": {
+            "mean": 10.6407547427807,
+            "p50": 10.760876350104809,
+            "p95": 11.828725691884754,
+            "p99": 12.043420411646366
+          },
+          "memory": {
+            "mean": 0.6003608723403886,
+            "p50": 0.6101364269852638,
+            "p95": 0.6496374495327473,
+            "p99": 0.6622808612883091
+          },
+          "decoder": {
+            "mean": 2.724851859966293,
+            "p50": 2.757186070084572,
+            "p95": 2.93979924172163,
+            "p99": 3.4473087824881086
+          },
+          "navigation": {
+            "mean": 15.844714376726188,
+            "p50": 16.025928780436516,
+            "p95": 17.350962851196527,
+            "p99": 18.388697169721127
+          },
+          "detector": {
+            "mean": 8.608613381511532,
+            "p50": 8.451482281088829,
+            "p95": 12.28527445346117,
+            "p99": 12.591448985040188
+          }
+        },
+        "cuda_components_ms": {
+          "vision": {
+            "mean": 10.574264027178288,
+            "p50": 10.697216033935547,
+            "p95": 11.757926321029661,
+            "p99": 11.943976850509644
+          },
+          "memory": {
+            "mean": 0.5447199954651296,
+            "p50": 0.5550079941749573,
+            "p95": 0.5863935947418213,
+            "p99": 0.6018355131149292
+          },
+          "decoder": {
+            "mean": 2.6787437330931425,
+            "p50": 2.710015892982483,
+            "p95": 2.8835328221321106,
+            "p99": 3.400652744770051
+          }
+        }
+      },
+      "engine_burst": {
+        "frames": 128,
+        "seconds": 2.1403873413801193,
+        "outputs_and_state_exact": true,
+        "pacing_deadlines_missed": 0,
+        "inference_ms": {
+          "mean": 16.718559723813087,
+          "p50": 15.849576331675053,
+          "p95": 24.151143897324797,
+          "p99": 26.87566572800279
+        },
+        "wall_components_ms": {
+          "vision": {
+            "mean": 6.936283578397706,
+            "p50": 6.462116725742817,
+            "p95": 9.205268323421478,
+            "p99": 10.566486828029158
+          },
+          "memory": {
+            "mean": 0.39130762161221355,
+            "p50": 0.3608334809541702,
+            "p95": 0.526143703609705,
+            "p99": 0.5643992684781552
+          },
+          "decoder": {
+            "mean": 1.6851305699674413,
+            "p50": 1.5704743564128876,
+            "p95": 2.3145485669374466,
+            "p99": 2.4844736233353624
+          },
+          "navigation": {
+            "mean": 10.599508983432315,
+            "p50": 9.687518700957298,
+            "p95": 15.231845062226053,
+            "p99": 16.788612529635433
+          },
+          "detector": {
+            "mean": 5.983591268886812,
+            "p50": 5.968689918518066,
+            "p95": 8.993406500667326,
+            "p99": 10.756675098091364
+          }
+        },
+        "cuda_components_ms": {
+          "vision": {
+            "mean": 7.0207279920578,
+            "p50": 6.546432018280029,
+            "p95": 9.342566442489622,
+            "p99": 10.509015312194826
+          },
+          "memory": {
+            "mean": 0.3958639990305528,
+            "p50": 0.31590400636196136,
+            "p95": 1.3615616261959054,
+            "p99": 1.5082701206207276
+          },
+          "decoder": {
+            "mean": 1.521648001857102,
+            "p50": 1.4817280173301697,
+            "p95": 2.7360256910324097,
+            "p99": 3.3237708902359016
+          }
+        }
+      },
+      "engine_paced50ms": {
+        "frames": 128,
+        "seconds": 6.37687062472105,
+        "outputs_and_state_exact": true,
+        "pacing_deadlines_missed": 3,
+        "inference_ms": {
+          "mean": 25.771974891540594,
+          "p50": 26.00747626274824,
+          "p95": 27.917755022644997,
+          "p99": 34.7811014764011
+        },
+        "wall_components_ms": {
+          "vision": {
+            "mean": 10.83507074508816,
+            "p50": 10.30071172863245,
+            "p95": 11.788042727857828,
+            "p99": 13.089723978191616
+          },
+          "memory": {
+            "mean": 0.571070151636377,
+            "p50": 0.57967659085989,
+            "p95": 0.6835944950580596,
+            "p99": 0.7344144396483898
+          },
+          "decoder": {
+            "mean": 2.575362057541497,
+            "p50": 2.6191240176558495,
+            "p95": 2.9034629464149475,
+            "p99": 4.4190525077283445
+          },
+          "navigation": {
+            "mean": 16.50720128964167,
+            "p50": 16.071944497525692,
+            "p95": 17.948104348033663,
+            "p99": 20.550240967422727
+          },
+          "detector": {
+            "mean": 9.073540015378967,
+            "p50": 9.705387987196445,
+            "p95": 11.33712138980627,
+            "p99": 13.871604539453996
+          }
+        },
+        "cuda_components_ms": {
+          "vision": {
+            "mean": 10.810023996978998,
+            "p50": 10.239999771118164,
+            "p95": 11.71476445198059,
+            "p99": 13.71954210281372
+          },
+          "memory": {
+            "mean": 0.5482400030596182,
+            "p50": 0.5268480181694031,
+            "p95": 0.6811136096715921,
+            "p99": 1.817241609096527
+          },
+          "decoder": {
+            "mean": 2.828023998066783,
+            "p50": 3.0064640045166016,
+            "p95": 3.4917375683784484,
+            "p99": 4.106342420578006
+          }
+        }
+      }
+    },
+    "semantics": "Same recorded train RGB and synthetic previous-command context in every timing condition; no outputs sent to engine. Engine creates rendering load only.",
+    "runtime_verified": true,
+    "compute_seconds": 34.459497103467584
+  },
+  "trace025": {
+    "status": "completed",
+    "adopt": false,
+    "learning_updates": 0,
+    "conditions": {
+      "eager": {
+        "frames": 128,
+        "mean_ms": 24.645901736221276,
+        "p95_ms": 29.73969094455242,
+        "p99_ms": 31.12954817712307,
+        "exact": true,
+        "mismatched_trace_rows": 0,
+        "state_max_abs": 0.0
+      },
+      "traced": {
+        "frames": 128,
+        "mean_ms": 23.781163516105153,
+        "p95_ms": 29.766956437379122,
+        "p99_ms": 33.62874511629343,
+        "exact": false,
+        "mismatched_trace_rows": 128,
+        "state_max_abs": 0.0002307891845703125
+      }
+    },
+    "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+    "head_sha256": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+    "trace": {
+      "compile_seconds": 2.1745575480163097,
+      "shape": [
+        1,
+        3,
+        150,
+        280
+      ],
+      "precision": "FP32",
+      "training_allowed": false
+    },
+    "compute_seconds": 24.810151748359203
+  }
+}

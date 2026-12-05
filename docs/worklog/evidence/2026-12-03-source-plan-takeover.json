@@ -1,0 +1,332 @@
+{
+  "schema": "source-plan-takeover-engineering-summary-v1",
+  "observed_local": "2026-12-03 02:03:26",
+  "scope": "engineering only; no new learned capability",
+  "source_sha256": "7af3e10d73fc66869723f373b2670c79a247ee32f7c0fcea65b271b0dae78d04",
+  "original_case_source_sha256": "e0281a69e61b996ba4f5bc4f5107b856b4c2bde04f2213cd7729af6be30a1eae",
+  "base_commit": "4453df35ea0acad2fc149523fddc5c53bdadcda1",
+  "tests": {
+    "windows_passed": 71,
+    "linux_passed": 70,
+    "linux_windows_only_skipped": 1,
+    "review_regressions_failed_before_fix": 11
+  },
+  "cases": [
+    {
+      "case_id": "plan-case-3db350b6eebdbc92",
+      "case_sha256": "dd896900f594ddb065f7f8d0660ffddb96339a6108311e2da3c2093eda9a2100",
+      "original_postrun_identity_passed": true
+    },
+    {
+      "case_id": "plan-case-75d852e009e3fb97",
+      "case_sha256": "2e294c84f0c16dac766ae503a838bd7fcebdf6726953bc20e6f33bf65c2e7894",
+      "original_postrun_identity_passed": true
+    }
+  ],
+  "linux_native": [
+    {
+      "capture": "plan-888b0d86719048f3",
+      "case_id": "plan-case-75d852e009e3fb97",
+      "checks": {
+        "passed": true,
+        "windows_checked": 40,
+        "faults": [],
+        "source": "diagnostic_state_not_policy_input",
+        "prefix_sha256": "5dfe352752d62c29ef751fa075828a6e17e43b9bec48dd51c13e9cce4f8896fc"
+      },
+      "max_actual_angle_error": 3.528594970703125e-05
+    },
+    {
+      "capture": "plan-9abbc1d5935c4b98",
+      "case_id": "plan-case-3db350b6eebdbc92",
+      "checks": {
+        "passed": true,
+        "windows_checked": 32,
+        "faults": [],
+        "source": "diagnostic_state_not_policy_input",
+        "prefix_sha256": "b6dfe8b2ade6b9e592240a730f2442299a618218fcd9fbaafef1cf7cb5a8b6a8"
+      },
+      "max_actual_angle_error": 3.4332275390625e-05
+    }
+  ],
+  "windows_native": [
+    {
+      "case_id": "plan-case-3db350b6eebdbc92",
+      "capture": "plan-a240dc5b92b9420c",
+      "windows": 240,
+      "prefix": {
+        "passed": true,
+        "windows_checked": 32,
+        "faults": [],
+        "source": "diagnostic_state_not_policy_input",
+        "prefix_sha256": "b6dfe8b2ade6b9e592240a730f2442299a618218fcd9fbaafef1cf7cb5a8b6a8"
+      },
+      "handoff": {
+        "schema": "source-handoff-check-v1",
+        "usable": true,
+        "state": {
+          "passed": true,
+          "errors": {},
+          "tolerances": {
+            "position": 0.02,
+            "yaw": 0.03,
+            "pitch": 0.03
+          }
+        },
+        "images": [
+          {
+            "index": 29,
+            "coarse_mae": 0.00078125,
+            "passed": true
+          },
+          {
+            "index": 30,
+            "coarse_mae": 0.0007891929920116194,
+            "passed": true
+          },
+          {
+            "index": 31,
+            "coarse_mae": 0.0007778458605664488,
+            "passed": true
+          },
+          {
+            "index": 32,
+            "coarse_mae": 0.0007676334422657953,
+            "passed": true
+          }
+        ],
+        "image_tolerance": {
+          "downsample": [
+            64,
+            36
+          ],
+          "normalized_mae_max": 0.08,
+          "meaning": "engineering rendering tolerance; state must independently pass"
+        },
+        "first_human": false,
+        "prefix_sha256": "b6dfe8b2ade6b9e592240a730f2442299a618218fcd9fbaafef1cf7cb5a8b6a8",
+        "learning_updates": 0
+      },
+      "first_human": {
+        "schema": "source-handoff-check-v1",
+        "usable": true,
+        "state": {
+          "passed": true,
+          "errors": {},
+          "tolerances": {
+            "position": 0.02,
+            "yaw": 0.03,
+            "pitch": 0.03
+          }
+        },
+        "images": [
+          {
+            "index": 29,
+            "coarse_mae": 0.00078125,
+            "passed": true
+          },
+          {
+            "index": 30,
+            "coarse_mae": 0.0007891929920116194,
+            "passed": true
+          },
+          {
+            "index": 31,
+            "coarse_mae": 0.0007778458605664488,
+            "passed": true
+          },
+          {
+            "index": 32,
+            "coarse_mae": 0.0007676334422657953,
+            "passed": true
+          }
+        ],
+        "image_tolerance": {
+          "downsample": [
+            64,
+            36
+          ],
+          "normalized_mae_max": 0.08,
+          "meaning": "engineering rendering tolerance; state must independently pass"
+        },
+        "first_human": true,
+        "prefix_sha256": "b6dfe8b2ade6b9e592240a730f2442299a618218fcd9fbaafef1cf7cb5a8b6a8",
+        "learning_updates": 0
+      },
+      "context_supervised": 0,
+      "first_target": 33,
+      "source": "script_test",
+      "accepted": false,
+      "train_eligible": false,
+      "audit": {
+        "issues": [
+          "human_engagement_not_completed",
+          "initial_window_not_neutral",
+          "not_human",
+          "post_kill_movement_missing",
+          "task_not_completed"
+        ],
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "is_success": false,
+        "first_move_tick": 135,
+        "first_fire_tick": null,
+        "post_kill_moving_ticks": 0,
+        "post_kill_firing_ticks": 0,
+        "simultaneous_moving_firing_ticks": 0,
+        "post_kill_release_tolerance_ticks": 18,
+        "source": "native_facts_not_policy_input"
+      }
+    },
+    {
+      "case_id": "plan-case-75d852e009e3fb97",
+      "capture": "plan-717971b7edfb4202",
+      "windows": 240,
+      "prefix": {
+        "passed": true,
+        "windows_checked": 40,
+        "faults": [],
+        "source": "diagnostic_state_not_policy_input",
+        "prefix_sha256": "5dfe352752d62c29ef751fa075828a6e17e43b9bec48dd51c13e9cce4f8896fc"
+      },
+      "handoff": {
+        "schema": "source-handoff-check-v1",
+        "usable": true,
+        "state": {
+          "passed": true,
+          "errors": {},
+          "tolerances": {
+            "position": 0.02,
+            "yaw": 0.03,
+            "pitch": 0.03
+          }
+        },
+        "images": [
+          {
+            "index": 37,
+            "coarse_mae": 0.000789760348583878,
+            "passed": true
+          },
+          {
+            "index": 38,
+            "coarse_mae": 0.0007988380537400145,
+            "passed": true
+          },
+          {
+            "index": 39,
+            "coarse_mae": 0.0008011074800290486,
+            "passed": true
+          },
+          {
+            "index": 40,
+            "coarse_mae": 0.0007971359840232389,
+            "passed": true
+          }
+        ],
+        "image_tolerance": {
+          "downsample": [
+            64,
+            36
+          ],
+          "normalized_mae_max": 0.08,
+          "meaning": "engineering rendering tolerance; state must independently pass"
+        },
+        "first_human": false,
+        "prefix_sha256": "5dfe352752d62c29ef751fa075828a6e17e43b9bec48dd51c13e9cce4f8896fc",
+        "learning_updates": 0
+      },
+      "first_human": {
+        "schema": "source-handoff-check-v1",
+        "usable": true,
+        "state": {
+          "passed": true,
+          "errors": {},
+          "tolerances": {
+            "position": 0.02,
+            "yaw": 0.03,
+            "pitch": 0.03
+          }
+        },
+        "images": [
+          {
+            "index": 37,
+            "coarse_mae": 0.000789760348583878,
+            "passed": true
+          },
+          {
+            "index": 38,
+            "coarse_mae": 0.0007988380537400145,
+            "passed": true
+          },
+          {
+            "index": 39,
+            "coarse_mae": 0.0008011074800290486,
+            "passed": true
+          },
+          {
+            "index": 40,
+            "coarse_mae": 0.0007971359840232389,
+            "passed": true
+          }
+        ],
+        "image_tolerance": {
+          "downsample": [
+            64,
+            36
+          ],
+          "normalized_mae_max": 0.08,
+          "meaning": "engineering rendering tolerance; state must independently pass"
+        },
+        "first_human": true,
+        "prefix_sha256": "5dfe352752d62c29ef751fa075828a6e17e43b9bec48dd51c13e9cce4f8896fc",
+        "learning_updates": 0
+      },
+      "context_supervised": 0,
+      "first_target": 41,
+      "source": "script_test",
+      "accepted": false,
+      "train_eligible": false,
+      "audit": {
+        "issues": [
+          "human_engagement_not_completed",
+          "initial_window_not_neutral",
+          "not_human",
+          "post_kill_movement_missing",
+          "task_not_completed"
+        ],
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "is_success": false,
+        "first_move_tick": 165,
+        "first_fire_tick": null,
+        "post_kill_moving_ticks": 0,
+        "post_kill_firing_ticks": 0,
+        "simultaneous_moving_firing_ticks": 0,
+        "post_kill_release_tolerance_ticks": 18,
+        "source": "native_facts_not_policy_input"
+      }
+    }
+  ],
+  "learning_updates": 0,
+  "original_dataset": {
+    "train": 8,
+    "validation": 4
+  },
+  "server_compute_seconds": 150.29066879861057,
+  "server_budget_seconds": 1800,
+  "real_runs": 6,
+  "real_runs_cap": 8,
+  "windows_compatibility_seconds": 51.76680588722229,
+  "native_goal_status": "paused",
+  "deadline_utc": "2026-12-03T02:00:00Z",
+  "training_running": false,
+  "github_published": false,
+  "formal_service_changed": false,
+  "remaining": [
+    "Two genuine human corrections required",
+    "No trained candidate on corrections yet",
+    "Realtime 10/924 = 1.082% still fails the original <1% gate"
+  ]
+}

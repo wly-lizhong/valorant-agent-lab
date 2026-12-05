@@ -1,5 +1,9 @@
 # VALORANT Agent Lab
 
+**当前录制任务（2026-12-05）：只补N01一条。** 代码和固定题包已发布在[windows-recorder固定提交](https://github.com/wly-lizhong/valorant-agent-lab/tree/def8a8b81e84b6b13f3e26940138939b41b9e3e5)，入口 `start_navigation_correction.cmd`。[操作说明](docs/navigation-stall-correction.md) · [另一台电脑AI安装提示词](docs/n01-windows-ai-setup-prompt.md) · [最新记录](docs/worklog/STATUS.md)。
+
+本main分支仅共享工作记录和文档，保留原有源码；不要从main启动N01。已有合格题不用重录；本次未开始新训练，也没有新模型效果结论。下方内容为历史发布快照。
+
 **2026-12-02 新版录制已具备发布条件（WL29）：** 最新连续操作录制与工程实现位于[windows-recorder的固定提交](https://github.com/wly-lizhong/valorant-agent-lab/tree/4453df35ea0acad2fc149523fddc5c53bdadcda1)。本main分支只共享工作记录、研究和使用文档，保留原有运行代码。其他Windows电脑请拉取windows-recorder后双击`start_source_plan_recording.cmd`。
 
 本批为8条训练＋4条独立验证：走转、左/右近距瞄准、行走接敌后继续到终点。旧六条QA无需重录；实时模型执行门仍有未通过项，第一阶段尚未完成。本次发布不启动训练或更新服务器。

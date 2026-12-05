@@ -1,0 +1,271 @@
+{
+  "schema": "b003-prior-result-v1",
+  "results": {
+    "E8_dev": {
+      "status": "completed",
+      "runtime_verified": true,
+      "runtime": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+      "model": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+      "success": 36,
+      "n": 48,
+      "seconds": 763.0869264323264,
+      "categories": {
+        "aim_offset": {
+          "n": 8,
+          "success": 6,
+          "shots": 21,
+          "hits": 13,
+          "extra": 2,
+          "noops": 2,
+          "killed_then_failed": 0
+        },
+        "turn_back": {
+          "n": 8,
+          "success": 5,
+          "shots": 15,
+          "hits": 7,
+          "extra": 4,
+          "noops": 3,
+          "killed_then_failed": 0
+        },
+        "clear_route": {
+          "n": 8,
+          "success": 7,
+          "shots": 0,
+          "hits": 0,
+          "extra": 0,
+          "noops": 2,
+          "killed_then_failed": 0
+        },
+        "startup_recovery": {
+          "n": 8,
+          "success": 6,
+          "shots": 0,
+          "hits": 0,
+          "extra": 0,
+          "noops": 2,
+          "killed_then_failed": 0
+        },
+        "move_engage": {
+          "n": 8,
+          "success": 4,
+          "shots": 17,
+          "hits": 8,
+          "extra": 8,
+          "noops": 4,
+          "killed_then_failed": 0
+        },
+        "kill_continue": {
+          "n": 8,
+          "success": 8,
+          "shots": 18,
+          "hits": 9,
+          "extra": 1,
+          "noops": 0,
+          "killed_then_failed": 0
+        }
+      }
+    },
+    "E8_old": {
+      "status": "completed",
+      "runtime_verified": true,
+      "runtime": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+      "model": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+      "success": 12,
+      "n": 12,
+      "seconds": 109.83964821696281,
+      "categories": {
+        "route": {
+          "n": 2,
+          "success": 2,
+          "shots": 0,
+          "hits": 0,
+          "extra": 0,
+          "noops": 0,
+          "killed_then_failed": 0
+        },
+        "shooting": {
+          "n": 2,
+          "success": 2,
+          "shots": 5,
+          "hits": 5,
+          "extra": 0,
+          "noops": 0,
+          "killed_then_failed": 0
+        },
+        "capture_left": {
+          "n": 2,
+          "success": 2,
+          "shots": 10,
+          "hits": 8,
+          "extra": 2,
+          "noops": 0,
+          "killed_then_failed": 0
+        },
+        "capture_right": {
+          "n": 2,
+          "success": 2,
+          "shots": 5,
+          "hits": 5,
+          "extra": 0,
+          "noops": 0,
+          "killed_then_failed": 0
+        },
+        "capture_clear_right": {
+          "n": 2,
+          "success": 2,
+          "shots": 0,
+          "hits": 0,
+          "extra": 0,
+          "noops": 0,
+          "killed_then_failed": 0
+        },
+        "capture_clear_left": {
+          "n": 2,
+          "success": 2,
+          "shots": 0,
+          "hits": 0,
+          "extra": 0,
+          "noops": 0,
+          "killed_then_failed": 0
+        }
+      }
+    },
+    "D03_dev": {
+      "status": "completed",
+      "runtime_verified": true,
+      "runtime": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+      "model": "3048003467bbbf4518e3673805ea6e4aae73920526e79a5b460ba629a798dee9",
+      "success": 35,
+      "n": 48,
+      "seconds": 822.6686811223626,
+      "categories": {
+        "aim_offset": {
+          "n": 8,
+          "success": 7,
+          "shots": 24,
+          "hits": 14,
+          "extra": 2,
+          "noops": 1,
+          "killed_then_failed": 0
+        },
+        "turn_back": {
+          "n": 8,
+          "success": 5,
+          "shots": 15,
+          "hits": 7,
+          "extra": 4,
+          "noops": 3,
+          "killed_then_failed": 0
+        },
+        "clear_route": {
+          "n": 8,
+          "success": 7,
+          "shots": 0,
+          "hits": 0,
+          "extra": 0,
+          "noops": 2,
+          "killed_then_failed": 0
+        },
+        "startup_recovery": {
+          "n": 8,
+          "success": 4,
+          "shots": 0,
+          "hits": 0,
+          "extra": 0,
+          "noops": 4,
+          "killed_then_failed": 0
+        },
+        "move_engage": {
+          "n": 8,
+          "success": 4,
+          "shots": 17,
+          "hits": 8,
+          "extra": 9,
+          "noops": 4,
+          "killed_then_failed": 0
+        },
+        "kill_continue": {
+          "n": 8,
+          "success": 8,
+          "shots": 13,
+          "hits": 9,
+          "extra": 1,
+          "noops": 0,
+          "killed_then_failed": 0
+        }
+      }
+    },
+    "D03_old": {
+      "status": "completed",
+      "runtime_verified": true,
+      "runtime": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+      "model": "3048003467bbbf4518e3673805ea6e4aae73920526e79a5b460ba629a798dee9",
+      "success": 11,
+      "n": 12,
+      "seconds": 162.88519227690995,
+      "categories": {
+        "route": {
+          "n": 2,
+          "success": 2,
+          "shots": 0,
+          "hits": 0,
+          "extra": 0,
+          "noops": 0,
+          "killed_then_failed": 0
+        },
+        "shooting": {
+          "n": 2,
+          "success": 1,
+          "shots": 2,
+          "hits": 2,
+          "extra": 0,
+          "noops": 1,
+          "killed_then_failed": 0
+        },
+        "capture_left": {
+          "n": 2,
+          "success": 2,
+          "shots": 9,
+          "hits": 6,
+          "extra": 2,
+          "noops": 0,
+          "killed_then_failed": 0
+        },
+        "capture_right": {
+          "n": 2,
+          "success": 2,
+          "shots": 5,
+          "hits": 4,
+          "extra": 1,
+          "noops": 0,
+          "killed_then_failed": 0
+        },
+        "capture_clear_right": {
+          "n": 2,
+          "success": 2,
+          "shots": 0,
+          "hits": 0,
+          "extra": 0,
+          "noops": 0,
+          "killed_then_failed": 0
+        },
+        "capture_clear_left": {
+          "n": 2,
+          "success": 2,
+          "shots": 0,
+          "hits": 0,
+          "extra": 0,
+          "noops": 0,
+          "killed_then_failed": 0
+        }
+      }
+    }
+  },
+  "decision": "No promotion; no further dropout probability sweep",
+  "limitations": [
+    "One training seed",
+    "Fixed dev comparison, not final acceptance",
+    "Old model and rejected candidate retained"
+  ]
+}

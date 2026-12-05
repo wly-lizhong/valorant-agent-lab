@@ -1,0 +1,14 @@
+{
+  "schema": "paired-native-observation-review-v1",
+  "checkpoint": "1d2ae8dd96520c28fc96c16532b2569e7c07233557b6d145bd94fd2c1869988f",
+  "data_identity": "db1cfe8d250e0b6b9ba57785e4f6b84dbc06c77b16bb01582b88775377bfd3d4",
+  "partition": "train",
+  "windows": 111,
+  "state_matches": 111,
+  "pixel_mae_mean": 0.33585342485342484,
+  "pixel_mae_max": 4.290523809523809,
+  "same_index_closest": 111,
+  "learning_updates": 0,
+  "model_control": false,
+  "interpretation": "No gross frame shift or state replay mismatch; small rendering differences remain. Human replay success is not model success."
+}

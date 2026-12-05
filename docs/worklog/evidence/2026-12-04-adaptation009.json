@@ -1,0 +1,856 @@
+{
+  "gate": {
+    "passed": false,
+    "reasons": [
+      "strict-success-regressed",
+      "E01:postkill-regressed"
+    ],
+    "defined_before_results": true
+  },
+  "resource": {
+    "evaluation_seconds": 170.3557825088501,
+    "cpu_seconds": 62.37917699999999,
+    "peak_rss_kib": 1369312,
+    "gpu_samples": 86,
+    "gpu_mean_percent": 15.790697674418604,
+    "peak_memory_mib": 864.0,
+    "episodes_per_hour": 169.05795374749795
+  },
+  "models": {
+    "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+    "baseline_head_sha256": "9469a0a713d080a055f2165d1a9e9757f8200fb01331c597f15ecd355479c392",
+    "candidate_head_sha256": "cef4c08c4e079b5915c27844ff4d032578e104af3e71649d36b477cc077f1a4b"
+  },
+  "games": [
+    {
+      "phase": "core",
+      "mode": "pipeline",
+      "condition": "baseline",
+      "id": "E01",
+      "strict_success": true,
+      "error": null,
+      "wall_seconds": 7.517299139872193,
+      "simulation_seconds": 7.5000434,
+      "observations": 150,
+      "effective_observation_hz": 19.953975119121075,
+      "skipped_observations": 0,
+      "late_commands": 1,
+      "accepted_commands": 149,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        150
+      ],
+      "expired_slots": 0,
+      "first_effective_action": 0.31666666666666665,
+      "first_motion": 3.849997,
+      "first_shot": 0.35000008,
+      "first_hit": 0.35000008,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "complete physical tick history",
+      "kill_to_motion_seconds": 3.49999692,
+      "startup_late_commands": 1,
+      "startup_inference_ms": [
+        22.97949604690075,
+        24.334555491805077,
+        21.684428676962852,
+        22.155456244945526,
+        22.174283862113953
+      ],
+      "steady_inference_ms": {
+        "50": 24.39603954553604,
+        "95": 28.469026461243626,
+        "99": 29.691374450922016
+      },
+      "longest_stopped_seconds": 3.799997,
+      "longest_noop_seconds": 2.7999974,
+      "turn_reversals": 5,
+      "inference_ms": {
+        "50": 24.373001419007778,
+        "95": 28.436749614775177,
+        "99": 29.643736090511076
+      },
+      "rpc_ms": {
+        "50": 25.28429590165615,
+        "95": 28.282050509005785,
+        "99": 32.06686055287716
+      },
+      "cycle_ms": {
+        "50": 49.54494535923004,
+        "95": 51.234646141529076,
+        "99": 55.94997737556694
+      },
+      "image_age_ms": {
+        "50": 4.2008766904473305,
+        "95": 5.091678909957409,
+        "99": 8.491873629391177
+      },
+      "source_to_handle_ms": {
+        "50": 41.463276371359825,
+        "95": 49.650436360388994,
+        "99": 49.787430074065924
+      },
+      "receive_to_effect_ms": {
+        "50": 23.794726468622684,
+        "95": 27.062960248440504,
+        "99": 36.4507200755179
+      },
+      "observation_to_effect_ms": {
+        "50": 60.3731507435441,
+        "95": 64.29119594395162,
+        "99": 70.66994404420258
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": true,
+      "training_eligible": false
+    },
+    {
+      "phase": "core",
+      "mode": "pipeline",
+      "condition": "baseline",
+      "id": "dev-kill_continue-21",
+      "strict_success": true,
+      "error": null,
+      "wall_seconds": 9.813794888556004,
+      "simulation_seconds": 9.800022,
+      "observations": 196,
+      "effective_observation_hz": 19.971886739609587,
+      "skipped_observations": 0,
+      "late_commands": 1,
+      "accepted_commands": 195,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        196
+      ],
+      "expired_slots": 0,
+      "first_effective_action": 0.26666666666666666,
+      "first_motion": 8.00005,
+      "first_shot": 7.5000434,
+      "first_hit": 7.5000434,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "complete physical tick history",
+      "kill_to_motion_seconds": 0.5000065999999999,
+      "startup_late_commands": 1,
+      "startup_inference_ms": [
+        25.97895637154579,
+        26.17686800658703,
+        24.951035156846046,
+        25.535592809319496,
+        25.46664886176586
+      ],
+      "steady_inference_ms": {
+        "50": 25.48927068710327,
+        "95": 31.67570661753416,
+        "99": 39.66500163078308
+      },
+      "longest_stopped_seconds": 7.9500494,
+      "longest_noop_seconds": 0.3499997599999999,
+      "turn_reversals": 18,
+      "inference_ms": {
+        "50": 25.50474274903536,
+        "95": 31.53605805709958,
+        "99": 39.6590331569314
+      },
+      "rpc_ms": {
+        "50": 24.18212965130806,
+        "95": 29.059709515422583,
+        "99": 33.19314904510976
+      },
+      "cycle_ms": {
+        "50": 49.56399090588093,
+        "95": 52.43030283600092,
+        "99": 58.34374818950892
+      },
+      "image_age_ms": {
+        "50": 4.382103681564331,
+        "95": 5.371331237256527,
+        "99": 7.088295649737138
+      },
+      "source_to_handle_ms": {
+        "50": 41.38274025171995,
+        "95": 49.85344409942627,
+        "99": 59.28707160055639
+      },
+      "receive_to_effect_ms": {
+        "50": 27.67167706042528,
+        "95": 32.709378097206354,
+        "99": 34.176038559526205
+      },
+      "observation_to_effect_ms": {
+        "50": 66.32339116185904,
+        "95": 67.94507708400488,
+        "99": 70.4644252732396
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": true,
+      "training_eligible": false
+    },
+    {
+      "phase": "core",
+      "mode": "pipeline",
+      "condition": "baseline",
+      "id": "old-route-144",
+      "strict_success": true,
+      "error": null,
+      "wall_seconds": 4.963763428851962,
+      "simulation_seconds": 4.9500093,
+      "observations": 99,
+      "effective_observation_hz": 19.944544380290317,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "accepted_commands": 99,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        99
+      ],
+      "expired_slots": 0,
+      "first_effective_action": 0.21666666666666667,
+      "first_motion": 1.2999995,
+      "first_shot": null,
+      "first_hit": null,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "shots_without_live_target": 0,
+      "false_fire_method": "complete physical tick history",
+      "kill_to_motion_seconds": null,
+      "startup_late_commands": 0,
+      "startup_inference_ms": [
+        23.192832246422768,
+        23.963429033756256,
+        21.869994699954987,
+        21.590659394860268,
+        22.271504625678062
+      ],
+      "steady_inference_ms": {
+        "50": 24.490769021213055,
+        "95": 30.74279250577092,
+        "99": 32.755512241274104
+      },
+      "longest_stopped_seconds": 1.2499995,
+      "longest_noop_seconds": 0.2,
+      "turn_reversals": 3,
+      "inference_ms": {
+        "50": 24.43775348365307,
+        "95": 30.738413892686367,
+        "99": 32.632313258945935
+      },
+      "rpc_ms": {
+        "50": 25.084076449275017,
+        "95": 28.190126828849312,
+        "99": 30.915418229997034
+      },
+      "cycle_ms": {
+        "50": 49.596184864640236,
+        "95": 50.9103886783123,
+        "99": 53.74917391687619
+      },
+      "image_age_ms": {
+        "50": 4.262462258338928,
+        "95": 4.934791848063469,
+        "99": 5.70068750530474
+      },
+      "source_to_handle_ms": {
+        "50": 41.46885871887207,
+        "95": 49.84587151557207,
+        "99": 50.11511124670503
+      },
+      "receive_to_effect_ms": {
+        "50": 28.742623515427113,
+        "95": 32.93083989992737,
+        "99": 34.03042890131474
+      },
+      "observation_to_effect_ms": {
+        "50": 66.43163412809372,
+        "95": 66.61429610103369,
+        "99": 67.42508471012117
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": true,
+      "training_eligible": false
+    },
+    {
+      "phase": "core",
+      "mode": "pipeline",
+      "condition": "baseline",
+      "id": "old-capture_right-144",
+      "strict_success": true,
+      "error": null,
+      "wall_seconds": 3.6633436009287834,
+      "simulation_seconds": 3.6499972,
+      "observations": 73,
+      "effective_observation_hz": 19.927150699566372,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "accepted_commands": 73,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        73
+      ],
+      "expired_slots": 0,
+      "first_effective_action": 0.06666666666666667,
+      "first_motion": 1.9499989,
+      "first_shot": 0.8999998,
+      "first_hit": 0.8999998,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "complete physical tick history",
+      "kill_to_motion_seconds": 1.0499991,
+      "startup_late_commands": 0,
+      "startup_inference_ms": [
+        20.394431427121162,
+        19.826337695121765,
+        18.794741481542587,
+        18.544966354966164,
+        20.852433517575264
+      ],
+      "steady_inference_ms": {
+        "50": 24.009760469198227,
+        "95": 29.229749273508787,
+        "99": 37.16015703976154
+      },
+      "longest_stopped_seconds": 1.8999989,
+      "longest_noop_seconds": 0.3499996999999999,
+      "turn_reversals": 4,
+      "inference_ms": {
+        "50": 23.78224767744541,
+        "95": 29.225441440939903,
+        "99": 37.137406691908836
+      },
+      "rpc_ms": {
+        "50": 25.50317905843258,
+        "95": 30.12663088738918,
+        "99": 47.68373079597953
+      },
+      "cycle_ms": {
+        "50": 49.41793531179428,
+        "95": 53.190604224801056,
+        "99": 66.74654737114909
+      },
+      "image_age_ms": {
+        "50": 4.054928198456764,
+        "95": 5.045804753899573,
+        "99": 11.424246579408658
+      },
+      "source_to_handle_ms": {
+        "50": 41.32555425167084,
+        "95": 47.897169366478906,
+        "99": 49.656479358673096
+      },
+      "receive_to_effect_ms": {
+        "50": 29.92339711636305,
+        "95": 34.39588602632284,
+        "99": 42.34512684866792
+      },
+      "observation_to_effect_ms": {
+        "50": 66.31533801555634,
+        "95": 67.45965173467994,
+        "99": 72.92599517852074
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": true,
+      "training_eligible": false
+    },
+    {
+      "phase": "core",
+      "mode": "pipeline",
+      "condition": "adapt",
+      "id": "E01",
+      "strict_success": false,
+      "error": null,
+      "wall_seconds": 60.01281115040183,
+      "simulation_seconds": 59.999256,
+      "observations": 1199,
+      "effective_observation_hz": 19.97906741937337,
+      "skipped_observations": 1,
+      "late_commands": 8,
+      "accepted_commands": 1191,
+      "accepted_partial": [
+        123
+      ],
+      "accepted_unexecuted": [
+        1199
+      ],
+      "expired_slots": 1,
+      "first_effective_action": 0.31666666666666665,
+      "first_motion": null,
+      "first_shot": 0.35000008,
+      "first_hit": 0.35000008,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "complete physical tick history",
+      "kill_to_motion_seconds": null,
+      "startup_late_commands": 0,
+      "startup_inference_ms": [
+        16.18949882686138,
+        15.432631596922874,
+        16.19463600218296,
+        18.63330602645874,
+        20.023612305521965
+      ],
+      "steady_inference_ms": {
+        "50": 24.43432155996561,
+        "95": 30.345870275050395,
+        "99": 36.895029526203864
+      },
+      "longest_stopped_seconds": 59.999256,
+      "longest_noop_seconds": 59.1992561,
+      "turn_reversals": 1,
+      "inference_ms": {
+        "50": 24.43290874361992,
+        "95": 30.32472785562276,
+        "99": 36.890787817537785
+      },
+      "rpc_ms": {
+        "50": 25.304051116108894,
+        "95": 29.207090474665165,
+        "99": 32.420906871557236
+      },
+      "cycle_ms": {
+        "50": 49.591850489377975,
+        "95": 51.27740241587162,
+        "99": 54.06271442770958
+      },
+      "image_age_ms": {
+        "50": 4.361189901828766,
+        "95": 5.105585418641567,
+        "99": 6.3328591361641875
+      },
+      "source_to_handle_ms": {
+        "50": 41.417013853788376,
+        "95": 49.763109907507896,
+        "99": 55.85300698876377
+      },
+      "receive_to_effect_ms": {
+        "50": 29.365714639425278,
+        "95": 33.30953549593686,
+        "99": 36.518621239811175
+      },
+      "observation_to_effect_ms": {
+        "50": 66.36968720704317,
+        "95": 66.56513744965196,
+        "99": 67.90936768054962
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": true,
+      "training_eligible": false
+    },
+    {
+      "phase": "core",
+      "mode": "pipeline",
+      "condition": "adapt",
+      "id": "dev-kill_continue-21",
+      "strict_success": true,
+      "error": null,
+      "wall_seconds": 3.818262318149209,
+      "simulation_seconds": 3.799997,
+      "observations": 76,
+      "effective_observation_hz": 19.904342255049354,
+      "skipped_observations": 0,
+      "late_commands": 1,
+      "accepted_commands": 75,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        76
+      ],
+      "expired_slots": 0,
+      "first_effective_action": 0.06666666666666667,
+      "first_motion": 2.1499987,
+      "first_shot": 1.5499992,
+      "first_hit": 1.5499992,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "complete physical tick history",
+      "kill_to_motion_seconds": 0.5999994999999998,
+      "startup_late_commands": 0,
+      "startup_inference_ms": [
+        19.061388447880745,
+        19.694657996296883,
+        20.80424316227436,
+        19.9192576110363,
+        21.23497985303402
+      ],
+      "steady_inference_ms": {
+        "50": 24.04143661260605,
+        "95": 31.554274260997772,
+        "99": 35.61335932463406
+      },
+      "longest_stopped_seconds": 2.0999987,
+      "longest_noop_seconds": 0.2999997000000001,
+      "turn_reversals": 12,
+      "inference_ms": {
+        "50": 23.86537939310074,
+        "95": 31.010322272777557,
+        "99": 35.40346818044782
+      },
+      "rpc_ms": {
+        "50": 25.92648658901453,
+        "95": 30.916681978851557,
+        "99": 40.16692191362381
+      },
+      "cycle_ms": {
+        "50": 49.50715694576502,
+        "95": 52.148912101984024,
+        "99": 59.165233746171
+      },
+      "image_age_ms": {
+        "50": 4.069485701620579,
+        "95": 5.076605360955,
+        "99": 14.740075916051865
+      },
+      "source_to_handle_ms": {
+        "50": 41.35704133659601,
+        "95": 49.80093939229846,
+        "99": 55.1917883567512
+      },
+      "receive_to_effect_ms": {
+        "50": 24.79547541588545,
+        "95": 33.00148006528616,
+        "99": 37.73465316742655
+      },
+      "observation_to_effect_ms": {
+        "50": 60.76780706644058,
+        "95": 66.37958008795977,
+        "99": 71.3167688250541
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": true,
+      "training_eligible": false
+    },
+    {
+      "phase": "core",
+      "mode": "pipeline",
+      "condition": "adapt",
+      "id": "old-route-144",
+      "strict_success": true,
+      "error": null,
+      "wall_seconds": 4.961951328441501,
+      "simulation_seconds": 4.9500093,
+      "observations": 99,
+      "effective_observation_hz": 19.951828110957088,
+      "skipped_observations": 0,
+      "late_commands": 1,
+      "accepted_commands": 98,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        99
+      ],
+      "expired_slots": 0,
+      "first_effective_action": 0.21666666666666667,
+      "first_motion": 1.2999995,
+      "first_shot": null,
+      "first_hit": null,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "shots_without_live_target": 0,
+      "false_fire_method": "complete physical tick history",
+      "kill_to_motion_seconds": null,
+      "startup_late_commands": 1,
+      "startup_inference_ms": [
+        21.267449483275414,
+        23.651044815778732,
+        20.99784091114998,
+        24.843759834766388,
+        21.720871329307556
+      ],
+      "steady_inference_ms": {
+        "50": 24.35451839119196,
+        "95": 30.415759235620495,
+        "99": 39.04846208170053
+      },
+      "longest_stopped_seconds": 1.2499995,
+      "longest_noop_seconds": 0.2,
+      "turn_reversals": 3,
+      "inference_ms": {
+        "50": 24.344058707356453,
+        "95": 30.22404462099075,
+        "99": 38.81248030811546
+      },
+      "rpc_ms": {
+        "50": 25.00278502702713,
+        "95": 30.855624191462994,
+        "99": 36.99052739888415
+      },
+      "cycle_ms": {
+        "50": 49.37539994716644,
+        "95": 52.474064007401466,
+        "99": 54.32628825306876
+      },
+      "image_age_ms": {
+        "50": 4.6596527099609375,
+        "95": 5.38606271147728,
+        "99": 11.284159086644596
+      },
+      "source_to_handle_ms": {
+        "50": 41.48178547620773,
+        "95": 49.824160896241665,
+        "99": 61.6655283048749
+      },
+      "receive_to_effect_ms": {
+        "50": 28.63762155175209,
+        "95": 34.11889374256134,
+        "99": 40.5230826139449
+      },
+      "observation_to_effect_ms": {
+        "50": 66.44263118505478,
+        "95": 68.37836019694805,
+        "99": 72.81088560819612
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": true,
+      "training_eligible": false
+    },
+    {
+      "phase": "core",
+      "mode": "pipeline",
+      "condition": "adapt",
+      "id": "old-capture_right-144",
+      "strict_success": true,
+      "error": null,
+      "wall_seconds": 3.819394489750266,
+      "simulation_seconds": 3.799997,
+      "observations": 76,
+      "effective_observation_hz": 19.89844207084493,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "accepted_commands": 76,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        76
+      ],
+      "expired_slots": 0,
+      "first_effective_action": 0.06666666666666667,
+      "first_motion": 2.0999987,
+      "first_shot": 1.1499996,
+      "first_hit": 1.1499996,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "complete physical tick history",
+      "kill_to_motion_seconds": 0.9499991000000001,
+      "startup_late_commands": 0,
+      "startup_inference_ms": [
+        18.212050199508667,
+        16.279520466923714,
+        18.284935504198074,
+        19.549354910850525,
+        21.610571071505547
+      ],
+      "steady_inference_ms": {
+        "50": 24.209488183259964,
+        "95": 27.7155339717865,
+        "99": 30.347459577023983
+      },
+      "longest_stopped_seconds": 2.0499988,
+      "longest_noop_seconds": 0.2499998000000001,
+      "turn_reversals": 5,
+      "inference_ms": {
+        "50": 23.99292029440403,
+        "95": 27.712874114513397,
+        "99": 30.323047656565905
+      },
+      "rpc_ms": {
+        "50": 25.364906527101994,
+        "95": 31.805500388145447,
+        "99": 49.81387918815017
+      },
+      "cycle_ms": {
+        "50": 49.58012141287327,
+        "95": 55.30604440718889,
+        "99": 69.02890792116523
+      },
+      "image_age_ms": {
+        "50": 4.523981362581253,
+        "95": 5.35839656367898,
+        "99": 12.328085023909807
+      },
+      "source_to_handle_ms": {
+        "50": 41.319940239191055,
+        "95": 49.581203144043684,
+        "99": 51.106715109199286
+      },
+      "receive_to_effect_ms": {
+        "50": 23.964518681168556,
+        "95": 30.33878374844789,
+        "99": 44.665889218449614
+      },
+      "observation_to_effect_ms": {
+        "50": 60.998618602752686,
+        "95": 67.67945177853107,
+        "99": 75.25160707533361
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": true,
+      "training_eligible": false
+    }
+  ],
+  "histories": {
+    "baseline-pipeline-E01": {
+      "phases": {
+        "combat": 15,
+        "observation_hold": 4,
+        "navigation": 131
+      },
+      "probability_threshold_flips": 1,
+      "physical_ticks": 450,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 150,
+          "start": 450,
+          "end": 453
+        }
+      ],
+      "unexecuted_only_future": true
+    },
+    "baseline-pipeline-dev-kill_continue-21": {
+      "phases": {
+        "navigation": 87,
+        "combat": 41,
+        "observation_hold": 68
+      },
+      "probability_threshold_flips": 44,
+      "physical_ticks": 588,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 196,
+          "start": 588,
+          "end": 591
+        }
+      ],
+      "unexecuted_only_future": true
+    },
+    "baseline-pipeline-old-route-144": {
+      "phases": {
+        "navigation": 99
+      },
+      "probability_threshold_flips": 0,
+      "physical_ticks": 297,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 99,
+          "start": 297,
+          "end": 300
+        }
+      ],
+      "unexecuted_only_future": true
+    },
+    "baseline-pipeline-old-capture_right-144": {
+      "phases": {
+        "combat": 20,
+        "observation_hold": 9,
+        "navigation": 44
+      },
+      "probability_threshold_flips": 5,
+      "physical_ticks": 219,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 73,
+          "start": 219,
+          "end": 222
+        }
+      ],
+      "unexecuted_only_future": true
+    },
+    "adapt-pipeline-E01": {
+      "phases": {
+        "combat": 15,
+        "observation_hold": 4,
+        "navigation": 1180
+      },
+      "probability_threshold_flips": 1,
+      "physical_ticks": 3600,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 1199,
+          "start": 3600,
+          "end": 3603
+        }
+      ],
+      "unexecuted_only_future": true
+    },
+    "adapt-pipeline-dev-kill_continue-21": {
+      "phases": {
+        "combat": 35,
+        "observation_hold": 7,
+        "navigation": 34
+      },
+      "probability_threshold_flips": 6,
+      "physical_ticks": 228,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 76,
+          "start": 228,
+          "end": 231
+        }
+      ],
+      "unexecuted_only_future": true
+    },
+    "adapt-pipeline-old-route-144": {
+      "phases": {
+        "navigation": 99
+      },
+      "probability_threshold_flips": 0,
+      "physical_ticks": 297,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 99,
+          "start": 297,
+          "end": 300
+        }
+      ],
+      "unexecuted_only_future": true
+    },
+    "adapt-pipeline-old-capture_right-144": {
+      "phases": {
+        "combat": 28,
+        "observation_hold": 6,
+        "navigation": 42
+      },
+      "probability_threshold_flips": 3,
+      "physical_ticks": 228,
+      "false_fire_exact_tick": 0,
+      "false_fire_definition": "Shot increment when all spawned enemies were already dead before this physical tick",
+      "final_future_commands": [
+        {
+          "action_id": 76,
+          "start": 228,
+          "end": 231
+        }
+      ],
+      "unexecuted_only_future": true
+    }
+  },
+  "budget": {
+    "seconds": 437.7043305821717,
+    "engines": 17,
+    "head_updates": 128,
+    "policy_updates": 0
+  }
+}

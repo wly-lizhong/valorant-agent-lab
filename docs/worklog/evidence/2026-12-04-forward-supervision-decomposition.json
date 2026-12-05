@@ -1,0 +1,482 @@
+{
+  "status": "completed",
+  "learning_updates": 0,
+  "engine_sessions": 0,
+  "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "source_cache_sha256": "c29a31cb3ad3be24258a00604b9838173eae7d4cb82878f084074a02e49a61af",
+  "strata": [
+    {
+      "stratum": "idle_hold",
+      "frames": 7369,
+      "old_frames": 7236,
+      "target_frames": 133,
+      "plain_mass": 0.4467712640762329,
+      "equal_mass": 0.25,
+      "correct_margin_positive": 7369,
+      "parent_accuracy": 0.9709594249725342
+    },
+    {
+      "stratum": "start",
+      "frames": 162,
+      "old_frames": 154,
+      "target_frames": 8,
+      "plain_mass": 0.017132926732301712,
+      "equal_mass": 0.2500000298023224,
+      "correct_margin_positive": 0,
+      "parent_accuracy": 0.8456790447235107
+    },
+    {
+      "stratum": "stop",
+      "frames": 26,
+      "old_frames": 24,
+      "target_frames": 2,
+      "plain_mass": 0.0037810499779880047,
+      "equal_mass": 0.25,
+      "correct_margin_positive": 26,
+      "parent_accuracy": 0.884615421295166
+    },
+    {
+      "stratum": "moving_hold",
+      "frames": 7219,
+      "old_frames": 7023,
+      "target_frames": 196,
+      "plain_mass": 0.5323147177696228,
+      "equal_mass": 0.25,
+      "correct_margin_positive": 0,
+      "parent_accuracy": 0.9958443641662598
+    }
+  ],
+  "onsets": [
+    {
+      "id": "episode-0d48fda96b024dae",
+      "frame": 12,
+      "parent_forward_probability": 0.34003254771232605,
+      "plain_direction": -145.78671264648438,
+      "event_direction": -71.08074951171875,
+      "equal_strata_direction": -530.3648681640625,
+      "contributions": [
+        {
+          "pool": "old",
+          "stratum": "idle_hold",
+          "frames": 7236,
+          "plain_direction": -43.075340270996094
+        },
+        {
+          "pool": "old",
+          "stratum": "start",
+          "frames": 154,
+          "plain_direction": 5.381789207458496
+        },
+        {
+          "pool": "old",
+          "stratum": "stop",
+          "frames": 24,
+          "plain_direction": -0.5025204420089722
+        },
+        {
+          "pool": "old",
+          "stratum": "moving_hold",
+          "frames": 7023,
+          "plain_direction": 8.337562561035156
+        },
+        {
+          "pool": "target",
+          "stratum": "idle_hold",
+          "frames": 133,
+          "plain_direction": -207.0545196533203
+        },
+        {
+          "pool": "target",
+          "stratum": "start",
+          "frames": 8,
+          "plain_direction": 15.430679321289062
+        },
+        {
+          "pool": "target",
+          "stratum": "stop",
+          "frames": 2,
+          "plain_direction": -10.667709350585938
+        },
+        {
+          "pool": "target",
+          "stratum": "moving_hold",
+          "frames": 196,
+          "plain_direction": 86.36334228515625
+        }
+      ],
+      "nearest_opposite_context": [
+        {
+          "scope": "same_episode",
+          "id": "episode-0d48fda96b024dae",
+          "frame": 11,
+          "cosine": 0.9999867677688599,
+          "relative_distance": 0.005486954003572464,
+          "label": 0
+        },
+        {
+          "scope": "same_episode",
+          "id": "episode-0d48fda96b024dae",
+          "frame": 10,
+          "cosine": 0.9999624490737915,
+          "relative_distance": 0.008974699303507805,
+          "label": 0
+        },
+        {
+          "scope": "other_episode",
+          "id": "episode-460da26fe389493f",
+          "frame": 19,
+          "cosine": 0.980357825756073,
+          "relative_distance": 0.19981451332569122,
+          "label": 0
+        },
+        {
+          "scope": "other_episode",
+          "id": "episode-460da26fe389493f",
+          "frame": 20,
+          "cosine": 0.9801580905914307,
+          "relative_distance": 0.20064324140548706,
+          "label": 0
+        },
+        {
+          "scope": "other_episode",
+          "id": "episode-460da26fe389493f",
+          "frame": 21,
+          "cosine": 0.9799636006355286,
+          "relative_distance": 0.20135636627674103,
+          "label": 0
+        }
+      ]
+    },
+    {
+      "id": "episode-4c9ecfe8bd9044bb",
+      "frame": 16,
+      "parent_forward_probability": 0.4833000600337982,
+      "plain_direction": -163.76600646972656,
+      "event_direction": -79.3882827758789,
+      "equal_strata_direction": -592.8616333007812,
+      "contributions": [
+        {
+          "pool": "old",
+          "stratum": "idle_hold",
+          "frames": 7236,
+          "plain_direction": -47.7823600769043
+        },
+        {
+          "pool": "old",
+          "stratum": "start",
+          "frames": 154,
+          "plain_direction": 5.981738090515137
+        },
+        {
+          "pool": "old",
+          "stratum": "stop",
+          "frames": 24,
+          "plain_direction": -0.5498290657997131
+        },
+        {
+          "pool": "old",
+          "stratum": "moving_hold",
+          "frames": 7023,
+          "plain_direction": 9.292739868164062
+        },
+        {
+          "pool": "target",
+          "stratum": "idle_hold",
+          "frames": 133,
+          "plain_direction": -231.39346313476562
+        },
+        {
+          "pool": "target",
+          "stratum": "start",
+          "frames": 8,
+          "plain_direction": 17.435958862304688
+        },
+        {
+          "pool": "target",
+          "stratum": "stop",
+          "frames": 2,
+          "plain_direction": -11.964391708374023
+        },
+        {
+          "pool": "target",
+          "stratum": "moving_hold",
+          "frames": 196,
+          "plain_direction": 95.21360778808594
+        }
+      ],
+      "nearest_opposite_context": [
+        {
+          "scope": "same_episode",
+          "id": "episode-4c9ecfe8bd9044bb",
+          "frame": 15,
+          "cosine": 0.9999942779541016,
+          "relative_distance": 0.003911067731678486,
+          "label": 0
+        },
+        {
+          "scope": "same_episode",
+          "id": "episode-4c9ecfe8bd9044bb",
+          "frame": 14,
+          "cosine": 0.9999812841415405,
+          "relative_distance": 0.0067066894844174385,
+          "label": 0
+        },
+        {
+          "scope": "same_episode",
+          "id": "episode-4c9ecfe8bd9044bb",
+          "frame": 42,
+          "cosine": 0.9313476085662842,
+          "relative_distance": 0.37884756922721863,
+          "label": 0
+        },
+        {
+          "scope": "other_episode",
+          "id": "episode-9dd812b96f2246be",
+          "frame": 12,
+          "cosine": 0.9668270349502563,
+          "relative_distance": 0.25548386573791504,
+          "label": 0
+        },
+        {
+          "scope": "other_episode",
+          "id": "episode-9dd812b96f2246be",
+          "frame": 13,
+          "cosine": 0.9662584662437439,
+          "relative_distance": 0.25764286518096924,
+          "label": 0
+        },
+        {
+          "scope": "other_episode",
+          "id": "episode-9dd812b96f2246be",
+          "frame": 14,
+          "cosine": 0.9658281207084656,
+          "relative_distance": 0.2592058479785919,
+          "label": 0
+        }
+      ]
+    },
+    {
+      "id": "episode-7a26c8f3fae641e3",
+      "frame": 56,
+      "parent_forward_probability": 0.18455219268798828,
+      "plain_direction": -130.58062744140625,
+      "event_direction": -55.98780059814453,
+      "equal_strata_direction": -438.6650390625,
+      "contributions": [
+        {
+          "pool": "old",
+          "stratum": "idle_hold",
+          "frames": 7236,
+          "plain_direction": -39.80677032470703
+        },
+        {
+          "pool": "old",
+          "stratum": "start",
+          "frames": 154,
+          "plain_direction": 4.968593597412109
+        },
+        {
+          "pool": "old",
+          "stratum": "stop",
+          "frames": 24,
+          "plain_direction": -0.4422594904899597
+        },
+        {
+          "pool": "old",
+          "stratum": "moving_hold",
+          "frames": 7023,
+          "plain_direction": 7.624273300170898
+        },
+        {
+          "pool": "target",
+          "stratum": "idle_hold",
+          "frames": 133,
+          "plain_direction": -185.8482666015625
+        },
+        {
+          "pool": "target",
+          "stratum": "start",
+          "frames": 8,
+          "plain_direction": 14.483088493347168
+        },
+        {
+          "pool": "target",
+          "stratum": "stop",
+          "frames": 2,
+          "plain_direction": -9.180745124816895
+        },
+        {
+          "pool": "target",
+          "stratum": "moving_hold",
+          "frames": 196,
+          "plain_direction": 77.62145233154297
+        }
+      ],
+      "nearest_opposite_context": [
+        {
+          "scope": "same_episode",
+          "id": "episode-7a26c8f3fae641e3",
+          "frame": 55,
+          "cosine": 0.9917414784431458,
+          "relative_distance": 0.1283230036497116,
+          "label": 0
+        },
+        {
+          "scope": "same_episode",
+          "id": "episode-7a26c8f3fae641e3",
+          "frame": 54,
+          "cosine": 0.9788898229598999,
+          "relative_distance": 0.2044943869113922,
+          "label": 0
+        },
+        {
+          "scope": "same_episode",
+          "id": "episode-7a26c8f3fae641e3",
+          "frame": 53,
+          "cosine": 0.9780870676040649,
+          "relative_distance": 0.20823360979557037,
+          "label": 0
+        },
+        {
+          "scope": "other_episode",
+          "id": "episode-04f293b3d41d47e9",
+          "frame": 56,
+          "cosine": 0.9670865535736084,
+          "relative_distance": 0.32041916251182556,
+          "label": 0
+        },
+        {
+          "scope": "other_episode",
+          "id": "episode-04f293b3d41d47e9",
+          "frame": 60,
+          "cosine": 0.9613664150238037,
+          "relative_distance": 0.31187883019447327,
+          "label": 0
+        },
+        {
+          "scope": "other_episode",
+          "id": "episode-04f293b3d41d47e9",
+          "frame": 55,
+          "cosine": 0.9612594246864319,
+          "relative_distance": 0.3601669669151306,
+          "label": 0
+        }
+      ]
+    },
+    {
+      "id": "episode-9dd812b96f2246be",
+      "frame": 17,
+      "parent_forward_probability": 0.159052774310112,
+      "plain_direction": -149.86412048339844,
+      "event_direction": -69.45621490478516,
+      "equal_strata_direction": -556.974853515625,
+      "contributions": [
+        {
+          "pool": "old",
+          "stratum": "idle_hold",
+          "frames": 7236,
+          "plain_direction": -45.6485595703125
+        },
+        {
+          "pool": "old",
+          "stratum": "start",
+          "frames": 154,
+          "plain_direction": 5.694033145904541
+        },
+        {
+          "pool": "old",
+          "stratum": "stop",
+          "frames": 24,
+          "plain_direction": -0.5285841822624207
+        },
+        {
+          "pool": "old",
+          "stratum": "moving_hold",
+          "frames": 7023,
+          "plain_direction": 8.774354934692383
+        },
+        {
+          "pool": "target",
+          "stratum": "idle_hold",
+          "frames": 133,
+          "plain_direction": -215.2887420654297
+        },
+        {
+          "pool": "target",
+          "stratum": "start",
+          "frames": 8,
+          "plain_direction": 16.632619857788086
+        },
+        {
+          "pool": "target",
+          "stratum": "stop",
+          "frames": 2,
+          "plain_direction": -11.328729629516602
+        },
+        {
+          "pool": "target",
+          "stratum": "moving_hold",
+          "frames": 196,
+          "plain_direction": 91.82949829101562
+        }
+      ],
+      "nearest_opposite_context": [
+        {
+          "scope": "same_episode",
+          "id": "episode-9dd812b96f2246be",
+          "frame": 16,
+          "cosine": 0.9984920620918274,
+          "relative_distance": 0.05501129478216171,
+          "label": 0
+        },
+        {
+          "scope": "same_episode",
+          "id": "episode-9dd812b96f2246be",
+          "frame": 14,
+          "cosine": 0.9966364502906799,
+          "relative_distance": 0.0860128179192543,
+          "label": 0
+        },
+        {
+          "scope": "same_episode",
+          "id": "episode-9dd812b96f2246be",
+          "frame": 13,
+          "cosine": 0.9965627789497375,
+          "relative_distance": 0.08789384365081787,
+          "label": 0
+        },
+        {
+          "scope": "other_episode",
+          "id": "episode-802cd0d2e7074b0c",
+          "frame": 20,
+          "cosine": 0.9699779748916626,
+          "relative_distance": 0.2704124450683594,
+          "label": 0
+        },
+        {
+          "scope": "other_episode",
+          "id": "episode-802cd0d2e7074b0c",
+          "frame": 21,
+          "cosine": 0.9664303660392761,
+          "relative_distance": 0.29963070154190063,
+          "label": 0
+        },
+        {
+          "scope": "other_episode",
+          "id": "episode-28c1e3c028f04cdc",
+          "frame": 108,
+          "cosine": 0.9632350206375122,
+          "relative_distance": 0.27406784892082214,
+          "label": 0
+        }
+      ]
+    }
+  ],
+  "first_onsets_positive": 0,
+  "stop_events": 26,
+  "stop_events_positive": 26,
+  "supports_forward_trial": false,
+  "seconds": 0.45151147805154324,
+  "identity_checks": "Exact cache, weight and retained parent SHA; analytic gradient checked against autograd",
+  "limitation": "Gradient at E8 only; feature similarity is not proof of semantic ambiguity, and no candidate has been trained or evaluated"
+}

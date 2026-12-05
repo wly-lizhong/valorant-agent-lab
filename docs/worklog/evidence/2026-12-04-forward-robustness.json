@@ -1,0 +1,84 @@
+{
+  "status": "completed",
+  "decision": "eligible_for_realtime_pair",
+  "seconds": 1093.0004328172654,
+  "engine_sessions": 72,
+  "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "combat_sha256": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+  "seed_gate_results": [
+    {
+      "seed": 12078,
+      "success": 12,
+      "passed": true,
+      "reasons": [],
+      "regressed": []
+    },
+    {
+      "seed": 12079,
+      "success": 12,
+      "passed": true,
+      "reasons": [],
+      "regressed": []
+    }
+  ],
+  "dev_gate": {
+    "passed": true,
+    "reasons": [],
+    "regressed": [],
+    "improved": [
+      "dev-clear_route-05",
+      "dev-startup_recovery-04",
+      "dev-startup_recovery-09"
+    ],
+    "category_before": {
+      "aim_offset": 8,
+      "turn_back": 8,
+      "clear_route": 7,
+      "startup_recovery": 5,
+      "move_engage": 8,
+      "kill_continue": 8
+    },
+    "category_after": {
+      "aim_offset": 8,
+      "turn_back": 8,
+      "clear_route": 8,
+      "startup_recovery": 7,
+      "move_engage": 8,
+      "kill_continue": 8
+    }
+  },
+  "learning_updates": 0,
+  "clock": "lockstep explicit50ms delay",
+  "promoted": false,
+  "panels": {
+    "fresh-seed12078": {
+      "total": 12,
+      "success": 12,
+      "false_shots": 0,
+      "longest_stop": 19.5,
+      "forward_pulses_le_100ms": 62,
+      "peak_forward_changes_per_second": 2.7659574468085104,
+      "failed": []
+    },
+    "fresh-seed12079": {
+      "total": 12,
+      "success": 12,
+      "false_shots": 0,
+      "longest_stop": 12.9,
+      "forward_pulses_le_100ms": 59,
+      "peak_forward_changes_per_second": 2.903225806451613,
+      "failed": []
+    },
+    "dev-seed12077": {
+      "total": 48,
+      "success": 47,
+      "false_shots": 0,
+      "longest_stop": 20.3,
+      "forward_pulses_le_100ms": 143,
+      "peak_forward_changes_per_second": 5.0,
+      "failed": [
+        "dev-startup_recovery-07"
+      ]
+    }
+  }
+}

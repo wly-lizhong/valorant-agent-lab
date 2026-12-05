@@ -1,0 +1,422 @@
+{
+  "status": "completed",
+  "episodes": [
+    {
+      "id": "dev-startup_recovery-20",
+      "condition": "baseline",
+      "strict_success": true,
+      "error": null,
+      "observations": 94,
+      "wall_seconds": 4.714008441194892,
+      "simulation_seconds": 4.700006,
+      "effective_observation_hz": 19.940566753879885,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "late_fraction": 0.0,
+      "expired_slots": 0,
+      "accepted_commands": 94,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        94
+      ],
+      "first_effective_action": 0.7166666666666667,
+      "first_motion": 0.74999994,
+      "first_shot": null,
+      "first_hit": null,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "shots_without_live_target": 0,
+      "kill_to_motion_seconds": null,
+      "longest_stopped_seconds": 0.7,
+      "forward_changes": 13,
+      "forward_changes_per_second": 2.765953915803512,
+      "forward_pulses_le_100ms": 5,
+      "inference_ms": {
+        "50": 23.195763118565083,
+        "95": 29.275539144873616,
+        "99": 34.87504901364445
+      },
+      "rpc_ms": {
+        "50": 26.043036952614784,
+        "95": 29.712173994630575,
+        "99": 37.756844982504596
+      },
+      "cycle_ms": {
+        "50": 49.41990226507187,
+        "95": 50.62928972765803,
+        "99": 53.982660062610854
+      },
+      "image_age_ms": {
+        "50": 4.517012275755405,
+        "95": 5.285437032580376,
+        "99": 8.296650629490497
+      },
+      "observation_to_effect_ms": {
+        "50": 66.45757518708706,
+        "95": 66.52590371668339,
+        "99": 68.08863162994382
+      },
+      "receive_to_effect_ms": {
+        "50": 30.640527606010437,
+        "95": 34.518956020474434,
+        "99": 41.531678587198236
+      },
+      "complete_physical_history_available": true,
+      "train_eligible": false,
+      "false_fire_method": "sampled observed state intervals, not privileged policy input"
+    },
+    {
+      "id": "dev-startup_recovery-20",
+      "condition": "combined",
+      "strict_success": true,
+      "error": null,
+      "observations": 94,
+      "wall_seconds": 4.71189882978797,
+      "simulation_seconds": 4.700006,
+      "effective_observation_hz": 19.949494544692907,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "late_fraction": 0.0,
+      "expired_slots": 0,
+      "accepted_commands": 94,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        94
+      ],
+      "first_effective_action": 0.7166666666666667,
+      "first_motion": 0.74999994,
+      "first_shot": null,
+      "first_hit": null,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "shots_without_live_target": 0,
+      "kill_to_motion_seconds": null,
+      "longest_stopped_seconds": 0.7,
+      "forward_changes": 13,
+      "forward_changes_per_second": 2.765953915803512,
+      "forward_pulses_le_100ms": 5,
+      "inference_ms": {
+        "50": 23.909874260425568,
+        "95": 27.253133617341515,
+        "99": 27.698734272271395
+      },
+      "rpc_ms": {
+        "50": 25.656172074377537,
+        "95": 29.414545092731714,
+        "99": 33.77561561763264
+      },
+      "cycle_ms": {
+        "50": 49.418170005083084,
+        "95": 50.67982617765665,
+        "99": 55.29976110905386
+      },
+      "image_age_ms": {
+        "50": 4.6225134283304214,
+        "95": 5.759779457002878,
+        "99": 7.293722387403127
+      },
+      "observation_to_effect_ms": {
+        "50": 66.46925583481789,
+        "95": 67.11230538785458,
+        "99": 68.8973958790302
+      },
+      "receive_to_effect_ms": {
+        "50": 30.081771314144135,
+        "95": 33.47547724843025,
+        "99": 36.01655788719652
+      },
+      "complete_physical_history_available": true,
+      "train_eligible": false,
+      "false_fire_method": "sampled observed state intervals, not privileged policy input"
+    },
+    {
+      "id": "E01",
+      "condition": "baseline",
+      "strict_success": true,
+      "error": null,
+      "observations": 97,
+      "wall_seconds": 4.867268139496446,
+      "simulation_seconds": 4.850008,
+      "effective_observation_hz": 19.929043812662304,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "late_fraction": 0.0,
+      "expired_slots": 0,
+      "accepted_commands": 97,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        97
+      ],
+      "first_effective_action": 0.31666666666666665,
+      "first_motion": 1.1499996,
+      "first_shot": 0.35000008,
+      "first_hit": 0.35000008,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "kill_to_motion_seconds": 0.7999995199999999,
+      "longest_stopped_seconds": 1.0999997,
+      "forward_changes": 3,
+      "forward_changes_per_second": 0.6185556807328978,
+      "forward_pulses_le_100ms": 0,
+      "inference_ms": {
+        "50": 23.646462708711624,
+        "95": 27.05208100378513,
+        "99": 29.092374444007874
+      },
+      "rpc_ms": {
+        "50": 26.25223621726036,
+        "95": 29.498269036412225,
+        "99": 33.65135014057134
+      },
+      "cycle_ms": {
+        "50": 49.47960563004017,
+        "95": 51.60349979996679,
+        "99": 55.8532059937713
+      },
+      "image_age_ms": {
+        "50": 4.31152805685997,
+        "95": 5.606370046734805,
+        "99": 10.121857896447079
+      },
+      "observation_to_effect_ms": {
+        "50": 61.39373313635588,
+        "95": 66.49070931598544,
+        "99": 67.2200551256537
+      },
+      "receive_to_effect_ms": {
+        "50": 24.980937130749226,
+        "95": 33.53719972074032,
+        "99": 39.1966789960861
+      },
+      "complete_physical_history_available": true,
+      "train_eligible": false,
+      "false_fire_method": "sampled observed state intervals, not privileged policy input"
+    },
+    {
+      "id": "E01",
+      "condition": "combined",
+      "strict_success": true,
+      "error": null,
+      "observations": 105,
+      "wall_seconds": 5.268129179254174,
+      "simulation_seconds": 5.2500134,
+      "effective_observation_hz": 19.931174127902683,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "late_fraction": 0.0,
+      "expired_slots": 0,
+      "accepted_commands": 105,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        105
+      ],
+      "first_effective_action": 0.31666666666666665,
+      "first_motion": 1.2499995,
+      "first_shot": 0.35000008,
+      "first_hit": 0.35000008,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "kill_to_motion_seconds": 0.8999994199999999,
+      "longest_stopped_seconds": 1.1999996,
+      "forward_changes": 7,
+      "forward_changes_per_second": 1.3333299301674162,
+      "forward_pulses_le_100ms": 2,
+      "inference_ms": {
+        "50": 23.92476424574852,
+        "95": 26.746703684329987,
+        "99": 29.524593055248257
+      },
+      "rpc_ms": {
+        "50": 25.410624220967293,
+        "95": 29.28015477955341,
+        "99": 41.70300103723996
+      },
+      "cycle_ms": {
+        "50": 49.36853237450123,
+        "95": 51.529477164149284,
+        "99": 56.37511059641837
+      },
+      "image_age_ms": {
+        "50": 4.65933233499527,
+        "95": 5.52571527659893,
+        "99": 9.343369603157022
+      },
+      "observation_to_effect_ms": {
+        "50": 61.783711425960064,
+        "95": 67.26493453606963,
+        "99": 79.80275714769958
+      },
+      "receive_to_effect_ms": {
+        "50": 25.481062941253185,
+        "95": 32.16016534715891,
+        "99": 44.75358396768569
+      },
+      "complete_physical_history_available": true,
+      "train_eligible": false,
+      "false_fire_method": "sampled observed state intervals, not privileged policy input"
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "condition": "baseline",
+      "strict_success": true,
+      "error": null,
+      "observations": 805,
+      "wall_seconds": 40.27455720864236,
+      "simulation_seconds": 40.249557,
+      "effective_observation_hz": 19.987805100617173,
+      "skipped_observations": 0,
+      "late_commands": 5,
+      "late_fraction": 0.006211180124223602,
+      "expired_slots": 0,
+      "accepted_commands": 800,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        805
+      ],
+      "first_effective_action": 0.06666666666666667,
+      "first_motion": 3.1999977,
+      "first_shot": 36.69961,
+      "first_hit": 37.649597,
+      "shots": 2,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "kill_to_motion_seconds": 1.0999830000000017,
+      "longest_stopped_seconds": 13.149799999999999,
+      "forward_changes": 29,
+      "forward_changes_per_second": 0.7205048244381919,
+      "forward_pulses_le_100ms": 13,
+      "inference_ms": {
+        "50": 25.08489042520523,
+        "95": 28.766354918479916,
+        "99": 30.103219449520115
+      },
+      "rpc_ms": {
+        "50": 24.393009021878242,
+        "95": 27.0053219050169,
+        "99": 29.261616095900543
+      },
+      "cycle_ms": {
+        "50": 49.45611581206322,
+        "95": 50.961291790008545,
+        "99": 54.099277779460024
+      },
+      "image_age_ms": {
+        "50": 4.234900698065758,
+        "95": 4.952507838606834,
+        "99": 5.8991132676601445
+      },
+      "observation_to_effect_ms": {
+        "50": 62.26126477122307,
+        "95": 66.47623479366302,
+        "99": 67.16740787029265
+      },
+      "receive_to_effect_ms": {
+        "50": 25.165438652038574,
+        "95": 30.509211309254166,
+        "99": 33.33812914788723
+      },
+      "complete_physical_history_available": true,
+      "train_eligible": false,
+      "false_fire_method": "sampled observed state intervals, not privileged policy input"
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "condition": "combined",
+      "strict_success": true,
+      "error": null,
+      "observations": 168,
+      "wall_seconds": 8.414557317271829,
+      "simulation_seconds": 8.4000435,
+      "effective_observation_hz": 19.965399683612713,
+      "skipped_observations": 0,
+      "late_commands": 1,
+      "late_fraction": 0.005952380952380952,
+      "expired_slots": 0,
+      "accepted_commands": 167,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        168
+      ],
+      "first_effective_action": 0.26666666666666666,
+      "first_motion": 0.7,
+      "first_shot": 6.200026,
+      "first_hit": 6.200026,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "kill_to_motion_seconds": 0.7000093999999999,
+      "longest_stopped_seconds": 2.5000196,
+      "forward_changes": 13,
+      "forward_changes_per_second": 1.5476110332047683,
+      "forward_pulses_le_100ms": 5,
+      "inference_ms": {
+        "50": 24.627795442938805,
+        "95": 28.32057317718864,
+        "99": 30.540530458092697
+      },
+      "rpc_ms": {
+        "50": 24.709809571504593,
+        "95": 28.472514916211367,
+        "99": 31.393945589661648
+      },
+      "cycle_ms": {
+        "50": 49.43057615309954,
+        "95": 51.03772385045886,
+        "99": 53.75550664961338
+      },
+      "image_age_ms": {
+        "50": 4.135916940867901,
+        "95": 4.867577366530895,
+        "99": 11.331789419055127
+      },
+      "observation_to_effect_ms": {
+        "50": 66.37224368751049,
+        "95": 66.46968005225062,
+        "99": 70.76428700238459
+      },
+      "receive_to_effect_ms": {
+        "50": 27.61263493448496,
+        "95": 33.488526940345764,
+        "99": 38.03430488333105
+      },
+      "complete_physical_history_available": true,
+      "train_eligible": false,
+      "false_fire_method": "sampled observed state intervals, not privileged policy input"
+    }
+  ],
+  "learning_updates": 0,
+  "train_eligible": false,
+  "promoted": false,
+  "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "head_sha256": {
+    "baseline": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+    "combined": "9469a0a713d080a055f2165d1a9e9757f8200fb01331c597f15ecd355479c392"
+  },
+  "sampling_seed": 12078,
+  "clock": "unpaused60Hz physics,20Hz observation and causal action pipeline",
+  "seconds": 121.38802299462259,
+  "engine_sessions": 6,
+  "decision": "eligible_for_wider_confirmation",
+  "violations": [],
+  "resources": {
+    "combined021": {
+      "samples": 174,
+      "gpu_mean_percent": 22.557471264367816,
+      "peak_memory_mib": 1062.0
+    },
+    "realtime021": {
+      "samples": 61,
+      "gpu_mean_percent": 16.508196721311474,
+      "peak_memory_mib": 863.0
+    }
+  },
+  "batch_compute_seconds": 479.7736044488847
+}

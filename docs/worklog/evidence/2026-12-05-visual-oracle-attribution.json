@@ -1,0 +1,133 @@
+{
+  "status": "completed",
+  "oracle_diagnostic": true,
+  "train_eligible": false,
+  "promotable": false,
+  "conditions": [
+    {
+      "mode": "visible_aim_only",
+      "comparison": [
+        {
+          "id": "dev-aim_offset-20",
+          "baseline": {
+            "strict_success": true,
+            "first_hit_seconds": 0.6,
+            "longest_stopped_seconds": 1.2,
+            "turn_direction_changes": 6,
+            "kill_to_motion_seconds": 0.65,
+            "shots_without_live_target": 0
+          },
+          "diagnostic": {
+            "strict_success": true,
+            "first_hit_seconds": 0.7,
+            "longest_stopped_seconds": 1.2,
+            "turn_direction_changes": 5,
+            "kill_to_motion_seconds": 0.55,
+            "shots_without_live_target": 0
+          }
+        },
+        {
+          "id": "dev-aim_offset-06",
+          "baseline": {
+            "strict_success": true,
+            "first_hit_seconds": 2.5,
+            "longest_stopped_seconds": 2.75,
+            "turn_direction_changes": 27,
+            "kill_to_motion_seconds": 0.2999999999999998,
+            "shots_without_live_target": 0
+          },
+          "diagnostic": {
+            "strict_success": true,
+            "first_hit_seconds": 0.9,
+            "longest_stopped_seconds": 1.15,
+            "turn_direction_changes": 10,
+            "kill_to_motion_seconds": 0.29999999999999993,
+            "shots_without_live_target": 0
+          }
+        },
+        {
+          "id": "dev-kill_continue-21",
+          "baseline": {
+            "strict_success": true,
+            "first_hit_seconds": 1.15,
+            "longest_stopped_seconds": 1.55,
+            "turn_direction_changes": 8,
+            "kill_to_motion_seconds": 0.4500000000000002,
+            "shots_without_live_target": 0
+          },
+          "diagnostic": {
+            "strict_success": true,
+            "first_hit_seconds": 0.55,
+            "longest_stopped_seconds": 0.95,
+            "turn_direction_changes": 3,
+            "kill_to_motion_seconds": 0.44999999999999996,
+            "shots_without_live_target": 0
+          }
+        }
+      ]
+    },
+    {
+      "mode": "visible_validity_only",
+      "comparison": [
+        {
+          "id": "dev-aim_offset-06",
+          "baseline": {
+            "strict_success": true,
+            "first_hit_seconds": 2.5,
+            "longest_stopped_seconds": 2.75,
+            "turn_direction_changes": 27,
+            "kill_to_motion_seconds": 0.2999999999999998,
+            "shots_without_live_target": 0
+          },
+          "diagnostic": {
+            "strict_success": true,
+            "first_hit_seconds": 0.75,
+            "longest_stopped_seconds": 1.15,
+            "turn_direction_changes": 3,
+            "kill_to_motion_seconds": 0.44999999999999996,
+            "shots_without_live_target": 0
+          }
+        },
+        {
+          "id": "dev-aim_offset-20",
+          "baseline": {
+            "strict_success": true,
+            "first_hit_seconds": 0.6,
+            "longest_stopped_seconds": 1.2,
+            "turn_direction_changes": 6,
+            "kill_to_motion_seconds": 0.65,
+            "shots_without_live_target": 0
+          },
+          "diagnostic": {
+            "strict_success": true,
+            "first_hit_seconds": 1.2,
+            "longest_stopped_seconds": 1.5,
+            "turn_direction_changes": 6,
+            "kill_to_motion_seconds": 0.3500000000000001,
+            "shots_without_live_target": 0
+          }
+        },
+        {
+          "id": "dev-kill_continue-21",
+          "baseline": {
+            "strict_success": true,
+            "first_hit_seconds": 1.15,
+            "longest_stopped_seconds": 1.55,
+            "turn_direction_changes": 8,
+            "kill_to_motion_seconds": 0.4500000000000002,
+            "shots_without_live_target": 0
+          },
+          "diagnostic": {
+            "strict_success": true,
+            "first_hit_seconds": 0.45,
+            "longest_stopped_seconds": 0.8,
+            "turn_direction_changes": 4,
+            "kill_to_motion_seconds": 0.39999999999999997,
+            "shots_without_live_target": 0
+          }
+        }
+      ]
+    }
+  ],
+  "seconds": 87.2501822784543
+}

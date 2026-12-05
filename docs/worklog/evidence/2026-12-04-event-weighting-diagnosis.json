@@ -1,0 +1,375 @@
+{
+  "status": "completed",
+  "learning_updates": 0,
+  "source_cache_sha256": "c29a31cb3ad3be24258a00604b9838173eae7d4cb82878f084074a02e49a61af",
+  "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "old_frames": 14437,
+  "target_frames": 339,
+  "statistics": {
+    "action_names": [
+      "forward",
+      "strafe",
+      "movement_mode",
+      "yaw",
+      "pitch",
+      "jump",
+      "fire",
+      "reload"
+    ],
+    "counts": [
+      [
+        7510,
+        7462,
+        0
+      ],
+      [
+        14714,
+        0,
+        258
+      ],
+      [
+        14972,
+        0,
+        0
+      ],
+      [
+        168,
+        462,
+        1148,
+        1633,
+        9804,
+        903,
+        561,
+        230,
+        63
+      ],
+      [
+        7,
+        28,
+        172,
+        832,
+        12639,
+        1047,
+        203,
+        41,
+        3
+      ],
+      [
+        14972,
+        0
+      ],
+      [
+        14611,
+        361
+      ],
+      [
+        14972,
+        0
+      ]
+    ],
+    "transitions": [
+      188,
+      48,
+      0,
+      3928,
+      2429,
+      0,
+      333,
+      0
+    ],
+    "expert_frames": 14972,
+    "nonneutral_onsets": [
+      162,
+      24,
+      0,
+      2746,
+      1416,
+      0,
+      166,
+      0
+    ]
+  },
+  "objective": {
+    "mode": "balanced_events",
+    "counts": {
+      "action_names": [
+        "forward",
+        "strafe",
+        "movement_mode",
+        "yaw",
+        "pitch",
+        "jump",
+        "fire",
+        "reload"
+      ],
+      "counts": [
+        [
+          7510,
+          7462,
+          0
+        ],
+        [
+          14714,
+          0,
+          258
+        ],
+        [
+          14972,
+          0,
+          0
+        ],
+        [
+          168,
+          462,
+          1148,
+          1633,
+          9804,
+          903,
+          561,
+          230,
+          63
+        ],
+        [
+          7,
+          28,
+          172,
+          832,
+          12639,
+          1047,
+          203,
+          41,
+          3
+        ],
+        [
+          14972,
+          0
+        ],
+        [
+          14611,
+          361
+        ],
+        [
+          14972,
+          0
+        ]
+      ],
+      "transitions": [
+        188,
+        48,
+        0,
+        3928,
+        2429,
+        0,
+        333,
+        0
+      ],
+      "expert_frames": 14972,
+      "nonneutral_onsets": [
+        162,
+        24,
+        0,
+        2746,
+        1416,
+        0,
+        166,
+        0
+      ]
+    },
+    "class_weights": [
+      [
+        0.9984021782875061,
+        1.00160813331604,
+        11.980826377868652
+      ],
+      [
+        0.8985507488250732,
+        10.782608985900879,
+        6.785754203796387
+      ],
+      [
+        1.0,
+        12.0,
+        12.0
+      ],
+      [
+        4.063018798828125,
+        2.450092315673828,
+        1.5542916059494019,
+        1.3031978607177734,
+        0.5318654775619507,
+        1.752506136894226,
+        2.2234225273132324,
+        3.4724783897399902,
+        6.382385730743408
+      ],
+      [
+        7.631082534790039,
+        7.631082534790039,
+        5.4512619972229,
+        2.4785609245300293,
+        0.6359235644340515,
+        2.2094690799713135,
+        5.017798900604248,
+        7.631082534790039,
+        7.631082534790039
+      ],
+      [
+        1.0,
+        12.0
+      ],
+      [
+        0.8855165839195251,
+        5.633562088012695
+      ],
+      [
+        1.0,
+        12.0
+      ]
+    ],
+    "max_class_ratio": 12.0,
+    "transition_weight": 8.0,
+    "uses": "train expert labels and previous actually executed actions only"
+  },
+  "neutral_counts": [
+    {
+      "head": "forward",
+      "frames": 339,
+      "neutral_labels": 135,
+      "neutral_before": 103,
+      "neutral_after": 127
+    },
+    {
+      "head": "strafe",
+      "frames": 339,
+      "neutral_labels": 314,
+      "neutral_before": 305,
+      "neutral_after": 315
+    },
+    {
+      "head": "yaw",
+      "frames": 339,
+      "neutral_labels": 130,
+      "neutral_before": 66,
+      "neutral_after": 147
+    },
+    {
+      "head": "pitch",
+      "frames": 339,
+      "neutral_labels": 246,
+      "neutral_before": 139,
+      "neutral_after": 265
+    }
+  ],
+  "onset_gradient_directions": [
+    {
+      "id": "episode-0d48fda96b024dae",
+      "frame": 12,
+      "head": "forward",
+      "target": 1,
+      "plain_margin_descent": -36.446685791015625,
+      "events_margin_descent": -17.770193099975586
+    },
+    {
+      "id": "episode-1de0c3ca82514558",
+      "frame": 22,
+      "head": "yaw",
+      "target": 7,
+      "plain_margin_descent": -74.98230743408203,
+      "events_margin_descent": 62.22376251220703
+    },
+    {
+      "id": "episode-1de0c3ca82514558",
+      "frame": 22,
+      "head": "pitch",
+      "target": 6,
+      "plain_margin_descent": -72.6831283569336,
+      "events_margin_descent": 32.856773376464844
+    },
+    {
+      "id": "episode-1de0c3ca82514558",
+      "frame": 45,
+      "head": "strafe",
+      "target": 2,
+      "plain_margin_descent": -14.423460006713867,
+      "events_margin_descent": 115.0957260131836
+    },
+    {
+      "id": "episode-460da26fe389493f",
+      "frame": 21,
+      "head": "yaw",
+      "target": 1,
+      "plain_margin_descent": -112.62389373779297,
+      "events_margin_descent": 48.870609283447266
+    },
+    {
+      "id": "episode-460da26fe389493f",
+      "frame": 21,
+      "head": "pitch",
+      "target": 3,
+      "plain_margin_descent": -119.15787506103516,
+      "events_margin_descent": 74.11932373046875
+    },
+    {
+      "id": "episode-460da26fe389493f",
+      "frame": 67,
+      "head": "strafe",
+      "target": 2,
+      "plain_margin_descent": -14.530298233032227,
+      "events_margin_descent": 110.30917358398438
+    },
+    {
+      "id": "episode-4c9ecfe8bd9044bb",
+      "frame": 16,
+      "head": "forward",
+      "target": 1,
+      "plain_margin_descent": -40.94150924682617,
+      "events_margin_descent": -19.847076416015625
+    },
+    {
+      "id": "episode-7a26c8f3fae641e3",
+      "frame": 37,
+      "head": "yaw",
+      "target": 3,
+      "plain_margin_descent": -134.6307830810547,
+      "events_margin_descent": -7.08937931060791
+    },
+    {
+      "id": "episode-7a26c8f3fae641e3",
+      "frame": 37,
+      "head": "pitch",
+      "target": 5,
+      "plain_margin_descent": -130.4073486328125,
+      "events_margin_descent": 7.618291854858398
+    },
+    {
+      "id": "episode-7a26c8f3fae641e3",
+      "frame": 56,
+      "head": "forward",
+      "target": 1,
+      "plain_margin_descent": -32.64516067504883,
+      "events_margin_descent": -13.996955871582031
+    },
+    {
+      "id": "episode-9dd812b96f2246be",
+      "frame": 14,
+      "head": "yaw",
+      "target": 5,
+      "plain_margin_descent": -138.60873413085938,
+      "events_margin_descent": 46.88597869873047
+    },
+    {
+      "id": "episode-9dd812b96f2246be",
+      "frame": 17,
+      "head": "forward",
+      "target": 1,
+      "plain_margin_descent": -37.46603012084961,
+      "events_margin_descent": -17.364057540893555
+    }
+  ],
+  "restored_onsets": 8,
+  "supports_weighted_trial": false,
+  "criterion": "At least two first-onset truth-vs-neutral margins point the wrong way under plain CE and the correct way with original event weights, including a forward onset; otherwise no training",
+  "weights_sha256": "e57905e40f2b711396a76d8aa4918c031ab698186c695cde1a6357f100583a85",
+  "seconds": 0.7763381414115429,
+  "limitation": "Expected CE gradient at the parent; not an Adam update or gameplay guarantee. Expert probabilities and developer scenarios are not new labels."
+}

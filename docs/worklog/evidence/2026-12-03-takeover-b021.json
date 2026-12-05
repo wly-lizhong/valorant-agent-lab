@@ -1,0 +1,567 @@
+{
+  "schema": "source-plan-takeover-b021-handoff-v1",
+  "recorded_at": "2026-12-03T06:45:06.026874+00:00",
+  "source_model_sha256": "e3bb64170777e5b1c2d07a48adb61b836c60dd51f69127eaed3a652be6554c56",
+  "source_model_role": "B017 16 epochs; comparison reference only; not promoted",
+  "archive_sha256": "67f64a17641078829f507826a49c3bba9d7b2f5d478cc258ce994b74b7ecfd23",
+  "archive_bytes": 1332123,
+  "linux": {
+    "observed_at": "2026-12-03T06:33:36.578246+00:00",
+    "status": "completed",
+    "verified_files": 633,
+    "changed": [],
+    "cases": [
+      {
+        "case_id": "plan-case-2575179fc8e341ca",
+        "title": "C03 · 路线开局停住，转向并走到终点",
+        "context_windows": 24,
+        "context_supervised": 0,
+        "prefix": {
+          "passed": true,
+          "windows_checked": 24,
+          "faults": [],
+          "source": "diagnostic_state_not_policy_input",
+          "prefix_sha256": "4fbd4e49fcbd25896016e5c14a6851913c81409ad3f52ee8921782dec3f707f2"
+        },
+        "handoff": {
+          "schema": "source-handoff-check-v1",
+          "usable": true,
+          "state": {
+            "passed": true,
+            "errors": {},
+            "tolerances": {
+              "position": 0.02,
+              "yaw": 0.03,
+              "pitch": 0.03
+            }
+          },
+          "images": [
+            {
+              "index": 21,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 22,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 23,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 24,
+              "coarse_mae": 0.0,
+              "passed": true
+            }
+          ],
+          "image_tolerance": {
+            "downsample": [
+              64,
+              36
+            ],
+            "normalized_mae_max": 0.08,
+            "meaning": "engineering rendering tolerance; state must independently pass"
+          },
+          "first_human": false,
+          "prefix_sha256": "4fbd4e49fcbd25896016e5c14a6851913c81409ad3f52ee8921782dec3f707f2",
+          "learning_updates": 0
+        },
+        "first_human": {
+          "schema": "source-handoff-check-v1",
+          "usable": true,
+          "state": {
+            "passed": true,
+            "errors": {},
+            "tolerances": {
+              "position": 0.02,
+              "yaw": 0.03,
+              "pitch": 0.03
+            }
+          },
+          "images": [
+            {
+              "index": 21,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 22,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 23,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 24,
+              "coarse_mae": 0.0,
+              "passed": true
+            }
+          ],
+          "image_tolerance": {
+            "downsample": [
+              64,
+              36
+            ],
+            "normalized_mae_max": 0.08,
+            "meaning": "engineering rendering tolerance; state must independently pass"
+          },
+          "first_human": true,
+          "prefix_sha256": "4fbd4e49fcbd25896016e5c14a6851913c81409ad3f52ee8921782dec3f707f2",
+          "learning_updates": 0
+        },
+        "accepted": false,
+        "train_eligible": false
+      },
+      {
+        "case_id": "plan-case-7cc50f0c38a3ca5d",
+        "title": "C04 · 右侧接敌停住，瞄准击杀后继续走",
+        "context_windows": 40,
+        "context_supervised": 0,
+        "prefix": {
+          "passed": true,
+          "windows_checked": 40,
+          "faults": [],
+          "source": "diagnostic_state_not_policy_input",
+          "prefix_sha256": "4ef0965dafb8de429fc8862cf85a528a930b3a20ae2c1e4d3fa0cf9276ecb558"
+        },
+        "handoff": {
+          "schema": "source-handoff-check-v1",
+          "usable": true,
+          "state": {
+            "passed": true,
+            "errors": {},
+            "tolerances": {
+              "position": 0.02,
+              "yaw": 0.03,
+              "pitch": 0.03
+            }
+          },
+          "images": [
+            {
+              "index": 37,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 38,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 39,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 40,
+              "coarse_mae": 0.0,
+              "passed": true
+            }
+          ],
+          "image_tolerance": {
+            "downsample": [
+              64,
+              36
+            ],
+            "normalized_mae_max": 0.08,
+            "meaning": "engineering rendering tolerance; state must independently pass"
+          },
+          "first_human": false,
+          "prefix_sha256": "4ef0965dafb8de429fc8862cf85a528a930b3a20ae2c1e4d3fa0cf9276ecb558",
+          "learning_updates": 0
+        },
+        "first_human": {
+          "schema": "source-handoff-check-v1",
+          "usable": true,
+          "state": {
+            "passed": true,
+            "errors": {},
+            "tolerances": {
+              "position": 0.02,
+              "yaw": 0.03,
+              "pitch": 0.03
+            }
+          },
+          "images": [
+            {
+              "index": 37,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 38,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 39,
+              "coarse_mae": 0.0,
+              "passed": true
+            },
+            {
+              "index": 40,
+              "coarse_mae": 0.0,
+              "passed": true
+            }
+          ],
+          "image_tolerance": {
+            "downsample": [
+              64,
+              36
+            ],
+            "normalized_mae_max": 0.08,
+            "meaning": "engineering rendering tolerance; state must independently pass"
+          },
+          "first_human": true,
+          "prefix_sha256": "4ef0965dafb8de429fc8862cf85a528a930b3a20ae2c1e4d3fa0cf9276ecb558",
+          "learning_updates": 0
+        },
+        "accepted": false,
+        "train_eligible": false
+      }
+    ],
+    "files": [
+      {
+        "name": "source-plan-tasks-c03-c04.valab.zip",
+        "bytes": 1332123,
+        "sha256": "67f64a17641078829f507826a49c3bba9d7b2f5d478cc258ce994b74b7ecfd23"
+      },
+      {
+        "name": "source-plan-tasks-c03-c04.valab.zip.sha256",
+        "bytes": 102,
+        "sha256": "bc9a97d0aefc35f4d80b29773a16b8d194833d0028fa82260e1097221cd5db9a"
+      }
+    ],
+    "ledger": {
+      "limit_seconds": 600,
+      "used_seconds": 112.51990883052349,
+      "jobs": [
+        {
+          "id": "collect",
+          "status": "completed",
+          "exit_code": 0,
+          "wall_seconds": 53.300621919333935,
+          "started": 1796279368.559745,
+          "finished": 1796279421.860343
+        },
+        {
+          "id": "native-verify",
+          "status": "completed",
+          "exit_code": 0,
+          "wall_seconds": 59.21478826738894,
+          "started": 1796279468.5220146,
+          "finished": 1796279527.7368023
+        }
+      ],
+      "active": null,
+      "replay_reserved": 0,
+      "repair_rounds": 0,
+      "technical_replays_used": 4
+    },
+    "gpu": "0 %, 65 MiB"
+  },
+  "windows": {
+    "status": "completed",
+    "learning_updates": 0,
+    "platform": "Windows",
+    "results": [
+      {
+        "case_id": "plan-case-2575179fc8e341ca",
+        "title": "C03 · 路线开局停住，转向并走到终点",
+        "capture": "plan-becf0405b3284a2a",
+        "windows": 240,
+        "context_windows": 24,
+        "prefix": {
+          "passed": true,
+          "windows_checked": 24,
+          "faults": [],
+          "source": "diagnostic_state_not_policy_input",
+          "prefix_sha256": "4fbd4e49fcbd25896016e5c14a6851913c81409ad3f52ee8921782dec3f707f2"
+        },
+        "handoff": {
+          "schema": "source-handoff-check-v1",
+          "usable": true,
+          "state": {
+            "passed": true,
+            "errors": {},
+            "tolerances": {
+              "position": 0.02,
+              "yaw": 0.03,
+              "pitch": 0.03
+            }
+          },
+          "images": [
+            {
+              "index": 21,
+              "coarse_mae": 0.0007823847131445171,
+              "passed": true
+            },
+            {
+              "index": 22,
+              "coarse_mae": 0.0007608251633986928,
+              "passed": true
+            },
+            {
+              "index": 23,
+              "coarse_mae": 0.0007534495279593319,
+              "passed": true
+            },
+            {
+              "index": 24,
+              "coarse_mae": 0.0007540168845315904,
+              "passed": true
+            }
+          ],
+          "image_tolerance": {
+            "downsample": [
+              64,
+              36
+            ],
+            "normalized_mae_max": 0.08,
+            "meaning": "engineering rendering tolerance; state must independently pass"
+          },
+          "first_human": false,
+          "prefix_sha256": "4fbd4e49fcbd25896016e5c14a6851913c81409ad3f52ee8921782dec3f707f2",
+          "learning_updates": 0
+        },
+        "first_human": {
+          "schema": "source-handoff-check-v1",
+          "usable": true,
+          "state": {
+            "passed": true,
+            "errors": {},
+            "tolerances": {
+              "position": 0.02,
+              "yaw": 0.03,
+              "pitch": 0.03
+            }
+          },
+          "images": [
+            {
+              "index": 21,
+              "coarse_mae": 0.0007823847131445171,
+              "passed": true
+            },
+            {
+              "index": 22,
+              "coarse_mae": 0.0007608251633986928,
+              "passed": true
+            },
+            {
+              "index": 23,
+              "coarse_mae": 0.0007534495279593319,
+              "passed": true
+            },
+            {
+              "index": 24,
+              "coarse_mae": 0.0007540168845315904,
+              "passed": true
+            }
+          ],
+          "image_tolerance": {
+            "downsample": [
+              64,
+              36
+            ],
+            "normalized_mae_max": 0.08,
+            "meaning": "engineering rendering tolerance; state must independently pass"
+          },
+          "first_human": true,
+          "prefix_sha256": "4fbd4e49fcbd25896016e5c14a6851913c81409ad3f52ee8921782dec3f707f2",
+          "learning_updates": 0
+        },
+        "context_supervised": 0,
+        "first_target": 25,
+        "source": "script_test",
+        "accepted": false,
+        "train_eligible": false,
+        "audit": {
+          "issues": [
+            "initial_window_not_neutral",
+            "not_human",
+            "task_not_completed"
+          ],
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "is_success": false,
+          "first_move_tick": 105,
+          "first_fire_tick": null,
+          "post_kill_moving_ticks": 0,
+          "post_kill_firing_ticks": 0,
+          "simultaneous_moving_firing_ticks": 0,
+          "post_kill_release_tolerance_ticks": 18,
+          "source": "native_facts_not_policy_input"
+        }
+      },
+      {
+        "case_id": "plan-case-7cc50f0c38a3ca5d",
+        "title": "C04 · 右侧接敌停住，瞄准击杀后继续走",
+        "capture": "plan-e2a3bec8e21a4737",
+        "windows": 240,
+        "context_windows": 40,
+        "prefix": {
+          "passed": true,
+          "windows_checked": 40,
+          "faults": [],
+          "source": "diagnostic_state_not_policy_input",
+          "prefix_sha256": "4ef0965dafb8de429fc8862cf85a528a930b3a20ae2c1e4d3fa0cf9276ecb558"
+        },
+        "handoff": {
+          "schema": "source-handoff-check-v1",
+          "usable": true,
+          "state": {
+            "passed": true,
+            "errors": {},
+            "tolerances": {
+              "position": 0.02,
+              "yaw": 0.03,
+              "pitch": 0.03
+            }
+          },
+          "images": [
+            {
+              "index": 37,
+              "coarse_mae": 0.0007863562091503268,
+              "passed": true
+            },
+            {
+              "index": 38,
+              "coarse_mae": 0.0007852214960058098,
+              "passed": true
+            },
+            {
+              "index": 39,
+              "coarse_mae": 0.000790895061728395,
+              "passed": true
+            },
+            {
+              "index": 40,
+              "coarse_mae": 0.000805646332607117,
+              "passed": true
+            }
+          ],
+          "image_tolerance": {
+            "downsample": [
+              64,
+              36
+            ],
+            "normalized_mae_max": 0.08,
+            "meaning": "engineering rendering tolerance; state must independently pass"
+          },
+          "first_human": false,
+          "prefix_sha256": "4ef0965dafb8de429fc8862cf85a528a930b3a20ae2c1e4d3fa0cf9276ecb558",
+          "learning_updates": 0
+        },
+        "first_human": {
+          "schema": "source-handoff-check-v1",
+          "usable": true,
+          "state": {
+            "passed": true,
+            "errors": {},
+            "tolerances": {
+              "position": 0.02,
+              "yaw": 0.03,
+              "pitch": 0.03
+            }
+          },
+          "images": [
+            {
+              "index": 37,
+              "coarse_mae": 0.0007863562091503268,
+              "passed": true
+            },
+            {
+              "index": 38,
+              "coarse_mae": 0.0007852214960058098,
+              "passed": true
+            },
+            {
+              "index": 39,
+              "coarse_mae": 0.000790895061728395,
+              "passed": true
+            },
+            {
+              "index": 40,
+              "coarse_mae": 0.000805646332607117,
+              "passed": true
+            }
+          ],
+          "image_tolerance": {
+            "downsample": [
+              64,
+              36
+            ],
+            "normalized_mae_max": 0.08,
+            "meaning": "engineering rendering tolerance; state must independently pass"
+          },
+          "first_human": true,
+          "prefix_sha256": "4ef0965dafb8de429fc8862cf85a528a930b3a20ae2c1e4d3fa0cf9276ecb558",
+          "learning_updates": 0
+        },
+        "context_supervised": 0,
+        "first_target": 41,
+        "source": "script_test",
+        "accepted": false,
+        "train_eligible": false,
+        "audit": {
+          "issues": [
+            "human_engagement_not_completed",
+            "initial_window_not_neutral",
+            "not_human",
+            "post_kill_movement_missing",
+            "task_not_completed"
+          ],
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "is_success": false,
+          "first_move_tick": 165,
+          "first_fire_tick": null,
+          "post_kill_moving_ticks": 0,
+          "post_kill_firing_ticks": 0,
+          "simultaneous_moving_firing_ticks": 0,
+          "post_kill_release_tolerance_ticks": 18,
+          "source": "native_facts_not_policy_input"
+        }
+      }
+    ],
+    "wall_seconds": 55.59831094741821,
+    "finished": 1796279749.5021737
+  },
+  "source": "actual native replay; script QA is never expert data",
+  "learning_updates": 0,
+  "server_seconds": 112.51990883052349,
+  "windows_seconds": 55.59831094741821,
+  "local_case_bytes": 83054532,
+  "required_human_clips": 2,
+  "github_published": false,
+  "runtime": {
+    "observed_epoch": 1796280212.3540351,
+    "gpu": "0, 65",
+    "compute_processes": [],
+    "cycle_jobs": [],
+    "processes_killed_by_agent": []
+  },
+  "entry": {
+    "status": "passed",
+    "reused_engine": true,
+    "model_loaded": false,
+    "case_ids": [
+      "plan-case-2575179fc8e341ca",
+      "plan-case-7cc50f0c38a3ca5d"
+    ]
+  },
+  "limitations": [
+    "Replay engineering checks do not establish learned gameplay.",
+    "C03/C04 human corrections have not been received or trained.",
+    "This task package is local only; no GitHub publication.",
+    "Overall authorization remains 2026-12-03T08:00:00Z; it is not extended by a human handoff."
+  ]
+}

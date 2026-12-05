@@ -1,0 +1,101 @@
+{
+  "schema": "fixed-yaw-readout-result-v1",
+  "status": "completed",
+  "parent": {
+    "kind": "verified_plan_checkpoint",
+    "checkpoint_name": "checkpoint-001152.pt",
+    "checkpoint_sha256": "e3bb64170777e5b1c2d07a48adb61b836c60dd51f69127eaed3a652be6554c56",
+    "frozen_sha256": "b4252404aefbf1b6d4ee300d1c43d078d5c2d8de888ce96da8ce4f086edfe428",
+    "training_identity": "e6dbdb13dfb4918d01665f030968ef935fc55a243025889366ff1b51ead67c1d",
+    "data_identity": "e79855bf3019be5773074637f9e5f778285cb2af61ba4ef90868c82d118a8939",
+    "updates": 1152,
+    "expert_windows": 16192,
+    "observation_projection": "source_projection_v1",
+    "optimizer_resumed": false,
+    "recurrent_state_resumed": false
+  },
+  "iterations": 64,
+  "closure_evaluations": 67,
+  "fit_seconds": 0.857656491920352,
+  "expert_windows": 1012,
+  "loss_first": 0.5614317059516907,
+  "loss_last": 0.004118519835174084,
+  "parameter_folding_performed": false,
+  "frozen_parameter_sha256": "59acda5dd010c48d3613dffb5996da13b90694fbd6641a8cdea4d82e1a5953fe",
+  "probe_sha256": "1ece59e41f17d21af897158f9b0b866c1caeb0469840994ed3a38edd90b1064c",
+  "before_class_correct": 828,
+  "after_class_correct": 1010,
+  "train_only": true,
+  "production_eligible": false,
+  "automatic_promotion": false,
+  "wall_seconds": 100.72143322974443,
+  "rollouts": [
+    {
+      "trial": "T01",
+      "strict_success": false,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "movement_ticks": 0,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "first_shot_seconds_upper_bound": null,
+      "blocked_windows": 0
+    },
+    {
+      "trial": "T03",
+      "strict_success": false,
+      "shots": 8,
+      "hits": 3,
+      "kills": 1,
+      "movement_ticks": 22,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "first_shot_seconds_upper_bound": 3.433333333333333,
+      "blocked_windows": 0
+    },
+    {
+      "trial": "T07",
+      "strict_success": false,
+      "shots": 1,
+      "hits": 0,
+      "kills": 0,
+      "movement_ticks": 776,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "first_shot_seconds_upper_bound": 27.866666666666667,
+      "blocked_windows": 0
+    }
+  ],
+  "verification": {
+    "observed_at": "2026-12-03T06:23:55.102009+00:00",
+    "verified_files": 614,
+    "changed": []
+  },
+  "ledger": {
+    "limit_seconds": 480,
+    "used_seconds": 134.21029330603778,
+    "jobs": [
+      {
+        "id": "experiment",
+        "status": "failed",
+        "exit_code": 1,
+        "wall_seconds": 29.31174565665424,
+        "started": 1796278688.848219,
+        "finished": 1796278718.1599467
+      },
+      {
+        "id": "experiment-r1",
+        "status": "completed",
+        "exit_code": 0,
+        "wall_seconds": 104.88455592282116,
+        "started": 1796278896.343697,
+        "finished": 1796279001.2282517
+      }
+    ],
+    "active": null,
+    "replay_reserved": 0,
+    "repair_rounds": 1,
+    "technical_replays_used": 0
+  }
+}

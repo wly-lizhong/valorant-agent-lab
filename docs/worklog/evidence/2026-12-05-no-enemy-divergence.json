@@ -1,0 +1,123 @@
+{
+  "status": "completed",
+  "seconds": 0.3112630397081375,
+  "learning_updates": 0,
+  "engine_sessions": 0,
+  "caveat": "Old baseline lacks full action-before RGB/probabilities. No inference from sparse video. Observed trajectory divergence is not causal attribution.",
+  "cases": [
+    {
+      "id": "dev-startup_recovery-09",
+      "frames": [
+        1144,
+        1200
+      ],
+      "initial_png_equal": true,
+      "initial_info_equal": false,
+      "first_differences": {
+        "prediction": 1037,
+        "actual": 1038,
+        "nav": 1039,
+        "mode": null,
+        "position": 1067,
+        "yaw": 1038,
+        "pitch": 1038
+      },
+      "mode_counts": [
+        {
+          "navigation": 1139,
+          "combat": 1,
+          "observation_hold": 4
+        },
+        {
+          "navigation": 1189,
+          "combat": 3,
+          "observation_hold": 8
+        }
+      ],
+      "non_navigation_frames": [
+        [
+          1037,
+          1038,
+          1039,
+          1040,
+          1041
+        ],
+        [
+          1037,
+          1038,
+          1039,
+          1040,
+          1041,
+          1185,
+          1186,
+          1187,
+          1188,
+          1189,
+          1190
+        ]
+      ],
+      "predicted_forward": [
+        {
+          "0": 1065,
+          "1": 79
+        },
+        {
+          "0": 1191,
+          "1": 9
+        }
+      ],
+      "initial_info_differences": {
+        "wall_seconds": [
+          0.10817325860261917,
+          0.11119627952575684
+        ]
+      }
+    },
+    {
+      "id": "dev-startup_recovery-07",
+      "frames": [
+        1200,
+        1200
+      ],
+      "initial_png_equal": true,
+      "initial_info_equal": false,
+      "first_differences": {
+        "prediction": null,
+        "actual": null,
+        "nav": null,
+        "mode": null,
+        "position": null,
+        "yaw": null,
+        "pitch": null
+      },
+      "mode_counts": [
+        {
+          "navigation": 1200
+        },
+        {
+          "navigation": 1200
+        }
+      ],
+      "non_navigation_frames": [
+        [],
+        []
+      ],
+      "predicted_forward": [
+        {
+          "0": 1173,
+          "1": 27
+        },
+        {
+          "0": 1173,
+          "1": 27
+        }
+      ],
+      "initial_info_differences": {
+        "wall_seconds": [
+          0.10745742172002792,
+          0.10497303120791912
+        ]
+      }
+    }
+  ]
+}

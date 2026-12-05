@@ -1,0 +1,29 @@
+{
+  "batch": "crop-b012",
+  "status": "completed_not_promoted",
+  "source_zip_sha256": "3f194439bd57280126b49215dfd55d7f9e103aae789903749132097abe2ee462",
+  "data_identity": "e79855bf3019be5773074637f9e5f778285cb2af61ba4ef90868c82d118a8939",
+  "training_frozen_identity": "3c401691bc6bebc64dfdedbd44a71eba6079ef741dbaab090be62a0320c28d37",
+  "checkpoint": {
+    "sha256": "cf587f0422a7401dc536e824c89d042ba5b4b7de2936be347c12a51796b82c74",
+    "bytes": 64945845
+  },
+  "updates": 1200,
+  "expert_presentations": 17136,
+  "train_diagnostic_episodes": 1,
+  "dev_episodes": 0,
+  "projection": "full_viewport_letterbox_v1",
+  "metrics": {
+    "strict_success": false,
+    "shots": 0,
+    "hits": 0,
+    "kills": 0,
+    "movement_ticks": 27,
+    "blocked_windows": 0
+  },
+  "training_seconds": 407.7922050431371,
+  "batch_seconds": 544.9288417585194,
+  "wait_seconds": 366.02520203590393,
+  "result": "Information coverage fixed, autonomous behavior not improved",
+  "tests": 89
+}

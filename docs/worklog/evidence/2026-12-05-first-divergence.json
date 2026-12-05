@@ -1,0 +1,250 @@
+{
+  "batch": "rt030",
+  "seconds": 1.961484408006072,
+  "engine_sessions": 0,
+  "learning_updates": 0,
+  "near_divergence": {
+    "initial_state": {
+      "index": 34,
+      "left": [
+        [
+          -15.048266,
+          0,
+          20.15448
+        ],
+        24.179016,
+        0.75
+      ],
+      "right": [
+        [
+          -15.0575,
+          0,
+          20.175
+        ],
+        24.179016,
+        0.75
+      ]
+    },
+    "actual": {
+      "index": 33,
+      "left": [
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0,
+        0,
+        3,
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    "predicted": {
+      "index": 32,
+      "left": [
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0,
+        0,
+        3,
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    "mode": {
+      "index": 40,
+      "left": "visual_tracking_no_fire",
+      "right": "combat"
+    },
+    "navigation": {
+      "index": 12,
+      "left": [
+        1,
+        0,
+        0,
+        5,
+        5,
+        0,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0,
+        0,
+        5,
+        3,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "late_events": [
+    {
+      "id": "12078-baseline-dev-aim_offset-20",
+      "late": [],
+      "cancelled": []
+    },
+    {
+      "id": "12078-combined-dev-aim_offset-20",
+      "late": [
+        {
+          "index": 1,
+          "tick": 3,
+          "inference_ms": 28.16404588520527,
+          "capture_to_receipt_ms": 52.636245265603065,
+          "receipt_to_handle_ms": 1.5986058861017227
+        }
+      ],
+      "cancelled": []
+    },
+    {
+      "id": "12078-combined-dev-kill_continue-21",
+      "late": [
+        {
+          "index": 1,
+          "tick": 3,
+          "inference_ms": 30.118176713585854,
+          "capture_to_receipt_ms": 54.43429574370384,
+          "receipt_to_handle_ms": 6.995951756834984
+        }
+      ],
+      "cancelled": []
+    },
+    {
+      "id": "12078-baseline-dev-kill_continue-21",
+      "late": [
+        {
+          "index": 1,
+          "tick": 3,
+          "inference_ms": 25.8804801851511,
+          "capture_to_receipt_ms": 49.8359389603138,
+          "receipt_to_handle_ms": 0.7611513137817383
+        }
+      ],
+      "cancelled": []
+    },
+    {
+      "id": "12078-baseline-E01",
+      "late": [
+        {
+          "index": 1,
+          "tick": 3,
+          "inference_ms": 23.233553394675255,
+          "capture_to_receipt_ms": 48.48753288388252,
+          "receipt_to_handle_ms": 4.205714911222458
+        }
+      ],
+      "cancelled": []
+    },
+    {
+      "id": "12078-combined-E01",
+      "late": [
+        {
+          "index": 1,
+          "tick": 3,
+          "inference_ms": 20.230544731020927,
+          "capture_to_receipt_ms": 49.94565807282925,
+          "receipt_to_handle_ms": 4.139605909585953
+        }
+      ],
+      "cancelled": []
+    },
+    {
+      "id": "12079-combined-dev-aim_offset-20",
+      "late": [
+        {
+          "index": 1,
+          "tick": 3,
+          "inference_ms": 25.87423473596573,
+          "capture_to_receipt_ms": 52.826762199401855,
+          "receipt_to_handle_ms": 1.224404200911522
+        }
+      ],
+      "cancelled": []
+    },
+    {
+      "id": "12079-baseline-dev-aim_offset-20",
+      "late": [],
+      "cancelled": []
+    },
+    {
+      "id": "12079-baseline-dev-kill_continue-21",
+      "late": [
+        {
+          "index": 1,
+          "tick": 3,
+          "inference_ms": 27.205632999539375,
+          "capture_to_receipt_ms": 52.761973813176155,
+          "receipt_to_handle_ms": 1.164756715297699
+        },
+        {
+          "index": 121,
+          "tick": 363,
+          "inference_ms": 30.559372156858444,
+          "capture_to_receipt_ms": 61.24337948858738,
+          "receipt_to_handle_ms": 0.5930829793214798
+        }
+      ],
+      "cancelled": [
+        {
+          "tick": 363,
+          "reason": "deadline_before_execution",
+          "action_id": 121
+        }
+      ]
+    },
+    {
+      "id": "12079-combined-dev-kill_continue-21",
+      "late": [
+        {
+          "index": 1,
+          "tick": 3,
+          "inference_ms": 29.510755091905594,
+          "capture_to_receipt_ms": 54.99589443206787,
+          "receipt_to_handle_ms": 1.0502040386199951
+        }
+      ],
+      "cancelled": []
+    },
+    {
+      "id": "12079-combined-E01",
+      "late": [],
+      "cancelled": []
+    },
+    {
+      "id": "12079-baseline-E01",
+      "late": [
+        {
+          "index": 1,
+          "tick": 3,
+          "inference_ms": 23.685285821557045,
+          "capture_to_receipt_ms": 47.827089205384254,
+          "receipt_to_handle_ms": 1.4431104063987732
+        }
+      ],
+      "cancelled": []
+    }
+  ]
+}

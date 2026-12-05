@@ -1,0 +1,824 @@
+{
+  "status": "completed",
+  "learning_updates": 0,
+  "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "head_sha256": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+  "candidate_sha256": "9469a0a713d080a055f2165d1a9e9757f8200fb01331c597f15ecd355479c392",
+  "episodes": [
+    {
+      "mode": "lockstep",
+      "condition": "baseline",
+      "id": "E01",
+      "strict_success": true,
+      "wall_seconds": 5.626662582159042,
+      "simulation_seconds": 6.2500267,
+      "observations": 125,
+      "effective_observation_hz": 22.215655937206645,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "accepted_commands": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [],
+      "expired_slots": 0,
+      "first_effective_action": 0.30000004,
+      "first_motion": 2.5999982,
+      "first_shot": 0.30000004,
+      "first_hit": 0.30000004,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": 2.29999816,
+      "longest_stopped_seconds": 2.5499983,
+      "longest_noop_seconds": 2.09999813,
+      "turn_reversals": 3,
+      "inference_ms": {
+        "50": 24.715246632695198,
+        "95": 33.54448825120926,
+        "99": 35.308354422450066
+      },
+      "rpc_ms": {
+        "50": 17.957938835024834,
+        "95": 24.958453699946404,
+        "99": 28.2406920939684
+      },
+      "cycle_ms": {
+        "50": 42.0264545828104,
+        "95": 56.959959492087364,
+        "99": 61.35634094476701
+      },
+      "image_age_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "source_to_handle_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "receive_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "observation_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": false,
+      "training_eligible": false
+    },
+    {
+      "mode": "lockstep",
+      "condition": "baseline",
+      "id": "dev-kill_continue-21",
+      "strict_success": true,
+      "wall_seconds": 38.19375347159803,
+      "simulation_seconds": 38.599583,
+      "observations": 772,
+      "effective_observation_hz": 20.212729303342268,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "accepted_commands": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [],
+      "expired_slots": 0,
+      "first_effective_action": 0.050000004,
+      "first_motion": 36.999607,
+      "first_shot": 28.499737,
+      "first_hit": 36.549614,
+      "shots": 2,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": 0.4499929999999992,
+      "longest_stopped_seconds": 36.949608,
+      "longest_noop_seconds": 0.2999949999999991,
+      "turn_reversals": 144,
+      "inference_ms": {
+        "50": 27.518554590642452,
+        "95": 36.689373757690184,
+        "99": 42.898336295038455
+      },
+      "rpc_ms": {
+        "50": 21.442238241434097,
+        "95": 25.75557939708232,
+        "99": 27.96603335067629
+      },
+      "cycle_ms": {
+        "50": 49.56154152750969,
+        "95": 58.61595869064331,
+        "99": 66.48826742544769
+      },
+      "image_age_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "source_to_handle_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "receive_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "observation_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": false,
+      "training_eligible": false
+    },
+    {
+      "mode": "lockstep",
+      "condition": "baseline",
+      "id": "old-route-144",
+      "strict_success": true,
+      "wall_seconds": 4.715522104874253,
+      "simulation_seconds": 5.150012,
+      "observations": 103,
+      "effective_observation_hz": 21.842756265214593,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "accepted_commands": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [],
+      "expired_slots": 0,
+      "first_effective_action": 0.2,
+      "first_motion": 1.4999993,
+      "first_shot": null,
+      "first_hit": null,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": null,
+      "longest_stopped_seconds": 1.4499993,
+      "longest_noop_seconds": 0.15,
+      "turn_reversals": 3,
+      "inference_ms": {
+        "50": 24.926792830228806,
+        "95": 32.22080916166304,
+        "99": 36.743128821253784
+      },
+      "rpc_ms": {
+        "50": 18.910402432084084,
+        "95": 25.574161671102047,
+        "99": 27.755946740508083
+      },
+      "cycle_ms": {
+        "50": 42.57607273757458,
+        "95": 53.734154254198074,
+        "99": 58.7857061997056
+      },
+      "image_age_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "source_to_handle_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "receive_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "observation_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": false,
+      "training_eligible": false
+    },
+    {
+      "mode": "lockstep",
+      "condition": "baseline",
+      "id": "old-capture_right-144",
+      "strict_success": true,
+      "wall_seconds": 2.6350824255496264,
+      "simulation_seconds": 2.6999981,
+      "observations": 54,
+      "effective_observation_hz": 20.492717600185376,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "accepted_commands": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [],
+      "expired_slots": 0,
+      "first_effective_action": 0.050000004,
+      "first_motion": 0.9999997,
+      "first_shot": 0.45000017,
+      "first_hit": 0.45000017,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": 0.54999953,
+      "longest_stopped_seconds": 0.94999975,
+      "longest_noop_seconds": 0.19999987000000002,
+      "turn_reversals": 2,
+      "inference_ms": {
+        "50": 27.03347336500883,
+        "95": 34.396095480769866,
+        "99": 40.66803732886909
+      },
+      "rpc_ms": {
+        "50": 20.45439649373293,
+        "95": 26.897756755352017,
+        "99": 28.37647484615445
+      },
+      "cycle_ms": {
+        "50": 49.25310332328081,
+        "95": 56.824100110679865,
+        "99": 60.20531991496682
+      },
+      "image_age_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "source_to_handle_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "receive_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "observation_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": false,
+      "training_eligible": false
+    },
+    {
+      "mode": "lockstep",
+      "condition": "aim",
+      "id": "E01",
+      "strict_success": true,
+      "wall_seconds": 5.409763738512993,
+      "simulation_seconds": 5.75002,
+      "observations": 115,
+      "effective_observation_hz": 21.257859965546405,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "accepted_commands": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [],
+      "expired_slots": 0,
+      "first_effective_action": 0.30000004,
+      "first_motion": 2.0999987,
+      "first_shot": 0.30000004,
+      "first_hit": 0.30000004,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": 1.79999866,
+      "longest_stopped_seconds": 2.0499988,
+      "longest_noop_seconds": 1.69999872,
+      "turn_reversals": 1,
+      "inference_ms": {
+        "50": 25.338469073176384,
+        "95": 30.657354556024075,
+        "99": 34.42418023943901
+      },
+      "rpc_ms": {
+        "50": 20.21264098584652,
+        "95": 27.507957071065903,
+        "99": 28.544892631471157
+      },
+      "cycle_ms": {
+        "50": 48.39375615119934,
+        "95": 56.69935308396816,
+        "99": 58.66554684937
+      },
+      "image_age_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "source_to_handle_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "receive_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "observation_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": false,
+      "training_eligible": false
+    },
+    {
+      "mode": "lockstep",
+      "condition": "aim",
+      "id": "dev-kill_continue-21",
+      "strict_success": true,
+      "wall_seconds": 8.749257666990161,
+      "simulation_seconds": 8.700039,
+      "observations": 174,
+      "effective_observation_hz": 19.88740149424104,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "accepted_commands": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [],
+      "expired_slots": 0,
+      "first_effective_action": 0.25,
+      "first_motion": 7.100038,
+      "first_shot": 6.650032,
+      "first_hit": 6.650032,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": 0.45000599999999924,
+      "longest_stopped_seconds": 7.0500374,
+      "longest_noop_seconds": 0.20000269999999976,
+      "turn_reversals": 25,
+      "inference_ms": {
+        "50": 28.45527697354555,
+        "95": 33.259485848248005,
+        "99": 45.04977848380808
+      },
+      "rpc_ms": {
+        "50": 21.667747758328915,
+        "95": 26.463504787534475,
+        "99": 27.33509762212634
+      },
+      "cycle_ms": {
+        "50": 49.76848233491182,
+        "95": 58.218167535960674,
+        "99": 67.18393027782442
+      },
+      "image_age_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "source_to_handle_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "receive_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "observation_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": false,
+      "training_eligible": false
+    },
+    {
+      "mode": "lockstep",
+      "condition": "aim",
+      "id": "old-route-144",
+      "strict_success": true,
+      "wall_seconds": 4.7721555121243,
+      "simulation_seconds": 5.150012,
+      "observations": 103,
+      "effective_observation_hz": 21.583538033979554,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "accepted_commands": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [],
+      "expired_slots": 0,
+      "first_effective_action": 0.2,
+      "first_motion": 1.4999993,
+      "first_shot": null,
+      "first_hit": null,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": null,
+      "longest_stopped_seconds": 1.4499993,
+      "longest_noop_seconds": 0.15,
+      "turn_reversals": 3,
+      "inference_ms": {
+        "50": 24.906007573008537,
+        "95": 30.00962249934673,
+        "99": 33.09577882289887
+      },
+      "rpc_ms": {
+        "50": 20.89267037808895,
+        "95": 26.081614196300507,
+        "99": 29.076829552650455
+      },
+      "cycle_ms": {
+        "50": 46.43392562866211,
+        "95": 54.65103629976508,
+        "99": 58.93493477255107
+      },
+      "image_age_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "source_to_handle_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "receive_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "observation_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": false,
+      "training_eligible": false
+    },
+    {
+      "mode": "lockstep",
+      "condition": "aim",
+      "id": "old-capture_right-144",
+      "strict_success": true,
+      "wall_seconds": 2.949481649324298,
+      "simulation_seconds": 2.9999979,
+      "observations": 60,
+      "effective_observation_hz": 20.342557484209305,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "accepted_commands": 0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [],
+      "expired_slots": 0,
+      "first_effective_action": 0.050000004,
+      "first_motion": 1.2999995,
+      "first_shot": 0.40000013,
+      "first_hit": 0.40000013,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": 0.89999937,
+      "longest_stopped_seconds": 1.2499995,
+      "longest_noop_seconds": 0.19999981,
+      "turn_reversals": 5,
+      "inference_ms": {
+        "50": 26.290559209883213,
+        "95": 30.48079004511237,
+        "99": 33.42892684042454
+      },
+      "rpc_ms": {
+        "50": 23.063085041940212,
+        "95": 28.41125624254346,
+        "99": 31.222655884921547
+      },
+      "cycle_ms": {
+        "50": 49.42525364458561,
+        "95": 58.76068118959665,
+        "99": 60.58017868548631
+      },
+      "image_age_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "source_to_handle_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "receive_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "observation_to_effect_ms": {
+        "50": null,
+        "95": null,
+        "99": null
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": false,
+      "training_eligible": false
+    },
+    {
+      "mode": "pipeline",
+      "condition": "baseline",
+      "id": "E01",
+      "strict_success": true,
+      "wall_seconds": 5.062547279521823,
+      "simulation_seconds": 5.0500107,
+      "observations": 101,
+      "effective_observation_hz": 19.950430963587927,
+      "skipped_observations": 0,
+      "late_commands": 2,
+      "accepted_commands": 99,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        101
+      ],
+      "expired_slots": 0,
+      "first_effective_action": 0.31666666666666665,
+      "first_motion": 1.1499996,
+      "first_shot": 0.35000008,
+      "first_hit": 0.35000008,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": 0.7999995199999999,
+      "longest_stopped_seconds": 1.0999997,
+      "longest_noop_seconds": 0.30000004,
+      "turn_reversals": 6,
+      "inference_ms": {
+        "50": 25.417311117053032,
+        "95": 34.391576424241066,
+        "99": 42.31967031955719
+      },
+      "rpc_ms": {
+        "50": 24.11530166864395,
+        "95": 29.36267852783203,
+        "99": 33.99554453790188
+      },
+      "cycle_ms": {
+        "50": 49.600183963775635,
+        "95": 51.171451807022095,
+        "99": 55.71736767888069
+      },
+      "image_age_ms": {
+        "50": 4.383748397231102,
+        "95": 5.22984191775322,
+        "99": 22.770196199417114
+      },
+      "source_to_handle_ms": {
+        "50": 41.4842963218689,
+        "95": 59.01247076690197,
+        "99": 68.76950338482857
+      },
+      "receive_to_effect_ms": {
+        "50": 28.142704628407955,
+        "95": 33.670574426650994,
+        "99": 34.389592446386814
+      },
+      "observation_to_effect_ms": {
+        "50": 66.41026772558689,
+        "95": 68.12115600332618,
+        "99": 70.49475375562908
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": true,
+      "training_eligible": false
+    },
+    {
+      "mode": "pipeline",
+      "condition": "baseline",
+      "id": "dev-kill_continue-21",
+      "strict_success": true,
+      "wall_seconds": 25.812897995114326,
+      "simulation_seconds": 25.799778,
+      "observations": 516,
+      "effective_observation_hz": 19.9900065501233,
+      "skipped_observations": 0,
+      "late_commands": 3,
+      "accepted_commands": 513,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        516
+      ],
+      "expired_slots": 0,
+      "first_effective_action": 0.06666666666666667,
+      "first_motion": 24.199802,
+      "first_shot": 6.050024,
+      "first_hit": 23.299816,
+      "shots": 2,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": 0.8999859999999984,
+      "longest_stopped_seconds": 24.149803,
+      "longest_noop_seconds": 0.6000080000000008,
+      "turn_reversals": 81,
+      "inference_ms": {
+        "50": 24.59422592073679,
+        "95": 31.77230106666684,
+        "99": 38.16227400675417
+      },
+      "rpc_ms": {
+        "50": 25.159599259495735,
+        "95": 29.898513574153185,
+        "99": 32.7904349192977
+      },
+      "cycle_ms": {
+        "50": 49.63361099362373,
+        "95": 51.732719875872135,
+        "99": 55.448617693036816
+      },
+      "image_age_ms": {
+        "50": 4.137380979955196,
+        "95": 5.085920449346304,
+        "99": 6.139519717544321
+      },
+      "source_to_handle_ms": {
+        "50": 41.38452000916004,
+        "95": 49.76530931890011,
+        "99": 61.83596970513464
+      },
+      "receive_to_effect_ms": {
+        "50": 29.255571775138378,
+        "95": 33.90736794099212,
+        "99": 35.01345781609416
+      },
+      "observation_to_effect_ms": {
+        "50": 66.34149979799986,
+        "95": 67.89042362943292,
+        "99": 69.64684560894966
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": true,
+      "training_eligible": false
+    },
+    {
+      "mode": "pipeline",
+      "condition": "aim",
+      "id": "E01",
+      "strict_success": true,
+      "wall_seconds": 7.511281784623861,
+      "simulation_seconds": 7.5000434,
+      "observations": 150,
+      "effective_observation_hz": 19.969960427667736,
+      "skipped_observations": 0,
+      "late_commands": 2,
+      "accepted_commands": 148,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        150
+      ],
+      "expired_slots": 0,
+      "first_effective_action": 0.31666666666666665,
+      "first_motion": 3.849997,
+      "first_shot": 0.35000008,
+      "first_hit": 0.35000008,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": 3.49999692,
+      "longest_stopped_seconds": 3.799997,
+      "longest_noop_seconds": 2.7999974,
+      "turn_reversals": 5,
+      "inference_ms": {
+        "50": 23.981775157153606,
+        "95": 28.07475393638014,
+        "99": 34.650807864963944
+      },
+      "rpc_ms": {
+        "50": 25.605063885450363,
+        "95": 28.093613591045138,
+        "99": 32.7102054841816
+      },
+      "cycle_ms": {
+        "50": 49.58396777510643,
+        "95": 52.43950858712195,
+        "99": 57.65114147216076
+      },
+      "image_age_ms": {
+        "50": 4.086938686668873,
+        "95": 5.475814733654258,
+        "99": 17.27473240345705
+      },
+      "source_to_handle_ms": {
+        "50": 41.49817209690809,
+        "95": 49.71093749627471,
+        "99": 68.00192199647427
+      },
+      "receive_to_effect_ms": {
+        "50": 30.29754012823105,
+        "95": 32.535615749657154,
+        "99": 33.98795470595359
+      },
+      "observation_to_effect_ms": {
+        "50": 66.45106710493565,
+        "95": 68.01218036562203,
+        "99": 71.54533099383113
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": true,
+      "training_eligible": false
+    },
+    {
+      "mode": "pipeline",
+      "condition": "aim",
+      "id": "dev-kill_continue-21",
+      "strict_success": true,
+      "wall_seconds": 9.815535377711058,
+      "simulation_seconds": 9.800022,
+      "observations": 196,
+      "effective_observation_hz": 19.968345327863958,
+      "skipped_observations": 0,
+      "late_commands": 3,
+      "accepted_commands": 193,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        196
+      ],
+      "expired_slots": 0,
+      "first_effective_action": 0.26666666666666666,
+      "first_motion": 8.00005,
+      "first_shot": 7.5000434,
+      "first_hit": 7.5000434,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "false_fire_method": "sampled state interval",
+      "kill_to_motion_seconds": 0.5000065999999999,
+      "longest_stopped_seconds": 7.9500494,
+      "longest_noop_seconds": 0.3499997599999999,
+      "turn_reversals": 18,
+      "inference_ms": {
+        "50": 24.75718129426241,
+        "95": 30.73634998872876,
+        "99": 36.95259345695378
+      },
+      "rpc_ms": {
+        "50": 25.00841859728098,
+        "95": 30.17710242420435,
+        "99": 32.679743599146626
+      },
+      "cycle_ms": {
+        "50": 49.60419237613678,
+        "95": 52.3150828666985,
+        "99": 56.26465184614062
+      },
+      "image_age_ms": {
+        "50": 4.26934938877821,
+        "95": 5.615114700049162,
+        "99": 23.80950171500448
+      },
+      "source_to_handle_ms": {
+        "50": 41.38141684234142,
+        "95": 49.79467671364546,
+        "99": 70.35241303965456
+      },
+      "receive_to_effect_ms": {
+        "50": 28.848537243902683,
+        "95": 34.281841572374105,
+        "99": 34.82563354074956
+      },
+      "observation_to_effect_ms": {
+        "50": 66.3306936621666,
+        "95": 68.57425021007657,
+        "99": 69.70501150935888
+      },
+      "terminal_races": 0,
+      "complete_physical_history_available": true,
+      "training_eligible": false
+    }
+  ],
+  "decision": "Not promoted; near-target improvement with E01 realtime post-kill navigation regression",
+  "actual_tick_false_fire": 0,
+  "rt003_compute_seconds": 472.4091248
+}

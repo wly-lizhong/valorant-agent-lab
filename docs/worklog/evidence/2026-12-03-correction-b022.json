@@ -1,0 +1,648 @@
+{
+  "schema": "source-plan-correction-b022-results-v1",
+  "observed_epoch": 1796282815.6497655,
+  "status": "verified",
+  "frozen_files_verified": 874,
+  "changed": [],
+  "data_identity": "ead41e20970457fe7196ebb87ef44a31b1ea41e21ebd2b0108f0e705acf4c52e",
+  "candidate": {
+    "kind": "verified_plan_checkpoint",
+    "checkpoint_name": "checkpoint-000656.pt",
+    "checkpoint_sha256": "4604b7aeb23a35632637b9a23b1f065e56168b6c19221afc46f864ea4a7a0256",
+    "frozen_sha256": "68c5251fc34ba36c5f8c201074869a25c47df148306d028a39cdb5bb8ada7a12",
+    "training_identity": "061dc13ff4ba6434fe99f3cc5119e9bf9977c929f093209928760fe751a87cba",
+    "data_identity": "ead41e20970457fe7196ebb87ef44a31b1ea41e21ebd2b0108f0e705acf4c52e",
+    "updates": 656,
+    "expert_windows": 9208,
+    "observation_projection": "source_projection_v1",
+    "optimizer_resumed": false,
+    "recurrent_state_resumed": false
+  },
+  "baseline": {
+    "kind": "verified_plan_checkpoint",
+    "checkpoint_name": "checkpoint-001152.pt",
+    "checkpoint_sha256": "e3bb64170777e5b1c2d07a48adb61b836c60dd51f69127eaed3a652be6554c56",
+    "frozen_sha256": "b4252404aefbf1b6d4ee300d1c43d078d5c2d8de888ce96da8ce4f086edfe428",
+    "training_identity": "e6dbdb13dfb4918d01665f030968ef935fc55a243025889366ff1b51ead67c1d",
+    "data_identity": "e79855bf3019be5773074637f9e5f778285cb2af61ba4ef90868c82d118a8939",
+    "updates": 1152,
+    "expert_windows": 16192,
+    "observation_projection": "source_projection_v1",
+    "optimizer_resumed": false,
+    "recurrent_state_resumed": false
+  },
+  "updates": 656,
+  "epochs": 8,
+  "expert_presentations": 9208,
+  "train": {
+    "T01": {
+      "strict_success": true,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "first_shot_seconds_upper_bound": null,
+      "never_shot": true,
+      "no_target_shots": 0,
+      "no_visible_head_target_shots": 0,
+      "zero_action_ticks": 3,
+      "movement_ticks": 242,
+      "stationary_observations": 367,
+      "blocked_windows": 0,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 1.5793571,
+      "wall_seconds": 16.21141834743321,
+      "inference_ms": {
+        "count": 439,
+        "p50": 17.26466976106167,
+        "p95": 19.854054786264893,
+        "p99": 21.89521871507168
+      }
+    },
+    "T03": {
+      "strict_success": false,
+      "shots": 5,
+      "hits": 1,
+      "kills": 1,
+      "first_shot_seconds_upper_bound": 4.116666666666666,
+      "never_shot": false,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 4,
+      "zero_action_ticks": 3,
+      "movement_ticks": 25,
+      "stationary_observations": 470,
+      "blocked_windows": 0,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 11.754499,
+      "wall_seconds": 14.614536970853806,
+      "inference_ms": {
+        "count": 479,
+        "p50": 15.602538362145424,
+        "p95": 19.231694191694256,
+        "p99": 20.134951025247567
+      }
+    },
+    "T07": {
+      "strict_success": false,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "first_shot_seconds_upper_bound": null,
+      "never_shot": true,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "zero_action_ticks": 3,
+      "movement_ticks": 0,
+      "stationary_observations": 480,
+      "blocked_windows": 0,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 0.6299947,
+      "wall_seconds": 16.528122887015343,
+      "inference_ms": {
+        "count": 479,
+        "p50": 18.138157203793526,
+        "p95": 19.65965125709772,
+        "p99": 21.40342000871896
+      }
+    }
+  },
+  "dev": {
+    "models": {
+      "baseline": {
+        "episodes": 12,
+        "strict_successes": 1,
+        "success_rate": 0.08333333333333333,
+        "complete": true,
+        "invalid_episodes": 0,
+        "shots": 1,
+        "hits": 0,
+        "kills": 0,
+        "no_target_shots": 0,
+        "no_visible_head_target_shots": 0,
+        "zero_action_ticks": 36,
+        "blocked_windows": 0,
+        "never_shot_episodes": 11,
+        "moved_after_last_kill": 0,
+        "per_scene": {
+          "lotus_route": {
+            "episodes": 2,
+            "successes": 1
+          },
+          "lotus_shooting": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_close_engagement": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_capture_left": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_capture_right": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_reload": {
+            "episodes": 2,
+            "successes": 0
+          }
+        }
+      },
+      "candidate": {
+        "episodes": 12,
+        "strict_successes": 1,
+        "success_rate": 0.08333333333333333,
+        "complete": true,
+        "invalid_episodes": 0,
+        "shots": 3,
+        "hits": 0,
+        "kills": 0,
+        "no_target_shots": 0,
+        "no_visible_head_target_shots": 0,
+        "zero_action_ticks": 36,
+        "blocked_windows": 239,
+        "never_shot_episodes": 10,
+        "moved_after_last_kill": 0,
+        "per_scene": {
+          "lotus_route": {
+            "episodes": 2,
+            "successes": 1
+          },
+          "lotus_shooting": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_close_engagement": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_capture_left": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_capture_right": {
+            "episodes": 2,
+            "successes": 0
+          },
+          "lotus_reload": {
+            "episodes": 2,
+            "successes": 0
+          }
+        }
+      }
+    },
+    "paired_cases": 12,
+    "pairs": [
+      {
+        "case_key": "lotus_capture_left-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_capture_left-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_capture_right-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_capture_right-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_close_engagement-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_close_engagement-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_reload-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_reload-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_route-227081",
+        "valid_for_comparison": true,
+        "baseline_success": true,
+        "candidate_success": true,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_route-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_shooting-227081",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      },
+      {
+        "case_key": "lotus_shooting-227082",
+        "valid_for_comparison": true,
+        "baseline_success": false,
+        "candidate_success": false,
+        "regression": false
+      }
+    ],
+    "regressions": 0,
+    "complete": true,
+    "automatic_promotion": false
+  },
+  "dev_cases": [
+    {
+      "case_key": "lotus_route-227081",
+      "strict_success": true,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "first_shot_seconds_upper_bound": null,
+      "never_shot": true,
+      "no_target_shots": 0,
+      "no_visible_head_target_shots": 0,
+      "zero_action_ticks": 3,
+      "movement_ticks": 225,
+      "stationary_observations": 27,
+      "blocked_windows": 0,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 2.1065524,
+      "wall_seconds": 3.190109008923173,
+      "inference_ms": {
+        "count": 87,
+        "p50": 18.30928772687912,
+        "p95": 21.24998234212399,
+        "p99": 23.454778715968132
+      }
+    },
+    {
+      "case_key": "lotus_shooting-227081",
+      "strict_success": false,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "first_shot_seconds_upper_bound": null,
+      "never_shot": true,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "zero_action_ticks": 3,
+      "movement_ticks": 326,
+      "stationary_observations": 390,
+      "blocked_windows": 0,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 0.98564035,
+      "wall_seconds": 16.155901066958904,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.234856262803078,
+        "p95": 21.686726808547963,
+        "p99": 24.374135285615914
+      }
+    },
+    {
+      "case_key": "lotus_close_engagement-227081",
+      "strict_success": false,
+      "shots": 1,
+      "hits": 0,
+      "kills": 0,
+      "first_shot_seconds_upper_bound": 0.43333333333333335,
+      "never_shot": false,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "zero_action_ticks": 3,
+      "movement_ticks": 612,
+      "stationary_observations": 317,
+      "blocked_windows": 46,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 7.3796625,
+      "wall_seconds": 16.19666979275644,
+      "inference_ms": {
+        "count": 479,
+        "p50": 18.127337098121643,
+        "p95": 20.735101029276848,
+        "p99": 24.83927257359025
+      }
+    },
+    {
+      "case_key": "lotus_capture_left-227081",
+      "strict_success": false,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "first_shot_seconds_upper_bound": null,
+      "never_shot": true,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "zero_action_ticks": 3,
+      "movement_ticks": 0,
+      "stationary_observations": 480,
+      "blocked_windows": 0,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 0.16261823,
+      "wall_seconds": 16.304522167891264,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.24853180348873,
+        "p95": 21.748850867152214,
+        "p99": 23.967746756970875
+      }
+    },
+    {
+      "case_key": "lotus_capture_right-227081",
+      "strict_success": false,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "first_shot_seconds_upper_bound": null,
+      "never_shot": true,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "zero_action_ticks": 3,
+      "movement_ticks": 0,
+      "stationary_observations": 480,
+      "blocked_windows": 0,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 0.54969686,
+      "wall_seconds": 16.10390231758356,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.44416169822216,
+        "p95": 20.943346992135044,
+        "p99": 24.177646487951275
+      }
+    },
+    {
+      "case_key": "lotus_reload-227081",
+      "strict_success": false,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "first_shot_seconds_upper_bound": null,
+      "never_shot": true,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "zero_action_ticks": 3,
+      "movement_ticks": 326,
+      "stationary_observations": 390,
+      "blocked_windows": 0,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 0.98564035,
+      "wall_seconds": 15.665561728179455,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.369844019412994,
+        "p95": 19.62031852453947,
+        "p99": 22.05429106950759
+      }
+    },
+    {
+      "case_key": "lotus_route-227082",
+      "strict_success": false,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "first_shot_seconds_upper_bound": null,
+      "never_shot": true,
+      "no_target_shots": 0,
+      "no_visible_head_target_shots": 0,
+      "zero_action_ticks": 3,
+      "movement_ticks": 35,
+      "stationary_observations": 465,
+      "blocked_windows": 0,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 1.1045281,
+      "wall_seconds": 15.955891743302345,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.511513084173203,
+        "p95": 20.319943875074383,
+        "p99": 23.967513777315613
+      }
+    },
+    {
+      "case_key": "lotus_shooting-227082",
+      "strict_success": false,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "first_shot_seconds_upper_bound": null,
+      "never_shot": true,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "zero_action_ticks": 3,
+      "movement_ticks": 37,
+      "stationary_observations": 465,
+      "blocked_windows": 0,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 1.2862957,
+      "wall_seconds": 16.360377999022603,
+      "inference_ms": {
+        "count": 479,
+        "p50": 18.02610605955124,
+        "p95": 20.592069998383515,
+        "p99": 22.58470188826321
+      }
+    },
+    {
+      "case_key": "lotus_close_engagement-227082",
+      "strict_success": false,
+      "shots": 2,
+      "hits": 0,
+      "kills": 0,
+      "first_shot_seconds_upper_bound": 0.36666666666666664,
+      "never_shot": false,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "zero_action_ticks": 3,
+      "movement_ticks": 1037,
+      "stationary_observations": 208,
+      "blocked_windows": 193,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 22.360935,
+      "wall_seconds": 16.18950099311769,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.694931477308273,
+        "p95": 20.475739613175392,
+        "p99": 22.8006916493177
+      }
+    },
+    {
+      "case_key": "lotus_capture_left-227082",
+      "strict_success": false,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "first_shot_seconds_upper_bound": null,
+      "never_shot": true,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "zero_action_ticks": 3,
+      "movement_ticks": 0,
+      "stationary_observations": 480,
+      "blocked_windows": 0,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 0.21480203,
+      "wall_seconds": 16.495770435780287,
+      "inference_ms": {
+        "count": 479,
+        "p50": 18.125610426068306,
+        "p95": 20.899504236876965,
+        "p99": 23.42921398580074
+      }
+    },
+    {
+      "case_key": "lotus_capture_right-227082",
+      "strict_success": false,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "first_shot_seconds_upper_bound": null,
+      "never_shot": true,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "zero_action_ticks": 3,
+      "movement_ticks": 0,
+      "stationary_observations": 480,
+      "blocked_windows": 0,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 0.24554187,
+      "wall_seconds": 16.438344091176987,
+      "inference_ms": {
+        "count": 479,
+        "p50": 18.22131499648094,
+        "p95": 20.73271833360195,
+        "p99": 24.107942171394715
+      }
+    },
+    {
+      "case_key": "lotus_reload-227082",
+      "strict_success": false,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "first_shot_seconds_upper_bound": null,
+      "never_shot": true,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "zero_action_ticks": 3,
+      "movement_ticks": 37,
+      "stationary_observations": 465,
+      "blocked_windows": 0,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 1.2862957,
+      "wall_seconds": 16.721413193270564,
+      "inference_ms": {
+        "count": 479,
+        "p50": 18.216129392385483,
+        "p95": 20.79390604048967,
+        "p99": 23.251822926104065
+      }
+    }
+  ],
+  "reused_baseline_episodes": 12,
+  "new_train_episodes": 3,
+  "new_dev_episodes": 12,
+  "training_seconds": 289.3946941457689,
+  "evaluation_seconds": 476.580241560936,
+  "wall_seconds": 783.7865477129817,
+  "ledger": {
+    "limit_seconds": 1800,
+    "used_seconds": 1251.7658840138465,
+    "jobs": [
+      {
+        "id": "admission",
+        "status": "failed",
+        "exit_code": 1,
+        "wall_seconds": 121.48185694403946,
+        "started": 1796281336.111126,
+        "finished": 1796281457.5929592
+      },
+      {
+        "id": "admission-upload",
+        "status": "completed",
+        "exit_code": 0,
+        "wall_seconds": 12.578383956104517,
+        "started": 1796281909.9653292,
+        "finished": 1796281922.5437126
+      },
+      {
+        "id": "experiment",
+        "status": "completed",
+        "exit_code": 0,
+        "wall_seconds": 788.7056431137025,
+        "started": 1796281989.8428261,
+        "finished": 1796282778.5484693
+      }
+    ],
+    "active": null,
+    "replay_reserved": 0,
+    "repair_rounds": 0,
+    "technical_replays_used": 0,
+    "transfer_recovery_registered": {
+      "charged_seconds": 329,
+      "archive_sha256": "8f4101a41b4e3a3cc11082df214879d981eb4a5b528591e7e74ab2f264324107",
+      "maximum_recoveries": 1
+    }
+  },
+  "gpu": {
+    "samples": 144,
+    "mean_utilization_percent": 15.930555555555555,
+    "max_utilization_percent": 26.0,
+    "peak_memory_mib": 770.0,
+    "mean_power_watts": 75.96652777777778
+  },
+  "expert_windows_per_second": 31.818136912219632,
+  "new_episodes_per_hour": 113.30725718534748,
+  "automatic_promotion": false,
+  "clock": "lockstep",
+  "realtime_performance_measured_here": false
+}

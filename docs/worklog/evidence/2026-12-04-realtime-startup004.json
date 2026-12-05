@@ -1,0 +1,169 @@
+{
+  "status": "completed_engineering_not_capability",
+  "source_runtime_sha256": "a770c36043614e4b96402c05f377b269f84eca3d8995718c11e7167445dff787",
+  "injected_stall": {
+    "cancelled_before_execution": true,
+    "no_suffix": true,
+    "no_movement_or_shot": true,
+    "training_eligible": false
+  },
+  "compute_seconds": 305.28083062544465,
+  "engine_sessions": 10,
+  "episodes": [
+    {
+      "condition": "baseline-cold",
+      "id": "E01",
+      "strict_success": true,
+      "first_hit": 0.35000008,
+      "kill_to_motion_seconds": 0.7999995199999999,
+      "late_commands": 4,
+      "startup_late_commands": 3,
+      "startup_inference_ms": [
+        47.604406252503395,
+        36.85189411044121,
+        38.57036679983139,
+        26.925696060061455,
+        22.670496255159378
+      ],
+      "skipped_observations": 0,
+      "accepted_partial": []
+    },
+    {
+      "condition": "baseline-cold",
+      "id": "dev-kill_continue-21",
+      "strict_success": false,
+      "first_hit": null,
+      "kill_to_motion_seconds": null,
+      "late_commands": 9,
+      "startup_late_commands": 0,
+      "startup_inference_ms": [
+        55.38349226117134,
+        39.23650458455086,
+        30.44457547366619,
+        27.42522768676281,
+        27.784883975982666
+      ],
+      "skipped_observations": 0,
+      "accepted_partial": []
+    },
+    {
+      "condition": "baseline-warm",
+      "id": "E01",
+      "strict_success": true,
+      "first_hit": 0.35000008,
+      "kill_to_motion_seconds": 0.7999995199999999,
+      "late_commands": 0,
+      "startup_late_commands": 0,
+      "startup_inference_ms": [
+        23.682381957769394,
+        22.09828980267048,
+        20.74071392416954,
+        21.718010306358337,
+        21.773695945739746
+      ],
+      "skipped_observations": 0,
+      "accepted_partial": []
+    },
+    {
+      "condition": "baseline-warm",
+      "id": "dev-kill_continue-21",
+      "strict_success": false,
+      "first_hit": null,
+      "kill_to_motion_seconds": null,
+      "late_commands": 5,
+      "startup_late_commands": 1,
+      "startup_inference_ms": [
+        25.47968551516533,
+        27.22994051873684,
+        25.45924112200737,
+        25.585079565644264,
+        26.263665407896042
+      ],
+      "skipped_observations": 1,
+      "accepted_partial": []
+    },
+    {
+      "condition": "aim-cold",
+      "id": "E01",
+      "strict_success": true,
+      "first_hit": 0.35000008,
+      "kill_to_motion_seconds": 3.49999692,
+      "late_commands": 2,
+      "startup_late_commands": 1,
+      "startup_inference_ms": [
+        45.203614979982376,
+        34.476639702916145,
+        29.353944584727287,
+        25.952931493520737,
+        25.736885145306587
+      ],
+      "skipped_observations": 0,
+      "accepted_partial": []
+    },
+    {
+      "condition": "aim-cold",
+      "id": "dev-kill_continue-21",
+      "strict_success": true,
+      "first_hit": 6.5500307,
+      "kill_to_motion_seconds": 0.3500047000000004,
+      "late_commands": 5,
+      "startup_late_commands": 3,
+      "startup_inference_ms": [
+        49.09456521272659,
+        38.83827291429043,
+        37.371497601270676,
+        27.630435302853584,
+        29.422350227832794
+      ],
+      "skipped_observations": 0,
+      "accepted_partial": []
+    },
+    {
+      "condition": "aim-warm",
+      "id": "E01",
+      "strict_success": true,
+      "first_hit": 0.35000008,
+      "kill_to_motion_seconds": 1.8499985199999998,
+      "late_commands": 1,
+      "startup_late_commands": 0,
+      "startup_inference_ms": [
+        17.625678330659866,
+        16.787251457571983,
+        17.77094602584839,
+        18.98174174129963,
+        19.106492400169373
+      ],
+      "skipped_observations": 0,
+      "accepted_partial": []
+    },
+    {
+      "condition": "aim-warm",
+      "id": "dev-kill_continue-21",
+      "strict_success": false,
+      "first_hit": null,
+      "kill_to_motion_seconds": null,
+      "late_commands": 2,
+      "startup_late_commands": 1,
+      "startup_inference_ms": [
+        25.876056402921677,
+        27.348196133971214,
+        24.97914806008339,
+        25.371668860316277,
+        25.48770047724247
+      ],
+      "skipped_observations": 0,
+      "accepted_partial": [
+        119
+      ]
+    }
+  ],
+  "recovery": [
+    {
+      "strict_success": true,
+      "first_hit": 7.5000434,
+      "kill_to_motion_seconds": 0.5000065999999999,
+      "late_commands": 1,
+      "accepted_partial": []
+    }
+  ]
+}
