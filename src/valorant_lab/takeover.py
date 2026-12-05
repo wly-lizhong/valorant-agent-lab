@@ -35,6 +35,8 @@ LIMITS = {
 }
 VALIDATION_NOTE = ("Conservative engineering tolerances; cross-platform rendering has not "
                    "been accepted. Both state and all four RGB comparisons must pass.")
+QUALITY_KIND = "stationary_no_enemy_v1"
+QUALITY_RULE = {"minimum_seconds": 3., "max_speed_m_s": .1, "max_displacement_m": .02}
 EXACT_FIELDS = (
     "scenario", "family", "map", "mode", "visual_revision", "seed", "step",
     "accurate", "ammo", "reserve", "reloading", "shots", "hits", "kills",
@@ -194,8 +196,71 @@ def _rgb(value, shape):
     return pixels
 
 
+def navigation_stall_evidence(states, config):
+    """Prove the first no-enemy NOOP stall from actual after-states.
+
+    This is an offline qualification for a human question, never a policy input
+    or permission to change an episode's terminal outcome. Three seconds is an
+    explicit engineering threshold, not an inferred human performance bound.
+    """
+    dt = config["action_repeat"] / config["physics_hz"]
+    required = math.ceil(QUALITY_RULE["minimum_seconds"] / dt - 1e-9)
+    neutral = noop(config).tolist()
+    run = []
+    for state in states:
+        eligible = (state["action_applied"] == neutral and state["speed"] <= QUALITY_RULE["max_speed_m_s"]
+                    and state["grounded"] and not state["reloading"]
+                    and state["equip_left"] <= 0 and state["reload_left"] <= 0
+                    and state["enemies_spawned"] == 0 and state["enemy_states"] == []
+                    and state["hp"] > 0 and not state["is_success"] and not state["termination_reason"])
+        if not eligible:
+            run = []
+            continue
+        if run and (state["step"] != run[-1]["step"] + 1
+                    or state["waypoint"] != run[0]["waypoint"]
+                    or np.linalg.norm(np.asarray(state["position"]) - run[0]["position"])
+                    > QUALITY_RULE["max_displacement_m"]):
+            run = []
+        run.append(state)
+        if len(run) >= required:
+            return {"schema": "valorant-quality-failure-v1", "kind": QUALITY_KIND,
+                    "rule": QUALITY_RULE.copy(), "onset_step": run[0]["step"],
+                    "detected_step": state["step"], "window_steps": len(run),
+                    "actual_action_seconds": len(run) * dt,
+                    "stationary_state_span_seconds": (len(run) - 1) * dt}
+    raise ValueError("No evidenced three-second stationary no-enemy navigation stall")
+
+
+def _source_controller(value, model_hash):
+    if value is None:
+        return
+    hashes = ("policy_model_sha256", "validity_model_sha256", "aim_model_sha256",
+              "runtime_sha256", "source_files_sha256")
+    if (not isinstance(value, dict) or value.get("schema") != "valorant-hybrid-source-v1"
+            or value.get("policy_model_sha256") != model_hash
+            or any(not _hash(value.get(k)) for k in hashes)
+            or not isinstance(value.get("case_id"), str) or not value["case_id"]
+            or value.get("policy_sampling_key") != int(digest({"case": value["case_id"]})[:8], 16)
+            or type(value.get("forward_sampling_seed")) is not int
+            or not 0 <= value["forward_sampling_seed"] < 2**32
+            or value.get("forward_sampling_period") != 1
+            or value.get("action_delay_windows") != 1
+            or value.get("feedback_response") != "delayed-damped-associated-v1"
+            or value.get("aim_filter") is not None):
+        raise ValueError("Incomplete or inconsistent hybrid source controller identity")
+
+
+def _case_key(config, seed, source_type, model_hash, prefix, quality=None, controller=None):
+    identity = [SCHEMA, config, seed, source_type, model_hash, prefix]
+    # Existing v3 terminal-failure task IDs remain byte-for-byte compatible.
+    if quality is not None or controller is not None:
+        identity.append({"quality_failure": quality, "source_controller": controller})
+    return digest(identity)[:16]
+
+
 def create_takeover_case(queue, config, engine_seed, trace, frames, *, initial_state,
-                         split, model_hash, takeover_step=None, source_type="model_rollout"):
+                         split, model_hash, takeover_step=None, source_type="model_rollout",
+                         failure_kind="terminal_failure", source_controller=None):
     """Freeze a complete action prefix and genuine historical observations.
 
     ``frames`` maps absolute observation step to an RGB array or PNG path.
@@ -207,11 +272,24 @@ def create_takeover_case(queue, config, engine_seed, trace, frames, *, initial_s
     validate_scenario(config)
     if source_type not in ("model_rollout", "script_test") or not _hash(model_hash):
         raise ValueError("Invalid takeover source type or source_model_hash")
-    if not trace or _info(trace[-1]).get("is_success") is not False:
+    _source_controller(source_controller, model_hash)
+    if failure_kind not in ("terminal_failure", QUALITY_KIND):
+        raise ValueError("Unknown correction qualification")
+    if not trace or (failure_kind == "terminal_failure" and _info(trace[-1]).get("is_success") is not False):
         raise ValueError("Takeover cases require a failed source trajectory")
     if source_type == "model_rollout" and not _info(trace[-1]).get("termination_reason"):
         raise ValueError("Model failure trajectory is incomplete; keep the real final outcome")
-    if takeover_step is None:
+    quality = None
+    if failure_kind == QUALITY_KIND:
+        if source_type != "model_rollout" or takeover_step is not None:
+            raise ValueError("Quality stall requires the evidenced model-rollout boundary")
+        # Validate all states before computing any evidence; incomplete diagnostics fail closed.
+        for i, row in enumerate(trace):
+            validate_state(_info(row), config, engine_seed, step=i + 1)
+        quality = navigation_stall_evidence([_info(row) for row in trace], config)
+        selection = {"takeover_step": quality["detected_step"],
+                     "reason": "unproductive_navigation_stall", "evidence": quality}
+    elif takeover_step is None:
         selection = select_takeover_point(trace, config)
     else:
         selection = {"takeover_step": takeover_step, "reason": "selected_failure",
@@ -246,7 +324,7 @@ def create_takeover_case(queue, config, engine_seed, trace, frames, *, initial_s
     reference = {"schema": "valorant-takeover-reference-v1", "takeover_step": k,
                  "state": state, "history": [{"file": name, "observation_step": k - 3 + i}
                                              for i, name in enumerate(HISTORY_FILES)]}
-    key = digest([SCHEMA, config, engine_seed, source_type, model_hash, prefix])[:16]
+    key = _case_key(config, engine_seed, source_type, model_hash, prefix, quality, source_controller)
     case = {"schema": SCHEMA, "id": key, "split": "train", "origin_split": "train",
             "purpose": "training_correction", "status": "pending", "occurrences": 1,
             "scenario": config, "engine_contract": contract(config), "engine_seed": engine_seed,
@@ -258,6 +336,11 @@ def create_takeover_case(queue, config, engine_seed, trace, frames, *, initial_s
             "source_trace_sha256": digest(trace), "history_padding": "zero",
             "limits": LIMITS.copy(), "validation_note": VALIDATION_NOTE,
             **identities(config, version)}
+    if quality is not None:
+        case["quality_failure"] = quality
+        case["title"] = "从真实长停顿状态接管；来源终局结果保持不变"
+    if source_controller is not None:
+        case["source_controller"] = source_controller
     queue = Path(queue)
     queue.mkdir(parents=True, exist_ok=True)
     destination = queue / key
@@ -343,10 +426,20 @@ def load_takeover_case(path):
     for name in HISTORY_FILES:
         _rgb(path.parent / name, contract(config)["shape"])
     final = validate_state(case.get("source_final"), config, seed)
-    if (final["is_success"] or final["step"] < k
+    quality = case.get("quality_failure")
+    if quality is not None:
+        expected = navigation_stall_evidence([r["after"] for r in prefix["actions"]], config)
+        if (case["source_type"] != "model_rollout" or quality != expected
+                or case.get("failure_evidence") != expected or expected["detected_step"] != k
+                or final["step"] <= k
+                or case.get("reason") != "unproductive_navigation_stall"):
+            raise ValueError("Quality-failure proof does not match the actual prefix and takeover boundary")
+    if ((quality is None and final["is_success"]) or final["step"] < k
             or (case["source_type"] == "model_rollout" and not final["termination_reason"])):
         raise ValueError("Takeover source does not describe an observed failed trajectory")
-    expected_id = digest([SCHEMA, config, seed, case["source_type"], case["source_model_hash"], prefix])[:16]
+    _source_controller(case.get("source_controller"), case["source_model_hash"])
+    expected_id = _case_key(config, seed, case["source_type"], case["source_model_hash"], prefix,
+                            quality, case.get("source_controller"))
     if case["id"] != expected_id:
         raise ValueError("Takeover ID does not match immutable source identity")
     return case

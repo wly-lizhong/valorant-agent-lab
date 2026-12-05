@@ -1,0 +1,25 @@
+{
+  "schema": "valorant-recording-batch-v1",
+  "id": "nav-stall-rt049",
+  "title": "真实长停顿接管 · 只录一条",
+  "source_type": "human_practice",
+  "counts": {
+    "train": 1,
+    "validation": 0
+  },
+  "view_policy": "normal_view_v1",
+  "tasks": [
+    {
+      "id": "N01",
+      "title": "N01 · 无敌人长停顿后继续走",
+      "scenario": "navigation_stall_rt049",
+      "seed": 48001,
+      "split": "train",
+      "instruction": "等待自动重放与校验（约8秒），看到接管提示后按 Enter。这里没有敌人：沿前方右侧通道转正并连续走向终点，不要挂机、不必开枪。出现任务完成后 Enter 保存；失败或失去控制按 Esc。只需1条，无需重录旧题。",
+      "scenario_hash": "779bef9f95bc444efaedf3b162dd4490b7735fbafed82c433719bf3c4c09105a",
+      "file_sha256": "f9903fc86c8a99968a0923e9594727c0687e020d5dea1135338482ea7a68d6fc",
+      "case_id": "0c0b1497fe411d97",
+      "case_identity": "4bd4612ca5d7355885af5e890b4f665d6e9c0f9f204c18fbf1069500153c4809"
+    }
+  ]
+}

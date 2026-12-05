@@ -17,33 +17,39 @@ from valorant_lab.scenario import contract, noop
 from valorant_lab.takeover import verify_takeover
 
 
-def job_fixture(tmp_path, config):
-    case, _, frames = make_case(tmp_path, config)
+def job_fixture(tmp_path, config, *, case_data=None):
+    case, source_rows, frames = case_data or make_case(tmp_path, config)
     task = tmp_path / "job/task"
     shutil.copytree(case.parent, task)
     job, raw = task.parent, task.parent / "capture"
     raw.mkdir()
-    meta = json.loads(case.read_text())
+    meta = json.loads(case.read_text(encoding='utf-8'))
+    k = meta['takeover_step']
+    initial = json.loads((case.parent/'replay-prefix.json').read_text(encoding='utf-8'))['initial_state']
+    def source_state(step, **changes):
+        value = dict(initial if step == 0 else source_rows[step-1]['info'])
+        value.update(clock='native_fixed_step', **changes)
+        return value
     write_json(job / "scenario.json", config)
     write_json(job / "request.json", {"engine_seed": 42, "split": "train", "case_id": meta["id"],
         "engine_contract": contract(config), "takeover_case_sha256": sha256(task / "case.json")})
-    boundary = state(config, 5, clock="native_fixed_step")
-    receipt = verify_takeover(task / "case.json", boundary, [frames[i] for i in range(2, 6)])
+    boundary = source_state(k)
+    receipt = verify_takeover(task / "case.json", boundary, [frames[i] for i in range(k-3, k+1)])
     write_json(raw / "takeover-verdict.json", receipt)
     write_json(raw / "takeover-handoff.json", {"schema": "valorant-native-handoff-v1",
-        "takeover_step": 5, "simulation_steps": 0, "input_released": True,
+        "takeover_step": k, "simulation_steps": 0, "input_released": True,
         "physical_controls_released": True, "before": boundary, "after": boundary,
         "source": "human", "paused_seconds": 2.})
     rows = []
-    for i in range(7):
+    for i in range(k+2):
         action = noop(config).tolist()
-        action[0] = int(i >= 5)
+        action[0] = int(i >= k)
         prior = noop(config).tolist()
-        prior[0] = int(i > 5)
+        prior[0] = int(i > k)
         rows.append({"index": i, "action": action,
-            "before": state(config, i, clock="native_fixed_step", action_applied=prior),
-            "after": state(config, i + 1, clock="native_fixed_step", action_applied=action),
-            "phase": "agent_replay" if i < 5 else "human_correction",
+            "before": source_state(i, action_applied=prior),
+            "after": source_state(i + 1, action_applied=action),
+            "phase": "agent_replay" if i < k else "human_correction",
             "timing": {"clock": "native_fixed_step", "alignment": "rendered_pre_action_v1",
                        "input_sampled": 10. + i * .05, "completed": 10.05 + i * .05,
                        "simulation_dt": .05}})
@@ -52,11 +58,11 @@ def job_fixture(tmp_path, config):
     rows[-1]["after"].update(is_success=True, termination_reason="success")
     (raw / "steps.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     write_json(raw / "native.json", {"schema": "valorant-native-v1", "source": "human",
-        "engine": contract(config)["engine"], "engine_seed": 42, "steps": 7,
+        "engine": contract(config)["engine"], "engine_seed": 42, "steps": k+2,
         "completion_rule": config.get("completion_rule", "ordered_waypoints"),
         "visual_revision": "fixed-step-visuals-v4", "final": rows[-1]["after"],
         "accepted": True, "complete": True, "quality_issues": [],
-        "takeover": {"verified": True, "resumed": True, "takeover_step": 5}})
+        "takeover": {"verified": True, "resumed": True, "takeover_step": k}})
     return job, rows
 
 

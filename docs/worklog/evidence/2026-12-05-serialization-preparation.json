@@ -1,0 +1,232 @@
+{
+  "batch": "rt031",
+  "compute_seconds": 153.39041417837143,
+  "learning_updates": 0,
+  "promoted": false,
+  "decision": "encoding_and_paired_flow_passed",
+  "encoding_pairs": [
+    {
+      "id": "12078/dev-aim_offset-20",
+      "before_ms": 24.71998892724514,
+      "after_ms": 1.4090519398450851,
+      "before_late": 1,
+      "after_late": 0
+    },
+    {
+      "id": "12078/dev-kill_continue-21",
+      "before_ms": 24.455776438117027,
+      "after_ms": 1.5230793505907059,
+      "before_late": 1,
+      "after_late": 0
+    },
+    {
+      "id": "12078/E01",
+      "before_ms": 24.189723655581474,
+      "after_ms": 1.3818703591823578,
+      "before_late": 1,
+      "after_late": 0
+    },
+    {
+      "id": "12079/E01",
+      "before_ms": 24.328235536813736,
+      "after_ms": 1.3384465128183365,
+      "before_late": 1,
+      "after_late": 0
+    }
+  ],
+  "episodes": [
+    {
+      "id": "dev-aim_offset-20",
+      "condition": "baseline",
+      "sampling_seed": 12078,
+      "strict_success": true,
+      "first_hit": 1.0499997,
+      "kill_to_motion_seconds": 0.5499995,
+      "longest_stopped_seconds": 1.5499992,
+      "shots_without_live_target": 0,
+      "late_commands": 1,
+      "late_fraction": 0.014285714285714285,
+      "effective_observation_hz": 19.920118451251977,
+      "first_exchange_encode_ms": 24.71998892724514,
+      "serialization_prepare_ms": 0,
+      "observation_to_effect_ms": {
+        "50": 66.42604898661375,
+        "95": 67.07076178863645,
+        "99": 78.36469894275068
+      },
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        70
+      ]
+    },
+    {
+      "id": "dev-aim_offset-20",
+      "condition": "combined",
+      "sampling_seed": 12078,
+      "strict_success": true,
+      "first_hit": 0.65000004,
+      "kill_to_motion_seconds": 0.29999971000000003,
+      "longest_stopped_seconds": 0.8999998,
+      "shots_without_live_target": 0,
+      "late_commands": 0,
+      "late_fraction": 0.0,
+      "effective_observation_hz": 19.923117654925292,
+      "first_exchange_encode_ms": 1.4090519398450851,
+      "serialization_prepare_ms": 14.976490288972855,
+      "observation_to_effect_ms": {
+        "50": 66.41779281198978,
+        "95": 66.4601600728929,
+        "99": 72.55756370723242
+      },
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        61
+      ]
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "condition": "combined",
+      "sampling_seed": 12078,
+      "strict_success": true,
+      "first_hit": 2.3999984,
+      "kill_to_motion_seconds": 0.2999997000000003,
+      "longest_stopped_seconds": 1.5999992,
+      "shots_without_live_target": 0,
+      "late_commands": 0,
+      "late_fraction": 0.0,
+      "effective_observation_hz": 19.956203125926702,
+      "first_exchange_encode_ms": 1.5230793505907059,
+      "serialization_prepare_ms": 13.962149620056152,
+      "observation_to_effect_ms": {
+        "50": 66.43962673842907,
+        "95": 67.45159290730953,
+        "99": 69.70892235636715
+      },
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        90
+      ]
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "condition": "baseline",
+      "sampling_seed": 12078,
+      "strict_success": true,
+      "first_hit": 16.949913,
+      "kill_to_motion_seconds": 0.39999400000000307,
+      "longest_stopped_seconds": 5.89991,
+      "shots_without_live_target": 0,
+      "late_commands": 1,
+      "late_fraction": 0.002631578947368421,
+      "effective_observation_hz": 19.983085378670733,
+      "first_exchange_encode_ms": 24.455776438117027,
+      "serialization_prepare_ms": 0,
+      "observation_to_effect_ms": {
+        "50": 66.41339231282473,
+        "95": 66.88039666041732,
+        "99": 69.16177241131663
+      },
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        380
+      ]
+    },
+    {
+      "id": "E01",
+      "condition": "baseline",
+      "sampling_seed": 12078,
+      "strict_success": true,
+      "first_hit": 0.35000008,
+      "kill_to_motion_seconds": 0.64999962,
+      "longest_stopped_seconds": 0.94999975,
+      "shots_without_live_target": 0,
+      "late_commands": 1,
+      "late_fraction": 0.010309278350515464,
+      "effective_observation_hz": 19.939775197005666,
+      "first_exchange_encode_ms": 24.189723655581474,
+      "serialization_prepare_ms": 0,
+      "observation_to_effect_ms": {
+        "50": 66.43142364919186,
+        "95": 66.54893103986979,
+        "99": 68.20432856678968
+      },
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        97
+      ]
+    },
+    {
+      "id": "E01",
+      "condition": "combined",
+      "sampling_seed": 12078,
+      "strict_success": true,
+      "first_hit": 0.35000008,
+      "kill_to_motion_seconds": 0.64999962,
+      "longest_stopped_seconds": 0.94999975,
+      "shots_without_live_target": 0,
+      "late_commands": 0,
+      "late_fraction": 0.0,
+      "effective_observation_hz": 19.95225307717152,
+      "first_exchange_encode_ms": 1.3818703591823578,
+      "serialization_prepare_ms": 8.024346083402634,
+      "observation_to_effect_ms": {
+        "50": 66.480353474617,
+        "95": 67.96904234215617,
+        "99": 71.4957371354103
+      },
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        97
+      ]
+    },
+    {
+      "id": "E01",
+      "condition": "combined",
+      "sampling_seed": 12079,
+      "strict_success": true,
+      "first_hit": 0.35000008,
+      "kill_to_motion_seconds": 0.7499996199999999,
+      "longest_stopped_seconds": 1.0499997,
+      "shots_without_live_target": 0,
+      "late_commands": 0,
+      "late_fraction": 0.0,
+      "effective_observation_hz": 19.960628549238642,
+      "first_exchange_encode_ms": 1.3384465128183365,
+      "serialization_prepare_ms": 7.973838597536087,
+      "observation_to_effect_ms": {
+        "50": 66.44387543201447,
+        "95": 67.73836351931094,
+        "99": 71.86445116996767
+      },
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        104
+      ]
+    },
+    {
+      "id": "E01",
+      "condition": "baseline",
+      "sampling_seed": 12079,
+      "strict_success": true,
+      "first_hit": 0.35000008,
+      "kill_to_motion_seconds": 0.7499996199999999,
+      "longest_stopped_seconds": 1.0499997,
+      "shots_without_live_target": 0,
+      "late_commands": 1,
+      "late_fraction": 0.009615384615384616,
+      "effective_observation_hz": 19.944436654638224,
+      "first_exchange_encode_ms": 24.328235536813736,
+      "serialization_prepare_ms": 0,
+      "observation_to_effect_ms": {
+        "50": 66.44406076520681,
+        "95": 66.53830762952566,
+        "99": 66.5759677067399
+      },
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        104
+      ]
+    }
+  ],
+  "initial_state_pairs_equal": true
+}

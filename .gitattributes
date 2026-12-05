@@ -5,3 +5,7 @@
 # Preserve bytes for hash-bound recording assets across platforms
 configs/*b003*.json -text
 assets/b003-corrections/** -text
+
+# Hash-bound N01 task assets keep their reviewed bytes on every OS.
+configs/*navigation_stall*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+assets/navigation-stall-correction/** -text

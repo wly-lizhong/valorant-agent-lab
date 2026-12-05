@@ -1,0 +1,322 @@
+{
+  "status": "completed",
+  "seconds": 246.61578402668238,
+  "engine_sessions": 6,
+  "learning_updates": 0,
+  "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "head_sha256": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+  "clock": "unpaused60Hz physics,20Hz observation and causal action pipeline",
+  "sampling_seed": 12078,
+  "episodes": [
+    {
+      "id": "dev-startup_recovery-20",
+      "condition": "baseline",
+      "strict_success": false,
+      "simulation_seconds": 59.999256,
+      "wall_seconds": 60.011553132906556,
+      "observations": 1199,
+      "effective_observation_hz": 19.979486239001268,
+      "skipped_observations": 1,
+      "late_commands": 1,
+      "late_fraction": 0.0008340283569641367,
+      "expired_slots": 0,
+      "first_effective_action": null,
+      "first_motion": null,
+      "first_shot": null,
+      "first_hit": null,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "shots_without_live_target": 0,
+      "kill_to_motion_seconds": null,
+      "longest_stopped_seconds": 59.999256,
+      "forward_changes_per_second": 0.0,
+      "forward_pulses_le_100ms": 0,
+      "inference_ms": {
+        "50": 24.11976084113121,
+        "95": 27.271960861980915,
+        "99": 29.73746187984943
+      },
+      "cycle_ms": {
+        "50": 49.47965405881405,
+        "95": 51.03696193546057,
+        "99": 52.29172118008137
+      },
+      "image_age_ms": {
+        "50": 4.951367154717445,
+        "95": 5.688886716961861,
+        "99": 6.331037431955336
+      },
+      "observation_to_effect_ms": {
+        "50": 66.43576174974442,
+        "95": 66.73168875277042,
+        "99": 68.76465708017349
+      },
+      "complete_physical_history_available": true,
+      "accepted_partial_count": 0,
+      "accepted_unexecuted_count": 1
+    },
+    {
+      "id": "dev-startup_recovery-20",
+      "condition": "sampled",
+      "strict_success": true,
+      "simulation_seconds": 4.700006,
+      "wall_seconds": 4.713040050119162,
+      "observations": 94,
+      "effective_observation_hz": 19.94466395370932,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "late_fraction": 0.0,
+      "expired_slots": 0,
+      "first_effective_action": 0.7166666666666667,
+      "first_motion": 0.74999994,
+      "first_shot": null,
+      "first_hit": null,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "shots_without_live_target": 0,
+      "kill_to_motion_seconds": null,
+      "longest_stopped_seconds": 0.7,
+      "forward_changes_per_second": 2.765953915803512,
+      "forward_pulses_le_100ms": 5,
+      "inference_ms": {
+        "50": 24.023032747209072,
+        "95": 27.229161188006398,
+        "99": 28.074907585978508
+      },
+      "cycle_ms": {
+        "50": 49.42671675235033,
+        "95": 50.77689019963145,
+        "99": 55.663647558539914
+      },
+      "image_age_ms": {
+        "50": 4.465661942958832,
+        "95": 5.878226738423108,
+        "99": 10.697409976273674
+      },
+      "observation_to_effect_ms": {
+        "50": 66.48235023021698,
+        "95": 67.18363277614117,
+        "99": 68.61749805510041
+      },
+      "complete_physical_history_available": true,
+      "accepted_partial_count": 0,
+      "accepted_unexecuted_count": 1
+    },
+    {
+      "id": "E01",
+      "condition": "baseline",
+      "strict_success": true,
+      "simulation_seconds": 5.0500107,
+      "wall_seconds": 5.070206839591265,
+      "observations": 101,
+      "effective_observation_hz": 19.920291853052316,
+      "skipped_observations": 0,
+      "late_commands": 0,
+      "late_fraction": 0.0,
+      "expired_slots": 0,
+      "first_effective_action": 0.31666666666666665,
+      "first_motion": 1.1499996,
+      "first_shot": 0.35000008,
+      "first_hit": 0.35000008,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "kill_to_motion_seconds": 0.7999995199999999,
+      "longest_stopped_seconds": 1.0999997,
+      "forward_changes_per_second": 0.9900969120718893,
+      "forward_pulses_le_100ms": 2,
+      "inference_ms": {
+        "50": 23.86707440018654,
+        "95": 27.271684259176254,
+        "99": 28.422104194760323
+      },
+      "cycle_ms": {
+        "50": 49.41174387931824,
+        "95": 51.033031195402145,
+        "99": 53.66772226989269
+      },
+      "image_age_ms": {
+        "50": 4.172179847955704,
+        "95": 4.762943834066391,
+        "99": 8.759954944252968
+      },
+      "observation_to_effect_ms": {
+        "50": 60.33333111554384,
+        "95": 66.52614576742053,
+        "99": 66.67325219139464
+      },
+      "complete_physical_history_available": true,
+      "accepted_partial_count": 0,
+      "accepted_unexecuted_count": 1
+    },
+    {
+      "id": "E01",
+      "condition": "sampled",
+      "strict_success": true,
+      "simulation_seconds": 4.850008,
+      "wall_seconds": 4.868554629385471,
+      "observations": 97,
+      "effective_observation_hz": 19.92377766792025,
+      "skipped_observations": 0,
+      "late_commands": 1,
+      "late_fraction": 0.010309278350515464,
+      "expired_slots": 0,
+      "first_effective_action": 0.31666666666666665,
+      "first_motion": 1.1499996,
+      "first_shot": 0.35000008,
+      "first_hit": 0.35000008,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "kill_to_motion_seconds": 0.7999995199999999,
+      "longest_stopped_seconds": 1.0999997,
+      "forward_changes_per_second": 0.6185556807328978,
+      "forward_pulses_le_100ms": 0,
+      "inference_ms": {
+        "50": 23.975471034646034,
+        "95": 26.809798553586003,
+        "99": 27.728168144822117
+      },
+      "cycle_ms": {
+        "50": 49.260977655649185,
+        "95": 50.933881476521485,
+        "99": 55.03360569477053
+      },
+      "image_age_ms": {
+        "50": 4.723653197288513,
+        "95": 5.387618020176886,
+        "99": 9.22791540622699
+      },
+      "observation_to_effect_ms": {
+        "50": 61.12096272408962,
+        "95": 66.49201828986406,
+        "99": 67.31224529445174
+      },
+      "complete_physical_history_available": true,
+      "accepted_partial_count": 0,
+      "accepted_unexecuted_count": 1
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "condition": "baseline",
+      "strict_success": false,
+      "simulation_seconds": 59.999256,
+      "wall_seconds": 60.01927273161709,
+      "observations": 1200,
+      "effective_observation_hz": 19.99357781901048,
+      "skipped_observations": 0,
+      "late_commands": 2,
+      "late_fraction": 0.0016666666666666668,
+      "expired_slots": 0,
+      "first_effective_action": 0.06666666666666667,
+      "first_motion": null,
+      "first_shot": 6.7000327,
+      "first_hit": null,
+      "shots": 2,
+      "hits": 0,
+      "kills": 0,
+      "shots_without_live_target": 0,
+      "kill_to_motion_seconds": null,
+      "longest_stopped_seconds": 59.999256,
+      "forward_changes_per_second": 0.0,
+      "forward_pulses_le_100ms": 0,
+      "inference_ms": {
+        "50": 24.6270764619112,
+        "95": 28.084860183298588,
+        "99": 29.471050053834915
+      },
+      "cycle_ms": {
+        "50": 49.42537751048803,
+        "95": 51.19976894930005,
+        "99": 55.95051154494285
+      },
+      "image_age_ms": {
+        "50": 4.300575703382492,
+        "95": 5.17938481643796,
+        "99": 5.7858931086957455
+      },
+      "observation_to_effect_ms": {
+        "50": 66.41317345201969,
+        "95": 66.69029518961906,
+        "99": 69.59495589137077
+      },
+      "complete_physical_history_available": true,
+      "accepted_partial_count": 0,
+      "accepted_unexecuted_count": 1
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "condition": "sampled",
+      "strict_success": true,
+      "simulation_seconds": 55.79932,
+      "wall_seconds": 55.81395137682557,
+      "observations": 1116,
+      "effective_observation_hz": 19.995000756448373,
+      "skipped_observations": 0,
+      "late_commands": 1,
+      "late_fraction": 0.0008960573476702509,
+      "expired_slots": 0,
+      "first_effective_action": 0.06666666666666667,
+      "first_motion": 3.1999977,
+      "first_shot": 53.24936,
+      "first_hit": 53.24936,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "shots_without_live_target": 0,
+      "kill_to_motion_seconds": 0.34999399999999525,
+      "longest_stopped_seconds": 19.499703,
+      "forward_changes_per_second": 0.5555623258491322,
+      "forward_pulses_le_100ms": 15,
+      "inference_ms": {
+        "50": 25.545787997543812,
+        "95": 29.059922322630882,
+        "99": 30.63600733876228
+      },
+      "cycle_ms": {
+        "50": 49.437631852924824,
+        "95": 51.111726090312004,
+        "99": 52.73126242682338
+      },
+      "image_age_ms": {
+        "50": 4.395108669996262,
+        "95": 5.167462397366762,
+        "99": 5.9732590802013865
+      },
+      "observation_to_effect_ms": {
+        "50": 66.42740685492754,
+        "95": 66.90339148044586,
+        "99": 68.30319257453081
+      },
+      "complete_physical_history_available": true,
+      "accepted_partial_count": 0,
+      "accepted_unexecuted_count": 1
+    }
+  ],
+  "resources": {
+    "robustness018": {
+      "samples": 546,
+      "gpu_mean_percent": 23.58974358974359,
+      "peak_memory_mib": 1062.0
+    },
+    "realtime018": {
+      "samples": 124,
+      "gpu_mean_percent": 20.798387096774192,
+      "peak_memory_mib": 864.0
+    }
+  },
+  "compute_used_seconds": 1349.6487328764051,
+  "total_engine_sessions": 78,
+  "promoted": false,
+  "limitations": [
+    "Only three realtime paired scenarios",
+    "E01sampled late1/97=1.031%, above original1% individual-run threshold",
+    "Accepted but unexecuted commands retained in count",
+    "Sampled kill_continue21 first hit53.25s and longest stop19.50s; not fluid",
+    "No weight update, probability decoding and hybrid controller gains only"
+  ]
+}

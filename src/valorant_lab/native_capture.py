@@ -37,7 +37,7 @@ def _takeover_provenance(job, request, case):
     verification = json.loads(verdict.read_text(encoding="utf-8")) if verdict.is_file() else None
     handoff = raw / "takeover-handoff.json"
     events = [json.loads(handoff.read_text(encoding="utf-8"))] if handoff.is_file() else []
-    return {
+    provenance = {
         "case_id": case["id"], "case_sha256": request["takeover_case_sha256"],
         "source_split": "train", "source_engine_seed": case["engine_seed"],
         "source_scenario_hash": digest(case["scenario"]),
@@ -48,6 +48,13 @@ def _takeover_provenance(job, request, case):
         "reference_sha256": case["files"]["takeover-reference.json"],
         "verification": verification, "events": events,
     }
+    if case.get("quality_failure") is not None:
+        provenance.update(quality_failure=case["quality_failure"],
+                          source_final=case["source_final"],
+                          source_trace_sha256=case["source_trace_sha256"])
+    if case.get("source_controller") is not None:
+        provenance["source_controller"] = case["source_controller"]
+    return provenance
 
 
 def _check_native_handoff(correction, before):

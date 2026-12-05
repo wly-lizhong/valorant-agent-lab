@@ -1,0 +1,45 @@
+{
+  "schema": "navigation-stall-preflight-v1",
+  "status": "passed",
+  "created_at": "2026-12-04T19:46:39.824777+00:00",
+  "batch_sha256": "1c8a3c956b9abed89ec5ad82a1ceb2e9410c6c53e4964e9588c79d5e6ba281eb",
+  "approved_task_ids": [
+    "N01"
+  ],
+  "linux_verified": true,
+  "windows_verified": true,
+  "full_prefix_steps": 154,
+  "source_final_success": true,
+  "no_expert_samples": true,
+  "human_input_feel_tested": false,
+  "source_files": {
+    "src/valorant_lab/takeover.py": "72fb7ee5d30bb2cc0f7dba75a6f3c80d3a2f3aafeadb605c7e90a2e3479d6c31",
+    "src/valorant_lab/native_capture.py": "9d6c24aadf22c70775d0d885b0cbb793023390359ba067d363e280ec1b611e4d",
+    "src/valorant_lab/windows_app.py": "1ddf9e20da3c4a63201658678ec4946ba5952ff578678e44d840dfd42bd699ad",
+    "src/valorant_lab/recording_batch.py": "0e04ac465bb048418d7ab8fdcf4ac21f77b873fce2e86a0b14171ba2c21f2699",
+    "src/valorant_lab/dataset.py": "ce011cbfa0f44dca6cfc1107c81e82db6221536f2a68bb16460fb8990eabbbe1",
+    "scripts/record_navigation_correction.py": "e9e6c43c6dac97333c4e4897a465da8696c156847e4faa129c7f8f2af86444d3"
+  },
+  "data_files": {
+    "assets/navigation-stall-correction/0c0b1497fe411d97/case.json": "4517459e9069628680dcea40a5604dc02c083d5074dde9feb6d0140924b7aa85",
+    "assets/navigation-stall-correction/0c0b1497fe411d97/history-0.png": "bcaa690296665993a9eae60123338974d05b2a1f382ba3945b3ad62f399a664a",
+    "assets/navigation-stall-correction/0c0b1497fe411d97/history-1.png": "178dc0e517f8bea387de835ce8d52db733498f01750b0f6dd7451e72e85507bc",
+    "assets/navigation-stall-correction/0c0b1497fe411d97/history-2.png": "28ba235a7efcdf22ed362b2c31d8d0b2dbe483b23945d9fddafdcb05f038c8d1",
+    "assets/navigation-stall-correction/0c0b1497fe411d97/history-3.png": "c2ad8541efa079eedab66b853cd2fe2ce67d55fff09e659ccc4fd0297625a204",
+    "assets/navigation-stall-correction/0c0b1497fe411d97/replay-prefix.json": "13e54d4b44312c7d5ddd943104caa89e1ad3bcab33581cda969ee3e25d8209b7",
+    "assets/navigation-stall-correction/0c0b1497fe411d97/takeover-reference.json": "a400c70251b5436f79495b6b20e69df37af61ff5c188ea5c3d07f41cbff662e8",
+    "configs/navigation_stall_rt049.json": "f9903fc86c8a99968a0923e9594727c0687e020d5dea1135338482ea7a68d6fc",
+    "docs/navigation-stall-correction.md": "9a75e31c4a186aaab9fef848040b66bebf3ce3b7c9d9fc12219f8c2b6af7a079"
+  },
+  "model_improvement": false,
+  "distribution": "repository_bundle",
+  "release_packaging": {
+    "observed_at": "2026-12-05T10:20:40+08:00",
+    "previous_preflight_sha256": "2e577daf3acf2fcf4ef7ee866d1bae0995047b832913f9ed7871274f9e329a6c",
+    "source_files_unchanged": true,
+    "case_and_prefix_bytes_unchanged": true,
+    "only_data_hash_change": "docs/navigation-stall-correction.md",
+    "native_release_recheck": "154-step native replay and first-human boundary passed with unchanged published engine overlay",
+    "publication_status": "See WL-20261205-25 and Git history; not a runtime status flag"
+  }
+}

@@ -31,3 +31,6 @@ assets.local.json
 !/assets/lotus-assets.zip
 !/assets/lotus-assets.sha256
 !/assets/NOTICE.md
+
+# Reviewed N01 train takeover; no models or human recordings.
+!/assets/navigation-stall-correction/

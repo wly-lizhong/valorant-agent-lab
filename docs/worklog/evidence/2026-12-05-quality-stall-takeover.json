@@ -1,0 +1,106 @@
+{
+  "schema": "rt049-quality-takeover-summary-v1",
+  "observed_at": "2026-12-04T19:55:17.373405+00:00",
+  "case_id": "0c0b1497fe411d97",
+  "case_sha256": "4517459e9069628680dcea40a5604dc02c083d5074dde9feb6d0140924b7aa85",
+  "source_episode": "train-r048-1de0c3ca82514558-0",
+  "source_final_success": true,
+  "quality_failure": {
+    "schema": "valorant-quality-failure-v1",
+    "kind": "stationary_no_enemy_v1",
+    "rule": {
+      "minimum_seconds": 3.0,
+      "max_speed_m_s": 0.1,
+      "max_displacement_m": 0.02
+    },
+    "onset_step": 95,
+    "detected_step": 154,
+    "window_steps": 60,
+    "actual_action_seconds": 3.0,
+    "stationary_state_span_seconds": 2.95
+  },
+  "source_models": {
+    "policy_model_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+    "validity_model_sha256": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+    "aim_model_sha256": "9469a0a713d080a055f2165d1a9e9757f8200fb01331c597f15ecd355479c392"
+  },
+  "linux": {
+    "full_prefix_states_verified": 154,
+    "four_frame_history": true,
+    "success": true
+  },
+  "windows": {
+    "full_prefix_replayed": 154,
+    "four_frame_history": true,
+    "first_human_boundary": true,
+    "expert_samples": 0,
+    "seconds": 14.925345600000583,
+    "human_input_feel_tested": false
+  },
+  "memory": {
+    "status": "passed",
+    "case_id": "0c0b1497fe411d97",
+    "prefix_frames": 154,
+    "chunk_lengths": [
+      64,
+      64,
+      26
+    ],
+    "expert_frames": 0,
+    "learning_updates": 0,
+    "source_actions_matched": 155,
+    "state_max_abs": [
+      0.0,
+      0.0
+    ],
+    "first_human_frame_forward_probability": [
+      0.9813507795333862,
+      0.018602784723043442,
+      4.645352601073682e-05
+    ],
+    "seconds": 3.0286661237478256,
+    "limitation": "No human labels and no model improvement; proves chronological warmup and actual action/RNG identity for this question only."
+  },
+  "cloud": {
+    "total_seconds": 36.971610363572836,
+    "engine_sessions": 1,
+    "updates": 0,
+    "recoveries": 1,
+    "active_job": null
+  },
+  "tests": {
+    "local_contracts": "125 passed,3 skipped (optional Torch/SB3)",
+    "changed_native_subset": "34 passed after provenance extension",
+    "cloud_native_subset": "34 passed",
+    "entry": "5 passed"
+  },
+  "first_errors": [
+    "Local pytest parent directory missing; created task-owned parent, did not modify application behavior",
+    "Local fixture default GBK decoded UTF-8 incorrectly; new fixtures explicit UTF-8 and run UTF-8 mode",
+    "Entry synthetic fixture omitted configs mkdir; fixed fixture",
+    "Cloud memory probe treated list probability as ndarray; first failure retained, one explicit recovery"
+  ],
+  "promoted": false,
+  "human_labels_available": false,
+  "learning_effect": "not tested",
+  "published": false,
+  "resources": {
+    "rt048_collection_gpu_samples": 60,
+    "rt048_collection_gpu_mean_percent": 20.133333333333333,
+    "rt048_collection_gpu_max_percent": 44,
+    "rt048_collection_vram_max_mib": 1038,
+    "scope": "Includes collection startup and preflight, not pure training",
+    "rt049_training_updates": 0,
+    "rt049_gpu_sampling": "Not measured separately; CUDA warmup verified",
+    "final_gpu_snapshot": "0 percent,65MiB",
+    "cpu_phase_metrics": "not sampled this batch"
+  },
+  "cleanup": {
+    "status": "blocked_by_policy",
+    "action": "Remove only current rt049 rebuildable synthetic pytest fixtures",
+    "estimated_mib": 12.84,
+    "removed_bytes": 0,
+    "reason": "Automatic approval rejection: blocked by policy",
+    "retried_via_other_tool": false
+  }
+}

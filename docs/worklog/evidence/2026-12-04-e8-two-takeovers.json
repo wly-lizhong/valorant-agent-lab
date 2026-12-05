@@ -1,0 +1,153 @@
+{
+  "schema": "e8-two-takeover-handoff-v1",
+  "observed_at": "2026-12-03T22:27:39.119336+00:00",
+  "source_model_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "base_commit": "e07c848e0810d33bcfe6bd749fea05148ccf7ded",
+  "linux": {
+    "status": "passed",
+    "learning_updates": 0,
+    "expert_labels": 0,
+    "cases": [
+      {
+        "task": "E01",
+        "case_id": "83c37be6c6b54ec5",
+        "case_identity": "0a586ca4b9b1944105f49bf18e49bd28f80d7bb5de3293dc9dd97e1e0ccdeae4",
+        "scenario": "b003-move_engage-train-02",
+        "scenario_hash": "28ac86a4d1b2d3334e6bde9f535e2210f7babaf15518b65ac5b39ccb502c29c4",
+        "engine_seed": 2615,
+        "takeover_step": 3,
+        "verification_usable": true,
+        "files": {
+          "replay-prefix.json": "4737758ee2b60f8092b52fdb49115a2f3127d54b074a0aa936304a9b22a10110",
+          "takeover-reference.json": "bd7872bf935044870329520232435b1b181619b8452243a7061efb71ad8224aa",
+          "history-0.png": "0fd75437e110bd429b98527f4ff6395357ec6bc1d4a16cca14d82c222d1d4b7f",
+          "history-1.png": "e5e17e56c9eb6a89264e53ac1b3166476a58ab5c2dae43b0ad95bc22d76beffc",
+          "history-2.png": "92baed444d90cd83c20725feb9b548518e037a6c3f93ed42c4f3e8d1a40c9a86",
+          "history-3.png": "41deef4c8943f4cf2749205b287e5ba4535aed1a8fb9b0fdac07c0fe99dc86e3",
+          "case.json": "0980f40a44984d94ea3d3cea4ddf1efdca61548f31754237c3c409bc17dd340e"
+        }
+      },
+      {
+        "task": "E02",
+        "case_id": "c21723038d2078e4",
+        "case_identity": "dc81ee0cb4c670eaacb4375adeee7915c6252e85e40003ea65f34c23fde85c3f",
+        "scenario": "b003-move_engage-train-00",
+        "scenario_hash": "36d22918da2241f9be0d771391575a54dcaa8ecb784f297dcdb26de3ec481f58",
+        "engine_seed": 2613,
+        "takeover_step": 24,
+        "verification_usable": true,
+        "files": {
+          "replay-prefix.json": "f3379c2ef9581032f1062da9cfd11814ec163f2b29a4f36cd53eeb323e6fc4c0",
+          "takeover-reference.json": "c62b2856655346bed3287357306a6fea66b0133b05406a948718927c6a70c848",
+          "history-0.png": "6a6fa3740c1eba6eb2229451a6066990d9251aea9e254cda15d1bdc5776683e4",
+          "history-1.png": "16cbd8996e4f3d0ef0626e51e18c0c53540a58de9954ff77c6a9bc82a5246c6a",
+          "history-2.png": "84792b20373c35ef6a4660499e2115972bb2749ad50ac20ef9f785660b6f405c",
+          "history-3.png": "f2ac6aa5e57a99714f3b2fb9358bab54db65710ea47a3bcaa154b5bb295723dc",
+          "case.json": "a5bfd09c2eb78a63f4ac26fba71a6e841d47c3ff102c226fe0351b56621e357e"
+        }
+      }
+    ],
+    "seconds": 18.82976988889277,
+    "runtime_verified_at_end": true,
+    "archive_sha256": "a901493d182913b389d94a66f17467cf9d8ba124bd21f09271e8e4cf1aced7ad",
+    "archive_bytes": 358865
+  },
+  "windows": {
+    "status": "passed",
+    "platform": "Windows",
+    "model_loaded": false,
+    "expert_samples": 0,
+    "episodes": [
+      {
+        "case_id": "83c37be6c6b54ec5",
+        "scenario": "b003-move_engage-train-02",
+        "steps": 9,
+        "source": "script_test",
+        "accepted": false,
+        "quality_issues": [],
+        "verified": true,
+        "first_human_verified": true,
+        "validation_errors": [],
+        "first_errors": [],
+        "episode": "episode-23b00e41b21d432c"
+      },
+      {
+        "case_id": "c21723038d2078e4",
+        "scenario": "b003-move_engage-train-00",
+        "steps": 30,
+        "source": "script_test",
+        "accepted": false,
+        "quality_issues": [],
+        "verified": true,
+        "first_human_verified": true,
+        "validation_errors": [],
+        "first_errors": [],
+        "episode": "episode-385e566eca554256"
+      }
+    ],
+    "started": 1796336364.9008186,
+    "finished": 1796336381.1758666
+  },
+  "package": {
+    "files": 21,
+    "archive_bytes": 371960,
+    "archive_sha256": "9b5c3927250b5c561c18c77095ac88309cec12cbde5e80e44761797e7457f0e1",
+    "manifest_sha256": "a976a54066ea35d47e005879bbed1056d761950260bbafb21a3195af6bd702b2",
+    "base_files": 8,
+    "linux_cases": 2,
+    "windows_cases": 2
+  },
+  "installer": {
+    "status": "passed",
+    "archive_sha256": "9b5c3927250b5c561c18c77095ac88309cec12cbde5e80e44761797e7457f0e1",
+    "cases": [
+      "archive_hash",
+      "compatible_install",
+      "idempotent_install",
+      "preserve_conflict",
+      "reject_missing_recorder"
+    ],
+    "new_files": 21
+  },
+  "entry_tests": {
+    "passed": 4,
+    "seconds": 0.5
+  },
+  "script_test_expert_samples": 0,
+  "train_records_required": 2,
+  "old18_rerecord_required": false,
+  "learning_updates": 0,
+  "published": false,
+  "first_real_human_recording": "pending",
+  "compute": {
+    "batch": "repetition066",
+    "used_seconds": 1688.7394471187145,
+    "limit_seconds": 5400,
+    "active": null
+  },
+  "server_snapshot": {
+    "training_running": false,
+    "evaluation_running": false,
+    "gpu_utilization_percent": 0,
+    "gpu_memory_mib": 65,
+    "gpu_total_mib": 16384,
+    "compute_processes": 0
+  },
+  "limits": [
+    "Two prefix replays and native handoff are engineering tests, not autonomous success",
+    "Other Windows computer performance and real human interaction remain unverified",
+    "V01-V06 not seen in latest demos release; original12validation remain isolated"
+  ],
+  "native_goal_status": "paused",
+  "native_goal_updated_at": 1796336912,
+  "workflow_next_check_at": null,
+  "cleanup": {
+    "status": "rejected_by_automatic_review",
+    "reason_returned": "blocked by policy",
+    "targets": [
+      "pytest-e8-074",
+      "portable-e8-test"
+    ],
+    "action": "preserved; no alternate deletion attempt"
+  }
+}

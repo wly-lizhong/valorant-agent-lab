@@ -1,0 +1,1710 @@
+{
+  "status": "completed",
+  "seconds": 1.182008696720004,
+  "learning_updates": 0,
+  "engine_sessions": 0,
+  "train_eligible": false,
+  "episodes": [
+    {
+      "id": "baseline-E01",
+      "frames": 101,
+      "seconds": 5.0500107,
+      "mode_counts": {
+        "combat": 15,
+        "observation_hold": 4,
+        "navigation": 82
+      },
+      "visible_rejected": 0,
+      "visible_accepted": 7,
+      "nav_forward_suppressed": 0,
+      "stationary_intervals": [
+        {
+          "begin": 0,
+          "end": 1.0999997,
+          "seconds": 1.0999997,
+          "modes": {
+            "combat": 15,
+            "observation_hold": 4,
+            "navigation": 3
+          },
+          "nav_forward": 1,
+          "final_forward": 1,
+          "accepted_target": 15,
+          "visible_target": 7,
+          "aligned": 10,
+          "probability": {
+            "min": 2.8571186703629792e-05,
+            "mean": 0.6777691094512193,
+            "max": 0.9985985159873962
+          },
+          "true_error": {
+            "min": 0.24708156,
+            "mean": 0.24865716,
+            "max": 0.2502292
+          },
+          "predicted_forward_changes": 1
+        }
+      ],
+      "navigation_idle_intervals": [],
+      "navigation_flip_count": 5,
+      "nav_flip_two_back_matches": 4,
+      "first_flips": [
+        {
+          "index": 21,
+          "time": 1.0499997,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": false
+        },
+        {
+          "index": 22,
+          "time": 1.0999997,
+          "from_value": 1,
+          "to_value": 0,
+          "two_back_matches": true
+        },
+        {
+          "index": 23,
+          "time": 1.1499996,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": true
+        },
+        {
+          "index": 24,
+          "time": 1.1999996,
+          "from_value": 1,
+          "to_value": 0,
+          "two_back_matches": true
+        },
+        {
+          "index": 25,
+          "time": 1.2499995,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": true
+        }
+      ],
+      "navigation_lag1": {
+        "n": 81,
+        "same_fraction": 0.9382716049382716
+      },
+      "navigation_lag2": {
+        "n": 80,
+        "same_fraction": 0.975
+      },
+      "late": [],
+      "accepted_unexecuted": [
+        101
+      ],
+      "last_receipt": 101,
+      "last_tick": 302,
+      "complete_actual_history": true,
+      "near_visible_aims": [
+        {
+          "begin": 0,
+          "mode": "combat",
+          "accepted": true,
+          "prob": 0.9974518418312073,
+          "error": [
+            -0.20000000000000284,
+            -0.4399999999999977
+          ],
+          "true_error": 0.2502292,
+          "box": [
+            126,
+            70,
+            130,
+            83
+          ],
+          "aligned": true
+        },
+        {
+          "begin": 0.30000004,
+          "mode": "combat",
+          "accepted": true,
+          "prob": 0.9983440637588501,
+          "error": [
+            -0.20000000000000284,
+            -0.4399999999999977
+          ],
+          "true_error": 0.24708156,
+          "box": [
+            126,
+            70,
+            130,
+            83
+          ],
+          "aligned": true
+        },
+        {
+          "begin": 5.00001,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 0.0002867742150556296,
+          "error": null,
+          "true_error": null,
+          "box": [
+            169,
+            96,
+            177,
+            101
+          ],
+          "aligned": false
+        }
+      ],
+      "caveat": "Navigation probabilities absent from saved trace; no fabricated recomputation from sparse video"
+    },
+    {
+      "id": "baseline-dev-kill_continue-21",
+      "frames": 1200,
+      "seconds": 59.999256,
+      "mode_counts": {
+        "combat": 364,
+        "observation_hold": 529,
+        "navigation": 307
+      },
+      "visible_rejected": 836,
+      "visible_accepted": 364,
+      "nav_forward_suppressed": 0,
+      "stationary_intervals": [
+        {
+          "begin": 0,
+          "end": 59.999256,
+          "seconds": 59.999256,
+          "modes": {
+            "combat": 364,
+            "observation_hold": 529,
+            "navigation": 307
+          },
+          "nav_forward": 0,
+          "final_forward": 0,
+          "accepted_target": 364,
+          "visible_target": 1200,
+          "aligned": 21,
+          "probability": {
+            "min": 0.011193099431693554,
+            "mean": 0.3736980444123037,
+            "max": 0.9976115226745605
+          },
+          "true_error": {
+            "min": 0.06255726,
+            "mean": 3.137701906888333,
+            "max": 14.430001
+          },
+          "predicted_forward_changes": 0
+        }
+      ],
+      "navigation_idle_intervals": [],
+      "navigation_flip_count": 0,
+      "nav_flip_two_back_matches": 0,
+      "first_flips": [],
+      "navigation_lag1": {
+        "n": 209,
+        "same_fraction": 1.0
+      },
+      "navigation_lag2": {
+        "n": 116,
+        "same_fraction": 1.0
+      },
+      "late": [
+        {
+          "index": 1,
+          "action_id": 2,
+          "disposition": "late_whole_command",
+          "time": 0.050000004,
+          "target_start": 6,
+          "received_tick": 6,
+          "wall_tick": 7,
+          "observation_to_received_ms": 60.13130582869053,
+          "receive_to_handle_ms": 2.909250557422638,
+          "capture_to_received_ms": 52.79805511236191,
+          "inference_ms": 27.634989470243454,
+          "terminal": false
+        },
+        {
+          "index": 709,
+          "action_id": 710,
+          "disposition": "late_whole_command",
+          "time": 35.44963,
+          "target_start": 2130,
+          "received_tick": 2130,
+          "wall_tick": 2131,
+          "observation_to_received_ms": 51.001016050577164,
+          "receive_to_handle_ms": 10.007448494434357,
+          "capture_to_received_ms": 39.72587548196316,
+          "inference_ms": 33.43391977250576,
+          "terminal": false
+        }
+      ],
+      "accepted_unexecuted": [
+        1200
+      ],
+      "last_receipt": 1200,
+      "last_tick": 3599,
+      "complete_actual_history": true,
+      "near_visible_aims": [
+        {
+          "begin": 0,
+          "mode": "combat",
+          "accepted": true,
+          "prob": 0.5089897513389587,
+          "error": [
+            2.878048780487802,
+            -2.0400000000000063
+          ],
+          "true_error": 2.0975118,
+          "box": [
+            119,
+            63,
+            144,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 5.00001,
+          "mode": "combat",
+          "accepted": true,
+          "prob": 0.6655611991882324,
+          "error": [
+            2.125,
+            2.3599999999999994
+          ],
+          "true_error": 3.1862273,
+          "box": [
+            119,
+            68,
+            144,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 6.650032,
+          "mode": "combat",
+          "accepted": true,
+          "prob": 0.6514590978622437,
+          "error": [
+            -0.5714285714285694,
+            -0.3199999999999932
+          ],
+          "true_error": 3.5675468,
+          "box": [
+            119,
+            70,
+            141,
+            84
+          ],
+          "aligned": true
+        },
+        {
+          "begin": 10.000019,
+          "mode": "combat",
+          "accepted": true,
+          "prob": 0.8894587159156799,
+          "error": [
+            3.25,
+            -2.319999999999993
+          ],
+          "true_error": 3.497712,
+          "box": [
+            127,
+            68,
+            138,
+            82
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 14.999943,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 0.2511676847934723,
+          "error": null,
+          "true_error": 1.3826762,
+          "box": [
+            118,
+            65,
+            142,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 19.999866,
+          "mode": "observation_hold",
+          "accepted": false,
+          "prob": 0.054552849382162094,
+          "error": null,
+          "true_error": 1.3604186,
+          "box": [
+            115,
+            66,
+            140,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 24.99979,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 0.11400072276592255,
+          "error": null,
+          "true_error": 3.156163,
+          "box": [
+            118,
+            69,
+            141,
+            119
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 29.999714,
+          "mode": "observation_hold",
+          "accepted": false,
+          "prob": 0.0791255384683609,
+          "error": null,
+          "true_error": 3.21193,
+          "box": [
+            117,
+            69,
+            142,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 34.999638,
+          "mode": "observation_hold",
+          "accepted": false,
+          "prob": 0.088797926902771,
+          "error": null,
+          "true_error": 2.971111,
+          "box": [
+            118,
+            68,
+            142,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 39.99956,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 0.2893756926059723,
+          "error": null,
+          "true_error": 3.815056,
+          "box": [
+            122,
+            67,
+            146,
+            119
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 42.549522,
+          "mode": "observation_hold",
+          "accepted": false,
+          "prob": 0.3075157701969147,
+          "error": null,
+          "true_error": 3.9782796,
+          "box": [
+            117,
+            70,
+            141,
+            120
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 44.999485,
+          "mode": "observation_hold",
+          "accepted": false,
+          "prob": 0.07853615283966064,
+          "error": null,
+          "true_error": 2.4226894,
+          "box": [
+            117,
+            68,
+            140,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 49.99941,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 0.1828511655330658,
+          "error": null,
+          "true_error": 0.6227542,
+          "box": [
+            123,
+            64,
+            126,
+            66
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 54.999332,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 0.3507780134677887,
+          "error": null,
+          "true_error": 2.9818969,
+          "box": [
+            119,
+            68,
+            144,
+            121
+          ],
+          "aligned": false
+        }
+      ],
+      "caveat": "Navigation probabilities absent from saved trace; no fabricated recomputation from sparse video"
+    },
+    {
+      "id": "baseline-dev-startup_recovery-20",
+      "frames": 1199,
+      "seconds": 59.999256,
+      "mode_counts": {
+        "navigation": 1199
+      },
+      "visible_rejected": 0,
+      "visible_accepted": 0,
+      "nav_forward_suppressed": 0,
+      "stationary_intervals": [
+        {
+          "begin": 0,
+          "end": 59.999256,
+          "seconds": 59.999256,
+          "modes": {
+            "navigation": 1199
+          },
+          "nav_forward": 0,
+          "final_forward": 0,
+          "accepted_target": 0,
+          "visible_target": 0,
+          "aligned": 0,
+          "probability": {
+            "min": 5.374222746468149e-05,
+            "mean": 9.84290075896716e-05,
+            "max": 0.00016845700156409293
+          },
+          "true_error": null,
+          "predicted_forward_changes": 0
+        }
+      ],
+      "navigation_idle_intervals": [
+        {
+          "begin": 0,
+          "end": 59.999256,
+          "seconds": 59.999256,
+          "modes": {
+            "navigation": 1199
+          },
+          "nav_forward": 0,
+          "final_forward": 0,
+          "accepted_target": 0,
+          "visible_target": 0,
+          "aligned": 0,
+          "probability": {
+            "min": 5.374222746468149e-05,
+            "mean": 9.84290075896716e-05,
+            "max": 0.00016845700156409293
+          },
+          "true_error": null,
+          "predicted_forward_changes": 0
+        }
+      ],
+      "navigation_flip_count": 0,
+      "nav_flip_two_back_matches": 0,
+      "first_flips": [],
+      "navigation_lag1": {
+        "n": 1198,
+        "same_fraction": 1.0
+      },
+      "navigation_lag2": {
+        "n": 1197,
+        "same_fraction": 1.0
+      },
+      "late": [
+        {
+          "index": 1029,
+          "action_id": 1030,
+          "disposition": "late_whole_command",
+          "time": 51.449387,
+          "target_start": 3090,
+          "received_tick": 3094,
+          "wall_tick": 3094,
+          "observation_to_received_ms": 124.13853965699673,
+          "receive_to_handle_ms": 0.7011089473962784,
+          "capture_to_received_ms": 117.96582117676735,
+          "inference_ms": 113.00203017890453,
+          "terminal": false
+        }
+      ],
+      "accepted_unexecuted": [
+        1199
+      ],
+      "last_receipt": 1199,
+      "last_tick": 3599,
+      "complete_actual_history": true,
+      "near_visible_aims": [
+        {
+          "begin": 0,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 9.438374399906024e-05,
+          "error": null,
+          "true_error": null,
+          "box": [
+            130,
+            104,
+            146,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 5.00001,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 6.271235179156065e-05,
+          "error": null,
+          "true_error": null,
+          "box": [
+            130,
+            104,
+            146,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 10.000019,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 0.00016197921650018543,
+          "error": null,
+          "true_error": null,
+          "box": [
+            131,
+            105,
+            146,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 14.999943,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 7.921211363282055e-05,
+          "error": null,
+          "true_error": null,
+          "box": [
+            130,
+            104,
+            146,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 19.999866,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 7.273445226019248e-05,
+          "error": null,
+          "true_error": null,
+          "box": [
+            130,
+            104,
+            146,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 24.99979,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 0.00013597175711765885,
+          "error": null,
+          "true_error": null,
+          "box": [
+            131,
+            105,
+            147,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 29.999714,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 6.651572039118037e-05,
+          "error": null,
+          "true_error": null,
+          "box": [
+            130,
+            104,
+            146,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 34.999638,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 9.062359458766878e-05,
+          "error": null,
+          "true_error": null,
+          "box": [
+            131,
+            105,
+            146,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 39.99956,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 0.0001165769062936306,
+          "error": null,
+          "true_error": null,
+          "box": [
+            131,
+            105,
+            146,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 44.999485,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 6.640892388531938e-05,
+          "error": null,
+          "true_error": null,
+          "box": [
+            130,
+            104,
+            146,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 49.99941,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 0.00012048972712364048,
+          "error": null,
+          "true_error": null,
+          "box": [
+            130,
+            105,
+            146,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 55.04933,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 0.00012991359108127654,
+          "error": null,
+          "true_error": null,
+          "box": [
+            131,
+            105,
+            146,
+            121
+          ],
+          "aligned": false
+        }
+      ],
+      "caveat": "Navigation probabilities absent from saved trace; no fabricated recomputation from sparse video"
+    },
+    {
+      "id": "sampled-E01",
+      "frames": 97,
+      "seconds": 4.850008,
+      "mode_counts": {
+        "combat": 15,
+        "observation_hold": 4,
+        "navigation": 78
+      },
+      "visible_rejected": 0,
+      "visible_accepted": 7,
+      "nav_forward_suppressed": 1,
+      "stationary_intervals": [
+        {
+          "begin": 0,
+          "end": 1.0999997,
+          "seconds": 1.0999997,
+          "modes": {
+            "combat": 15,
+            "observation_hold": 4,
+            "navigation": 3
+          },
+          "nav_forward": 2,
+          "final_forward": 1,
+          "accepted_target": 15,
+          "visible_target": 7,
+          "aligned": 10,
+          "probability": {
+            "min": 2.8571186703629792e-05,
+            "mean": 0.6777691094512193,
+            "max": 0.9985985159873962
+          },
+          "true_error": {
+            "min": 0.24708156,
+            "mean": 0.24865716,
+            "max": 0.2502292
+          },
+          "predicted_forward_changes": 1
+        }
+      ],
+      "navigation_idle_intervals": [],
+      "navigation_flip_count": 3,
+      "nav_flip_two_back_matches": 1,
+      "first_flips": [
+        {
+          "index": 21,
+          "time": 1.0499997,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": false
+        },
+        {
+          "index": 41,
+          "time": 2.0499988,
+          "from_value": 1,
+          "to_value": 0,
+          "two_back_matches": false
+        },
+        {
+          "index": 42,
+          "time": 2.0999987,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": true
+        }
+      ],
+      "navigation_lag1": {
+        "n": 77,
+        "same_fraction": 0.961038961038961
+      },
+      "navigation_lag2": {
+        "n": 76,
+        "same_fraction": 0.9473684210526315
+      },
+      "late": [
+        {
+          "index": 1,
+          "action_id": 2,
+          "disposition": "late_whole_command",
+          "time": 0.050000004,
+          "target_start": 6,
+          "received_tick": 6,
+          "wall_tick": 7,
+          "observation_to_received_ms": 54.87648583948612,
+          "receive_to_handle_ms": 1.9857101142406464,
+          "capture_to_received_ms": 47.901224344968796,
+          "inference_ms": 23.532696068286896,
+          "terminal": false
+        }
+      ],
+      "accepted_unexecuted": [
+        97
+      ],
+      "last_receipt": 97,
+      "last_tick": 290,
+      "complete_actual_history": true,
+      "near_visible_aims": [
+        {
+          "begin": 0,
+          "mode": "combat",
+          "accepted": true,
+          "prob": 0.9974518418312073,
+          "error": [
+            -0.20000000000000284,
+            -0.4399999999999977
+          ],
+          "true_error": 0.2502292,
+          "box": [
+            126,
+            70,
+            130,
+            83
+          ],
+          "aligned": true
+        },
+        {
+          "begin": 0.30000004,
+          "mode": "combat",
+          "accepted": true,
+          "prob": 0.9983440637588501,
+          "error": [
+            -0.20000000000000284,
+            -0.4399999999999977
+          ],
+          "true_error": 0.24708156,
+          "box": [
+            126,
+            70,
+            130,
+            83
+          ],
+          "aligned": true
+        }
+      ],
+      "caveat": "Navigation probabilities absent from saved trace; no fabricated recomputation from sparse video"
+    },
+    {
+      "id": "sampled-dev-kill_continue-21",
+      "frames": 1116,
+      "seconds": 55.79932,
+      "mode_counts": {
+        "combat": 389,
+        "observation_hold": 466,
+        "navigation": 261
+      },
+      "visible_rejected": 677,
+      "visible_accepted": 388,
+      "nav_forward_suppressed": 67,
+      "stationary_intervals": [
+        {
+          "begin": 28.649734,
+          "end": 48.149437,
+          "seconds": 19.499703,
+          "modes": {
+            "combat": 161,
+            "observation_hold": 167,
+            "navigation": 62
+          },
+          "nav_forward": 14,
+          "final_forward": 1,
+          "accepted_target": 161,
+          "visible_target": 390,
+          "aligned": 6,
+          "probability": {
+            "min": 0.009005862288177013,
+            "mean": 0.44809840180409644,
+            "max": 0.996798574924469
+          },
+          "true_error": {
+            "min": 0.77933985,
+            "mean": 3.836174567307692,
+            "max": 9.499475
+          },
+          "predicted_forward_changes": 1
+        },
+        {
+          "begin": 18.949883,
+          "end": 28.549736,
+          "seconds": 9.599853,
+          "modes": {
+            "combat": 59,
+            "observation_hold": 91,
+            "navigation": 42
+          },
+          "nav_forward": 12,
+          "final_forward": 1,
+          "accepted_target": 59,
+          "visible_target": 192,
+          "aligned": 0,
+          "probability": {
+            "min": 0.008760567754507065,
+            "mean": 0.38845394004116923,
+            "max": 0.995029628276825
+          },
+          "true_error": {
+            "min": 0.32685837,
+            "mean": 3.6882059296354166,
+            "max": 14.10966
+          },
+          "predicted_forward_changes": 1
+        },
+        {
+          "begin": 48.249435,
+          "end": 53.549355,
+          "seconds": 5.29992,
+          "modes": {
+            "combat": 51,
+            "observation_hold": 45,
+            "navigation": 10
+          },
+          "nav_forward": 11,
+          "final_forward": 1,
+          "accepted_target": 51,
+          "visible_target": 100,
+          "aligned": 3,
+          "probability": {
+            "min": 0.005657592788338661,
+            "mean": 0.49877756610864177,
+            "max": 0.9861060380935669
+          },
+          "true_error": {
+            "min": 1.0873255,
+            "mean": 3.900044081,
+            "max": 12.371545
+          },
+          "predicted_forward_changes": 1
+        },
+        {
+          "begin": 11.89999,
+          "end": 16.299923,
+          "seconds": 4.399932999999999,
+          "modes": {
+            "navigation": 20,
+            "combat": 27,
+            "observation_hold": 41
+          },
+          "nav_forward": 7,
+          "final_forward": 1,
+          "accepted_target": 27,
+          "visible_target": 88,
+          "aligned": 1,
+          "probability": {
+            "min": 0.01767367124557495,
+            "mean": 0.37886464777825907,
+            "max": 0.9902818202972412
+          },
+          "true_error": {
+            "min": 1.135911,
+            "mean": 3.862776384090909,
+            "max": 6.5760217
+          },
+          "predicted_forward_changes": 1
+        },
+        {
+          "begin": 4.3500013,
+          "end": 8.350044,
+          "seconds": 4.000042700000001,
+          "modes": {
+            "observation_hold": 32,
+            "combat": 21,
+            "navigation": 27
+          },
+          "nav_forward": 7,
+          "final_forward": 1,
+          "accepted_target": 21,
+          "visible_target": 80,
+          "aligned": 0,
+          "probability": {
+            "min": 0.032851703464984894,
+            "mean": 0.39213627791032196,
+            "max": 0.9933092594146729
+          },
+          "true_error": {
+            "min": 0.4484978,
+            "mean": 4.01930258775,
+            "max": 13.448529
+          },
+          "predicted_forward_changes": 1
+        },
+        {
+          "begin": 0,
+          "end": 3.1499977,
+          "seconds": 3.1499977,
+          "modes": {
+            "combat": 22,
+            "observation_hold": 24,
+            "navigation": 17
+          },
+          "nav_forward": 5,
+          "final_forward": 1,
+          "accepted_target": 22,
+          "visible_target": 63,
+          "aligned": 0,
+          "probability": {
+            "min": 0.03648236393928528,
+            "mean": 0.4292325595068553,
+            "max": 0.9917001128196716
+          },
+          "true_error": {
+            "min": 0.24549258,
+            "mean": 2.969600856031746,
+            "max": 11.368793
+          },
+          "predicted_forward_changes": 1
+        },
+        {
+          "begin": 16.399921,
+          "end": 18.849884,
+          "seconds": 2.4499630000000003,
+          "modes": {
+            "observation_hold": 23,
+            "combat": 16,
+            "navigation": 10
+          },
+          "nav_forward": 5,
+          "final_forward": 1,
+          "accepted_target": 16,
+          "visible_target": 49,
+          "aligned": 0,
+          "probability": {
+            "min": 0.011100850999355316,
+            "mean": 0.3487786080460159,
+            "max": 0.9332850575447083
+          },
+          "true_error": {
+            "min": 1.8678124,
+            "mean": 3.9585116306122448,
+            "max": 12.580531
+          },
+          "predicted_forward_changes": 1
+        },
+        {
+          "begin": 10.150017,
+          "end": 11.799992,
+          "seconds": 1.6499749999999995,
+          "modes": {
+            "combat": 13,
+            "observation_hold": 13,
+            "navigation": 7
+          },
+          "nav_forward": 3,
+          "final_forward": 1,
+          "accepted_target": 13,
+          "visible_target": 33,
+          "aligned": 1,
+          "probability": {
+            "min": 0.01588360406458378,
+            "mean": 0.38859189256574167,
+            "max": 0.9912047982215881
+          },
+          "true_error": {
+            "min": 2.3751223,
+            "mean": 4.012707981818182,
+            "max": 8.756027
+          },
+          "predicted_forward_changes": 1
+        }
+      ],
+      "navigation_idle_intervals": [],
+      "navigation_flip_count": 22,
+      "nav_flip_two_back_matches": 10,
+      "first_flips": [
+        {
+          "index": 63,
+          "time": 3.1499977,
+          "from_value": 1,
+          "to_value": 0,
+          "two_back_matches": true
+        },
+        {
+          "index": 84,
+          "time": 4.1999993,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": false
+        },
+        {
+          "index": 85,
+          "time": 4.25,
+          "from_value": 1,
+          "to_value": 0,
+          "two_back_matches": true
+        },
+        {
+          "index": 166,
+          "time": 8.300045,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": false
+        },
+        {
+          "index": 167,
+          "time": 8.350044,
+          "from_value": 1,
+          "to_value": 0,
+          "two_back_matches": true
+        },
+        {
+          "index": 168,
+          "time": 8.4000435,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": true
+        },
+        {
+          "index": 180,
+          "time": 9.000034,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": false
+        },
+        {
+          "index": 200,
+          "time": 10.000019,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": false
+        },
+        {
+          "index": 235,
+          "time": 11.749992,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": false
+        },
+        {
+          "index": 236,
+          "time": 11.799992,
+          "from_value": 1,
+          "to_value": 0,
+          "two_back_matches": true
+        },
+        {
+          "index": 325,
+          "time": 16.249924,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": false
+        },
+        {
+          "index": 326,
+          "time": 16.299923,
+          "from_value": 1,
+          "to_value": 0,
+          "two_back_matches": true
+        }
+      ],
+      "navigation_lag1": {
+        "n": 201,
+        "same_fraction": 0.8905472636815921
+      },
+      "navigation_lag2": {
+        "n": 145,
+        "same_fraction": 0.9172413793103448
+      },
+      "late": [
+        {
+          "index": 1,
+          "action_id": 2,
+          "disposition": "late_whole_command",
+          "time": 0.050000004,
+          "target_start": 6,
+          "received_tick": 6,
+          "wall_tick": 7,
+          "observation_to_received_ms": 61.02852709591389,
+          "receive_to_handle_ms": 1.8315650522708893,
+          "capture_to_received_ms": 51.540557295084,
+          "inference_ms": 25.769876316189766,
+          "terminal": false
+        }
+      ],
+      "accepted_unexecuted": [
+        1116
+      ],
+      "last_receipt": 1116,
+      "last_tick": 3347,
+      "complete_actual_history": true,
+      "near_visible_aims": [
+        {
+          "begin": 0,
+          "mode": "combat",
+          "accepted": true,
+          "prob": 0.5089897513389587,
+          "error": [
+            2.878048780487802,
+            -2.0400000000000063
+          ],
+          "true_error": 2.0975118,
+          "box": [
+            119,
+            63,
+            144,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 5.00001,
+          "mode": "observation_hold",
+          "accepted": false,
+          "prob": 0.20203368365764618,
+          "error": null,
+          "true_error": 4.776924,
+          "box": [
+            119,
+            77,
+            137,
+            86
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 10.000019,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 0.2673225402832031,
+          "error": null,
+          "true_error": 2.851217,
+          "box": [
+            113,
+            67,
+            143,
+            120
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 14.999943,
+          "mode": "combat",
+          "accepted": true,
+          "prob": 0.6086031198501587,
+          "error": [
+            3.0689655172413666,
+            4.0
+          ],
+          "true_error": 4.610487,
+          "box": [
+            114,
+            70,
+            146,
+            120
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 19.999866,
+          "mode": "observation_hold",
+          "accepted": false,
+          "prob": 0.4083803594112396,
+          "error": null,
+          "true_error": 3.6471188,
+          "box": [
+            111,
+            68,
+            145,
+            120
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 24.99979,
+          "mode": "observation_hold",
+          "accepted": false,
+          "prob": 0.4006653130054474,
+          "error": null,
+          "true_error": 4.077751,
+          "box": [
+            106,
+            68,
+            140,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 29.999714,
+          "mode": "observation_hold",
+          "accepted": false,
+          "prob": 0.022302737459540367,
+          "error": null,
+          "true_error": 1.1531789,
+          "box": [
+            111,
+            62,
+            144,
+            120
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 34.999638,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 0.12168115377426147,
+          "error": null,
+          "true_error": 3.0558217,
+          "box": [
+            113,
+            68,
+            148,
+            120
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 39.99956,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 0.45335912704467773,
+          "error": null,
+          "true_error": 3.5284762,
+          "box": [
+            112,
+            67,
+            147,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 44.999485,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 0.05839228257536888,
+          "error": null,
+          "true_error": 2.520026,
+          "box": [
+            111,
+            66,
+            144,
+            120
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 49.99941,
+          "mode": "observation_hold",
+          "accepted": false,
+          "prob": 0.11334297806024551,
+          "error": null,
+          "true_error": 2.8211942,
+          "box": [
+            108,
+            66,
+            144,
+            121
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 53.19936,
+          "mode": "combat",
+          "accepted": true,
+          "prob": 0.8058039546012878,
+          "error": [
+            1.2083333333333428,
+            0.9200000000000017
+          ],
+          "true_error": 3.9655597,
+          "box": [
+            109,
+            68,
+            144,
+            109
+          ],
+          "aligned": false
+        },
+        {
+          "begin": 54.999332,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 3.337530142744072e-05,
+          "error": null,
+          "true_error": null,
+          "box": [
+            170,
+            97,
+            180,
+            102
+          ],
+          "aligned": false
+        }
+      ],
+      "caveat": "Navigation probabilities absent from saved trace; no fabricated recomputation from sparse video"
+    },
+    {
+      "id": "sampled-dev-startup_recovery-20",
+      "frames": 94,
+      "seconds": 4.700006,
+      "mode_counts": {
+        "navigation": 94
+      },
+      "visible_rejected": 0,
+      "visible_accepted": 0,
+      "nav_forward_suppressed": 0,
+      "stationary_intervals": [],
+      "navigation_idle_intervals": [],
+      "navigation_flip_count": 13,
+      "nav_flip_two_back_matches": 9,
+      "first_flips": [
+        {
+          "index": 13,
+          "time": 0.65000004,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": false
+        },
+        {
+          "index": 14,
+          "time": 0.7,
+          "from_value": 1,
+          "to_value": 0,
+          "two_back_matches": true
+        },
+        {
+          "index": 23,
+          "time": 1.1499996,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": false
+        },
+        {
+          "index": 24,
+          "time": 1.1999996,
+          "from_value": 1,
+          "to_value": 0,
+          "two_back_matches": true
+        },
+        {
+          "index": 29,
+          "time": 1.4499993,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": false
+        },
+        {
+          "index": 30,
+          "time": 1.4999993,
+          "from_value": 1,
+          "to_value": 0,
+          "two_back_matches": true
+        },
+        {
+          "index": 31,
+          "time": 1.5499992,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": true
+        },
+        {
+          "index": 32,
+          "time": 1.5999992,
+          "from_value": 1,
+          "to_value": 0,
+          "two_back_matches": true
+        },
+        {
+          "index": 33,
+          "time": 1.6499991,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": true
+        },
+        {
+          "index": 34,
+          "time": 1.6999991,
+          "from_value": 1,
+          "to_value": 0,
+          "two_back_matches": true
+        },
+        {
+          "index": 35,
+          "time": 1.749999,
+          "from_value": 0,
+          "to_value": 1,
+          "two_back_matches": true
+        },
+        {
+          "index": 41,
+          "time": 2.0499988,
+          "from_value": 1,
+          "to_value": 0,
+          "two_back_matches": false
+        }
+      ],
+      "navigation_lag1": {
+        "n": 93,
+        "same_fraction": 0.8602150537634409
+      },
+      "navigation_lag2": {
+        "n": 92,
+        "same_fraction": 0.9130434782608695
+      },
+      "late": [],
+      "accepted_unexecuted": [
+        94
+      ],
+      "last_receipt": 94,
+      "last_tick": 281,
+      "complete_actual_history": true,
+      "near_visible_aims": [
+        {
+          "begin": 0,
+          "mode": "navigation",
+          "accepted": false,
+          "prob": 9.438374399906024e-05,
+          "error": null,
+          "true_error": null,
+          "box": [
+            130,
+            104,
+            146,
+            121
+          ],
+          "aligned": false
+        }
+      ],
+      "caveat": "Navigation probabilities absent from saved trace; no fabricated recomputation from sparse video"
+    }
+  ],
+  "remaining_dev_failure": {
+    "id": "dev-startup_recovery-07",
+    "frames": 1200,
+    "predicted_forward": {
+      "0": 1173,
+      "1": 27
+    },
+    "mode_counts": {
+      "navigation": 1200
+    },
+    "first_forward": 2.85,
+    "first_turn": 43.9,
+    "progress": [
+      {
+        "simulation_time": 0.050000004,
+        "position": [
+          -17.2075,
+          0,
+          26.705
+        ],
+        "yaw": -34.399994,
+        "distance_to_goal": 3.896804,
+        "waypoint": 1
+      },
+      {
+        "simulation_time": 5.0500107,
+        "position": [
+          -17.251999,
+          0,
+          26.640028
+        ],
+        "yaw": -34.399994,
+        "distance_to_goal": 3.8493252,
+        "waypoint": 1
+      },
+      {
+        "simulation_time": 10.050018,
+        "position": [
+          -17.379337,
+          0.5,
+          26.45408
+        ],
+        "yaw": -34.399994,
+        "distance_to_goal": 3.752765,
+        "waypoint": 1
+      },
+      {
+        "simulation_time": 15.049942,
+        "position": [
+          -17.484426,
+          0.5,
+          26.30062
+        ],
+        "yaw": -34.399994,
+        "distance_to_goal": 3.6534379,
+        "waypoint": 1
+      },
+      {
+        "simulation_time": 20.049866,
+        "position": [
+          -17.545753,
+          0.5,
+          26.26
+        ],
+        "yaw": -34.399994,
+        "distance_to_goal": 3.642383,
+        "waypoint": 1
+      },
+      {
+        "simulation_time": 25.04979,
+        "position": [
+          -17.562675,
+          0.5,
+          26.26
+        ],
+        "yaw": -34.399994,
+        "distance_to_goal": 3.6495967,
+        "waypoint": 1
+      },
+      {
+        "simulation_time": 30.049713,
+        "position": [
+          -17.59652,
+          0.5,
+          26.26
+        ],
+        "yaw": -34.399994,
+        "distance_to_goal": 3.6642156,
+        "waypoint": 1
+      },
+      {
+        "simulation_time": 35.049637,
+        "position": [
+          -17.60498,
+          0.5,
+          26.26
+        ],
+        "yaw": -34.399994,
+        "distance_to_goal": 3.66791,
+        "waypoint": 1
+      },
+      {
+        "simulation_time": 40.04956,
+        "position": [
+          -17.60498,
+          0.5,
+          26.26
+        ],
+        "yaw": -34.399994,
+        "distance_to_goal": 3.66791,
+        "waypoint": 1
+      },
+      {
+        "simulation_time": 45.049484,
+        "position": [
+          -17.613441,
+          0.5,
+          26.26
+        ],
+        "yaw": -33.900085,
+        "distance_to_goal": 3.6716201,
+        "waypoint": 1
+      },
+      {
+        "simulation_time": 50.049408,
+        "position": [
+          -17.613441,
+          0.5,
+          26.26
+        ],
+        "yaw": -33.900085,
+        "distance_to_goal": 3.6716201,
+        "waypoint": 1
+      },
+      {
+        "simulation_time": 55.04933,
+        "position": [
+          -17.644913,
+          0.5,
+          26.26
+        ],
+        "yaw": -31.400513,
+        "distance_to_goal": 3.6855583,
+        "waypoint": 1
+      }
+    ]
+  }
+}

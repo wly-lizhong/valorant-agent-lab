@@ -1,0 +1,68 @@
+{
+  "status": "completed",
+  "learning_updates": 0,
+  "engine_sessions": 0,
+  "action_supervision": false,
+  "source": "source-rt034",
+  "parent_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "readout_sha256": "561f079507a7587d0113166f974d449640d2b57b78b72d08ae34c2e6f6125907",
+  "errors_mined_from": "fit only",
+  "seconds": 6.828215880319476,
+  "old_recipe_sha256": "3baae633f1f791ef739b71f30ac5d6524a8afbe98052b4534474eb8f6d707dc4",
+  "rollouts_sha256": "d05abcb63b879ab7cbbf1b7042567a3a5c27533b59a50450c780a19569772075",
+  "cache_identity_sha256": "ee25284614b5a7c57ba06788887ca6ddd0171d78db3bfd3f6ba0c6daf2a5216b",
+  "groups": {
+    "old_fit": {
+      "n": 8925,
+      "positive": 813,
+      "tp": 810,
+      "fn": 3,
+      "fp": 140,
+      "tn": 7972,
+      "lower_tiny": {
+        "n": 1909,
+        "positive": 0,
+        "fp": 0
+      }
+    },
+    "old_holdout": {
+      "n": 2380,
+      "positive": 160,
+      "tp": 160,
+      "fn": 0,
+      "fp": 25,
+      "tn": 2195,
+      "lower_tiny": {
+        "n": 544,
+        "positive": 0,
+        "fp": 0
+      }
+    },
+    "rollout_fit": {
+      "n": 6930,
+      "positive": 622,
+      "tp": 427,
+      "fn": 195,
+      "fp": 107,
+      "tn": 6201,
+      "lower_tiny": {
+        "n": 1547,
+        "positive": 0,
+        "fp": 0
+      }
+    },
+    "rollout_holdout": {
+      "n": 5408,
+      "positive": 288,
+      "tp": 287,
+      "fn": 1,
+      "fp": 74,
+      "tn": 5046,
+      "lower_tiny": {
+        "n": 1299,
+        "positive": 0,
+        "fp": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,593 @@
+{
+  "schema": "valorant-e8-human-data-upload-review-v1",
+  "observed_at": "2026-12-04T10:21:28+08:00",
+  "source_model_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "releases": [
+    {
+      "tag": "demos-20261204-020400-e57fcc",
+      "repo": "wly-lizhong/valorant-agent-lab",
+      "url": "https://github.com/wly-lizhong/valorant-agent-lab/releases/tag/demos-20261204-020400-e57fcc",
+      "published_at": "2026-12-04T02:05:47Z",
+      "sha256": "b3123ed444879c40f86d30cf2cacc621abd1c403e321a209c9f95c2d20f475d5",
+      "bytes": 553432315,
+      "included_audited_episodes": [
+        "episode-72a01deb12d44315",
+        "episode-e5950011272b48d3"
+      ],
+      "bundle_total_episode_count": 109,
+      "remote_digest_and_local_archive_match": true
+    },
+    {
+      "tag": "demos-20261204-020855-d5692b",
+      "repo": "wly-lizhong/valorant-agent-lab",
+      "url": "https://github.com/wly-lizhong/valorant-agent-lab/releases/tag/demos-20261204-020855-d5692b",
+      "published_at": "2026-12-04T02:10:32Z",
+      "sha256": "caaab6034381f1eaf6912c877f4163376799eb92f142dda1e85c7fe13b5d4298",
+      "bytes": 574098237,
+      "included_audited_episodes": [
+        "episode-72a01deb12d44315",
+        "episode-e5950011272b48d3",
+        "episode-abc1bc1c1e094dd0",
+        "episode-7cce4e60744c491c",
+        "episode-da0b87ebdf204faa",
+        "episode-7d98200948bd4136",
+        "episode-0d794865a8d64ebf",
+        "episode-29ce5110072d4e1f"
+      ],
+      "bundle_total_episode_count": 115,
+      "remote_digest_and_local_archive_match": true
+    }
+  ],
+  "selected_per_task": {
+    "E01": "episode-72a01deb12d44315",
+    "E02": "episode-e5950011272b48d3",
+    "V01": "episode-abc1bc1c1e094dd0",
+    "V02": "episode-7cce4e60744c491c",
+    "V03": "episode-da0b87ebdf204faa",
+    "V04": "episode-7d98200948bd4136",
+    "V05": "episode-0d794865a8d64ebf",
+    "V06": "episode-29ce5110072d4e1f"
+  },
+  "excluded": [
+    {
+      "task": "V02",
+      "episode": "episode-649fff1fd60f482f",
+      "quality_issues": [
+        "user_aborted"
+      ],
+      "reason": "unsuccessful original retained; excluded from exchange"
+    }
+  ],
+  "episodes": [
+    {
+      "task": "E01",
+      "episode": "episode-72a01deb12d44315",
+      "episode_sha256": "3210ec0061f1fcf40351f94335c38c49f8bd77761848f80a84d75a0591070d12",
+      "split": "train",
+      "seed": 2615,
+      "scenario_hash": "28ac86a4d1b2d3334e6bde9f535e2210f7babaf15518b65ac5b39ccb502c29c4",
+      "case_id": "83c37be6c6b54ec5",
+      "accepted": true,
+      "success": true,
+      "steps": 126,
+      "expert_steps": 123,
+      "unsupervised_prefix_steps": 3,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "moving_shots": 0,
+      "first_shot_step": 34,
+      "first_move_step": 52,
+      "kill_step": 34,
+      "postkill_shots": 0,
+      "resume_after_kill_seconds": 0.9,
+      "performance": {
+        "recovered_stalls": 1,
+        "dropped_seconds": 0.34155079987831416,
+        "fps_cap": 60,
+        "startup_revision": "input-arming-v1",
+        "startup_wait_seconds": 0,
+        "startup_max_gap_ms": 0,
+        "startup_readbacks": 0,
+        "startup_input_events": 0
+      },
+      "takeover_history": {
+        "verified": true,
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "max_image_mae": 0.19193974247685186,
+        "state_pass": true
+      },
+      "native_and_saved_frames_actions_identical": true,
+      "files": [
+        {
+          "name": "episode.json",
+          "size": 37023,
+          "sha256": "3210ec0061f1fcf40351f94335c38c49f8bd77761848f80a84d75a0591070d12"
+        },
+        {
+          "name": "diagnostics.jsonl",
+          "size": 352176,
+          "sha256": "0a8aa1a0f763d637eedd2346d4f545c781a3ac65367fd82c54c11b87a3e89618"
+        },
+        {
+          "name": "chunk-00000.npz",
+          "size": 2674723,
+          "sha256": "4da48955b6afc954c0332f9312e5e168dafcabb0d519696f5852cd50cdfc0da9"
+        },
+        {
+          "name": "chunk-00001.npz",
+          "size": 2260531,
+          "sha256": "3128782132c64f4ee2d6e4a4f2609c885e3a554ea3869be349400e8577e26974"
+        }
+      ]
+    },
+    {
+      "task": "E02",
+      "episode": "episode-e5950011272b48d3",
+      "episode_sha256": "e909efa2330597fd26469a9d65a1ac99f105f2232a4275f43d6d4c6b32dc0d22",
+      "split": "train",
+      "seed": 2613,
+      "scenario_hash": "36d22918da2241f9be0d771391575a54dcaa8ecb784f297dcdb26de3ec481f58",
+      "case_id": "c21723038d2078e4",
+      "accepted": true,
+      "success": true,
+      "steps": 145,
+      "expert_steps": 121,
+      "unsupervised_prefix_steps": 24,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "moving_shots": 0,
+      "first_shot_step": 56,
+      "first_move_step": 73,
+      "kill_step": 56,
+      "postkill_shots": 0,
+      "resume_after_kill_seconds": 0.8500000000000001,
+      "performance": {
+        "recovered_stalls": 1,
+        "dropped_seconds": 0.3190847000107169,
+        "fps_cap": 60,
+        "startup_revision": "input-arming-v1",
+        "startup_wait_seconds": 0,
+        "startup_max_gap_ms": 0,
+        "startup_readbacks": 0,
+        "startup_input_events": 0
+      },
+      "takeover_history": {
+        "verified": true,
+        "indices": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "max_image_mae": 0.1832863136574074,
+        "state_pass": true
+      },
+      "native_and_saved_frames_actions_identical": true,
+      "files": [
+        {
+          "name": "episode.json",
+          "size": 37314,
+          "sha256": "e909efa2330597fd26469a9d65a1ac99f105f2232a4275f43d6d4c6b32dc0d22"
+        },
+        {
+          "name": "diagnostics.jsonl",
+          "size": 406009,
+          "sha256": "4394e4371b959016802e21de0dcc1c6b5ac8831ae38732008c5b057f9200ec41"
+        },
+        {
+          "name": "chunk-00000.npz",
+          "size": 2686721,
+          "sha256": "c490681c737e80ed35b18434886a93398aae9c26b89840d4dc02ecf972a58156"
+        },
+        {
+          "name": "chunk-00001.npz",
+          "size": 2515544,
+          "sha256": "c7e1a45db1c6b1c0ce6c3cbfa306e9af34b4883db5066762d4216b82df194b7e"
+        },
+        {
+          "name": "chunk-00002.npz",
+          "size": 588825,
+          "sha256": "a6cd164dd4708bd19e49c029934aefae141e6a190733862ce24ca7dde97cafd8"
+        }
+      ]
+    },
+    {
+      "task": "V01",
+      "episode": "episode-abc1bc1c1e094dd0",
+      "episode_sha256": "7fb8b2d4e2d8fe35379869997f8529ab46d18334c7812515542963f31927a450",
+      "split": "validation",
+      "seed": 103601,
+      "scenario_hash": "49c05d4f4be2fc5b7d68d0d5e369b446ab38076e5a1e4f28ee7d428254b2435c",
+      "case_id": null,
+      "accepted": true,
+      "success": true,
+      "steps": 77,
+      "expert_steps": 77,
+      "unsupervised_prefix_steps": 0,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "moving_shots": 0,
+      "first_shot_step": 26,
+      "first_move_step": 43,
+      "kill_step": 26,
+      "postkill_shots": 0,
+      "resume_after_kill_seconds": 0.8500000000000001,
+      "performance": {
+        "recovered_stalls": 0,
+        "dropped_seconds": 0,
+        "fps_cap": 60,
+        "startup_revision": "input-arming-v1",
+        "startup_wait_seconds": 1.2519944000523537,
+        "startup_max_gap_ms": 346.41769994050264,
+        "startup_readbacks": 3,
+        "startup_input_events": 2
+      },
+      "takeover_history": null,
+      "native_and_saved_frames_actions_identical": true,
+      "files": [
+        {
+          "name": "episode.json",
+          "size": 6136,
+          "sha256": "7fb8b2d4e2d8fe35379869997f8529ab46d18334c7812515542963f31927a450"
+        },
+        {
+          "name": "diagnostics.jsonl",
+          "size": 211625,
+          "sha256": "d890ef0f039fbbe22498e4bf55c05f206b1f698eca51371d58cda89ae103074d"
+        },
+        {
+          "name": "chunk-00000.npz",
+          "size": 2480748,
+          "sha256": "314f0358014e9fc76c33c162799576b290971e08ef319b48d799b5b8a7e3414c"
+        },
+        {
+          "name": "chunk-00001.npz",
+          "size": 446970,
+          "sha256": "e2a4b355822c543fa358e21c9528c4241ab63297ffbe7f4505ca3dcc26437b35"
+        }
+      ]
+    },
+    {
+      "task": "V02",
+      "episode": "episode-7cce4e60744c491c",
+      "episode_sha256": "62e685f8dfbbc5a256832ecc1d6f8993f7f54a8350e411fed043ec0e74071005",
+      "split": "validation",
+      "seed": 103602,
+      "scenario_hash": "6e7d9268cb0895f5d1636e74e902beed31a258e998a68afdf0664d86dbfc9dbc",
+      "case_id": null,
+      "accepted": true,
+      "success": true,
+      "steps": 74,
+      "expert_steps": 74,
+      "unsupervised_prefix_steps": 0,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "moving_shots": 0,
+      "first_shot_step": 27,
+      "first_move_step": 40,
+      "kill_step": 27,
+      "postkill_shots": 0,
+      "resume_after_kill_seconds": 0.65,
+      "performance": {
+        "recovered_stalls": 0,
+        "dropped_seconds": 0,
+        "fps_cap": 60,
+        "startup_revision": "input-arming-v1",
+        "startup_wait_seconds": 1.0056765000335872,
+        "startup_max_gap_ms": 294.3986998870969,
+        "startup_readbacks": 3,
+        "startup_input_events": 12
+      },
+      "takeover_history": null,
+      "native_and_saved_frames_actions_identical": true,
+      "files": [
+        {
+          "name": "episode.json",
+          "size": 6130,
+          "sha256": "62e685f8dfbbc5a256832ecc1d6f8993f7f54a8350e411fed043ec0e74071005"
+        },
+        {
+          "name": "diagnostics.jsonl",
+          "size": 203116,
+          "sha256": "3e81ef712cdf383cfc976857caebd132d883970959956bfccac88a5c4712e1aa"
+        },
+        {
+          "name": "chunk-00000.npz",
+          "size": 2463133,
+          "sha256": "071a9900ebffd65e8ad18ef11127da3e9a6eaf29cdbd4f307c04a428c691d456"
+        },
+        {
+          "name": "chunk-00001.npz",
+          "size": 340254,
+          "sha256": "a5f3111affaf5529c6fd2ddd8f021cb91771348c042e2cf6150e39ed5633ceab"
+        }
+      ]
+    },
+    {
+      "task": "V03",
+      "episode": "episode-da0b87ebdf204faa",
+      "episode_sha256": "71a50fed4dc01dc57838429e62483de281f9710d88f8385ebb767a3f0f437bb1",
+      "split": "validation",
+      "seed": 103603,
+      "scenario_hash": "730d30d7ddc368b893dd2036107e5ed082b07f42a2a999d117dafd7001a2a5dc",
+      "case_id": null,
+      "accepted": true,
+      "success": true,
+      "steps": 73,
+      "expert_steps": 73,
+      "unsupervised_prefix_steps": 0,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "moving_shots": 0,
+      "first_shot_step": null,
+      "first_move_step": 37,
+      "kill_step": null,
+      "postkill_shots": null,
+      "resume_after_kill_seconds": null,
+      "performance": {
+        "recovered_stalls": 0,
+        "dropped_seconds": 0,
+        "fps_cap": 60,
+        "startup_revision": "input-arming-v1",
+        "startup_wait_seconds": 1.2759692000690848,
+        "startup_max_gap_ms": 474.12390005774796,
+        "startup_readbacks": 3,
+        "startup_input_events": 3
+      },
+      "takeover_history": null,
+      "native_and_saved_frames_actions_identical": true,
+      "files": [
+        {
+          "name": "episode.json",
+          "size": 5801,
+          "sha256": "71a50fed4dc01dc57838429e62483de281f9710d88f8385ebb767a3f0f437bb1"
+        },
+        {
+          "name": "diagnostics.jsonl",
+          "size": 179254,
+          "sha256": "a88b7fcbef43e8b236dec80510cbd42086c173d4bfcbc0b7dbf8062ab862d078"
+        },
+        {
+          "name": "chunk-00000.npz",
+          "size": 2215191,
+          "sha256": "1c14c8eb196456a9edefbe0685cfb5432df6183c88cbd95795f3a722430f37df"
+        },
+        {
+          "name": "chunk-00001.npz",
+          "size": 280339,
+          "sha256": "24cc812313f6b063c7e72de42f5f87bdadc0caedb5233eeb3f90f833b41598c2"
+        }
+      ]
+    },
+    {
+      "task": "V04",
+      "episode": "episode-7d98200948bd4136",
+      "episode_sha256": "71d226c350d711f7b4c7c64a815a73654adaff2a6e37b0a437d7cff04cecab95",
+      "split": "validation",
+      "seed": 103604,
+      "scenario_hash": "9561bafa89f1e8d628e9a1771f8b68275ae7e949bb83feaa6bdda013ef062534",
+      "case_id": null,
+      "accepted": true,
+      "success": true,
+      "steps": 102,
+      "expert_steps": 102,
+      "unsupervised_prefix_steps": 0,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "moving_shots": 0,
+      "first_shot_step": null,
+      "first_move_step": 29,
+      "kill_step": null,
+      "postkill_shots": null,
+      "resume_after_kill_seconds": null,
+      "performance": {
+        "recovered_stalls": 0,
+        "dropped_seconds": 0,
+        "fps_cap": 60,
+        "startup_revision": "input-arming-v1",
+        "startup_wait_seconds": 1.138127899961546,
+        "startup_max_gap_ms": 338.4717998560518,
+        "startup_readbacks": 3,
+        "startup_input_events": 1
+      },
+      "takeover_history": null,
+      "native_and_saved_frames_actions_identical": true,
+      "files": [
+        {
+          "name": "episode.json",
+          "size": 5817,
+          "sha256": "71d226c350d711f7b4c7c64a815a73654adaff2a6e37b0a437d7cff04cecab95"
+        },
+        {
+          "name": "diagnostics.jsonl",
+          "size": 257069,
+          "sha256": "3a3596d0b66c5d81ab296a0d46e710265ad49cf1fa6a770cc030f8e50576132c"
+        },
+        {
+          "name": "chunk-00000.npz",
+          "size": 2357371,
+          "sha256": "d98c85084f1f493d423ff3167f72c2aa8c16c4d67980977eb382a1e81cf77928"
+        },
+        {
+          "name": "chunk-00001.npz",
+          "size": 1339481,
+          "sha256": "721bebff810799efefb1b84dba5b2d3b2ea09f0059b90a5f5a97e457a75c01a7"
+        }
+      ]
+    },
+    {
+      "task": "V05",
+      "episode": "episode-0d794865a8d64ebf",
+      "episode_sha256": "d2e771406585e2498660eef88d067e3a9541c792b5af3bf1a17fbdb65d6bd251",
+      "split": "validation",
+      "seed": 103605,
+      "scenario_hash": "267156a6732ae8de89cc1b760ac72d1a468af46459956e02c35811b07d37f56f",
+      "case_id": null,
+      "accepted": true,
+      "success": true,
+      "steps": 164,
+      "expert_steps": 164,
+      "unsupervised_prefix_steps": 0,
+      "shots": 2,
+      "hits": 2,
+      "kills": 1,
+      "moving_shots": 0,
+      "first_shot_step": 74,
+      "first_move_step": 8,
+      "kill_step": 96,
+      "postkill_shots": 0,
+      "resume_after_kill_seconds": 0.45,
+      "performance": {
+        "recovered_stalls": 0,
+        "dropped_seconds": 0,
+        "fps_cap": 60,
+        "startup_revision": "input-arming-v1",
+        "startup_wait_seconds": 1.039777000201866,
+        "startup_max_gap_ms": 365.4895001091063,
+        "startup_readbacks": 3,
+        "startup_input_events": 1
+      },
+      "takeover_history": null,
+      "native_and_saved_frames_actions_identical": true,
+      "files": [
+        {
+          "name": "episode.json",
+          "size": 6275,
+          "sha256": "d2e771406585e2498660eef88d067e3a9541c792b5af3bf1a17fbdb65d6bd251"
+        },
+        {
+          "name": "diagnostics.jsonl",
+          "size": 454667,
+          "sha256": "0e3402ed0cca31374d58ee7f32f632c7ac124bfd2f46934a4e0c8c1e7a2c6356"
+        },
+        {
+          "name": "chunk-00000.npz",
+          "size": 2371283,
+          "sha256": "4570780493029f05f4a15b7b07c55b59e34e1bcbf0c9246db80d394752497f68"
+        },
+        {
+          "name": "chunk-00001.npz",
+          "size": 2233841,
+          "sha256": "e50bfdcca452916bb341bf87f1938b081f9f80864c32bddc68a155ea5aae9691"
+        },
+        {
+          "name": "chunk-00002.npz",
+          "size": 1284024,
+          "sha256": "48f4f6cea19d141f63718e1aa664b820c4c542f2b36f4208e80e66ed544f7ce6"
+        }
+      ]
+    },
+    {
+      "task": "V06",
+      "episode": "episode-29ce5110072d4e1f",
+      "episode_sha256": "0388807de930ece01a4185372b15b7c80fa00c849befa3b0b239782bd5764b4b",
+      "split": "validation",
+      "seed": 103606,
+      "scenario_hash": "ffde3392557c5fc71e75b361bb491bb522f7d428cac429f79a6811ba733d1bcf",
+      "case_id": null,
+      "accepted": true,
+      "success": true,
+      "steps": 71,
+      "expert_steps": 71,
+      "unsupervised_prefix_steps": 0,
+      "shots": 1,
+      "hits": 1,
+      "kills": 1,
+      "moving_shots": 0,
+      "first_shot_step": 25,
+      "first_move_step": 37,
+      "kill_step": 25,
+      "postkill_shots": 0,
+      "resume_after_kill_seconds": 0.6000000000000001,
+      "performance": {
+        "recovered_stalls": 0,
+        "dropped_seconds": 0,
+        "fps_cap": 60,
+        "startup_revision": "input-arming-v1",
+        "startup_wait_seconds": 1.01287870015949,
+        "startup_max_gap_ms": 267.8223999682814,
+        "startup_readbacks": 3,
+        "startup_input_events": 1
+      },
+      "takeover_history": null,
+      "native_and_saved_frames_actions_identical": true,
+      "files": [
+        {
+          "name": "episode.json",
+          "size": 6135,
+          "sha256": "0388807de930ece01a4185372b15b7c80fa00c849befa3b0b239782bd5764b4b"
+        },
+        {
+          "name": "diagnostics.jsonl",
+          "size": 195371,
+          "sha256": "584227a0981f390678266ab072ca7765e5bc93c505dd615fddf2a81dcfa4353a"
+        },
+        {
+          "name": "chunk-00000.npz",
+          "size": 2466691,
+          "sha256": "e783655f275b9f8bc88d68056f04cc623fb35859ece0eefa165e4d9670b04284"
+        },
+        {
+          "name": "chunk-00001.npz",
+          "size": 236897,
+          "sha256": "23864c9f1bbab59a6ea9266060cc19f65b36f957c0d830f33c3372611464b2c5"
+        }
+      ]
+    }
+  ],
+  "train": {
+    "episodes": 2,
+    "expert_steps": 244,
+    "unsupervised_context_steps": 27
+  },
+  "validation": {
+    "episodes": 6,
+    "expert_steps": 561,
+    "used_for_parameter_learning": false
+  },
+  "verification": {
+    "native_rgb_and_action_rows_checked": 832,
+    "changed_original_files": 0,
+    "remote_zip_and_checksum_digests_matched": true,
+    "recovered_receipts": 2,
+    "repeat_uploads": 0,
+    "regression_before": {
+      "failed": 5,
+      "passed": 1
+    },
+    "regression_after": {
+      "failed": 0,
+      "passed": 6
+    },
+    "e8_preflight": "2/2 saved; passed",
+    "b003_validation_preflight": "6/6 saved; passed",
+    "reused_fix": "WL-20261202-25",
+    "local_push_function_matches_verified_development": true
+  },
+  "source": {
+    "development_branch": "wly_source_plan_adapt_20261202",
+    "development_head": "e07c848e0810d33bcfe6bd749fea05148ccf7ded",
+    "root_exchange_sha256": "658544549cccdd2af50bff1b15ae2615b5ee3e7269e80536c6b711bc960186ef",
+    "development_exchange_sha256": "a4adcf64255bc907fbc608e7ae80d6caa759dac09c05f528e7968fa130ac5bef"
+  },
+  "limits": {
+    "full_old_cumulative_bundle_reapproved": false,
+    "new_engine_replay": false,
+    "cloud_import": false,
+    "training": false,
+    "code_push": false,
+    "deployment": false,
+    "visual_review": "E01/E02 takeover, shot, resumed movement and finish keyframes; not a full video review"
+  }
+}

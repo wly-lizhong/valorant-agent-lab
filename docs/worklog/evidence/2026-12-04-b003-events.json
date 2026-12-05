@@ -1,0 +1,137 @@
+{
+  "schema": "b003-event-weight-result-v1",
+  "single_change": "transition_weight4to8",
+  "train_expert_presentations": 98304,
+  "updates": 345,
+  "training_seconds": 343.28146165050566,
+  "learning_updates_during_evaluation": 0,
+  "results": {
+    "newdev48": {
+      "success": 36,
+      "n": 48,
+      "model_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+      "categories": {
+        "aim_offset": {
+          "strict_success": 6,
+          "shots": 21,
+          "hits": 13,
+          "kills": 6,
+          "shots_without_live_target": 2,
+          "killed_then_failed": 0
+        },
+        "clear_route": {
+          "strict_success": 7,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "killed_then_failed": 0
+        },
+        "kill_continue": {
+          "strict_success": 8,
+          "shots": 18,
+          "hits": 9,
+          "kills": 8,
+          "shots_without_live_target": 1,
+          "killed_then_failed": 0
+        },
+        "move_engage": {
+          "strict_success": 4,
+          "shots": 17,
+          "hits": 8,
+          "kills": 4,
+          "shots_without_live_target": 8,
+          "killed_then_failed": 0
+        },
+        "startup_recovery": {
+          "strict_success": 6,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "killed_then_failed": 0
+        },
+        "turn_back": {
+          "strict_success": 5,
+          "shots": 15,
+          "hits": 7,
+          "kills": 5,
+          "shots_without_live_target": 4,
+          "killed_then_failed": 0
+        }
+      }
+    },
+    "old12": {
+      "success": 12,
+      "n": 12,
+      "model_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+      "categories": {
+        "capture_clear_left": {
+          "strict_success": 2,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "killed_then_failed": 0
+        },
+        "capture_clear_right": {
+          "strict_success": 2,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "killed_then_failed": 0
+        },
+        "capture_left": {
+          "strict_success": 2,
+          "shots": 10,
+          "hits": 8,
+          "kills": 2,
+          "shots_without_live_target": 2,
+          "killed_then_failed": 0
+        },
+        "capture_right": {
+          "strict_success": 2,
+          "shots": 5,
+          "hits": 5,
+          "kills": 2,
+          "shots_without_live_target": 0,
+          "killed_then_failed": 0
+        },
+        "route": {
+          "strict_success": 2,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "killed_then_failed": 0
+        },
+        "shooting": {
+          "strict_success": 2,
+          "shots": 5,
+          "hits": 5,
+          "kills": 2,
+          "shots_without_live_target": 0,
+          "killed_then_failed": 0
+        }
+      }
+    }
+  },
+  "status": "candidate, pending fresh dev24; no default deployment",
+  "prior_control": "B98304 weight4:27/48and12/12",
+  "first_confirmation": "weight4:13/24vsB00312/24; now development evidence, no reuse as unseen",
+  "next_frozen_confirmation": {
+    "j_indices": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "seed_base": 6601,
+    "split": "dev",
+    "cases": 24,
+    "models": 2,
+    "max_wall_seconds": 2200,
+    "ledger": "events0413600sec;1244.17alreadyused"
+  }
+}

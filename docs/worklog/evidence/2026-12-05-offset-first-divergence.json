@@ -1,0 +1,43 @@
+{
+  "status": "completed",
+  "case": "dev-aim_offset-06",
+  "learning_updates": 0,
+  "first_discrete": 9,
+  "first_action": 9,
+  "first_different_rgb": 11,
+  "groups": {
+    "baseline": {
+      "counts": {
+        "visible_frames": 21,
+        "accepted": 24,
+        "accepted_cover_head": 17,
+        "reason:not_aligned": 21,
+        "reason:alignment_unstable": 2,
+        "reason:fire": 1,
+        "reason:missing_visual_evidence_grace": 8,
+        "reason:visual_grace_expired": 2,
+        "reason:navigation_no_current_visual_evidence": 50
+      },
+      "frames": 84,
+      "accepted_box_changes": 20
+    },
+    "candidate": {
+      "counts": {
+        "visible_frames": 50,
+        "accepted": 51,
+        "accepted_cover_head": 40,
+        "reason:not_aligned": 43,
+        "reason:alignment_unstable": 6,
+        "reason:fire": 1,
+        "reason:shot_cooldown": 1,
+        "reason:no_current_fire_evidence": 2,
+        "reason:missing_visual_evidence_grace": 6,
+        "reason:visual_grace_expired": 2,
+        "reason:navigation_no_current_visual_evidence": 36
+      },
+      "frames": 97,
+      "accepted_box_changes": 46
+    }
+  },
+  "seconds": 0.056053804233670235
+}

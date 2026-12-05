@@ -1,0 +1,334 @@
+{
+  "schema": "b003-exposure-comparison-v1",
+  "results": {
+    "baseline012": {
+      "newdev48": {
+        "success": 19,
+        "n": 48,
+        "model_sha256": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a",
+        "categories": {
+          "aim_offset": {
+            "success": 2,
+            "no_live_shots": 1
+          },
+          "clear_route": {
+            "success": 4,
+            "no_live_shots": 0
+          },
+          "kill_continue": {
+            "success": 5,
+            "no_live_shots": 2
+          },
+          "move_engage": {
+            "success": 1,
+            "no_live_shots": 0
+          },
+          "startup_recovery": {
+            "success": 3,
+            "no_live_shots": 0
+          },
+          "turn_back": {
+            "success": 4,
+            "no_live_shots": 2
+          }
+        }
+      },
+      "old12": {
+        "success": 10,
+        "n": 12,
+        "model_sha256": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a",
+        "categories": {
+          "capture_clear_left": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "capture_clear_right": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "capture_left": {
+            "success": 2,
+            "no_live_shots": 2
+          },
+          "capture_right": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "route": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "shooting": {
+            "success": 0,
+            "no_live_shots": 0
+          }
+        }
+      }
+    },
+    "eval025-A-old": {
+      "newdev48": {
+        "success": 22,
+        "n": 48,
+        "model_sha256": "7cfaac559f3b20afd3ecafe8bc512df4c2db198f32cdcfe61279a7a96221dde4",
+        "categories": {
+          "aim_offset": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "clear_route": {
+            "success": 4,
+            "no_live_shots": 0
+          },
+          "kill_continue": {
+            "success": 7,
+            "no_live_shots": 1
+          },
+          "move_engage": {
+            "success": 4,
+            "no_live_shots": 6
+          },
+          "startup_recovery": {
+            "success": 1,
+            "no_live_shots": 0
+          },
+          "turn_back": {
+            "success": 4,
+            "no_live_shots": 2
+          }
+        }
+      },
+      "old12": {
+        "success": 10,
+        "n": 12,
+        "model_sha256": "7cfaac559f3b20afd3ecafe8bc512df4c2db198f32cdcfe61279a7a96221dde4",
+        "categories": {
+          "capture_clear_left": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "capture_clear_right": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "capture_left": {
+            "success": 2,
+            "no_live_shots": 2
+          },
+          "capture_right": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "route": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "shooting": {
+            "success": 0,
+            "no_live_shots": 0
+          }
+        }
+      }
+    },
+    "eval025-B-coverage": {
+      "newdev48": {
+        "success": 21,
+        "n": 48,
+        "model_sha256": "6f7a356deb75ad2be273da427dd9cd826a187053af3c59b9435974edef790060",
+        "categories": {
+          "aim_offset": {
+            "success": 4,
+            "no_live_shots": 1
+          },
+          "clear_route": {
+            "success": 4,
+            "no_live_shots": 0
+          },
+          "kill_continue": {
+            "success": 7,
+            "no_live_shots": 1
+          },
+          "move_engage": {
+            "success": 2,
+            "no_live_shots": 7
+          },
+          "startup_recovery": {
+            "success": 0,
+            "no_live_shots": 0
+          },
+          "turn_back": {
+            "success": 4,
+            "no_live_shots": 3
+          }
+        }
+      },
+      "old12": {
+        "success": 11,
+        "n": 12,
+        "model_sha256": "6f7a356deb75ad2be273da427dd9cd826a187053af3c59b9435974edef790060",
+        "categories": {
+          "capture_clear_left": {
+            "success": 1,
+            "no_live_shots": 0
+          },
+          "capture_clear_right": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "capture_left": {
+            "success": 2,
+            "no_live_shots": 2
+          },
+          "capture_right": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "route": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "shooting": {
+            "success": 2,
+            "no_live_shots": 13
+          }
+        }
+      }
+    },
+    "eval033-A-old": {
+      "newdev48": {
+        "success": 21,
+        "n": 48,
+        "model_sha256": "b6afdc9a6be12cc9a810d5a6c140e50ba8cca8d9e7065b553648f295ee8dad40",
+        "categories": {
+          "aim_offset": {
+            "success": 0,
+            "no_live_shots": 0
+          },
+          "clear_route": {
+            "success": 4,
+            "no_live_shots": 0
+          },
+          "kill_continue": {
+            "success": 7,
+            "no_live_shots": 1
+          },
+          "move_engage": {
+            "success": 4,
+            "no_live_shots": 4
+          },
+          "startup_recovery": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "turn_back": {
+            "success": 4,
+            "no_live_shots": 1
+          }
+        }
+      },
+      "old12": {
+        "success": 9,
+        "n": 12,
+        "model_sha256": "b6afdc9a6be12cc9a810d5a6c140e50ba8cca8d9e7065b553648f295ee8dad40",
+        "categories": {
+          "capture_clear_left": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "capture_clear_right": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "capture_left": {
+            "success": 2,
+            "no_live_shots": 1
+          },
+          "capture_right": {
+            "success": 1,
+            "no_live_shots": 0
+          },
+          "route": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "shooting": {
+            "success": 0,
+            "no_live_shots": 0
+          }
+        }
+      }
+    },
+    "eval033-B-coverage": {
+      "newdev48": {
+        "success": 27,
+        "n": 48,
+        "model_sha256": "9ef7bee5d70907a5acc04415ea926c8a4d080a666ec26e03734f7d7981523a45",
+        "categories": {
+          "aim_offset": {
+            "success": 4,
+            "no_live_shots": 3
+          },
+          "clear_route": {
+            "success": 5,
+            "no_live_shots": 0
+          },
+          "kill_continue": {
+            "success": 7,
+            "no_live_shots": 2
+          },
+          "move_engage": {
+            "success": 4,
+            "no_live_shots": 9
+          },
+          "startup_recovery": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "turn_back": {
+            "success": 5,
+            "no_live_shots": 1
+          }
+        }
+      },
+      "old12": {
+        "success": 12,
+        "n": 12,
+        "model_sha256": "9ef7bee5d70907a5acc04415ea926c8a4d080a666ec26e03734f7d7981523a45",
+        "categories": {
+          "capture_clear_left": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "capture_clear_right": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "capture_left": {
+            "success": 2,
+            "no_live_shots": 1
+          },
+          "capture_right": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "route": {
+            "success": 2,
+            "no_live_shots": 0
+          },
+          "shooting": {
+            "success": 2,
+            "no_live_shots": 0
+          }
+        }
+      }
+    }
+  },
+  "frozen_source_sha256": "208382213d98c50a88c163ba81deea2ea7ddc9e3a9114ff90b60a8d79e130484",
+  "runtime_sha256": "842b1e4609b8975065e9da51b7a276e616650d49fcac55b28aba46f549345675",
+  "learning_expert_presentations": [
+    32768,
+    98304
+  ],
+  "training_seed": 12043,
+  "next": "prospective dev24 confirmation; no third exposure length; no promotion yet",
+  "limitation": "single seed and neighborhood coverage; not full gameplay or realtime acceptance"
+}

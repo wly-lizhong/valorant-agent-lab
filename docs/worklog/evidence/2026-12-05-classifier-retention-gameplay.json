@@ -1,0 +1,296 @@
+{
+  "candidate_sha256": "d40733aec643027d21a728ee9160ae362f469c74df4659167ea0b2a2b21abcf5",
+  "learning": {
+    "updates": 64,
+    "main_presentations": 4096,
+    "guard_presentations": 907072,
+    "before": {
+      "old_fit": {
+        "n": 8925,
+        "positive": 813,
+        "tp": 810,
+        "fn": 3,
+        "fp": 140,
+        "tn": 7972
+      },
+      "old_holdout": {
+        "n": 2380,
+        "positive": 160,
+        "tp": 160,
+        "fn": 0,
+        "fp": 25,
+        "tn": 2195
+      },
+      "rollout_fit": {
+        "n": 6930,
+        "positive": 622,
+        "tp": 427,
+        "fn": 195,
+        "fp": 107,
+        "tn": 6201
+      },
+      "rollout_holdout": {
+        "n": 5408,
+        "positive": 288,
+        "tp": 287,
+        "fn": 1,
+        "fp": 74,
+        "tn": 5046
+      },
+      "background_fit": {
+        "n": 7129,
+        "positive": 0,
+        "tp": 0,
+        "fn": 0,
+        "fp": 110,
+        "tn": 7019
+      },
+      "background_holdout": {
+        "n": 4737,
+        "positive": 0,
+        "tp": 0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 4736
+      }
+    },
+    "after": {
+      "old_fit": {
+        "n": 8925,
+        "positive": 813,
+        "tp": 809,
+        "fn": 4,
+        "fp": 122,
+        "tn": 7990
+      },
+      "old_holdout": {
+        "n": 2380,
+        "positive": 160,
+        "tp": 160,
+        "fn": 0,
+        "fp": 22,
+        "tn": 2198
+      },
+      "rollout_fit": {
+        "n": 6930,
+        "positive": 622,
+        "tp": 538,
+        "fn": 84,
+        "fp": 94,
+        "tn": 6214
+      },
+      "rollout_holdout": {
+        "n": 5408,
+        "positive": 288,
+        "tp": 287,
+        "fn": 1,
+        "fp": 63,
+        "tn": 5057
+      },
+      "background_fit": {
+        "n": 7129,
+        "positive": 0,
+        "tp": 0,
+        "fn": 0,
+        "fp": 4,
+        "tn": 7125
+      },
+      "background_holdout": {
+        "n": 4737,
+        "positive": 0,
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 4737
+      }
+    },
+    "offline_gate": {
+      "passed": true,
+      "failed": {},
+      "actual": {
+        "rollout_fit_fn_max": 84,
+        "background_fit_fp_max": 4,
+        "old_holdout_tp_min": 160,
+        "rollout_holdout_tp_min": 287,
+        "old_holdout_fp_max": 22,
+        "rollout_holdout_fp_max": 63,
+        "background_holdout_fp_max": 0
+      },
+      "limits": {
+        "rollout_fit_fn_max": 156,
+        "background_fit_fp_max": 55,
+        "old_holdout_tp_min": 158,
+        "rollout_holdout_tp_min": 285,
+        "old_holdout_fp_max": 25,
+        "rollout_holdout_fp_max": 74,
+        "background_holdout_fp_max": 1
+      }
+    }
+  },
+  "local_cases": [
+    {
+      "id": "dev-aim_offset-20",
+      "passed": true,
+      "before": {
+        "strict_success": true,
+        "first_hit_seconds": 0.65,
+        "longest_stopped_seconds": 1.2,
+        "turn_direction_changes": 6,
+        "shots_without_live_target": 0,
+        "kill_to_motion_seconds": 0.6
+      },
+      "after": {
+        "strict_success": true,
+        "first_hit_seconds": 0.6,
+        "longest_stopped_seconds": 1.2,
+        "turn_direction_changes": 6,
+        "shots_without_live_target": 0,
+        "kill_to_motion_seconds": 0.65
+      }
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "passed": true,
+      "before": {
+        "strict_success": true,
+        "first_hit_seconds": 4.85,
+        "longest_stopped_seconds": 4.25,
+        "turn_direction_changes": 32,
+        "shots_without_live_target": 0,
+        "kill_to_motion_seconds": 0.5
+      },
+      "after": {
+        "strict_success": true,
+        "first_hit_seconds": 1.15,
+        "longest_stopped_seconds": 1.55,
+        "turn_direction_changes": 8,
+        "shots_without_live_target": 0,
+        "kill_to_motion_seconds": 0.4500000000000002
+      }
+    },
+    {
+      "id": "dev-kill_continue-20",
+      "passed": true,
+      "before": {
+        "strict_success": true,
+        "first_hit_seconds": 1.55,
+        "longest_stopped_seconds": 1.95,
+        "turn_direction_changes": 14,
+        "shots_without_live_target": 0,
+        "kill_to_motion_seconds": 0.44999999999999996
+      },
+      "after": {
+        "strict_success": true,
+        "first_hit_seconds": 0.75,
+        "longest_stopped_seconds": 1.2,
+        "turn_direction_changes": 10,
+        "shots_without_live_target": 0,
+        "kill_to_motion_seconds": 0.5
+      }
+    },
+    {
+      "id": "dev-startup_recovery-09",
+      "passed": true,
+      "before": {
+        "strict_success": false,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 16.75,
+        "turn_direction_changes": 1,
+        "shots_without_live_target": 0,
+        "kill_to_motion_seconds": null
+      },
+      "after": {
+        "strict_success": false,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 16.75,
+        "turn_direction_changes": 1,
+        "shots_without_live_target": 0,
+        "kill_to_motion_seconds": null
+      }
+    },
+    {
+      "id": "dev-clear_route-20",
+      "passed": true,
+      "before": {
+        "strict_success": true,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 0.05,
+        "turn_direction_changes": 2,
+        "shots_without_live_target": 0,
+        "kill_to_motion_seconds": null
+      },
+      "after": {
+        "strict_success": true,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 0.05,
+        "turn_direction_changes": 2,
+        "shots_without_live_target": 0,
+        "kill_to_motion_seconds": null
+      }
+    },
+    {
+      "id": "dev-move_engage-20",
+      "passed": true,
+      "before": {
+        "strict_success": true,
+        "first_hit_seconds": 0.35,
+        "longest_stopped_seconds": 1.0,
+        "turn_direction_changes": 1,
+        "shots_without_live_target": 0,
+        "kill_to_motion_seconds": 0.7000000000000001
+      },
+      "after": {
+        "strict_success": true,
+        "first_hit_seconds": 0.35,
+        "longest_stopped_seconds": 1.0,
+        "turn_direction_changes": 1,
+        "shots_without_live_target": 0,
+        "kill_to_motion_seconds": 0.7000000000000001
+      }
+    },
+    {
+      "id": "old-route-144",
+      "passed": true,
+      "before": {
+        "strict_success": true,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 1.15,
+        "turn_direction_changes": 9,
+        "shots_without_live_target": 0,
+        "kill_to_motion_seconds": null
+      },
+      "after": {
+        "strict_success": true,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 1.15,
+        "turn_direction_changes": 9,
+        "shots_without_live_target": 0,
+        "kill_to_motion_seconds": null
+      }
+    }
+  ],
+  "false_steering": {
+    "before": [
+      1038,
+      1186,
+      1187
+    ],
+    "after": [
+      1124
+    ]
+  },
+  "old12": {
+    "success": 12,
+    "count": 12,
+    "flow_passed": true,
+    "reused": {
+      "source": "retention-game039/panel",
+      "cases": [
+        "old-route-144"
+      ]
+    }
+  },
+  "compute_seconds": 304.6919157784432,
+  "engine_sessions": 18,
+  "promoted": false
+}

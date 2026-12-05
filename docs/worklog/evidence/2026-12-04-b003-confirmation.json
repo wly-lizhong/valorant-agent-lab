@@ -1,0 +1,142 @@
+{
+  "schema": "b003-prospective-confirmation-review-v1",
+  "models": {
+    "B003": {
+      "strict_successes": 12,
+      "episodes": 24,
+      "model_sha256": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a",
+      "panel_sha256": "23a59e83f6ce7971d0b2886384462e1a2ffc62f7de7dd3cac1ae2ec31ab459fd",
+      "seconds": 512.321213953197,
+      "categories": {
+        "aim_offset": {
+          "strict_success": 1,
+          "shots": 4,
+          "hits": 3,
+          "kills": 1,
+          "shots_without_live_target": 1,
+          "moved_after_kill": 1,
+          "killed_then_failed": 0
+        },
+        "clear_route": {
+          "strict_success": 3,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "moved_after_kill": 0,
+          "killed_then_failed": 0
+        },
+        "kill_continue": {
+          "strict_success": 2,
+          "shots": 5,
+          "hits": 4,
+          "kills": 2,
+          "shots_without_live_target": 1,
+          "moved_after_kill": 2,
+          "killed_then_failed": 0
+        },
+        "move_engage": {
+          "strict_success": 0,
+          "shots": 75,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 74,
+          "moved_after_kill": 0,
+          "killed_then_failed": 1
+        },
+        "startup_recovery": {
+          "strict_success": 3,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "moved_after_kill": 0,
+          "killed_then_failed": 0
+        },
+        "turn_back": {
+          "strict_success": 3,
+          "shots": 9,
+          "hits": 4,
+          "kills": 3,
+          "shots_without_live_target": 2,
+          "moved_after_kill": 3,
+          "killed_then_failed": 0
+        }
+      }
+    },
+    "B98304": {
+      "strict_successes": 13,
+      "episodes": 24,
+      "model_sha256": "9ef7bee5d70907a5acc04415ea926c8a4d080a666ec26e03734f7d7981523a45",
+      "panel_sha256": "23a59e83f6ce7971d0b2886384462e1a2ffc62f7de7dd3cac1ae2ec31ab459fd",
+      "seconds": 467.94291507452726,
+      "categories": {
+        "aim_offset": {
+          "strict_success": 2,
+          "shots": 38,
+          "hits": 5,
+          "kills": 2,
+          "shots_without_live_target": 1,
+          "moved_after_kill": 2,
+          "killed_then_failed": 0
+        },
+        "clear_route": {
+          "strict_success": 3,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "moved_after_kill": 0,
+          "killed_then_failed": 0
+        },
+        "kill_continue": {
+          "strict_success": 4,
+          "shots": 12,
+          "hits": 4,
+          "kills": 4,
+          "shots_without_live_target": 2,
+          "moved_after_kill": 4,
+          "killed_then_failed": 0
+        },
+        "move_engage": {
+          "strict_success": 0,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "moved_after_kill": 0,
+          "killed_then_failed": 0
+        },
+        "startup_recovery": {
+          "strict_success": 2,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "moved_after_kill": 0,
+          "killed_then_failed": 0
+        },
+        "turn_back": {
+          "strict_success": 2,
+          "shots": 54,
+          "hits": 3,
+          "kills": 2,
+          "shots_without_live_target": 2,
+          "moved_after_kill": 2,
+          "killed_then_failed": 0
+        }
+      }
+    }
+  },
+  "preflight_passed": 24,
+  "training_updates": 0,
+  "partition": "dev; not final test",
+  "result": "4 paired wins and3 losses, net1/24; unstable overall gain; no default promotion",
+  "limits": [
+    "one candidate nominated before panel",
+    "no alternative checkpoint selected",
+    "nearby corridor positions; not other maps",
+    "move_engage0/4 for both; candidate startup2/4 vs baseline3/4"
+  ],
+  "next": "candidate-only recorded train readout plus9train physical episodes; no additional exposure sweep"
+}

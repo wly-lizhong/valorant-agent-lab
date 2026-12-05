@@ -1,0 +1,80 @@
+{
+  "schema": "b003-prior-context-start-v1",
+  "observed_at": "2026-12-03T20:13:38.327702+00:00",
+  "source_zip_sha256": "8ffe8603473b647eb62e2e1ecf956d35f66e474a6a7871644631bad2b13542b3",
+  "queue_plan_sha256": "fcc1c4db847b37253486c8e0bf4e0b9db2a02f418959e5a3ad1ea553d197b3d4",
+  "engineering": {
+    "B003": {
+      "sha256": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a",
+      "bitwise_equal": true,
+      "tensors": 33,
+      "expert_updates": 0
+    },
+    "E8": {
+      "sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+      "bitwise_equal": true,
+      "tensors": 33,
+      "expert_updates": 0
+    }
+  },
+  "tests": "17 passed including CUDA full resume under dropout=.3",
+  "observed_start": {
+    "status": "running",
+    "updates": 34,
+    "expert_frames": 10375,
+    "dropout": 0.3,
+    "source": "2f42eea10bfb7772065b0d7b17ae532e7ab1c137dc860f19926f3e5fbd2841c5",
+    "parent": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a"
+  },
+  "performance": {
+    "status": "completed",
+    "optimizer_updates": 0,
+    "candidate": false,
+    "batch": 8,
+    "chunk_length": 64,
+    "dtype": "float32",
+    "cached_visual": true,
+    "measurements": [
+      {
+        "read_h2d_seconds": 0.03306584991514683,
+        "forward_backward_seconds": 1.9474856071174145,
+        "expert_frames": 417,
+        "read_gpu_ms": 32.935359954833984,
+        "compute_gpu_ms": 1946.575927734375
+      },
+      {
+        "read_h2d_seconds": 0.02322722040116787,
+        "forward_backward_seconds": 1.4092847686260939,
+        "expert_frames": 417,
+        "read_gpu_ms": 23.161855697631836,
+        "compute_gpu_ms": 1408.58984375
+      },
+      {
+        "read_h2d_seconds": 0.023032423108816147,
+        "forward_backward_seconds": 1.3310665395110846,
+        "expert_frames": 417,
+        "read_gpu_ms": 22.964223861694336,
+        "compute_gpu_ms": 1330.3326416015625
+      },
+      {
+        "read_h2d_seconds": 0.022696208208799362,
+        "forward_backward_seconds": 1.3422634676098824,
+        "expert_frames": 417,
+        "read_gpu_ms": 22.634496688842773,
+        "compute_gpu_ms": 1341.516845703125
+      }
+    ],
+    "top_cpu": [],
+    "top_device": [],
+    "limitations": "CUDA event intervals include launch gaps; fixed repeated batch; excludes validation, optimizer.step and saving; not end-to-end throughput"
+  },
+  "performance_first_error": {
+    "job": "performance049",
+    "exit_code": 124,
+    "seconds": 161.83323728106916,
+    "reason": "profiler timed out; exact internal phase unknown; owned process cleaned"
+  },
+  "result": "learning in progress; no capability conclusion",
+  "git_push": false,
+  "formal_deploy": false
+}

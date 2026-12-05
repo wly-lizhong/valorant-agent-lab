@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "learning_updates": 0,
+  "expert_action_labels": false,
+  "policy_action_supervision": false,
+  "source_kind": "policy-rollout-visual-only-v1",
+  "collection_kind": "policy-with-controlled-train-camera-v1",
+  "engine_sessions": 5,
+  "fit": {
+    "samples": 7129,
+    "fp": 110
+  },
+  "holdout": {
+    "samples": 4737,
+    "fp": 1
+  },
+  "manifest_sha256": "c4ebef8c55d46c88f3a508bcc2afa525e71ef4665ca99e1628202120703ea2d8",
+  "samples": 11866,
+  "resets": 20,
+  "wall_seconds": 188.17174465954304,
+  "zero_actual_enemies_verified": true,
+  "compute_seconds": 195.7660042438656
+}

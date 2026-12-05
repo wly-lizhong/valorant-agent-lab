@@ -1,0 +1,103 @@
+{
+  "schema": "valorant-takeover-reference-v1",
+  "takeover_step": 154,
+  "state": {
+    "scenario": "rt048-b003-startup_recovery-train-01-0",
+    "family": "lotus-a-root-entry-v1",
+    "map": "lotus",
+    "mode": "move_combat",
+    "visual_revision": "fixed-step-visuals-v4",
+    "seed": 48001,
+    "step": 154,
+    "frame_id": 154,
+    "simulation_time": 7.700046,
+    "is_success": false,
+    "termination_reason": "",
+    "distance_to_goal": 3.6359847,
+    "position": [
+      -17.255972,
+      0,
+      26.412172
+    ],
+    "yaw": -19.401123,
+    "pitch": -1,
+    "view_yaw": -19.401123,
+    "view_pitch": -1,
+    "speed": 0,
+    "accurate": true,
+    "ammo": 25,
+    "hp": 100,
+    "shield": 50,
+    "reserve": 50,
+    "reload_left": 0,
+    "equip_left": 0,
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "grounded": true,
+    "crouching": false,
+    "reloading": false,
+    "shots": 0,
+    "hits": 0,
+    "kills": 0,
+    "moving_shots": 0,
+    "waypoint": 1,
+    "enemies_spawned": 0,
+    "enemy_states": [],
+    "reward_terms": {
+      "progress": 0,
+      "hit": 0,
+      "kill": 0,
+      "shot_cost": 0,
+      "moving_shot": 0,
+      "time": -0.002
+    },
+    "action_applied": [
+      0,
+      0,
+      0,
+      4,
+      4,
+      0,
+      0,
+      0
+    ],
+    "last_tick_action": [
+      0,
+      0,
+      0,
+      4,
+      4,
+      0,
+      0,
+      0
+    ],
+    "relative_look_ticks_remaining": -1,
+    "relative_look_execution": "legacy-held-action-v1",
+    "clock": "lockstep",
+    "wall_seconds": 21.46703719906509,
+    "realtime_factor": 0.3586916066277105,
+    "dropped_seconds": 0,
+    "watchdog_releases": 0
+  },
+  "history": [
+    {
+      "file": "history-0.png",
+      "observation_step": 151
+    },
+    {
+      "file": "history-1.png",
+      "observation_step": 152
+    },
+    {
+      "file": "history-2.png",
+      "observation_step": 153
+    },
+    {
+      "file": "history-3.png",
+      "observation_step": 154
+    }
+  ]
+}

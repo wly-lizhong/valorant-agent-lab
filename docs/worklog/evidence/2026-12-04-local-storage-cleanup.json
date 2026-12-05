@@ -1,0 +1,82 @@
+{
+  "schema": "valab-local-cleanup-summary-v2",
+  "observed_at": "2026-12-04T09:48:16.588139+08:00",
+  "status": "completed",
+  "scope": "User-authorized unused files within the local VALORANT project only",
+  "removed_logical_bytes": 4449484811,
+  "targets": [
+    {
+      "path": ".venv-sequence",
+      "kind": "unused_environment",
+      "bytes": 3202704869,
+      "files": 14772
+    },
+    {
+      "path": ".tools/dotnet-linux",
+      "kind": "unused_linux_tool",
+      "bytes": 591631151,
+      "files": 4704
+    },
+    {
+      "path": ".tools/godot-linux",
+      "kind": "unused_linux_tool",
+      "bytes": 232474103,
+      "files": 74
+    },
+    {
+      "path": ".cache/upstream-v2.15.0.zip",
+      "kind": "installed_download",
+      "bytes": 206925174,
+      "files": 1
+    },
+    {
+      "path": "runs/sequence-policy-20261201/tf-wheels",
+      "kind": "unused_download",
+      "bytes": 215749514,
+      "files": 3
+    }
+  ],
+  "disk_free_before_bytes": {
+    "C": 5017919488,
+    "D": 3264909312
+  },
+  "disk_free_after_bytes": {
+    "C": 4650827776,
+    "D": 7764377600
+  },
+  "disk_net_change_bytes": {
+    "C": -367091712,
+    "D": 4499468288
+  },
+  "verification": {
+    "source_files_sha256": 1557,
+    "source_mismatches": 0,
+    "recording_and_model_files_size_mtime": 35034,
+    "data_mismatches": 0,
+    "worktrees_retained": 13,
+    "new_tracked_deletions": 0,
+    "windows_setup": "exit0_existing_environment_reused",
+    "e8_entry": "exit0",
+    "b003_entry": "exit0",
+    "runtime_and_lotus_identity": "passed",
+    "new_gameplay": false
+  },
+  "preserved": [
+    "all project source and uncommitted changes",
+    "real models",
+    "original human captures and episodes",
+    "current Windows recorder environment and tools",
+    "both game map versions",
+    "previously rejected scratch targets"
+  ],
+  "audit_corrections": [
+    "First validation process stopped before deletion to avoid repeated ancestor checks; file verification preserved",
+    "11 .NET SDK files in a native directory were initially misclassified as captures; original classification retained with explicit correction",
+    "A custom validation import used the wrong module; first error kept and only that smoke check rerun"
+  ],
+  "server_changed": false,
+  "training_resumed": false,
+  "git_push": false,
+  "local_evidence": "runs/storage-cleanup-20261204-0925",
+  "size_note": "Logical removed bytes and observed disk free-space change have different accounting; C was not cleaned, and unrelated processes may change its free space."
+}

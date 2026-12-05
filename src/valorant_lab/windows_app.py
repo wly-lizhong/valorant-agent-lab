@@ -1,5 +1,6 @@
 """Chinese desktop launcher. Tk owns the UI thread; capture/upload run on a worker."""
 import json
+from pathlib import Path
 import queue
 import shutil
 import threading
@@ -64,7 +65,9 @@ def correction_display(case):
     return title, instruction
 
 
-def main(*, batch=None):
+def main(*, batch=None, data_root=ROOT):
+    # Share the existing local engine/data without copying another installation.
+    ROOT = Path(data_root).resolve()
     root = tk.Tk(); root.title("Agent Lab · Windows 本机示范台")
     if batch:
         root.title("Agent Lab · " + batch.title + (" · 训练" if batch.split == "train" else " · 独立验证"))
@@ -208,7 +211,7 @@ def main(*, batch=None):
             continuous_session_split = chosen_split
             request["recording_session_id"] = recording_session
         def capture():
-            path = record_native(**request)
+            path = record_native(**request, root=ROOT)
             if batch:
                 save_receipt(batch, preset, path, ROOT)
             m = json.loads((path / "episode.json").read_text(encoding="utf-8"))
@@ -245,7 +248,8 @@ def main(*, batch=None):
         table_headers = None
         selected_case = items[picker.current()][2] if picker.current() >= 0 else None
         selected_scenario = items[picker.current()][1] if picker.current() >= 0 else None
-        guide = ("b003-coverage-recording.md" if batch and batch.id.startswith("b003-coverage-") else
+        guide = ("navigation-stall-correction.md" if batch and batch.id.startswith("nav-stall-") else
+                 "b003-coverage-recording.md" if batch and batch.id.startswith("b003-coverage-") else
                  "recording-batch-20261201.md" if batch else
                  "sequence-recording.md" if selected_scenario and selected_scenario.stem == "lotus_continuous"
                  else "takeover-operator-guide.md" if selected_case else "local-capture-20261130.md")

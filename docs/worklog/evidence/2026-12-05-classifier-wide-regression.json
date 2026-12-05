@@ -1,0 +1,48 @@
+{
+  "status": "completed",
+  "decision": "reject_classifier_wide",
+  "success": 46,
+  "count": 48,
+  "candidate_sha256": "d40733aec643027d21a728ee9160ae362f469c74df4659167ea0b2a2b21abcf5",
+  "flow_regressions": [
+    {
+      "id": "dev-aim_offset-06",
+      "reasons": [
+        "first_hit_regression",
+        "stopped_regression",
+        "reversal_regression"
+      ],
+      "caps": {
+        "first_hit_seconds": 2.05,
+        "longest_stopped_seconds": 2.6,
+        "turn_direction_changes": 20.5,
+        "kill_to_motion_seconds": 1.5999999999999999
+      },
+      "before": {
+        "strict_success": true,
+        "first_hit_seconds": 1.05,
+        "longest_stopped_seconds": 1.6,
+        "turn_direction_changes": 11,
+        "shots_without_live_target": 0
+      },
+      "after": {
+        "strict_success": true,
+        "first_hit_seconds": 2.5,
+        "longest_stopped_seconds": 2.75,
+        "turn_direction_changes": 27,
+        "shots_without_live_target": 0
+      }
+    }
+  ],
+  "original_promotion_blockers": [
+    {
+      "id": "dev-startup_recovery-09",
+      "reasons": [
+        "strict_success_regression"
+      ]
+    }
+  ],
+  "compute_seconds": 612.0310011226684,
+  "engine_sessions": 47,
+  "realtime_started": false
+}

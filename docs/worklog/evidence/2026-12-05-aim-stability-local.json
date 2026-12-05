@@ -1,0 +1,90 @@
+{
+  "status": "completed",
+  "decision": "local_aim_stability_passed_navigation_unresolved",
+  "episodes": [
+    {
+      "id": "dev-aim_offset-20",
+      "strict_success": true,
+      "first_hit_seconds": 0.9,
+      "longest_stopped_seconds": 1.2,
+      "turn_direction_changes": 4,
+      "kill_to_motion_seconds": 0.35,
+      "shots_without_live_target": 0
+    },
+    {
+      "id": "dev-aim_offset-06",
+      "strict_success": true,
+      "first_hit_seconds": 1.15,
+      "longest_stopped_seconds": 2.2,
+      "turn_direction_changes": 7,
+      "kill_to_motion_seconds": 1.1,
+      "shots_without_live_target": 0
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "strict_success": true,
+      "first_hit_seconds": 0.7,
+      "longest_stopped_seconds": 0.95,
+      "turn_direction_changes": 6,
+      "kill_to_motion_seconds": 0.30000000000000004,
+      "shots_without_live_target": 0
+    },
+    {
+      "id": "dev-kill_continue-20",
+      "strict_success": true,
+      "first_hit_seconds": 0.75,
+      "longest_stopped_seconds": 1.2,
+      "turn_direction_changes": 10,
+      "kill_to_motion_seconds": 0.5,
+      "shots_without_live_target": 0
+    },
+    {
+      "id": "dev-clear_route-20",
+      "strict_success": true,
+      "first_hit_seconds": null,
+      "longest_stopped_seconds": 0.05,
+      "turn_direction_changes": 2,
+      "kill_to_motion_seconds": null,
+      "shots_without_live_target": 0
+    },
+    {
+      "id": "dev-startup_recovery-09",
+      "strict_success": false,
+      "first_hit_seconds": null,
+      "longest_stopped_seconds": 16.75,
+      "turn_direction_changes": 1,
+      "kill_to_motion_seconds": null,
+      "shots_without_live_target": 0
+    },
+    {
+      "id": "dev-move_engage-20",
+      "strict_success": true,
+      "first_hit_seconds": 0.35,
+      "longest_stopped_seconds": 1.0,
+      "turn_direction_changes": 1,
+      "kill_to_motion_seconds": 0.7000000000000001,
+      "shots_without_live_target": 0
+    },
+    {
+      "id": "old-route-144",
+      "strict_success": true,
+      "first_hit_seconds": null,
+      "longest_stopped_seconds": 1.15,
+      "turn_direction_changes": 9,
+      "kill_to_motion_seconds": null,
+      "shots_without_live_target": 0
+    }
+  ],
+  "false_steering": {
+    "before": [
+      1038,
+      1186,
+      1187
+    ],
+    "after": [
+      1124
+    ]
+  },
+  "compute_seconds": 165.21073618158698,
+  "learning_updates": 0
+}

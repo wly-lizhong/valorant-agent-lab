@@ -1,0 +1,324 @@
+{
+  "batch": "rt029",
+  "compute_seconds": 430.1970022469759,
+  "engine_sessions": 21,
+  "learning_updates": 0,
+  "promoted": false,
+  "decision": "reject_realtime_confirmation",
+  "flow_pass": true,
+  "violations": [
+    "12078/combined/dev-aim_offset-20:late_fraction",
+    "12078/combined/dev-kill_continue-21:absolute_hit_cap",
+    "12078/baseline/E01:late_fraction",
+    "12078/combined/E01:late_fraction",
+    "12079/combined/dev-aim_offset-20:late_fraction",
+    "12079/baseline/E01:late_fraction"
+  ],
+  "gpu": {
+    "fresh029": {
+      "samples": 78,
+      "gpu_mean": 21.807692307692307,
+      "gpu_peak": 50.0,
+      "memory_peak_mib": 1052.0,
+      "phase": "game evaluation including startup; not pure training"
+    },
+    "realtime029": {
+      "samples": 132,
+      "gpu_mean": 18.803030303030305,
+      "gpu_peak": 34.0,
+      "memory_peak_mib": 864.0,
+      "phase": "game evaluation including startup; not pure training"
+    }
+  },
+  "episodes": [
+    {
+      "id": "dev-aim_offset-20",
+      "sampling_seed": 12078,
+      "condition": "baseline",
+      "strict_success": true,
+      "first_hit": 3.849997,
+      "visible_to_first_hit_seconds": 3.849997,
+      "longest_stopped_seconds": 4.1999993,
+      "turn_direction_changes": 30,
+      "kill_to_motion_seconds": 0.4000029999999999,
+      "shots_without_live_target": 0,
+      "effective_observation_hz": 19.947618038029486,
+      "late_fraction": 0.0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        129
+      ],
+      "forward_pulses_le_100ms": 2,
+      "observation_to_effect_ms": {
+        "50": 66.44513737410307,
+        "95": 67.20196902751923,
+        "99": 73.68497088551524
+      }
+    },
+    {
+      "id": "dev-aim_offset-20",
+      "sampling_seed": 12078,
+      "condition": "combined",
+      "strict_success": true,
+      "first_hit": 1.0499997,
+      "visible_to_first_hit_seconds": 1.0499997,
+      "longest_stopped_seconds": 1.5499992,
+      "turn_direction_changes": 6,
+      "kill_to_motion_seconds": 0.5499995,
+      "shots_without_live_target": 0,
+      "effective_observation_hz": 19.929739352141763,
+      "late_fraction": 0.014285714285714285,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        70
+      ],
+      "forward_pulses_le_100ms": 1,
+      "observation_to_effect_ms": {
+        "50": 66.44593458622694,
+        "95": 67.12221568450332,
+        "99": 71.72592535614965
+      }
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "sampling_seed": 12078,
+      "condition": "combined",
+      "strict_success": true,
+      "first_hit": 16.949913,
+      "visible_to_first_hit_seconds": 16.949913,
+      "longest_stopped_seconds": 5.89991,
+      "turn_direction_changes": 78,
+      "kill_to_motion_seconds": 0.39999400000000307,
+      "shots_without_live_target": 0,
+      "effective_observation_hz": 19.987000776002652,
+      "late_fraction": 0.002631578947368421,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        380
+      ],
+      "forward_pulses_le_100ms": 10,
+      "observation_to_effect_ms": {
+        "50": 66.43996573984623,
+        "95": 66.7912183329463,
+        "99": 67.87558902055027
+      }
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "sampling_seed": 12078,
+      "condition": "baseline",
+      "strict_success": true,
+      "first_hit": 53.24936,
+      "visible_to_first_hit_seconds": 53.24936,
+      "longest_stopped_seconds": 19.499703,
+      "turn_direction_changes": 379,
+      "kill_to_motion_seconds": 0.34999399999999525,
+      "shots_without_live_target": 0,
+      "effective_observation_hz": 19.995611781675038,
+      "late_fraction": 0.0008960573476702509,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        1116
+      ],
+      "forward_pulses_le_100ms": 15,
+      "observation_to_effect_ms": {
+        "50": 66.44223444163799,
+        "95": 66.90735127776861,
+        "99": 68.37429404258728
+      }
+    },
+    {
+      "id": "E01",
+      "sampling_seed": 12078,
+      "condition": "baseline",
+      "strict_success": true,
+      "first_hit": 0.35000008,
+      "visible_to_first_hit_seconds": 0.35000008,
+      "longest_stopped_seconds": 1.0999997,
+      "turn_direction_changes": 9,
+      "kill_to_motion_seconds": 0.7999995199999999,
+      "shots_without_live_target": 0,
+      "effective_observation_hz": 19.92072642171839,
+      "late_fraction": 0.010309278350515464,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        97
+      ],
+      "forward_pulses_le_100ms": 0,
+      "observation_to_effect_ms": {
+        "50": 66.43545255064964,
+        "95": 69.21944841742516,
+        "99": 75.14134030789138
+      }
+    },
+    {
+      "id": "E01",
+      "sampling_seed": 12078,
+      "condition": "combined",
+      "strict_success": true,
+      "first_hit": 0.35000008,
+      "visible_to_first_hit_seconds": 0.35000008,
+      "longest_stopped_seconds": 0.94999975,
+      "turn_direction_changes": 5,
+      "kill_to_motion_seconds": 0.64999962,
+      "shots_without_live_target": 0,
+      "effective_observation_hz": 19.951591218108973,
+      "late_fraction": 0.010309278350515464,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        97
+      ],
+      "forward_pulses_le_100ms": 1,
+      "observation_to_effect_ms": {
+        "50": 66.44098088145256,
+        "95": 68.23720708489418,
+        "99": 71.19529299438001
+      }
+    },
+    {
+      "id": "dev-aim_offset-20",
+      "sampling_seed": 12079,
+      "condition": "combined",
+      "strict_success": true,
+      "first_hit": 1.0499997,
+      "visible_to_first_hit_seconds": 1.0499997,
+      "longest_stopped_seconds": 1.6999991,
+      "turn_direction_changes": 6,
+      "kill_to_motion_seconds": 0.6999993,
+      "shots_without_live_target": 0,
+      "effective_observation_hz": 19.93394215880177,
+      "late_fraction": 0.014285714285714285,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        70
+      ],
+      "forward_pulses_le_100ms": 1,
+      "observation_to_effect_ms": {
+        "50": 66.41661189496517,
+        "95": 67.35295550897717,
+        "99": 76.79853400215505
+      }
+    },
+    {
+      "id": "dev-aim_offset-20",
+      "sampling_seed": 12079,
+      "condition": "baseline",
+      "strict_success": true,
+      "first_hit": 3.849997,
+      "visible_to_first_hit_seconds": 3.849997,
+      "longest_stopped_seconds": 4.3000007,
+      "turn_direction_changes": 30,
+      "kill_to_motion_seconds": 0.5000042999999996,
+      "shots_without_live_target": 0,
+      "effective_observation_hz": 19.966377526787923,
+      "late_fraction": 0.0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        125
+      ],
+      "forward_pulses_le_100ms": 1,
+      "observation_to_effect_ms": {
+        "50": 66.43638014793396,
+        "95": 67.16168792918324,
+        "99": 73.18780232220885
+      }
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "sampling_seed": 12079,
+      "condition": "baseline",
+      "strict_success": true,
+      "first_hit": 34.699642,
+      "visible_to_first_hit_seconds": 34.699642,
+      "longest_stopped_seconds": 7.2498895,
+      "turn_direction_changes": 248,
+      "kill_to_motion_seconds": 0.8999880000000005,
+      "shots_without_live_target": 0,
+      "effective_observation_hz": 19.990733890367007,
+      "late_fraction": 0.0026917900403768506,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        121,
+        743
+      ],
+      "forward_pulses_le_100ms": 14,
+      "observation_to_effect_ms": {
+        "50": 66.39089062809944,
+        "95": 66.69589281082153,
+        "99": 68.04202049970627
+      }
+    },
+    {
+      "id": "dev-kill_continue-21",
+      "sampling_seed": 12079,
+      "condition": "combined",
+      "strict_success": true,
+      "first_hit": 5.5000167,
+      "visible_to_first_hit_seconds": 5.5000167,
+      "longest_stopped_seconds": 4.3500013,
+      "turn_direction_changes": 34,
+      "kill_to_motion_seconds": 0.6000079999999999,
+      "shots_without_live_target": 0,
+      "effective_observation_hz": 19.962867492939672,
+      "late_fraction": 0.006289308176100629,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        159
+      ],
+      "forward_pulses_le_100ms": 4,
+      "observation_to_effect_ms": {
+        "50": 60.854168608784676,
+        "95": 66.4703294634819,
+        "99": 69.7729618102312
+      }
+    },
+    {
+      "id": "E01",
+      "sampling_seed": 12079,
+      "condition": "combined",
+      "strict_success": true,
+      "first_hit": 0.35000008,
+      "visible_to_first_hit_seconds": 0.35000008,
+      "longest_stopped_seconds": 1.0499997,
+      "turn_direction_changes": 5,
+      "kill_to_motion_seconds": 0.7499996199999999,
+      "shots_without_live_target": 0,
+      "effective_observation_hz": 19.940251554536758,
+      "late_fraction": 0.0,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        104
+      ],
+      "forward_pulses_le_100ms": 3,
+      "observation_to_effect_ms": {
+        "50": 66.39579497277737,
+        "95": 66.50535948574543,
+        "99": 66.54667247086763
+      }
+    },
+    {
+      "id": "E01",
+      "sampling_seed": 12079,
+      "condition": "baseline",
+      "strict_success": true,
+      "first_hit": 0.35000008,
+      "visible_to_first_hit_seconds": 0.35000008,
+      "longest_stopped_seconds": 1.0499997,
+      "turn_direction_changes": 9,
+      "kill_to_motion_seconds": 0.7499996199999999,
+      "shots_without_live_target": 0,
+      "effective_observation_hz": 19.939998602914454,
+      "late_fraction": 0.010526315789473684,
+      "accepted_partial": [],
+      "accepted_unexecuted": [
+        95
+      ],
+      "forward_pulses_le_100ms": 0,
+      "observation_to_effect_ms": {
+        "50": 66.44459255039692,
+        "95": 66.53304286301136,
+        "99": 68.11429657042024
+      }
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # VALORANT Agent Lab
 
+**当前录制任务（2026-12-05，WL25）：只需N01一条。** 使用本 `windows-recorder` 分支，双击 `start_navigation_correction.cmd`。固定题包随代码提供，先自动重放约8秒，再按Enter接管、正常走到终点。无敌人、不用开枪，旧合格题不用重录。[逐步操作](docs/navigation-stall-correction.md) · [另一台Windows电脑的AI安装提示词](docs/n01-windows-ai-setup-prompt.md) · [当前状态](docs/worklog/STATUS.md)。
+
+本次发布录制入口及相关研究记录；实验学习器/实时管线的其他未发布改动没有一并上线。没有新模型效果结论，不启动云端训练。下方旧安排按其历史日期阅读。
+
 **当前本机安排（12-03 WL22，未推送）：** B003状态覆盖入口已安装，18条训练＋6条独立验证，其中6条真实失败接管。双击`start_b003_coverage.cmd`先试T01；逐题操作见[本轮说明](docs/b003-coverage-recording.md)。新开发基线19/48、旧课程10/12，候选微调尚未开始；待合格覆盖后作同预算A/B。下方其他批次描述均按历史日期阅读。
 
 **2026-12-03 WL04（本地待发布）：** 真实失败接管入口已完成 Linux / Windows 两题重放核验；现在只需 C01、C02 各一条真人纠正，旧8条训练＋4条验证不用重录。[录制步骤与文件位置](docs/source-plan-takeover.md)、[最新证据与限制](docs/worklog/2026-12-03.md#wl-20261203-04)。当前没有新模型改善结论，下面“尚未训练”等是带日期的历史快照。
