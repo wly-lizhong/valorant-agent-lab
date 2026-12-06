@@ -1,0 +1,537 @@
+{
+  "schema": "n01-retention-followup-summary-v1",
+  "created_utc_epoch": 1796459352.3942142,
+  "published": false,
+  "default_promoted": false,
+  "phase1_complete": false,
+  "native_goal": "paused",
+  "actual_work": "authorized_in_progress",
+  "overall_deadline": null,
+  "input_models": {
+    "F": "b691f913d551e6ed21cd8e3c175968d1f39ffd8cf91a414895717bbb9a7adb16",
+    "validity039": "d40733aec643027d21a728ee9160ae362f469c74df4659167ea0b2a2b21abcf5",
+    "aim003": "9469a0a713d080a055f2165d1a9e9757f8200fb01331c597f15ecd355479c392"
+  },
+  "source_evidence": {
+    "retention-wide058/evaluation/result.json": "4da741e155ebb36b031d895aca76caf48c579f9f23b153a60124730f930fb532",
+    "confidence060/evaluation/result.json": "4be528582948e15be8bae16fd2d1992f46091b7510d769e8f0cea3266d076686",
+    "coverage061/result.json": "2db8d31e2fbd291f1839e09f85e6bcb019a08147bbbfab33aa29c8d5feb095f9",
+    "expert-fit062/summary.json": "903b317f825951534406e1ad50a57152a3555cbaad2b3919246a7627aa0b73c5",
+    "expert-retention063/fit-gate.json": "683189617668dc82f5cd0d5de55941dc9ab114914578adb551cf15bfe817ed06",
+    "history064/result.json": "3f0b679f2bc949047d1929c9b9317920b3721306c4e9a1b7b9ead91501f9a9a5",
+    "train-coverage065/result.json": "0b6fa700da91ea6f4d1cc8ade22ff7d64b08eb333b15a242d02c8c251f10aaa5",
+    "yaw-decision066/result.json": "0355bd98405f5db29477defdb63e424d9856875425545b67fe1560723225d559",
+    "false-target067/result.json": "01c883c63d0422af88d21f4298dcd86d082f1c2838fd40c1388abea8d029a1ca",
+    "false-target067/all-dead/result.json": "a8c00b17350f6524d6e8f4b13150c66cc647ca6367be8fba0ec9d635e324b553"
+  },
+  "batches": {
+    "rt058": {
+      "status": "completed",
+      "actual_evaluated_cases": 48,
+      "successes": 48,
+      "false_shots": 0,
+      "seconds": 523.4103956930339,
+      "engines": 46,
+      "decision": "not_promoted_analyze_first_real_regression",
+      "rt_not_run": true
+    },
+    "rt060": {
+      "status": "completed",
+      "decision": "reject_confidence_no_threshold_scan",
+      "seconds": 204.15275029838085,
+      "engine_sessions": 10,
+      "rejection": "dev-aim_offset-06 became a60s failure, longest stop1.60 to12.65s; confidence0.9 remains disabled"
+    },
+    "rt061": {
+      "status": "completed",
+      "records_used": 15066,
+      "episodes_found": 142,
+      "episodes_expected": 142,
+      "missing": [],
+      "seconds": 4.9096849504858255,
+      "queries": {
+        "near_missed_goal": {
+          "position_within1m": 140,
+          "position1m_yaw15_pitch10": 140
+        },
+        "overshot_stopped": {
+          "position_within1m": 102,
+          "position1m_yaw15_pitch10": 0
+        },
+        "yaw_oscillation": {
+          "position_within1m": 1178,
+          "position1m_yaw15_pitch10": 873
+        }
+      },
+      "excluded_non_train_count": 12
+    },
+    "rt063": {
+      "old_yaw_false": 42,
+      "old_pitch_false": 33,
+      "old_active_yaw": 79,
+      "N01_active_yaw": [
+        34,
+        37
+      ],
+      "N01_first_turn_actual": [
+        0,
+        0,
+        0,
+        5,
+        5,
+        0,
+        0,
+        0
+      ],
+      "N01_first_turn_predicted": [
+        0,
+        0,
+        0,
+        5,
+        5,
+        0,
+        0,
+        0
+      ],
+      "passed": false
+    },
+    "rt064": {
+      "status": "completed",
+      "seconds": 69.34370543435216,
+      "conditions": [
+        {
+          "id": "delay0",
+          "observations": 80,
+          "ticks": 240,
+          "wall_seconds": 4.013146612793207,
+          "effective_hz": 19.934482270090516,
+          "skipped_observations": 0,
+          "gap_histogram": {
+            "1": 80
+          },
+          "gap_clears": 0,
+          "old_visual_target_clears": 0,
+          "late_commands": 0,
+          "accepted_partial": [],
+          "accepted_unexecuted": [
+            80
+          ],
+          "complete_history": true,
+          "unique_observations": true,
+          "recurrent_updates": 80,
+          "cycle_ms": {
+            "50": 49.05126988887787,
+            "95": 50.71220053359866,
+            "99": 55.70250429213041
+          },
+          "inference_ms": {
+            "50": 26.238705031573772,
+            "95": 29.82704844325781,
+            "99": 31.68097974732518
+          },
+          "image_age_ms": {
+            "50": 4.931566305458546,
+            "95": 5.883180908858775,
+            "99": 7.421469967812283
+          },
+          "observation_to_effect_ms": {
+            "50": 66.41811691224575,
+            "95": 67.41821020841599,
+            "99": 69.7661294043064
+          },
+          "terminal": false,
+          "preparation": {
+            "kind": "reset-rgb-inference-only-v1",
+            "passes": 8,
+            "wall_seconds": 0.8480207771062851,
+            "inference_ms": [
+              724.2713011801243,
+              16.705607995390892,
+              16.67551137506962,
+              16.54132455587387,
+              16.650935634970665,
+              16.75097458064556,
+              16.2513330578804,
+              16.676299273967743
+            ],
+            "episode": "ed02976997f3452b8b549eed0f528a44",
+            "epoch": 1,
+            "tick": 0,
+            "submitted_actions": 0,
+            "state_reset": true,
+            "train_eligible": false
+          },
+          "train_eligible": false
+        },
+        {
+          "id": "delay50",
+          "observations": 61,
+          "ticks": 360,
+          "wall_seconds": 6.051898336037993,
+          "effective_hz": 10.07948194317074,
+          "skipped_observations": 59,
+          "gap_histogram": {
+            "1": 2,
+            "2": 59
+          },
+          "gap_clears": 59,
+          "old_visual_target_clears": 59,
+          "late_commands": 61,
+          "accepted_partial": [],
+          "accepted_unexecuted": [],
+          "complete_history": true,
+          "unique_observations": true,
+          "recurrent_updates": 61,
+          "cycle_ms": {
+            "50": 98.56458753347397,
+            "95": 100.49946792423725,
+            "99": 103.02810445427895
+          },
+          "inference_ms": {
+            "50": 40.18882475793362,
+            "95": 45.696089044213295,
+            "99": 46.80167697370052
+          },
+          "image_age_ms": {
+            "50": 7.131317630410194,
+            "95": 44.8155403137207,
+            "99": 45.23637667298317
+          },
+          "observation_to_effect_ms": {
+            "50": null,
+            "95": null,
+            "99": null
+          },
+          "terminal": false,
+          "preparation": {
+            "kind": "reset-rgb-inference-only-v1",
+            "passes": 8,
+            "wall_seconds": 0.22386813163757324,
+            "inference_ms": [
+              48.85895550251007,
+              31.02303296327591,
+              25.11051297187805,
+              25.46929195523262,
+              23.377466946840286,
+              22.65136130154133,
+              23.405062034726143,
+              22.610273212194443
+            ],
+            "episode": "e78c8d4255934da0985a0ccbee6ac31a",
+            "epoch": 1,
+            "tick": 0,
+            "submitted_actions": 0,
+            "state_reset": true,
+            "train_eligible": false
+          },
+          "train_eligible": false
+        },
+        {
+          "id": "delay120",
+          "observations": 35,
+          "ticks": 363,
+          "wall_seconds": 6.078467205166817,
+          "effective_hz": 5.758030572287914,
+          "skipped_observations": 86,
+          "gap_histogram": {
+            "2": 1,
+            "3": 17,
+            "4": 17
+          },
+          "gap_clears": 35,
+          "old_visual_target_clears": 35,
+          "late_commands": 35,
+          "accepted_partial": [],
+          "accepted_unexecuted": [],
+          "complete_history": true,
+          "unique_observations": true,
+          "recurrent_updates": 35,
+          "cycle_ms": {
+            "50": 172.98812419176102,
+            "95": 181.92289862781763,
+            "99": 186.25608429312703
+          },
+          "inference_ms": {
+            "50": 47.430917620658875,
+            "95": 52.58703865110874,
+            "99": 60.831203944981056
+          },
+          "image_age_ms": {
+            "50": 21.91919833421707,
+            "95": 46.66042495518923,
+            "99": 49.376297332346425
+          },
+          "observation_to_effect_ms": {
+            "50": null,
+            "95": null,
+            "99": null
+          },
+          "terminal": false,
+          "preparation": {
+            "kind": "reset-rgb-inference-only-v1",
+            "passes": 8,
+            "wall_seconds": 0.22629906423389912,
+            "inference_ms": [
+              48.7537682056427,
+              31.42169676721096,
+              24.68719519674778,
+              24.915795773267746,
+              25.560153648257256,
+              23.47293496131897,
+              22.46987260878086,
+              23.70132878422737
+            ],
+            "episode": "a0414f4bdd044e07a68a48b6875f890e",
+            "epoch": 1,
+            "tick": 0,
+            "submitted_actions": 0,
+            "state_reset": true,
+            "train_eligible": false
+          },
+          "train_eligible": false
+        },
+        {
+          "id": "jitter",
+          "observations": 63,
+          "ticks": 360,
+          "wall_seconds": 6.019314089789987,
+          "effective_hz": 10.466308795359451,
+          "skipped_observations": 57,
+          "gap_histogram": {
+            "1": 27,
+            "2": 15,
+            "3": 21
+          },
+          "gap_clears": 36,
+          "old_visual_target_clears": 36,
+          "late_commands": 57,
+          "accepted_partial": [],
+          "accepted_unexecuted": [],
+          "complete_history": true,
+          "unique_observations": true,
+          "recurrent_updates": 63,
+          "cycle_ms": {
+            "50": 83.71531590819359,
+            "95": 165.25018587708473,
+            "99": 165.49529183655977
+          },
+          "inference_ms": {
+            "50": 34.77655164897442,
+            "95": 45.318000577390194,
+            "99": 54.31304223835469
+          },
+          "image_age_ms": {
+            "50": 20.225223153829575,
+            "95": 45.01641429960728,
+            "99": 45.50502095371485
+          },
+          "observation_to_effect_ms": {
+            "50": 66.69028010219336,
+            "95": 77.18777609989047,
+            "99": 79.8370479606092
+          },
+          "terminal": false,
+          "preparation": {
+            "kind": "reset-rgb-inference-only-v1",
+            "passes": 8,
+            "wall_seconds": 0.2233520895242691,
+            "inference_ms": [
+              49.14930276572704,
+              30.220719054341316,
+              22.70951122045517,
+              23.466791957616806,
+              24.088475853204727,
+              22.623976692557335,
+              24.87824112176895,
+              24.994952604174614
+            ],
+            "episode": "c29bee52b8d64542ae3cbd598b96b8af",
+            "epoch": 1,
+            "tick": 0,
+            "submitted_actions": 0,
+            "state_reset": true,
+            "train_eligible": false
+          },
+          "train_eligible": false
+        }
+      ],
+      "lifecycle": {
+        "stale_after_cancel": "stale_generation",
+        "stale_after_reset": "stale_generation",
+        "cross_generation_rejected": true,
+        "actor_state_cleared": true,
+        "disconnect_released": true
+      },
+      "learning_updates": 0,
+      "engine_sessions": 5,
+      "scope": "Short engineering probes only; not a gameplay result. Additional50/120ms conditions remain unusable despite correct rejection."
+    },
+    "rt065": {
+      "status": "completed",
+      "seconds": 61.14269729703665,
+      "engine_sessions": 4,
+      "strict_successes": 4,
+      "episodes": [
+        {
+          "id": "train-r048-1de0c3ca82514558-0",
+          "strict_success": true,
+          "first_action_seconds": 0.2,
+          "longest_stopped_seconds": 1.35,
+          "turn_direction_changes": 4,
+          "simulation_seconds": 4.65,
+          "stall_evidence": {
+            "detected": false,
+            "reason": "No evidenced three-second stationary no-enemy navigation stall"
+          }
+        },
+        {
+          "id": "train-r048-1de0c3ca82514558-1",
+          "strict_success": true,
+          "first_action_seconds": 0.55,
+          "longest_stopped_seconds": 1.65,
+          "turn_direction_changes": 7,
+          "simulation_seconds": 7.8,
+          "stall_evidence": {
+            "detected": false,
+            "reason": "No evidenced three-second stationary no-enemy navigation stall"
+          }
+        },
+        {
+          "id": "train-r048-460da26fe389493f-0",
+          "strict_success": true,
+          "first_action_seconds": 0.25,
+          "longest_stopped_seconds": 1.15,
+          "turn_direction_changes": 5,
+          "simulation_seconds": 4.45,
+          "stall_evidence": {
+            "detected": false,
+            "reason": "No evidenced three-second stationary no-enemy navigation stall"
+          }
+        },
+        {
+          "id": "train-r048-460da26fe389493f-1",
+          "strict_success": true,
+          "first_action_seconds": 0.3,
+          "longest_stopped_seconds": 0.9,
+          "turn_direction_changes": 4,
+          "simulation_seconds": 8.1,
+          "stall_evidence": {
+            "detected": false,
+            "reason": "No evidenced three-second stationary no-enemy navigation stall"
+          }
+        }
+      ],
+      "new_recording_required": false
+    },
+    "rt066": {
+      "status": "completed",
+      "seconds": 0.05813032202422619,
+      "learning_updates": 0,
+      "engines": 0,
+      "rows": [
+        {
+          "id": "episode-25b748fbfbc84956",
+          "active_correct": 21,
+          "active_count": 28,
+          "neutral_false": 24,
+          "first173": null
+        },
+        {
+          "id": "episode-428c5cee07274fe4",
+          "active_correct": 36,
+          "active_count": 43,
+          "neutral_false": 28,
+          "first173": null
+        },
+        {
+          "id": "episode-49cb918837e14e4d",
+          "active_correct": 12,
+          "active_count": 16,
+          "neutral_false": 23,
+          "first173": null
+        },
+        {
+          "id": "episode-350346b25fdc4424",
+          "active_correct": 17,
+          "active_count": 36,
+          "neutral_false": 65,
+          "first173": null
+        },
+        {
+          "id": "episode-535bc0a3ab9d4b3e",
+          "active_correct": 13,
+          "active_count": 34,
+          "neutral_false": 32,
+          "first173": null
+        },
+        {
+          "id": "episode-6993d756f43349f3",
+          "active_correct": 35,
+          "active_count": 37,
+          "neutral_false": 32,
+          "first173": 5
+        }
+      ],
+      "gate": {
+        "old_active_correct": 99,
+        "old_neutral_false": 172,
+        "N01_active_correct": 35,
+        "N01_first_turn": 5,
+        "passed": false
+      },
+      "decision": "rejected_no_quantile_scan"
+    },
+    "rt067-one-frame": {
+      "status": "completed",
+      "seconds": 16.408312460407615,
+      "engine_sessions": 1,
+      "diagnostic_oracle": true,
+      "capability_score": false,
+      "train_eligible": false,
+      "exact_prefix_observations": 35,
+      "exact_prefix_actions": 34,
+      "interventions": 1,
+      "before": {
+        "actual_yaw_sign_flips": 9,
+        "actual_pitch_sign_flips": 5,
+        "forward_pulses_le100ms": 2,
+        "control_switches": 5,
+        "seconds": 3.7499971
+      },
+      "after": {
+        "actual_yaw_sign_flips": 7,
+        "actual_pitch_sign_flips": 7,
+        "forward_pulses_le100ms": 0,
+        "control_switches": 5,
+        "seconds": 3.4999974
+      },
+      "total_turn_changes": 14
+    },
+    "rt067-all-dead": {
+      "status": "completed",
+      "seconds": 16.903562139719725,
+      "engine_sessions": 1,
+      "diagnostic_oracle": true,
+      "capability_score": false,
+      "train_eligible": false,
+      "exact_prefix_observations": 35,
+      "exact_prefix_actions": 34,
+      "interventions": 2,
+      "before": {
+        "actual_yaw_sign_flips": 9,
+        "actual_pitch_sign_flips": 5,
+        "forward_pulses_le100ms": 2,
+        "control_switches": 5,
+        "seconds": 3.7499971
+      },
+      "after": {
+        "actual_yaw_sign_flips": 1,
+        "actual_pitch_sign_flips": 5,
+        "forward_pulses_le100ms": 0,
+        "control_switches": 2,
+        "seconds": 3.1999977
+      },
+      "total_turn_changes": 6
+    }
+  }
+}

@@ -1,0 +1,821 @@
+{
+  "schema": "realtime-followup-receipt-v1",
+  "verified_at": "2026-12-05T10:39:57.864552+00:00",
+  "source": "isolated server artifacts; no policy privileged inputs",
+  "models": {
+    "navigation": "b691f913d551e6ed21cd8e3c175968d1f39ffd8cf91a414895717bbb9a7adb16",
+    "validity": {
+      "baseline": "d40733aec643027d21a728ee9160ae362f469c74df4659167ea0b2a2b21abcf5",
+      "combined": "a660bd54a485afa00aa4d5685f5e46e50dc29228d766d3851c07a7b377e2a491"
+    },
+    "aim": "9469a0a713d080a055f2165d1a9e9757f8200fb01331c597f15ecd355479c392"
+  },
+  "promoted": false,
+  "final_test_used": false,
+  "results": {
+    "071": {
+      "artifact": "terminal-wide071/evaluation/result.json",
+      "artifact_sha256": "5cb6ede368fccc287fb62f08e8340b40b9eae796ae7f30980bf0743090b5d6b3",
+      "status": "completed",
+      "decision": "eligible_for_realtime_pair",
+      "engine_sessions": 56,
+      "learning_updates": 0,
+      "seconds": 638.3759053647518,
+      "panels": {
+        "dev48": {
+          "episodes": 48,
+          "strict_successes": 48,
+          "false_shots": 0,
+          "flow_passed": true
+        },
+        "old12": {
+          "episodes": 12,
+          "strict_successes": 12,
+          "false_shots": 0,
+          "flow_passed": true
+        }
+      }
+    },
+    "076": {
+      "artifact": "packed-output076-r1/result.json",
+      "artifact_sha256": "f2e23d2ab04dde481163efdd08b2d3d088de4d134c894564c822e8c7c8991259",
+      "status": "completed",
+      "decision": "reject_packing_no_realtime",
+      "engine_sessions": 0,
+      "learning_updates": 0,
+      "seconds": 12.76907248608768,
+      "runs": [
+        {
+          "packed": false,
+          "mean_ms": 23.226312536280602,
+          "p95_ms": 26.061975117772818
+        },
+        {
+          "packed": true,
+          "mean_ms": 24.12502543302253,
+          "p95_ms": 25.43011317029595
+        },
+        {
+          "packed": true,
+          "mean_ms": 24.28020298248157,
+          "p95_ms": 25.124516151845455
+        },
+        {
+          "packed": false,
+          "mean_ms": 24.3042363144923,
+          "p95_ms": 25.62098819762468
+        }
+      ]
+    },
+    "077": {
+      "artifact": "gc-window077/result.json",
+      "artifact_sha256": "238c0e4513d1e208ac998bdc7eba049fe2bc7654a80a29d18ccf2a3769a4adac",
+      "status": "completed",
+      "decision": "diagnostic_only_no_promotion",
+      "engine_sessions": 6,
+      "learning_updates": 0,
+      "seconds": 91.51465547829866,
+      "episodes": [
+        {
+          "id": "dev-startup_recovery-07",
+          "condition": "baseline",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_hit": null,
+          "kill_to_motion_seconds": null,
+          "longest_stopped_seconds": 2.899998,
+          "turn_direction_changes": 4,
+          "forward_pulses_le_100ms": 3,
+          "effective_observation_hz": 19.976089588592092,
+          "miss_fraction": 0.011834319526627219,
+          "inference_ms": {
+            "50": 23.906733840703964,
+            "95": 28.61116118729114,
+            "99": 32.92094931006432
+          },
+          "gc": {
+            "started": null,
+            "failure": null,
+            "end_reason": null,
+            "protected_seconds": null,
+            "allocated_bytes": null,
+            "pause_ticks": null
+          }
+        },
+        {
+          "id": "dev-startup_recovery-07",
+          "condition": "combined",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_hit": null,
+          "kill_to_motion_seconds": null,
+          "longest_stopped_seconds": 2.899998,
+          "turn_direction_changes": 6,
+          "forward_pulses_le_100ms": 3,
+          "effective_observation_hz": 19.94559156575585,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 23.935864679515362,
+            "95": 27.970717940479513,
+            "99": 28.636304289102554
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 8.213219832628965,
+            "allocated_bytes": 38931928,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "old-capture_clear_left-145",
+          "condition": "combined",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_hit": null,
+          "kill_to_motion_seconds": null,
+          "longest_stopped_seconds": 1.849999,
+          "turn_direction_changes": 13,
+          "forward_pulses_le_100ms": 9,
+          "effective_observation_hz": 19.931688001311496,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 24.212190881371498,
+            "95": 27.182445302605625,
+            "99": 32.68520057201386
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 5.462305812165141,
+            "allocated_bytes": 25903576,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "old-capture_clear_left-145",
+          "condition": "baseline",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_hit": null,
+          "kill_to_motion_seconds": null,
+          "longest_stopped_seconds": 1.849999,
+          "turn_direction_changes": 13,
+          "forward_pulses_le_100ms": 9,
+          "effective_observation_hz": 19.942646532894862,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 24.16851744055748,
+            "95": 31.401802599430084,
+            "99": 34.76412706077099
+          },
+          "gc": {
+            "started": null,
+            "failure": null,
+            "end_reason": null,
+            "protected_seconds": null,
+            "allocated_bytes": null,
+            "pause_ticks": null
+          }
+        },
+        {
+          "id": "dev-aim_offset-04",
+          "condition": "baseline",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_hit": 0.9999997,
+          "kill_to_motion_seconds": 0.4999996,
+          "longest_stopped_seconds": 1.4499993,
+          "turn_direction_changes": 13,
+          "forward_pulses_le_100ms": 2,
+          "effective_observation_hz": 19.909892997089017,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 24.811943992972374,
+            "95": 29.460759833455086,
+            "99": 34.49171967804432
+          },
+          "gc": {
+            "started": null,
+            "failure": null,
+            "end_reason": null,
+            "protected_seconds": null,
+            "allocated_bytes": null,
+            "pause_ticks": null
+          }
+        },
+        {
+          "id": "dev-aim_offset-04",
+          "condition": "combined",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_hit": 0.9999997,
+          "kill_to_motion_seconds": 0.4999996,
+          "longest_stopped_seconds": 1.4499993,
+          "turn_direction_changes": 13,
+          "forward_pulses_le_100ms": 2,
+          "effective_observation_hz": 19.871356686972394,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 24.252804927527905,
+            "95": 28.97606836631894,
+            "99": 31.751997768878937
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 3.8201302029192448,
+            "allocated_bytes": 18246728,
+            "pause_ticks": 0
+          }
+        }
+      ]
+    },
+    "078": {
+      "artifact": "realtime-confirm078/result.json",
+      "artifact_sha256": "abe30f811927efe50a939e1e6c3e9733e46d2680d1b54e8f227ba9c8699be9a5",
+      "status": "completed",
+      "decision": "not_promoted",
+      "engine_sessions": 12,
+      "learning_updates": 0,
+      "seconds": 164.36450828798115,
+      "conditional_stop": "First seed failed strict gates; second seed skipped",
+      "episodes": [
+        {
+          "id": "dev-aim_offset-04",
+          "condition": "baseline",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_hit": 0.9999997,
+          "kill_to_motion_seconds": 0.4999996,
+          "longest_stopped_seconds": 1.4499993,
+          "turn_direction_changes": 13,
+          "forward_pulses_le_100ms": 2,
+          "effective_observation_hz": 19.903425144404615,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 24.070351384580135,
+            "95": 28.788204304873943,
+            "99": 31.751541886478662
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 3.8111747447401285,
+            "allocated_bytes": 18245184,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "dev-aim_offset-04",
+          "condition": "combined",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_hit": 0.9999997,
+          "kill_to_motion_seconds": 0.4999996,
+          "longest_stopped_seconds": 1.4499993,
+          "turn_direction_changes": 11,
+          "forward_pulses_le_100ms": 2,
+          "effective_observation_hz": 19.912072573069036,
+          "miss_fraction": 0.013513513513513514,
+          "inference_ms": {
+            "50": 24.203766137361526,
+            "95": 34.81795676052568,
+            "99": 45.14772057533267
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 3.7600416596978903,
+            "allocated_bytes": 18008856,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "dev-aim_offset-06",
+          "condition": "combined",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_hit": 1.1499996,
+          "kill_to_motion_seconds": 0.5999994000000002,
+          "longest_stopped_seconds": 1.6999991,
+          "turn_direction_changes": 8,
+          "forward_pulses_le_100ms": 0,
+          "effective_observation_hz": 19.917735145333626,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 24.210810661315918,
+            "95": 29.88680824637413,
+            "99": 31.364593282341957
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 4.061657400801778,
+            "allocated_bytes": 19450864,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "dev-aim_offset-06",
+          "condition": "baseline",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_hit": 1.1499996,
+          "kill_to_motion_seconds": 0.5999994000000002,
+          "longest_stopped_seconds": 1.6999991,
+          "turn_direction_changes": 6,
+          "forward_pulses_le_100ms": 3,
+          "effective_observation_hz": 19.936692698462824,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 24.514824151992798,
+            "95": 27.743377443403006,
+            "99": 29.019491150975227
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 4.2092804200947285,
+            "allocated_bytes": 20127000,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "dev-move_engage-20",
+          "condition": "baseline",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_hit": 0.35000008,
+          "kill_to_motion_seconds": 0.69999962,
+          "longest_stopped_seconds": 0.9999997,
+          "turn_direction_changes": 2,
+          "forward_pulses_le_100ms": 1,
+          "effective_observation_hz": 19.92931040263835,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 23.95898476243019,
+            "95": 31.33536465466022,
+            "99": 32.83350460231305
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 4.761375365778804,
+            "allocated_bytes": 22750584,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "dev-move_engage-20",
+          "condition": "combined",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_hit": 0.35000008,
+          "kill_to_motion_seconds": 0.69999962,
+          "longest_stopped_seconds": 0.9999997,
+          "turn_direction_changes": 2,
+          "forward_pulses_le_100ms": 1,
+          "effective_observation_hz": 19.936635009039826,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 23.85745942592621,
+            "95": 27.108277566730976,
+            "99": 29.772628247737895
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 4.762423859909177,
+            "allocated_bytes": 22745840,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "dev-kill_continue-21",
+          "condition": "combined",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_hit": 0.7,
+          "kill_to_motion_seconds": 0.2999997000000001,
+          "longest_stopped_seconds": 0.94999975,
+          "turn_direction_changes": 8,
+          "forward_pulses_le_100ms": 0,
+          "effective_observation_hz": 19.899930989999504,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 24.53040797263384,
+            "95": 30.98170086741447,
+            "99": 34.80742275714875
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 2.6121765952557325,
+            "allocated_bytes": 12529280,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "dev-kill_continue-21",
+          "condition": "baseline",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_hit": 0.7,
+          "kill_to_motion_seconds": 0.2999997000000001,
+          "longest_stopped_seconds": 0.94999975,
+          "turn_direction_changes": 8,
+          "forward_pulses_le_100ms": 0,
+          "effective_observation_hz": 19.89519681672945,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 24.183758534491062,
+            "95": 28.518838528543707,
+            "99": 30.78984359279275
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 2.609803618863225,
+            "allocated_bytes": 12519192,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "old-capture_clear_left-145",
+          "condition": "baseline",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_hit": null,
+          "kill_to_motion_seconds": null,
+          "longest_stopped_seconds": 1.849999,
+          "turn_direction_changes": 13,
+          "forward_pulses_le_100ms": 9,
+          "effective_observation_hz": 19.937120465485794,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 24.537887424230576,
+            "95": 26.70612893998623,
+            "99": 28.522904217243195
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 5.460806842893362,
+            "allocated_bytes": 25894368,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "old-capture_clear_left-145",
+          "condition": "combined",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_hit": null,
+          "kill_to_motion_seconds": null,
+          "longest_stopped_seconds": 1.849999,
+          "turn_direction_changes": 13,
+          "forward_pulses_le_100ms": 9,
+          "effective_observation_hz": 19.95046700980502,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 23.923346772789955,
+            "95": 26.589151099324226,
+            "99": 27.81630478799343
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 5.4607810117304325,
+            "allocated_bytes": 25893864,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "dev-startup_recovery-07",
+          "condition": "combined",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_hit": null,
+          "kill_to_motion_seconds": null,
+          "longest_stopped_seconds": 2.899998,
+          "turn_direction_changes": 6,
+          "forward_pulses_le_100ms": 3,
+          "effective_observation_hz": 19.94578166369898,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 24.078838527202606,
+            "95": 29.32694563642144,
+            "99": 31.082008648663763
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 8.213871013373137,
+            "allocated_bytes": 38895152,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "dev-startup_recovery-07",
+          "condition": "baseline",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_hit": null,
+          "kill_to_motion_seconds": null,
+          "longest_stopped_seconds": 2.899998,
+          "turn_direction_changes": 6,
+          "forward_pulses_le_100ms": 3,
+          "effective_observation_hz": 19.957711042831455,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 23.60379509627819,
+            "95": 28.051871713250875,
+            "99": 30.25374293327332
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 8.211986744776368,
+            "allocated_bytes": 38901184,
+            "pause_ticks": 0
+          }
+        }
+      ]
+    },
+    "079": {
+      "artifact": "python-tail079/result.json",
+      "artifact_sha256": "7a7ebfda4b80d54cea952edfb048486fde08a81a5221b2dc2a1bfb9c577388cd",
+      "status": "completed",
+      "decision": "diagnostic_only_not_promoted",
+      "engine_sessions": 4,
+      "learning_updates": 0,
+      "seconds": 63.62524221278727,
+      "episodes": [
+        {
+          "id": "dev-aim_offset-04",
+          "condition": "baseline",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_hit": 0.9999997,
+          "kill_to_motion_seconds": 0.4999996,
+          "longest_stopped_seconds": 1.4499993,
+          "turn_direction_changes": 13,
+          "forward_pulses_le_100ms": 2,
+          "effective_observation_hz": 19.89261783038907,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 24.18812643736601,
+            "95": 28.844389598816633,
+            "99": 30.792345758527517
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 3.8148570246994495,
+            "allocated_bytes": 18244336,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "dev-aim_offset-04",
+          "condition": "combined",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 1,
+          "hits": 1,
+          "kills": 1,
+          "shots_without_live_target": 0,
+          "first_hit": 0.9999997,
+          "kill_to_motion_seconds": 0.4999996,
+          "longest_stopped_seconds": 1.4499993,
+          "turn_direction_changes": 13,
+          "forward_pulses_le_100ms": 2,
+          "effective_observation_hz": 19.91249226533299,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 24.44388996809721,
+            "95": 30.325450468808413,
+            "99": 33.709955867379904
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 3.8130223900079727,
+            "allocated_bytes": 18249136,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "dev-startup_recovery-07",
+          "condition": "combined",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_hit": null,
+          "kill_to_motion_seconds": null,
+          "longest_stopped_seconds": 2.899998,
+          "turn_direction_changes": 6,
+          "forward_pulses_le_100ms": 3,
+          "effective_observation_hz": 19.9476441979854,
+          "miss_fraction": 0.0,
+          "inference_ms": {
+            "50": 24.155558086931705,
+            "95": 27.948980033397675,
+            "99": 29.132183659821752
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 8.213666355237365,
+            "allocated_bytes": 38914480,
+            "pause_ticks": 0
+          }
+        },
+        {
+          "id": "dev-startup_recovery-07",
+          "condition": "baseline",
+          "sampling_seed": 12077,
+          "strict_success": true,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_hit": null,
+          "kill_to_motion_seconds": null,
+          "longest_stopped_seconds": 2.899998,
+          "turn_direction_changes": 6,
+          "forward_pulses_le_100ms": 2,
+          "effective_observation_hz": 19.93778363498021,
+          "miss_fraction": 0.006060606060606061,
+          "inference_ms": {
+            "50": 24.015997536480427,
+            "95": 27.471398934721947,
+            "99": 29.740427155047648
+          },
+          "gc": {
+            "started": true,
+            "failure": "",
+            "end_reason": "release",
+            "protected_seconds": 8.318580282852054,
+            "allocated_bytes": 39401600,
+            "pause_ticks": 0
+          }
+        }
+      ]
+    },
+    "080": {
+      "artifact": "component080/result.json",
+      "artifact_sha256": "aca747b087b041dd875f5da872f3e1952f521cbb13748ec5a31d5b1daae92a60",
+      "status": "completed",
+      "decision": "rejected_no_speedup",
+      "engine_sessions": 0,
+      "learning_updates": 0,
+      "seconds": 47.98448525182903,
+      "gain": {
+        "mean_ms": 0.010956830148009744,
+        "p95_ms": 0.1626494328672594
+      },
+      "eligible_for_realtime": false,
+      "runs": [
+        {
+          "block": 0,
+          "backend": "python",
+          "count": 240,
+          "mean_ms": 24.312360119074583,
+          "p95_ms": 32.02660446986556,
+          "exact": true
+        },
+        {
+          "block": 1,
+          "backend": "scipy",
+          "count": 240,
+          "mean_ms": 23.975009835946064,
+          "p95_ms": 25.54249381646514,
+          "exact": true
+        },
+        {
+          "block": 2,
+          "backend": "scipy",
+          "count": 240,
+          "mean_ms": 23.89854963403195,
+          "p95_ms": 25.71064382791519,
+          "exact": true
+        },
+        {
+          "block": 3,
+          "backend": "python",
+          "count": 240,
+          "mean_ms": 24.09155280329287,
+          "p95_ms": 29.182093124836676,
+          "exact": true
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Lockstep success is not realtime certification",
+    "078 failed original <1% command-miss gate; second seed skipped",
+    "GC windows only validated on short episodes, max30s",
+    "No automatic expert admission of realtime traces",
+    "Short walk pulses and pauses remain",
+    "No new human recording requested"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "status": "recording_root_bug_fixed",
+  "created_at": "2026-12-05T14:17:45.759656+00:00",
+  "corrected_release": {
+    "tag": "demos-20261205-141546-2321db",
+    "repo": "wly-lizhong/valorant-agent-lab",
+    "sha256": "20af299ca10e36498a336639668a326900844d02031f410ad866b5bd4108d111",
+    "bytes": 16286279
+  },
+  "local_recovery": {
+    "status": "locally_recovered_and_pack_verified",
+    "episodes": [
+      {
+        "task": "N02",
+        "id": "episode-2e20c5890aa4452f",
+        "case_id": "d1fc227ff4bae0dd",
+        "prefix_frames": 60,
+        "expert_frames": 111,
+        "files": {
+          "episode.json": "da5c41f8c8fe12343630cc1a271e08e3b7cf3b35801a539ef1e303f98620de83",
+          "diagnostics.jsonl": "daae8f68358afcfcc8bc40573802ac079716db20c5fb3d2f4c193582deb095ee",
+          "chunk-00000.npz": "5d27047252e99358ccf5adc2c97f03c4ee3f18d028cbaaa108db45c3cae02f44",
+          "chunk-00001.npz": "44de8526b82662b9ef9e678e15dbec154b96514835c7791341af1de9cafbcbdd",
+          "chunk-00002.npz": "283b0dd53aab2dbe939f461013afe7f4c79613516623ae7ea9602c6f6fc2da50"
+        },
+        "original_preserved": true
+      },
+      {
+        "task": "N03",
+        "id": "episode-f0c199316d3b45e7",
+        "case_id": "c7381c842ca4b963",
+        "prefix_frames": 124,
+        "expert_frames": 115,
+        "files": {
+          "episode.json": "52c63c94202054b00b0e885f01d260f913ca7fd6c0b4052f8eefa2f040e43a41",
+          "diagnostics.jsonl": "fa23e4ffad58a98c524d0f3a94810d23b6209001da308709bfe49811327195cf",
+          "chunk-00000.npz": "15110d25b3a7c75314998a6996a62fec735907104724e15bd0f864e244783bbb",
+          "chunk-00001.npz": "ad8cedeaba550655ce97c559acc388267cc33e5d64c70e77dd34e345d72c173b",
+          "chunk-00002.npz": "bb0da73b58a21b8ce08f6daeefc09280549e030e34ed8d7a22b77947dd978787",
+          "chunk-00003.npz": "db686af6fd076d425c438587ccd63e3f1efe6d4466c9688ccc3813244b3f3818"
+        },
+        "original_preserved": true
+      }
+    ],
+    "expert_frames": 226,
+    "prefix_frames": 184,
+    "archive": "startup-two089.valab.zip",
+    "archive_bytes": 16286279,
+    "archive_sha256": "f2646bdc3918133e5eff6ce140bdb1f0c9a8a514512fe07fb7dd174336588aec",
+    "source_root_bug_fixed": true,
+    "tests_passed": 21,
+    "preflight_amended": [
+      "configs\\navigation_stall_preflight_v1.json",
+      "configs\\startup_corrections_preflight_v1.json",
+      "configs\\navigation_stall_preflight_v1.json",
+      "configs\\startup_corrections_preflight_v1.json"
+    ],
+    "github_uploaded": false
+  },
+  "first_uploaded_release": {
+    "tag": "demos-20261205-133734-d4212d",
+    "sha256": "00de3a12c2d40ef21f289347c8da97e41f9b55d0319f42387106d9aed78fc596",
+    "bytes": 574098237,
+    "inventory_episodes": 115,
+    "requested_case_matches": 0
+  },
+  "cause": "record_native output default was bound to source checkout ROOT at function definition; UI root override only changed native capture path and uploader.",
+  "fix": "Resolve omitted output against the actual root argument; preserve explicit export paths.",
+  "tests": {
+    "passed": 21,
+    "seconds": 2.2,
+    "real_engine_new_run": false
+  },
+  "originals_preserved": true,
+  "rejected_attempts_preserved": 3,
+  "training_updates": 0,
+  "rt088_compute_seconds": 817.5103212855756,
+  "code_pushed": false
+}

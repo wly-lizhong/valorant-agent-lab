@@ -1,0 +1,474 @@
+{
+  "status": "completed",
+  "models": {
+    "baseline": "b691f913d551e6ed21cd8e3c175968d1f39ffd8cf91a414895717bbb9a7adb16",
+    "candidate": "02a62b0a96dd8d36f699adfcd9aded10859499eead819b84d79501554a1d9ab2"
+  },
+  "gates": {
+    "train_variants": {
+      "passed": false,
+      "violations": [
+        {
+          "id": "train-startup-coverage-N03",
+          "reasons": [
+            "late first action",
+            "unexplained long stop"
+          ]
+        },
+        {
+          "id": "train-startup-coverage-N07",
+          "reasons": [
+            "unexplained long stop"
+          ]
+        }
+      ],
+      "flow_passed": true
+    },
+    "newdev": {
+      "passed": false,
+      "violations": [
+        {
+          "id": "dev-startup-coverage-new-01",
+          "reasons": [
+            "late first action"
+          ]
+        },
+        {
+          "id": "dev-startup-coverage-new-03",
+          "reasons": [
+            "strict failure",
+            "late first action",
+            "unexplained long stop"
+          ]
+        }
+      ],
+      "flow_passed": true
+    },
+    "old_sentinels": {
+      "passed": true,
+      "violations": [],
+      "flow_passed": true
+    }
+  },
+  "seconds": 492.812668453902,
+  "engine_sessions": 20,
+  "promoted": false,
+  "real_time": false,
+  "learning_updates": 0,
+  "groups": {
+    "train_variants": {
+      "baseline": {
+        "strict_successes": 5,
+        "episodes": [
+          {
+            "id": "train-startup-coverage-N02",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.2,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 1.15,
+            "turn_direction_changes": 4,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 4.5
+          },
+          {
+            "id": "train-startup-coverage-N03",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 11.55,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 11.5,
+            "turn_direction_changes": 6,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 22.15
+          },
+          {
+            "id": "train-startup-coverage-N05",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.3,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 0.8,
+            "turn_direction_changes": 5,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 4.05
+          },
+          {
+            "id": "train-startup-coverage-N04",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 17.95,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 17.9,
+            "turn_direction_changes": 6,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 22.5
+          },
+          {
+            "id": "train-startup-coverage-N07",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.1,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 5.95,
+            "turn_direction_changes": 25,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 32.45
+          },
+          {
+            "id": "train-startup-coverage-N06",
+            "strict_success": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.25,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 15.75,
+            "turn_direction_changes": 0,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 60.0
+          }
+        ]
+      },
+      "candidate": {
+        "strict_successes": 6,
+        "episodes": [
+          {
+            "id": "train-startup-coverage-N02",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.4,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 0.9,
+            "turn_direction_changes": 4,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 4.1
+          },
+          {
+            "id": "train-startup-coverage-N03",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 11.55,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 11.5,
+            "turn_direction_changes": 10,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 19.45
+          },
+          {
+            "id": "train-startup-coverage-N05",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.2,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 0.6,
+            "turn_direction_changes": 5,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 3.85
+          },
+          {
+            "id": "train-startup-coverage-N04",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.25,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 0.85,
+            "turn_direction_changes": 7,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 4.3
+          },
+          {
+            "id": "train-startup-coverage-N06",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.25,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 0.75,
+            "turn_direction_changes": 4,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 4.0
+          },
+          {
+            "id": "train-startup-coverage-N07",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.1,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 5.95,
+            "turn_direction_changes": 18,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 21.85
+          }
+        ]
+      }
+    },
+    "newdev": {
+      "baseline": {
+        "strict_successes": 3,
+        "episodes": [
+          {
+            "id": "dev-startup-coverage-new-02",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 2.35,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 4.55,
+            "turn_direction_changes": 14,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 20.95
+          },
+          {
+            "id": "dev-startup-coverage-new-01",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 2.6,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 9.95,
+            "turn_direction_changes": 11,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 59.0
+          },
+          {
+            "id": "dev-startup-coverage-new-04",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 1.6,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 1.55,
+            "turn_direction_changes": 3,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 5.5
+          },
+          {
+            "id": "dev-startup-coverage-new-03",
+            "strict_success": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 8.7,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 43.8,
+            "turn_direction_changes": 0,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 60.0
+          }
+        ]
+      },
+      "candidate": {
+        "strict_successes": 3,
+        "episodes": [
+          {
+            "id": "dev-startup-coverage-new-02",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 1.05,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 1.55,
+            "turn_direction_changes": 5,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 5.1
+          },
+          {
+            "id": "dev-startup-coverage-new-01",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 2.6,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 2.6,
+            "turn_direction_changes": 5,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 9.2
+          },
+          {
+            "id": "dev-startup-coverage-new-04",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.2,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 0.7,
+            "turn_direction_changes": 3,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 4.1
+          },
+          {
+            "id": "dev-startup-coverage-new-03",
+            "strict_success": false,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 13.3,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 38.75,
+            "turn_direction_changes": 4,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 60.0
+          }
+        ]
+      }
+    },
+    "old_sentinels": {
+      "baseline": {
+        "strict_successes": 3,
+        "episodes": [
+          {
+            "id": "dev-aim_offset-06",
+            "strict_success": true,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.1,
+            "first_hit_seconds": 1.15,
+            "longest_stopped_seconds": 1.4,
+            "turn_direction_changes": 7,
+            "kill_to_motion_seconds": 0.30000000000000004,
+            "simulation_seconds": 3.75
+          },
+          {
+            "id": "dev-move_engage-20",
+            "strict_success": true,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.35,
+            "first_hit_seconds": 0.35,
+            "longest_stopped_seconds": 1.0,
+            "turn_direction_changes": 2,
+            "kill_to_motion_seconds": 0.7000000000000001,
+            "simulation_seconds": 4.65
+          },
+          {
+            "id": "old-capture_clear_left-145",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.8,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 1.75,
+            "turn_direction_changes": 11,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 5.05
+          }
+        ]
+      },
+      "candidate": {
+        "strict_successes": 3,
+        "episodes": [
+          {
+            "id": "dev-aim_offset-06",
+            "strict_success": true,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.1,
+            "first_hit_seconds": 1.15,
+            "longest_stopped_seconds": 1.4,
+            "turn_direction_changes": 6,
+            "kill_to_motion_seconds": 0.30000000000000004,
+            "simulation_seconds": 3.9
+          },
+          {
+            "id": "dev-move_engage-20",
+            "strict_success": true,
+            "shots": 1,
+            "hits": 1,
+            "kills": 1,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.35,
+            "first_hit_seconds": 0.35,
+            "longest_stopped_seconds": 1.0,
+            "turn_direction_changes": 2,
+            "kill_to_motion_seconds": 0.7000000000000001,
+            "simulation_seconds": 4.65
+          },
+          {
+            "id": "old-capture_clear_left-145",
+            "strict_success": true,
+            "shots": 0,
+            "hits": 0,
+            "kills": 0,
+            "shots_without_live_target": 0,
+            "first_action_seconds": 0.85,
+            "first_hit_seconds": null,
+            "longest_stopped_seconds": 2.0,
+            "turn_direction_changes": 13,
+            "kill_to_motion_seconds": null,
+            "simulation_seconds": 5.45
+          }
+        ]
+      }
+    }
+  },
+  "job_exit": {
+    "exit_code": 0,
+    "wall_seconds": 494.61918370984495
+  },
+  "record": "WL-20261205-91",
+  "observed_at": "2026-12-05T15:28:06.984086+00:00",
+  "model_promoted": false,
+  "final_test_used": false,
+  "development_consumed": [
+    "dev-startup-coverage-new-01",
+    "dev-startup-coverage-new-02",
+    "dev-startup-coverage-new-03",
+    "dev-startup-coverage-new-04"
+  ]
+}

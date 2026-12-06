@@ -1,0 +1,62 @@
+{
+  "id": "rt089-first-human-correction-fit",
+  "updated_at": "2026-12-05T14:33:03.216311+00:00",
+  "parent_sha256": "b691f913d551e6ed21cd8e3c175968d1f39ffd8cf91a414895717bbb9a7adb16",
+  "candidate_sha256": "3af8df815ede9a96f89b09e235b43e6e40920d16d2fc84d868556efa1f25c44d",
+  "updates": 128,
+  "expert_presentations": 7232,
+  "context_presentations": 5888,
+  "retention_expert_context": 36586,
+  "eligible_for_gameplay": false,
+  "promoted": false,
+  "autonomous_games": 0,
+  "fit": {
+    "N02": {
+      "active_yaw": [
+        6,
+        7,
+        9
+      ],
+      "first_action": [
+        "NOOP",
+        "NOOP"
+      ],
+      "neutral_yaw_false": [
+        50,
+        0
+      ]
+    },
+    "N03": {
+      "active_yaw": [
+        6,
+        14,
+        15
+      ],
+      "first_action": [
+        "NOOP",
+        "correct"
+      ],
+      "neutral_yaw_false": [
+        66,
+        15
+      ]
+    },
+    "N01_retention": {
+      "active_yaw": [
+        34,
+        26,
+        37
+      ],
+      "first_action": [
+        "correct",
+        "NOOP"
+      ],
+      "neutral_yaw_false": [
+        33,
+        1
+      ]
+    }
+  },
+  "fit_format": "[F correct,H correct,total]; comparisons are teacher-history training fit, not game success",
+  "cloud_seconds": 289.42254311032593
+}

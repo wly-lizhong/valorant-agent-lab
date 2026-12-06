@@ -1,6 +1,10 @@
 # VALORANT Agent Lab
 
-**当前录制任务（2026-12-05，WL25）：只需N01一条。** 使用本 `windows-recorder` 分支，双击 `start_navigation_correction.cmd`。固定题包随代码提供，先自动重放约8秒，再按Enter接管、正常走到终点。无敌人、不用开枪，旧合格题不用重录。[逐步操作](docs/navigation-stall-correction.md) · [另一台Windows电脑的AI安装提示词](docs/n01-windows-ai-setup-prompt.md) · [当前状态](docs/worklog/STATUS.md)。
+**当前进展（2026-12-06）：** [这几天的成果、失败与下一步](docs/worklog/2026-12-01-to-2026-12-05-summary.md) · [最后核查状态](docs/worklog/STATUS.md)。N01–N03已合格并学习，无需重录；目前无训练，等待本机N04一条。最新K仅有局部改善，未晋升；第一阶段尚未完成。
+
+本次同步文档和小型证据，保留两分支各自源码。最新训练/实时改动、上传修复源码及N04入口/题包没有一并发布；N04仅可在已准备好的维护者本机使用。后续历史快照中的“当前”“运行中”“未收到”按日期理解。
+
+**历史录制发布（2026-12-05，WL25；N01现已完成）：** 使用本 `windows-recorder` 分支，双击 `start_navigation_correction.cmd`。固定题包随代码提供，先自动重放约8秒，再按Enter接管、正常走到终点。无敌人、不用开枪，旧合格题不用重录。[逐步操作](docs/navigation-stall-correction.md) · [另一台Windows电脑的AI安装提示词](docs/n01-windows-ai-setup-prompt.md) · [当前状态](docs/worklog/STATUS.md)。
 
 本次发布录制入口及相关研究记录；实验学习器/实时管线的其他未发布改动没有一并上线。没有新模型效果结论，不启动云端训练。下方旧安排按其历史日期阅读。
 
