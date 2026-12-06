@@ -1,0 +1,533 @@
+{
+  "schema": "n01-retention-small-receipt-v1",
+  "scope": "traincorrection plus development regression; not finaltest or realtime certification",
+  "n01_sha256": "578d7862ecf0836c47154009248b3a64b7434282100d519b03d374506fd11c95",
+  "rt056": {
+    "prefix": {
+      "diagnostic": {
+        "id": null,
+        "strict_success": true,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.1,
+        "first_shot_seconds": null,
+        "first_hit_seconds": null,
+        "longest_noop_seconds": 0.05,
+        "longest_blocked_seconds": 0.0,
+        "longest_stopped_seconds": 0.55,
+        "kill_to_motion_seconds": null,
+        "turn_direction_changes": 3,
+        "simulation_seconds": 3.85
+      }
+    },
+    "autonomous": {
+      "diagnostic": [
+        {
+          "id": "train-r048-1de0c3ca82514558-0",
+          "strict_success": true,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_action_seconds": 0.25,
+          "first_shot_seconds": null,
+          "first_hit_seconds": null,
+          "longest_noop_seconds": 0.2,
+          "longest_blocked_seconds": 0.0,
+          "longest_stopped_seconds": 1.0,
+          "kill_to_motion_seconds": null,
+          "turn_direction_changes": 4,
+          "simulation_seconds": 4.3,
+          "forward_pulses_le100ms": 2,
+          "actual_yaw_sign_flips": 2,
+          "actual_pitch_sign_flips": 2,
+          "visible_to_first_hit_seconds": null
+        },
+        {
+          "id": "old-capture_clear_left-145",
+          "strict_success": true,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_action_seconds": 4.8,
+          "first_shot_seconds": null,
+          "first_hit_seconds": null,
+          "longest_noop_seconds": 4.75,
+          "longest_blocked_seconds": 0.0,
+          "longest_stopped_seconds": 6.0,
+          "kill_to_motion_seconds": null,
+          "turn_direction_changes": 2,
+          "simulation_seconds": 7.85,
+          "forward_pulses_le100ms": 2,
+          "actual_yaw_sign_flips": 1,
+          "actual_pitch_sign_flips": 1,
+          "visible_to_first_hit_seconds": null
+        }
+      ]
+    },
+    "training": {
+      "diagnostic": {
+        "updates": 128,
+        "expert_frames": 6016,
+        "context_frames": 9856,
+        "retention_expert_context_frames": null,
+        "retention_replay_context_frames": null,
+        "call_seconds": 77.50423140637577,
+        "device": "cuda",
+        "peak_allocated_bytes": 325168640,
+        "checkpoint": {
+          "file": "checkpoint-u000128-e064-i000-s000000.pt",
+          "sha256": "d6d2d641463df5405f0cf2aebdc9d925bc3f7940f04e05f19c3293563f66cc55"
+        },
+        "frozen_identity": "3f896425ccafb4801d6c5ed3f3545323de5e94e7b3f55d751ab7567ec52c757f"
+      }
+    },
+    "fit": {
+      "E8": {
+        "active_correct": [
+          57,
+          2,
+          0,
+          4,
+          1,
+          0,
+          0,
+          0
+        ],
+        "active_count": [
+          57,
+          16,
+          0,
+          37,
+          11,
+          0,
+          0,
+          0
+        ]
+      },
+      "checkpoint-u000064-e032-i000-s000000.pt": {
+        "active_correct": [
+          57,
+          16,
+          0,
+          33,
+          10,
+          0,
+          0,
+          0
+        ],
+        "active_count": [
+          57,
+          16,
+          0,
+          37,
+          11,
+          0,
+          0,
+          0
+        ]
+      },
+      "checkpoint-u000128-e064-i000-s000000.pt": {
+        "active_correct": [
+          57,
+          16,
+          0,
+          34,
+          11,
+          0,
+          0,
+          0
+        ],
+        "active_count": [
+          57,
+          16,
+          0,
+          37,
+          11,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "rt057": {
+    "prefix": {
+      "candidate": {
+        "id": null,
+        "strict_success": true,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.1,
+        "first_shot_seconds": null,
+        "first_hit_seconds": null,
+        "longest_noop_seconds": 0.05,
+        "longest_blocked_seconds": 0.0,
+        "longest_stopped_seconds": 0.55,
+        "kill_to_motion_seconds": null,
+        "turn_direction_changes": 3,
+        "simulation_seconds": 3.85
+      }
+    },
+    "autonomous": {
+      "candidate": [
+        {
+          "id": "train-r048-1de0c3ca82514558-0",
+          "strict_success": true,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_action_seconds": 0.2,
+          "first_shot_seconds": null,
+          "first_hit_seconds": null,
+          "longest_noop_seconds": 0.15,
+          "longest_blocked_seconds": 0.0,
+          "longest_stopped_seconds": 1.4,
+          "kill_to_motion_seconds": null,
+          "turn_direction_changes": 7,
+          "simulation_seconds": 5.1,
+          "forward_pulses_le100ms": 2,
+          "actual_yaw_sign_flips": 3,
+          "actual_pitch_sign_flips": 4,
+          "visible_to_first_hit_seconds": null
+        },
+        {
+          "id": "old-capture_clear_left-145",
+          "strict_success": true,
+          "shots": 0,
+          "hits": 0,
+          "kills": 0,
+          "shots_without_live_target": 0,
+          "first_action_seconds": 0.8,
+          "first_shot_seconds": null,
+          "first_hit_seconds": null,
+          "longest_noop_seconds": 0.75,
+          "longest_blocked_seconds": 0.0,
+          "longest_stopped_seconds": 1.85,
+          "kill_to_motion_seconds": null,
+          "turn_direction_changes": 13,
+          "simulation_seconds": 5.45,
+          "forward_pulses_le100ms": 9,
+          "actual_yaw_sign_flips": 4,
+          "actual_pitch_sign_flips": 9,
+          "visible_to_first_hit_seconds": null
+        }
+      ]
+    },
+    "training": {
+      "candidate": {
+        "updates": 128,
+        "expert_frames": 6016,
+        "context_frames": 9856,
+        "retention_expert_context_frames": 37256,
+        "retention_replay_context_frames": 14034,
+        "call_seconds": 237.48847203701735,
+        "device": "cuda",
+        "peak_allocated_bytes": 1211561984,
+        "checkpoint": {
+          "file": "checkpoint-u000128-e064-i000-s000000.pt",
+          "sha256": "b691f913d551e6ed21cd8e3c175968d1f39ffd8cf91a414895717bbb9a7adb16"
+        },
+        "frozen_identity": "f01f6234050b880ed881477990da2e335672a560edb7a6727a76dc8062e94295"
+      }
+    },
+    "fit": {
+      "E8": {
+        "active_correct": [
+          57,
+          2,
+          0,
+          4,
+          1,
+          0,
+          0,
+          0
+        ],
+        "active_count": [
+          57,
+          16,
+          0,
+          37,
+          11,
+          0,
+          0,
+          0
+        ]
+      },
+      "checkpoint-u000064-e032-i000-s000000.pt": {
+        "active_correct": [
+          57,
+          16,
+          0,
+          31,
+          10,
+          0,
+          0,
+          0
+        ],
+        "active_count": [
+          57,
+          16,
+          0,
+          37,
+          11,
+          0,
+          0,
+          0
+        ]
+      },
+      "checkpoint-u000128-e064-i000-s000000.pt": {
+        "active_correct": [
+          57,
+          16,
+          0,
+          34,
+          11,
+          0,
+          0,
+          0
+        ],
+        "active_count": [
+          57,
+          16,
+          0,
+          37,
+          11,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "ledger": {
+      "limit_seconds": 1800,
+      "used_seconds": 398.0452505107969,
+      "jobs": [
+        {
+          "id": "job130-retention-engineering",
+          "status": "failed",
+          "exit_code": 1,
+          "wall_seconds": 1.2744060419499874,
+          "started": 1796453008.5218742,
+          "finished": 1796453009.7962596
+        },
+        {
+          "id": "job131-retention-engineering-r1",
+          "status": "failed",
+          "exit_code": 1,
+          "wall_seconds": 4.778916493058205,
+          "started": 1796453135.9776647,
+          "finished": 1796453140.7565773
+        },
+        {
+          "id": "job132-retention-tests-r2",
+          "status": "completed",
+          "exit_code": 0,
+          "wall_seconds": 5.065861793234944,
+          "started": 1796453289.4350111,
+          "finished": 1796453294.500867
+        },
+        {
+          "id": "job133-n01-retention-train",
+          "status": "completed",
+          "exit_code": 0,
+          "wall_seconds": 247.68874105624855,
+          "started": 1796453463.2923152,
+          "finished": 1796453710.9810517
+        },
+        {
+          "id": "job134-retention-core",
+          "status": "completed",
+          "exit_code": 0,
+          "wall_seconds": 54.77974508330226,
+          "started": 1796453916.5520804,
+          "finished": 1796453971.3318245
+        },
+        {
+          "id": "job135-retention-sentinels",
+          "status": "completed",
+          "exit_code": 0,
+          "wall_seconds": 84.45758004300296,
+          "started": 1796454131.2460582,
+          "finished": 1796454215.7036376
+        }
+      ],
+      "replay_reserved": 0,
+      "repair_rounds": 2,
+      "technical_replays_used": 8
+    },
+    "sentinels": [
+      {
+        "id": "dev-aim_offset-06",
+        "strict_success": true,
+        "shots": 1,
+        "hits": 1,
+        "kills": 1,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.1,
+        "first_shot_seconds": 1.15,
+        "first_hit_seconds": 1.15,
+        "longest_noop_seconds": 0.25,
+        "longest_blocked_seconds": 0.0,
+        "longest_stopped_seconds": 1.6,
+        "kill_to_motion_seconds": 0.5,
+        "turn_direction_changes": 8,
+        "simulation_seconds": 4.2,
+        "forward_pulses_le100ms": 2,
+        "actual_yaw_sign_flips": 5,
+        "actual_pitch_sign_flips": 3,
+        "visible_to_first_hit_seconds": 1.1499996
+      },
+      {
+        "id": "dev-move_engage-20",
+        "strict_success": true,
+        "shots": 1,
+        "hits": 1,
+        "kills": 1,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.35,
+        "first_shot_seconds": 0.35,
+        "first_hit_seconds": 0.35,
+        "longest_noop_seconds": 0.3,
+        "longest_blocked_seconds": 0.0,
+        "longest_stopped_seconds": 1.0,
+        "kill_to_motion_seconds": 0.7000000000000001,
+        "turn_direction_changes": 2,
+        "simulation_seconds": 4.75,
+        "forward_pulses_le100ms": 1,
+        "actual_yaw_sign_flips": 1,
+        "actual_pitch_sign_flips": 1,
+        "visible_to_first_hit_seconds": 0.35000008
+      },
+      {
+        "id": "dev-kill_continue-21",
+        "strict_success": true,
+        "shots": 1,
+        "hits": 1,
+        "kills": 1,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.1,
+        "first_shot_seconds": 0.7,
+        "first_hit_seconds": 0.7,
+        "longest_noop_seconds": 0.25,
+        "longest_blocked_seconds": 0.0,
+        "longest_stopped_seconds": 0.95,
+        "kill_to_motion_seconds": 0.30000000000000004,
+        "turn_direction_changes": 8,
+        "simulation_seconds": 2.6,
+        "forward_pulses_le100ms": 0,
+        "actual_yaw_sign_flips": 2,
+        "actual_pitch_sign_flips": 6,
+        "visible_to_first_hit_seconds": 0.7
+      },
+      {
+        "id": "dev-r048-1de0c3ca82514558-1",
+        "strict_success": true,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 2.25,
+        "first_shot_seconds": null,
+        "first_hit_seconds": null,
+        "longest_noop_seconds": 2.2,
+        "longest_blocked_seconds": 0.0,
+        "longest_stopped_seconds": 3.6,
+        "kill_to_motion_seconds": null,
+        "turn_direction_changes": 8,
+        "simulation_seconds": 12.65,
+        "forward_pulses_le100ms": 8,
+        "actual_yaw_sign_flips": 4,
+        "actual_pitch_sign_flips": 4,
+        "visible_to_first_hit_seconds": null
+      },
+      {
+        "id": "dev-startup_recovery-07",
+        "strict_success": true,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 2.95,
+        "first_shot_seconds": null,
+        "first_hit_seconds": null,
+        "longest_noop_seconds": 2.9,
+        "longest_blocked_seconds": 0.0,
+        "longest_stopped_seconds": 2.9,
+        "kill_to_motion_seconds": null,
+        "turn_direction_changes": 6,
+        "simulation_seconds": 8.2,
+        "forward_pulses_le100ms": 3,
+        "actual_yaw_sign_flips": 2,
+        "actual_pitch_sign_flips": 4,
+        "visible_to_first_hit_seconds": null
+      }
+    ],
+    "sentinel_gates": [
+      {
+        "id": "dev-move_engage-20",
+        "passed": true,
+        "reasons": [],
+        "caps": {
+          "first_hit_seconds": 1.35,
+          "longest_stopped_seconds": 2.0,
+          "turn_direction_changes": 7.0,
+          "kill_to_motion_seconds": 1.7000000000000002
+        }
+      },
+      {
+        "id": "dev-aim_offset-06",
+        "passed": true,
+        "reasons": [],
+        "caps": {
+          "first_hit_seconds": 2.15,
+          "longest_stopped_seconds": 3.2,
+          "turn_direction_changes": 14.5,
+          "kill_to_motion_seconds": 2.1
+        }
+      },
+      {
+        "id": "dev-kill_continue-21",
+        "passed": true,
+        "reasons": [],
+        "caps": {
+          "first_hit_seconds": 1.7,
+          "longest_stopped_seconds": 1.95,
+          "turn_direction_changes": 16.0,
+          "kill_to_motion_seconds": 1.3
+        }
+      },
+      {
+        "id": "dev-r048-1de0c3ca82514558-1",
+        "passed": true,
+        "reasons": [],
+        "caps": {
+          "longest_stopped_seconds": 9.75,
+          "turn_direction_changes": 31.0
+        }
+      },
+      {
+        "id": "dev-startup_recovery-07",
+        "passed": true,
+        "reasons": [],
+        "caps": {
+          "longest_stopped_seconds": 3.9,
+          "turn_direction_changes": 17.5
+        }
+      }
+    ],
+    "metadata_correction": "evaluation-spec.json inherited rt051 descriptors (14 engines/13 autonomous/C) and its old panel digest. Actual evaluator is hard limited3 engines with two actual frozen panel cases and final128 candidate hash; source/model/actions unchanged. Preserve original receipt, supersede descriptive metadata with this audit.",
+    "limitations": [
+      "oldleft shortpulses2to9",
+      "other unseennavigation onset2.25/2.95sec andstop3.6/2.9sec",
+      "broad regression pending",
+      "GPU fullmodel resume not separately tested"
+    ]
+  }
+}

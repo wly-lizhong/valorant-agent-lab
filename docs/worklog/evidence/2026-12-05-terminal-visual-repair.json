@@ -1,0 +1,593 @@
+{
+  "schema": "terminal-visual-repair-compact-v1",
+  "status": "small_panel_and_prefix_passed_broad_running",
+  "data_boundary": "Approved original train origins; grouped auxiliary holdout; no new expert action labels, no final test; oracle excluded from ability",
+  "audit068": {
+    "status": "completed",
+    "rows": 35509,
+    "metrics": {
+      "fit_all_dead": {
+        "n": 5071,
+        "false_accepts": 86,
+        "episodes": [
+          "episode-1c8d2fac58754c98",
+          "episode-3022554e21da4cea",
+          "episode-350346b25fdc4424",
+          "episode-407a41c7d2084ebc",
+          "episode-54bf36103285413d",
+          "episode-610f451cc3a9497f",
+          "episode-72a01deb12d44315",
+          "episode-7432a2c8c1c04bab",
+          "episode-8561c3e5b9fc4b48",
+          "episode-baa446cf715445e8",
+          "episode-c1d4a17799b04a73",
+          "episode-e5950011272b48d3"
+        ],
+        "already_false_under013": 85
+      },
+      "fit_dead_ge500ms": {
+        "n": 3534,
+        "false_accepts": 2,
+        "episodes": [
+          "episode-1c8d2fac58754c98",
+          "episode-3022554e21da4cea",
+          "episode-350346b25fdc4424",
+          "episode-407a41c7d2084ebc",
+          "episode-54bf36103285413d",
+          "episode-610f451cc3a9497f",
+          "episode-72a01deb12d44315",
+          "episode-7432a2c8c1c04bab",
+          "episode-8561c3e5b9fc4b48",
+          "episode-baa446cf715445e8",
+          "episode-c1d4a17799b04a73",
+          "episode-e5950011272b48d3"
+        ],
+        "already_false_under013": 2
+      },
+      "holdout_all_dead": {
+        "n": 1907,
+        "false_accepts": 33,
+        "episodes": [
+          "episode-28c1e3c028f04cdc",
+          "episode-535bc0a3ab9d4b3e"
+        ],
+        "already_false_under013": 33
+      },
+      "holdout_dead_ge500ms": {
+        "n": 1135,
+        "false_accepts": 2,
+        "episodes": [
+          "episode-28c1e3c028f04cdc",
+          "episode-535bc0a3ab9d4b3e"
+        ],
+        "already_false_under013": 2
+      }
+    },
+    "seconds": 7.582208756357431,
+    "cache_files_unchanged": true,
+    "scope": "Existing train-origin visual pools only; whole-origin holdout unchanged. All-dead state is offline label audit, never inference input."
+  },
+  "collection069": {
+    "status": "completed",
+    "manifest_sha256": "45210e7888745c42361288eb1f198e0164923845f66316a29fc1001877d3ebdd",
+    "groups": {
+      "fit": {
+        "samples": 981,
+        "false_accepts": 2,
+        "origins": [
+          "episode-8561c3e5b9fc4b48",
+          "episode-baa446cf715445e8"
+        ]
+      },
+      "holdout": {
+        "samples": 821,
+        "false_accepts": 2,
+        "origins": [
+          "episode-28c1e3c028f04cdc",
+          "episode-535bc0a3ab9d4b3e"
+        ]
+      }
+    },
+    "resets": [
+      {
+        "episode": "episode-8561c3e5b9fc4b48",
+        "role": "fit",
+        "camera_variant": 0,
+        "original_prefix_steps": 69,
+        "prefix_state_verified": true,
+        "samples": 112
+      },
+      {
+        "episode": "episode-8561c3e5b9fc4b48",
+        "role": "fit",
+        "camera_variant": 1,
+        "original_prefix_steps": 69,
+        "prefix_state_verified": true,
+        "samples": 155
+      },
+      {
+        "episode": "episode-8561c3e5b9fc4b48",
+        "role": "fit",
+        "camera_variant": 2,
+        "original_prefix_steps": 69,
+        "prefix_state_verified": true,
+        "samples": 92
+      },
+      {
+        "episode": "episode-8561c3e5b9fc4b48",
+        "role": "fit",
+        "camera_variant": 3,
+        "original_prefix_steps": 69,
+        "prefix_state_verified": true,
+        "samples": 188
+      },
+      {
+        "episode": "episode-baa446cf715445e8",
+        "role": "fit",
+        "camera_variant": 0,
+        "original_prefix_steps": 76,
+        "prefix_state_verified": true,
+        "samples": 88
+      },
+      {
+        "episode": "episode-baa446cf715445e8",
+        "role": "fit",
+        "camera_variant": 1,
+        "original_prefix_steps": 76,
+        "prefix_state_verified": true,
+        "samples": 122
+      },
+      {
+        "episode": "episode-baa446cf715445e8",
+        "role": "fit",
+        "camera_variant": 2,
+        "original_prefix_steps": 76,
+        "prefix_state_verified": true,
+        "samples": 92
+      },
+      {
+        "episode": "episode-baa446cf715445e8",
+        "role": "fit",
+        "camera_variant": 3,
+        "original_prefix_steps": 76,
+        "prefix_state_verified": true,
+        "samples": 132
+      },
+      {
+        "episode": "episode-28c1e3c028f04cdc",
+        "role": "holdout",
+        "camera_variant": 0,
+        "original_prefix_steps": 90,
+        "prefix_state_verified": true,
+        "samples": 96
+      },
+      {
+        "episode": "episode-28c1e3c028f04cdc",
+        "role": "holdout",
+        "camera_variant": 1,
+        "original_prefix_steps": 90,
+        "prefix_state_verified": true,
+        "samples": 100
+      },
+      {
+        "episode": "episode-28c1e3c028f04cdc",
+        "role": "holdout",
+        "camera_variant": 2,
+        "original_prefix_steps": 90,
+        "prefix_state_verified": true,
+        "samples": 99
+      },
+      {
+        "episode": "episode-28c1e3c028f04cdc",
+        "role": "holdout",
+        "camera_variant": 3,
+        "original_prefix_steps": 90,
+        "prefix_state_verified": true,
+        "samples": 109
+      },
+      {
+        "episode": "episode-535bc0a3ab9d4b3e",
+        "role": "holdout",
+        "camera_variant": 0,
+        "original_prefix_steps": 73,
+        "prefix_state_verified": true,
+        "samples": 86
+      },
+      {
+        "episode": "episode-535bc0a3ab9d4b3e",
+        "role": "holdout",
+        "camera_variant": 1,
+        "original_prefix_steps": 73,
+        "prefix_state_verified": true,
+        "samples": 118
+      },
+      {
+        "episode": "episode-535bc0a3ab9d4b3e",
+        "role": "holdout",
+        "camera_variant": 2,
+        "original_prefix_steps": 73,
+        "prefix_state_verified": true,
+        "samples": 88
+      },
+      {
+        "episode": "episode-535bc0a3ab9d4b3e",
+        "role": "holdout",
+        "camera_variant": 3,
+        "original_prefix_steps": 73,
+        "prefix_state_verified": true,
+        "samples": 125
+      }
+    ],
+    "samples": 1802,
+    "seconds": 103.23079369030893,
+    "engine_sessions": 4,
+    "expert_action_labels": false,
+    "capability_score": false
+  },
+  "training070": {
+    "status": "completed",
+    "updates": 64,
+    "presentations": 4096,
+    "guard_presentations": 1513920,
+    "before": {
+      "old_fit": {
+        "n": 8925,
+        "positive": 813,
+        "tp": 809,
+        "fn": 4,
+        "fp": 122,
+        "tn": 7990
+      },
+      "old_holdout": {
+        "n": 2380,
+        "positive": 160,
+        "tp": 160,
+        "fn": 0,
+        "fp": 22,
+        "tn": 2198
+      },
+      "rollout_fit": {
+        "n": 6930,
+        "positive": 622,
+        "tp": 538,
+        "fn": 84,
+        "fp": 94,
+        "tn": 6214
+      },
+      "rollout_holdout": {
+        "n": 5408,
+        "positive": 288,
+        "tp": 287,
+        "fn": 1,
+        "fp": 63,
+        "tn": 5057
+      },
+      "background_fit": {
+        "n": 7129,
+        "positive": 0,
+        "tp": 0,
+        "fn": 0,
+        "fp": 4,
+        "tn": 7125
+      },
+      "background_holdout": {
+        "n": 4737,
+        "positive": 0,
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 4737
+      }
+    },
+    "after": {
+      "old_fit": {
+        "n": 8925,
+        "positive": 813,
+        "tp": 809,
+        "fn": 4,
+        "fp": 120,
+        "tn": 7992
+      },
+      "old_holdout": {
+        "n": 2380,
+        "positive": 160,
+        "tp": 160,
+        "fn": 0,
+        "fp": 21,
+        "tn": 2199
+      },
+      "rollout_fit": {
+        "n": 6930,
+        "positive": 622,
+        "tp": 542,
+        "fn": 80,
+        "fp": 90,
+        "tn": 6218
+      },
+      "rollout_holdout": {
+        "n": 5408,
+        "positive": 288,
+        "tp": 287,
+        "fn": 1,
+        "fp": 58,
+        "tn": 5062
+      },
+      "background_fit": {
+        "n": 7129,
+        "positive": 0,
+        "tp": 0,
+        "fn": 0,
+        "fp": 2,
+        "tn": 7127
+      },
+      "background_holdout": {
+        "n": 4737,
+        "positive": 0,
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 4737
+      }
+    },
+    "before_terminal": {
+      "fit": {
+        "n": 4515,
+        "fp": 4
+      },
+      "holdout": {
+        "n": 1956,
+        "fp": 4
+      }
+    },
+    "after_terminal": {
+      "fit": {
+        "n": 4515,
+        "fp": 1
+      },
+      "holdout": {
+        "n": 1956,
+        "fp": 1
+      }
+    },
+    "offline_gate": {
+      "passed": true,
+      "failures": {},
+      "rule": "halve-fit-terminal-fp-and-preserve-all-old-groups-v1"
+    },
+    "checkpoint_sha256": "a660bd54a485afa00aa4d5685f5e46e50dc29228d766d3851c07a7b377e2a491",
+    "initializer_sha256": "d40733aec643027d21a728ee9160ae362f469c74df4659167ea0b2a2b21abcf5",
+    "policy_updates": 0,
+    "aim_updates": 0,
+    "encoder_updates": 0,
+    "train_seconds": 0.6748293396085501,
+    "seconds": 8.582161298021674,
+    "effective_presentations_per_second": 6069.682747309085,
+    "peak_cuda_allocated_bytes": 591499264,
+    "selection": "Fixed final checkpoint only"
+  },
+  "game070": {
+    "status": "completed",
+    "core_passed": true,
+    "seconds": 114.21813942864537,
+    "engine_sessions": 8,
+    "same_model_gate": true,
+    "previous_best_gate": true,
+    "pulse_comparison": [
+      {
+        "id": "dev-aim_offset-04",
+        "before": 2,
+        "after": 0
+      },
+      {
+        "id": "old-capture_clear_left-145",
+        "before": 9,
+        "after": 9
+      },
+      {
+        "id": "dev-aim_offset-06",
+        "before": 2,
+        "after": 1
+      },
+      {
+        "id": "dev-move_engage-20",
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "dev-kill_continue-21",
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "dev-r048-1de0c3ca82514558-1",
+        "before": 8,
+        "after": 8
+      },
+      {
+        "id": "train-r048-1de0c3ca82514558-0",
+        "before": 2,
+        "after": 2
+      },
+      {
+        "id": "dev-startup_recovery-07",
+        "before": 3,
+        "after": 3
+      }
+    ],
+    "episodes": [
+      {
+        "id": "dev-aim_offset-04",
+        "split": "dev",
+        "strict_success": true,
+        "shots": 1,
+        "hits": 1,
+        "kills": 1,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.1,
+        "first_hit_seconds": 1.0,
+        "longest_stopped_seconds": 1.45,
+        "kill_to_motion_seconds": 0.5,
+        "turn_direction_changes": 6,
+        "simulation_seconds": 3.2
+      },
+      {
+        "id": "old-capture_clear_left-145",
+        "split": "dev",
+        "strict_success": true,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.8,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 1.85,
+        "kill_to_motion_seconds": null,
+        "turn_direction_changes": 13,
+        "simulation_seconds": 5.45
+      },
+      {
+        "id": "dev-aim_offset-06",
+        "split": "dev",
+        "strict_success": true,
+        "shots": 1,
+        "hits": 1,
+        "kills": 1,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.1,
+        "first_hit_seconds": 1.15,
+        "longest_stopped_seconds": 1.6,
+        "kill_to_motion_seconds": 0.5,
+        "turn_direction_changes": 8,
+        "simulation_seconds": 4.05
+      },
+      {
+        "id": "dev-move_engage-20",
+        "split": "dev",
+        "strict_success": true,
+        "shots": 1,
+        "hits": 1,
+        "kills": 1,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.35,
+        "first_hit_seconds": 0.35,
+        "longest_stopped_seconds": 1.0,
+        "kill_to_motion_seconds": 0.7000000000000001,
+        "turn_direction_changes": 2,
+        "simulation_seconds": 4.75
+      },
+      {
+        "id": "dev-kill_continue-21",
+        "split": "dev",
+        "strict_success": true,
+        "shots": 1,
+        "hits": 1,
+        "kills": 1,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.1,
+        "first_hit_seconds": 0.7,
+        "longest_stopped_seconds": 0.95,
+        "kill_to_motion_seconds": 0.30000000000000004,
+        "turn_direction_changes": 8,
+        "simulation_seconds": 2.6
+      },
+      {
+        "id": "dev-r048-1de0c3ca82514558-1",
+        "split": "dev",
+        "strict_success": true,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 2.25,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 3.6,
+        "kill_to_motion_seconds": null,
+        "turn_direction_changes": 8,
+        "simulation_seconds": 12.65
+      },
+      {
+        "id": "train-r048-1de0c3ca82514558-0",
+        "split": "train",
+        "strict_success": true,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 0.2,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 1.35,
+        "kill_to_motion_seconds": null,
+        "turn_direction_changes": 4,
+        "simulation_seconds": 4.65
+      },
+      {
+        "id": "dev-startup_recovery-07",
+        "split": "dev",
+        "strict_success": true,
+        "shots": 0,
+        "hits": 0,
+        "kills": 0,
+        "shots_without_live_target": 0,
+        "first_action_seconds": 2.95,
+        "first_hit_seconds": null,
+        "longest_stopped_seconds": 2.9,
+        "kill_to_motion_seconds": null,
+        "turn_direction_changes": 6,
+        "simulation_seconds": 8.2
+      }
+    ]
+  },
+  "prefix070": {
+    "status": "completed",
+    "gate_passed": true,
+    "metrics": {
+      "strict_success": true,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "shots_without_live_target": 0,
+      "first_action_seconds": 0.1,
+      "first_shot_seconds": null,
+      "first_hit_seconds": null,
+      "longest_noop_seconds": 0.05,
+      "longest_blocked_seconds": 0.0,
+      "longest_stopped_seconds": 0.55,
+      "kill_to_motion_seconds": null,
+      "turn_direction_changes": 3,
+      "postkill_displacement": 0.0,
+      "moved_after_kill": false,
+      "killed_then_failed": false,
+      "steps": 77,
+      "simulation_seconds": 3.85,
+      "prefix_frames": 154,
+      "prefix_state_checks": 154,
+      "own_memory_warmup": true,
+      "history_frames_at_handoff": 4,
+      "queue_at_handoff": "canceled; first new delayed window neutral",
+      "supervised_frames": 0,
+      "completion_origin": "recorded train failure recovery; not independent held-out score"
+    },
+    "seconds": 25.174811773002148,
+    "runtime_verified_at_end": true
+  },
+  "model_identities": {
+    "candidate_sha256": "b691f913d551e6ed21cd8e3c175968d1f39ffd8cf91a414895717bbb9a7adb16",
+    "validity_sha256": "a660bd54a485afa00aa4d5685f5e46e50dc29228d766d3851c07a7b377e2a491",
+    "aim_sha256": "9469a0a713d080a055f2165d1a9e9757f8200fb01331c597f15ecd355479c392"
+  },
+  "batch070": {
+    "limit_seconds": 1800,
+    "used_seconds": 162.02640905231237,
+    "technical_replays_used": 9,
+    "repair_rounds": 0
+  },
+  "source_manifest_sha256": "146a13b34c42fb3f49691d2dc4703fa466ec8b13704ad4dd72ef9e7ff07a72f5",
+  "runtime_manifest_sha256": "4469cc1568a16f9ae8139cc741abe36ea93a38e663e3aeb92fd9456812c8a5bc",
+  "promoted": false,
+  "realtime_certified": false,
+  "known_limitations": [
+    "Other starts still stop2.9/3.6s",
+    "Movement short pulses remain",
+    "Broader and realtime verification pending"
+  ]
+}

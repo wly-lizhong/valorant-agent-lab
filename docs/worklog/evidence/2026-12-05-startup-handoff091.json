@@ -1,0 +1,1084 @@
+{
+  "record": "WL-20261205-92",
+  "observed_at": "2026-12-05T15:41:26.662376+00:00",
+  "settlement": {
+    "status": "waiting_for_human",
+    "reason": "N02/N03 valid and learned, but remaining train corner lacks unambiguous human correction; one N04 prepared and Linux verified. No arbitrary extra fitting.",
+    "active": null,
+    "overall_deadline": null,
+    "native_goal_status": "paused",
+    "candidate": "K retained for research; not promoted",
+    "candidate_sha256": "02a62b0a96dd8d36f699adfcd9aded10859499eead819b84d79501554a1d9ab2",
+    "source": "source-rt091-r3",
+    "used_seconds": 886.216779300943,
+    "limit_seconds": 2400,
+    "engines": 24,
+    "limit_engines": 24,
+    "recoveries": 3,
+    "source_push": false,
+    "production_changed": false,
+    "updated": 1796485248.507794,
+    "performance": {
+      "stage": "lockstep game evaluation incl rendering and saving",
+      "seconds": 492.812668453902,
+      "fresh_games": 20,
+      "completed_games_per_hour": 146.10014029445537,
+      "effective_policy_frames_per_second": 12.534174536095149,
+      "gpu_util_mean": 26.38617886178862,
+      "gpu_vram_peak_mib": 1053.0,
+      "cpu_not_sampled": true
+    },
+    "next": "Audit one N04 genuine human suffix; reuse old successful corrections, preserve original F/K, preregister next bounded comparison. No training pending data.",
+    "native_goal_verified_status": "paused"
+  },
+  "exact_navigation_reconstruction": {
+    "train-startup-coverage-N03": {
+      "split": "train",
+      "matched": 389,
+      "total": 389,
+      "navigation_overridden": 0,
+      "first_navigation_action": 229,
+      "longest_navigation_noop_frames": [
+        0,
+        229
+      ]
+    },
+    "train-startup-coverage-N07": {
+      "split": "train",
+      "matched": 437,
+      "total": 437,
+      "navigation_overridden": 0,
+      "first_navigation_action": 0,
+      "longest_navigation_noop_frames": [
+        61,
+        181
+      ]
+    },
+    "dev-startup-coverage-new-03": {
+      "split": "dev",
+      "matched": 1200,
+      "total": 1200,
+      "navigation_overridden": 0,
+      "first_navigation_action": 264,
+      "longest_navigation_noop_frames": [
+        366,
+        1142
+      ]
+    }
+  },
+  "coverage_queries": {
+    "train-startup-coverage-N03-f0": {
+      "old": [
+        {
+          "episode": "episode-f47de5e613f848a5",
+          "seed": 517,
+          "frame": 131,
+          "cosine": 0.7543035745620728,
+          "action": [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 131,
+            "cosine": 0.7543035745620728,
+            "action": [
+              0,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-22c594bde64746e9",
+          "seed": 514,
+          "frame": 215,
+          "cosine": 0.7482198476791382,
+          "action": [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 215,
+            "cosine": 0.7482198476791382,
+            "action": [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-b1f9cd592b0c4fa8",
+          "seed": 514,
+          "frame": 295,
+          "cosine": 0.7453986406326294,
+          "action": [
+            0,
+            0,
+            0,
+            2,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 295,
+            "cosine": 0.7453986406326294,
+            "action": [
+              0,
+              0,
+              0,
+              2,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-1615cfd9fe7345fc",
+          "seed": 516,
+          "frame": 281,
+          "cosine": 0.7350971698760986,
+          "action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 283,
+            "cosine": 0.7335395216941833,
+            "action": [
+              0,
+              0,
+              0,
+              8,
+              7,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-12f793efd2514d46",
+          "seed": 511,
+          "frame": 290,
+          "cosine": 0.7339401245117188,
+          "action": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 290,
+            "cosine": 0.7339401245117188,
+            "action": [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "corrections": [
+        {
+          "episode": "episode-2e20c5890aa4452f",
+          "seed": 48004,
+          "frame": 83,
+          "cosine": 0.7081179618835449,
+          "action": [
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 83,
+            "cosine": 0.7081179618835449,
+            "action": [
+              0,
+              0,
+              0,
+              7,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-f0c199316d3b45e7",
+          "seed": 48006,
+          "frame": 165,
+          "cosine": 0.6844837069511414,
+          "action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 168,
+            "cosine": 0.6827228665351868,
+            "action": [
+              0,
+              2,
+              0,
+              4,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-6993d756f43349f3",
+          "seed": 48001,
+          "frame": 180,
+          "cosine": 0.6654337644577026,
+          "action": [
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 180,
+            "cosine": 0.6654337644577026,
+            "action": [
+              0,
+              0,
+              0,
+              7,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "train-startup-coverage-N03-f114": {
+      "old": [
+        {
+          "episode": "episode-f47de5e613f848a5",
+          "seed": 517,
+          "frame": 131,
+          "cosine": 0.7560891509056091,
+          "action": [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 131,
+            "cosine": 0.7560891509056091,
+            "action": [
+              0,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-22c594bde64746e9",
+          "seed": 514,
+          "frame": 215,
+          "cosine": 0.7497606873512268,
+          "action": [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 215,
+            "cosine": 0.7497606873512268,
+            "action": [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-b1f9cd592b0c4fa8",
+          "seed": 514,
+          "frame": 295,
+          "cosine": 0.7476692795753479,
+          "action": [
+            0,
+            0,
+            0,
+            2,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 295,
+            "cosine": 0.7476692795753479,
+            "action": [
+              0,
+              0,
+              0,
+              2,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-1615cfd9fe7345fc",
+          "seed": 516,
+          "frame": 281,
+          "cosine": 0.7380287647247314,
+          "action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 283,
+            "cosine": 0.7364406585693359,
+            "action": [
+              0,
+              0,
+              0,
+              8,
+              7,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-12f793efd2514d46",
+          "seed": 511,
+          "frame": 290,
+          "cosine": 0.7359511852264404,
+          "action": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 290,
+            "cosine": 0.7359511852264404,
+            "action": [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "corrections": [
+        {
+          "episode": "episode-2e20c5890aa4452f",
+          "seed": 48004,
+          "frame": 83,
+          "cosine": 0.7083206176757812,
+          "action": [
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 83,
+            "cosine": 0.7083206176757812,
+            "action": [
+              0,
+              0,
+              0,
+              7,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-f0c199316d3b45e7",
+          "seed": 48006,
+          "frame": 165,
+          "cosine": 0.6887001991271973,
+          "action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 168,
+            "cosine": 0.6868636608123779,
+            "action": [
+              0,
+              2,
+              0,
+              4,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-6993d756f43349f3",
+          "seed": 48001,
+          "frame": 180,
+          "cosine": 0.6697878241539001,
+          "action": [
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 180,
+            "cosine": 0.6697878241539001,
+            "action": [
+              0,
+              0,
+              0,
+              7,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "train-startup-coverage-N07-f0": {
+      "old": [
+        {
+          "episode": "episode-1de0c3ca82514558",
+          "seed": 2611,
+          "frame": 16,
+          "cosine": 0.8684818148612976,
+          "action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 22,
+            "cosine": 0.8663387298583984,
+            "action": [
+              0,
+              0,
+              0,
+              7,
+              6,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-0b51fe17ed6c43ca",
+          "seed": 511,
+          "frame": 236,
+          "cosine": 0.6798651814460754,
+          "action": [
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 236,
+            "cosine": 0.6798651814460754,
+            "action": [
+              0,
+              0,
+              0,
+              7,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-f47de5e613f848a5",
+          "seed": 517,
+          "frame": 128,
+          "cosine": 0.599938690662384,
+          "action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 130,
+            "cosine": 0.5981759428977966,
+            "action": [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-12f793efd2514d46",
+          "seed": 511,
+          "frame": 290,
+          "cosine": 0.5893207788467407,
+          "action": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 290,
+            "cosine": 0.5893207788467407,
+            "action": [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-1615cfd9fe7345fc",
+          "seed": 516,
+          "frame": 281,
+          "cosine": 0.5858038663864136,
+          "action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 283,
+            "cosine": 0.5845001339912415,
+            "action": [
+              0,
+              0,
+              0,
+              8,
+              7,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "corrections": [
+        {
+          "episode": "episode-2e20c5890aa4452f",
+          "seed": 48004,
+          "frame": 83,
+          "cosine": 0.9091531038284302,
+          "action": [
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 83,
+            "cosine": 0.9091531038284302,
+            "action": [
+              0,
+              0,
+              0,
+              7,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-f0c199316d3b45e7",
+          "seed": 48006,
+          "frame": 141,
+          "cosine": 0.8378899693489075,
+          "action": [
+            0,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 141,
+            "cosine": 0.8378899693489075,
+            "action": [
+              0,
+              0,
+              0,
+              7,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-6993d756f43349f3",
+          "seed": 48001,
+          "frame": 157,
+          "cosine": 0.6374185681343079,
+          "action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 173,
+            "cosine": 0.6314936280250549,
+            "action": [
+              0,
+              0,
+              0,
+              5,
+              5,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "train-startup-coverage-N07-f121": {
+      "old": [
+        {
+          "episode": "episode-12f793efd2514d46",
+          "seed": 511,
+          "frame": 290,
+          "cosine": 0.786354660987854,
+          "action": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 290,
+            "cosine": 0.786354660987854,
+            "action": [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-f47de5e613f848a5",
+          "seed": 517,
+          "frame": 126,
+          "cosine": 0.7847865223884583,
+          "action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 130,
+            "cosine": 0.781382143497467,
+            "action": [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-1615cfd9fe7345fc",
+          "seed": 516,
+          "frame": 281,
+          "cosine": 0.7808413505554199,
+          "action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 283,
+            "cosine": 0.7794855237007141,
+            "action": [
+              0,
+              0,
+              0,
+              8,
+              7,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-b1f9cd592b0c4fa8",
+          "seed": 514,
+          "frame": 292,
+          "cosine": 0.7701705694198608,
+          "action": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 292,
+            "cosine": 0.7701705694198608,
+            "action": [
+              0,
+              0,
+              0,
+              1,
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-8bbae2f245734649",
+          "seed": 513,
+          "frame": 310,
+          "cosine": 0.7698511481285095,
+          "action": [
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 310,
+            "cosine": 0.7698511481285095,
+            "action": [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "corrections": [
+        {
+          "episode": "episode-f0c199316d3b45e7",
+          "seed": 48006,
+          "frame": 165,
+          "cosine": 0.7513893842697144,
+          "action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 168,
+            "cosine": 0.7496926188468933,
+            "action": [
+              0,
+              2,
+              0,
+              4,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-2e20c5890aa4452f",
+          "seed": 48004,
+          "frame": 103,
+          "cosine": 0.745462954044342,
+          "action": [
+            0,
+            2,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 103,
+            "cosine": 0.745462954044342,
+            "action": [
+              0,
+              2,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "episode": "episode-6993d756f43349f3",
+          "seed": 48001,
+          "frame": 178,
+          "cosine": 0.7240607142448425,
+          "action": [
+            0,
+            0,
+            0,
+            7,
+            5,
+            0,
+            0,
+            0
+          ],
+          "nearest_active": {
+            "frame": 178,
+            "cosine": 0.7240607142448425,
+            "action": [
+              0,
+              0,
+              0,
+              7,
+              5,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "coverage_caveat": "Cosine visual proximity is not expert action equivalence or proof that more recording is needed; histories/goals/occlusion can differ.",
+  "dev_used_for_training_selection": false,
+  "question": {
+    "status": "completed",
+    "questions": [
+      {
+        "task_id": "N04",
+        "case_id": "91af638083f42fe3",
+        "case_sha256": "d7c690490515ccb3f116413cf0ad38f7debe42e65e1eaa68b13d7e82c81f657c",
+        "takeover_step": 60,
+        "source_case": "train-startup-coverage-N03",
+        "source_final_success": true,
+        "linux_verified": true,
+        "source_trace_sha256": "379366e484dd8ecae830a368070b27c08a70c1ed13dbd5ea138fc5d4cc8ce062",
+        "expert_samples": 0,
+        "windows_verified": true
+      }
+    ],
+    "learning_updates": 0,
+    "engine_sessions": 1,
+    "expert_samples": 0,
+    "seconds": 10.808519853278995
+  },
+  "windows_verified": true,
+  "windows_seconds": 9.639516299997922,
+  "new_entry_tests": 7,
+  "entry": "start_n04_correction.cmd",
+  "required_human_episodes": 1,
+  "old_N02_N03_preserved": true
+}

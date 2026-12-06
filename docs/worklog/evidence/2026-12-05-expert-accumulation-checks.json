@@ -1,0 +1,19 @@
+{
+  "record": "WL-20261205-89",
+  "updated_at": "2026-12-05T15:02:40.546470+00:00",
+  "tests_passed": 18,
+  "pytest_seconds": 4.47,
+  "default_retention_loss_states_gradients_bitwise_equal": true,
+  "raw_prefix_expert_boundary_preserved": true,
+  "engine_changed": false,
+  "source": "source-rt091-r3",
+  "engineering_recoveries": 3,
+  "original_recovery_limit": 1,
+  "explicit_amendments": [
+    2,
+    3
+  ],
+  "learning_started_not_yet_verified": true,
+  "cloud_results": "realtime-pipeline-20261204/job201-expert-accumulation-tests-r3",
+  "first_errors_preserved": true
+}

@@ -1,5 +1,9 @@
 # VALORANT Agent Lab
 
+**当前进展（2026-12-06）：** [这几天的成果、失败与下一步](docs/worklog/2026-12-01-to-2026-12-05-summary.md) · [最后核查状态](docs/worklog/STATUS.md)。N01–N03已合格并学习，无需重录；目前无训练，等待本机N04一条。最新K仅有局部改善，未晋升；第一阶段尚未完成。
+
+本次同步文档和小型证据，保留两分支各自源码。最新训练/实时改动、上传修复源码及N04入口/题包没有一并发布；N04仅可在已准备好的维护者本机使用。后续历史快照中的“当前”“运行中”“未收到”按日期理解。
+
 **当前录制任务（2026-12-05）：只补N01一条。** 代码和固定题包已发布在[windows-recorder固定提交](https://github.com/wly-lizhong/valorant-agent-lab/tree/def8a8b81e84b6b13f3e26940138939b41b9e3e5)，入口 `start_navigation_correction.cmd`。[操作说明](docs/navigation-stall-correction.md) · [另一台电脑AI安装提示词](docs/n01-windows-ai-setup-prompt.md) · [最新记录](docs/worklog/STATUS.md)。
 
 本main分支仅共享工作记录和文档，保留原有源码；不要从main启动N01。已有合格题不用重录；本次未开始新训练，也没有新模型效果结论。下方内容为历史发布快照。

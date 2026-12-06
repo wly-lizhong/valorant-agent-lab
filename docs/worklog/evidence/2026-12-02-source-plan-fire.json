@@ -1,0 +1,1129 @@
+{
+  "schema": "source-plan-fire-review-v1",
+  "source_sha256": "18e28367950afc4bfe03388897fca3a31a49d3c3dff089f8527e489dbd436904",
+  "checkpoint": {
+    "path": "checkpoint-001056.pt",
+    "sha256": "c06cea80fc5719c54f22b8d936ee1fdfaacba246a21e7b9e9049e561932792e7",
+    "updates": 1056
+  },
+  "training": {
+    "status": "completed",
+    "stop_reason": "epochs_limit",
+    "updates": 1056,
+    "expert_windows": 15952,
+    "elapsed_seconds": 319.90654656104743,
+    "frozen_identity": "379bbc09b1c119c2f8e0e0bd6cdf3e52b3927fc210e85c7745803c07f140e3e9",
+    "checkpoints": [
+      {
+        "path": "checkpoint-000000.pt",
+        "sha256": "f2656ad3b4148fee28c45a17964622312a35f978e51a85eebeb56e3617df608e",
+        "updates": 0
+      },
+      {
+        "path": "checkpoint-000264.pt",
+        "sha256": "50334d1da4241695095aa8d9c7517d4f4000dd4028c79fdec6e2f325c9c57fe4",
+        "updates": 264
+      },
+      {
+        "path": "checkpoint-000528.pt",
+        "sha256": "a4c1919b333d8e1d61dc6771348a2765eed084ca44f16e5491a3a4439cec22d1",
+        "updates": 528
+      },
+      {
+        "path": "checkpoint-000792.pt",
+        "sha256": "b7f440b746a6d528651ce7bf988078d6aaf42cff03f06b810f34f80f3bd1f4b0",
+        "updates": 792
+      },
+      {
+        "path": "checkpoint-001056.pt",
+        "sha256": "c06cea80fc5719c54f22b8d936ee1fdfaacba246a21e7b9e9049e561932792e7",
+        "updates": 1056
+      }
+    ],
+    "last": {
+      "path": "checkpoint-001056.pt",
+      "sha256": "c06cea80fc5719c54f22b8d936ee1fdfaacba246a21e7b9e9049e561932792e7",
+      "updates": 1056
+    },
+    "validation": [
+      {
+        "updates": 264,
+        "complete": true,
+        "expert_windows": 472,
+        "loss_sum": 1631.476262288168,
+        "angle_absolute_error_sum": [
+          242.68449407436677,
+          36.28149226833888
+        ],
+        "angle_count": [
+          472,
+          472
+        ],
+        "class_correct": [
+          244,
+          331
+        ],
+        "fire_tp": 14,
+        "fire_fp": 106,
+        "fire_fn": 43,
+        "fire_tn": 1609,
+        "key_correct": 11978,
+        "key_count": 12404,
+        "closed_loop": false,
+        "loss": 3.4565175048478136,
+        "angle_mae_degrees": [
+          0.5141620637168788,
+          0.07686756836512475
+        ]
+      },
+      {
+        "updates": 528,
+        "complete": true,
+        "expert_windows": 472,
+        "loss_sum": 1622.9953762246296,
+        "angle_absolute_error_sum": [
+          241.9919127877419,
+          43.23409153289051
+        ],
+        "angle_count": [
+          472,
+          472
+        ],
+        "class_correct": [
+          248,
+          326
+        ],
+        "fire_tp": 14,
+        "fire_fp": 67,
+        "fire_fn": 43,
+        "fire_tn": 1648,
+        "key_correct": 12006,
+        "key_count": 12404,
+        "closed_loop": false,
+        "loss": 3.438549525899639,
+        "angle_mae_degrees": [
+          0.512694730482504,
+          0.09159765155273412
+        ]
+      },
+      {
+        "updates": 792,
+        "complete": true,
+        "expert_windows": 472,
+        "loss_sum": 1658.8631128119305,
+        "angle_absolute_error_sum": [
+          235.43957742552973,
+          39.20261088361759
+        ],
+        "angle_count": [
+          472,
+          472
+        ],
+        "class_correct": [
+          257,
+          332
+        ],
+        "fire_tp": 12,
+        "fire_fp": 44,
+        "fire_fn": 45,
+        "fire_tn": 1671,
+        "key_correct": 12064,
+        "key_count": 12404,
+        "closed_loop": false,
+        "loss": 3.5145404932456152,
+        "angle_mae_degrees": [
+          0.49881266403713925,
+          0.08305637899071523
+        ]
+      },
+      {
+        "updates": 1056,
+        "complete": true,
+        "expert_windows": 472,
+        "loss_sum": 1687.210317731835,
+        "angle_absolute_error_sum": [
+          240.41698028832207,
+          38.59404679157143
+        ],
+        "angle_count": [
+          472,
+          472
+        ],
+        "class_correct": [
+          257,
+          333
+        ],
+        "fire_tp": 14,
+        "fire_fp": 61,
+        "fire_fn": 43,
+        "fire_tn": 1654,
+        "key_correct": 12077,
+        "key_count": 12404,
+        "closed_loop": false,
+        "loss": 3.574598130787786,
+        "angle_mae_degrees": [
+          0.509358009085428,
+          0.0817670482872276
+        ]
+      }
+    ],
+    "selection": {
+      "selected": null,
+      "basis": "fixed snapshots retained; require same-condition game evaluation",
+      "complete_validation_reports": 4
+    },
+    "closed_loop_evaluated": false,
+    "learned_gameplay": false
+  },
+  "comparison": {
+    "wall_seconds": 564.7322009950876,
+    "comparison": {
+      "models": {
+        "baseline": {
+          "episodes": 12,
+          "strict_successes": 0,
+          "success_rate": 0.0,
+          "complete": true,
+          "invalid_episodes": 0,
+          "shots": 616,
+          "hits": 1,
+          "kills": 1,
+          "no_target_shots": 150,
+          "no_visible_head_target_shots": 309,
+          "zero_action_ticks": 11827,
+          "blocked_windows": 0,
+          "never_shot_episodes": 0,
+          "moved_after_last_kill": 1,
+          "per_scene": {
+            "lotus_route": {
+              "episodes": 2,
+              "successes": 0
+            },
+            "lotus_shooting": {
+              "episodes": 2,
+              "successes": 0
+            },
+            "lotus_close_engagement": {
+              "episodes": 2,
+              "successes": 0
+            },
+            "lotus_capture_left": {
+              "episodes": 2,
+              "successes": 0
+            },
+            "lotus_capture_right": {
+              "episodes": 2,
+              "successes": 0
+            },
+            "lotus_reload": {
+              "episodes": 2,
+              "successes": 0
+            }
+          }
+        },
+        "candidate": {
+          "episodes": 12,
+          "strict_successes": 1,
+          "success_rate": 0.08333333333333333,
+          "complete": true,
+          "invalid_episodes": 0,
+          "shots": 5,
+          "hits": 1,
+          "kills": 1,
+          "no_target_shots": 0,
+          "no_visible_head_target_shots": 2,
+          "zero_action_ticks": 36,
+          "blocked_windows": 149,
+          "never_shot_episodes": 10,
+          "moved_after_last_kill": 1,
+          "per_scene": {
+            "lotus_route": {
+              "episodes": 2,
+              "successes": 0
+            },
+            "lotus_shooting": {
+              "episodes": 2,
+              "successes": 0
+            },
+            "lotus_close_engagement": {
+              "episodes": 2,
+              "successes": 1
+            },
+            "lotus_capture_left": {
+              "episodes": 2,
+              "successes": 0
+            },
+            "lotus_capture_right": {
+              "episodes": 2,
+              "successes": 0
+            },
+            "lotus_reload": {
+              "episodes": 2,
+              "successes": 0
+            }
+          }
+        }
+      },
+      "paired_cases": 12,
+      "pairs": [
+        {
+          "case_key": "lotus_capture_left-227081",
+          "valid_for_comparison": true,
+          "baseline_success": false,
+          "candidate_success": false,
+          "regression": false
+        },
+        {
+          "case_key": "lotus_capture_left-227082",
+          "valid_for_comparison": true,
+          "baseline_success": false,
+          "candidate_success": false,
+          "regression": false
+        },
+        {
+          "case_key": "lotus_capture_right-227081",
+          "valid_for_comparison": true,
+          "baseline_success": false,
+          "candidate_success": false,
+          "regression": false
+        },
+        {
+          "case_key": "lotus_capture_right-227082",
+          "valid_for_comparison": true,
+          "baseline_success": false,
+          "candidate_success": false,
+          "regression": false
+        },
+        {
+          "case_key": "lotus_close_engagement-227081",
+          "valid_for_comparison": true,
+          "baseline_success": false,
+          "candidate_success": true,
+          "regression": false
+        },
+        {
+          "case_key": "lotus_close_engagement-227082",
+          "valid_for_comparison": true,
+          "baseline_success": false,
+          "candidate_success": false,
+          "regression": false
+        },
+        {
+          "case_key": "lotus_reload-227081",
+          "valid_for_comparison": true,
+          "baseline_success": false,
+          "candidate_success": false,
+          "regression": false
+        },
+        {
+          "case_key": "lotus_reload-227082",
+          "valid_for_comparison": true,
+          "baseline_success": false,
+          "candidate_success": false,
+          "regression": false
+        },
+        {
+          "case_key": "lotus_route-227081",
+          "valid_for_comparison": true,
+          "baseline_success": false,
+          "candidate_success": false,
+          "regression": false
+        },
+        {
+          "case_key": "lotus_route-227082",
+          "valid_for_comparison": true,
+          "baseline_success": false,
+          "candidate_success": false,
+          "regression": false
+        },
+        {
+          "case_key": "lotus_shooting-227081",
+          "valid_for_comparison": true,
+          "baseline_success": false,
+          "candidate_success": false,
+          "regression": false
+        },
+        {
+          "case_key": "lotus_shooting-227082",
+          "valid_for_comparison": true,
+          "baseline_success": false,
+          "candidate_success": false,
+          "regression": false
+        }
+      ],
+      "regressions": 0,
+      "complete": true,
+      "automatic_promotion": false
+    },
+    "candidate_sha256": "c06cea80fc5719c54f22b8d936ee1fdfaacba246a21e7b9e9049e561932792e7",
+    "clock": "lockstep",
+    "engineering_admission": {
+      "scope": "offline_lockstep_only",
+      "realtime_gate_passed": false,
+      "gate_status": "engineering_gate_failed",
+      "offline_only_requested": true
+    },
+    "realtime_certification": false
+  },
+  "episodes": [
+    {
+      "model": "baseline",
+      "scene": "lotus_route",
+      "engine_seed": 227081,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 75,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": false,
+      "first_shot_seconds_upper_bound": 0.43333333333333335,
+      "no_target_shots": 75,
+      "no_visible_head_target_shots": 75,
+      "blocked_windows": 0,
+      "zero_action_ticks": 1002,
+      "total_ticks": 1800,
+      "movement_ticks": 0,
+      "longest_zero_action_seconds": 3.433333333333333,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 20.176428,
+      "final_pitch": -10.12077,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.548671383410692,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.293650656938553,
+        "p95": 19.87789161503315,
+        "p99": 21.96653496474027
+      }
+    },
+    {
+      "model": "baseline",
+      "scene": "lotus_shooting",
+      "engine_seed": 227081,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 62,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": false,
+      "first_shot_seconds_upper_bound": 0.25,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 9,
+      "blocked_windows": 0,
+      "zero_action_ticks": 1039,
+      "total_ticks": 1800,
+      "movement_ticks": 0,
+      "longest_zero_action_seconds": 8.816666666666666,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 23.761726,
+      "final_pitch": 20.57146,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.002284828573465,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.2702856361866,
+        "p95": 21.068239025771618,
+        "p99": 22.87222374230622
+      }
+    },
+    {
+      "model": "baseline",
+      "scene": "lotus_close_engagement",
+      "engine_seed": 227081,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 75,
+      "hits": 1,
+      "kills": 1,
+      "never_shot": false,
+      "first_shot_seconds_upper_bound": 0.11666666666666667,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 73,
+      "blocked_windows": 0,
+      "zero_action_ticks": 506,
+      "total_ticks": 1800,
+      "movement_ticks": 54,
+      "longest_zero_action_seconds": 2.25,
+      "post_last_kill_distance": 4.39923546814283,
+      "post_last_kill_move_seconds": 0.75,
+      "max_abs_pitch": 28.47185,
+      "final_pitch": -20.351442,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 15.890270674601197,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.66006276011467,
+        "p95": 19.960508309304714,
+        "p99": 21.39662317931652
+      }
+    },
+    {
+      "model": "baseline",
+      "scene": "lotus_capture_left",
+      "engine_seed": 227081,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 75,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": false,
+      "first_shot_seconds_upper_bound": 0.11666666666666667,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 12,
+      "blocked_windows": 0,
+      "zero_action_ticks": 3,
+      "total_ticks": 1800,
+      "movement_ticks": 120,
+      "longest_zero_action_seconds": 0.05,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 33.363094,
+      "final_pitch": -14.081102,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.0798215046525,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.88547821342945,
+        "p95": 19.538618996739384,
+        "p99": 20.770161747932423
+      }
+    },
+    {
+      "model": "baseline",
+      "scene": "lotus_capture_right",
+      "engine_seed": 227081,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 2,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": false,
+      "first_shot_seconds_upper_bound": 16.616666666666667,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "blocked_windows": 0,
+      "zero_action_ticks": 1792,
+      "total_ticks": 1800,
+      "movement_ticks": 0,
+      "longest_zero_action_seconds": 16.55,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 1.07,
+      "final_pitch": 0,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 14.990628868341446,
+      "inference_ms": {
+        "count": 479,
+        "p50": 16.099628061056137,
+        "p95": 20.222757384181023,
+        "p99": 23.136606067419045
+      }
+    },
+    {
+      "model": "baseline",
+      "scene": "lotus_reload",
+      "engine_seed": 227081,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 25,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": false,
+      "first_shot_seconds_upper_bound": 2.75,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 4,
+      "blocked_windows": 0,
+      "zero_action_ticks": 1298,
+      "total_ticks": 1800,
+      "movement_ticks": 79,
+      "longest_zero_action_seconds": 20.383333333333333,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 21.509228,
+      "final_pitch": 13.200963,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 15.685498587787151,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.295243218541145,
+        "p95": 20.759447664022446,
+        "p99": 22.879472263157353
+      }
+    },
+    {
+      "model": "baseline",
+      "scene": "lotus_route",
+      "engine_seed": 227082,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 75,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": false,
+      "first_shot_seconds_upper_bound": 0.18333333333333332,
+      "no_target_shots": 75,
+      "no_visible_head_target_shots": 75,
+      "blocked_windows": 0,
+      "zero_action_ticks": 415,
+      "total_ticks": 1800,
+      "movement_ticks": 45,
+      "longest_zero_action_seconds": 0.6833333333333333,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 21.341572,
+      "final_pitch": -15.071117,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.015969149768353,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.71087944507599,
+        "p95": 20.114752277731892,
+        "p99": 22.642450891435146
+      }
+    },
+    {
+      "model": "baseline",
+      "scene": "lotus_shooting",
+      "engine_seed": 227082,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 16,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": false,
+      "first_shot_seconds_upper_bound": 0.25,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 5,
+      "blocked_windows": 0,
+      "zero_action_ticks": 1651,
+      "total_ticks": 1800,
+      "movement_ticks": 0,
+      "longest_zero_action_seconds": 20.0,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 20.637115,
+      "final_pitch": -2.310178,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 14.42647929303348,
+      "inference_ms": {
+        "count": 479,
+        "p50": 15.45831374824047,
+        "p95": 19.163535535335537,
+        "p99": 20.46340197324752
+      }
+    },
+    {
+      "model": "baseline",
+      "scene": "lotus_close_engagement",
+      "engine_seed": 227082,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 50,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": false,
+      "first_shot_seconds_upper_bound": 0.18333333333333332,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "blocked_windows": 0,
+      "zero_action_ticks": 1192,
+      "total_ticks": 1800,
+      "movement_ticks": 208,
+      "longest_zero_action_seconds": 19.816666666666666,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 24.533436,
+      "final_pitch": 22.001568,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 15.1641836874187,
+      "inference_ms": {
+        "count": 479,
+        "p50": 15.508348122239113,
+        "p95": 21.238151006400578,
+        "p99": 22.99933899194002
+      }
+    },
+    {
+      "model": "baseline",
+      "scene": "lotus_capture_left",
+      "engine_seed": 227082,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 36,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": false,
+      "first_shot_seconds_upper_bound": 0.18333333333333332,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 14,
+      "blocked_windows": 0,
+      "zero_action_ticks": 1593,
+      "total_ticks": 1800,
+      "movement_ticks": 23,
+      "longest_zero_action_seconds": 7.2,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 19.691422,
+      "final_pitch": -19.691422,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.172538777813315,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.43103936314583,
+        "p95": 20.161261036992073,
+        "p99": 24.14101261645555
+      }
+    },
+    {
+      "model": "baseline",
+      "scene": "lotus_capture_right",
+      "engine_seed": 227082,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 75,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": false,
+      "first_shot_seconds_upper_bound": 0.36666666666666664,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 21,
+      "blocked_windows": 0,
+      "zero_action_ticks": 605,
+      "total_ticks": 1800,
+      "movement_ticks": 64,
+      "longest_zero_action_seconds": 7.2,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 19.69142,
+      "final_pitch": 7.480543,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.223206233233213,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.79564470052719,
+        "p95": 20.162995904684067,
+        "p99": 21.638324409723268
+      }
+    },
+    {
+      "model": "baseline",
+      "scene": "lotus_reload",
+      "engine_seed": 227082,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 50,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": false,
+      "first_shot_seconds_upper_bound": 2.75,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 21,
+      "blocked_windows": 0,
+      "zero_action_ticks": 731,
+      "total_ticks": 1800,
+      "movement_ticks": 0,
+      "longest_zero_action_seconds": 0.5666666666666667,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 28.162037,
+      "final_pitch": 4.7303143,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.06391909904778,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.483482137322426,
+        "p95": 19.820829667150974,
+        "p99": 23.62947721034287
+      }
+    },
+    {
+      "model": "candidate",
+      "scene": "lotus_route",
+      "engine_seed": 227081,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": true,
+      "first_shot_seconds_upper_bound": null,
+      "no_target_shots": 0,
+      "no_visible_head_target_shots": 0,
+      "blocked_windows": 0,
+      "zero_action_ticks": 3,
+      "total_ticks": 1800,
+      "movement_ticks": 0,
+      "longest_zero_action_seconds": 0.05,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 0.09184281,
+      "final_pitch": -0.09184281,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.28877259604633,
+      "inference_ms": {
+        "count": 479,
+        "p50": 18.250519409775734,
+        "p95": 19.892663694918156,
+        "p99": 22.40050058811901
+      }
+    },
+    {
+      "model": "candidate",
+      "scene": "lotus_shooting",
+      "engine_seed": 227081,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": true,
+      "first_shot_seconds_upper_bound": null,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "blocked_windows": 0,
+      "zero_action_ticks": 3,
+      "total_ticks": 1800,
+      "movement_ticks": 0,
+      "longest_zero_action_seconds": 0.05,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 0.046039823,
+      "final_pitch": -0.046039823,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.69418087042868,
+      "inference_ms": {
+        "count": 479,
+        "p50": 18.27292889356613,
+        "p95": 19.379064626991745,
+        "p99": 21.060169339179907
+      }
+    },
+    {
+      "model": "candidate",
+      "scene": "lotus_close_engagement",
+      "engine_seed": 227081,
+      "strict_success": true,
+      "valid_for_comparison": true,
+      "shots": 4,
+      "hits": 1,
+      "kills": 1,
+      "never_shot": false,
+      "first_shot_seconds_upper_bound": 1.1833333333333333,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 2,
+      "blocked_windows": 0,
+      "zero_action_ticks": 3,
+      "total_ticks": 206,
+      "movement_ticks": 108,
+      "longest_zero_action_seconds": 0.05,
+      "post_last_kill_distance": 8.279969115405256,
+      "post_last_kill_move_seconds": 0.3666666666666667,
+      "max_abs_pitch": 2.7818966,
+      "final_pitch": 0.7691369,
+      "simulation_seconds": 3.433333333333333,
+      "wall_seconds": 2.068049781024456,
+      "inference_ms": {
+        "count": 55,
+        "p50": 18.432900309562683,
+        "p95": 21.113580092787743,
+        "p99": 21.787616722285748
+      }
+    },
+    {
+      "model": "candidate",
+      "scene": "lotus_capture_left",
+      "engine_seed": 227081,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": true,
+      "first_shot_seconds_upper_bound": null,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "blocked_windows": 0,
+      "zero_action_ticks": 3,
+      "total_ticks": 1800,
+      "movement_ticks": 0,
+      "longest_zero_action_seconds": 0.05,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 0.33333835,
+      "final_pitch": -0.33333835,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.188115693628788,
+      "inference_ms": {
+        "count": 479,
+        "p50": 18.159635365009308,
+        "p95": 19.894990138709545,
+        "p99": 23.52067179977894
+      }
+    },
+    {
+      "model": "candidate",
+      "scene": "lotus_capture_right",
+      "engine_seed": 227081,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": true,
+      "first_shot_seconds_upper_bound": null,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "blocked_windows": 0,
+      "zero_action_ticks": 3,
+      "total_ticks": 1800,
+      "movement_ticks": 0,
+      "longest_zero_action_seconds": 0.05,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 0.07748837,
+      "final_pitch": -0.07748837,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.147784458473325,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.830587923526764,
+        "p95": 19.60891392081976,
+        "p99": 20.86837831884622
+      }
+    },
+    {
+      "model": "candidate",
+      "scene": "lotus_reload",
+      "engine_seed": 227081,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": true,
+      "first_shot_seconds_upper_bound": null,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "blocked_windows": 0,
+      "zero_action_ticks": 3,
+      "total_ticks": 1800,
+      "movement_ticks": 0,
+      "longest_zero_action_seconds": 0.05,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 0.046039823,
+      "final_pitch": -0.046039823,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.268849989399314,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.6550205796957,
+        "p95": 20.588339306414124,
+        "p99": 22.703323997557163
+      }
+    },
+    {
+      "model": "candidate",
+      "scene": "lotus_route",
+      "engine_seed": 227082,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": true,
+      "first_shot_seconds_upper_bound": null,
+      "no_target_shots": 0,
+      "no_visible_head_target_shots": 0,
+      "blocked_windows": 82,
+      "zero_action_ticks": 3,
+      "total_ticks": 1800,
+      "movement_ticks": 452,
+      "longest_zero_action_seconds": 0.05,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 8.824087,
+      "final_pitch": -7.523396,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 15.834552690386772,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.59996823966503,
+        "p95": 19.83518861234188,
+        "p99": 22.121980749070634
+      }
+    },
+    {
+      "model": "candidate",
+      "scene": "lotus_shooting",
+      "engine_seed": 227082,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 1,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": false,
+      "first_shot_seconds_upper_bound": 22.8,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "blocked_windows": 16,
+      "zero_action_ticks": 3,
+      "total_ticks": 1800,
+      "movement_ticks": 737,
+      "longest_zero_action_seconds": 0.05,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 6.4369364,
+      "final_pitch": 5.076887,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.311924446374178,
+      "inference_ms": {
+        "count": 479,
+        "p50": 18.12036521732807,
+        "p95": 20.204715617001057,
+        "p99": 23.3248296007514
+      }
+    },
+    {
+      "model": "candidate",
+      "scene": "lotus_close_engagement",
+      "engine_seed": 227082,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": true,
+      "first_shot_seconds_upper_bound": null,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "blocked_windows": 0,
+      "zero_action_ticks": 3,
+      "total_ticks": 1800,
+      "movement_ticks": 181,
+      "longest_zero_action_seconds": 0.05,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 2.0521994,
+      "final_pitch": 1.0586965,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.1765862647444,
+      "inference_ms": {
+        "count": 479,
+        "p50": 18.143845722079277,
+        "p95": 19.478017836809155,
+        "p99": 21.95374768227338
+      }
+    },
+    {
+      "model": "candidate",
+      "scene": "lotus_capture_left",
+      "engine_seed": 227082,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": true,
+      "first_shot_seconds_upper_bound": null,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "blocked_windows": 0,
+      "zero_action_ticks": 3,
+      "total_ticks": 1800,
+      "movement_ticks": 0,
+      "longest_zero_action_seconds": 0.05,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 0.36587232,
+      "final_pitch": -0.36587232,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 15.443878971040249,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.251746729016304,
+        "p95": 19.48085520416498,
+        "p99": 20.814785510301586
+      }
+    },
+    {
+      "model": "candidate",
+      "scene": "lotus_capture_right",
+      "engine_seed": 227082,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": true,
+      "first_shot_seconds_upper_bound": null,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "blocked_windows": 0,
+      "zero_action_ticks": 3,
+      "total_ticks": 1800,
+      "movement_ticks": 0,
+      "longest_zero_action_seconds": 0.05,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 0.020412713,
+      "final_pitch": 0.012772831,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.174008456990123,
+      "inference_ms": {
+        "count": 479,
+        "p50": 17.537910491228104,
+        "p95": 19.86873708665371,
+        "p99": 22.297791503369808
+      }
+    },
+    {
+      "model": "candidate",
+      "scene": "lotus_reload",
+      "engine_seed": 227082,
+      "strict_success": false,
+      "valid_for_comparison": true,
+      "shots": 0,
+      "hits": 0,
+      "kills": 0,
+      "never_shot": true,
+      "first_shot_seconds_upper_bound": null,
+      "no_target_shots": null,
+      "no_visible_head_target_shots": 0,
+      "blocked_windows": 51,
+      "zero_action_ticks": 3,
+      "total_ticks": 1800,
+      "movement_ticks": 834,
+      "longest_zero_action_seconds": 0.05,
+      "post_last_kill_distance": 0.0,
+      "post_last_kill_move_seconds": null,
+      "max_abs_pitch": 24.071554,
+      "final_pitch": 24.071554,
+      "simulation_seconds": 30.0,
+      "wall_seconds": 16.02716453000903,
+      "inference_ms": {
+        "count": 479,
+        "p50": 18.253497779369354,
+        "p95": 19.474447704851627,
+        "p99": 21.151386834681013
+      }
+    }
+  ],
+  "resources": {
+    "training": {
+      "samples": 161,
+      "gpu_mean_percent": 19.46583850931677,
+      "gpu_peak_percent": 27.0,
+      "memory_peak_mib": 768.0
+    },
+    "comparison": {
+      "samples": 283,
+      "gpu_mean_percent": 18.226148409893995,
+      "gpu_peak_percent": 40.0,
+      "memory_peak_mib": 875.0
+    }
+  },
+  "wait_seconds": 826.1469745635986
+}
