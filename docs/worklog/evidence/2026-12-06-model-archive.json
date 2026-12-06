@@ -1,0 +1,33 @@
+{
+  "schema": "valab-model-archive-receipt-v1",
+  "observed_at": "2026-12-06T13:23:01+08:00",
+  "user_request": "更换训练目标与框架前，把各阶段有用权重与配套资产上传GitHub",
+  "release_tag": "model-archive-20261206",
+  "release_url": "https://github.com/wly-lizhong/valorant-agent-lab/releases/tag/model-archive-20261206",
+  "models": 25,
+  "archive_packages": 31,
+  "expected_new_assets": 42,
+  "total_expected_bytes": 1848881056,
+  "tensor_roundtrips_passed": 25,
+  "strict_model_load_and_synthetic_forward_passed": 21,
+  "legacy_ppo_parameter_exports": 4,
+  "verifier_tests_passed": 5,
+  "independent_downloads": [
+    "vision-validity-070.tar.gz",
+    "source-working-20261206.tar.gz"
+  ],
+  "github_downloaded_vision_weights_load_passed": true,
+  "approved_train": 144,
+  "validation": 18,
+  "partitions_changed": false,
+  "new_training_updates": 0,
+  "gameplay_retested": false,
+  "exact_optimizer_resume_verified": false,
+  "original_artifacts_deleted": false,
+  "default_model_changed": false,
+  "source_snapshots_not_default_deployment": true,
+  "remaining": "New framework selection and capability validation are outside this archive task; no training resumed.",
+  "release_published": true,
+  "github_assets_verified": 42,
+  "release_published_at": "2026-12-06T05:25:27Z"
+}
