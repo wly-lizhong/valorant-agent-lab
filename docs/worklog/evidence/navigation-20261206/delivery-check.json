@@ -1,0 +1,16 @@
+{
+  "qualified_graph_same_geometry_controller": true,
+  "old_unqualified_graphs_rejected": true,
+  "tested_graph_sha256": "afa34c2668411ab7a1e60fba0b5920014d51590eadbdbf7002c1f3061c4e2c17",
+  "local_source_differences": [
+    "src/valorant_lab/navigation/data.py",
+    "src/valorant_lab/navigation/desktop.py",
+    "src/valorant_lab/navigation/planning.py",
+    "src/valorant_lab/navigation/realtime.py",
+    "scripts/prepare_navigation_ground_route.py"
+  ],
+  "ui_controls": 4,
+  "ui_destinations": 2,
+  "windows_engine_launched": false,
+  "frozen_source_mutated": false
+}

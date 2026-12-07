@@ -1,0 +1,615 @@
+{
+  "git_baseline": "3878ef2f36c1335403eecbb99afb4c8363431e05",
+  "branch": "wly_nav_minimap_20261206",
+  "effective_input_manifest_sha256": "693c725e2e41e65fcc67e1eb89cf401251eb50abfd13773b066a68dc0a5a1971",
+  "inherited_files_checked": 431,
+  "inherited_files_missing": 0,
+  "dirty_changes_are_not_a_commit": true,
+  "files": [
+    {
+      "path": "configs/navigation_ab_confirm16.json",
+      "sha256": "df92f50a4292edf8a2755914f0402fdf5f87a836efc1739badc8ec0b05aef6fb",
+      "bytes": 5413,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_ab_engineering8.json",
+      "sha256": "52696a6dc00b195686ef916e282ea01a7560ac877a11bdd05d6aba0e7758e6b4",
+      "bytes": 2340,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_ab_localization200.json",
+      "sha256": "cf0479f566d86577ed9731ccb75ae71f2a181a9406c72be58793f5e58e27a3f6",
+      "bytes": 38636,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_ab_realtime2.json",
+      "sha256": "a2e038b55da3214c5fc4457896562910491d30d2895711a4e96f7421bbf27cf5",
+      "bytes": 530,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_ab_realtime_confirmation4.json",
+      "sha256": "4eeff86be96eecf53e8d4fd07d0ebf1817abfb5b5fffe74300ba8abe47bf16cf",
+      "bytes": 1108,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_bc_first.json",
+      "sha256": "197113580f2e14bd656c15e3a69618954b0cea994510f317f2859e30dd6c45cd",
+      "bytes": 355,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_bc_goal_v2.json",
+      "sha256": "00791f8816301b1ad59ac77866000c6fac3e8c3504fc7bbd38afb7cae3636651",
+      "bytes": 425,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_correction_train24_v1.json",
+      "sha256": "f71f1ba138e8e07cfd5b42aca8fb8d6b40615e3b7228afce78fcf54cd18696c5",
+      "bytes": 9058,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_correction_train32_v2.json",
+      "sha256": "3b6b1b240de7f1ee4b69c53394e4e6370d7d2a69009a3c84655cac774ded90b9",
+      "bytes": 12016,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_dev_panel.json",
+      "sha256": "e63555bb43c0f9482b9e537e74f62403e75e2f73b592442b07239d21d6880e3e",
+      "bytes": 4250,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_edge_qualification52.json",
+      "sha256": "f88f0857a623e98f4aa3eafcc971155c3bb70236f4b55e712dd27022cabf3515",
+      "bytes": 21001,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_edge_repair10.json",
+      "sha256": "0a5547113d0316024be36cefdc4afa590ad2484447bfc6ddb165b5c93e0254ab",
+      "bytes": 4091,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_engineering12.json",
+      "sha256": "0988836272f9cf09119bceefe9a9ecb8c23ab193671b84f8c02aae24d30efc50",
+      "bytes": 2551,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_engineering_v2_12.json",
+      "sha256": "d43f9cf385b2afea340af5bc2c7cdfb4e7d2be6403d42f2d60670d5f179e917d",
+      "bytes": 3031,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_expansion_12.json",
+      "sha256": "438c7a8d578838faf4a30f36cca59b4de0ee7c46b5ed9e05fd238fa6aba2f5f1",
+      "bytes": 3431,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_expansion_sealed24_v1.json",
+      "sha256": "811442252abb0ac5c5161189020ed8126ce55afa1aa6fd0a4a856e2d697e5490",
+      "bytes": 8344,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_extension091_preflight.json",
+      "sha256": "8c915c9b5bd5bc3844076c3877b7ac239e81839753308ca72769b8246073e22c",
+      "bytes": 2595,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_extension_n04_rt091.json",
+      "sha256": "207938d894b0fb3f16393cfd487182ed8d981e3f34607b76a38b4a6c1b2c2525",
+      "bytes": 1323,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_final-test_panel.json",
+      "sha256": "6b9e331f95088e05085e37f07a190e5de538f977f8d399deeaa075c81116be6f",
+      "bytes": 8747,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_g2_confirmation24_v1.json",
+      "sha256": "28efb88e1c96ac25363af94e14c4971e306893c2b856d0974ce42370ed60817b",
+      "bytes": 8940,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_g2_v2_24.json",
+      "sha256": "f88b9799471ec7d5b74bf0b95b436ce2ebee54d83642532fa11ca1d0099a0971",
+      "bytes": 8699,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_graph_lotus_a_v1.json",
+      "sha256": "839032428b17e69ded2a5c645a7aac9539fa364d3366a0587c00e48cf5eb5d31",
+      "bytes": 2258,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_graph_lotus_a_v2.json",
+      "sha256": "afbebdb8edabb1f28ac368d58c90e51b3b230310bd6a8453d33487b38f6230b6",
+      "bytes": 2455,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_graph_lotus_a_v3.json",
+      "sha256": "70e568938126b7c5501a93dca3961dd9976c287097e3b0414587acf542e3d158",
+      "bytes": 7419,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_graph_lotus_a_v3_edge_probe.json",
+      "sha256": "fb22c65d3ffca14abab748f66642b7d1993bbb5e934c376b09aa4f19ae6cd557",
+      "bytes": 5163,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_graph_lotus_ab_damped_v4.json",
+      "sha256": "0d0153a2b769c76e21de6b10f0028429afc388289b2df990dfaaffd503e62914",
+      "bytes": 9449,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_graph_lotus_ab_v4.json",
+      "sha256": "706f90435dfb279aeb61f9e484e3f04a947e777aec3719ba0a8fe79b0c2f1907",
+      "bytes": 9428,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_graph_lotus_ab_verified_v4.json",
+      "sha256": "f6cc215bf38333767617d29b659aaf444633a8c5b8281768e6df5e8901c7df36",
+      "bytes": 10498,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_lotus_v1.json",
+      "sha256": "aef8e4b0b23233322f354f840a3c80ac1425983ddcb4e403d88fdb079e378406",
+      "bytes": 512,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_realtime_expanded3.json",
+      "sha256": "c7c43df5fdbd68c5b4910ce36d73471144d4d2e1bae79d3bc20831754da839a2",
+      "bytes": 809,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_realtime_pair3_v1.json",
+      "sha256": "d0edf8312022272aeb6fc65d9ad5ca5d261a69dfc608af899fd5ebdccd494eba",
+      "bytes": 1216,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_realtime_v2_3.json",
+      "sha256": "244469c6aad8344f352bafde82800185407d197522a1d98aee295d72acce62b7",
+      "bytes": 860,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_region_probe.json",
+      "sha256": "eeb7fb0942d9e6d764cd5627ccb264d4d82b3df8193394f905c460bc347013af",
+      "bytes": 611,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_stall_preflight_v1.json",
+      "sha256": "e1f27e6190f505554e8a6a820cf6acd7a682f489128de03f7554ae5db603d6a0",
+      "bytes": 3160,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_stall_rt049.json",
+      "sha256": "f9903fc86c8a99968a0923e9594727c0687e020d5dea1135338482ea7a68d6fc",
+      "bytes": 1355,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_static_lotus_a_expansion_v1.json",
+      "sha256": "e0fc7b5a057f7d5ad3742fb691939afe08323c5ec2cf8abe785aab187c73a428",
+      "bytes": 12978,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_static_lotus_a_v1.json",
+      "sha256": "bbc05ae0f7cc62e1393bbfc7ee1796cf52f5df0cd460ce3686e1a4d296380bb6",
+      "bytes": 3263,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_static_lotus_ab_v1.json",
+      "sha256": "53abb356febbee6b85be1e637b9812ae050e6d399d4eaeba1ae69ccff742de80",
+      "bytes": 1107537,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_support_confirm20_v2.json",
+      "sha256": "7387d1f55e78547a100ccc8875d1e656693419c1e737f480885488aa9c7bbff7",
+      "bytes": 4437,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_train_panel.json",
+      "sha256": "e0f3e30d62c53ef60530fc2e648b9d6fd24551896ae79d6b6be02cbee06ce98d",
+      "bytes": 18833,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_visible_lotus_a_ground_v1.json",
+      "sha256": "ffd8e94adca86ac22247d55db48145187940d3c1b500604378adf4b1828b8f06",
+      "bytes": 13027,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "configs/navigation_visible_lotus_ab_v1.json",
+      "sha256": "048e0c22c97f96db51969820a1387f12f45943a836ace1434ab97eee6eaabe7a",
+      "bytes": 1107695,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "engine/overlay/AgentBridge.Navigation.cs",
+      "sha256": "3cfbc7e930a6a4f84030662dca18aa6b4949aa36590eea59a1ac03825c9f9617",
+      "bytes": 2594,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "engine/overlay/AgentBridge.Realtime.cs",
+      "sha256": "5882f7ea56cfcd4670ca872dfe1f0a70d2aca839c3970fe8fdd5501c872483ad",
+      "bytes": 20100,
+      "change": "modified_inherited_input"
+    },
+    {
+      "path": "engine/overlay/AgentBridge.cs",
+      "sha256": "b2c609527b352e33dd5cdae761bf08bf273ac5cf38c3ae402a7b4b1bab41aa4d",
+      "bytes": 19755,
+      "change": "modified_inherited_input"
+    },
+    {
+      "path": "engine/overlay/AgentConfig.cs",
+      "sha256": "66db76d3b3a7fb8e8b544dcd6bba86b8e6f2cfe71c58836b85f892bea54a554f",
+      "bytes": 6113,
+      "change": "modified_inherited_input"
+    },
+    {
+      "path": "engine/overlay/GameSession.AgentLab.cs",
+      "sha256": "6038b1ef6be43dc2af2157a734ff0713f3a71138f7238d6041ea277d6f16de7b",
+      "bytes": 8309,
+      "change": "modified_inherited_input"
+    },
+    {
+      "path": "engine/overlay/PlayerHud.cs",
+      "sha256": "702e61339a2dc18e8f1a4180ce60d8f02b3d4d67a2398f795c9cde75d83b52a4",
+      "bytes": 2605,
+      "change": "modified_inherited_input"
+    },
+    {
+      "path": "nav-assets/NOTICE.md",
+      "sha256": "49a7842acdd3b4cce7c26a98ff310c5254f7059153ab0935108131f22ec346c5",
+      "bytes": 541,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "nav-assets/lotus.png",
+      "sha256": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+      "bytes": 31156,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "b7b8add3c9d60dd8f3526499a437e9bc3dff45fc885674c6c5948a869afcd4af",
+      "bytes": 898,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/bootstrap.py",
+      "sha256": "915f1852b3b2962d8fab0331c9b465384562a6632e62b55c6c8a37a03f428029",
+      "bytes": 9539,
+      "change": "modified_inherited_input"
+    },
+    {
+      "path": "scripts/export_navigation_static_map.py",
+      "sha256": "d002698e9f4f980c797fd55d7da2400f263440180e353a7628280e27c348752e",
+      "bytes": 2777,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/navigation_collect_corrections.py",
+      "sha256": "cc29dde85dae795a07d2a48262083452ec98ffba713a9260db82b6da1bdce579",
+      "bytes": 11169,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/navigation_evaluate.py",
+      "sha256": "70dc228a8c920715e545bbeaa8977c5c3435771f78de8f1ab9f64e483a4e44b4",
+      "bytes": 7900,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/navigation_map_audit.py",
+      "sha256": "45e7942e575bea054ca5c3141342a8189bc8930e3da951b1489c6ab4717c6ffa",
+      "bytes": 2860,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/navigation_probe.py",
+      "sha256": "c12c15d38aa7c6cb5543e8e67f5b89ea63d66d2fd2565693ee44a5e291a870ed",
+      "bytes": 6782,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/navigation_realtime_evaluate.py",
+      "sha256": "7ace6f0c5d9ef52a8831b575375eaf79bb936202c7c301aeff6c9c1f1f92f888",
+      "bytes": 10187,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/prepare_navigation_data.py",
+      "sha256": "77943a3d61d66c07eddfc1c132d5a7ceac83ee7b78413cfa189049ab8a33a6ed",
+      "bytes": 3523,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/prepare_navigation_expansion.py",
+      "sha256": "5f4cdc101c5c3201fa005869a866a01bdd41829eba1b80b57251b2559a00f1b4",
+      "bytes": 8621,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/prepare_navigation_ground_route.py",
+      "sha256": "1bfab8440cec77f80421f83299006ff5667d81fd09cbc96ce3321cc7ccbc17b6",
+      "bytes": 6620,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/prepare_source_plan_windows.py",
+      "sha256": "306626c0327163b5e92218e3e9b05d2fafb78848d72ff34be6204e3b570b28fe",
+      "bytes": 12647,
+      "change": "modified_inherited_input"
+    },
+    {
+      "path": "scripts/probe_navigation_conditioning.py",
+      "sha256": "8351271ce405a5646625357585e2d556e3ddfe40a588db41b428ea09cdc4875e",
+      "bytes": 4440,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/probe_navigation_controls.py",
+      "sha256": "62f40218619bdba5567bf7aceee3d05498bf5163619dca824d2427c317f644c9",
+      "bytes": 5993,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/probe_navigation_cpu.py",
+      "sha256": "d383020350ba5752558598c6e8b24841c2ca96e09f98e2cb5a4f4baa28dcbf92",
+      "bytes": 2176,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/probe_navigation_learning.py",
+      "sha256": "fd623ddf063124f14d36ab07d06e20c33c6617007d8627902a80aee5fb3c5ada",
+      "bytes": 3307,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/probe_navigation_regions.py",
+      "sha256": "24c736beb7224c55fe9436513d82cd2e79a6ab7c936d0da04276c63a2c23d8cd",
+      "bytes": 2104,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/record_navigation_correction.py",
+      "sha256": "e9e6c43c6dac97333c4e4897a465da8696c156847e4faa129c7f8f2af86444d3",
+      "bytes": 2758,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/start_navigation.py",
+      "sha256": "25f57ef221b7f874e2b5c3924cecbbfe82bf7a459568b58395853537e79d310c",
+      "bytes": 1976,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/survey_navigation_ground.py",
+      "sha256": "83adca9d07f55245e067bc36f8e79708a9e8802a4e850eb92455ada72d974985",
+      "bytes": 4555,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "scripts/train_navigation.py",
+      "sha256": "44e0d5ff6011b1a398e15c7425367f04fd0795ea63ebd8290e12fa1367dc6eeb",
+      "bytes": 558,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "src/valorant_lab/navigation/__init__.py",
+      "sha256": "5b4267bf43b66b36b7dc05059c9090e3febe4439825177ae5b8f4c09171c4904",
+      "bytes": 218,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "src/valorant_lab/navigation/controller.py",
+      "sha256": "d3158697ebcfb0a1398fbdaf8311db7ca11eeaa3ee09778d34852525f0ebd73e",
+      "bytes": 7780,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "src/valorant_lab/navigation/data.py",
+      "sha256": "33a93dd63e547d79b0ddaaf1ef309e9d18b94103ab53e485b7f5d14c04c56a0f",
+      "bytes": 5041,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "src/valorant_lab/navigation/desktop.py",
+      "sha256": "480781df9bc94c77c6089953bd43477f929eb3b28a9e82272a0797a7362b0a2d",
+      "bytes": 6505,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "src/valorant_lab/navigation/learned.py",
+      "sha256": "c701746baf5b811416feac94ef679e012fd7c2f8eb3527d6f34016f1194dfafd",
+      "bytes": 2869,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "src/valorant_lab/navigation/localization.py",
+      "sha256": "dcb924bc8787c0de338b602da1c1af4c30378a582de2a61af6fd550b2baa93ee",
+      "bytes": 6631,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "src/valorant_lab/navigation/observation.py",
+      "sha256": "ae53a73a0ecab022b84a39efc6b37c858aa63ef5f1234bfa55def246d7a5739b",
+      "bytes": 5438,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "src/valorant_lab/navigation/planning.py",
+      "sha256": "df449871cc1d2d662cbdeac83050dd3652ef17d8f9235a2a4b47f8d2896376cd",
+      "bytes": 6849,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "src/valorant_lab/navigation/policy.py",
+      "sha256": "b2a6c6d8120fca05b92ea429446f827242e0e079f8d062f80665ef761f0f2274",
+      "bytes": 7585,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "src/valorant_lab/navigation/realtime.py",
+      "sha256": "10cf59141f7513a8abfb0a3fce6134fde2d607d44d3716030fd68749c2b8022b",
+      "bytes": 3455,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "src/valorant_lab/navigation/replay.py",
+      "sha256": "bdb6836ec83fcc7c45291c856dabbd752e2f3ab0be1732e5a84ab9e73cca8e83",
+      "bytes": 2269,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "src/valorant_lab/navigation/scoring.py",
+      "sha256": "e5760d0e9a4090a9ff1c7420a8426a101265b557bd78a745c484abd5eecacddd",
+      "bytes": 2636,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "src/valorant_lab/navigation/training.py",
+      "sha256": "d91e01e3817ff173e36529798734c3a2db1b543d23b4e471bd644e31f3554276",
+      "bytes": 14348,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "start_navigation.cmd",
+      "sha256": "35d4909d73417147846cba15efc69e9a1d46a23675d78aa53ddc9e010817087e",
+      "bytes": 258,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "start_navigation_ab.cmd",
+      "sha256": "2e804da1c5ecf018106c56fe68a56d7c4bf5743c9c427a3da7baa5bcbfe541dc",
+      "bytes": 388,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "tests/test_navigation_contract.py",
+      "sha256": "c0ef027a6506107305a11cf635e617e60a1bebb9a1aacb50333f934a79512842",
+      "bytes": 3873,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "tests/test_navigation_correction_entry.py",
+      "sha256": "c2896977a2ba248ce368646abae4f9fe9054253d4943fb70dd7267f88f90d4a6",
+      "bytes": 3212,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "tests/test_navigation_data.py",
+      "sha256": "39dcc6bfab49c9e5447f0bed09c508c7bd368d08e9e457f55e6b287d182a72cc",
+      "bytes": 2130,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "tests/test_navigation_execution.py",
+      "sha256": "fb70d6ad212a0826745e06648b1aae1befc50c8f9c7bda71f6d9296709b9cad9",
+      "bytes": 4308,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "tests/test_navigation_feedback.py",
+      "sha256": "6f465722bfb14732dd8d36c5043b42cc159dec7a5b28ca5c71126de973f4350c",
+      "bytes": 890,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "tests/test_navigation_partial_execution.py",
+      "sha256": "3657220f6ced741f804c718e4dffefb1dcc364536fb221792c7dcce2069c3e29",
+      "bytes": 2248,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "tests/test_navigation_replay.py",
+      "sha256": "6f3a09b1d6b1c0219d28a033cb798e772efe0fa363597883d9de25d98c37dea9",
+      "bytes": 749,
+      "change": "new_navigation_input"
+    },
+    {
+      "path": "tests/test_navigation_static_contact.py",
+      "sha256": "05be50b5e402be39b6bfb3d647906e89707a2ea0a45030fa75c43feee454a28d",
+      "bytes": 675,
+      "change": "new_navigation_input"
+    }
+  ],
+  "modified_inherited_files": [
+    "scripts/bootstrap.py",
+    "scripts/prepare_source_plan_windows.py",
+    "engine/overlay/AgentBridge.cs",
+    "engine/overlay/AgentBridge.Realtime.cs",
+    "engine/overlay/AgentConfig.cs",
+    "engine/overlay/GameSession.AgentLab.cs",
+    "engine/overlay/PlayerHud.cs"
+  ],
+  "cloud_test_source": "source-nav034",
+  "cloud_python_file_sha256": {
+    "src/valorant_lab/navigation/__init__.py": "5b4267bf43b66b36b7dc05059c9090e3febe4439825177ae5b8f4c09171c4904",
+    "src/valorant_lab/navigation/controller.py": "d3158697ebcfb0a1398fbdaf8311db7ca11eeaa3ee09778d34852525f0ebd73e",
+    "src/valorant_lab/navigation/data.py": "53024943885834798eb3fb27560f63e11776eb60c5c7cfbe886da48cd9dfe200",
+    "src/valorant_lab/navigation/desktop.py": "972e0d14e0776c5ca8716c0327ffa377a9a048b4e0e0f389ab37185accb93366",
+    "src/valorant_lab/navigation/learned.py": "c701746baf5b811416feac94ef679e012fd7c2f8eb3527d6f34016f1194dfafd",
+    "src/valorant_lab/navigation/localization.py": "dcb924bc8787c0de338b602da1c1af4c30378a582de2a61af6fd550b2baa93ee",
+    "src/valorant_lab/navigation/observation.py": "ae53a73a0ecab022b84a39efc6b37c858aa63ef5f1234bfa55def246d7a5739b",
+    "src/valorant_lab/navigation/planning.py": "3ef0c7dca8df63e56492412f6a8164ef5851614ef9de12e419557464c83eb75f",
+    "src/valorant_lab/navigation/policy.py": "b2a6c6d8120fca05b92ea429446f827242e0e079f8d062f80665ef761f0f2274",
+    "src/valorant_lab/navigation/realtime.py": "e0a26c498e9e504e9f23b81622a2a53c5f9f3ba22f357bfb1263dacf3f3b9cbb",
+    "src/valorant_lab/navigation/scoring.py": "e5760d0e9a4090a9ff1c7420a8426a101265b557bd78a745c484abd5eecacddd",
+    "src/valorant_lab/navigation/training.py": "d91e01e3817ff173e36529798734c3a2db1b543d23b4e471bd644e31f3554276",
+    "src/valorant_lab/navigation/replay.py": "bdb6836ec83fcc7c45291c856dabbd752e2f3ab0be1732e5a84ab9e73cca8e83",
+    "scripts/export_navigation_static_map.py": "d002698e9f4f980c797fd55d7da2400f263440180e353a7628280e27c348752e",
+    "scripts/navigation_evaluate.py": "70dc228a8c920715e545bbeaa8977c5c3435771f78de8f1ab9f64e483a4e44b4",
+    "scripts/navigation_map_audit.py": "45e7942e575bea054ca5c3141342a8189bc8930e3da951b1489c6ab4717c6ffa",
+    "scripts/navigation_probe.py": "c12c15d38aa7c6cb5543e8e67f5b89ea63d66d2fd2565693ee44a5e291a870ed",
+    "scripts/navigation_realtime_evaluate.py": "7ace6f0c5d9ef52a8831b575375eaf79bb936202c7c301aeff6c9c1f1f92f888",
+    "scripts/prepare_navigation_data.py": "77943a3d61d66c07eddfc1c132d5a7ceac83ee7b78413cfa189049ab8a33a6ed",
+    "scripts/probe_navigation_conditioning.py": "8351271ce405a5646625357585e2d556e3ddfe40a588db41b428ea09cdc4875e",
+    "scripts/probe_navigation_learning.py": "fd623ddf063124f14d36ab07d06e20c33c6617007d8627902a80aee5fb3c5ada",
+    "scripts/record_navigation_correction.py": "e9e6c43c6dac97333c4e4897a465da8696c156847e4faa129c7f8f2af86444d3",
+    "scripts/train_navigation.py": "44e0d5ff6011b1a398e15c7425367f04fd0795ea63ebd8290e12fa1367dc6eeb",
+    "scripts/probe_navigation_controls.py": "62f40218619bdba5567bf7aceee3d05498bf5163619dca824d2427c317f644c9",
+    "scripts/prepare_navigation_expansion.py": "5f4cdc101c5c3201fa005869a866a01bdd41829eba1b80b57251b2559a00f1b4",
+    "scripts/prepare_navigation_ground_route.py": "5e8e52fdaa51a2f67b969c268f33a713dd1063eb8d976f352f2661559b290f17"
+  },
+  "cloud_test_overlay_sha256": "4f564a77dff00021fe8cedc35ea6a72b7d12631a5ba1ab81549f6c6ea1b4d654",
+  "cloud_training_source_note": "Use nav024-BC identity/result; source-nav034 was evaluation only. Local hashes are not retroactively substituted for frozen run inputs.",
+  "local_diff_check": "delivery-check.json"
+}

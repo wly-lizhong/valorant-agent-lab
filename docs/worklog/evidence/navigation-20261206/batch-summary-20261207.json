@@ -1,0 +1,170 @@
+{
+  "schema": "navigation-batch-log-summary-v1",
+  "event_date": "2026-12-06",
+  "recorded_date": "2026-12-07",
+  "record_id": "WL-20261207-P01",
+  "status": "partial_delivery_B_not_promoted",
+  "execution_branch": "wly_nav_minimap_20261206",
+  "git_base_sha": "3878ef2f36c1335403eecbb99afb4c8363431e05",
+  "source_identity_note": "Uncommitted implementation has separate frozen source identities; git base alone is not the experiment source.",
+  "last_runtime_observation": "2026-12-06T22:56:21+08:00",
+  "runtime_refreshed_for_this_log": false,
+  "training_started_for_this_log": false,
+  "github_pushed": false,
+  "A": {
+    "four_target_independent": [
+      24,
+      24
+    ],
+    "six_target_independent": [
+      24,
+      24
+    ],
+    "six_target_realtime_representatives": [
+      3,
+      3
+    ],
+    "A_to_B_main_independent_lockstep": [
+      16,
+      16
+    ],
+    "A_to_B_main_postfix_regression_lockstep": [
+      16,
+      16
+    ],
+    "A_to_B_main_postfix_regression_realtime": [
+      4,
+      4
+    ],
+    "limits": [
+      "audited corridors only",
+      "not B site/C/full-map capability"
+    ],
+    "B_site_disconnected_in_conservative_graph": true,
+    "C_collision_scope_unresolved": true
+  },
+  "B": {
+    "evaluation_role_now": "historical_regression",
+    "same_panel_successes": [
+      13,
+      20,
+      22
+    ],
+    "panel_size": 24,
+    "goal_results": {
+      "a_root": {
+        "success": 4,
+        "total": 6,
+        "smooth_success": 3
+      },
+      "a_entry": {
+        "success": 6,
+        "total": 6,
+        "smooth_success": 6
+      },
+      "a_turn": {
+        "success": 5,
+        "total": 5,
+        "smooth_success": 5
+      },
+      "root_bend": {
+        "success": 7,
+        "total": 7,
+        "smooth_success": 7
+      }
+    },
+    "longest_stalls_failed_seconds": [
+      25.15,
+      25.4
+    ],
+    "success_outlier_stall_seconds": 3.95,
+    "new_24_confirmation_consumed": false,
+    "promoted": false,
+    "correction_rounds": 2,
+    "parent_sha256": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a",
+    "checkpoint_sha256": "0643a0aad473c5d2c6ee403bb460a80559868384602ad81e1a5680897298745a",
+    "manifest_sha256": "3e866e345c8ae55553416f1c5d38cec5410fdb3dcd668d8eabb6abc3a2c000f4",
+    "unique_trajectories": 65,
+    "unique_expert_frames": 3572,
+    "seed": 626101,
+    "actual_epochs": 20,
+    "actual_updates": 640,
+    "selected_epoch": 18,
+    "selected_update": 576,
+    "batch_size": 4,
+    "supervised_sequence_steps": 40,
+    "memory_lr": 1e-05,
+    "new_lr": 0.0003,
+    "max_epochs": 20,
+    "max_updates": 4000,
+    "max_seconds": 5400,
+    "realtime_partial_execution_supported": false
+  },
+  "training_accounting": {
+    "unique_expert_frames": 3572,
+    "expert_equivalent_seconds_at_20hz": 178.6,
+    "second_correction_unique_expert_frames": 48,
+    "second_correction_equivalent_seconds_at_20hz": 2.4,
+    "epochs": 20,
+    "updates": 640,
+    "expert_presentations": 71440,
+    "elapsed_seconds": 1253.2439639158547,
+    "training_seconds": 333.43464221060276,
+    "dev_evaluation_seconds": 869.544392792508,
+    "cache_seconds": 31.57687456905842,
+    "training_fraction": 0.26605724967448574,
+    "four_training_batches_wall_seconds_including_dev": 4539.875203331932
+  },
+  "realtime": {
+    "end_to_end_p95_ms_range": [
+      66.53,
+      68.95
+    ],
+    "end_to_end_target_ms": 50,
+    "target_passed": false,
+    "postfix_realtime_turn_reversals_range": [
+      35,
+      46
+    ],
+    "miss_fraction_by_episode": [
+      [
+        "ab-confirm-rt-0",
+        0.008982035928143712
+      ],
+      [
+        "ab-confirm-rt-1",
+        0.014164305949008499
+      ],
+      [
+        "ab-confirm-rt-2",
+        0.005763688760806916
+      ],
+      [
+        "ab-confirm-rt-3",
+        0.005865102639296188
+      ]
+    ],
+    "final_noop_termination_unconfirmed": true,
+    "windows_real_game_validated": false,
+    "partial_execution_new_fault_injection_complete": false
+  },
+  "review_findings": {
+    "oscillation_metric_blindspot_reproduced": true,
+    "scoring_fix_implemented": false,
+    "pure_noop_or_oscillation_recovery_incomplete": true,
+    "legacy_final_test_labels_need_usage_registry": true
+  },
+  "review_sha256": "99990a3aaa51697a7597f8c90447d105691cca32af04154da7eb86dd3d6e515a",
+  "source_evidence_sha256": {
+    "docs/worklog/evidence/navigation-20261206/progress-evidence.json": "bce286e59a69b89d615fb29503022d049af36ba0dd4c2550fe3a03e102ef6209",
+    "docs/worklog/evidence/navigation-20261206/progress-evidence-v3.json": "732f30a5efa53ecc4aa288c34458c2a6ff88d6149c1aa33b24c9ce99ffd673ad",
+    "src/valorant_lab/navigation/scoring.py": "e5760d0e9a4090a9ff1c7420a8426a101265b557bd78a745c484abd5eecacddd"
+  },
+  "recommendation_not_execution_order": [
+    "fix evaluation and actual-action contracts",
+    "extend verified A navigation",
+    "prepare Windows acceptance",
+    "keep B as candidate; no automatic third correction round"
+  ],
+  "privacy": "No host, credential, private absolute path, raw recording or model payload included."
+}
