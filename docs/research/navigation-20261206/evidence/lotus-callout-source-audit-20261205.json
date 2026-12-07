@@ -1,0 +1,526 @@
+{
+  "schema": "lotus-callout-source-audit-v1",
+  "retrieved_client_date": "2026-12-05",
+  "source_urls": [
+    "https://valorant-api.com/v1/maps?language=en-US",
+    "https://valorant-api.com/v1/maps?language=zh-CN"
+  ],
+  "source_is_unofficial": true,
+  "local_upstream_sha": "f554802db8be362103efaa4c69d5071cd5b309d9",
+  "map_uuid": "2fe4ed3a-450a-948b-6d6b-e89a78e680a9",
+  "map_url": "/Game/Maps/Jam/Jam",
+  "display_icon": "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/displayicon.png",
+  "origin": [
+    -55.573,
+    -2.98,
+    77.355
+  ],
+  "transform": "game=(source.y,source.z,-source.x)/100+origin",
+  "caution": "Callout anchors are not floor positions; current API and local map can differ in version.",
+  "callouts": [
+    {
+      "id": "a_top",
+      "name_en": "A Top",
+      "name_zh": "A区 高地",
+      "source_location": {
+        "x": 9260.3,
+        "y": 5045.5884,
+        "z": 80.35567
+      },
+      "projected_anchor": [
+        -5.11712,
+        -2.17644,
+        -15.248
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "a_drop",
+      "name_en": "A Drop",
+      "name_zh": "A区 下坡",
+      "source_location": {
+        "x": 9516.38,
+        "y": 6092.8936,
+        "z": 232.63
+      },
+      "projected_anchor": [
+        5.35594,
+        -0.6537,
+        -17.8088
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "a_site",
+      "name_en": "A Site",
+      "name_zh": "A区 部署区",
+      "source_location": {
+        "x": 7735.5396,
+        "y": 5557.309,
+        "z": 232.63
+      },
+      "projected_anchor": [
+        9e-05,
+        -0.6537,
+        -0.0004
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "a_hut",
+      "name_en": "A Hut",
+      "name_zh": "A区 小屋",
+      "source_location": {
+        "x": 7917.4614,
+        "y": 5557.309,
+        "z": 232.63098
+      },
+      "projected_anchor": [
+        9e-05,
+        -0.65369,
+        -1.81961
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "a_tree",
+      "name_en": "A Tree",
+      "name_zh": "A区 树",
+      "source_location": {
+        "x": 6149.525,
+        "y": 5557.309,
+        "z": 232.63074
+      },
+      "projected_anchor": [
+        9e-05,
+        -0.65369,
+        15.85975
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "a_door",
+      "name_en": "A Door",
+      "name_zh": "A区 通道门",
+      "source_location": {
+        "x": 5608.7563,
+        "y": 5203.91,
+        "z": 232.63055
+      },
+      "projected_anchor": [
+        -3.5339,
+        -0.65369,
+        21.26744
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "a_main",
+      "name_en": "A Main",
+      "name_zh": "A区 大道",
+      "source_location": {
+        "x": 5288.3022,
+        "y": 4159.762,
+        "z": 232.63074
+      },
+      "projected_anchor": [
+        -13.97538,
+        -0.65369,
+        24.47198
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "a_rubble",
+      "name_en": "A Rubble",
+      "name_zh": "A区 碎石",
+      "source_location": {
+        "x": 4401.0713,
+        "y": 4918.189,
+        "z": 232.66272
+      },
+      "projected_anchor": [
+        -6.39111,
+        -0.65337,
+        33.34429
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "a_root",
+      "name_en": "A Root",
+      "name_zh": "A区 树根",
+      "source_location": {
+        "x": 4401.0713,
+        "y": 3294.1523,
+        "z": 232.66956
+      },
+      "projected_anchor": [
+        -22.63148,
+        -0.6533,
+        33.34429
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "a_lobby",
+      "name_en": "A Lobby",
+      "name_zh": "A区 大厅",
+      "source_location": {
+        "x": 2685.951,
+        "y": 2927.1755,
+        "z": 232.66956
+      },
+      "projected_anchor": [
+        -26.30124,
+        -0.6533,
+        50.49549
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "c_lobby",
+      "name_en": "C Lobby",
+      "name_zh": "C区 大厅",
+      "source_location": {
+        "x": 1403.5685,
+        "y": -1576.5884,
+        "z": 100.21295
+      },
+      "projected_anchor": [
+        -71.33888,
+        -1.97787,
+        63.31932
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "b_pillars",
+      "name_en": "B Pillars",
+      "name_zh": "B区 柱子",
+      "source_location": {
+        "x": 3565.3691,
+        "y": 668.18317,
+        "z": 167.20193
+      },
+      "projected_anchor": [
+        -48.89117,
+        -1.30798,
+        41.70131
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "b_main",
+      "name_en": "B Main",
+      "name_zh": "B区 大道",
+      "source_location": {
+        "x": 4876.832,
+        "y": -47.87195,
+        "z": 167.20193
+      },
+      "projected_anchor": [
+        -56.05172,
+        -1.30798,
+        28.58668
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "c_door",
+      "name_en": "C Door",
+      "name_zh": "C区 通道门",
+      "source_location": {
+        "x": 4818.6655,
+        "y": -1752.8021,
+        "z": 232.62439
+      },
+      "projected_anchor": [
+        -73.10102,
+        -0.65376,
+        29.16834
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "b_site",
+      "name_en": "B Site",
+      "name_zh": "B区 部署区",
+      "source_location": {
+        "x": 6368.0327,
+        "y": 668.18317,
+        "z": 167.20438
+      },
+      "projected_anchor": [
+        -48.89117,
+        -1.30796,
+        13.67467
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "a_link",
+      "name_en": "A Link",
+      "name_zh": "A区 小道",
+      "source_location": {
+        "x": 6011.0664,
+        "y": 2087.6528,
+        "z": 167.20193
+      },
+      "projected_anchor": [
+        -34.69647,
+        -1.30798,
+        17.24434
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "b_upper",
+      "name_en": "B Upper",
+      "name_zh": "B区 上层",
+      "source_location": {
+        "x": 7682.943,
+        "y": 1517.3606,
+        "z": 167.20193
+      },
+      "projected_anchor": [
+        -40.39939,
+        -1.30798,
+        0.52557
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "c_waterfall",
+      "name_en": "C Waterfall",
+      "name_zh": "C区 瀑布",
+      "source_location": {
+        "x": 6719.804,
+        "y": -1994.2986,
+        "z": 71.56726
+      },
+      "projected_anchor": [
+        -75.51599,
+        -2.26433,
+        10.15696
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "c_link",
+      "name_en": "C Link",
+      "name_zh": "C区 小道",
+      "source_location": {
+        "x": 7504.109,
+        "y": -1377.893,
+        "z": 71.56726
+      },
+      "projected_anchor": [
+        -69.35193,
+        -2.26433,
+        2.31391
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "a_stairs",
+      "name_en": "A Stairs",
+      "name_zh": "A区 台阶",
+      "source_location": {
+        "x": 8257.875,
+        "y": 3860.9312,
+        "z": 232.63
+      },
+      "projected_anchor": [
+        -16.96369,
+        -0.6537,
+        -5.22375
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "c_mound",
+      "name_en": "C Mound",
+      "name_zh": "C区 土丘",
+      "source_location": {
+        "x": 3863.7183,
+        "y": -1576.5884,
+        "z": 125.12698
+      },
+      "projected_anchor": [
+        -71.33888,
+        -1.72873,
+        38.71782
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "c_main",
+      "name_en": "C Main",
+      "name_zh": "C区 大道",
+      "source_location": {
+        "x": 5311.2646,
+        "y": -3148.162,
+        "z": 74.64343
+      },
+      "projected_anchor": [
+        -87.05462,
+        -2.23357,
+        24.24235
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "c_bend",
+      "name_en": "C Bend",
+      "name_zh": "C区 弯道",
+      "source_location": {
+        "x": 5657.522,
+        "y": -5281.4395,
+        "z": 80.35518
+      },
+      "projected_anchor": [
+        -108.3874,
+        -2.17645,
+        20.77978
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "c_site",
+      "name_en": "C Site",
+      "name_zh": "C区 部署区",
+      "source_location": {
+        "x": 6676.6636,
+        "y": -4265.876,
+        "z": 80.35567
+      },
+      "projected_anchor": [
+        -98.23176,
+        -2.17644,
+        10.58836
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "c_hall",
+      "name_en": "C Hall",
+      "name_zh": "C区 走廊",
+      "source_location": {
+        "x": 7902.0615,
+        "y": -4265.876,
+        "z": 80.35567
+      },
+      "projected_anchor": [
+        -98.23176,
+        -2.17644,
+        -1.66561
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "c_gravel",
+      "name_en": "C Gravel",
+      "name_zh": "C区 碎石路",
+      "source_location": {
+        "x": 8936.881,
+        "y": -1752.2874,
+        "z": 80.35567
+      },
+      "projected_anchor": [
+        -73.09587,
+        -2.17644,
+        -12.01381
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "defender_side_spawn",
+      "name_en": "Defender Side Spawn",
+      "name_zh": "守方 重生点",
+      "source_location": {
+        "x": 9686.767,
+        "y": 1697.8223,
+        "z": 80.35567
+      },
+      "projected_anchor": [
+        -38.59478,
+        -2.17644,
+        -19.51267
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    },
+    {
+      "id": "attacker_side_spawn",
+      "name_en": "Attacker Side Spawn",
+      "name_zh": "攻方 重生点",
+      "source_location": {
+        "x": 1401.2915,
+        "y": 777.29834,
+        "z": 232.63013
+      },
+      "projected_anchor": [
+        -47.80002,
+        -0.6537,
+        63.34208
+      ],
+      "status": "source_anchor_only_not_walkable_goal",
+      "floor_verified": false,
+      "reachability_verified": false
+    }
+  ]
+}

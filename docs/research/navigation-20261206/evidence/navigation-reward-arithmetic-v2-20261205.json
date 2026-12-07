@@ -1,0 +1,188 @@
+{
+  "schema": "navigation-reward-arithmetic-audit-v2",
+  "client_date": "2026-12-05",
+  "scope": "Synthetic arithmetic, including an explicit remaining limitation; no game or training validation",
+  "parameters": {
+    "success": 10.0,
+    "failure": -10.0,
+    "success_only_speed_bonus_cap": 0.5,
+    "task_budget_seconds": 120.0,
+    "gamma": 1.0,
+    "distance_scale": 10.0,
+    "per_second_cost": 0.0,
+    "beta": 1.0
+  },
+  "checks": [
+    {
+      "name": "earlier_success_slightly_preferred",
+      "passed": true
+    },
+    {
+      "name": "idle_has_no_positive_gain",
+      "passed": true
+    },
+    {
+      "name": "closed_loop_has_no_positive_gain",
+      "passed": true
+    },
+    {
+      "name": "approach_return_has_no_positive_gain",
+      "passed": true
+    },
+    {
+      "name": "20hz_40hz_same_return",
+      "passed": true
+    },
+    {
+      "name": "earlier_failure_has_no_reward_advantage",
+      "passed": true
+    },
+    {
+      "name": "all_successes_beat_all_failures_same_start",
+      "passed": true
+    },
+    {
+      "name": "speed_bonus_bounded",
+      "passed": true
+    },
+    {
+      "name": "old_candidate_counterexample_reproduced",
+      "passed": true
+    },
+    {
+      "name": "new_candidate_prefers_safe_in_counterexample",
+      "passed": true
+    },
+    {
+      "name": "scalar_reward_still_needs_success_rate_gate",
+      "passed": true
+    },
+    {
+      "name": "terminal_telescope_d0.1_t1",
+      "passed": true
+    },
+    {
+      "name": "terminal_telescope_d0.1_t5",
+      "passed": true
+    },
+    {
+      "name": "terminal_telescope_d0.1_t30",
+      "passed": true
+    },
+    {
+      "name": "terminal_telescope_d2_t1",
+      "passed": true
+    },
+    {
+      "name": "terminal_telescope_d2_t5",
+      "passed": true
+    },
+    {
+      "name": "terminal_telescope_d2_t30",
+      "passed": true
+    },
+    {
+      "name": "terminal_telescope_d10_t1",
+      "passed": true
+    },
+    {
+      "name": "terminal_telescope_d10_t5",
+      "passed": true
+    },
+    {
+      "name": "terminal_telescope_d10_t30",
+      "passed": true
+    },
+    {
+      "name": "terminal_telescope_d50_t1",
+      "passed": true
+    },
+    {
+      "name": "terminal_telescope_d50_t5",
+      "passed": true
+    },
+    {
+      "name": "terminal_telescope_d50_t30",
+      "passed": true
+    },
+    {
+      "name": "terminal_telescope_d200_t1",
+      "passed": true
+    },
+    {
+      "name": "terminal_telescope_d200_t5",
+      "passed": true
+    },
+    {
+      "name": "terminal_telescope_d200_t30",
+      "passed": true
+    },
+    {
+      "name": "truncation_bootstrap_correct",
+      "passed": true
+    },
+    {
+      "name": "off_mesh_terminal_failure_kept",
+      "passed": true
+    },
+    {
+      "name": "invalid_nonterminal_distance_rejected",
+      "passed": true
+    }
+  ],
+  "passed": 29,
+  "total": 29,
+  "examples": {
+    "success_10s": {
+      "total": 11.125,
+      "shaping": 0.6666666666666665,
+      "seconds": 10
+    },
+    "success_30s": {
+      "total": 11.041666666666666,
+      "shaping": 0.6666666666666669,
+      "seconds": 30
+    },
+    "success_at_deadline": {
+      "total": 10.666666666666668,
+      "shaping": 0.6666666666666673,
+      "seconds": 120
+    },
+    "idle_20s": {
+      "total": 0.0,
+      "shaping": 0.0,
+      "seconds": 20
+    },
+    "loop_20s": {
+      "total": 0.0,
+      "shaping": 0.0,
+      "seconds": 20
+    },
+    "approach_return_20s": {
+      "total": 0.0,
+      "shaping": 0.0,
+      "seconds": 20
+    },
+    "timeout": {
+      "total": -9.333333333333334,
+      "shaping": 0.6666666666666666,
+      "seconds": 120
+    },
+    "immediate_failure": {
+      "total": -9.333333333333334,
+      "shaping": 0.6666666666666666,
+      "seconds": 0.05
+    }
+  },
+  "risk_counterexample": {
+    "old_risky": 7.42955310113414,
+    "old_safe": 6.778939976892435,
+    "new_risky": 9.079166666666667,
+    "new_safe": 11.041666666666666
+  },
+  "remaining_limitation": {
+    "tiny_risk_very_fast": 10.29479375,
+    "always_successful_very_slow": 10.0,
+    "requirement": "Independent success-rate promotion gate; scalar reward is not lexicographic"
+  }
+}

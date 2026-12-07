@@ -1,3 +1,7 @@
+**2026-12-07 日志与分析更新：** [工作记录](docs/worklog/2026-12-07.md) · [当前状态](docs/worklog/STATUS.md) · [导航方案与首批结果](docs/research/navigation-20261206/README.md) · [独立复核](docs/research/navigation-batch-review-20261207.md) · [Windows工程结果](docs/research/navigation-windows-engineering-20261207.md)。
+
+本次只同步文档、小型证据和3份短回放，保留本分支原有代码。新版导航源码/启动器/依赖及模型未随本次发布；文中的“本机可试玩”指维护者已有环境。Windows兼容3/3为慢放，真实实时仍未通过；规则A与冻结B+公共恢复的成绩分别记录，B未晋升。下方旧进展按各自日期阅读。
+
 **2026-12-06历史资产已归档：** [25份权重、源码快照与数据清单](docs/artifacts/2026-12-06-model-archive.md) · [当前状态](docs/worklog/STATUS.md)。为更换训练目标/框架保留可复用材料；无新训练、无模型晋升、无默认部署变更。以下为此前路线的历史记录。
 
 # VALORANT Agent Lab

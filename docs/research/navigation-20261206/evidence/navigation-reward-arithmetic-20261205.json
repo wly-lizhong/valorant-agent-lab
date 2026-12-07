@@ -1,0 +1,211 @@
+{
+  "schema": "navigation-reward-arithmetic-audit-v1",
+  "client_date": "2026-12-05",
+  "scope": "Synthetic arithmetic and predicate checks only; no game, learning, perception or collision validation",
+  "parameters": {
+    "tau_seconds": 100.0,
+    "time_cost_per_second": 0.05,
+    "distance_scale_metres": 10.0,
+    "beta": 1.0,
+    "terminal_success": 10.0,
+    "terminal_failure": -10.0,
+    "maximum_task_seconds": 120.0,
+    "optional_penalty_cap": 2.0
+  },
+  "checks": [
+    {
+      "name": "earlier_success_scores_higher",
+      "passed": true
+    },
+    {
+      "name": "idle_is_negative",
+      "passed": true
+    },
+    {
+      "name": "closed_loop_has_no_extra_return",
+      "passed": true
+    },
+    {
+      "name": "approach_return_has_no_extra_return",
+      "passed": true
+    },
+    {
+      "name": "20hz_40hz_partition_invariance",
+      "passed": true
+    },
+    {
+      "name": "early_failure_not_a_shortcut",
+      "passed": true
+    },
+    {
+      "name": "success_beats_timeout",
+      "passed": true
+    },
+    {
+      "name": "terminal_shaping_is_same_start_constant",
+      "passed": true
+    },
+    {
+      "name": "rollout_cut_bootstrap_cancels_potential",
+      "passed": true
+    },
+    {
+      "name": "success_failure_margin_with_bounded_optional_cost",
+      "passed": true
+    },
+    {
+      "name": "wrong_floor_not_success",
+      "passed": true
+    },
+    {
+      "name": "wrong_goal_not_success",
+      "passed": true
+    },
+    {
+      "name": "passing_through_not_success",
+      "passed": true
+    },
+    {
+      "name": "not_held_long_enough_not_success",
+      "passed": true
+    },
+    {
+      "name": "pressing_into_wall_not_success",
+      "passed": true
+    },
+    {
+      "name": "automatic_fall_rescue_not_success",
+      "passed": true
+    },
+    {
+      "name": "dead_in_goal_not_success",
+      "passed": true
+    },
+    {
+      "name": "valid_stopped_goal_success",
+      "passed": true
+    },
+    {
+      "name": "telescoping_d0.1_t1.0",
+      "passed": true
+    },
+    {
+      "name": "telescoping_d0.1_t5.0",
+      "passed": true
+    },
+    {
+      "name": "telescoping_d0.1_t30.0",
+      "passed": true
+    },
+    {
+      "name": "telescoping_d2.0_t1.0",
+      "passed": true
+    },
+    {
+      "name": "telescoping_d2.0_t5.0",
+      "passed": true
+    },
+    {
+      "name": "telescoping_d2.0_t30.0",
+      "passed": true
+    },
+    {
+      "name": "telescoping_d10.0_t1.0",
+      "passed": true
+    },
+    {
+      "name": "telescoping_d10.0_t5.0",
+      "passed": true
+    },
+    {
+      "name": "telescoping_d10.0_t30.0",
+      "passed": true
+    },
+    {
+      "name": "telescoping_d50.0_t1.0",
+      "passed": true
+    },
+    {
+      "name": "telescoping_d50.0_t5.0",
+      "passed": true
+    },
+    {
+      "name": "telescoping_d50.0_t30.0",
+      "passed": true
+    },
+    {
+      "name": "telescoping_d200.0_t1.0",
+      "passed": true
+    },
+    {
+      "name": "telescoping_d200.0_t5.0",
+      "passed": true
+    },
+    {
+      "name": "telescoping_d200.0_t30.0",
+      "passed": true
+    },
+    {
+      "name": "invalid_distance_rejected",
+      "passed": true
+    },
+    {
+      "name": "off_mesh_terminal_failure_is_not_discarded",
+      "passed": true
+    }
+  ],
+  "passed": 35,
+  "total": 35,
+  "examples": {
+    "success_10s": {
+      "total": 9.239227937206119,
+      "base": 8.572561270539449,
+      "shaping": 0.6666666666666662,
+      "seconds": 10,
+      "discount": 0.9048374180359634
+    },
+    "success_30s": {
+      "total": 6.778939976892565,
+      "base": 6.112273310225899,
+      "shaping": 0.6666666666666653,
+      "seconds": 30,
+      "discount": 0.7408182206817264
+    },
+    "idle_20s": {
+      "total": -0.7855000699953694,
+      "base": -0.9063462346100573,
+      "shaping": 0.12084616461468767,
+      "seconds": 20,
+      "discount": 0.8187307530779881
+    },
+    "loop_20s": {
+      "total": -0.7855000699953825,
+      "base": -0.9063462346100573,
+      "shaping": 0.12084616461467426,
+      "seconds": 20,
+      "discount": 0.8187307530779881
+    },
+    "approach_return_20s": {
+      "total": -0.7855000699953836,
+      "base": -0.9063462346100573,
+      "shaping": 0.1208461646146737,
+      "seconds": 20,
+      "discount": 0.8187307530779881
+    },
+    "timeout_120s": {
+      "total": -5.839304392894366,
+      "base": -6.50597105956108,
+      "shaping": 0.6666666666667187,
+      "seconds": 120,
+      "discount": 0.30119421191221696
+    },
+    "failure_immediately": {
+      "total": -9.330833958229181,
+      "base": -9.997500624895848,
+      "shaping": 0.6666666666666666,
+      "seconds": 0.05,
+      "discount": 0.9995001249791693
+    }
+  },
+  "bounded_success_failure_margin": 4.023884238244043
+}
