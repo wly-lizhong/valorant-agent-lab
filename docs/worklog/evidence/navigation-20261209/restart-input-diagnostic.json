@@ -1,0 +1,236 @@
+{
+  "frozen": {
+    "source_sha256": "321e4116dd0f071067db1b91f3f4e5adbd826de69b85a9670ef8359d5d1b724f",
+    "runner_sha256": "a38cd070c1644fd5490526c991bc0de309398f40d0e09e8b876b601db261463d",
+    "model_shas": {
+      "candidate": "5623a53c9d8f7ebb7841f347baa10688447fe2f9f4d22098a53cf676e33922ad",
+      "parent": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7"
+    },
+    "manifest_sha256": "4a207f73d34a09b07b48002a0fa9e400700cb94c589ad66efde9ab1ecc8e46b7",
+    "expected_sha256": "c5ef3e92b66e65c2fa2441618c7dc29bae22780ab2c7c9a732bb821a5e683823",
+    "max_seconds": 300,
+    "max_outputs": 140,
+    "learning_updates": 0,
+    "engine_games": 0,
+    "retry_limit": 1,
+    "interventions": [
+      "actual",
+      "previous_forward",
+      "previous_noop",
+      "public_target_twice_distance",
+      "public_target_half_distance"
+    ],
+    "data_scope": "seven admitted TRAIN suffixes, first expert / first parking, complete actual prefix; intervention never expert/executed"
+  },
+  "summary": [
+    {
+      "model": "candidate",
+      "point": "first_expert",
+      "variant": "actual",
+      "n": 7,
+      "move": 4,
+      "full_noop": 2,
+      "parking": 0
+    },
+    {
+      "model": "candidate",
+      "point": "first_expert",
+      "variant": "previous_forward",
+      "n": 7,
+      "move": 6,
+      "full_noop": 1,
+      "parking": 0
+    },
+    {
+      "model": "candidate",
+      "point": "first_expert",
+      "variant": "previous_noop",
+      "n": 7,
+      "move": 4,
+      "full_noop": 2,
+      "parking": 0
+    },
+    {
+      "model": "candidate",
+      "point": "first_expert",
+      "variant": "public_target_twice_distance",
+      "n": 7,
+      "move": 6,
+      "full_noop": 1,
+      "parking": 0
+    },
+    {
+      "model": "candidate",
+      "point": "first_expert",
+      "variant": "public_target_half_distance",
+      "n": 7,
+      "move": 0,
+      "full_noop": 7,
+      "parking": 7
+    },
+    {
+      "model": "candidate",
+      "point": "first_parking",
+      "variant": "actual",
+      "n": 7,
+      "move": 0,
+      "full_noop": 7,
+      "parking": 6
+    },
+    {
+      "model": "candidate",
+      "point": "first_parking",
+      "variant": "previous_forward",
+      "n": 7,
+      "move": 0,
+      "full_noop": 7,
+      "parking": 6
+    },
+    {
+      "model": "candidate",
+      "point": "first_parking",
+      "variant": "previous_noop",
+      "n": 7,
+      "move": 0,
+      "full_noop": 7,
+      "parking": 6
+    },
+    {
+      "model": "candidate",
+      "point": "first_parking",
+      "variant": "public_target_twice_distance",
+      "n": 7,
+      "move": 2,
+      "full_noop": 4,
+      "parking": 0
+    },
+    {
+      "model": "candidate",
+      "point": "first_parking",
+      "variant": "public_target_half_distance",
+      "n": 7,
+      "move": 0,
+      "full_noop": 7,
+      "parking": 7
+    },
+    {
+      "model": "parent",
+      "point": "first_expert",
+      "variant": "actual",
+      "n": 7,
+      "move": 0,
+      "full_noop": 6,
+      "parking": 0
+    },
+    {
+      "model": "parent",
+      "point": "first_expert",
+      "variant": "previous_forward",
+      "n": 7,
+      "move": 2,
+      "full_noop": 4,
+      "parking": 0
+    },
+    {
+      "model": "parent",
+      "point": "first_expert",
+      "variant": "previous_noop",
+      "n": 7,
+      "move": 0,
+      "full_noop": 6,
+      "parking": 0
+    },
+    {
+      "model": "parent",
+      "point": "first_expert",
+      "variant": "public_target_twice_distance",
+      "n": 7,
+      "move": 2,
+      "full_noop": 4,
+      "parking": 0
+    },
+    {
+      "model": "parent",
+      "point": "first_expert",
+      "variant": "public_target_half_distance",
+      "n": 7,
+      "move": 0,
+      "full_noop": 7,
+      "parking": 7
+    },
+    {
+      "model": "parent",
+      "point": "first_parking",
+      "variant": "actual",
+      "n": 7,
+      "move": 0,
+      "full_noop": 7,
+      "parking": 6
+    },
+    {
+      "model": "parent",
+      "point": "first_parking",
+      "variant": "previous_forward",
+      "n": 7,
+      "move": 0,
+      "full_noop": 7,
+      "parking": 6
+    },
+    {
+      "model": "parent",
+      "point": "first_parking",
+      "variant": "previous_noop",
+      "n": 7,
+      "move": 0,
+      "full_noop": 7,
+      "parking": 6
+    },
+    {
+      "model": "parent",
+      "point": "first_parking",
+      "variant": "public_target_twice_distance",
+      "n": 7,
+      "move": 2,
+      "full_noop": 4,
+      "parking": 0
+    },
+    {
+      "model": "parent",
+      "point": "first_parking",
+      "variant": "public_target_half_distance",
+      "n": 7,
+      "move": 0,
+      "full_noop": 7,
+      "parking": 7
+    }
+  ],
+  "seconds": 17.054554676637053,
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 0.516733830794692,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe",
+      "seconds": 16.023119485005736,
+      "exit_code": 0
+    }
+  ],
+  "wait": {
+    "started_at": "2026-12-09T05:44:51.279423+00:00",
+    "returned_at": "2026-12-09T05:44:51.279494+00:00",
+    "wait_seconds": 8.093379437923431e-05,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 17.995565343648195
+    }
+  },
+  "limitation": "Counterfactual public input sensitivity only. Not real executed history, expert labels, causality proof or model success. No diagnostic output is eligible for BC."
+}

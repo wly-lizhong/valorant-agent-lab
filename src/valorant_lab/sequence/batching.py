@@ -18,8 +18,8 @@ def initial_idle_limits(dataset, max_frames):
     return limits
 
 
-def stream_items(dataset, progress, *, batch_size, length, idle_limits=None, seed=0):
-    """Assign each episode once per epoch; never shuffle its frames or mix state."""
+def stream_items(dataset, progress, *, batch_size, length, idle_limits=None, seed=0, episode_order=None):
+    """Assign whole episodes in the frozen order; never shuffle frames or mix state."""
     if 'streams' not in progress:
         progress['streams'] = [None] * batch_size
         progress['next_episode'] = 0
@@ -27,8 +27,10 @@ def stream_items(dataset, progress, *, batch_size, length, idle_limits=None, see
         raise ValueError('Resume stream count differs from frozen batch size')
     items = []
     for row, cursor in enumerate(progress['streams']):
-        if cursor is None and progress['next_episode'] < len(dataset.episodes):
-            index=progress['next_episode']
+        count = len(dataset.episodes) if episode_order is None else len(episode_order)
+        if cursor is None and progress['next_episode'] < count:
+            position = progress['next_episode']
+            index = position if episode_order is None else episode_order[position]
             offset=0
             if idle_limits is not None:
                 # Per-epoch/index generator is independent of model/dropout RNG
@@ -49,7 +51,7 @@ def stream_items(dataset, progress, *, batch_size, length, idle_limits=None, see
     return items
 
 
-def advance_streams(dataset, progress, items):
+def advance_streams(dataset, progress, items, *, episode_count=None):
     for row, item in enumerate(items):
         if item is not None:
             if item['episode_end']:
@@ -57,7 +59,7 @@ def advance_streams(dataset, progress, items):
             else:
                 progress['streams'][row]['offset'] = item['end']
     if all(c is None for c in progress['streams']):
-        if progress['next_episode'] != len(dataset.episodes):
+        if progress['next_episode'] != (len(dataset.episodes) if episode_count is None else episode_count):
             return
         progress['epoch'] += 1
         progress['next_episode'] = 0

@@ -1,0 +1,244 @@
+{
+  "version": "lotus-a-corridors-v3",
+  "map_art_sha256": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+  "layer": "a-ground",
+  "arrival_radius": 0.8,
+  "controller_stop_radius": 0.5,
+  "stable_seconds": 0.5,
+  "max_seconds": 60,
+  "max_recoveries": 2,
+  "recovery_seconds": 6,
+  "status": "unverified_static_candidates",
+  "nodes": {
+    "a_root": {
+      "name": "A 根部",
+      "point": [
+        -17.8,
+        0.0,
+        30.5
+      ],
+      "target": true
+    },
+    "root_bend": {
+      "name": "A 根部转弯前",
+      "point": [
+        -15.799999999999999,
+        0.0,
+        23.0
+      ],
+      "target": true
+    },
+    "corridor_02": {
+      "name": "已知通路中点",
+      "point": [
+        -15.899999999999999,
+        0.0,
+        26.0
+      ],
+      "target": true
+    },
+    "a_turn": {
+      "name": "A 通道转角",
+      "point": [
+        -13.0,
+        0.0,
+        21.0
+      ],
+      "target": true
+    },
+    "a_entry": {
+      "name": "A 入口",
+      "point": [
+        -13.2,
+        0.0,
+        11.700000000000003
+      ],
+      "target": true
+    },
+    "a_site": {
+      "name": "A 包点前侧",
+      "point": [
+        1.6000000000000014,
+        0.0,
+        2.1000000000000014
+      ],
+      "target": true
+    },
+    "corridor_06": {
+      "name": "已知通路中点",
+      "point": [
+        -13.099999999999998,
+        0.0,
+        19.200000000000003
+      ],
+      "target": true
+    },
+    "corridor_07": {
+      "name": "已知通路中点",
+      "point": [
+        -13.099999999999998,
+        0.0,
+        9.900000000000002
+      ],
+      "target": true
+    },
+    "corridor_08": {
+      "name": "已知通路中点",
+      "point": [
+        -12.599999999999998,
+        0.0,
+        7.900000000000002
+      ],
+      "target": true
+    },
+    "corridor_09": {
+      "name": "已知通路中点",
+      "point": [
+        1.6000000000000014,
+        0.0,
+        4.100000000000001
+      ],
+      "target": true
+    },
+    "a_tree": {
+      "name": "A 树屋西侧地面",
+      "point": [
+        0.0,
+        0.0,
+        15.0
+      ],
+      "target": true
+    },
+    "corridor_11": {
+      "name": "已知通路中点",
+      "point": [
+        -5.699999999999999,
+        0.0,
+        23.4
+      ],
+      "target": true
+    },
+    "corridor_12": {
+      "name": "已知通路中点",
+      "point": [
+        -5.399999999999999,
+        0.0,
+        20.1
+      ],
+      "target": true
+    },
+    "corridor_13": {
+      "name": "已知通路中点",
+      "point": [
+        -4.0,
+        0.0,
+        17.3
+      ],
+      "target": true
+    }
+  },
+  "edges": [
+    {
+      "a": "a_root",
+      "b": "corridor_02",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": false
+    },
+    {
+      "a": "corridor_02",
+      "b": "root_bend",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": false
+    },
+    {
+      "a": "a_root",
+      "b": "a_turn",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": false
+    },
+    {
+      "a": "corridor_02",
+      "b": "a_entry",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": false
+    },
+    {
+      "a": "a_root",
+      "b": "corridor_06",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": false
+    },
+    {
+      "a": "corridor_06",
+      "b": "corridor_07",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": false
+    },
+    {
+      "a": "corridor_07",
+      "b": "corridor_08",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": false
+    },
+    {
+      "a": "corridor_08",
+      "b": "corridor_09",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": false
+    },
+    {
+      "a": "corridor_09",
+      "b": "a_site",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": false
+    },
+    {
+      "a": "a_root",
+      "b": "corridor_11",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": false
+    },
+    {
+      "a": "corridor_11",
+      "b": "corridor_12",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": false
+    },
+    {
+      "a": "corridor_12",
+      "b": "corridor_13",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": false
+    },
+    {
+      "a": "corridor_13",
+      "b": "a_tree",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": false
+    }
+  ],
+  "static_accessibility": {
+    "file": "navigation_static_lotus_a_expansion_v1.json",
+    "sha256": "e0fc7b5a057f7d5ad3742fb691939afe08323c5ec2cf8abe785aab187c73a428"
+  },
+  "visible_region": {
+    "file": "navigation_visible_lotus_a_ground_v1.json",
+    "sha256": "ffd8e94adca86ac22247d55db48145187940d3c1b500604378adf4b1828b8f06"
+  },
+  "evidence": {
+    "kind": "offline_only_not_keyboard_verified"
+  }
+}

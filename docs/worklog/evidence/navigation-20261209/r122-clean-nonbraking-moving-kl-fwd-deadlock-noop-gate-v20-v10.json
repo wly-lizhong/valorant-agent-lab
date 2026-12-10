@@ -1,0 +1,115 @@
+{
+  "schema": "navigation-round-evidence-v1",
+  "entry": "WL-20261209-E56",
+  "round": "r122-r101-clean-nonbraking-moving-kl-fwd-and-deadlock-noop-gate-v10",
+  "recipe": "public-clean-nonbraking-moving-kl-fwd-and-deadlock-r54-noop-gate-v10",
+  "status": "complete",
+  "gate_passed": false,
+  "stop": "new_state_gate_failed",
+  "dev_evaluated": false,
+  "identities": {
+    "source_sha256": "a7c99cff775e6ac1cf8bd855a42e8cef6bfe86bcaa1051696140b02680f0908c",
+    "runner_sha256": "d75737eb0bbdcffd4b1ecaaa923436dcd060aea7ff08b7f81bae6d2c440a240c",
+    "patch_sha256": "0422d00a1c5161ccac5b2ebd4992fe4e0068a9855fa35e3263647ab8f630c781",
+    "root_v12_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+    "parent_v16_sha256": "591e099bbd47e37adfd07e273ad3d654dcf6e1a42dd0f31909c417de372f476d",
+    "manifest_sha256": "a16977f6662b321f64c4cecf8b8cc1dcae94d0a5ef06a7607b9046f368097b77",
+    "checkpoint_sha256": "a55222ba2403e8c699c8cfd1508dbb6a7ae07cbb3913576631cb5038ad6060bb"
+  },
+  "fit": {
+    "updates": 256,
+    "forward_updates": 256,
+    "passes": 2,
+    "seconds": 129.093,
+    "gpu_mean_pct": 28.87,
+    "gpu_peak_pct": 72.0,
+    "vram_peak_mib": 922.0
+  },
+  "probes": {
+    "mechanism_gate": true,
+    "return_backward": {
+      "n": 9,
+      "forward": 9,
+      "mode": 9,
+      "yaw": 8,
+      "opposite_yaw": 1
+    },
+    "continuation": {
+      "edges": [
+        true,
+        true
+      ],
+      "first_five": 10,
+      "total": 10
+    },
+    "drift": {
+      "first_move": [
+        true,
+        true
+      ]
+    },
+    "coverage": {
+      "first_move_count": 7,
+      "total": 7
+    },
+    "current_r96": [
+      true,
+      true
+    ],
+    "gap_r104": [
+      true
+    ],
+    "r112_first_active": [
+      true,
+      true
+    ]
+  },
+  "closed_loop": {
+    "old_train_16": {
+      "success": 16,
+      "completed": 16,
+      "retained": 16,
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall_seconds": 0.8,
+      "max_success_turn_degrees": 341.5
+    },
+    "new_train_48": {
+      "success": 44,
+      "completed": 48,
+      "retained_r54": 40,
+      "lost_vs_r54": [
+        "fresh-r38-005",
+        "fresh-r38-040"
+      ],
+      "gained_vs_r54": [
+        "fresh-r38-013",
+        "fresh-r38-019",
+        "fresh-r38-030",
+        "fresh-r38-039"
+      ],
+      "gained_vs_r120": [
+        "fresh-r38-034"
+      ],
+      "lost_vs_r120": [],
+      "gained_vs_r121": [
+        "fresh-r38-001",
+        "fresh-r38-019",
+        "fresh-r38-034"
+      ],
+      "lost_vs_r121": [
+        "fresh-r38-005",
+        "fresh-r38-040"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall_seconds": 0.9,
+      "max_success_turn_degrees": 366.5
+    }
+  },
+  "runtime": {
+    "wall_seconds": 698.226,
+    "disk_free_gib": 29.44,
+    "recoveries_used": 0
+  }
+}

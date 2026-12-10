@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 0.4156958721578121,
+      "exit_code": 0
+    },
+    {
+      "stage": "contexts",
+      "seconds": 40.636381819844246,
+      "exit_code": 0
+    },
+    {
+      "stage": "corrections",
+      "seconds": 60.59866709820926,
+      "exit_code": 0
+    }
+  ],
+  "elapsed_seconds": 101.85892677493393,
+  "policy_train_success": 8,
+  "policy_train_total": 8,
+  "accepted": 7,
+  "attempted": 7,
+  "accepted_failed_sources": [],
+  "premature_stop_suffixes": 0,
+  "eligible_for_paired_training": false,
+  "manifest_sha256": "a13fb8b9fbbfa901a7fa597be31216e9c1e3c6fa4658f909c31fb972cc9e6b90",
+  "total_expert_frames": 11637,
+  "new_expert_frames": 212,
+  "rejected": [],
+  "learning_updates": 0
+}

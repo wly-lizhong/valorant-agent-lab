@@ -1,0 +1,30 @@
+{
+  "health": {
+    "pid": 60473,
+    "started_at": "2026-12-09T04:32:30.198923+00:00",
+    "source_sha256": "faa8e4bb265747782e64ddeb619151c9f8e5cab4a61901623666f6dedb220cb3",
+    "runner_sha256": "04c975ec96077bf6b7fb67a4fab17e3668850a0c87a160d5b04d8451dec98b61",
+    "guard_seconds": 1798,
+    "learning_updates_limit": 128,
+    "recovery_index": 0,
+    "checked_at": "2026-12-09T04:32:35.022090+00:00",
+    "process_exists": false,
+    "progress": {
+      "phase": "starting"
+    },
+    "exit": {
+      "returncode": 1,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 3.5818174313753843
+    }
+  },
+  "first_error": "Traceback (most recent call last):\n  File \"runs/navigation-continuous-20261207/r81-owned-state-retention/run.py\", line 59, in <module>\n    unchanged={n:h for n,h in e43['frozen']['unchanged_runtime'].items() if n not in ['src/valorant_lab/navigation/'+x+'.py' for x in ('policy','travel','direct_actor')]};assert all(sha(s/n)==h for n,h in unchanged.items())\n                                                                                                                                                                                  ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "restored_evaluator_sha256": "b15abe3acd1cf98cd55ce475d3a0d3c11f726692551e3c25edddd01038acd932",
+  "change": "Isolated recovery restores exact previously frozen comparison evaluator; root worktree diagnostic entry preserved",
+  "prior_compute_seconds": 3.5818174313753843,
+  "remaining_guard_seconds": 1794
+}

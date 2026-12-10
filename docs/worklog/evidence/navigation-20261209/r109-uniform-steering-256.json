@@ -1,0 +1,226 @@
+{
+  "round": "r109-r107-r54-anchored-uniform-steering-256",
+  "worklog_id": "WL-20261209-E43",
+  "settled_at": "2026-12-09T13:39:35.135117+00:00",
+  "status": "rejected-uniform-yaw-hypothesis-falsified",
+  "stop": "new_state_gate_failed",
+  "gate_passed": false,
+  "engine_episodes": 64,
+  "checkpoint_sha256": "799bf0f089302548e8606fac2c3a488fe942a9ad9c8db0186eb9f0ed580c26fa",
+  "parent_v17_sha256": "88bba0817e9d14b04a0c3ba7780e3d31d65a713a3ad2aed021aeca9e7887100a",
+  "root_v12_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+  "updates": 256,
+  "raw_expert_presentations": 61674,
+  "nonterminal_expert_presentations": 40082,
+  "terminal_presentations_excluded": 21592,
+  "fit_seconds": 221.53168942965567,
+  "total_seconds": 819.0912440046668,
+  "gpu_fit": {
+    "mean_percent": 45.43,
+    "max_percent": 99.0,
+    "max_memory_mib": 1296.0
+  },
+  "disk_free_gib": 31.97,
+  "mechanism_gate": {
+    "passed": true,
+    "backward": {
+      "n": 9,
+      "forward_correct": 9,
+      "mode_correct": 9,
+      "yaw_correct": 8,
+      "full_noop_predicted": 0
+    },
+    "opposite_yaw": 9
+  },
+  "current_gate": {
+    "r96_first_move": [
+      true,
+      true
+    ],
+    "r104_first_move": [
+      true
+    ]
+  },
+  "metrics": {
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "parent_success": 16,
+      "retained": 16,
+      "lost": [],
+      "gained": [],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.7999992999999996,
+      "max_success_turn": 378.4994740000002
+    },
+    "new-train": {
+      "success": 38,
+      "completed": 48,
+      "parent_success": 42,
+      "retained": 34,
+      "lost": [
+        "fresh-r38-005",
+        "fresh-r38-014",
+        "fresh-r38-022",
+        "fresh-r38-025",
+        "fresh-r38-028",
+        "fresh-r38-034",
+        "fresh-r38-037",
+        "fresh-r38-040"
+      ],
+      "gained": [
+        "fresh-r38-002",
+        "fresh-r38-011",
+        "fresh-r38-030",
+        "fresh-r38-039"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 7.099938,
+      "max_success_turn": 947.9993200000001
+    }
+  },
+  "paired_control": {
+    "vs_r54": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-014",
+          "fresh-r38-022",
+          "fresh-r38-025",
+          "fresh-r38-028",
+          "fresh-r38-034",
+          "fresh-r38-037",
+          "fresh-r38-040"
+        ],
+        "gained": [
+          "fresh-r38-002",
+          "fresh-r38-011",
+          "fresh-r38-030",
+          "fresh-r38-039"
+        ],
+        "old_success": 42,
+        "new_success": 38
+      }
+    },
+    "vs_r93": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-013",
+          "fresh-r38-014",
+          "fresh-r38-019",
+          "fresh-r38-022",
+          "fresh-r38-025",
+          "fresh-r38-028",
+          "fresh-r38-034",
+          "fresh-r38-037",
+          "fresh-r38-040"
+        ],
+        "gained": [
+          "fresh-r38-007",
+          "fresh-r38-021"
+        ],
+        "old_success": 46,
+        "new_success": 38
+      }
+    },
+    "vs_r101": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-013",
+          "fresh-r38-014",
+          "fresh-r38-019",
+          "fresh-r38-022",
+          "fresh-r38-025",
+          "fresh-r38-028",
+          "fresh-r38-034",
+          "fresh-r38-037",
+          "fresh-r38-040"
+        ],
+        "gained": [
+          "fresh-r38-012"
+        ],
+        "old_success": 47,
+        "new_success": 38
+      }
+    },
+    "vs_r107": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-013",
+          "fresh-r38-014",
+          "fresh-r38-019",
+          "fresh-r38-022",
+          "fresh-r38-025",
+          "fresh-r38-028",
+          "fresh-r38-034",
+          "fresh-r38-037",
+          "fresh-r38-040"
+        ],
+        "gained": [],
+        "old_success": 48,
+        "new_success": 38
+      }
+    },
+    "vs_e40": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-014",
+          "fresh-r38-022",
+          "fresh-r38-025",
+          "fresh-r38-028",
+          "fresh-r38-034",
+          "fresh-r38-037",
+          "fresh-r38-040"
+        ],
+        "gained": [
+          "fresh-r38-002",
+          "fresh-r38-010",
+          "fresh-r38-011",
+          "fresh-r38-030",
+          "fresh-r38-039"
+        ],
+        "old_success": 41,
+        "new_success": 38
+      }
+    }
+  },
+  "falsification_finding": "Replacing prior class-balanced yaw_weights with uniform ones(9) passed all 6 mechanism probes (R56 9/10) and old-train 16/16, but dropped new-train to 38/48: 85% majority yaw=4 straight labels in old_ce taught residual heads.3 to cancel R54 base turning (0.0 deg total turn on 022/028/034/040; opposite_yaw rose 1 -> 9 and 019 spun 3667 deg). Permanently closed uniform-yaw loss reweighting.",
+  "dev_consumed": false,
+  "promoted": false
+}

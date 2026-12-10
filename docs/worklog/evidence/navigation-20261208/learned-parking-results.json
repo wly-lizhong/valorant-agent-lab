@@ -1,0 +1,388 @@
+{
+  "exit.json": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 159.48461802862585
+  },
+  "ledger.json": [
+    {
+      "stage": "tests",
+      "seconds": 3.1244817096740007,
+      "exit_code": 0
+    },
+    {
+      "stage": "fit",
+      "seconds": 8.342909989878535,
+      "exit_code": 0
+    },
+    {
+      "stage": "dev",
+      "seconds": 146.75804688595235,
+      "exit_code": 0
+    }
+  ],
+  "wait-return.json": {
+    "run_id": "r19-learned-parking",
+    "stage": "recovery-r1",
+    "started_at": "2026-12-07T19:45:59.163409+00:00",
+    "next_check_at": "2026-12-07T19:55:08.413688+00:00",
+    "reason": "completed",
+    "returned_at": "2026-12-07T19:47:48.287117+00:00",
+    "elapsed_seconds": 109.12348800338805
+  },
+  "freeze.json": {
+    "seconds": 0.17115090787410736
+  },
+  "fit": {
+    "status": "complete",
+    "gate_passed": true,
+    "receipt": {
+      "version": "learned-distance-logit-v1",
+      "head_gate_passed": true,
+      "seed": 627319,
+      "manifest_sha256": "7631d5569567e0a83b72658c3e093942b4d12ce4c36333f04bb9a2d4b6260a09",
+      "parent_sha256": "3674b4bf0448b66dadb3a5da3a5e68ebeadc0f2d69c1a31bd17af1f009bcfd8e",
+      "source_sha256": "07672706a82ecc6f2fea7e5149139cefe0dc5167aeacc3d9916acb57ade55fde",
+      "optimizer": "LBFGS",
+      "precision": "FP32",
+      "device": "cloud CPU (two parameters)",
+      "max_iterations": 128,
+      "max_closures": 256,
+      "max_fit_seconds": 60,
+      "regularization": 1e-06,
+      "iterations": 23,
+      "closures": 29,
+      "fit_seconds": 0.08080525323748589,
+      "bias": 24.69190788269043,
+      "raw_slope": 49.05141830444336,
+      "boundary_metres": 0.4585939347743988,
+      "fixed_probability": 0.9,
+      "fit": {
+        "tp": 3989,
+        "fp": 0,
+        "fn": 75,
+        "tn": 9611,
+        "precision": 1.0,
+        "recall": 0.9815452755905512
+      },
+      "held_train_groups": {
+        "tp": 761,
+        "fp": 0,
+        "fn": 14,
+        "tn": 1889,
+        "precision": 1.0,
+        "recall": 0.9819354838709677
+      },
+      "parent_parameters_unchanged": true,
+      "checkpoint": "checkpoint-parking-v6.pt",
+      "checkpoint_sha256": "69d5e71294694a8cd99f6e385062dd45f129f1cc1ec5777d51715113ce88b84b",
+      "initial_actual_parent_parity": true,
+      "transfer": {
+        "schema": "navigation-direct-goal-v6",
+        "new_parameters": 2,
+        "parent_parameters_identical": true,
+        "initialized": [
+          "parking.bias",
+          "parking.raw_slope"
+        ],
+        "output_semantics": "learned parking probability >=0.9 releases; other actions unchanged",
+        "memory_update": "unchanged, consumes real executed actions; no parking latch"
+      }
+    },
+    "elapsed_seconds": 6.0995496809482574
+  },
+  "source_unchanged": true,
+  "source_sha256": "07672706a82ecc6f2fea7e5149139cefe0dc5167aeacc3d9916acb57ade55fde",
+  "dev": {
+    "status": "complete",
+    "completed": 16,
+    "success": 10,
+    "false_arrivals": 0,
+    "elapsed_seconds": 145.79206722043455,
+    "controller": "N1-independent",
+    "model_sha256": "69d5e71294694a8cd99f6e385062dd45f129f1cc1ec5777d51715113ce88b84b"
+  },
+  "episodes": [
+    {
+      "id": "dev-000",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.6999993,
+      "total_absolute_turn_degrees": 31.99970000000002,
+      "elapsed_sim_seconds": 2.849998,
+      "path_metres": 9.71090265177788,
+      "parking_error_metres": 0.32438732347383437,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        52.675267681479454,
+        63.76911886036394,
+        344.83110271394133
+      ],
+      "wall_seconds": 3.761100238189101
+    },
+    {
+      "id": "dev-001",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.1000342,
+      "total_absolute_turn_degrees": 41.00018000000003,
+      "elapsed_sim_seconds": 9.000034,
+      "path_metres": 3.096793584326754,
+      "parking_error_metres": 1.2621770923027593,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        50.45570060610771,
+        60.32599993050097,
+        111.55986301600944
+      ],
+      "wall_seconds": 9.519548583775759
+    },
+    {
+      "id": "dev-002",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.0999473,
+      "total_absolute_turn_degrees": 163.00007160000013,
+      "elapsed_sim_seconds": 13.599964,
+      "path_metres": 23.817356732826422,
+      "parking_error_metres": 1.7348678854201387,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        50.51157530397177,
+        59.08292634412646,
+        60.73044892400503
+      ],
+      "wall_seconds": 14.258477881550789
+    },
+    {
+      "id": "dev-003",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.8500083000000003,
+      "total_absolute_turn_degrees": 172.99999999999986,
+      "elapsed_sim_seconds": 4.6500053,
+      "path_metres": 14.851651600756842,
+      "parking_error_metres": 0.16112110591347364,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        50.20810104906559,
+        56.57000839710233,
+        122.40286216139793
+      ],
+      "wall_seconds": 4.8449450600892305
+    },
+    {
+      "id": "dev-004",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7499992999999998,
+      "total_absolute_turn_degrees": 115.99978999999999,
+      "elapsed_sim_seconds": 3.3999975,
+      "path_metres": 10.389610506023727,
+      "parking_error_metres": 0.19006658869745802,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        50.09067803621292,
+        58.74497937038541,
+        121.64997143670915
+      ],
+      "wall_seconds": 3.651031779125333
+    },
+    {
+      "id": "dev-005",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.1499338,
+      "total_absolute_turn_degrees": 235.99908240000016,
+      "elapsed_sim_seconds": 14.0999565,
+      "path_metres": 24.257138676942393,
+      "parking_error_metres": 1.5288195330998755,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        50.72508938610554,
+        59.56415813416242,
+        66.12406892701982
+      ],
+      "wall_seconds": 14.834322759881616
+    },
+    {
+      "id": "dev-006",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.8000102999999998,
+      "total_absolute_turn_degrees": 148.999879,
+      "elapsed_sim_seconds": 4.8000073,
+      "path_metres": 6.860176173810262,
+      "parking_error_metres": 0.26776704722816225,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        50.18602963536978,
+        58.749895077198744,
+        119.33465255424379
+      ],
+      "wall_seconds": 4.991731969639659
+    },
+    {
+      "id": "dev-007",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7000092999999996,
+      "total_absolute_turn_degrees": 165.4999749999999,
+      "elapsed_sim_seconds": 6.950036,
+      "path_metres": 26.60006512890775,
+      "parking_error_metres": 0.2484453053968522,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        50.22559501230717,
+        58.860453218221664,
+        92.29534566402454
+      ],
+      "wall_seconds": 7.230456780642271
+    },
+    {
+      "id": "dev-008",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.6999993,
+      "total_absolute_turn_degrees": 93.99955000000003,
+      "elapsed_sim_seconds": 3.0499978,
+      "path_metres": 9.883617249149173,
+      "parking_error_metres": 0.2763016676741297,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        50.03994703292847,
+        52.57154814898968,
+        103.88081967830658
+      ],
+      "wall_seconds": 3.141856351867318
+    },
+    {
+      "id": "dev-009",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 2.4000321000000007,
+      "total_absolute_turn_degrees": 355.9985978800002,
+      "elapsed_sim_seconds": 8.250046,
+      "path_metres": 14.691087156879949,
+      "parking_error_metres": 0.36918795031583496,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        50.515297800302505,
+        59.281446784734726,
+        78.79598185419964
+      ],
+      "wall_seconds": 8.598647747188807
+    },
+    {
+      "id": "dev-010",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.1000285,
+      "total_absolute_turn_degrees": 115.00012799999996,
+      "elapsed_sim_seconds": 9.400028,
+      "path_metres": 3.377159215011984,
+      "parking_error_metres": 1.4550737068970099,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        50.37272535264492,
+        59.47564700618386,
+        68.22520835325099
+      ],
+      "wall_seconds": 9.864466216415167
+    },
+    {
+      "id": "dev-011",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7500100000000005,
+      "total_absolute_turn_degrees": 244.99950399999975,
+      "elapsed_sim_seconds": 6.800034,
+      "path_metres": 26.01894497573223,
+      "parking_error_metres": 0.274071974660308,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        50.779322162270546,
+        58.877024333924055,
+        100.26862462982565
+      ],
+      "wall_seconds": 7.195815086364746
+    },
+    {
+      "id": "dev-012",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7499992999999998,
+      "total_absolute_turn_degrees": 129.99974700000004,
+      "elapsed_sim_seconds": 3.4499974,
+      "path_metres": 10.426166182240825,
+      "parking_error_metres": 0.18824135155861668,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        49.94378052651882,
+        57.30650387704372,
+        104.8907054960727
+      ],
+      "wall_seconds": 3.6256741862744093
+    },
+    {
+      "id": "dev-013",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.100027599999999,
+      "total_absolute_turn_degrees": 162.00035999999994,
+      "elapsed_sim_seconds": 9.500027,
+      "path_metres": 3.3645827744047674,
+      "parking_error_metres": 1.1671508794411924,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        50.454938784241676,
+        59.69177084043622,
+        69.964766390621
+      ],
+      "wall_seconds": 9.975178021937609
+    },
+    {
+      "id": "dev-014",
+      "strict_success": false,
+      "reason": "localization_uncertain",
+      "longest_no_displacement_seconds": 0.9499990999999999,
+      "total_absolute_turn_degrees": 0.9999389999999835,
+      "elapsed_sim_seconds": 3.0499978,
+      "path_metres": 0.12409358277368603,
+      "parking_error_metres": 2.7245693472942847,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        57.67219886183739,
+        110.83201877772808,
+        116.764597594738
+      ],
+      "wall_seconds": 4.395363010466099
+    },
+    {
+      "id": "dev-015",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7500099999999996,
+      "total_absolute_turn_degrees": 262.500204,
+      "elapsed_sim_seconds": 5.5000167,
+      "path_metres": 16.41416183808581,
+      "parking_error_metres": 0.30206386095839743,
+      "recovery_interventions": 0,
+      "cycle_ms": [
+        50.35428609699011,
+        63.20675853639841,
+        107.73616833612307
+      ],
+      "wall_seconds": 5.765831798315048
+    }
+  ],
+  "retained": 9,
+  "lost": [],
+  "gained": [
+    "dev-015"
+  ]
+}

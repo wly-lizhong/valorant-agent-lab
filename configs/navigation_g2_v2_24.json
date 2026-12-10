@@ -1,0 +1,367 @@
+{
+  "schema": "navigation-panel-v1",
+  "split": "final-test",
+  "purpose": "Frozen unseen combinations; no tuning or training; candidates must freeze before run",
+  "tasks": [
+    {
+      "id": "g2-v2-000",
+      "start": [
+        -16.884307155824754,
+        0,
+        29.189817335206172
+      ],
+      "goal": "a_root",
+      "yaw": -109.0,
+      "seed": 626500,
+      "split": "final-test",
+      "group_id": "g2-v2-e0-f0.56-o-0.2-toa_root",
+      "family": "edge0",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-003",
+      "start": [
+        -16.884307155824754,
+        0,
+        29.189817335206172
+      ],
+      "goal": "a_entry",
+      "yaw": -56.478999999999985,
+      "seed": 626503,
+      "split": "final-test",
+      "group_id": "g2-v2-e0-f0.56-o-0.2-toa_entry",
+      "family": "edge0",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-006",
+      "start": [
+        -16.587692844175248,
+        0,
+        29.458182664793824
+      ],
+      "goal": "a_turn",
+      "yaw": -3.95799999999997,
+      "seed": 626506,
+      "split": "final-test",
+      "group_id": "g2-v2-e0-f0.56-o0.2-toa_turn",
+      "family": "edge0",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-009",
+      "start": [
+        -16.485307155824753,
+        0,
+        28.748817335206173
+      ],
+      "goal": "root_bend",
+      "yaw": 48.5630000000001,
+      "seed": 626509,
+      "split": "final-test",
+      "group_id": "g2-v2-e0-f0.77-o-0.2-toroot_bend",
+      "family": "edge0",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-012",
+      "start": [
+        -16.188692844175247,
+        0,
+        29.017182664793825
+      ],
+      "goal": "a_root",
+      "yaw": 101.08400000000006,
+      "seed": 626512,
+      "split": "final-test",
+      "group_id": "g2-v2-e0-f0.77-o0.2-toa_root",
+      "family": "edge0",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-015",
+      "start": [
+        -16.188692844175247,
+        0,
+        29.017182664793825
+      ],
+      "goal": "a_entry",
+      "yaw": 153.60500000000002,
+      "seed": 626515,
+      "split": "final-test",
+      "group_id": "g2-v2-e0-f0.77-o0.2-toa_entry",
+      "family": "edge0",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-018",
+      "start": [
+        -15.644034284734975,
+        0,
+        25.379703068801202
+      ],
+      "goal": "a_turn",
+      "yaw": -153.8739999999998,
+      "seed": 626518,
+      "split": "final-test",
+      "group_id": "g2-v2-e1-f0.56-o0.2-toa_turn",
+      "family": "edge1",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-021",
+      "start": [
+        -15.623034284734974,
+        0,
+        24.245703068801205
+      ],
+      "goal": "root_bend",
+      "yaw": -101.35300000000007,
+      "seed": 626521,
+      "split": "final-test",
+      "group_id": "g2-v2-e1-f0.77-o0.2-toroot_bend",
+      "family": "edge1",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-024",
+      "start": [
+        -14.34824763874382,
+        0,
+        21.717253305758653
+      ],
+      "goal": "a_root",
+      "yaw": -48.83199999999988,
+      "seed": 626524,
+      "split": "final-test",
+      "group_id": "g2-v2-e2-f0.56-o-0.2-toa_root",
+      "family": "edge2",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-027",
+      "start": [
+        -14.34824763874382,
+        0,
+        21.717253305758653
+      ],
+      "goal": "a_entry",
+      "yaw": 3.6890000000003056,
+      "seed": 626527,
+      "split": "final-test",
+      "group_id": "g2-v2-e2-f0.56-o-0.2-toa_entry",
+      "family": "edge2",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-030",
+      "start": [
+        -14.11575236125618,
+        0,
+        22.042746694241345
+      ],
+      "goal": "a_turn",
+      "yaw": 56.210000000000036,
+      "seed": 626530,
+      "split": "final-test",
+      "group_id": "g2-v2-e2-f0.56-o0.2-toa_turn",
+      "family": "edge2",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-033",
+      "start": [
+        -13.76024763874382,
+        0,
+        21.297253305758655
+      ],
+      "goal": "root_bend",
+      "yaw": 108.73099999999977,
+      "seed": 626533,
+      "split": "final-test",
+      "group_id": "g2-v2-e2-f0.77-o-0.2-toroot_bend",
+      "family": "edge2",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-036",
+      "start": [
+        -13.52775236125618,
+        0,
+        21.622746694241346
+      ],
+      "goal": "root_bend",
+      "yaw": 161.2520000000004,
+      "seed": 626536,
+      "split": "final-test",
+      "group_id": "g2-v2-e2-f0.77-o0.2-toroot_bend",
+      "family": "edge2",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-039",
+      "start": [
+        -13.2,
+        0,
+        18.759999999999998
+      ],
+      "goal": "root_bend",
+      "yaw": -146.22699999999986,
+      "seed": 626539,
+      "split": "final-test",
+      "group_id": "g2-v2-e3-f0.56-o-0.2-toroot_bend",
+      "family": "edge3",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-042",
+      "start": [
+        -12.8,
+        0,
+        18.759999999999998
+      ],
+      "goal": "a_root",
+      "yaw": -93.70600000000013,
+      "seed": 626542,
+      "split": "final-test",
+      "group_id": "g2-v2-e3-f0.56-o0.2-toa_root",
+      "family": "edge3",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-045",
+      "start": [
+        -12.8,
+        0,
+        18.759999999999998
+      ],
+      "goal": "a_entry",
+      "yaw": -41.18499999999949,
+      "seed": 626545,
+      "split": "final-test",
+      "group_id": "g2-v2-e3-f0.56-o0.2-toa_entry",
+      "family": "edge3",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-048",
+      "start": [
+        -13.2,
+        0,
+        17.92
+      ],
+      "goal": "a_turn",
+      "yaw": 11.33600000000024,
+      "seed": 626548,
+      "split": "final-test",
+      "group_id": "g2-v2-e3-f0.77-o-0.2-toa_turn",
+      "family": "edge3",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-051",
+      "start": [
+        -12.8,
+        0,
+        17.92
+      ],
+      "goal": "root_bend",
+      "yaw": 63.85699999999997,
+      "seed": 626551,
+      "split": "final-test",
+      "group_id": "g2-v2-e3-f0.77-o0.2-toroot_bend",
+      "family": "edge3",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-054",
+      "start": [
+        -13.311857752471337,
+        0,
+        14.03954180198005
+      ],
+      "goal": "a_root",
+      "yaw": 116.37800000000061,
+      "seed": 626554,
+      "split": "final-test",
+      "group_id": "g2-v2-e4-f0.56-o-0.2-toa_root",
+      "family": "edge4",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-057",
+      "start": [
+        -13.311857752471337,
+        0,
+        14.03954180198005
+      ],
+      "goal": "a_entry",
+      "yaw": 168.89900000000034,
+      "seed": 626557,
+      "split": "final-test",
+      "group_id": "g2-v2-e4-f0.56-o-0.2-toa_entry",
+      "family": "edge4",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-060",
+      "start": [
+        -12.912142247528664,
+        0,
+        14.02445819801995
+      ],
+      "goal": "a_turn",
+      "yaw": -138.57999999999993,
+      "seed": 626560,
+      "split": "final-test",
+      "group_id": "g2-v2-e4-f0.56-o0.2-toa_turn",
+      "family": "edge4",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-063",
+      "start": [
+        -13.353857752471336,
+        0,
+        12.92654180198005
+      ],
+      "goal": "root_bend",
+      "yaw": -86.05899999999929,
+      "seed": 626563,
+      "split": "final-test",
+      "group_id": "g2-v2-e4-f0.77-o-0.2-toroot_bend",
+      "family": "edge4",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-066",
+      "start": [
+        -12.954142247528663,
+        0,
+        12.91145819801995
+      ],
+      "goal": "a_root",
+      "yaw": -33.538000000000466,
+      "seed": 626566,
+      "split": "final-test",
+      "group_id": "g2-v2-e4-f0.77-o0.2-toa_root",
+      "family": "edge4",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-069",
+      "start": [
+        -12.954142247528663,
+        0,
+        12.91145819801995
+      ],
+      "goal": "a_entry",
+      "yaw": 18.983000000000175,
+      "seed": 626569,
+      "split": "final-test",
+      "group_id": "g2-v2-e4-f0.77-o0.2-toa_entry",
+      "family": "edge4",
+      "max_sim_seconds": 30
+    }
+  ]
+}

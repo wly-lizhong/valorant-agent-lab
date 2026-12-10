@@ -1,0 +1,117 @@
+{
+  "schema": "navigation-tasks-v1",
+  "tasks": [
+    {
+      "id": "ab-engineering-a_root-0",
+      "split": "dev",
+      "seed": 627000,
+      "start": [
+        -56.0,
+        -0.949999988079071,
+        28.6
+      ],
+      "yaw": 0,
+      "goal": "a_root",
+      "max_sim_seconds": 60,
+      "family": "cross-region"
+    },
+    {
+      "id": "ab-engineering-a_root-1",
+      "split": "dev",
+      "seed": 627001,
+      "start": [
+        -56.0,
+        -0.949999988079071,
+        28.6
+      ],
+      "yaw": 93,
+      "goal": "a_root",
+      "max_sim_seconds": 60,
+      "family": "cross-region"
+    },
+    {
+      "id": "ab-engineering-a_root-2",
+      "split": "dev",
+      "seed": 627002,
+      "start": [
+        -56.0,
+        -0.949999988079071,
+        28.6
+      ],
+      "yaw": -91,
+      "goal": "a_root",
+      "max_sim_seconds": 60,
+      "family": "cross-region"
+    },
+    {
+      "id": "ab-engineering-a_root-3",
+      "split": "dev",
+      "seed": 627003,
+      "start": [
+        -56.0,
+        -0.949999988079071,
+        28.6
+      ],
+      "yaw": 173,
+      "goal": "a_root",
+      "max_sim_seconds": 60,
+      "family": "cross-region"
+    },
+    {
+      "id": "ab-engineering-b_main-0",
+      "split": "dev",
+      "seed": 627004,
+      "start": [
+        -17.799999999999997,
+        0.0,
+        30.400000000000006
+      ],
+      "yaw": 0,
+      "goal": "b_main",
+      "max_sim_seconds": 60,
+      "family": "cross-region"
+    },
+    {
+      "id": "ab-engineering-b_main-1",
+      "split": "dev",
+      "seed": 627005,
+      "start": [
+        -17.799999999999997,
+        0.0,
+        30.400000000000006
+      ],
+      "yaw": 93,
+      "goal": "b_main",
+      "max_sim_seconds": 60,
+      "family": "cross-region"
+    },
+    {
+      "id": "ab-engineering-b_main-2",
+      "split": "dev",
+      "seed": 627006,
+      "start": [
+        -17.799999999999997,
+        0.0,
+        30.400000000000006
+      ],
+      "yaw": -91,
+      "goal": "b_main",
+      "max_sim_seconds": 60,
+      "family": "cross-region"
+    },
+    {
+      "id": "ab-engineering-b_main-3",
+      "split": "dev",
+      "seed": 627007,
+      "start": [
+        -17.799999999999997,
+        0.0,
+        30.400000000000006
+      ],
+      "yaw": 173,
+      "goal": "b_main",
+      "max_sim_seconds": 60,
+      "family": "cross-region"
+    }
+  ]
+}

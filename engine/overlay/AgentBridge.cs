@@ -13,7 +13,7 @@ public partial class AgentBridge : Node
 {
     const string EngineIdentity = "ca-val-aim-v2.15.0-lab-v3";
     const string VisualRevision = "fixed-step-visuals-v4";
-    record Request(JsonElement Data, TaskCompletionSource<string> Completion, double ReceivedWall)
+    record Request(JsonElement Data, TaskCompletionSource<string> Completion, double ReceivedWall, long Connection)
     {
         public byte[]? BinaryFrame { get; set; }
     }
@@ -22,6 +22,11 @@ public partial class AgentBridge : Node
     readonly TcpListener listener;
     readonly string readyPath;
     readonly bool realtime;
+    readonly bool boundedRealtimeLook;
+    readonly bool earlyRealtimeRequests;
+    readonly bool sequenceRealtimeEnabled;
+    long connectionSerial;
+    readonly ConcurrentQueue<long> disconnectedConnections = new();
     readonly ConcurrentQueue<Request> requests = new();
     readonly CancellationTokenSource cancel = new();
     bool busy, resetRequired = true, running, terminated, truncated, success;
@@ -30,6 +35,7 @@ public partial class AgentBridge : Node
     string reason = "";
     double lastTickWall, lastInputWall, startedWall, accumulator, droppedSeconds;
     int[] appliedAction;
+    string navigationEpisode = "";
     readonly Dictionary<string, float> rewards = new();
     static double Clock => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
     MovementCombatMode? TaskMode => session.Mode as MovementCombatMode;
@@ -38,6 +44,9 @@ public partial class AgentBridge : Node
     public AgentBridge(GameSession s, AgentConfig c, int port, string ready, bool real = false, string? human = null)
     {
         session = s; config = c; readyPath = ready; realtime = real; appliedAction = c.Noop;
+        boundedRealtimeLook = real && System.Environment.GetEnvironmentVariable("VALORANT_LAB_BOUNDED_REALTIME_LOOK") == "1";
+        earlyRealtimeRequests = real && System.Environment.GetEnvironmentVariable("VALORANT_LAB_REALTIME_PRETICK_INPUT") == "1";
+        sequenceRealtimeEnabled = real && System.Environment.GetEnvironmentVariable("VALORANT_LAB_SEQUENCE_PIPELINE") == "1";
         humanDirectory = human;
         listener = new TcpListener(IPAddress.Loopback, port);
     }
@@ -53,6 +62,9 @@ public partial class AgentBridge : Node
             visual_revision = VisualRevision,
             source_protocol = "csgo-full-v1",
             source_rgb_transport = "raw-bytes-v1",
+            sequence_realtime_protocol = sequenceRealtimeEnabled ? "sequence-realtime-v1" : null,
+            relative_look_execution = boundedRealtimeLook ? "bounded-action-window-v1" : "legacy-held-action-v1",
+            realtime_input_order = earlyRealtimeRequests ? "before-physics-v1" : "legacy-after-physics-v1",
             render_device = RenderingServer.GetVideoAdapterName(),
             render_vendor = RenderingServer.GetVideoAdapterVendor()
         }));
@@ -66,6 +78,7 @@ public partial class AgentBridge : Node
             {
                 using var client = await listener.AcceptTcpClientAsync(cancel.Token);
                 client.NoDelay = true;
+                long connection = Interlocked.Increment(ref connectionSerial);
                 try
                 {
                     using var stream = client.GetStream();
@@ -79,7 +92,7 @@ public partial class AgentBridge : Node
                         {
                             using var parsed = JsonDocument.Parse(line);
                             var completion = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
-                            var request = new Request(parsed.RootElement.Clone(), completion, Clock);
+                            var request = new Request(parsed.RootElement.Clone(), completion, Clock, connection);
                             requests.Enqueue(request);
                             await writer.WriteLineAsync(await completion.Task.WaitAsync(cancel.Token));
                             if (request.BinaryFrame is { } pixels)
@@ -90,7 +103,7 @@ public partial class AgentBridge : Node
                 }
                 catch (Exception error) when (error is IOException or SocketException)
                 { GD.PrintErr("[agent-lab] client disconnected: " + error.Message); }
-                finally { sourceDisconnected = true; }
+                finally { sourceDisconnected = true; disconnectedConnections.Enqueue(connection); }
             }
         }
         catch (Exception error) when (error is OperationCanceledException or ObjectDisposedException or SocketException)
@@ -106,7 +119,9 @@ public partial class AgentBridge : Node
         steps++;
         float distance = Distance;
         bool fell = session.FallRescues > 0 || session.PlayerFeet.Y < -20;
-        success = (TaskMode?.Success ?? distance <= config.GoalRadius) && !session.Player.Dead && !fell;
+        // Navigation arrival is claimed by the public controller and scored separately.
+        // Never auto-stop on a privileged position boundary (which would leak arrival).
+        success = !config.NavigationMinimap && (TaskMode?.Success ?? distance <= config.GoalRadius) && !session.Player.Dead && !fell;
         terminated = success || session.Player.Dead || fell;
         truncated = !terminated && steps >= config.MaxSteps;
         reason = success ? "success" : session.Player.Dead ? "death" : fell ? "fall" : truncated ? "timeout" : "";
@@ -134,7 +149,9 @@ public partial class AgentBridge : Node
     }
     void Tick()
     {
+        double began = Clock;
         session.AgentTick(config);
+        NavigationExecutedTick(ticks, began, Clock);
         ticks++;
         if (ticks % config.ActionRepeat == 0) ScoreStep();
     }
@@ -153,13 +170,18 @@ public partial class AgentBridge : Node
         }
         // Submit commands that arrived before this physics pass before consuming
         // its next tick, not one frame afterwards at the end of _Process.
-        if (sourceMode && !busy && requests.TryDequeue(out var sourceRequest))
+        RtTimingMark(1);
+        DrainRealtimeDisconnects();
+        if ((sequenceRealtimeEnabled || sourceMode || earlyRealtimeRequests) && !busy && requests.TryDequeue(out var sourceRequest))
         {
             busy = true;
             Handle(sourceRequest);
         }
+        RtTimingMark(2);
         if (sourceMode) SourceProcess(delta);
-        if (!sourceMode && realtime && running && !resetRequired)
+        if (rtMode) RealtimeProcess();
+        RtTimingMark(3);
+        if (!sourceMode && !rtMode && realtime && running && !resetRequired)
         {
             double now = Clock;
             double elapsed = now - lastTickWall;
@@ -180,18 +202,28 @@ public partial class AgentBridge : Node
             }
         }
         session.AgentRender();
-        if (busy || !requests.TryDequeue(out var request)) return;
+        RtTimingMark(4);
+        if (busy || !requests.TryDequeue(out var request)) { RtTimingMark(5); return; }
         busy = true;
         Handle(request);
+        RtTimingMark(5);
     }
     async void Handle(Request request)
     {
         int id = 0;
+        double handlingStarted = Clock, actionStarted = handlingStarted, physicsReady;
         try
         {
             var data = request.Data;
             id = data.GetProperty("id").GetInt32();
             string command = data.GetProperty("command").GetString() ?? "";
+            if (command.StartsWith("realtime_"))
+            {
+                await HandleRealtime(request, id, command, data).ConfigureAwait(false);
+                return;
+            }
+            if (rtMode && command != "close")
+                throw new InvalidOperationException("Reset using the current realtime protocol; mixed protocols forbidden");
             if (command.StartsWith("source_"))
             {
                 // Source waits complete on CaptureSource's rendering-thread callback.
@@ -202,6 +234,7 @@ public partial class AgentBridge : Node
             if (command == "close")
             {
                 SourceRelease();
+                RealtimeRelease();
                 running = false;
                 request.Completion.TrySetResult(JsonSerializer.Serialize(new { id, ok = true }));
                 GetTree().CreateTimer(.1).Timeout += () => GetTree().Quit();
@@ -209,21 +242,26 @@ public partial class AgentBridge : Node
             }
             if (command == "reset")
             {
+                navigationExecutedTicks.Clear();
+                NavigationScenarioReset(data);
                 if (sourceMode) Engine.MaxFps = 120;
                 sourceMode = false; source.Reset();
                 ResetEpisode(data.TryGetProperty("seed", out var value) ? value.GetInt32() : 0);
             }
             else if (command == "step")
             {
+                navigationExecutedTicks.Clear();
                 if (sourceMode) throw new InvalidOperationException("Legacy step is forbidden in source control mode");
                 // A realtime episode may finish while the client is still inferring.
                 if (resetRequired && !realtime) throw new InvalidOperationException("Call reset before step / after episode end");
                 if (!resetRequired)
                 {
                     var action = data.GetProperty("action").EnumerateArray().Select(x => x.GetInt32()).ToArray();
-                    session.AgentSetAction(config, action);
+                    ValidateNavigationAction(action);
+                    session.AgentSetAction(config, action, boundedRealtimeLook);
                     appliedAction = action;
                     lastInputWall = Clock;
+                    actionStarted = lastInputWall;
                     if (realtime)
                     {
                         if (!running) { startedWall = lastTickWall = Clock; running = true; }
@@ -235,29 +273,41 @@ public partial class AgentBridge : Node
                 else if (steps == 0) throw new InvalidOperationException("Call reset before step");
             }
             else throw new ArgumentException("Unknown command");
+            physicsReady = Clock;
             session.AgentRender();
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+            double rendered = Clock;
             using var image = GetViewport().GetTexture().GetImage();
             if (image == null || image.IsEmpty()) throw new InvalidOperationException("Renderer returned no pixels");
             bool diagnostic = data.TryGetProperty("diagnostic", out var diag) && diag.GetBoolean();
             image.Convert(Image.Format.Rgb8);
+            object? nav = NavigationPixels(image, navigationEpisode, frameId, rendered);
             object? diagnosticFrame = diagnostic ? new {
                 width = image.GetWidth(), height = image.GetHeight(),
                 rgb = Convert.ToBase64String(image.GetData()), view = session.AgentViewDiagnostics()
             } : null;
             image.Resize(config.Width, config.Height, Image.Interpolation.Bilinear);
             image.Convert(Image.Format.Rgb8);
+            double imageReady = Clock;
             var info = Info();
             request.Completion.TrySetResult(JsonSerializer.Serialize(new {
                 id, ok = true, protocol = 1, revision = 2, rgb = Convert.ToBase64String(image.GetData()),
                 width = config.Width, height = config.Height, reward = rewardPending, terminated, truncated, info,
-                diagnostic = diagnosticFrame, view = diagnostic ? null : session.AgentViewDiagnostics()
+                timing = new {
+                    request_queue_ms = (handlingStarted - request.ReceivedWall) * 1000,
+                    physics_wait_ms = (physicsReady - actionStarted) * 1000,
+                    render_wait_ms = (rendered - physicsReady) * 1000,
+                    readback_resize_ms = (imageReady - rendered) * 1000,
+                    input_order = earlyRealtimeRequests ? "before-physics-v1" : "legacy-after-physics-v1"
+                },
+                nav, nav_execution = NavigationExecution(), diagnostic = diagnosticFrame, view = diagnostic ? null : session.AgentViewDiagnostics()
             }));
             rewardPending = 0; rewards.Clear();
         }
         catch (Exception error)
         {
             SourceRelease();
+            RealtimeRelease();
             resetRequired = true; running = false;
             session.AgentSetAction(config, config.Noop);
             request.Completion.TrySetResult(JsonSerializer.Serialize(new { id, ok = false, error = error.Message }));
@@ -267,6 +317,7 @@ public partial class AgentBridge : Node
     void ResetEpisode(int newSeed)
     {
         running = false; seed = newSeed;
+        navigationEpisode = Guid.NewGuid().ToString("N");
         session.AgentReset(config, seed);
         steps = ticks = frameId = lastKills = lastHits = lastShots = lastMovingShots = lastWaypoint = watchdogReleases = 0;
         resetRequired = terminated = truncated = success = false;
@@ -300,6 +351,11 @@ public partial class AgentBridge : Node
                 waypoint = TaskMode?.Waypoint ?? 0, enemies_spawned = TaskMode?.Spawned ?? 0,
                 enemy_states = TaskMode?.ReplayEnemyStates ?? Array.Empty<object>(),
                 reward_terms = new Dictionary<string, float>(rewards), action_applied = appliedAction.ToArray(),
+                // Last accepted command is not a complete physical execution history.
+                // These diagnostics distinguish expired relative look from held keys.
+                last_tick_action = sourceMode ? null : session.AgentLastTickAction,
+                relative_look_ticks_remaining = sourceMode ? (int?)null : session.AgentLookTicksRemaining,
+                relative_look_execution = rtMode ? "sequence-realtime-v1" : sourceMode ? "source-owned-v1" : boundedRealtimeLook ? "bounded-action-window-v1" : "legacy-held-action-v1",
                 clock = humanDirectory != null ? "native_fixed_step" : realtime ? "realtime" : "lockstep", wall_seconds = wall,
                 realtime_factor = wall > 0 ? session.Now / wall : 0,
                 dropped_seconds = droppedSeconds, watchdog_releases = watchdogReleases
@@ -307,7 +363,9 @@ public partial class AgentBridge : Node
     }
     public override void _ExitTree()
     {
+        rtGc?.End("engine_exit");
         sourceTrace?.Dispose();
+        rtTrace?.Dispose();
         if (SourceHuman) SourceHumanClose(); else HumanClose();
         cancel.Cancel(); listener.Stop(); Mover.KeyOverride = null;
     }

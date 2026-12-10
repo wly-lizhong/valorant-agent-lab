@@ -1,0 +1,4900 @@
+{
+  "schema": "navigation-public-coverage-audit-v1",
+  "status": "complete",
+  "learning_updates": 0,
+  "train_manifest_sha256": "f3c872c5eba16925f0c072fd61bc4a476905ed8dd10e1de1de8664299e680cd9",
+  "development_result_sha256": "3c71611fdf0d218baa2f7043fccdee8e7aef89fb444b3133993a12a101da1499",
+  "labels": {
+    "original": {
+      "frames": 6466,
+      "stationary": 1235,
+      "stationary_beyond_055": 0,
+      "stationary_beyond_1": 0,
+      "nonzero_yaw": 1922,
+      "first_stationary_far": []
+    },
+    "correction": {
+      "frames": 1556,
+      "stationary": 427,
+      "stationary_beyond_055": 0,
+      "stationary_beyond_1": 0,
+      "nonzero_yaw": 423,
+      "first_stationary_far": []
+    },
+    "contrast": {
+      "frames": 4169,
+      "stationary": 1296,
+      "stationary_beyond_055": 0,
+      "stationary_beyond_1": 0,
+      "nonzero_yaw": 1195,
+      "first_stationary_far": []
+    }
+  },
+  "coverage": {
+    "expert_frames": 12191,
+    "episodes": 205,
+    "position_cells_05m": 274,
+    "cells_with_one_goal": 32,
+    "cells_with_three_or_more_goals": 226
+  },
+  "development_queries": [
+    {
+      "id": "dev-000",
+      "success": true,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -13.280779824875077,
+            12.816877696519985,
+            148.0,
+            -14.408647420729448,
+            22.729829061056616
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 9.976907841082175,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-035",
+              "frame": 69,
+              "position_error": 0.4007923845949749,
+              "goal_error": 0.3665755680744783,
+              "yaw_error": 43.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-train-011-early-divergence",
+              "frame": 71,
+              "position_error": 0.029221592456756564,
+              "goal_error": 0.7173207725717466,
+              "yaw_error": 35.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 70,
+              "position_error": 0.459765655348525,
+              "goal_error": 0.3665755680744783,
+              "yaw_error": 43.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-train-011-early-divergence",
+              "frame": 70,
+              "position_error": 0.23512223576671307,
+              "goal_error": 0.7173207725717466,
+              "yaw_error": 35.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 68,
+              "position_error": 0.5242708385952941,
+              "goal_error": 0.3665755680744783,
+              "yaw_error": 43.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-001",
+      "success": false,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -14.723781526743783,
+            23.10161159244878,
+            141.5,
+            -10.42687827503471,
+            23.552246066635593
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 4.320468606976983,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "correction-r07-fresh-r07-004-premature-stop",
+              "frame": 70,
+              "position_error": 0.2938106839863433,
+              "goal_error": 1.8314107459361046,
+              "yaw_error": 54.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                7,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-premature-stop",
+              "frame": 71,
+              "position_error": 0.3415452284091974,
+              "goal_error": 1.8314107459361046,
+              "yaw_error": 54.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-premature-stop",
+              "frame": 69,
+              "position_error": 0.25807237108429104,
+              "goal_error": 1.8314107459361046,
+              "yaw_error": 58.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                7,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-premature-stop",
+              "frame": 72,
+              "position_error": 0.4916357744033299,
+              "goal_error": 1.8314107459361046,
+              "yaw_error": 54.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-premature-stop",
+              "frame": 73,
+              "position_error": 0.6790155717945073,
+              "goal_error": 1.8314107459361046,
+              "yaw_error": 54.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "first_one_second_stationary_far": {
+          "frame": 4,
+          "public_state": [
+            -14.708493805887734,
+            23.104455826652398,
+            93.5,
+            -10.42687827503471,
+            23.552246066635593
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            1,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 4.304967787692032,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "correction-r07-fresh-r07-004-premature-stop",
+              "frame": 69,
+              "position_error": 0.25287672953770723,
+              "goal_error": 1.8314107459361046,
+              "yaw_error": 10.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                7,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-premature-stop",
+              "frame": 70,
+              "position_error": 0.282926848523808,
+              "goal_error": 1.8314107459361046,
+              "yaw_error": 6.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                7,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-premature-stop",
+              "frame": 71,
+              "position_error": 0.32903011519866987,
+              "goal_error": 1.8314107459361046,
+              "yaw_error": 6.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-premature-stop",
+              "frame": 68,
+              "position_error": 0.251240731445599,
+              "goal_error": 1.8314107459361046,
+              "yaw_error": 22.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-premature-stop",
+              "frame": 72,
+              "position_error": 0.4769041756993955,
+              "goal_error": 1.8314107459361046,
+              "yaw_error": 6.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-002",
+      "success": false,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -10.546959487142216,
+            23.12764455706536,
+            -9.0,
+            -3.0195231428727314,
+            5.487699341920972
+          ],
+          "actual_action": [
+            1,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 19.17889374052436,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "contrast-04-3-2",
+              "frame": 10,
+              "position_error": 1.046909189036726,
+              "goal_error": 1.4592907048346475,
+              "yaw_error": 0.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                6,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                1,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-2-2",
+              "frame": 3,
+              "position_error": 1.0508467691602856,
+              "goal_error": 1.4592907048346475,
+              "yaw_error": 3.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-0-2",
+              "frame": 16,
+              "position_error": 1.052367430705055,
+              "goal_error": 1.4592907048346475,
+              "yaw_error": 3.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-1-2",
+              "frame": 8,
+              "position_error": 1.058508213260247,
+              "goal_error": 1.4592907048346475,
+              "yaw_error": 2.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                6,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-3-2",
+              "frame": 11,
+              "position_error": 1.062339490396666,
+              "goal_error": 1.4592907048346475,
+              "yaw_error": 2.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                6,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "first_one_second_stationary_far": {
+          "frame": 107,
+          "public_state": [
+            -4.9311223427941995,
+            5.884206015420009,
+            74.0,
+            -3.0195231428727314,
+            5.487699341920972
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            1,
+            0,
+            1,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 1.9522881557981315,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "contrast-04-0-2",
+              "frame": 122,
+              "position_error": 0.16791252820605068,
+              "goal_error": 1.4592907048346475,
+              "yaw_error": 1.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                1,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-1-2",
+              "frame": 114,
+              "position_error": 0.16647072786072514,
+              "goal_error": 1.4592907048346475,
+              "yaw_error": 2.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-3-2",
+              "frame": 114,
+              "position_error": 0.17098830496991185,
+              "goal_error": 1.4592907048346475,
+              "yaw_error": 2.0,
+              "expert_action": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                6,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-3-2",
+              "frame": 115,
+              "position_error": 0.17100501357833833,
+              "goal_error": 1.4592907048346475,
+              "yaw_error": 2.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-2-2",
+              "frame": 108,
+              "position_error": 0.17143870123095248,
+              "goal_error": 1.4592907048346475,
+              "yaw_error": 2.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-003",
+      "success": false,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -3.12445887974304,
+            5.212985213416378,
+            -25.0,
+            -12.951050491670618,
+            12.811250021917484
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 12.421575214428795,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-015",
+              "frame": 7,
+              "position_error": 2.410926341604605,
+              "goal_error": 1.3367931349720799,
+              "yaw_error": 5.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-015",
+              "frame": 8,
+              "position_error": 2.4108440160078293,
+              "goal_error": 1.3367931349720799,
+              "yaw_error": 7.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-015",
+              "frame": 6,
+              "position_error": 2.41119747919998,
+              "goal_error": 1.3367931349720799,
+              "yaw_error": 16.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-015",
+              "frame": 9,
+              "position_error": 2.411112206036591,
+              "goal_error": 1.3367931349720799,
+              "yaw_error": 19.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-015",
+              "frame": 5,
+              "position_error": 2.4115645079547265,
+              "goal_error": 1.3367931349720799,
+              "yaw_error": 28.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "first_one_second_stationary_far": {
+          "frame": 106,
+          "public_state": [
+            -13.27139285162744,
+            10.466399748040642,
+            27.5,
+            -12.951050491670618,
+            12.811250021917484
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 2.366630945982708,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-015",
+              "frame": 74,
+              "position_error": 0.19173763502524685,
+              "goal_error": 1.3367931349720799,
+              "yaw_error": 153.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-015",
+              "frame": 75,
+              "position_error": 0.30036274045672817,
+              "goal_error": 1.3367931349720799,
+              "yaw_error": 153.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-015",
+              "frame": 73,
+              "position_error": 0.3112417682351294,
+              "goal_error": 1.3367931349720799,
+              "yaw_error": 153.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-015",
+              "frame": 76,
+              "position_error": 0.5232559237719516,
+              "goal_error": 1.3367931349720799,
+              "yaw_error": 153.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-063",
+              "frame": 61,
+              "position_error": 0.1938610238416728,
+              "goal_error": 1.5337839337726284,
+              "yaw_error": 151.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                7,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-004",
+      "success": false,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -13.042585642666754,
+            12.901630681764308,
+            -125.0,
+            -14.549549703513314,
+            22.927486125140614
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 10.138477107147871,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-035",
+              "frame": 69,
+              "position_error": 0.6512503135117099,
+              "goal_error": 0.3761647762900504,
+              "yaw_error": 43.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 70,
+              "position_error": 0.6943635083361344,
+              "goal_error": 0.3761647762900504,
+              "yaw_error": 43.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 68,
+              "position_error": 0.7424179157025498,
+              "goal_error": 0.3761647762900504,
+              "yaw_error": 43.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 71,
+              "position_error": 0.7621770369430972,
+              "goal_error": 0.3761647762900504,
+              "yaw_error": 43.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-train-011-early-divergence",
+              "frame": 71,
+              "position_error": 0.2628533842917602,
+              "goal_error": 0.7748517425232462,
+              "yaw_error": 51.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "first_one_second_stationary_far": {
+          "frame": 48,
+          "public_state": [
+            -14.879471539923362,
+            23.571801337921773,
+            -175.0,
+            -14.549549703513314,
+            22.927486125140614
+          ],
+          "actual_action": [
+            0,
+            0,
+            1,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            1,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 0.7238718889150262,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-035",
+              "frame": 115,
+              "position_error": 1.1410890536363905,
+              "goal_error": 0.3761647762900504,
+              "yaw_error": 5.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 116,
+              "position_error": 1.1410890536363905,
+              "goal_error": 0.3761647762900504,
+              "yaw_error": 5.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 117,
+              "position_error": 1.1410890536363905,
+              "goal_error": 0.3761647762900504,
+              "yaw_error": 5.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 118,
+              "position_error": 1.1410890536363905,
+              "goal_error": 0.3761647762900504,
+              "yaw_error": 5.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 114,
+              "position_error": 1.1410890536363905,
+              "goal_error": 0.3761647762900504,
+              "yaw_error": 5.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-005",
+      "success": false,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -14.738956445902943,
+            22.679718104461404,
+            -116.5,
+            -2.6135573662369573,
+            5.180285825466529
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 21.289796451077038,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-062",
+              "frame": 0,
+              "position_error": 1.3897619596856452,
+              "goal_error": 2.2436322481412962,
+              "yaw_error": 28.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-062",
+              "frame": 1,
+              "position_error": 1.3906477296429365,
+              "goal_error": 2.2436322481412962,
+              "yaw_error": 41.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-062",
+              "frame": 2,
+              "position_error": 1.3916270490306277,
+              "goal_error": 2.2436322481412962,
+              "yaw_error": 53.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-062",
+              "frame": 3,
+              "position_error": 1.3914361557265111,
+              "goal_error": 2.2436322481412962,
+              "yaw_error": 65.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-062",
+              "frame": 4,
+              "position_error": 1.3913055374771417,
+              "goal_error": 2.2436322481412962,
+              "yaw_error": 76.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "first_one_second_stationary_far": {
+          "frame": 111,
+          "public_state": [
+            -5.177678411305599,
+            5.8236726144536854,
+            74.0,
+            -2.6135573662369573,
+            5.180285825466529
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            1,
+            0,
+            1,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 2.6436080068737695,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "contrast-04-1-2",
+              "frame": 112,
+              "position_error": 0.05700779699638849,
+              "goal_error": 1.90626546057396,
+              "yaw_error": 1.0,
+              "expert_action": [
+                1,
+                0,
+                1,
+                7,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                2,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-0-2",
+              "frame": 120,
+              "position_error": 0.058395313339743384,
+              "goal_error": 1.90626546057396,
+              "yaw_error": 1.0,
+              "expert_action": [
+                1,
+                0,
+                1,
+                7,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-3-2",
+              "frame": 113,
+              "position_error": 0.06309136450667514,
+              "goal_error": 1.90626546057396,
+              "yaw_error": 0.0,
+              "expert_action": [
+                1,
+                0,
+                1,
+                6,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                7,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-2-2",
+              "frame": 106,
+              "position_error": 0.06429726315068296,
+              "goal_error": 1.90626546057396,
+              "yaw_error": 0.0,
+              "expert_action": [
+                1,
+                0,
+                1,
+                6,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                7,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-2-2",
+              "frame": 105,
+              "position_error": 0.13030113936301482,
+              "goal_error": 1.90626546057396,
+              "yaw_error": 3.0,
+              "expert_action": [
+                1,
+                0,
+                1,
+                7,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                1,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-006",
+      "success": false,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -10.325273051187548,
+            23.555028571420475,
+            -25.5,
+            -13.286770281582163,
+            12.753883655551743
+          ],
+          "actual_action": [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 11.199785593449187,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-042",
+              "frame": 4,
+              "position_error": 1.197574905264561,
+              "goal_error": 1.2579092359211195,
+              "yaw_error": 16.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                2,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-042",
+              "frame": 5,
+              "position_error": 1.251046103416899,
+              "goal_error": 1.2579092359211195,
+              "yaw_error": 16.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                2,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                2,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-042",
+              "frame": 3,
+              "position_error": 1.2132046174567004,
+              "goal_error": 1.2579092359211195,
+              "yaw_error": 29.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-042",
+              "frame": 6,
+              "position_error": 1.3259052502311262,
+              "goal_error": 1.2579092359211195,
+              "yaw_error": 15.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                2,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-042",
+              "frame": 2,
+              "position_error": 1.2134010379339282,
+              "goal_error": 1.2579092359211195,
+              "yaw_error": 40.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "first_one_second_stationary_far": {
+          "frame": 82,
+          "public_state": [
+            -14.053692799283251,
+            22.668061937693814,
+            -170.0,
+            -14.6931157111751,
+            22.77574969791676
+          ],
+          "actual_action": [
+            0,
+            0,
+            1,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            1,
+            0,
+            1,
+            6,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 0.6484275703223032,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-035",
+              "frame": 113,
+              "position_error": 0.1282120796822674,
+              "goal_error": 0.5638861703349586,
+              "yaw_error": 10.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 114,
+              "position_error": 0.1282120796822674,
+              "goal_error": 0.5638861703349586,
+              "yaw_error": 10.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 123,
+              "position_error": 0.1282120796822674,
+              "goal_error": 0.5638861703349586,
+              "yaw_error": 10.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 117,
+              "position_error": 0.1282120796822674,
+              "goal_error": 0.5638861703349586,
+              "yaw_error": 10.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 116,
+              "position_error": 0.1282120796822674,
+              "goal_error": 0.5638861703349586,
+              "yaw_error": 10.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-007",
+      "success": false,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -2.8420701503948385,
+            5.209921345593639,
+            -102.5,
+            -14.809397192691137,
+            22.793817260400942
+          ],
+          "actual_action": [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 21.26993916493541,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-059",
+              "frame": 5,
+              "position_error": 2.2101066405259884,
+              "goal_error": 1.433616947366592,
+              "yaw_error": 13.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-059",
+              "frame": 6,
+              "position_error": 2.2293999542623193,
+              "goal_error": 1.433616947366592,
+              "yaw_error": 1.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                2,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-059",
+              "frame": 4,
+              "position_error": 2.2101066405259884,
+              "goal_error": 1.433616947366592,
+              "yaw_error": 25.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-059",
+              "frame": 3,
+              "position_error": 2.2101066405259884,
+              "goal_error": 1.433616947366592,
+              "yaw_error": 38.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-059",
+              "frame": 2,
+              "position_error": 2.2101066405259884,
+              "goal_error": 1.433616947366592,
+              "yaw_error": 49.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "first_one_second_stationary_far": {
+          "frame": 117,
+          "public_state": [
+            -15.169603286431958,
+            23.300615638519385,
+            178.5,
+            -14.809397192691137,
+            22.793817260400942
+          ],
+          "actual_action": [
+            0,
+            0,
+            1,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            1,
+            0,
+            1,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 0.6217660541003389,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-035",
+              "frame": 119,
+              "position_error": 1.1725154673736344,
+              "goal_error": 0.664187803043687,
+              "yaw_error": 1.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 120,
+              "position_error": 1.1725154673736344,
+              "goal_error": 0.664187803043687,
+              "yaw_error": 1.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 118,
+              "position_error": 1.1725154673736344,
+              "goal_error": 0.664187803043687,
+              "yaw_error": 1.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 126,
+              "position_error": 1.1725154673736344,
+              "goal_error": 0.664187803043687,
+              "yaw_error": 1.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 125,
+              "position_error": 1.1725154673736344,
+              "goal_error": 0.664187803043687,
+              "yaw_error": 1.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-008",
+      "success": true,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -13.018240757857287,
+            12.685097750634425,
+            110.5,
+            -14.308984631865515,
+            22.612721311370432
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 10.011180215737326,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "correction-train-011-early-divergence",
+              "frame": 70,
+              "position_error": 0.29157768963913583,
+              "goal_error": 0.7087706559397116,
+              "yaw_error": 73.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-train-011-early-divergence",
+              "frame": 71,
+              "position_error": 0.32011743999671716,
+              "goal_error": 0.7087706559397116,
+              "yaw_error": 73.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-train-011-early-divergence",
+              "frame": 69,
+              "position_error": 0.4729086515024795,
+              "goal_error": 0.7087706559397116,
+              "yaw_error": 73.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-train-011-early-divergence",
+              "frame": 72,
+              "position_error": 0.49755123355904235,
+              "goal_error": 0.7087706559397116,
+              "yaw_error": 73.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-023",
+              "frame": 70,
+              "position_error": 0.29481804840618225,
+              "goal_error": 0.839096571742826,
+              "yaw_error": 73.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-009",
+      "success": false,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -14.504993838817148,
+            22.621226913242367,
+            -113.5,
+            -12.98876592649583,
+            12.46633052901895
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 10.267466467265237,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-030",
+              "frame": 0,
+              "position_error": 1.171872217129974,
+              "goal_error": 2.64802214141123,
+              "yaw_error": 25.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-069",
+              "frame": 15,
+              "position_error": 0.49171178401860627,
+              "goal_error": 1.9939380623193472,
+              "yaw_error": 127.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-069",
+              "frame": 14,
+              "position_error": 0.5152558290922179,
+              "goal_error": 1.9939380623193472,
+              "yaw_error": 127.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-030",
+              "frame": 1,
+              "position_error": 1.1730003346894358,
+              "goal_error": 2.64802214141123,
+              "yaw_error": 37.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-069",
+              "frame": 16,
+              "position_error": 0.594554309674373,
+              "goal_error": 1.9939380623193472,
+              "yaw_error": 127.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "first_one_second_stationary_far": {
+          "frame": 45,
+          "public_state": [
+            -13.321126835785929,
+            14.185089280583389,
+            7.5,
+            -12.98876592649583,
+            12.46633052901895
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            1,
+            0,
+            1,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 1.7505985890841704,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "contrast-03-3-1",
+              "frame": 15,
+              "position_error": 0.2782707320811208,
+              "goal_error": 1.416758198585232,
+              "yaw_error": 1.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-03-1-1",
+              "frame": 26,
+              "position_error": 0.2790725636305123,
+              "goal_error": 1.416758198585232,
+              "yaw_error": 1.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-03-2-1",
+              "frame": 22,
+              "position_error": 0.2800526322807933,
+              "goal_error": 1.416758198585232,
+              "yaw_error": 1.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-03-3-1",
+              "frame": 16,
+              "position_error": 0.28021378600158264,
+              "goal_error": 1.416758198585232,
+              "yaw_error": 1.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-03-1-1",
+              "frame": 27,
+              "position_error": 0.28101212528012276,
+              "goal_error": 1.416758198585232,
+              "yaw_error": 1.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-010",
+      "success": false,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -10.125132742158511,
+            23.568509351964817,
+            28.0,
+            -14.850363037263756,
+            22.865612690159065
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 4.777223572218289,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-061",
+              "frame": 52,
+              "position_error": 2.0102885918167566,
+              "goal_error": 2.9138506899106833,
+              "yaw_error": 16.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-061",
+              "frame": 53,
+              "position_error": 2.0102885918167566,
+              "goal_error": 2.9138506899106833,
+              "yaw_error": 16.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-061",
+              "frame": 55,
+              "position_error": 2.0102885918167566,
+              "goal_error": 2.9138506899106833,
+              "yaw_error": 16.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-061",
+              "frame": 54,
+              "position_error": 2.0102885918167566,
+              "goal_error": 2.9138506899106833,
+              "yaw_error": 16.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-061",
+              "frame": 44,
+              "position_error": 2.0102885918167566,
+              "goal_error": 2.9138506899106833,
+              "yaw_error": 16.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "first_one_second_stationary_far": {
+          "frame": 10,
+          "public_state": [
+            -10.123376268700142,
+            23.568713104789428,
+            -91.5,
+            -14.850363037263756,
+            22.865612690159065
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 4.778990908468949,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "contrast-04-1-0",
+              "frame": 9,
+              "position_error": 1.4729204642951854,
+              "goal_error": 3.33278690164564,
+              "yaw_error": 7.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-1-0",
+              "frame": 8,
+              "position_error": 1.4729204642951854,
+              "goal_error": 3.33278690164564,
+              "yaw_error": 7.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-1-0",
+              "frame": 7,
+              "position_error": 1.4729204642951854,
+              "goal_error": 3.33278690164564,
+              "yaw_error": 7.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-1-0",
+              "frame": 6,
+              "position_error": 1.4729204642951854,
+              "goal_error": 3.33278690164564,
+              "yaw_error": 7.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-1-0",
+              "frame": 5,
+              "position_error": 1.4729204642951854,
+              "goal_error": 3.33278690164564,
+              "yaw_error": 7.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-011",
+      "success": true,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -2.969048133241036,
+            5.222431351449352,
+            -34.0,
+            -10.645179732523646,
+            23.507437554511533
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 19.830896302878685,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-071",
+              "frame": 5,
+              "position_error": 1.9130623591310083,
+              "goal_error": 0.5928150751374492,
+              "yaw_error": 70.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-071",
+              "frame": 4,
+              "position_error": 1.8914925684482689,
+              "goal_error": 0.5928150751374492,
+              "yaw_error": 82.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-071",
+              "frame": 6,
+              "position_error": 2.0264308613293367,
+              "goal_error": 0.5928150751374492,
+              "yaw_error": 70.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-071",
+              "frame": 7,
+              "position_error": 2.11056569976667,
+              "goal_error": 0.5928150751374492,
+              "yaw_error": 70.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-071",
+              "frame": 3,
+              "position_error": 1.8914925684482689,
+              "goal_error": 0.5928150751374492,
+              "yaw_error": 94.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-012",
+      "success": false,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -12.884825541158127,
+            12.677184555611753,
+            -49.0,
+            -14.612831467721348,
+            23.10266602170296
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 10.567718215492352,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-035",
+              "frame": 69,
+              "position_error": 0.7467234189864267,
+              "goal_error": 0.43567984526885084,
+              "yaw_error": 119.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-035",
+              "frame": 68,
+              "position_error": 0.7479107399700805,
+              "goal_error": 0.43567984526885084,
+              "yaw_error": 119.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-05-2-1",
+              "frame": 59,
+              "position_error": 0.7206421412167658,
+              "goal_error": 0.8187342623003597,
+              "yaw_error": 114.5,
+              "expert_action": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                7,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-05-3-1",
+              "frame": 62,
+              "position_error": 0.7280472589723965,
+              "goal_error": 0.8187342623003597,
+              "yaw_error": 114.5,
+              "expert_action": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                7,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-011",
+              "frame": 69,
+              "position_error": 0.7350512219648968,
+              "goal_error": 0.8187342623003597,
+              "yaw_error": 114.5,
+              "expert_action": [
+                1,
+                0,
+                1,
+                2,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                7,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "first_one_second_stationary_far": {
+          "frame": 53,
+          "public_state": [
+            -13.340266960687455,
+            22.403701575082543,
+            -175.0,
+            -14.612831467721348,
+            23.10266602170296
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            1,
+            0,
+            1,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 1.4518855747619368,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "contrast-03-0-2",
+              "frame": 33,
+              "position_error": 0.5245770137617485,
+              "goal_error": 0.6392084027844578,
+              "yaw_error": 2.5,
+              "expert_action": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                6,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-03-0-2",
+              "frame": 34,
+              "position_error": 0.530265480806715,
+              "goal_error": 0.6392084027844578,
+              "yaw_error": 2.5,
+              "expert_action": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-03-0-2",
+              "frame": 32,
+              "position_error": 0.5440750498491926,
+              "goal_error": 0.6392084027844578,
+              "yaw_error": 2.5,
+              "expert_action": [
+                1,
+                0,
+                1,
+                6,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                6,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-03-1-2",
+              "frame": 25,
+              "position_error": 0.5704852742062323,
+              "goal_error": 0.6392084027844578,
+              "yaw_error": 2.0,
+              "expert_action": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                6,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-03-3-2",
+              "frame": 37,
+              "position_error": 0.5708580547970143,
+              "goal_error": 0.6392084027844578,
+              "yaw_error": 2.0,
+              "expert_action": [
+                1,
+                0,
+                1,
+                2,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-013",
+      "success": false,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -14.73574860306344,
+            22.63178499660096,
+            -94.5,
+            -10.344259109598976,
+            23.431524608169777
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 4.463716323594166,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "correction-r07-fresh-r07-004-early-divergence",
+              "frame": 41,
+              "position_error": 2.398171270522518,
+              "goal_error": 1.8972329246905035,
+              "yaw_error": 92.0,
+              "expert_action": [
+                1,
+                0,
+                1,
+                2,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-premature-stop",
+              "frame": 68,
+              "position_error": 0.724676983588979,
+              "goal_error": 1.8972329246905035,
+              "yaw_error": 165.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-early-divergence",
+              "frame": 39,
+              "position_error": 2.418195535438637,
+              "goal_error": 1.8972329246905035,
+              "yaw_error": 91.0,
+              "expert_action": [
+                1,
+                0,
+                1,
+                2,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-early-divergence",
+              "frame": 42,
+              "position_error": 2.3882201917125325,
+              "goal_error": 1.8972329246905035,
+              "yaw_error": 94.5,
+              "expert_action": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                2,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-early-divergence",
+              "frame": 40,
+              "position_error": 2.4226783583577483,
+              "goal_error": 1.8972329246905035,
+              "yaw_error": 92.0,
+              "expert_action": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                2,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "first_one_second_stationary_far": {
+          "frame": 0,
+          "public_state": [
+            -14.73574860306344,
+            22.63178499660096,
+            -94.5,
+            -10.344259109598976,
+            23.431524608169777
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 4.463716323594166,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "correction-r07-fresh-r07-004-early-divergence",
+              "frame": 41,
+              "position_error": 2.398171270522518,
+              "goal_error": 1.8972329246905035,
+              "yaw_error": 92.0,
+              "expert_action": [
+                1,
+                0,
+                1,
+                2,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-premature-stop",
+              "frame": 68,
+              "position_error": 0.724676983588979,
+              "goal_error": 1.8972329246905035,
+              "yaw_error": 165.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-early-divergence",
+              "frame": 39,
+              "position_error": 2.418195535438637,
+              "goal_error": 1.8972329246905035,
+              "yaw_error": 91.0,
+              "expert_action": [
+                1,
+                0,
+                1,
+                2,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-early-divergence",
+              "frame": 42,
+              "position_error": 2.3882201917125325,
+              "goal_error": 1.8972329246905035,
+              "yaw_error": 94.5,
+              "expert_action": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                2,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "correction-r07-fresh-r07-004-early-divergence",
+              "frame": 40,
+              "position_error": 2.4226783583577483,
+              "goal_error": 1.8972329246905035,
+              "yaw_error": 92.0,
+              "expert_action": [
+                1,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                1,
+                2,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-014",
+      "success": false,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -10.223364719294288,
+            23.43430178692991,
+            41.0,
+            -3.1036082200604582,
+            5.1911413496438445
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 19.58325395201068,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "contrast-04-3-2",
+              "frame": 5,
+              "position_error": 1.360989278162721,
+              "goal_error": 1.428500407032696,
+              "yaw_error": 5.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-3-2",
+              "frame": 4,
+              "position_error": 1.3611410309421061,
+              "goal_error": 1.428500407032696,
+              "yaw_error": 6.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-3-2",
+              "frame": 6,
+              "position_error": 1.3610488871320843,
+              "goal_error": 1.428500407032696,
+              "yaw_error": 17.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-3-2",
+              "frame": 3,
+              "position_error": 1.3585856456576282,
+              "goal_error": 1.428500407032696,
+              "yaw_error": 18.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-04-3-2",
+              "frame": 7,
+              "position_error": 1.3607234279986442,
+              "goal_error": 1.428500407032696,
+              "yaw_error": 29.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "first_one_second_stationary_far": {
+          "frame": 39,
+          "public_state": [
+            -12.1545413516569,
+            15.731353163724235,
+            -12.5,
+            -12.917955404450163,
+            12.730036650360518
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 3.0968858276326516,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-042",
+              "frame": 34,
+              "position_error": 0.6716366046217674,
+              "goal_error": 1.3052799860507716,
+              "yaw_error": 2.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                2,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-042",
+              "frame": 35,
+              "position_error": 0.7288086140303708,
+              "goal_error": 1.3052799860507716,
+              "yaw_error": 0.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                2,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-042",
+              "frame": 33,
+              "position_error": 0.7575521094170514,
+              "goal_error": 1.3052799860507716,
+              "yaw_error": 2.5,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "contrast-03-0-1",
+              "frame": 11,
+              "position_error": 0.977552411570683,
+              "goal_error": 1.155447728323151,
+              "yaw_error": 16.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                1,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-004",
+              "frame": 11,
+              "position_error": 0.977552411570683,
+              "goal_error": 1.155447728323151,
+              "yaw_error": 16.0,
+              "expert_action": [
+                1,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                1,
+                0,
+                0,
+                1,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-015",
+      "success": true,
+      "queries": {
+        "first_active": {
+          "frame": 0,
+          "public_state": [
+            -2.3532637355073915,
+            5.269433032199295,
+            30.0,
+            -13.044993673226374,
+            12.704686367895569
+          ],
+          "actual_action": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "distance": 13.022906020819581,
+          "within_half_metre_30deg": 0,
+          "nearby_stationary": 0,
+          "nearest": [
+            {
+              "id": "train-015",
+              "frame": 3,
+              "position_error": 3.124745280606974,
+              "goal_error": 1.4360921195035268,
+              "yaw_error": 2.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-015",
+              "frame": 2,
+              "position_error": 3.1247459351248716,
+              "goal_error": 1.4360921195035268,
+              "yaw_error": 9.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-015",
+              "frame": 4,
+              "position_error": 3.1243205088788613,
+              "goal_error": 1.4360921195035268,
+              "yaw_error": 13.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-015",
+              "frame": 1,
+              "position_error": 3.1227400105699834,
+              "goal_error": 1.4360921195035268,
+              "yaw_error": 22.0,
+              "expert_action": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "train-015",
+              "frame": 5,
+              "position_error": 3.1244307930515083,
+              "goal_error": 1.4360921195035268,
+              "yaw_error": 26.5,
+              "expert_action": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "actual_previous": [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 13.040376542136073,
+  "limitation": "Nearest public states do not certify equivalent memory or teacher route; no new labels generated"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "valorant-recording-batch-v1",
+  "source_type": "human_practice",
+  "id": "e8-corrections-20261204",
+  "title": "E8 真实失败接管 · 只录两题",
+  "view_policy": "moderate_offset_v1",
+  "counts": {
+    "train": 2
+  },
+  "tasks": [
+    {
+      "id": "E01",
+      "title": "E01 · 开局停住后恢复 · 真实接管",
+      "scenario": "lotus_b003_train_move_engage_02",
+      "seed": 2615,
+      "split": "train",
+      "instruction": "等待自动重放与校验；松开所有输入，看到提示后按 Enter。前方已有可见敌人，直接停稳、小幅瞄准头部或上半身并点射；敌人倒下立即停火，再沿通道到绿色终点。无需刻意先按 W，不额外补枪或挂机。任务完成后 Enter 保存，失败或失控按 Esc。",
+      "scenario_hash": "28ac86a4d1b2d3334e6bde9f535e2210f7babaf15518b65ac5b39ccb502c29c4",
+      "file_sha256": "0a07ac543cea0bdcd9660961c768f385cdb915e4ffd78e443489857fd331edb8",
+      "case_id": "83c37be6c6b54ec5",
+      "case_identity": "0a586ca4b9b1944105f49bf18e49bd28f80d7bb5de3293dc9dd97e1e0ccdeae4"
+    },
+    {
+      "id": "E02",
+      "title": "E02 · 转向后重新接敌 · 真实接管",
+      "scenario": "lotus_b003_train_move_engage_00",
+      "seed": 2613,
+      "split": "train",
+      "instruction": "等待自动重放与校验；松开所有输入，看到提示后按 Enter。已重放模型的一小段移动与转向；将准星修回前方可见敌人，停稳点射，击杀后立即停火，再继续到绿色终点。无需从起点重走或强制走几秒；任务完成后 Enter 保存，失败或失控按 Esc。",
+      "scenario_hash": "36d22918da2241f9be0d771391575a54dcaa8ecb784f297dcdb26de3ec481f58",
+      "file_sha256": "7d09f1644883e57698f28dab14d5d5b190e66fc81478a56613c70a7612047121",
+      "case_id": "c21723038d2078e4",
+      "case_identity": "dc81ee0cb4c670eaacb4375adeee7915c6252e85e40003ea65f34c23fde85c3f"
+    }
+  ]
+}

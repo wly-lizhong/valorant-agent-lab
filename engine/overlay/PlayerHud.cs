@@ -1,5 +1,7 @@
 using Godot;
 using CaValAim.Game;
+using CaValAim.UI;
+using CaValAim.Maps;
 
 namespace CaValAim.AgentLab;
 
@@ -7,7 +9,31 @@ namespace CaValAim.AgentLab;
 public partial class PlayerHud : Control
 {
     readonly GameSession session;
-    public PlayerHud(GameSession s) { session = s; MouseFilter = MouseFilterEnum.Ignore; }
+    readonly AgentConfig config;
+    MinimapCanvas? minimap;
+    public static readonly Rect2I NavigationRoi = new(12, 12, 224, 224);
+    public PlayerHud(GameSession s, AgentConfig c) { session = s; config = c; MouseFilter = MouseFilterEnum.Ignore; }
+    public override void _Ready()
+    {
+        if (!config.NavigationMinimap) return;
+        if (MapArt.Get(config.Map) == null) throw new InvalidOperationException("Normal minimap art missing");
+        minimap = new MinimapCanvas(session, config.Map) {
+            Position = new Vector2(NavigationRoi.Position.X, NavigationRoi.Position.Y),
+            Size = new Vector2(NavigationRoi.Size.X, NavigationRoi.Size.Y),
+            ClipContents = true, MouseFilter = MouseFilterEnum.Ignore };
+        AddChild(minimap);
+    }
+    public void Refresh() { QueueRedraw(); minimap?.QueueRedraw(); }
+    public partial class MinimapCanvas : Control
+    {
+        readonly GameSession session;
+        readonly MapSpot map;
+        public MinimapCanvas(GameSession s, string key) { session = s; map = MapSpots.All.First(x => x.Key == key); }
+        // PlayerView.Dir uses +sin(yaw) for east; upstream MapArt's north-up
+        // arrow uses -sin. Convert its drawing convention, not the game controls.
+        public override void _Draw() => MapArt.Minimap(this, new Rect2(Vector2.Zero, Size), map, 1,
+            session.View.Eye, -session.View.ViewYaw, 1, spotted: null, rotate: false, viewMetres: 52);
+    }
     public override void _Draw()
     {
         var size = GetViewportRect().Size;

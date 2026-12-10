@@ -1,0 +1,6127 @@
+{
+  "schema": "direct-goal-batch-evidence-v1",
+  "observed_utc": "2026-12-07T05:24:36.830852+00:00",
+  "training": {
+    "status": "complete",
+    "stop_reason": "max_epochs",
+    "updates": 400,
+    "expert_presentations": 51728,
+    "epochs": 8,
+    "elapsed_seconds": 1036.656088622287,
+    "feature_cache_seconds": 50.70110642910004,
+    "selected": {
+      "score": [
+        0,
+        0,
+        -79.200016192
+      ],
+      "checkpoint": "checkpoint-e04-u0200.pt",
+      "sha256": "c4ad000110fe9319174cbc08a8e4012f25db6fcf477cd17eb85eb38b7dc49a57",
+      "selection_version": "success-false-arrival-translation-stall-v2",
+      "scoring_version": "navigation-score-v2",
+      "selection": "closed-loop dev success, false-arrival, then cumulative translation stalls (rotation never resets)"
+    },
+    "train_only_seconds": 253.21474582888186,
+    "dev_seconds": 723.6456447001547,
+    "train_effective_frames_per_second": 204.28510129088963
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "updates": 50,
+      "expert_presentations": 6466,
+      "epoch_expert_frames": 6466,
+      "loss": 0.5162352013587952,
+      "training_seconds": 32.27809158153832,
+      "effective_expert_frames_per_second": 200.32163251244612,
+      "checkpoint": "checkpoint-e01-u0050.pt",
+      "checkpoint_sha256": "ec6e5baee84d364481aae6bd73b323825da1ec3af8d6ec1b39983ed70d065f57",
+      "cuda_peak_bytes": 1084887040
+    },
+    {
+      "epoch": 2,
+      "updates": 100,
+      "expert_presentations": 12932,
+      "epoch_expert_frames": 6466,
+      "loss": 0.32306292682886123,
+      "training_seconds": 32.46620260365307,
+      "effective_expert_frames_per_second": 199.16095759448166,
+      "checkpoint": "checkpoint-e02-u0100.pt",
+      "checkpoint_sha256": "02bf2297417c3f4e423162d26c56c59dadc07fa42155665f2a3a9e8c940afab2",
+      "cuda_peak_bytes": 1084887040,
+      "dev": {
+        "completed": 16,
+        "success": 0,
+        "false_arrivals": 0,
+        "elapsed_seconds": 219.28367709182203
+      }
+    },
+    {
+      "epoch": 3,
+      "updates": 150,
+      "expert_presentations": 19398,
+      "epoch_expert_frames": 6466,
+      "loss": 0.24958914920687675,
+      "training_seconds": 30.621679978445172,
+      "effective_expert_frames_per_second": 211.15758523214484,
+      "checkpoint": "checkpoint-e03-u0150.pt",
+      "checkpoint_sha256": "5be94bb2e67b0737aa820259ca799cf37c2fe6fd188fe45864ecd06f1ab0917c",
+      "cuda_peak_bytes": 1084887040
+    },
+    {
+      "epoch": 4,
+      "updates": 200,
+      "expert_presentations": 25864,
+      "epoch_expert_frames": 6466,
+      "loss": 0.21248163908720016,
+      "training_seconds": 32.084702759981155,
+      "effective_expert_frames_per_second": 201.52906038652662,
+      "checkpoint": "checkpoint-e04-u0200.pt",
+      "checkpoint_sha256": "c4ad000110fe9319174cbc08a8e4012f25db6fcf477cd17eb85eb38b7dc49a57",
+      "cuda_peak_bytes": 1084887040,
+      "dev": {
+        "completed": 16,
+        "success": 0,
+        "false_arrivals": 0,
+        "elapsed_seconds": 158.599199751392
+      }
+    },
+    {
+      "epoch": 5,
+      "updates": 250,
+      "expert_presentations": 32330,
+      "epoch_expert_frames": 6466,
+      "loss": 0.19690667673945428,
+      "training_seconds": 31.326213367283344,
+      "effective_expert_frames_per_second": 206.4086049657377,
+      "checkpoint": "checkpoint-e05-u0250.pt",
+      "checkpoint_sha256": "b77544a860a5349ef6de2e086582d8e779d30b6fae7eb78fd8f7f638936f0946",
+      "cuda_peak_bytes": 1084887040
+    },
+    {
+      "epoch": 6,
+      "updates": 300,
+      "expert_presentations": 38796,
+      "epoch_expert_frames": 6466,
+      "loss": 0.17665769085288047,
+      "training_seconds": 31.055705308914185,
+      "effective_expert_frames_per_second": 208.20650942176505,
+      "checkpoint": "checkpoint-e06-u0300.pt",
+      "checkpoint_sha256": "3a19d42dc1232e40d5e6b3c41de25609db3b76ca91f5e95bd0a35d208e54a553",
+      "cuda_peak_bytes": 1084887040,
+      "dev": {
+        "completed": 16,
+        "success": 0,
+        "false_arrivals": 0,
+        "elapsed_seconds": 172.70112484134734
+      }
+    },
+    {
+      "epoch": 7,
+      "updates": 350,
+      "expert_presentations": 45262,
+      "epoch_expert_frames": 6466,
+      "loss": 0.15664926156401635,
+      "training_seconds": 31.889171984046698,
+      "effective_expert_frames_per_second": 202.76475046874117,
+      "checkpoint": "checkpoint-e07-u0350.pt",
+      "checkpoint_sha256": "1631af62905df03d600f526959cc3162657049a7b296e6c7b496dc7c94ae9105",
+      "cuda_peak_bytes": 1084887040
+    },
+    {
+      "epoch": 8,
+      "updates": 400,
+      "expert_presentations": 51728,
+      "epoch_expert_frames": 6466,
+      "loss": 0.15643167987465859,
+      "training_seconds": 31.492978245019913,
+      "effective_expert_frames_per_second": 205.3156087586759,
+      "checkpoint": "checkpoint-e08-u0400.pt",
+      "checkpoint_sha256": "deefe440bea84368903c3b2582da8ba31a2ee027a7b110c087080135993cd8af",
+      "cuda_peak_bytes": 1084887040,
+      "dev": {
+        "completed": 16,
+        "success": 0,
+        "false_arrivals": 0,
+        "elapsed_seconds": 173.0616430155933
+      }
+    }
+  ],
+  "groups": {
+    "teacher-dev16": {
+      "status": "complete",
+      "error": null,
+      "completed": 16,
+      "success": 16,
+      "false_arrivals": 0,
+      "elapsed_seconds": 87.30677940510213,
+      "controller": "A-continuous-teacher",
+      "model_sha256": null,
+      "learning_updates": 0,
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "success-false-arrival-translation-stall-v2",
+      "episodes": [
+        {
+          "id": "dev-000",
+          "family": "branch-0",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 58,
+          "goal_revision": 1,
+          "first_move_seconds": 0.15,
+          "longest_no_progress_seconds": 0.6999994000000003,
+          "max_segment_no_progress_seconds": 0.6999994000000003,
+          "parking_error_metres": 0.2836248682221451,
+          "path_metres": 9.737907606778,
+          "turn_reversals": 2,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.899998,
+          "independent_observation_hz": 22.621780683417498,
+          "cycle_ms": [
+            40.77193234115839,
+            51.038279384374576,
+            140.8984466269612
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-001",
+          "family": "branch-1",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 38,
+          "goal_revision": 1,
+          "first_move_seconds": 0.2,
+          "longest_no_progress_seconds": 0.6999993,
+          "max_segment_no_progress_seconds": 0.6999993,
+          "parking_error_metres": 0.23765024421722697,
+          "path_metres": 4.067709818015725,
+          "turn_reversals": 4,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 1.8999989,
+          "independent_observation_hz": 26.43468036402712,
+          "cycle_ms": [
+            33.52067340165377,
+            55.2180735394358,
+            101.62090428173545
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-002",
+          "family": "branch-2",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 132,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.7000093999999999,
+          "max_segment_no_progress_seconds": 0.7000093999999999,
+          "parking_error_metres": 0.26577066529964716,
+          "path_metres": 25.318921408168983,
+          "turn_reversals": 22,
+          "movement_releases": 2,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 6.6000314,
+          "independent_observation_hz": 19.784178134627336,
+          "cycle_ms": [
+            39.530723355710506,
+            44.580845721066,
+            82.67704175785174
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-003",
+          "family": "branch-3",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 92,
+          "goal_revision": 1,
+          "first_move_seconds": 0.35000008,
+          "longest_no_progress_seconds": 0.7500077000000003,
+          "max_segment_no_progress_seconds": 0.7500077000000003,
+          "parking_error_metres": 0.29857139633285984,
+          "path_metres": 14.580373409533495,
+          "turn_reversals": 9,
+          "movement_releases": 2,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 4.6000047,
+          "independent_observation_hz": 23.05023609389633,
+          "cycle_ms": [
+            38.52179925888777,
+            44.447634276002645,
+            138.2574588619185
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-004",
+          "family": "branch-0",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 60,
+          "goal_revision": 1,
+          "first_move_seconds": 0.2,
+          "longest_no_progress_seconds": 0.6999993999999998,
+          "max_segment_no_progress_seconds": 0.6999993999999998,
+          "parking_error_metres": 0.22289327520340824,
+          "path_metres": 9.88656636046054,
+          "turn_reversals": 6,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.9999979,
+          "independent_observation_hz": 22.453090917111634,
+          "cycle_ms": [
+            41.34007077664137,
+            44.578135665506096,
+            122.79694367200113
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-005",
+          "family": "branch-1",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 134,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 0.6500087000000008,
+          "max_segment_no_progress_seconds": 0.6500087000000008,
+          "parking_error_metres": 0.31695766732286346,
+          "path_metres": 25.136912891546263,
+          "turn_reversals": 11,
+          "movement_releases": 2,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 6.7000327,
+          "independent_observation_hz": 21.3854682869477,
+          "cycle_ms": [
+            34.933761693537235,
+            42.353223729878664,
+            84.0137547627085
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-006",
+          "family": "midroute-goal-change",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 99,
+          "goal_revision": 2,
+          "first_move_seconds": 2.5499983,
+          "longest_no_progress_seconds": 0.8000105999999994,
+          "max_segment_no_progress_seconds": 0.8000105999999994,
+          "parking_error_metres": 0.3075485229970162,
+          "path_metres": 7.307826157697066,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 4.9500093,
+          "independent_observation_hz": 24.699134841221735,
+          "cycle_ms": [
+            34.82970781624317,
+            43.2702511548996,
+            120.46537283807919
+          ],
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 36,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 39,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-007",
+          "family": "real-action-deviation",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 133,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.7500100000000005,
+          "max_segment_no_progress_seconds": 0.7500100000000005,
+          "parking_error_metres": 0.31992876190555447,
+          "path_metres": 25.780756740474057,
+          "turn_reversals": 10,
+          "movement_releases": 4,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 6.650032,
+          "independent_observation_hz": 19.812768208814077,
+          "cycle_ms": [
+            33.874182030558586,
+            43.00111718475818,
+            579.7242216765928
+          ],
+          "control_events": [
+            {
+              "kind": "takeover",
+              "frame": 31,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "resume",
+              "frame": 38,
+              "goal_revision": 1,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-008",
+          "family": "branch-0",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 61,
+          "goal_revision": 1,
+          "first_move_seconds": 0.30000004,
+          "longest_no_progress_seconds": 0.7499992999999998,
+          "max_segment_no_progress_seconds": 0.7499992999999998,
+          "parking_error_metres": 0.39965503265851055,
+          "path_metres": 9.589394129537986,
+          "turn_reversals": 1,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.0499978,
+          "independent_observation_hz": 23.695517463100675,
+          "cycle_ms": [
+            38.85350935161114,
+            49.26072433590889,
+            138.9070525765418
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-009",
+          "family": "branch-1",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 66,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 0.6999994000000003,
+          "max_segment_no_progress_seconds": 0.6999994000000003,
+          "parking_error_metres": 0.23865846024178536,
+          "path_metres": 10.008105883419327,
+          "turn_reversals": 7,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.2999976,
+          "independent_observation_hz": 22.71008634559306,
+          "cycle_ms": [
+            41.31651483476162,
+            51.66284553706646,
+            125.3955322317776
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-010",
+          "family": "branch-2",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 43,
+          "goal_revision": 1,
+          "first_move_seconds": 0.45000017,
+          "longest_no_progress_seconds": 0.6499993999999998,
+          "max_segment_no_progress_seconds": 0.6499993999999998,
+          "parking_error_metres": 0.3401277038295861,
+          "path_metres": 4.459548160302437,
+          "turn_reversals": 1,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.1499987,
+          "independent_observation_hz": 22.099776043877757,
+          "cycle_ms": [
+            41.77064821124077,
+            56.26279748976229,
+            113.27308453619476
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-011",
+          "family": "branch-3",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 139,
+          "goal_revision": 1,
+          "first_move_seconds": 0.30000004,
+          "longest_no_progress_seconds": 0.7500099999999996,
+          "max_segment_no_progress_seconds": 0.7500099999999996,
+          "parking_error_metres": 0.28572423254054824,
+          "path_metres": 25.968035025739383,
+          "turn_reversals": 18,
+          "movement_releases": 3,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 6.950036,
+          "independent_observation_hz": 21.300114849760845,
+          "cycle_ms": [
+            37.40711882710457,
+            43.35954841226339,
+            76.53994575142883
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-012",
+          "family": "branch-0",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 66,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 0.6999994000000003,
+          "max_segment_no_progress_seconds": 0.6999994000000003,
+          "parking_error_metres": 0.39058456813270354,
+          "path_metres": 10.129362521503198,
+          "turn_reversals": 3,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.2999976,
+          "independent_observation_hz": 22.717490784649055,
+          "cycle_ms": [
+            41.52925405651331,
+            45.64076103270054,
+            119.55260317772587
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-013",
+          "family": "branch-1",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 48,
+          "goal_revision": 1,
+          "first_move_seconds": 0.7,
+          "longest_no_progress_seconds": 0.6999992999999998,
+          "max_segment_no_progress_seconds": 0.6999992999999998,
+          "parking_error_metres": 0.2718896037523061,
+          "path_metres": 4.189334164788657,
+          "turn_reversals": 3,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.3999984,
+          "independent_observation_hz": 23.444937004557605,
+          "cycle_ms": [
+            40.4164819046855,
+            45.33626651391387,
+            113.43945030122998
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-014",
+          "family": "midroute-goal-change",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 72,
+          "goal_revision": 2,
+          "first_move_seconds": 2.0499988,
+          "longest_no_progress_seconds": 0.7499993000000003,
+          "max_segment_no_progress_seconds": 0.7499993000000003,
+          "parking_error_metres": 0.3595611763277034,
+          "path_metres": 3.0292082055607827,
+          "turn_reversals": 5,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.5999973,
+          "independent_observation_hz": 15.272706417164436,
+          "cycle_ms": [
+            40.2931896969676,
+            44.40675489604473,
+            601.1950127221751
+          ],
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 36,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 39,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-015",
+          "family": "real-action-deviation",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 107,
+          "goal_revision": 1,
+          "first_move_seconds": 0.55000013,
+          "longest_no_progress_seconds": 0.7000093999999999,
+          "max_segment_no_progress_seconds": 0.7000093999999999,
+          "parking_error_metres": 0.303447943334207,
+          "path_metres": 15.908355180275489,
+          "turn_reversals": 15,
+          "movement_releases": 4,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 5.3500147,
+          "independent_observation_hz": 21.109122425427742,
+          "cycle_ms": [
+            40.220124647021294,
+            44.66589838266373,
+            339.12615675479117
+          ],
+          "control_events": [
+            {
+              "kind": "takeover",
+              "frame": 31,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "resume",
+              "frame": 38,
+              "goal_revision": 1,
+              "generation": 4
+            }
+          ]
+        }
+      ]
+    },
+    "initial-dev16": {
+      "status": "complete",
+      "error": null,
+      "completed": 16,
+      "success": 0,
+      "false_arrivals": 0,
+      "elapsed_seconds": 105.85345356538892,
+      "controller": "N1-independent",
+      "model_sha256": "52c51a0a747c5f98de68c3693cd5fb21e96af96faa1bf8b45b4209d541a37e81",
+      "learning_updates": 0,
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "success-false-arrival-translation-stall-v2",
+      "episodes": [
+        {
+          "id": "dev-000",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 73,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9999989999999999,
+          "max_segment_no_progress_seconds": 0.9999989999999999,
+          "parking_error_metres": 9.59379719867027,
+          "path_metres": 5.400279652991534,
+          "turn_reversals": 20,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.6499972,
+          "independent_observation_hz": 13.144366901035209,
+          "cycle_ms": [
+            56.537868455052376,
+            111.1534640192985,
+            289.7602166235454
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-001",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 36,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9499991499999999,
+          "max_segment_no_progress_seconds": 0.9499991499999999,
+          "parking_error_metres": 5.995880808449665,
+          "path_metres": 2.6472862317689843,
+          "turn_reversals": 3,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 1.799999,
+          "independent_observation_hz": 12.165605499287578,
+          "cycle_ms": [
+            99.83141906559467,
+            114.83048275113106,
+            123.66581531241535
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-002",
+          "family": "branch-2",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 77,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.949999,
+          "max_segment_no_progress_seconds": 0.949999,
+          "parking_error_metres": 24.252565140381062,
+          "path_metres": 10.982109856981422,
+          "turn_reversals": 17,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.849997,
+          "independent_observation_hz": 15.118572305504085,
+          "cycle_ms": [
+            51.688237115740776,
+            109.15810763835907,
+            121.82232491672036
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-003",
+          "family": "branch-3",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 223,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9499860000000009,
+          "max_segment_no_progress_seconds": 0.9499860000000009,
+          "parking_error_metres": 29.321883110243974,
+          "path_metres": 27.795297498700805,
+          "turn_reversals": 19,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 11.150002,
+          "independent_observation_hz": 17.559065196288522,
+          "cycle_ms": [
+            50.369588658213615,
+            110.75516231358047,
+            124.69902858138084
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-004",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 106,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9000120000000003,
+          "max_segment_no_progress_seconds": 0.9000120000000003,
+          "parking_error_metres": 20.33058186400005,
+          "path_metres": 14.431349947191729,
+          "turn_reversals": 12,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 5.300014,
+          "independent_observation_hz": 16.634243475854028,
+          "cycle_ms": [
+            50.72713736444712,
+            108.21924824267626,
+            111.73843154683709
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-005",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 102,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9000120000000003,
+          "max_segment_no_progress_seconds": 0.9000120000000003,
+          "parking_error_metres": 26.117467912361356,
+          "path_metres": 17.94278623448533,
+          "turn_reversals": 5,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 5.1000113,
+          "independent_observation_hz": 16.422118513829652,
+          "cycle_ms": [
+            50.1047782599926,
+            115.72184721007939,
+            117.09882887080312
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-006",
+          "family": "midroute-goal-change",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 88,
+          "goal_revision": 2,
+          "first_move_seconds": 2.0499988,
+          "longest_no_progress_seconds": 0.9500045999999998,
+          "max_segment_no_progress_seconds": 0.9500045999999998,
+          "parking_error_metres": 18.033902119088605,
+          "path_metres": 5.98293776982694,
+          "turn_reversals": 4,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 4.400002,
+          "independent_observation_hz": 16.307595105470273,
+          "cycle_ms": [
+            50.493293441832066,
+            105.93547187745568,
+            110.73816210031505
+          ],
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 36,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 39,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-007",
+          "family": "real-action-deviation",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 34,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9499991600000001,
+          "max_segment_no_progress_seconds": 0.9499991600000001,
+          "parking_error_metres": 23.725465479235385,
+          "path_metres": 2.6308695642665607,
+          "turn_reversals": 1,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 1.6999991,
+          "independent_observation_hz": 12.138018173738757,
+          "cycle_ms": [
+            93.73590350151062,
+            116.1244829185307,
+            119.29712109267712
+          ],
+          "control_events": [
+            {
+              "kind": "takeover",
+              "frame": 31,
+              "goal_revision": 1,
+              "generation": 2
+            }
+          ]
+        },
+        {
+          "id": "dev-008",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 32,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9999991,
+          "max_segment_no_progress_seconds": 0.9999991,
+          "parking_error_metres": 9.533326423686994,
+          "path_metres": 1.2359118594207448,
+          "turn_reversals": 2,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 1.5999992,
+          "independent_observation_hz": 11.816077710238652,
+          "cycle_ms": [
+            97.72112593054771,
+            111.60702519118786,
+            114.58686286583543
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-009",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 57,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9999989999999999,
+          "max_segment_no_progress_seconds": 0.9999989999999999,
+          "parking_error_metres": 10.580625599017896,
+          "path_metres": 6.636921382872081,
+          "turn_reversals": 4,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.849998,
+          "independent_observation_hz": 14.412458658950293,
+          "cycle_ms": [
+            55.43583445250988,
+            109.38429012894628,
+            116.19299702346325
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-010",
+          "family": "branch-2",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 75,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9999990999999997,
+          "max_segment_no_progress_seconds": 0.9999990999999997,
+          "parking_error_metres": 12.97736527644071,
+          "path_metres": 10.137969530680532,
+          "turn_reversals": 11,
+          "movement_releases": 2,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.7499971,
+          "independent_observation_hz": 14.883670606932883,
+          "cycle_ms": [
+            51.31219141185284,
+            109.96382255107164,
+            125.48613481223587
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-011",
+          "family": "branch-3",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 56,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9999990000000001,
+          "max_segment_no_progress_seconds": 0.9999990000000001,
+          "parking_error_metres": 22.510523122264708,
+          "path_metres": 4.027886433164133,
+          "turn_reversals": 1,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.799998,
+          "independent_observation_hz": 14.6024165413024,
+          "cycle_ms": [
+            50.34957081079483,
+            108.43159118667245,
+            118.18623691797256
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-012",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 27,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9999993199999999,
+          "max_segment_no_progress_seconds": 0.9999993199999999,
+          "parking_error_metres": 10.928999255310778,
+          "path_metres": 0.718652462979389,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 1.3499994,
+          "independent_observation_hz": 10.83158730583754,
+          "cycle_ms": [
+            93.98015215992928,
+            116.9081637635827,
+            123.52712281048296
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-013",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 96,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.8500102999999997,
+          "max_segment_no_progress_seconds": 0.8500102999999997,
+          "parking_error_metres": 12.866884112065204,
+          "path_metres": 17.888270607345913,
+          "turn_reversals": 11,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 4.8000073,
+          "independent_observation_hz": 15.76059515498846,
+          "cycle_ms": [
+            50.52256025373936,
+            109.9081439897418,
+            120.10656818747519
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-014",
+          "family": "midroute-goal-change",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 66,
+          "goal_revision": 2,
+          "first_move_seconds": 2.0499988,
+          "longest_no_progress_seconds": 0.8999992000000003,
+          "max_segment_no_progress_seconds": 0.8999992000000003,
+          "parking_error_metres": 18.027309834997837,
+          "path_metres": 0.8219441669753446,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.2999976,
+          "independent_observation_hz": 14.674947738762157,
+          "cycle_ms": [
+            50.51367823034525,
+            115.91060971841216,
+            129.24279803410172
+          ],
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 36,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 39,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-015",
+          "family": "real-action-deviation",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 71,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9499990999999999,
+          "max_segment_no_progress_seconds": 0.9499990999999999,
+          "parking_error_metres": 18.909961532806964,
+          "path_metres": 8.962014559039496,
+          "turn_reversals": 5,
+          "movement_releases": 3,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.5499973,
+          "independent_observation_hz": 14.788602898173771,
+          "cycle_ms": [
+            52.0365945994854,
+            113.52421529591084,
+            119.57988310605286
+          ],
+          "control_events": [
+            {
+              "kind": "takeover",
+              "frame": 31,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "resume",
+              "frame": 38,
+              "goal_revision": 1,
+              "generation": 4
+            }
+          ]
+        }
+      ]
+    },
+    "r1-teacher-preflight": {
+      "status": "complete",
+      "error": null,
+      "completed": 8,
+      "success": 8,
+      "false_arrivals": 0,
+      "elapsed_seconds": 64.66912536509335,
+      "controller": "A-continuous-teacher",
+      "model_sha256": null,
+      "learning_updates": 0,
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "success-false-arrival-translation-stall-v2",
+      "episodes": [
+        {
+          "id": "dev-000",
+          "family": "branch-0",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 58,
+          "goal_revision": 1,
+          "first_move_seconds": 0.15,
+          "longest_no_progress_seconds": 0.6999994000000003,
+          "max_segment_no_progress_seconds": 0.6999994000000003,
+          "parking_error_metres": 0.2836248682221451,
+          "path_metres": 9.737907606778,
+          "turn_reversals": 2,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.899998,
+          "independent_observation_hz": 23.207170120263577,
+          "cycle_ms": [
+            40.40921293199062,
+            44.64279608801007,
+            141.71565592288968
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-001",
+          "family": "branch-1",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 38,
+          "goal_revision": 1,
+          "first_move_seconds": 0.2,
+          "longest_no_progress_seconds": 0.6999993,
+          "max_segment_no_progress_seconds": 0.6999993,
+          "parking_error_metres": 0.23765024421722697,
+          "path_metres": 4.067709818015725,
+          "turn_reversals": 4,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 1.8999989,
+          "independent_observation_hz": 21.634878489553518,
+          "cycle_ms": [
+            41.48347210139036,
+            71.0122375749051,
+            110.44122984632851
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-002",
+          "family": "branch-2",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 132,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.7000093999999999,
+          "max_segment_no_progress_seconds": 0.7000093999999999,
+          "parking_error_metres": 0.26577066529964716,
+          "path_metres": 25.318921408168983,
+          "turn_reversals": 22,
+          "movement_releases": 2,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 6.6000314,
+          "independent_observation_hz": 19.68319829882944,
+          "cycle_ms": [
+            38.36829029023647,
+            44.17440947145223,
+            88.03372411057339
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-003",
+          "family": "branch-3",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 92,
+          "goal_revision": 1,
+          "first_move_seconds": 0.35000008,
+          "longest_no_progress_seconds": 0.7500077000000003,
+          "max_segment_no_progress_seconds": 0.7500077000000003,
+          "parking_error_metres": 0.29857139633285984,
+          "path_metres": 14.580373409533495,
+          "turn_reversals": 9,
+          "movement_releases": 2,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 4.6000047,
+          "independent_observation_hz": 24.23913727127943,
+          "cycle_ms": [
+            34.91299971938133,
+            43.466557655483484,
+            129.0595089457941
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-006",
+          "family": "midroute-goal-change",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 99,
+          "goal_revision": 2,
+          "first_move_seconds": 2.5499983,
+          "longest_no_progress_seconds": 0.8000105999999994,
+          "max_segment_no_progress_seconds": 0.8000105999999994,
+          "parking_error_metres": 0.3075485229970162,
+          "path_metres": 7.307826157697066,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 4.9500093,
+          "independent_observation_hz": 22.89918201470835,
+          "cycle_ms": [
+            40.606966242194176,
+            44.8666663840413,
+            117.07022607326422
+          ],
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 36,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 39,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-007",
+          "family": "real-action-deviation",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 133,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.7500100000000005,
+          "max_segment_no_progress_seconds": 0.7500100000000005,
+          "parking_error_metres": 0.31992876190555447,
+          "path_metres": 25.780756740474057,
+          "turn_reversals": 10,
+          "movement_releases": 4,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 6.650032,
+          "independent_observation_hz": 18.66998469890159,
+          "cycle_ms": [
+            37.27984242141247,
+            46.95697762072085,
+            588.4948644042063
+          ],
+          "control_events": [
+            {
+              "kind": "takeover",
+              "frame": 31,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "resume",
+              "frame": 38,
+              "goal_revision": 1,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "E07-public-position",
+          "family": "historical-midroute",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 158,
+          "goal_revision": 1,
+          "first_move_seconds": 0.65000004,
+          "longest_no_progress_seconds": 0.6500086999999999,
+          "max_segment_no_progress_seconds": 0.6500086999999999,
+          "parking_error_metres": 0.32352671452286585,
+          "path_metres": 26.983473318859232,
+          "turn_reversals": 18,
+          "movement_releases": 6,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 7.9000487,
+          "independent_observation_hz": 21.049343677366146,
+          "cycle_ms": [
+            39.30056095123291,
+            43.8582549802959,
+            71.32470879703801
+          ],
+          "control_events": []
+        },
+        {
+          "id": "E07-live-switch",
+          "family": "historical-midroute",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 211,
+          "goal_revision": 2,
+          "first_move_seconds": 3.849997,
+          "longest_no_progress_seconds": 0.649989999999999,
+          "max_segment_no_progress_seconds": 0.649989999999999,
+          "parking_error_metres": 0.2871578919026678,
+          "path_metres": 24.85376641103533,
+          "turn_reversals": 26,
+          "movement_releases": 5,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.550011,
+          "independent_observation_hz": 15.767756749375566,
+          "cycle_ms": [
+            40.43382778763771,
+            44.76550314575434,
+            100.50235204398633
+          ],
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 61,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 64,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        }
+      ]
+    },
+    "training/dev-e02": {
+      "status": "complete",
+      "error": null,
+      "completed": 16,
+      "success": 0,
+      "false_arrivals": 0,
+      "elapsed_seconds": 219.28367709182203,
+      "controller": "N1-independent",
+      "model_sha256": "02bf2297417c3f4e423162d26c56c59dadc07fa42155665f2a3a9e8c940afab2",
+      "learning_updates": 0,
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "success-false-arrival-translation-stall-v2",
+      "episodes": [
+        {
+          "id": "dev-000",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 210,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 8.100012600000001,
+          "max_segment_no_progress_seconds": 8.100012600000001,
+          "parking_error_metres": 3.3853343352639227,
+          "path_metres": 11.737120412273319,
+          "turn_reversals": 1,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.500011,
+          "independent_observation_hz": 17.463946465860452,
+          "cycle_ms": [
+            50.818816758692265,
+            60.80140592530369,
+            76.5100669302046
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-001",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 209,
+          "goal_revision": 1,
+          "first_move_seconds": 0.55000013,
+          "longest_no_progress_seconds": 8.1500135,
+          "max_segment_no_progress_seconds": 8.1500135,
+          "parking_error_metres": 9.549558125809122,
+          "path_metres": 8.767036290279387,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.450012,
+          "independent_observation_hz": 18.61226754449292,
+          "cycle_ms": [
+            53.266530856490135,
+            60.58414876461029,
+            113.89064118266043
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-002",
+          "family": "branch-2",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 53,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9999991000000001,
+          "max_segment_no_progress_seconds": 0.9999991000000001,
+          "parking_error_metres": 13.02967386426402,
+          "path_metres": 7.969375284739988,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.6499982,
+          "independent_observation_hz": 13.845936143861323,
+          "cycle_ms": [
+            56.26286752521992,
+            115.35151340067387,
+            126.03000730276105
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-003",
+          "family": "branch-3",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 61,
+          "goal_revision": 1,
+          "first_move_seconds": 0.30000004,
+          "longest_no_progress_seconds": 0.8999991,
+          "max_segment_no_progress_seconds": 0.8999991,
+          "parking_error_metres": 4.693758488376332,
+          "path_metres": 9.266570635667355,
+          "turn_reversals": 2,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.0499978,
+          "independent_observation_hz": 14.982212083419743,
+          "cycle_ms": [
+            50.79230293631554,
+            107.14869014918804,
+            116.84439033269882
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-004",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 215,
+          "goal_revision": 1,
+          "first_move_seconds": 0.2,
+          "longest_no_progress_seconds": 8.1500098,
+          "max_segment_no_progress_seconds": 8.1500098,
+          "parking_error_metres": 3.444060259319981,
+          "path_metres": 12.274933282348167,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.750008,
+          "independent_observation_hz": 18.660472034512175,
+          "cycle_ms": [
+            52.062954753637314,
+            63.96518610417843,
+            71.93365719169371
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-005",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 430,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 8.099877,
+          "max_segment_no_progress_seconds": 8.099877,
+          "parking_error_metres": 5.607446663975292,
+          "path_metres": 44.81880279018327,
+          "turn_reversals": 5,
+          "movement_releases": 4,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 21.499844,
+          "independent_observation_hz": 19.288902975532764,
+          "cycle_ms": [
+            50.174130126833916,
+            58.90399217605591,
+            63.701150622218805
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-006",
+          "family": "midroute-goal-change",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 201,
+          "goal_revision": 2,
+          "first_move_seconds": null,
+          "longest_no_progress_seconds": 8.0500192,
+          "max_segment_no_progress_seconds": 8.0500192,
+          "parking_error_metres": 4.277152893749445,
+          "path_metres": 0.0,
+          "turn_reversals": 0,
+          "movement_releases": 0,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.050018,
+          "independent_observation_hz": 18.28448699379839,
+          "cycle_ms": [
+            53.94208803772926,
+            64.86383266746998,
+            68.62258724868298
+          ],
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 36,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 39,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-007",
+          "family": "real-action-deviation",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 51,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9499990999999999,
+          "max_segment_no_progress_seconds": 0.9499990999999999,
+          "parking_error_metres": 15.369963136074789,
+          "path_metres": 7.6311409993792285,
+          "turn_reversals": 2,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.5499983,
+          "independent_observation_hz": 13.51009495970533,
+          "cycle_ms": [
+            57.94396810233593,
+            113.25405351817608,
+            120.77867891639471
+          ],
+          "control_events": [
+            {
+              "kind": "takeover",
+              "frame": 31,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "resume",
+              "frame": 38,
+              "goal_revision": 1,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-008",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 214,
+          "goal_revision": 1,
+          "first_move_seconds": 0.30000004,
+          "longest_no_progress_seconds": 8.1500097,
+          "max_segment_no_progress_seconds": 8.1500097,
+          "parking_error_metres": 1.7439638874026884,
+          "path_metres": 11.467029394651501,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.700008,
+          "independent_observation_hz": 19.15064855212252,
+          "cycle_ms": [
+            50.3428541123867,
+            58.80056293681264,
+            64.02861960232258
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-009",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "budget_or_control_end",
+          "steps": 500,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 6.549900000000001,
+          "max_segment_no_progress_seconds": 6.549900000000001,
+          "parking_error_metres": 3.7801305537792214,
+          "path_metres": 60.45350057524457,
+          "turn_reversals": 5,
+          "movement_releases": 7,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 24.99979,
+          "independent_observation_hz": 19.025056596327005,
+          "cycle_ms": [
+            50.28114095330238,
+            59.997032303363085,
+            66.72585986554623
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-010",
+          "family": "branch-2",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 304,
+          "goal_revision": 1,
+          "first_move_seconds": 0.2,
+          "longest_no_progress_seconds": 8.099902,
+          "max_segment_no_progress_seconds": 8.099902,
+          "parking_error_metres": 17.278145208748008,
+          "path_metres": 29.53497325907637,
+          "turn_reversals": 4,
+          "movement_releases": 4,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 15.19994,
+          "independent_observation_hz": 19.154388636329678,
+          "cycle_ms": [
+            50.48325750976801,
+            60.7422805391252,
+            66.25716902315615
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-011",
+          "family": "branch-3",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 249,
+          "goal_revision": 1,
+          "first_move_seconds": 0.25,
+          "longest_no_progress_seconds": 8.0999807,
+          "max_segment_no_progress_seconds": 8.0999807,
+          "parking_error_metres": 16.98571342597728,
+          "path_metres": 3.750785879166203,
+          "turn_reversals": 2,
+          "movement_releases": 2,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 12.449982,
+          "independent_observation_hz": 18.739289108194807,
+          "cycle_ms": [
+            51.99747532606125,
+            58.76287259161472,
+            65.18059551715851
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-012",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 193,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 8.1000248,
+          "max_segment_no_progress_seconds": 8.1000248,
+          "parking_error_metres": 5.666490321464194,
+          "path_metres": 4.984927107195441,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 9.650024,
+          "independent_observation_hz": 18.320976146004185,
+          "cycle_ms": [
+            54.5965526252985,
+            62.831207364797564,
+            68.98434899747296
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-013",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 202,
+          "goal_revision": 1,
+          "first_move_seconds": 0.65000004,
+          "longest_no_progress_seconds": 8.1000192,
+          "max_segment_no_progress_seconds": 8.1000192,
+          "parking_error_metres": 7.634011785042548,
+          "path_metres": 6.607009988260723,
+          "turn_reversals": 1,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.100018,
+          "independent_observation_hz": 19.43644525352679,
+          "cycle_ms": [
+            50.10441690683365,
+            58.571115881204605,
+            64.0867506340146
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-014",
+          "family": "midroute-goal-change",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 73,
+          "goal_revision": 2,
+          "first_move_seconds": 2.0499988,
+          "longest_no_progress_seconds": 0.9999989999999999,
+          "max_segment_no_progress_seconds": 0.9999989999999999,
+          "parking_error_metres": 2.761468923929985,
+          "path_metres": 2.7934201659617472,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.6499972,
+          "independent_observation_hz": 14.992511442708881,
+          "cycle_ms": [
+            54.6649806201458,
+            112.62712255120275,
+            116.50645889341831
+          ],
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 36,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 39,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-015",
+          "family": "real-action-deviation",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 268,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 8.099953,
+          "max_segment_no_progress_seconds": 8.099953,
+          "parking_error_metres": 1.8992894663362656,
+          "path_metres": 20.236110739278438,
+          "turn_reversals": 4,
+          "movement_releases": 4,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 13.399967,
+          "independent_observation_hz": 19.446664294812198,
+          "cycle_ms": [
+            50.0378618016839,
+            59.57239596173167,
+            64.6468343958258
+          ],
+          "control_events": [
+            {
+              "kind": "takeover",
+              "frame": 31,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "resume",
+              "frame": 38,
+              "goal_revision": 1,
+              "generation": 4
+            }
+          ]
+        }
+      ]
+    },
+    "training/dev-e04": {
+      "status": "complete",
+      "error": null,
+      "completed": 16,
+      "success": 0,
+      "false_arrivals": 0,
+      "elapsed_seconds": 158.599199751392,
+      "controller": "N1-independent",
+      "model_sha256": "c4ad000110fe9319174cbc08a8e4012f25db6fcf477cd17eb85eb38b7dc49a57",
+      "learning_updates": 0,
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "success-false-arrival-translation-stall-v2",
+      "episodes": [
+        {
+          "id": "dev-000",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 212,
+          "goal_revision": 1,
+          "first_move_seconds": 0.15,
+          "longest_no_progress_seconds": 8.1000117,
+          "max_segment_no_progress_seconds": 8.1000117,
+          "parking_error_metres": 1.368128971607764,
+          "path_metres": 11.357835432064793,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.60001,
+          "independent_observation_hz": 18.42398105020372,
+          "cycle_ms": [
+            49.923150800168514,
+            61.51488982141017,
+            87.922798208892
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-001",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 162,
+          "goal_revision": 1,
+          "first_move_seconds": 3.0499978,
+          "longest_no_progress_seconds": 8.050047996,
+          "max_segment_no_progress_seconds": 8.050047996,
+          "parking_error_metres": 4.271499581299195,
+          "path_metres": 0.039218448838212905,
+          "turn_reversals": 40,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 7.049999999999983,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 8.100048,
+          "independent_observation_hz": 19.169150856595046,
+          "cycle_ms": [
+            50.169242545962334,
+            59.902259148657315,
+            106.65558563545333
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-002",
+          "family": "branch-2",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 48,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.8999990999999998,
+          "max_segment_no_progress_seconds": 0.8999990999999998,
+          "parking_error_metres": 12.770519332613391,
+          "path_metres": 7.742833950749694,
+          "turn_reversals": 2,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.3999984,
+          "independent_observation_hz": 13.987003431463053,
+          "cycle_ms": [
+            51.0301822796464,
+            112.0644242502749,
+            114.66210378333926
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-003",
+          "family": "branch-3",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 275,
+          "goal_revision": 1,
+          "first_move_seconds": 0.30000004,
+          "longest_no_progress_seconds": 8.0999433,
+          "max_segment_no_progress_seconds": 8.0999433,
+          "parking_error_metres": 10.64591911579073,
+          "path_metres": 25.490123892888292,
+          "turn_reversals": 2,
+          "movement_releases": 2,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 13.749962,
+          "independent_observation_hz": 19.569727714094125,
+          "cycle_ms": [
+            50.15924200415611,
+            60.20265966653824,
+            66.34769361466168
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-004",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 212,
+          "goal_revision": 1,
+          "first_move_seconds": 0.2,
+          "longest_no_progress_seconds": 8.1000117,
+          "max_segment_no_progress_seconds": 8.1000117,
+          "parking_error_metres": 3.5997612115445192,
+          "path_metres": 11.485584844922743,
+          "turn_reversals": 0,
+          "movement_releases": 2,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.60001,
+          "independent_observation_hz": 19.482560683296693,
+          "cycle_ms": [
+            50.102539360523224,
+            58.74490970745683,
+            66.25269610434769
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-005",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 62,
+          "goal_revision": 1,
+          "first_move_seconds": 0.55000013,
+          "longest_no_progress_seconds": 0.9499991000000003,
+          "max_segment_no_progress_seconds": 0.9499991000000003,
+          "parking_error_metres": 13.822090855221559,
+          "path_metres": 7.958890558848585,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.0999978,
+          "independent_observation_hz": 14.810518664243943,
+          "cycle_ms": [
+            53.92657034099102,
+            112.45407657697797,
+            116.48731397464871
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-006",
+          "family": "midroute-goal-change",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 56,
+          "goal_revision": 2,
+          "first_move_seconds": null,
+          "longest_no_progress_seconds": 0.7999992,
+          "max_segment_no_progress_seconds": 0.7999992,
+          "parking_error_metres": 8.10921659246102,
+          "path_metres": 0.0,
+          "turn_reversals": 0,
+          "movement_releases": 0,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.799998,
+          "independent_observation_hz": 14.162052879965895,
+          "cycle_ms": [
+            56.952220387756824,
+            116.21213657781482,
+            118.79236344248056
+          ],
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 36,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 39,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-007",
+          "family": "real-action-deviation",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 69,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9499990999999999,
+          "max_segment_no_progress_seconds": 0.9499990999999999,
+          "parking_error_metres": 14.788494764297576,
+          "path_metres": 10.480227650131987,
+          "turn_reversals": 1,
+          "movement_releases": 3,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.4499974,
+          "independent_observation_hz": 15.060893567160148,
+          "cycle_ms": [
+            50.43730512261391,
+            114.75366503000258,
+            117.02204793691635
+          ],
+          "control_events": [
+            {
+              "kind": "takeover",
+              "frame": 31,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "resume",
+              "frame": 38,
+              "goal_revision": 1,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-008",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 70,
+          "goal_revision": 1,
+          "first_move_seconds": 0.30000004,
+          "longest_no_progress_seconds": 0.8999991999999999,
+          "max_segment_no_progress_seconds": 0.8999991999999999,
+          "parking_error_metres": 2.70532237722752,
+          "path_metres": 12.03289591542161,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.4999974,
+          "independent_observation_hz": 15.336027469899573,
+          "cycle_ms": [
+            50.152954645454884,
+            114.8808986879885,
+            117.50113792717457
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-009",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 210,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 8.100012600000001,
+          "max_segment_no_progress_seconds": 8.100012600000001,
+          "parking_error_metres": 1.7677986557880725,
+          "path_metres": 8.545448730030229,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.500011,
+          "independent_observation_hz": 19.851676776706643,
+          "cycle_ms": [
+            49.956100061535835,
+            56.84274192899465,
+            59.28487066179514
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-010",
+          "family": "branch-2",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 248,
+          "goal_revision": 1,
+          "first_move_seconds": 0.2,
+          "longest_no_progress_seconds": 8.0999813,
+          "max_segment_no_progress_seconds": 8.0999813,
+          "parking_error_metres": 7.730017801449114,
+          "path_metres": 15.85485951830387,
+          "turn_reversals": 1,
+          "movement_releases": 3,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 12.399982,
+          "independent_observation_hz": 19.619743444245486,
+          "cycle_ms": [
+            49.6220700442791,
+            59.13758724927902,
+            67.98718137666583
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-011",
+          "family": "branch-3",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 52,
+          "goal_revision": 1,
+          "first_move_seconds": 0.25,
+          "longest_no_progress_seconds": 0.8999990999999998,
+          "max_segment_no_progress_seconds": 0.8999990999999998,
+          "parking_error_metres": 15.326243674944978,
+          "path_metres": 7.073377233890231,
+          "turn_reversals": 1,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.5999982,
+          "independent_observation_hz": 13.078867444086557,
+          "cycle_ms": [
+            59.5516012981534,
+            117.2805005684495,
+            129.4875478371978
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-012",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 219,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 8.150007,
+          "max_segment_no_progress_seconds": 8.150007,
+          "parking_error_metres": 2.9044563442560105,
+          "path_metres": 11.73467782465499,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.950005,
+          "independent_observation_hz": 19.117487365001608,
+          "cycle_ms": [
+            50.60155317187309,
+            58.6586520075798,
+            65.57608012109995
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-013",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 162,
+          "goal_revision": 1,
+          "first_move_seconds": null,
+          "longest_no_progress_seconds": 8.050047996,
+          "max_segment_no_progress_seconds": 8.050047996,
+          "parking_error_metres": 4.459604946977648,
+          "path_metres": 0.0,
+          "turn_reversals": 35,
+          "movement_releases": 0,
+          "stationary_oscillation_seconds": 6.499999999999985,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 8.100048,
+          "independent_observation_hz": 18.978814594714255,
+          "cycle_ms": [
+            50.63765123486519,
+            60.530683863908045,
+            82.21902888268171
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-014",
+          "family": "midroute-goal-change",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 264,
+          "goal_revision": 2,
+          "first_move_seconds": 2.0499988,
+          "longest_no_progress_seconds": 8.0999587,
+          "max_segment_no_progress_seconds": 8.0999587,
+          "parking_error_metres": 3.079922865802445,
+          "path_metres": 10.694593138854664,
+          "turn_reversals": 0,
+          "movement_releases": 3,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 13.19997,
+          "independent_observation_hz": 20.33786337364178,
+          "cycle_ms": [
+            49.569180235266685,
+            57.46432486921549,
+            64.38006687909366
+          ],
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 36,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 39,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-015",
+          "family": "real-action-deviation",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 79,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 0.9499991000000003,
+          "max_segment_no_progress_seconds": 0.9499991000000003,
+          "parking_error_metres": 4.548761819250785,
+          "path_metres": 10.917371324614688,
+          "turn_reversals": 1,
+          "movement_releases": 3,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.949997,
+          "independent_observation_hz": 15.742646931367977,
+          "cycle_ms": [
+            50.76134204864502,
+            109.63607467710972,
+            120.58957241475582
+          ],
+          "control_events": [
+            {
+              "kind": "takeover",
+              "frame": 31,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "resume",
+              "frame": 38,
+              "goal_revision": 1,
+              "generation": 4
+            }
+          ]
+        }
+      ]
+    },
+    "training/dev-e06": {
+      "status": "complete",
+      "error": null,
+      "completed": 16,
+      "success": 0,
+      "false_arrivals": 0,
+      "elapsed_seconds": 172.70112484134734,
+      "controller": "N1-independent",
+      "model_sha256": "3a19d42dc1232e40d5e6b3c41de25609db3b76ca91f5e95bd0a35d208e54a553",
+      "learning_updates": 0,
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "success-false-arrival-translation-stall-v2",
+      "episodes": [
+        {
+          "id": "dev-000",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 210,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 8.0500126,
+          "max_segment_no_progress_seconds": 8.0500126,
+          "parking_error_metres": 1.2423690338406566,
+          "path_metres": 11.234124032769872,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.500011,
+          "independent_observation_hz": 18.822811145946318,
+          "cycle_ms": [
+            49.55526255071163,
+            58.965324610471725,
+            73.95042557269332
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-001",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 162,
+          "goal_revision": 1,
+          "first_move_seconds": 3.2499976,
+          "longest_no_progress_seconds": 8.050047996,
+          "max_segment_no_progress_seconds": 8.050047996,
+          "parking_error_metres": 4.271499581299195,
+          "path_metres": 0.039218448838212905,
+          "turn_reversals": 55,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 7.049999999999983,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 8.100048,
+          "independent_observation_hz": 20.095005207152568,
+          "cycle_ms": [
+            49.09922648221254,
+            58.790649101138115,
+            101.20503088459348
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-002",
+          "family": "branch-2",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 53,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9999991000000001,
+          "max_segment_no_progress_seconds": 0.9999991000000001,
+          "parking_error_metres": 13.4217604516758,
+          "path_metres": 8.084910297903201,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.6499982,
+          "independent_observation_hz": 14.852062451331763,
+          "cycle_ms": [
+            51.86344496905804,
+            104.55540791153906,
+            112.96470478177069
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-003",
+          "family": "branch-3",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 278,
+          "goal_revision": 1,
+          "first_move_seconds": 0.30000004,
+          "longest_no_progress_seconds": 8.099939299999999,
+          "max_segment_no_progress_seconds": 8.099939299999999,
+          "parking_error_metres": 11.447323234464122,
+          "path_metres": 26.708902240263512,
+          "turn_reversals": 2,
+          "movement_releases": 2,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 13.89996,
+          "independent_observation_hz": 20.248720577152074,
+          "cycle_ms": [
+            49.281155690550804,
+            58.06418219581246,
+            63.69090383872391
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-004",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 208,
+          "goal_revision": 1,
+          "first_move_seconds": 0.2,
+          "longest_no_progress_seconds": 8.1000145,
+          "max_segment_no_progress_seconds": 8.1000145,
+          "parking_error_metres": 1.041001699051856,
+          "path_metres": 9.886336579478405,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.400013,
+          "independent_observation_hz": 19.59204885856486,
+          "cycle_ms": [
+            50.07686838507652,
+            58.424636255949736,
+            65.27541693300009
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-005",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 259,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 8.099965999999998,
+          "max_segment_no_progress_seconds": 8.099965999999998,
+          "parking_error_metres": 2.772211526351265,
+          "path_metres": 22.804326615985246,
+          "turn_reversals": 2,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 12.949974,
+          "independent_observation_hz": 20.055274384795617,
+          "cycle_ms": [
+            49.530161544680595,
+            58.70457664132118,
+            66.8472027778625
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-006",
+          "family": "midroute-goal-change",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 54,
+          "goal_revision": 2,
+          "first_move_seconds": null,
+          "longest_no_progress_seconds": 0.6999993000000002,
+          "max_segment_no_progress_seconds": 0.6999993000000002,
+          "parking_error_metres": 8.105488446062711,
+          "path_metres": 0.0,
+          "turn_reversals": 0,
+          "movement_releases": 0,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.6999981,
+          "independent_observation_hz": 13.582832283961233,
+          "cycle_ms": [
+            53.35911922156811,
+            114.61787689477205,
+            118.95753765478729
+          ],
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 36,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 39,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-007",
+          "family": "real-action-deviation",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 69,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9499990999999999,
+          "max_segment_no_progress_seconds": 0.9499990999999999,
+          "parking_error_metres": 14.788494764297576,
+          "path_metres": 10.480227650131987,
+          "turn_reversals": 1,
+          "movement_releases": 3,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.4499974,
+          "independent_observation_hz": 14.957511272893662,
+          "cycle_ms": [
+            56.524764746427536,
+            104.99983765184878,
+            111.92667052149773
+          ],
+          "control_events": [
+            {
+              "kind": "takeover",
+              "frame": 31,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "resume",
+              "frame": 38,
+              "goal_revision": 1,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-008",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 212,
+          "goal_revision": 1,
+          "first_move_seconds": 0.30000004,
+          "longest_no_progress_seconds": 8.1000117,
+          "max_segment_no_progress_seconds": 8.1000117,
+          "parking_error_metres": 0.9405281906415267,
+          "path_metres": 10.9124440733868,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.60001,
+          "independent_observation_hz": 19.24845012529254,
+          "cycle_ms": [
+            50.153751857578754,
+            59.142079669982195,
+            67.41463761776683
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-009",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 207,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 8.1000154,
+          "max_segment_no_progress_seconds": 8.1000154,
+          "parking_error_metres": 1.558031601377002,
+          "path_metres": 8.766878710980292,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.350014,
+          "independent_observation_hz": 19.96062025928993,
+          "cycle_ms": [
+            49.70798082649708,
+            59.45895481854676,
+            68.05166620761155
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-010",
+          "family": "branch-2",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 158,
+          "goal_revision": 1,
+          "first_move_seconds": 0.2,
+          "longest_no_progress_seconds": 1.8999982,
+          "max_segment_no_progress_seconds": 1.8999982,
+          "parking_error_metres": 2.244173478450839,
+          "path_metres": 19.996090367152586,
+          "turn_reversals": 4,
+          "movement_releases": 5,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 7.9000487,
+          "independent_observation_hz": 17.920540175406465,
+          "cycle_ms": [
+            49.97639264911413,
+            102.71370615810159,
+            111.92466480657464
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-011",
+          "family": "branch-3",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 56,
+          "goal_revision": 1,
+          "first_move_seconds": 0.25,
+          "longest_no_progress_seconds": 0.8999991,
+          "max_segment_no_progress_seconds": 0.8999991,
+          "parking_error_metres": 15.268067008598857,
+          "path_metres": 8.170246875345905,
+          "turn_reversals": 1,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.799998,
+          "independent_observation_hz": 13.44010588443251,
+          "cycle_ms": [
+            58.98166820406914,
+            117.4439312890172,
+            123.17744605243206
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-012",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 213,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 8.0500108,
+          "max_segment_no_progress_seconds": 8.0500108,
+          "parking_error_metres": 1.1350160462023882,
+          "path_metres": 10.007593909490073,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.650009,
+          "independent_observation_hz": 19.34013460492687,
+          "cycle_ms": [
+            50.12878775596619,
+            59.056682139635086,
+            66.49604022502898
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-013",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 209,
+          "goal_revision": 1,
+          "first_move_seconds": 0.35000008,
+          "longest_no_progress_seconds": 8.1000135,
+          "max_segment_no_progress_seconds": 8.1000135,
+          "parking_error_metres": 4.090996168116454,
+          "path_metres": 0.49673194771717766,
+          "turn_reversals": 6,
+          "movement_releases": 3,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.450012,
+          "independent_observation_hz": 19.939324353216495,
+          "cycle_ms": [
+            49.73827488720417,
+            58.308422192931175,
+            67.28949427604672
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-014",
+          "family": "midroute-goal-change",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 62,
+          "goal_revision": 2,
+          "first_move_seconds": 2.0499988,
+          "longest_no_progress_seconds": 0.9999991000000001,
+          "max_segment_no_progress_seconds": 0.9999991000000001,
+          "parking_error_metres": 2.620299351465603,
+          "path_metres": 0.20572708404689172,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.0999978,
+          "independent_observation_hz": 14.608188837509326,
+          "cycle_ms": [
+            56.85423593968153,
+            108.43377169221638,
+            120.31188022345304
+          ],
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 36,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 39,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-015",
+          "family": "real-action-deviation",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 233,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 0.9999849999999988,
+          "max_segment_no_progress_seconds": 0.9999849999999988,
+          "parking_error_metres": 4.339899900552883,
+          "path_metres": 44.44802635171979,
+          "turn_reversals": 7,
+          "movement_releases": 7,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 11.649994,
+          "independent_observation_hz": 18.28761756499471,
+          "cycle_ms": [
+            49.87245239317417,
+            108.13564248383045,
+            115.28725408017641
+          ],
+          "control_events": [
+            {
+              "kind": "takeover",
+              "frame": 31,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "resume",
+              "frame": 38,
+              "goal_revision": 1,
+              "generation": 4
+            }
+          ]
+        }
+      ]
+    },
+    "training/dev-e08": {
+      "status": "complete",
+      "error": null,
+      "completed": 16,
+      "success": 0,
+      "false_arrivals": 0,
+      "elapsed_seconds": 173.0616430155933,
+      "controller": "N1-independent",
+      "model_sha256": "deefe440bea84368903c3b2582da8ba31a2ee027a7b110c087080135993cd8af",
+      "learning_updates": 0,
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "success-false-arrival-translation-stall-v2",
+      "episodes": [
+        {
+          "id": "dev-000",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 206,
+          "goal_revision": 1,
+          "first_move_seconds": 0.15,
+          "longest_no_progress_seconds": 8.100015899999999,
+          "max_segment_no_progress_seconds": 8.100015899999999,
+          "parking_error_metres": 0.572399088560933,
+          "path_metres": 10.387016404458786,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.3000145,
+          "independent_observation_hz": 18.371757174594563,
+          "cycle_ms": [
+            50.018470734357834,
+            60.49981852993369,
+            89.83909040689447
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-001",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 162,
+          "goal_revision": 1,
+          "first_move_seconds": null,
+          "longest_no_progress_seconds": 8.050047996,
+          "max_segment_no_progress_seconds": 8.050047996,
+          "parking_error_metres": 4.303750833411708,
+          "path_metres": 0.0,
+          "turn_reversals": 4,
+          "movement_releases": 0,
+          "stationary_oscillation_seconds": 0.6,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 8.100048,
+          "independent_observation_hz": 19.188697427934923,
+          "cycle_ms": [
+            50.19136890769005,
+            59.246255923062556,
+            108.6723215691744
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-002",
+          "family": "branch-2",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 53,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9999991000000001,
+          "max_segment_no_progress_seconds": 0.9999991000000001,
+          "parking_error_metres": 13.02967386426402,
+          "path_metres": 7.969375284739988,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.6499982,
+          "independent_observation_hz": 14.02101700614344,
+          "cycle_ms": [
+            56.63072131574154,
+            108.39016623795033,
+            111.44845724105834
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-003",
+          "family": "branch-3",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 281,
+          "goal_revision": 1,
+          "first_move_seconds": 0.30000004,
+          "longest_no_progress_seconds": 8.0499336,
+          "max_segment_no_progress_seconds": 8.0499336,
+          "parking_error_metres": 12.165875707897802,
+          "path_metres": 27.155085364633916,
+          "turn_reversals": 2,
+          "movement_releases": 2,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 14.049957,
+          "independent_observation_hz": 19.253366293099965,
+          "cycle_ms": [
+            50.19911751151085,
+            60.94281189143658,
+            68.43121834099293
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-004",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 207,
+          "goal_revision": 1,
+          "first_move_seconds": 0.2,
+          "longest_no_progress_seconds": 8.150015400000001,
+          "max_segment_no_progress_seconds": 8.150015400000001,
+          "parking_error_metres": 1.0289514011760281,
+          "path_metres": 10.116760180490694,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.350014,
+          "independent_observation_hz": 19.945590518262073,
+          "cycle_ms": [
+            49.37836155295372,
+            58.337269723415375,
+            67.23564770072699
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-005",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 62,
+          "goal_revision": 1,
+          "first_move_seconds": 0.55000013,
+          "longest_no_progress_seconds": 0.9499991000000003,
+          "max_segment_no_progress_seconds": 0.9499991000000003,
+          "parking_error_metres": 13.822090855221559,
+          "path_metres": 7.958890558848585,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.0999978,
+          "independent_observation_hz": 14.162289291899102,
+          "cycle_ms": [
+            54.729195311665535,
+            115.83942249417305,
+            125.8286925405264
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-006",
+          "family": "midroute-goal-change",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 54,
+          "goal_revision": 2,
+          "first_move_seconds": null,
+          "longest_no_progress_seconds": 0.6999993000000002,
+          "max_segment_no_progress_seconds": 0.6999993000000002,
+          "parking_error_metres": 8.105488446062711,
+          "path_metres": 0.0,
+          "turn_reversals": 0,
+          "movement_releases": 0,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.6999981,
+          "independent_observation_hz": 14.11139759762876,
+          "cycle_ms": [
+            52.99999378621578,
+            109.59051847457886,
+            119.05937122181057
+          ],
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 36,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 39,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-007",
+          "family": "real-action-deviation",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 200,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 8.1000201,
+          "max_segment_no_progress_seconds": 8.1000201,
+          "parking_error_metres": 21.731169356446223,
+          "path_metres": 0.9001469186275697,
+          "turn_reversals": 0,
+          "movement_releases": 2,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.000019,
+          "independent_observation_hz": 19.80878704471502,
+          "cycle_ms": [
+            49.83931966125965,
+            58.21269592270255,
+            60.771913807838814
+          ],
+          "control_events": [
+            {
+              "kind": "takeover",
+              "frame": 31,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "resume",
+              "frame": 38,
+              "goal_revision": 1,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-008",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 209,
+          "goal_revision": 1,
+          "first_move_seconds": 0.30000004,
+          "longest_no_progress_seconds": 8.1000135,
+          "max_segment_no_progress_seconds": 8.1000135,
+          "parking_error_metres": 0.966328426473787,
+          "path_metres": 10.387031879686676,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.450012,
+          "independent_observation_hz": 18.989222962161282,
+          "cycle_ms": [
+            50.43841153383255,
+            58.51561240851879,
+            67.25287407636641
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-009",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 204,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 8.1000173,
+          "max_segment_no_progress_seconds": 8.1000173,
+          "parking_error_metres": 2.335863771710786,
+          "path_metres": 7.956878980829162,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.200016,
+          "independent_observation_hz": 20.462287471533347,
+          "cycle_ms": [
+            49.405637197196484,
+            58.345822244882584,
+            60.80628167837858
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-010",
+          "family": "branch-2",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 194,
+          "goal_revision": 1,
+          "first_move_seconds": 0.2,
+          "longest_no_progress_seconds": 8.1500248,
+          "max_segment_no_progress_seconds": 8.1500248,
+          "parking_error_metres": 6.087710080154018,
+          "path_metres": 6.603980101002076,
+          "turn_reversals": 1,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 9.700024,
+          "independent_observation_hz": 19.068574537427953,
+          "cycle_ms": [
+            50.31113978475332,
+            59.74424537271261,
+            76.49587422609305
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-011",
+          "family": "branch-3",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 61,
+          "goal_revision": 1,
+          "first_move_seconds": 0.30000004,
+          "longest_no_progress_seconds": 0.8999991,
+          "max_segment_no_progress_seconds": 0.8999991,
+          "parking_error_metres": 15.302335525536202,
+          "path_metres": 9.264604742188283,
+          "turn_reversals": 1,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.0499978,
+          "independent_observation_hz": 14.469961223997434,
+          "cycle_ms": [
+            53.854020312428474,
+            116.1480974406004,
+            120.56199386715889
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-012",
+          "family": "branch-0",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 216,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 8.1000089,
+          "max_segment_no_progress_seconds": 8.1000089,
+          "parking_error_metres": 0.7512029821935685,
+          "path_metres": 11.196865785510127,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.800007,
+          "independent_observation_hz": 19.48718183863649,
+          "cycle_ms": [
+            50.139482133090496,
+            59.555232524871826,
+            69.33054644614455
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-013",
+          "family": "branch-1",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 162,
+          "goal_revision": 1,
+          "first_move_seconds": null,
+          "longest_no_progress_seconds": 8.050047996,
+          "max_segment_no_progress_seconds": 8.050047996,
+          "parking_error_metres": 4.459604946977648,
+          "path_metres": 0.0,
+          "turn_reversals": 3,
+          "movement_releases": 0,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 8.100048,
+          "independent_observation_hz": 18.999210405600646,
+          "cycle_ms": [
+            50.33913627266884,
+            59.51368845999241,
+            78.39758424088312
+          ],
+          "control_events": []
+        },
+        {
+          "id": "dev-014",
+          "family": "midroute-goal-change",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 201,
+          "goal_revision": 2,
+          "first_move_seconds": null,
+          "longest_no_progress_seconds": 8.0500192,
+          "max_segment_no_progress_seconds": 8.0500192,
+          "parking_error_metres": 11.072173220309056,
+          "path_metres": 0.0,
+          "turn_reversals": 0,
+          "movement_releases": 0,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.050018,
+          "independent_observation_hz": 19.01644792161689,
+          "cycle_ms": [
+            50.267063081264496,
+            59.90317091345787,
+            71.58383913338184
+          ],
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 36,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 39,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-015",
+          "family": "real-action-deviation",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "steps": 200,
+          "goal_revision": 1,
+          "first_move_seconds": 0.5000002,
+          "longest_no_progress_seconds": 8.1000201,
+          "max_segment_no_progress_seconds": 8.1000201,
+          "parking_error_metres": 12.211397660578482,
+          "path_metres": 2.2502772405171836,
+          "turn_reversals": 1,
+          "movement_releases": 2,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.000019,
+          "independent_observation_hz": 18.7480855374357,
+          "cycle_ms": [
+            53.74904442578554,
+            58.53281719610095,
+            65.73129480704625
+          ],
+          "control_events": [
+            {
+              "kind": "takeover",
+              "frame": 31,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "resume",
+              "frame": 38,
+              "goal_revision": 1,
+              "generation": 4
+            }
+          ]
+        }
+      ]
+    },
+    "n2-model4": {
+      "status": "complete",
+      "error": null,
+      "completed": 4,
+      "success": 0,
+      "false_arrivals": 0,
+      "elapsed_seconds": 31.059233175590634,
+      "controller": "N1-independent",
+      "model_sha256": "c4ad000110fe9319174cbc08a8e4012f25db6fcf477cd17eb85eb38b7dc49a57",
+      "learning_updates": 0,
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "success-false-arrival-translation-stall-v2",
+      "episodes": [
+        {
+          "id": "dev-006",
+          "family": "midroute-goal-change",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 56,
+          "goal_revision": 2,
+          "first_move_seconds": null,
+          "longest_no_progress_seconds": 0.7999992,
+          "max_segment_no_progress_seconds": 0.7999992,
+          "parking_error_metres": 8.10921659246102,
+          "path_metres": 0.0,
+          "turn_reversals": 0,
+          "movement_releases": 0,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.799998,
+          "independent_observation_hz": 11.391455314904565,
+          "cycle_ms": [
+            58.989448472857475,
+            128.9705759845674,
+            423.2420922257024
+          ],
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 36,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 39,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "dev-007",
+          "family": "real-action-deviation",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 69,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.9499990999999999,
+          "max_segment_no_progress_seconds": 0.9499990999999999,
+          "parking_error_metres": 14.788494764297576,
+          "path_metres": 10.480227650131987,
+          "turn_reversals": 1,
+          "movement_releases": 3,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 3.4499974,
+          "independent_observation_hz": 14.193165514154556,
+          "cycle_ms": [
+            58.79345163702965,
+            115.58928564190865,
+            119.15363617241381
+          ],
+          "control_events": [
+            {
+              "kind": "takeover",
+              "frame": 31,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "resume",
+              "frame": 38,
+              "goal_revision": 1,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "E07-public-position",
+          "family": "historical-midroute",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 45,
+          "goal_revision": 1,
+          "first_move_seconds": 0.1,
+          "longest_no_progress_seconds": 0.8999992000000001,
+          "max_segment_no_progress_seconds": 0.8999992000000001,
+          "parking_error_metres": 13.578361905005185,
+          "path_metres": 4.10239538890233,
+          "turn_reversals": 3,
+          "movement_releases": 2,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.2499986,
+          "independent_observation_hz": 13.11207421725061,
+          "cycle_ms": [
+            63.11051361262798,
+            108.72546806931496,
+            115.02821408212186
+          ],
+          "control_events": []
+        },
+        {
+          "id": "E07-live-switch",
+          "family": "historical-midroute",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "steps": 48,
+          "goal_revision": 1,
+          "first_move_seconds": 1.0999997,
+          "longest_no_progress_seconds": 1.049999696,
+          "max_segment_no_progress_seconds": 1.049999696,
+          "parking_error_metres": 33.351761908419,
+          "path_metres": 1.167643118292239,
+          "turn_reversals": 1,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 2.3999984,
+          "independent_observation_hz": 13.211992460296841,
+          "cycle_ms": [
+            63.547384925186634,
+            115.21472502499819,
+            116.69033043086529
+          ],
+          "control_events": []
+        }
+      ]
+    },
+    "rt-teacher2": {
+      "status": "complete",
+      "error": null,
+      "completed": 2,
+      "success": 2,
+      "seconds": 17.256268713623285,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "episodes": [
+        {
+          "id": "dev-000",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "error": null,
+          "first_move_seconds": 0.30000004,
+          "longest_no_progress_seconds": 0.6999993,
+          "parking_error_metres": 0.17126098762383404,
+          "path_metres": 9.964108306852308,
+          "turn_reversals": 13,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "elapsed_sim_seconds": 3.0499978,
+          "independent_observation_hz": 19.853205504140227,
+          "cycle_ms": [
+            49.976494163274765,
+            52.28588003665208,
+            64.44322597235434
+          ],
+          "observation_to_effect_ms": [
+            61.866164207458496,
+            63.188659213483334,
+            65.77235309407114
+          ],
+          "image_age_ms": [
+            16.06632024049759,
+            21.531734615564346,
+            27.231417968869188
+          ],
+          "inference_ms": [
+            12.379331514239311,
+            12.698715552687645,
+            33.60930234193795
+          ],
+          "skipped_observations": 0,
+          "setup_seconds": 1.6122630275785923,
+          "control_events": [],
+          "execution": {
+            "submitted": 61,
+            "accepted": 60,
+            "eligible_commands": 60,
+            "miss_fraction_submitted": 0.01639344262295082,
+            "miss_fraction_eligible": 0.016666666666666666,
+            "complete_physical_history": true,
+            "train_eligible": false,
+            "executed_whole_count": 59,
+            "accepted_partial_count": 1,
+            "controller_stopped_before_execution_count": 0,
+            "controller_stopped_after_partial_count": 1,
+            "accepted_cancelled_before_execution_count": 0,
+            "accepted_cancelled_after_partial_count": 0,
+            "late_commands_count": 1,
+            "missed_commands_count": 1,
+            "unexplained_unexecuted_count": 0
+          },
+          "terminal_closure": {
+            "history_complete": true,
+            "final_tick": 184,
+            "held_action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "running": false,
+            "reset_required": true,
+            "reason": "controller_pause"
+          }
+        },
+        {
+          "id": "dev-001",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "error": null,
+          "first_move_seconds": 0.35000008,
+          "longest_no_progress_seconds": 0.6999994,
+          "parking_error_metres": 0.1799406472569508,
+          "path_metres": 4.1765897149591975,
+          "turn_reversals": 6,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "elapsed_sim_seconds": 2.0499988,
+          "independent_observation_hz": 19.819977470213175,
+          "cycle_ms": [
+            50.067951902747154,
+            58.37243180721998,
+            58.57473749667406
+          ],
+          "observation_to_effect_ms": [
+            61.275397427380085,
+            69.86827701330184,
+            74.8075588233769
+          ],
+          "image_age_ms": [
+            12.589924037456512,
+            14.779187738895416,
+            23.351421579718604
+          ],
+          "inference_ms": [
+            12.44661957025528,
+            13.494214043021202,
+            44.54208090901382
+          ],
+          "skipped_observations": 0,
+          "setup_seconds": 0.5708481222391129,
+          "control_events": [],
+          "execution": {
+            "submitted": 41,
+            "accepted": 40,
+            "eligible_commands": 40,
+            "miss_fraction_submitted": 0.024390243902439025,
+            "miss_fraction_eligible": 0.025,
+            "complete_physical_history": true,
+            "train_eligible": false,
+            "executed_whole_count": 39,
+            "accepted_partial_count": 1,
+            "controller_stopped_before_execution_count": 0,
+            "controller_stopped_after_partial_count": 1,
+            "accepted_cancelled_before_execution_count": 0,
+            "accepted_cancelled_after_partial_count": 0,
+            "late_commands_count": 1,
+            "missed_commands_count": 1,
+            "unexplained_unexecuted_count": 0
+          },
+          "terminal_closure": {
+            "history_complete": true,
+            "final_tick": 124,
+            "held_action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "running": false,
+            "reset_required": true,
+            "reason": "controller_pause"
+          }
+        }
+      ]
+    },
+    "rt-model2": {
+      "status": "complete",
+      "error": null,
+      "completed": 2,
+      "success": 0,
+      "seconds": 28.752365911379457,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "episodes": [
+        {
+          "id": "dev-000",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "localization_uncertain",
+          "error": null,
+          "first_move_seconds": 0.40000013,
+          "longest_no_progress_seconds": 0.9999991000000001,
+          "parking_error_metres": 2.3320405324170155,
+          "path_metres": 10.979864601172551,
+          "turn_reversals": 1,
+          "movement_releases": 2,
+          "stationary_oscillation_seconds": 0.0,
+          "elapsed_sim_seconds": 3.5999973,
+          "independent_observation_hz": 17.038612696402964,
+          "cycle_ms": [
+            50.0521007925272,
+            100.3131415694952,
+            101.52806602418423
+          ],
+          "observation_to_effect_ms": [
+            66.45916495472193,
+            67.38993432372808,
+            68.96016960963607
+          ],
+          "image_age_ms": [
+            13.411466032266617,
+            44.6732509881258,
+            57.51838013529776
+          ],
+          "inference_ms": [
+            24.573877453804016,
+            80.75972087681293,
+            90.56048393249512
+          ],
+          "skipped_observations": 11,
+          "setup_seconds": 2.1067807860672474,
+          "control_events": [],
+          "execution": {
+            "submitted": 61,
+            "accepted": 46,
+            "eligible_commands": 61,
+            "miss_fraction_submitted": 0.2459016393442623,
+            "miss_fraction_eligible": 0.2459016393442623,
+            "complete_physical_history": true,
+            "train_eligible": false,
+            "executed_whole_count": 46,
+            "accepted_partial_count": 0,
+            "controller_stopped_before_execution_count": 0,
+            "controller_stopped_after_partial_count": 0,
+            "accepted_cancelled_before_execution_count": 0,
+            "accepted_cancelled_after_partial_count": 0,
+            "late_commands_count": 15,
+            "missed_commands_count": 15,
+            "unexplained_unexecuted_count": 0
+          },
+          "terminal_closure": {
+            "history_complete": true,
+            "final_tick": 218,
+            "held_action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "running": false,
+            "reset_required": true,
+            "reason": "controller_pause"
+          }
+        },
+        {
+          "id": "dev-001",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "translation_stall_8s",
+          "error": null,
+          "first_move_seconds": null,
+          "longest_no_progress_seconds": 8.050047996,
+          "parking_error_metres": 4.303750833411708,
+          "path_metres": 0.0,
+          "turn_reversals": 12,
+          "movement_releases": 0,
+          "stationary_oscillation_seconds": 1.6000000000000008,
+          "elapsed_sim_seconds": 8.100048,
+          "independent_observation_hz": 19.96735588337103,
+          "cycle_ms": [
+            49.99225400388241,
+            53.26256901025772,
+            57.87138901650907
+          ],
+          "observation_to_effect_ms": [
+            64.14962280541658,
+            67.75669548660517,
+            70.14951912686229
+          ],
+          "image_age_ms": [
+            12.232077307999134,
+            20.866692997515198,
+            31.66475189849723
+          ],
+          "inference_ms": [
+            23.877810686826706,
+            28.594057913869616,
+            32.92639825493096
+          ],
+          "skipped_observations": 0,
+          "setup_seconds": 0.6172216739505529,
+          "control_events": [],
+          "execution": {
+            "submitted": 162,
+            "accepted": 146,
+            "eligible_commands": 161,
+            "miss_fraction_submitted": 0.10493827160493827,
+            "miss_fraction_eligible": 0.10559006211180125,
+            "complete_physical_history": true,
+            "train_eligible": false,
+            "executed_whole_count": 144,
+            "accepted_partial_count": 0,
+            "controller_stopped_before_execution_count": 1,
+            "controller_stopped_after_partial_count": 0,
+            "accepted_cancelled_before_execution_count": 1,
+            "accepted_cancelled_after_partial_count": 0,
+            "late_commands_count": 16,
+            "missed_commands_count": 17,
+            "unexplained_unexecuted_count": 0
+          },
+          "terminal_closure": {
+            "history_complete": true,
+            "final_tick": 486,
+            "held_action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "running": false,
+            "reset_required": true,
+            "reason": "controller_pause"
+          }
+        }
+      ]
+    },
+    "trace-teacher2": {
+      "status": "complete",
+      "error": null,
+      "completed": 2,
+      "success": 2,
+      "false_arrivals": 0,
+      "elapsed_seconds": 28.133701471611857,
+      "controller": "A-continuous-teacher",
+      "model_sha256": null,
+      "learning_updates": 0,
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "episodes": [
+        {
+          "id": "dev-006",
+          "family": "midroute-goal-change",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 99,
+          "goal_revision": 2,
+          "first_move_seconds": 2.5499983,
+          "longest_no_progress_seconds": 0.8000105999999994,
+          "max_segment_no_progress_seconds": 0.8000105999999994,
+          "parking_error_metres": 0.3075485229970162,
+          "path_metres": 7.307826157697066,
+          "turn_reversals": 0,
+          "movement_releases": 1,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 4.9500093,
+          "independent_observation_hz": 22.807619560104737,
+          "cycle_ms": [
+            39.96950574219227,
+            50.383589603006826,
+            120.13115279376426
+          ],
+          "whole_episode": {
+            "first_move_seconds": 0.1,
+            "longest_no_progress_seconds": 0.8000105999999994,
+            "longest_no_displacement_seconds": 0.8000105999999994,
+            "path_metres": 15.646437669694542,
+            "turn_reversals": 5,
+            "total_absolute_turn_degrees": 170.9990860000001,
+            "movement_releases": 2,
+            "stationary_oscillation_seconds": 0.0,
+            "elapsed_sim_seconds": 4.9500093
+          },
+          "trace_schema": "direct-goal-trace-v2",
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 36,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 39,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        },
+        {
+          "id": "E07-live-switch",
+          "family": "historical-midroute",
+          "strict_success": true,
+          "false_arrival": false,
+          "reason": "arrived",
+          "steps": 211,
+          "goal_revision": 2,
+          "first_move_seconds": 3.849997,
+          "longest_no_progress_seconds": 0.649989999999999,
+          "max_segment_no_progress_seconds": 0.649989999999999,
+          "parking_error_metres": 0.2871578919026678,
+          "path_metres": 24.85376641103533,
+          "turn_reversals": 26,
+          "movement_releases": 5,
+          "stationary_oscillation_seconds": 0.0,
+          "recovery_interventions": 0,
+          "elapsed_sim_seconds": 10.550011,
+          "independent_observation_hz": 15.648252059580171,
+          "cycle_ms": [
+            41.405556723475456,
+            46.43297288566828,
+            108.44168774783617
+          ],
+          "whole_episode": {
+            "first_move_seconds": 0.35000008,
+            "longest_no_progress_seconds": 0.7999991999999998,
+            "longest_no_displacement_seconds": 0.7999991999999998,
+            "path_metres": 36.45985995368197,
+            "turn_reversals": 28,
+            "total_absolute_turn_degrees": 579.0006980000007,
+            "movement_releases": 7,
+            "stationary_oscillation_seconds": 0.0,
+            "elapsed_sim_seconds": 10.550011
+          },
+          "trace_schema": "direct-goal-trace-v2",
+          "control_events": [
+            {
+              "kind": "pause",
+              "frame": 61,
+              "goal_revision": 1,
+              "generation": 2
+            },
+            {
+              "kind": "goal",
+              "frame": 64,
+              "goal_revision": 2,
+              "generation": 4
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "source": {
+    "base": "navigation-direct-goal-20261207/source1",
+    "files": {
+      "src/valorant_lab/navigation/task.py": "9cb128a6c5c932461b3b6777c6a56b2f1c69377eb3a6f5684817bcdfa7d4f50e",
+      "src/valorant_lab/navigation/continuous_teacher.py": "47272980ac8b0819de5924869c40a500ff2b56151b1c41340ecdfa51b5ab675f",
+      "src/valorant_lab/navigation/direct_actor.py": "e89cb4cd2207a1871c13587a98f13340f273190c593f423b642eef231782fe5f",
+      "src/valorant_lab/navigation/direct_rollout.py": "163bb576059403eaf547dc808e5c00edaa9cc1a486034d605a57fa278b1ab134",
+      "src/valorant_lab/navigation/policy.py": "b7da4b4e4a757b1fb76837723bfc0540ca098db800e81b79b25a7b437013cd1b",
+      "src/valorant_lab/navigation/data.py": "af68d06102425115abf87197d00b45291cbc2c9903e6a93d5403c6ab94e30949",
+      "src/valorant_lab/navigation/training.py": "849ff681536b36c28fd3c1c0f42b3674ffad4b2ea9205ad5a894c0548a32d39e",
+      "scripts/navigation_direct_evaluate.py": "4c2f68ea840024284609bfed9805d98789b2a904ab1c3ca58b269ae08d18f7f7",
+      "scripts/prepare_navigation_direct.py": "3c28b9d50c8ff313b543263315431aa5c98772b2848b374297123a600aae7b49",
+      "scripts/admit_navigation_direct.py": "0cd8aa2e8a57f34163ce97d34b4aa064fa08b81b656ae973556c70951a1e5c92",
+      "configs/navigation_direct_bc_n1.json": "ef5d5315287e29d76fa594bec5014dcfb1287b46779b4a235549cb1037ac1cd4",
+      "tests/test_navigation_direct_goal.py": "1b7b5fa209652634d8fee2c4f786181fb4a8392e97b5287bd101612a14acebf6",
+      "configs/navigation_graph_lotus_a_shortcuts_v5.json": "1f9de15d755d004a03281226169719f47367eb78404bfbf57c44224f2e5f8626",
+      "configs/navigation_static_lotus_a_expansion_v1.json": "e0fc7b5a057f7d5ad3742fb691939afe08323c5ec2cf8abe785aab187c73a428",
+      "configs/navigation_visible_lotus_a_ground_v1.json": "ffd8e94adca86ac22247d55db48145187940d3c1b500604378adf4b1828b8f06"
+    },
+    "sha256": "49d56f0690256b5f1c8f486511d40f40434bb3bebd564f11aec63b7ee6b4e016",
+    "reason": "Frozen v5 graph was in approved-graph.json on prior server but canonical config path only existed locally; include verified graph and static identity dependencies explicitly; admit whole-leg stall quality"
+  },
+  "delivery_patch": {
+    "base": "source2 frozen training source",
+    "learning_updates": 0,
+    "files": {
+      "src/valorant_lab/navigation/task.py": "9bd98aecea849511de392ee255fa0d101b3fa29f6e7c30f4cfc7721dfdfe5293",
+      "src/valorant_lab/navigation/direct_metrics.py": "f8674afd156d0aef46130197f498e49e1f7e48d8cb8048a12981a0e02279f9a3",
+      "src/valorant_lab/navigation/direct_rollout.py": "84f2371f9a713eca5b68e7a109e8e67601b9e9555929ec766b3b0f4d8618743e",
+      "src/valorant_lab/navigation/training.py": "36103b706d37cc1cdb4f02bb4362607cf14655a510cedcb3c140a7ede004b01c",
+      "scripts/navigation_direct_evaluate.py": "a9baad55b488d9733cedfec0826fc3ea897ead66bf16b49953b61a3b6f8305fd",
+      "scripts/navigation_direct_diagnose.py": "8531c8f668f1b5bf02d7dd2c3e6c029421984a01061e43559d5b03a77adc822c",
+      "scripts/navigation_direct_realtime.py": "70bfa119e124d7efc548c5c10512a4128cd1f6bd0851aa12f8cb0ad78d788823",
+      "tests/test_navigation_direct_metrics.py": "c414163d99107869683f2e06a1682b51653488a5627608e31ba666d3e62c256e",
+      "tests/test_navigation_direct_goal.py": "eb68ba2f0f5623896df4b88da907a442555c43c94a60df6f22eda3468c786056"
+    },
+    "sha256": "2a2389602065412eb3a9c672d245d87b2db619da2e3e429b695e3b034b5a2216",
+    "validation": "input-admission parity + whole-episode logging/selection; no retraining"
+  },
+  "data": {
+    "approved_trajectories": 80,
+    "effective_expert_frames": 6466,
+    "manifest_sha256": "ecc85d968c10c1ee38e88fe676309b160aca0bf56b6f5ebbc8826db3c68d7bd4"
+  },
+  "offline_train_diagnosis": {
+    "status": "complete",
+    "model_sha256": "c4ad000110fe9319174cbc08a8e4012f25db6fcf477cd17eb85eb38b7dc49a57",
+    "manifest_sha256": "ecc85d968c10c1ee38e88fe676309b160aca0bf56b6f5ebbc8826db3c68d7bd4",
+    "episodes": [
+      {
+        "id": "train-068",
+        "family": "branch-0",
+        "expert_frames": 56,
+        "free_head_decode_joint_correct": 45,
+        "teacher_forced_heads_joint_correct": 45
+      },
+      {
+        "id": "train-072",
+        "family": "branch-0",
+        "expert_frames": 59,
+        "free_head_decode_joint_correct": 51,
+        "teacher_forced_heads_joint_correct": 51
+      },
+      {
+        "id": "train-009",
+        "family": "branch-1",
+        "expert_frames": 65,
+        "free_head_decode_joint_correct": 41,
+        "teacher_forced_heads_joint_correct": 41
+      },
+      {
+        "id": "train-057",
+        "family": "branch-1",
+        "expert_frames": 70,
+        "free_head_decode_joint_correct": 53,
+        "teacher_forced_heads_joint_correct": 53
+      },
+      {
+        "id": "train-026",
+        "family": "branch-2",
+        "expert_frames": 119,
+        "free_head_decode_joint_correct": 80,
+        "teacher_forced_heads_joint_correct": 80
+      },
+      {
+        "id": "train-074",
+        "family": "branch-2",
+        "expert_frames": 105,
+        "free_head_decode_joint_correct": 73,
+        "teacher_forced_heads_joint_correct": 73
+      },
+      {
+        "id": "train-075",
+        "family": "branch-3",
+        "expert_frames": 76,
+        "free_head_decode_joint_correct": 52,
+        "teacher_forced_heads_joint_correct": 52
+      },
+      {
+        "id": "train-067",
+        "family": "branch-3",
+        "expert_frames": 129,
+        "free_head_decode_joint_correct": 92,
+        "teacher_forced_heads_joint_correct": 92
+      },
+      {
+        "id": "train-070",
+        "family": "midroute-goal-change",
+        "expert_frames": 92,
+        "free_head_decode_joint_correct": 74,
+        "teacher_forced_heads_joint_correct": 74
+      },
+      {
+        "id": "train-038",
+        "family": "midroute-goal-change",
+        "expert_frames": 49,
+        "free_head_decode_joint_correct": 47,
+        "teacher_forced_heads_joint_correct": 47
+      },
+      {
+        "id": "train-023",
+        "family": "real-action-deviation",
+        "expert_frames": 116,
+        "free_head_decode_joint_correct": 91,
+        "teacher_forced_heads_joint_correct": 91
+      },
+      {
+        "id": "train-031",
+        "family": "real-action-deviation",
+        "expert_frames": 124,
+        "free_head_decode_joint_correct": 101,
+        "teacher_forced_heads_joint_correct": 101
+      }
+    ],
+    "metrics": {
+      "free_head_decode": {
+        "all": {
+          "n": 1060,
+          "correct": [
+            1036,
+            1060,
+            970,
+            868
+          ],
+          "joint": 800,
+          "truth": [
+            [
+              272,
+              788,
+              0
+            ],
+            [
+              1060,
+              0,
+              0
+            ],
+            [
+              897,
+              163,
+              0
+            ],
+            [
+              65,
+              38,
+              77,
+              0,
+              745,
+              0,
+              52,
+              34,
+              49
+            ]
+          ],
+          "predicted": [
+            [
+              252,
+              808,
+              0
+            ],
+            [
+              1060,
+              0,
+              0
+            ],
+            [
+              953,
+              107,
+              0
+            ],
+            [
+              68,
+              31,
+              0,
+              0,
+              885,
+              0,
+              9,
+              5,
+              62
+            ]
+          ],
+          "accuracy": [
+            0.9773584905660377,
+            1.0,
+            0.9150943396226415,
+            0.8188679245283019
+          ],
+          "joint_accuracy": 0.7547169811320755
+        },
+        "first_five": {
+          "n": 60,
+          "correct": [
+            58,
+            60,
+            60,
+            54
+          ],
+          "joint": 52,
+          "truth": [
+            [
+              35,
+              25,
+              0
+            ],
+            [
+              60,
+              0,
+              0
+            ],
+            [
+              60,
+              0,
+              0
+            ],
+            [
+              18,
+              2,
+              1,
+              0,
+              8,
+              0,
+              3,
+              3,
+              25
+            ]
+          ],
+          "predicted": [
+            [
+              37,
+              23,
+              0
+            ],
+            [
+              60,
+              0,
+              0
+            ],
+            [
+              60,
+              0,
+              0
+            ],
+            [
+              18,
+              2,
+              0,
+              0,
+              11,
+              0,
+              1,
+              0,
+              28
+            ]
+          ],
+          "accuracy": [
+            0.9666666666666667,
+            1.0,
+            1.0,
+            0.9
+          ],
+          "joint_accuracy": 0.8666666666666667
+        },
+        "changed_action": {
+          "n": 333,
+          "correct": [
+            319,
+            333,
+            262,
+            162
+          ],
+          "joint": 121,
+          "truth": [
+            [
+              31,
+              302,
+              0
+            ],
+            [
+              333,
+              0,
+              0
+            ],
+            [
+              207,
+              126,
+              0
+            ],
+            [
+              21,
+              32,
+              64,
+              0,
+              115,
+              0,
+              48,
+              30,
+              23
+            ]
+          ],
+          "predicted": [
+            [
+              21,
+              312,
+              0
+            ],
+            [
+              333,
+              0,
+              0
+            ],
+            [
+              248,
+              85,
+              0
+            ],
+            [
+              24,
+              23,
+              0,
+              0,
+              237,
+              0,
+              8,
+              5,
+              36
+            ]
+          ],
+          "accuracy": [
+            0.9579579579579579,
+            1.0,
+            0.7867867867867868,
+            0.4864864864864865
+          ],
+          "joint_accuracy": 0.3633633633633634
+        },
+        "stop": {
+          "n": 183,
+          "correct": [
+            164,
+            183,
+            179,
+            183
+          ],
+          "joint": 164,
+          "truth": [
+            [
+              183,
+              0,
+              0
+            ],
+            [
+              183,
+              0,
+              0
+            ],
+            [
+              183,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              183,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted": [
+            [
+              164,
+              19,
+              0
+            ],
+            [
+              183,
+              0,
+              0
+            ],
+            [
+              179,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              183,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "accuracy": [
+            0.8961748633879781,
+            1.0,
+            0.9781420765027322,
+            1.0
+          ],
+          "joint_accuracy": 0.8961748633879781
+        },
+        "turn": {
+          "n": 315,
+          "correct": [
+            310,
+            315,
+            267,
+            132
+          ],
+          "joint": 121,
+          "truth": [
+            [
+              89,
+              226,
+              0
+            ],
+            [
+              315,
+              0,
+              0
+            ],
+            [
+              217,
+              98,
+              0
+            ],
+            [
+              65,
+              38,
+              77,
+              0,
+              0,
+              0,
+              52,
+              34,
+              49
+            ]
+          ],
+          "predicted": [
+            [
+              88,
+              227,
+              0
+            ],
+            [
+              315,
+              0,
+              0
+            ],
+            [
+              247,
+              68,
+              0
+            ],
+            [
+              68,
+              25,
+              0,
+              0,
+              149,
+              0,
+              7,
+              5,
+              61
+            ]
+          ],
+          "accuracy": [
+            0.9841269841269841,
+            1.0,
+            0.8476190476190476,
+            0.41904761904761906
+          ],
+          "joint_accuracy": 0.38412698412698415
+        }
+      },
+      "teacher_forced_heads": {
+        "all": {
+          "n": 1060,
+          "correct": [
+            1036,
+            1060,
+            972,
+            866
+          ],
+          "joint": 800,
+          "truth": [
+            [
+              272,
+              788,
+              0
+            ],
+            [
+              1060,
+              0,
+              0
+            ],
+            [
+              897,
+              163,
+              0
+            ],
+            [
+              65,
+              38,
+              77,
+              0,
+              745,
+              0,
+              52,
+              34,
+              49
+            ]
+          ],
+          "predicted": [
+            [
+              252,
+              808,
+              0
+            ],
+            [
+              1060,
+              0,
+              0
+            ],
+            [
+              955,
+              105,
+              0
+            ],
+            [
+              68,
+              37,
+              0,
+              0,
+              878,
+              0,
+              11,
+              4,
+              62
+            ]
+          ],
+          "accuracy": [
+            0.9773584905660377,
+            1.0,
+            0.9169811320754717,
+            0.8169811320754717
+          ],
+          "joint_accuracy": 0.7547169811320755
+        },
+        "first_five": {
+          "n": 60,
+          "correct": [
+            58,
+            60,
+            60,
+            54
+          ],
+          "joint": 52,
+          "truth": [
+            [
+              35,
+              25,
+              0
+            ],
+            [
+              60,
+              0,
+              0
+            ],
+            [
+              60,
+              0,
+              0
+            ],
+            [
+              18,
+              2,
+              1,
+              0,
+              8,
+              0,
+              3,
+              3,
+              25
+            ]
+          ],
+          "predicted": [
+            [
+              37,
+              23,
+              0
+            ],
+            [
+              60,
+              0,
+              0
+            ],
+            [
+              60,
+              0,
+              0
+            ],
+            [
+              18,
+              2,
+              0,
+              0,
+              11,
+              0,
+              1,
+              0,
+              28
+            ]
+          ],
+          "accuracy": [
+            0.9666666666666667,
+            1.0,
+            1.0,
+            0.9
+          ],
+          "joint_accuracy": 0.8666666666666667
+        },
+        "changed_action": {
+          "n": 333,
+          "correct": [
+            319,
+            333,
+            264,
+            160
+          ],
+          "joint": 121,
+          "truth": [
+            [
+              31,
+              302,
+              0
+            ],
+            [
+              333,
+              0,
+              0
+            ],
+            [
+              207,
+              126,
+              0
+            ],
+            [
+              21,
+              32,
+              64,
+              0,
+              115,
+              0,
+              48,
+              30,
+              23
+            ]
+          ],
+          "predicted": [
+            [
+              21,
+              312,
+              0
+            ],
+            [
+              333,
+              0,
+              0
+            ],
+            [
+              250,
+              83,
+              0
+            ],
+            [
+              24,
+              29,
+              0,
+              0,
+              230,
+              0,
+              10,
+              4,
+              36
+            ]
+          ],
+          "accuracy": [
+            0.9579579579579579,
+            1.0,
+            0.7927927927927928,
+            0.4804804804804805
+          ],
+          "joint_accuracy": 0.3633633633633634
+        },
+        "stop": {
+          "n": 183,
+          "correct": [
+            164,
+            183,
+            181,
+            183
+          ],
+          "joint": 164,
+          "truth": [
+            [
+              183,
+              0,
+              0
+            ],
+            [
+              183,
+              0,
+              0
+            ],
+            [
+              183,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              183,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted": [
+            [
+              164,
+              19,
+              0
+            ],
+            [
+              183,
+              0,
+              0
+            ],
+            [
+              181,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              183,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "accuracy": [
+            0.8961748633879781,
+            1.0,
+            0.9890710382513661,
+            1.0
+          ],
+          "joint_accuracy": 0.8961748633879781
+        },
+        "turn": {
+          "n": 315,
+          "correct": [
+            310,
+            315,
+            267,
+            133
+          ],
+          "joint": 121,
+          "truth": [
+            [
+              89,
+              226,
+              0
+            ],
+            [
+              315,
+              0,
+              0
+            ],
+            [
+              217,
+              98,
+              0
+            ],
+            [
+              65,
+              38,
+              77,
+              0,
+              0,
+              0,
+              52,
+              34,
+              49
+            ]
+          ],
+          "predicted": [
+            [
+              88,
+              227,
+              0
+            ],
+            [
+              315,
+              0,
+              0
+            ],
+            [
+              247,
+              68,
+              0
+            ],
+            [
+              68,
+              29,
+              0,
+              0,
+              145,
+              0,
+              8,
+              4,
+              61
+            ]
+          ],
+          "accuracy": [
+            0.9841269841269841,
+            1.0,
+            0.8476190476190476,
+            0.4222222222222222
+          ],
+          "joint_accuracy": 0.38412698412698415
+        }
+      }
+    },
+    "seconds": 8.167146099731326,
+    "optimizer_updates": 0,
+    "limitations": "TRAIN only; expert previous actions and actual RGB prefix; no closed-loop claim",
+    "selection": "Two seeded whole trajectories per family; no dev/test data loaded"
+  },
+  "failure_attribution": {
+    "episodes": [
+      {
+        "id": "dev-000",
+        "reason": "translation_stall_8s",
+        "path_metres": 11.357835432064793,
+        "parking_error_metres": 1.368128971607764,
+        "longest_no_progress_seconds": 8.1000117,
+        "turn_reversals": 0,
+        "steps": 212,
+        "first_actions": [
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            0,
+            7
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ]
+        ],
+        "forward_fraction": 0.22169811320754718,
+        "diagnostic_tail_offset": 0
+      },
+      {
+        "id": "dev-001",
+        "reason": "translation_stall_8s",
+        "path_metres": 0.039218448838212905,
+        "parking_error_metres": 4.271499581299195,
+        "longest_no_progress_seconds": 8.050047996,
+        "turn_reversals": 40,
+        "steps": 162,
+        "first_actions": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        "forward_fraction": 0.006172839506172839,
+        "diagnostic_tail_offset": 0
+      },
+      {
+        "id": "dev-002",
+        "reason": "localization_uncertain",
+        "path_metres": 7.742833950749694,
+        "parking_error_metres": 12.770519332613391,
+        "longest_no_progress_seconds": 0.8999990999999998,
+        "turn_reversals": 2,
+        "steps": 48,
+        "first_actions": [
+          [
+            1,
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ]
+        ],
+        "forward_fraction": 0.5833333333333334,
+        "diagnostic_tail_offset": 0,
+        "first_invalid": {
+          "step": 28,
+          "pose": {
+            "x": -10.228483008824545,
+            "z": 16.449200263041398,
+            "yaw": 36.0,
+            "layer": null,
+            "confidence": 0.9805224537849426,
+            "yaw_confidence": 1.0,
+            "valid": false,
+            "reason": "outside_audited_single_layer_region",
+            "frame_id": 28,
+            "capture_time": 11496797.093104253
+          },
+          "prior_truth_available": true,
+          "prior_actual_position": [
+            -10.260983,
+            0.15,
+            16.485308
+          ],
+          "actual_in_static": false,
+          "actual_in_visible": false
+        }
+      },
+      {
+        "id": "dev-003",
+        "reason": "translation_stall_8s",
+        "path_metres": 25.490123892888292,
+        "parking_error_metres": 10.64591911579073,
+        "longest_no_progress_seconds": 8.0999433,
+        "turn_reversals": 2,
+        "steps": 275,
+        "first_actions": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            6
+          ]
+        ],
+        "forward_fraction": 0.37454545454545457,
+        "diagnostic_tail_offset": 0
+      },
+      {
+        "id": "dev-004",
+        "reason": "translation_stall_8s",
+        "path_metres": 11.485584844922743,
+        "parking_error_metres": 3.5997612115445192,
+        "longest_no_progress_seconds": 8.1000117,
+        "turn_reversals": 0,
+        "steps": 212,
+        "first_actions": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ]
+        ],
+        "forward_fraction": 0.20754716981132076,
+        "diagnostic_tail_offset": 0
+      },
+      {
+        "id": "dev-005",
+        "reason": "localization_uncertain",
+        "path_metres": 7.958890558848585,
+        "parking_error_metres": 13.822090855221559,
+        "longest_no_progress_seconds": 0.9499991000000003,
+        "turn_reversals": 0,
+        "steps": 62,
+        "first_actions": [
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        "forward_fraction": 0.5161290322580645,
+        "diagnostic_tail_offset": 0,
+        "first_invalid": {
+          "step": 42,
+          "pose": {
+            "x": -12.129113551701142,
+            "z": 15.304926821628763,
+            "yaw": 19.5,
+            "layer": null,
+            "confidence": 0.9659741520881653,
+            "yaw_confidence": 0.9795918367346939,
+            "valid": false,
+            "reason": "outside_audited_single_layer_region",
+            "frame_id": 42,
+            "capture_time": 11496829.832723288
+          },
+          "prior_truth_available": true,
+          "prior_actual_position": [
+            -12.162744,
+            0.0,
+            15.34371
+          ],
+          "actual_in_static": false,
+          "actual_in_visible": false
+        }
+      },
+      {
+        "id": "dev-006",
+        "reason": "localization_uncertain",
+        "path_metres": 0.0,
+        "parking_error_metres": 8.10921659246102,
+        "longest_no_progress_seconds": 0.7999992,
+        "turn_reversals": 0,
+        "steps": 56,
+        "first_actions": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            0,
+            7
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ]
+        ],
+        "forward_fraction": 0.5892857142857143,
+        "diagnostic_tail_offset": 39,
+        "first_invalid": {
+          "step": 36,
+          "pose": {
+            "x": -11.630334468364131,
+            "z": 15.26702668096405,
+            "yaw": -9.5,
+            "layer": null,
+            "confidence": 0.9847309589385986,
+            "yaw_confidence": 1.0,
+            "valid": false,
+            "reason": "outside_audited_single_layer_region",
+            "frame_id": 36,
+            "capture_time": 11496834.554317774
+          },
+          "prior_truth_available": false
+        }
+      },
+      {
+        "id": "dev-007",
+        "reason": "localization_uncertain",
+        "path_metres": 10.480227650131987,
+        "parking_error_metres": 14.788494764297576,
+        "longest_no_progress_seconds": 0.9499990999999999,
+        "turn_reversals": 1,
+        "steps": 69,
+        "first_actions": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            6
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ]
+        ],
+        "forward_fraction": 0.5942028985507246,
+        "diagnostic_tail_offset": 0,
+        "first_invalid": {
+          "step": 49,
+          "pose": {
+            "x": -12.09575433991904,
+            "z": 8.246330721270574,
+            "yaw": -113.5,
+            "layer": null,
+            "confidence": 0.9480902552604675,
+            "yaw_confidence": 1.0,
+            "valid": false,
+            "reason": "outside_audited_single_layer_region",
+            "frame_id": 49,
+            "capture_time": 11496839.765342265
+          },
+          "prior_truth_available": true,
+          "prior_actual_position": [
+            -12.065952,
+            0.0,
+            8.219452
+          ],
+          "actual_in_static": false,
+          "actual_in_visible": false
+        }
+      },
+      {
+        "id": "dev-008",
+        "reason": "localization_uncertain",
+        "path_metres": 12.03289591542161,
+        "parking_error_metres": 2.70532237722752,
+        "longest_no_progress_seconds": 0.8999991999999999,
+        "turn_reversals": 0,
+        "steps": 70,
+        "first_actions": [
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            0,
+            7
+          ]
+        ],
+        "forward_fraction": 0.6428571428571429,
+        "diagnostic_tail_offset": 0,
+        "first_invalid": {
+          "step": 50,
+          "pose": {
+            "x": -16.608374324180506,
+            "z": 23.417384826652928,
+            "yaw": -162.0,
+            "layer": null,
+            "confidence": 0.9605662226676941,
+            "yaw_confidence": 1.0,
+            "valid": false,
+            "reason": "outside_audited_single_layer_region",
+            "frame_id": 50,
+            "capture_time": 11496845.033287255
+          },
+          "prior_truth_available": true,
+          "prior_actual_position": [
+            -16.594807,
+            0.5,
+            23.459606
+          ],
+          "actual_in_static": false,
+          "actual_in_visible": false
+        }
+      },
+      {
+        "id": "dev-009",
+        "reason": "translation_stall_8s",
+        "path_metres": 8.545448730030229,
+        "parking_error_metres": 1.7677986557880725,
+        "longest_no_progress_seconds": 8.100012600000001,
+        "turn_reversals": 0,
+        "steps": 210,
+        "first_actions": [
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        "forward_fraction": 0.18095238095238095,
+        "diagnostic_tail_offset": 0
+      },
+      {
+        "id": "dev-010",
+        "reason": "translation_stall_8s",
+        "path_metres": 15.85485951830387,
+        "parking_error_metres": 7.730017801449114,
+        "longest_no_progress_seconds": 8.0999813,
+        "turn_reversals": 1,
+        "steps": 248,
+        "first_actions": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "forward_fraction": 0.2782258064516129,
+        "diagnostic_tail_offset": 0
+      },
+      {
+        "id": "dev-011",
+        "reason": "localization_uncertain",
+        "path_metres": 7.073377233890231,
+        "parking_error_metres": 15.326243674944978,
+        "longest_no_progress_seconds": 0.8999990999999998,
+        "turn_reversals": 1,
+        "steps": 52,
+        "first_actions": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            6
+          ]
+        ],
+        "forward_fraction": 0.5384615384615384,
+        "diagnostic_tail_offset": 0,
+        "first_invalid": {
+          "step": 32,
+          "pose": {
+            "x": -9.000232888546343,
+            "z": 8.232287987153313,
+            "yaw": -117.0,
+            "layer": null,
+            "confidence": 0.9485405087471008,
+            "yaw_confidence": 1.0,
+            "valid": false,
+            "reason": "outside_audited_single_layer_region",
+            "frame_id": 32,
+            "capture_time": 11496875.873120092
+          },
+          "prior_truth_available": true,
+          "prior_actual_position": [
+            -8.976494,
+            0.0,
+            8.213942
+          ],
+          "actual_in_static": false,
+          "actual_in_visible": false
+        }
+      },
+      {
+        "id": "dev-012",
+        "reason": "translation_stall_8s",
+        "path_metres": 11.73467782465499,
+        "parking_error_metres": 2.9044563442560105,
+        "longest_no_progress_seconds": 8.150007,
+        "turn_reversals": 0,
+        "steps": 219,
+        "first_actions": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "forward_fraction": 0.2054794520547945,
+        "diagnostic_tail_offset": 0
+      },
+      {
+        "id": "dev-013",
+        "reason": "translation_stall_8s",
+        "path_metres": 0.0,
+        "parking_error_metres": 4.459604946977648,
+        "longest_no_progress_seconds": 8.050047996,
+        "turn_reversals": 35,
+        "steps": 162,
+        "first_actions": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "forward_fraction": 0.0,
+        "diagnostic_tail_offset": 0
+      },
+      {
+        "id": "dev-014",
+        "reason": "translation_stall_8s",
+        "path_metres": 10.694593138854664,
+        "parking_error_metres": 3.079922865802445,
+        "longest_no_progress_seconds": 8.0999587,
+        "turn_reversals": 0,
+        "steps": 264,
+        "first_actions": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ]
+        ],
+        "forward_fraction": 0.2840909090909091,
+        "diagnostic_tail_offset": 39
+      },
+      {
+        "id": "dev-015",
+        "reason": "localization_uncertain",
+        "path_metres": 10.917371324614688,
+        "parking_error_metres": 4.548761819250785,
+        "longest_no_progress_seconds": 0.9499991000000003,
+        "turn_reversals": 1,
+        "steps": 79,
+        "first_actions": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "forward_fraction": 0.5316455696202531,
+        "diagnostic_tail_offset": 0,
+        "first_invalid": {
+          "step": 59,
+          "pose": {
+            "x": -12.05592520303619,
+            "z": 8.284322676121944,
+            "yaw": -110.5,
+            "layer": null,
+            "confidence": 0.9483726024627686,
+            "yaw_confidence": 1.0,
+            "valid": false,
+            "reason": "outside_audited_single_layer_region",
+            "frame_id": 59,
+            "capture_time": 11496919.17005279
+          },
+          "prior_truth_available": true,
+          "prior_actual_position": [
+            -12.019576,
+            0.0,
+            8.24
+          ],
+          "actual_in_static": false,
+          "actual_in_visible": false
+        }
+      }
+    ],
+    "limitations": "After goal replacement scorer persists only final goal truth; earlier truth not fabricated"
+  },
+  "goal_admission_check": {
+    "legal_goals": 118,
+    "rejected_invalid": 3,
+    "feature_bitwise_equal": true,
+    "confirmation_read": false,
+    "optimizer_updates": 0,
+    "source_sha256": "9bd98aecea849511de392ee255fa0d101b3fa29f6e7c30f4cfc7721dfdfe5293"
+  },
+  "trace_check": {
+    "status": "complete",
+    "checks": [
+      {
+        "id": "dev-006",
+        "frames": 99,
+        "revisions": 2,
+        "whole_history": true,
+        "identical_actions": true,
+        "whole_path_metres": 15.646437669694542,
+        "final_goal_path_metres": 7.307826157697066
+      },
+      {
+        "id": "E07-live-switch",
+        "frames": 211,
+        "revisions": 2,
+        "whole_history": true,
+        "identical_actions": true,
+        "whole_path_metres": 36.45985995368197,
+        "final_goal_path_metres": 24.85376641103533
+      }
+    ],
+    "seconds": 28.821481255814433,
+    "optimizer_updates": 0
+  },
+  "exits": {
+    "preflight-exit.json": {
+      "returncode": 1,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 1.6409580502659082
+    },
+    "r1-exit.json": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 71.2200297806412
+    },
+    "collect-exit.json": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 644.3873053435236
+    },
+    "training-exit.json": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 1120.2117676939815
+    },
+    "post-exit.json": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 11.352790212258697
+    },
+    "trace-exit.json": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 29.867367265745997
+    }
+  },
+  "compute_seconds": 1878.680218346417,
+  "episode_total": 194,
+  "resource_samples": {
+    "bc:bc": {
+      "samples": 3,
+      "gpu_mean_percent": 0.0,
+      "gpu_max_percent": 0.0,
+      "gpu_peak_mib": 406.0,
+      "host_load_mean": 8.061848958333334
+    },
+    "bc:feature_cache": {
+      "samples": 27,
+      "gpu_mean_percent": 16.59259259259259,
+      "gpu_max_percent": 44.0,
+      "gpu_peak_mib": 1598.0,
+      "host_load_mean": 8.45751953125
+    },
+    "bc:training": {
+      "samples": 110,
+      "gpu_mean_percent": 24.963636363636365,
+      "gpu_max_percent": 47.0,
+      "gpu_peak_mib": 1600.0,
+      "host_load_mean": 9.048557350852272
+    },
+    "bc:dev_evaluation": {
+      "samples": 353,
+      "gpu_mean_percent": 20.660056657223794,
+      "gpu_max_percent": 43.0,
+      "gpu_peak_mib": 2238.0,
+      "host_load_mean": 9.98415506595255
+    },
+    "bc:None": {
+      "samples": 1,
+      "gpu_mean_percent": 0.0,
+      "gpu_max_percent": 0.0,
+      "gpu_peak_mib": 1600.0,
+      "host_load_mean": 9.9345703125
+    },
+    "n2-model4": {
+      "samples": 15,
+      "gpu_mean_percent": 15.333333333333334,
+      "gpu_max_percent": 29.0,
+      "gpu_peak_mib": 710.0,
+      "host_load_mean": 10.249348958333334
+    },
+    "rt-teacher2": {
+      "samples": 8,
+      "gpu_mean_percent": 8.375,
+      "gpu_max_percent": 20.0,
+      "gpu_peak_mib": 206.0,
+      "host_load_mean": 10.0379638671875
+    },
+    "rt-model2": {
+      "samples": 15,
+      "gpu_mean_percent": 11.333333333333334,
+      "gpu_max_percent": 26.0,
+      "gpu_peak_mib": 714.0,
+      "host_load_mean": 11.203580729166667
+    },
+    "collect80": {
+      "samples": 209,
+      "gpu_mean_percent": 27.425837320574164,
+      "gpu_max_percent": 41.0,
+      "gpu_peak_mib": 202.0,
+      "host_load_mean": 11.957694751794259
+    },
+    "admission": {
+      "samples": 5,
+      "gpu_mean_percent": 0.0,
+      "gpu_max_percent": 0.0,
+      "gpu_peak_mib": 69.0,
+      "host_load_mean": 10.17666015625
+    },
+    "initial-dev16": {
+      "samples": 50,
+      "gpu_mean_percent": 19.04,
+      "gpu_max_percent": 31.0,
+      "gpu_peak_mib": 710.0,
+      "host_load_mean": 12.022412109375
+    },
+    "teacher-dev16": {
+      "samples": 42,
+      "gpu_mean_percent": 22.023809523809526,
+      "gpu_max_percent": 40.0,
+      "gpu_peak_mib": 202.0,
+      "host_load_mean": 11.952497209821429
+    }
+  },
+  "resource_limitations": "2-second GPU samples; host load is not per-job CPU percent; no paired performance optimization claimed",
+  "promoted": false,
+  "confirmation_read": false,
+  "old_sealed24_read": false,
+  "optimizer_updates": 400,
+  "gpu_compute_active": false,
+  "failure_counts": {
+    "translation_stall_8s": 9,
+    "localization_uncertain": 7
+  },
+  "parent_sha256_verified": "66a00c9d5461a9c2ec5af9ddce7f3c714e40c1e46bc00c76f45616768819908a",
+  "final_process_receipt": {
+    "at_epoch": 1796621435.5312314,
+    "owned_pids_alive": {
+      "4101573": false,
+      "4104677": false,
+      "4105050": false
+    },
+    "free_bytes": 47021715456,
+    "training_source_files_unchanged": true
+  },
+  "local_checks": {
+    "goal_interface": 8,
+    "whole_episode_metrics": 3,
+    "cloud_preflight": 19,
+    "cloud_delivery_patch": 11,
+    "counts_overlap": true
+  },
+  "replays_inspected": "Assistant inspected a 3-row/4-frame contact sheet: in-place turning, premature stop, realtime teacher; full animations retained",
+  "current_code_identity": {
+    "base_commit": "3878ef2f36c1335403eecbb99afb4c8363431e05",
+    "files": {
+      "src/valorant_lab/navigation/task.py": "9bd98aecea849511de392ee255fa0d101b3fa29f6e7c30f4cfc7721dfdfe5293",
+      "src/valorant_lab/navigation/continuous_teacher.py": "47272980ac8b0819de5924869c40a500ff2b56151b1c41340ecdfa51b5ab675f",
+      "src/valorant_lab/navigation/direct_actor.py": "e89cb4cd2207a1871c13587a98f13340f273190c593f423b642eef231782fe5f",
+      "src/valorant_lab/navigation/direct_rollout.py": "84f2371f9a713eca5b68e7a109e8e67601b9e9555929ec766b3b0f4d8618743e",
+      "src/valorant_lab/navigation/policy.py": "b7da4b4e4a757b1fb76837723bfc0540ca098db800e81b79b25a7b437013cd1b",
+      "src/valorant_lab/navigation/data.py": "af68d06102425115abf87197d00b45291cbc2c9903e6a93d5403c6ab94e30949",
+      "src/valorant_lab/navigation/training.py": "36103b706d37cc1cdb4f02bb4362607cf14655a510cedcb3c140a7ede004b01c",
+      "scripts/navigation_direct_evaluate.py": "a9baad55b488d9733cedfec0826fc3ea897ead66bf16b49953b61a3b6f8305fd",
+      "scripts/prepare_navigation_direct.py": "3c28b9d50c8ff313b543263315431aa5c98772b2848b374297123a600aae7b49",
+      "scripts/admit_navigation_direct.py": "0cd8aa2e8a57f34163ce97d34b4aa064fa08b81b656ae973556c70951a1e5c92",
+      "configs/navigation_direct_bc_n1.json": "ef5d5315287e29d76fa594bec5014dcfb1287b46779b4a235549cb1037ac1cd4",
+      "tests/test_navigation_direct_goal.py": "eb68ba2f0f5623896df4b88da907a442555c43c94a60df6f22eda3468c786056",
+      "configs/navigation_graph_lotus_a_shortcuts_v5.json": "1f9de15d755d004a03281226169719f47367eb78404bfbf57c44224f2e5f8626",
+      "configs/navigation_static_lotus_a_expansion_v1.json": "e0fc7b5a057f7d5ad3742fb691939afe08323c5ec2cf8abe785aab187c73a428",
+      "configs/navigation_visible_lotus_a_ground_v1.json": "ffd8e94adca86ac22247d55db48145187940d3c1b500604378adf4b1828b8f06",
+      "src/valorant_lab/navigation/direct_metrics.py": "f8674afd156d0aef46130197f498e49e1f7e48d8cb8048a12981a0e02279f9a3",
+      "scripts/navigation_direct_diagnose.py": "8531c8f668f1b5bf02d7dd2c3e6c029421984a01061e43559d5b03a77adc822c",
+      "scripts/navigation_direct_realtime.py": "70bfa119e124d7efc548c5c10512a4128cd1f6bd0851aa12f8cb0ad78d788823",
+      "tests/test_navigation_direct_metrics.py": "c414163d99107869683f2e06a1682b51653488a5627608e31ba666d3e62c256e"
+    },
+    "published": false
+  }
+}

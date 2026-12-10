@@ -1,0 +1,56 @@
+{
+  "schema": "e8-corrections-preflight-v1",
+  "status": "passed",
+  "created_at": "2026-12-03T22:22:29.339899+00:00",
+  "batch_sha256": "a976a54066ea35d47e005879bbed1056d761950260bbafb21a3195af6bd702b2",
+  "approved_task_ids": [
+    "E01",
+    "E02"
+  ],
+  "model_sha256": "35e965c55b22ceecba52c26db83dd752dcc41809f1ba1a82b5b8de9f63b11485",
+  "source_commit": "e07c848e0810d33bcfe6bd749fea05148ccf7ded",
+  "linux": {
+    "passed": 2,
+    "complete_prefix": true,
+    "state_and_four_frames": true,
+    "runtime_verified_at_end": true
+  },
+  "windows": {
+    "passed": 2,
+    "complete_prefix": true,
+    "state_and_four_frames": true,
+    "first_human_boundary": true,
+    "expert_samples": 0
+  },
+  "human_recording": "pending",
+  "model_improvement": "not_tested_by_this_package",
+  "published": false,
+  "required_files": {
+    "src/valorant_lab/native_capture.py": "41914646610b2e0fdbc0c6d58dc34d64940b6ca62b53e29c7eb889de3b9e4f0b",
+    "src/valorant_lab/recording_batch.py": "0e04ac465bb048418d7ab8fdcf4ac21f77b873fce2e86a0b14171ba2c21f2699",
+    "src/valorant_lab/windows_app.py": "0320901d91a82220993a424915cc9e666aaad796916156470180f34322093456",
+    "src/valorant_lab/takeover.py": "e4beec737dc7a2dd0b25a26388f05ebad9064d74dbc86f1dae3c9ea2f05e61bc",
+    "src/valorant_lab/dataset.py": "ce011cbfa0f44dca6cfc1107c81e82db6221536f2a68bb16460fb8990eabbbe1",
+    "src/valorant_lab/scenario.py": "822b8159d76cfe46693616c213b0909ad96c425f3b3733ddeeb31b12b2061abe",
+    "src/valorant_lab/recording.py": "7d455850f9f27caac2d56bc9f2bf5a3569d246ac74b01ac9e786eaa7b57b8ca9",
+    "src/valorant_lab/env.py": "2eaa75e4d8cc54be919f773b70714f81fec2d8896d021357989e67dac3b386ab",
+    "assets/e8-corrections/83c37be6c6b54ec5/replay-prefix.json": "4737758ee2b60f8092b52fdb49115a2f3127d54b074a0aa936304a9b22a10110",
+    "assets/e8-corrections/83c37be6c6b54ec5/takeover-reference.json": "bd7872bf935044870329520232435b1b181619b8452243a7061efb71ad8224aa",
+    "assets/e8-corrections/83c37be6c6b54ec5/history-0.png": "0fd75437e110bd429b98527f4ff6395357ec6bc1d4a16cca14d82c222d1d4b7f",
+    "assets/e8-corrections/83c37be6c6b54ec5/history-1.png": "e5e17e56c9eb6a89264e53ac1b3166476a58ab5c2dae43b0ad95bc22d76beffc",
+    "assets/e8-corrections/83c37be6c6b54ec5/history-2.png": "92baed444d90cd83c20725feb9b548518e037a6c3f93ed42c4f3e8d1a40c9a86",
+    "assets/e8-corrections/83c37be6c6b54ec5/history-3.png": "41deef4c8943f4cf2749205b287e5ba4535aed1a8fb9b0fdac07c0fe99dc86e3",
+    "assets/e8-corrections/83c37be6c6b54ec5/case.json": "0980f40a44984d94ea3d3cea4ddf1efdca61548f31754237c3c409bc17dd340e",
+    "configs/lotus_b003_train_move_engage_02.json": "0a07ac543cea0bdcd9660961c768f385cdb915e4ffd78e443489857fd331edb8",
+    "assets/e8-corrections/c21723038d2078e4/replay-prefix.json": "f3379c2ef9581032f1062da9cfd11814ec163f2b29a4f36cd53eeb323e6fc4c0",
+    "assets/e8-corrections/c21723038d2078e4/takeover-reference.json": "c62b2856655346bed3287357306a6fea66b0133b05406a948718927c6a70c848",
+    "assets/e8-corrections/c21723038d2078e4/history-0.png": "6a6fa3740c1eba6eb2229451a6066990d9251aea9e254cda15d1bdc5776683e4",
+    "assets/e8-corrections/c21723038d2078e4/history-1.png": "16cbd8996e4f3d0ef0626e51e18c0c53540a58de9954ff77c6a9bc82a5246c6a",
+    "assets/e8-corrections/c21723038d2078e4/history-2.png": "84792b20373c35ef6a4660499e2115972bb2749ad50ac20ef9f785660b6f405c",
+    "assets/e8-corrections/c21723038d2078e4/history-3.png": "f2ac6aa5e57a99714f3b2fb9358bab54db65710ea47a3bcaa154b5bb295723dc",
+    "assets/e8-corrections/c21723038d2078e4/case.json": "a5bfd09c2eb78a63f4ac26fba71a6e841d47c3ff102c226fe0351b56621e357e",
+    "configs/lotus_b003_train_move_engage_00.json": "7d09f1644883e57698f28dab14d5d5b190e66fc81478a56613c70a7612047121",
+    "start_e8_corrections.cmd": "13ead626d1d7d321e022477f87505fd05c4907a0414e7bdf69bc745697d17aa0",
+    "scripts/record_e8_corrections.py": "c88041ac5ff622aff6b08f431950e6e0ebf3dec3cecdc367e99f537885b4bd75"
+  }
+}

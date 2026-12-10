@@ -1,0 +1,210 @@
+{
+  "status": "complete",
+  "guard": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 541.900698389858
+  },
+  "updates": 428,
+  "presentations": 51728,
+  "selected": {
+    "score": [
+      2,
+      0,
+      -69.849757492
+    ],
+    "checkpoint": "checkpoint-e08-u0428.pt",
+    "sha256": "2b64e7be29609b08249bb298bd87f10cf27132d286c5271cfb85459fb5d7c677",
+    "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+    "scoring_version": "navigation-score-v2",
+    "selection": "closed-loop dev success, false-arrival, then cumulative translation stalls (whole episode for direct-goal-v2)"
+  },
+  "train_seconds": 304.68804371729493,
+  "cache_seconds": 1.8730425797402859,
+  "eval_seconds": 211.09812634810805,
+  "success": 2,
+  "completed": 16,
+  "false_arrivals": 0,
+  "cases": [
+    {
+      "id": "dev-000",
+      "family": "branch-0",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "parking_error_metres": 0.6470020465002752,
+      "longest_no_progress_seconds": 8.100015899999999,
+      "turn_reversals": 2,
+      "total_absolute_turn_degrees": 26.99982,
+      "movement_releases": 1
+    },
+    {
+      "id": "dev-001",
+      "family": "branch-1",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "parking_error_metres": 4.303750833411708,
+      "longest_no_progress_seconds": 8.050047996,
+      "turn_reversals": 88,
+      "total_absolute_turn_degrees": 1920.0,
+      "movement_releases": 0
+    },
+    {
+      "id": "dev-002",
+      "family": "branch-2",
+      "strict_success": false,
+      "reason": "localization_uncertain",
+      "parking_error_metres": 13.242535045306207,
+      "longest_no_progress_seconds": 0.9999991000000001,
+      "turn_reversals": 0,
+      "total_absolute_turn_degrees": 4.999694800000043,
+      "movement_releases": 1
+    },
+    {
+      "id": "dev-003",
+      "family": "branch-3",
+      "strict_success": false,
+      "reason": "localization_uncertain",
+      "parking_error_metres": 4.629086235078034,
+      "longest_no_progress_seconds": 0.9999850000000006,
+      "turn_reversals": 15,
+      "total_absolute_turn_degrees": 596.9972298000002,
+      "movement_releases": 8
+    },
+    {
+      "id": "dev-004",
+      "family": "branch-0",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "parking_error_metres": 4.077645901538974,
+      "longest_no_progress_seconds": 8.099969999999999,
+      "turn_reversals": 8,
+      "total_absolute_turn_degrees": 260.9986510000001,
+      "movement_releases": 3
+    },
+    {
+      "id": "dev-005",
+      "family": "branch-1",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "parking_error_metres": 3.4105766416245906,
+      "longest_no_progress_seconds": 8.0999513,
+      "turn_reversals": 7,
+      "total_absolute_turn_degrees": 249.99969540000012,
+      "movement_releases": 2
+    },
+    {
+      "id": "dev-006",
+      "family": "midroute-goal-change",
+      "strict_success": false,
+      "reason": "localization_uncertain",
+      "parking_error_metres": 2.8464539087540115,
+      "longest_no_progress_seconds": 6.299904,
+      "turn_reversals": 12,
+      "total_absolute_turn_degrees": 857.9969048000006,
+      "movement_releases": 11
+    },
+    {
+      "id": "dev-007",
+      "family": "real-action-deviation",
+      "strict_success": false,
+      "reason": "localization_uncertain",
+      "parking_error_metres": 15.417164628738814,
+      "longest_no_progress_seconds": 7.799929099999999,
+      "turn_reversals": 16,
+      "total_absolute_turn_degrees": 432.49908660000034,
+      "movement_releases": 6
+    },
+    {
+      "id": "dev-008",
+      "family": "branch-0",
+      "strict_success": true,
+      "reason": "arrived",
+      "parking_error_metres": 0.3133156221310352,
+      "longest_no_progress_seconds": 0.6999994000000003,
+      "turn_reversals": 0,
+      "total_absolute_turn_degrees": 63.999930000000006,
+      "movement_releases": 1
+    },
+    {
+      "id": "dev-009",
+      "family": "branch-1",
+      "strict_success": false,
+      "reason": "localization_uncertain",
+      "parking_error_metres": 4.455800863085602,
+      "longest_no_progress_seconds": 0.9000119999999994,
+      "turn_reversals": 9,
+      "total_absolute_turn_degrees": 242.99944600000012,
+      "movement_releases": 2
+    },
+    {
+      "id": "dev-010",
+      "family": "branch-2",
+      "strict_success": false,
+      "reason": "localization_uncertain",
+      "parking_error_metres": 15.17584708599312,
+      "longest_no_progress_seconds": 0.9000119999999994,
+      "turn_reversals": 12,
+      "total_absolute_turn_degrees": 438.99812040000086,
+      "movement_releases": 4
+    },
+    {
+      "id": "dev-011",
+      "family": "branch-3",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "parking_error_metres": 1.223454230970413,
+      "longest_no_progress_seconds": 8.0999003,
+      "turn_reversals": 9,
+      "total_absolute_turn_degrees": 268.999624,
+      "movement_releases": 4
+    },
+    {
+      "id": "dev-012",
+      "family": "branch-0",
+      "strict_success": true,
+      "reason": "arrived",
+      "parking_error_metres": 0.3139492441600377,
+      "longest_no_progress_seconds": 0.7499992999999998,
+      "turn_reversals": 0,
+      "total_absolute_turn_degrees": 111.99993700000002,
+      "movement_releases": 1
+    },
+    {
+      "id": "dev-013",
+      "family": "branch-1",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "parking_error_metres": 4.459604946977648,
+      "longest_no_progress_seconds": 8.050047996,
+      "turn_reversals": 144,
+      "total_absolute_turn_degrees": 1920.0,
+      "movement_releases": 0
+    },
+    {
+      "id": "dev-014",
+      "family": "midroute-goal-change",
+      "strict_success": false,
+      "reason": "localization_uncertain",
+      "parking_error_metres": 2.6501698646769185,
+      "longest_no_progress_seconds": 0.9999991000000001,
+      "turn_reversals": 0,
+      "total_absolute_turn_degrees": 3.999939000000012,
+      "movement_releases": 1
+    },
+    {
+      "id": "dev-015",
+      "family": "real-action-deviation",
+      "strict_success": false,
+      "reason": "localization_uncertain",
+      "parking_error_metres": 4.408080557139316,
+      "longest_no_progress_seconds": 0.9999850000000006,
+      "turn_reversals": 22,
+      "total_absolute_turn_degrees": 627.4974968000004,
+      "movement_releases": 6
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "tasks": [
+    {
+      "point": [
+        -16.624999999999993,
+        0.0,
+        27.015
+      ],
+      "yaw": -167.0,
+      "split": "heldout",
+      "group": "support-v2-positive-0",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -16.375,
+        0.5,
+        23.615000000000002
+      ],
+      "yaw": -57.53,
+      "split": "heldout",
+      "group": "support-v2-positive-1",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -17.624999999999993,
+        0.0,
+        21.415000000000006
+      ],
+      "yaw": 51.94,
+      "split": "heldout",
+      "group": "support-v2-positive-2",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -20.975,
+        0.0,
+        18.615000000000002
+      ],
+      "yaw": 161.40999999999997,
+      "split": "heldout",
+      "group": "support-v2-positive-3",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -24.424999999999997,
+        0.0,
+        15.215000000000003
+      ],
+      "yaw": -89.12,
+      "split": "heldout",
+      "group": "support-v2-positive-4",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -27.975,
+        0.0,
+        13.415000000000003
+      ],
+      "yaw": 20.350000000000023,
+      "split": "heldout",
+      "group": "support-v2-positive-5",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -31.424999999999997,
+        0.0,
+        13.415000000000003
+      ],
+      "yaw": 129.81999999999994,
+      "split": "heldout",
+      "group": "support-v2-positive-6",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -34.775,
+        0.0,
+        13.615000000000002
+      ],
+      "yaw": -120.71000000000004,
+      "split": "heldout",
+      "group": "support-v2-positive-7",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -38.225,
+        -0.7,
+        17.015
+      ],
+      "yaw": -11.240000000000009,
+      "split": "heldout",
+      "group": "support-v2-positive-8",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -41.574999999999996,
+        -0.95,
+        17.815000000000005
+      ],
+      "yaw": 98.23000000000002,
+      "split": "heldout",
+      "group": "support-v2-positive-9",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -45.225,
+        -0.95,
+        17.815000000000005
+      ],
+      "yaw": -152.29999999999995,
+      "split": "heldout",
+      "group": "support-v2-positive-10",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -48.574999999999996,
+        -0.95,
+        18.615000000000002
+      ],
+      "yaw": -42.82999999999993,
+      "split": "heldout",
+      "group": "support-v2-positive-11",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -52.025,
+        -0.95,
+        18.615000000000002
+      ],
+      "yaw": 66.63999999999987,
+      "split": "heldout",
+      "group": "support-v2-positive-12",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -55.375,
+        -0.95,
+        18.615000000000002
+      ],
+      "yaw": 176.1099999999999,
+      "split": "heldout",
+      "group": "support-v2-positive-13",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -56.625,
+        -0.95,
+        21.615000000000002
+      ],
+      "yaw": -74.42000000000007,
+      "split": "heldout",
+      "group": "support-v2-positive-14",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -56.575,
+        -0.95,
+        25.215000000000003
+      ],
+      "yaw": 35.049999999999955,
+      "split": "heldout",
+      "group": "support-v2-positive-15",
+      "expected_valid": true
+    },
+    {
+      "point": [
+        -16.52,
+        0.5,
+        23.3
+      ],
+      "yaw": 21.0,
+      "split": "heldout",
+      "group": "support-v2-negative-0",
+      "expected_valid": false
+    },
+    {
+      "point": [
+        -16.52,
+        0.5,
+        23.3
+      ],
+      "yaw": 94.6,
+      "split": "heldout",
+      "group": "support-v2-negative-1",
+      "expected_valid": false
+    },
+    {
+      "point": [
+        -16.52,
+        0.5,
+        23.3
+      ],
+      "yaw": -102.80000000000001,
+      "split": "heldout",
+      "group": "support-v2-negative-2",
+      "expected_valid": false
+    },
+    {
+      "point": [
+        -16.52,
+        0.5,
+        23.3
+      ],
+      "yaw": -29.200000000000017,
+      "split": "heldout",
+      "group": "support-v2-negative-3",
+      "expected_valid": false
+    }
+  ]
+}

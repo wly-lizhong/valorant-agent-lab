@@ -1,0 +1,46 @@
+[
+  {
+    "id": "A-known-control",
+    "start": [
+      -17.8,
+      0,
+      30.5
+    ]
+  },
+  {
+    "id": "b_main",
+    "start": [
+      -56.05172,
+      0.0,
+      28.58668
+    ],
+    "anchor_only": true
+  },
+  {
+    "id": "b_site",
+    "start": [
+      -48.89117,
+      0.0,
+      13.67467
+    ],
+    "anchor_only": true
+  },
+  {
+    "id": "c_main",
+    "start": [
+      -87.05462,
+      0.0,
+      24.24235
+    ],
+    "anchor_only": true
+  },
+  {
+    "id": "c_site",
+    "start": [
+      -98.23176,
+      0.0,
+      10.58836
+    ],
+    "anchor_only": true
+  }
+]

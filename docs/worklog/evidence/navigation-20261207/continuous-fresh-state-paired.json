@@ -1,0 +1,454 @@
+{
+  "status": "complete",
+  "ledger": [
+    {
+      "stage": "paired-old192",
+      "seconds": 940.243959184736,
+      "exit_code": 0
+    },
+    {
+      "stage": "paired-corrections",
+      "seconds": 996.720180651173,
+      "exit_code": 0
+    }
+  ],
+  "elapsed_seconds": 1938.5038506127894,
+  "results": [
+    {
+      "name": "paired-old192",
+      "updates": 1176,
+      "expert_presentations": 137100,
+      "epochs": 12,
+      "training_seconds": 751.8913888130337,
+      "cache_seconds": 2.828836105763912,
+      "selected": {
+        "score": [
+          5,
+          0,
+          -71.749976152
+        ],
+        "checkpoint": "checkpoint-e12-u1176.pt",
+        "sha256": "c36ec1739ab1b4504bd1adaeabe5d9697a62f551f739543a36d463498050a593",
+        "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+        "scoring_version": "navigation-score-v2",
+        "selection": "closed-loop dev success, false-arrival, then cumulative translation stalls (whole episode for direct-goal-v2)"
+      },
+      "success": 5,
+      "completed": 16,
+      "false_arrivals": 0,
+      "evaluation_seconds": 164.42020354792476,
+      "episodes": [
+        {
+          "id": "dev-000",
+          "strict_success": true,
+          "reason": "arrived",
+          "parking_error_metres": 0.4318100913060302,
+          "longest_no_progress_seconds": 0.9499991000000003,
+          "turn_reversals": 2,
+          "total_absolute_turn_degrees": 151.999515,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-001",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 4.303750833411708,
+          "longest_no_progress_seconds": 8.050047996,
+          "turn_reversals": 1,
+          "total_absolute_turn_degrees": 48.0,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-002",
+          "strict_success": false,
+          "reason": "localization_uncertain",
+          "parking_error_metres": 13.259693734670625,
+          "longest_no_progress_seconds": 0.9499991000000001,
+          "turn_reversals": 1,
+          "total_absolute_turn_degrees": 5.999633800000055,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-003",
+          "strict_success": true,
+          "reason": "arrived",
+          "parking_error_metres": 0.11745421845701037,
+          "longest_no_progress_seconds": 0.9000082000000003,
+          "turn_reversals": 9,
+          "total_absolute_turn_degrees": 179.00000599999996,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-004",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 0.571215918681712,
+          "longest_no_progress_seconds": 8.0500145,
+          "turn_reversals": 2,
+          "total_absolute_turn_degrees": 38.99944999999994,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-005",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 7.121827207012854,
+          "longest_no_progress_seconds": 8.0999693,
+          "turn_reversals": 13,
+          "total_absolute_turn_degrees": 224.99919540000013,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-006",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 0.7486142341445722,
+          "longest_no_progress_seconds": 8.049987999999999,
+          "turn_reversals": 1,
+          "total_absolute_turn_degrees": 144.99939199999997,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-007",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 0.7705641431929708,
+          "longest_no_progress_seconds": 8.149927600000002,
+          "turn_reversals": 6,
+          "total_absolute_turn_degrees": 103.50014499999986,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-008",
+          "strict_success": true,
+          "reason": "arrived",
+          "parking_error_metres": 0.15680476149832173,
+          "longest_no_progress_seconds": 0.7999993000000001,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 184.99969199999998,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-009",
+          "strict_success": false,
+          "reason": "localization_uncertain",
+          "parking_error_metres": 4.339746895443647,
+          "longest_no_progress_seconds": 1.050014,
+          "turn_reversals": 13,
+          "total_absolute_turn_degrees": 358.9987833000001,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-010",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 4.6918041928368295,
+          "longest_no_progress_seconds": 8.10004346,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 108.00000299999999,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-011",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 7.0777501119994195,
+          "longest_no_progress_seconds": 8.0499093,
+          "turn_reversals": 7,
+          "total_absolute_turn_degrees": 185.9997399999999,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-012",
+          "strict_success": true,
+          "reason": "arrived",
+          "parking_error_metres": 0.31332337247763475,
+          "longest_no_progress_seconds": 0.7499993000000003,
+          "turn_reversals": 1,
+          "total_absolute_turn_degrees": 115.99968700000002,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-013",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 4.459604946977648,
+          "longest_no_progress_seconds": 8.050047996,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 0.0,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-014",
+          "strict_success": false,
+          "reason": "localization_uncertain",
+          "parking_error_metres": 2.6414056650003377,
+          "longest_no_progress_seconds": 0.9999989999999999,
+          "turn_reversals": 3,
+          "total_absolute_turn_degrees": 14.999818000000033,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-015",
+          "strict_success": true,
+          "reason": "arrived",
+          "parking_error_metres": 0.4795379540625223,
+          "longest_no_progress_seconds": 0.7500100000000005,
+          "turn_reversals": 9,
+          "total_absolute_turn_degrees": 221.5004199999998,
+          "recovery_interventions": 0
+        }
+      ]
+    },
+    {
+      "name": "paired-corrections",
+      "updates": 1194,
+      "expert_presentations": 137100,
+      "epochs": 12,
+      "training_seconds": 753.0890915822238,
+      "cache_seconds": 15.881434256210923,
+      "selected": {
+        "score": [
+          3,
+          0,
+          -94.199649366
+        ],
+        "checkpoint": "checkpoint-e12-u1194.pt",
+        "sha256": "9193156ec248ddac7d1f17ba3b6e347d1432c33f6c6cd473e7ed6bbda232c240",
+        "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+        "scoring_version": "navigation-score-v2",
+        "selection": "closed-loop dev success, false-arrival, then cumulative translation stalls (whole episode for direct-goal-v2)"
+      },
+      "success": 3,
+      "completed": 16,
+      "false_arrivals": 0,
+      "evaluation_seconds": 205.74381131120026,
+      "episodes": [
+        {
+          "id": "dev-000",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 0.565928099920297,
+          "longest_no_progress_seconds": 8.1500144,
+          "turn_reversals": 2,
+          "total_absolute_turn_degrees": 27.99975999999998,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-001",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 1.8296140179433298,
+          "longest_no_progress_seconds": 8.10003515,
+          "turn_reversals": 2,
+          "total_absolute_turn_degrees": 52.00006000000002,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-002",
+          "strict_success": false,
+          "reason": "localization_uncertain",
+          "parking_error_metres": 13.195551341021497,
+          "longest_no_progress_seconds": 0.9999991000000001,
+          "turn_reversals": 1,
+          "total_absolute_turn_degrees": 6.99975630000003,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-003",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 0.7993592249530993,
+          "longest_no_progress_seconds": 8.099890599999998,
+          "turn_reversals": 18,
+          "total_absolute_turn_degrees": 601.9979766000002,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-004",
+          "strict_success": true,
+          "reason": "arrived",
+          "parking_error_metres": 0.04020326057908143,
+          "longest_no_progress_seconds": 1.1499825000000001,
+          "turn_reversals": 14,
+          "total_absolute_turn_degrees": 883.9981702000002,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-005",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 2.5537192829542836,
+          "longest_no_progress_seconds": 8.14994,
+          "turn_reversals": 11,
+          "total_absolute_turn_degrees": 239.00041219999997,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-006",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 5.766055755153683,
+          "longest_no_progress_seconds": 8.0500192,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 0.0,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-007",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 0.8306398243244969,
+          "longest_no_progress_seconds": 8.149927600000002,
+          "turn_reversals": 7,
+          "total_absolute_turn_degrees": 91.50009899999978,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-008",
+          "strict_success": true,
+          "reason": "arrived",
+          "parking_error_metres": 0.3143741591021505,
+          "longest_no_progress_seconds": 0.6999993,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 69.99957,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-009",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 0.5478936072006577,
+          "longest_no_progress_seconds": 8.1499366,
+          "turn_reversals": 17,
+          "total_absolute_turn_degrees": 365.9981760000003,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-010",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 4.588019445899549,
+          "longest_no_progress_seconds": 8.100042920000002,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 108.00000299999999,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-011",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 3.9351892046727426,
+          "longest_no_progress_seconds": 8.09994,
+          "turn_reversals": 6,
+          "total_absolute_turn_degrees": 160.99969199999987,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-012",
+          "strict_success": true,
+          "reason": "arrived",
+          "parking_error_metres": 0.28014350797879817,
+          "longest_no_progress_seconds": 0.7499992999999998,
+          "turn_reversals": 1,
+          "total_absolute_turn_degrees": 116.99962700000003,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-013",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 4.459604946977648,
+          "longest_no_progress_seconds": 8.050047996,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 0.0,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-014",
+          "strict_success": false,
+          "reason": "localization_uncertain",
+          "parking_error_metres": 2.5355356453531144,
+          "longest_no_progress_seconds": 0.9499991000000003,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 0.0,
+          "recovery_interventions": 0
+        },
+        {
+          "id": "dev-015",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 0.9680787231146775,
+          "longest_no_progress_seconds": 8.149875999999999,
+          "turn_reversals": 14,
+          "total_absolute_turn_degrees": 664.4987132000002,
+          "recovery_interventions": 0
+        }
+      ]
+    }
+  ],
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 1939.4304294846952
+  },
+  "resources": {
+    "paired-corrections": {
+      "samples": 9,
+      "gpu_mean": 0.0,
+      "memory_max_mib": 406.0
+    },
+    "paired-corrections:complete": {
+      "samples": 1,
+      "gpu_mean": 0.0,
+      "memory_max_mib": 1694.0
+    },
+    "paired-corrections:dev_evaluation": {
+      "samples": 98,
+      "gpu_mean": 21.591836734693878,
+      "memory_max_mib": 2332.0
+    },
+    "paired-corrections:feature_cache": {
+      "samples": 11,
+      "gpu_mean": 9.727272727272727,
+      "memory_max_mib": 1602.0
+    },
+    "paired-corrections:training": {
+      "samples": 356,
+      "gpu_mean": 24.047752808988765,
+      "memory_max_mib": 1694.0
+    },
+    "paired-old192": {
+      "samples": 8,
+      "gpu_mean": 0.0,
+      "memory_max_mib": 380.0
+    },
+    "paired-old192:complete": {
+      "samples": 1,
+      "gpu_mean": 0.0,
+      "memory_max_mib": 1716.0
+    },
+    "paired-old192:dev_evaluation": {
+      "samples": 79,
+      "gpu_mean": 20.443037974683545,
+      "memory_max_mib": 2354.0
+    },
+    "paired-old192:feature_cache": {
+      "samples": 5,
+      "gpu_mean": 10.4,
+      "memory_max_mib": 1622.0
+    },
+    "paired-old192:training": {
+      "samples": 356,
+      "gpu_mean": 22.68820224719101,
+      "memory_max_mib": 1716.0
+    }
+  },
+  "promoted": false,
+  "round_compute_seconds": 2266.001549720764,
+  "reason": "correction arm worse than matched old-data arm; old capability lost or severe oscillation"
+}

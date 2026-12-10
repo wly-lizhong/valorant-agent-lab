@@ -14,7 +14,7 @@
   "human_input_feel_tested": false,
   "source_files": {
     "src/valorant_lab/takeover.py": "72fb7ee5d30bb2cc0f7dba75a6f3c80d3a2f3aafeadb605c7e90a2e3479d6c31",
-    "src/valorant_lab/native_capture.py": "9d6c24aadf22c70775d0d885b0cbb793023390359ba067d363e280ec1b611e4d",
+    "src/valorant_lab/native_capture.py": "75a7cf6897af1f7e8c0afcac8b7e8dbfb56a3670fc8cec9ffa654e4a2569a701",
     "src/valorant_lab/windows_app.py": "1ddf9e20da3c4a63201658678ec4946ba5952ff578678e44d840dfd42bd699ad",
     "src/valorant_lab/recording_batch.py": "0e04ac465bb048418d7ab8fdcf4ac21f77b873fce2e86a0b14171ba2c21f2699",
     "src/valorant_lab/dataset.py": "ce011cbfa0f44dca6cfc1107c81e82db6221536f2a68bb16460fb8990eabbbe1",
@@ -29,17 +29,21 @@
     "assets/navigation-stall-correction/0c0b1497fe411d97/replay-prefix.json": "13e54d4b44312c7d5ddd943104caa89e1ad3bcab33581cda969ee3e25d8209b7",
     "assets/navigation-stall-correction/0c0b1497fe411d97/takeover-reference.json": "a400c70251b5436f79495b6b20e69df37af61ff5c188ea5c3d07f41cbff662e8",
     "configs/navigation_stall_rt049.json": "f9903fc86c8a99968a0923e9594727c0687e020d5dea1135338482ea7a68d6fc",
-    "docs/navigation-stall-correction.md": "9a75e31c4a186aaab9fef848040b66bebf3ce3b7c9d9fc12219f8c2b6af7a079"
+    "docs/navigation-stall-correction.md": "01a5b375a9ab0ceb70db4b5f0de496ea1711c500cacc91734699a73492449d3c"
   },
+  "published": false,
   "model_improvement": false,
-  "distribution": "repository_bundle",
-  "release_packaging": {
-    "observed_at": "2026-12-05T10:20:40+08:00",
-    "previous_preflight_sha256": "2e577daf3acf2fcf4ef7ee866d1bae0995047b832913f9ed7871274f9e329a6c",
-    "source_files_unchanged": true,
-    "case_and_prefix_bytes_unchanged": true,
-    "only_data_hash_change": "docs/navigation-stall-correction.md",
-    "native_release_recheck": "154-step native replay and first-human boundary passed with unchanged published engine overlay",
-    "publication_status": "See WL-20261205-25 and Git history; not a runtime status flag"
-  }
+  "documentation_update_20261205": {
+    "previous_sha256": "b9bbe2db7615050f31cedadc8790ab574709c6d6baf9e21e09d7116459181c11",
+    "reason": "Add N02/N03 operator instructions; N01 archived below unchanged; no capture/engine change"
+  },
+  "non_engine_amendments": [
+    {
+      "reason": "Default output follows explicit root; no capture/replay/input semantics change",
+      "previous_sha256": "9d6c24aadf22c70775d0d885b0cbb793023390359ba067d363e280ec1b611e4d",
+      "new_sha256": "75a7cf6897af1f7e8c0afcac8b7e8dbfb56a3670fc8cec9ffa654e4a2569a701",
+      "verification": "21 focused tests passed including explicit-root and explicit-output paths",
+      "created_at": "2026-12-05T14:14:54.077116+00:00"
+    }
+  ]
 }

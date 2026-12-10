@@ -1,0 +1,45 @@
+{
+  "version": "nav-panel-v1",
+  "tasks": [
+    {
+      "id": "v2-edgecheck-00",
+      "split": "engineering",
+      "start": [
+        -17.8,
+        0,
+        30.5
+      ],
+      "yaw": 0,
+      "goal": "root_bend",
+      "seed": 626000,
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "v2-edgecheck-05",
+      "split": "engineering",
+      "start": [
+        -15.8,
+        0,
+        23
+      ],
+      "yaw": 90,
+      "goal": "a_entry",
+      "seed": 626005,
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "v2-edgecheck-11",
+      "split": "engineering",
+      "start": [
+        -13.2,
+        0,
+        11.7
+      ],
+      "yaw": -90,
+      "goal": "a_turn",
+      "seed": 626011,
+      "max_sim_seconds": 30
+    }
+  ],
+  "purpose": "real-time v2 A engineering three routes; no training labels"
+}

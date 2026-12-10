@@ -1,0 +1,367 @@
+{
+  "schema": "navigation-panel-v1",
+  "split": "final-test",
+  "purpose": "New sealed combinations frozen before reading candidate result",
+  "tasks": [
+    {
+      "id": "g2-confirm-0-0",
+      "start": [
+        -17.124815009077327,
+        0.0,
+        29.54507213464432
+      ],
+      "goal": "a_root",
+      "yaw": -137,
+      "seed": 627400,
+      "split": "final-test",
+      "family": "edge0",
+      "group_id": "confirm-edge0-position0.41-offset-0.14-toa_root",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-0-1",
+      "start": [
+        -16.917184990922674,
+        0.0,
+        29.732927865355677
+      ],
+      "goal": "root_bend",
+      "yaw": -76,
+      "seed": 627401,
+      "split": "final-test",
+      "family": "edge0",
+      "group_id": "confirm-edge0-position0.41-offset0.14-toroot_bend",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-0-3",
+      "start": [
+        -16.917184990922674,
+        0.0,
+        29.732927865355677
+      ],
+      "goal": "a_entry",
+      "yaw": 46,
+      "seed": 627403,
+      "split": "final-test",
+      "family": "edge0",
+      "group_id": "confirm-edge0-position0.41-offset0.14-toa_entry",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-0-5",
+      "start": [
+        -16.385184990922674,
+        0.0,
+        29.144927865355676
+      ],
+      "goal": "root_bend",
+      "yaw": 168,
+      "seed": 627405,
+      "split": "final-test",
+      "family": "edge0",
+      "group_id": "confirm-edge0-position0.69-offset0.14-toroot_bend",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-0-6",
+      "start": [
+        -16.592815009077327,
+        0.0,
+        28.95707213464432
+      ],
+      "goal": "a_turn",
+      "yaw": -131,
+      "seed": 627406,
+      "split": "final-test",
+      "family": "edge0",
+      "group_id": "confirm-edge0-position0.69-offset-0.14-toa_turn",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-1-0",
+      "start": [
+        -15.998976000685518,
+        0.0,
+        26.183407851839156
+      ],
+      "goal": "a_root",
+      "yaw": -46,
+      "seed": 627408,
+      "split": "final-test",
+      "family": "edge1",
+      "group_id": "confirm-edge1-position0.41-offset-0.14-toa_root",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-1-2",
+      "start": [
+        -15.998976000685518,
+        0.0,
+        26.183407851839156
+      ],
+      "goal": "a_turn",
+      "yaw": 76,
+      "seed": 627410,
+      "split": "final-test",
+      "family": "edge1",
+      "group_id": "confirm-edge1-position0.41-offset-0.14-toa_turn",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-1-3",
+      "start": [
+        -15.719023999314482,
+        0.0,
+        26.188592148160843
+      ],
+      "goal": "a_entry",
+      "yaw": 137,
+      "seed": 627411,
+      "split": "final-test",
+      "family": "edge1",
+      "group_id": "confirm-edge1-position0.41-offset0.14-toa_entry",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-1-5",
+      "start": [
+        -15.691023999314483,
+        0.0,
+        24.676592148160843
+      ],
+      "goal": "root_bend",
+      "yaw": -101,
+      "seed": 627413,
+      "split": "final-test",
+      "family": "edge1",
+      "group_id": "confirm-edge1-position0.69-offset0.14-toroot_bend",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-1-7",
+      "start": [
+        -15.691023999314483,
+        0.0,
+        24.676592148160843
+      ],
+      "goal": "a_entry",
+      "yaw": 21,
+      "seed": 627415,
+      "split": "final-test",
+      "family": "edge1",
+      "group_id": "confirm-edge1-position0.69-offset0.14-toa_entry",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-2-0",
+      "start": [
+        -14.733373347120674,
+        0.0,
+        22.066077314031055
+      ],
+      "goal": "a_root",
+      "yaw": 45,
+      "seed": 627416,
+      "split": "final-test",
+      "family": "edge2",
+      "group_id": "confirm-edge2-position0.41-offset-0.14-toa_root",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-2-2",
+      "start": [
+        -14.733373347120674,
+        0.0,
+        22.066077314031055
+      ],
+      "goal": "a_turn",
+      "yaw": 167,
+      "seed": 627418,
+      "split": "final-test",
+      "family": "edge2",
+      "group_id": "confirm-edge2-position0.41-offset-0.14-toa_turn",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-2-4",
+      "start": [
+        -13.949373347120673,
+        0.0,
+        21.506077314031057
+      ],
+      "goal": "a_root",
+      "yaw": -71,
+      "seed": 627420,
+      "split": "final-test",
+      "family": "edge2",
+      "group_id": "confirm-edge2-position0.69-offset-0.14-toa_root",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-2-5",
+      "start": [
+        -13.786626652879328,
+        0.0,
+        21.733922685968945
+      ],
+      "goal": "root_bend",
+      "yaw": -10,
+      "seed": 627421,
+      "split": "final-test",
+      "family": "edge2",
+      "group_id": "confirm-edge2-position0.69-offset0.14-toroot_bend",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-2-7",
+      "start": [
+        -13.786626652879328,
+        0.0,
+        21.733922685968945
+      ],
+      "goal": "a_entry",
+      "yaw": 112,
+      "seed": 627423,
+      "split": "final-test",
+      "family": "edge2",
+      "group_id": "confirm-edge2-position0.69-offset0.14-toa_entry",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-3-1",
+      "start": [
+        -12.86,
+        0.0,
+        19.36
+      ],
+      "goal": "root_bend",
+      "yaw": -163,
+      "seed": 627425,
+      "split": "final-test",
+      "family": "edge3",
+      "group_id": "confirm-edge3-position0.41-offset0.14-toroot_bend",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-3-2",
+      "start": [
+        -13.14,
+        0.0,
+        19.36
+      ],
+      "goal": "a_turn",
+      "yaw": -102,
+      "seed": 627426,
+      "split": "final-test",
+      "family": "edge3",
+      "group_id": "confirm-edge3-position0.41-offset-0.14-toa_turn",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-3-4",
+      "start": [
+        -13.14,
+        0.0,
+        18.240000000000002
+      ],
+      "goal": "a_root",
+      "yaw": 20,
+      "seed": 627428,
+      "split": "final-test",
+      "family": "edge3",
+      "group_id": "confirm-edge3-position0.69-offset-0.14-toa_root",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-3-6",
+      "start": [
+        -13.14,
+        0.0,
+        18.240000000000002
+      ],
+      "goal": "a_turn",
+      "yaw": 142,
+      "seed": 627430,
+      "split": "final-test",
+      "family": "edge3",
+      "group_id": "confirm-edge3-position0.69-offset-0.14-toa_turn",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-3-7",
+      "start": [
+        -12.86,
+        0.0,
+        18.240000000000002
+      ],
+      "goal": "a_entry",
+      "yaw": -157,
+      "seed": 627431,
+      "split": "final-test",
+      "family": "edge3",
+      "group_id": "confirm-edge3-position0.69-offset0.14-toa_entry",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-4-1",
+      "start": [
+        -12.942099573270063,
+        0.0,
+        14.821720738613966
+      ],
+      "goal": "root_bend",
+      "yaw": -72,
+      "seed": 627433,
+      "split": "final-test",
+      "family": "edge4",
+      "group_id": "confirm-edge4-position0.41-offset0.14-toroot_bend",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-4-3",
+      "start": [
+        -12.942099573270063,
+        0.0,
+        14.821720738613966
+      ],
+      "goal": "a_entry",
+      "yaw": 50,
+      "seed": 627435,
+      "split": "final-test",
+      "family": "edge4",
+      "group_id": "confirm-edge4-position0.41-offset0.14-toa_entry",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-4-4",
+      "start": [
+        -13.277900426729936,
+        0.0,
+        13.348279261386034
+      ],
+      "goal": "a_root",
+      "yaw": 111,
+      "seed": 627436,
+      "split": "final-test",
+      "family": "edge4",
+      "group_id": "confirm-edge4-position0.69-offset-0.14-toa_root",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-confirm-4-6",
+      "start": [
+        -13.277900426729936,
+        0.0,
+        13.348279261386034
+      ],
+      "goal": "a_turn",
+      "yaw": -127,
+      "seed": 627438,
+      "split": "final-test",
+      "family": "edge4",
+      "group_id": "confirm-edge4-position0.69-offset-0.14-toa_turn",
+      "max_sim_seconds": 30
+    }
+  ]
+}

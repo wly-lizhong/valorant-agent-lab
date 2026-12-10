@@ -1,0 +1,88 @@
+{
+  "status": "pass",
+  "parent_sha256": "3674b4bf0448b66dadb3a5da3a5e68ebeadc0f2d69c1a31bd17af1f009bcfd8e",
+  "receipt": {
+    "schema": "navigation-direct-goal-v5",
+    "initialized": [
+      "current_frame.2.bias",
+      "current_frame.2.weight",
+      "current_frame.4.bias",
+      "current_frame.4.weight"
+    ],
+    "new_parameters": 180864,
+    "parent_parameters_identical": true,
+    "initial_output": "exact zero before visual LayerNorm",
+    "runtime_action_override": false,
+    "memory_update": "unchanged; current-frame readout is not recurrent"
+  },
+  "checked": [
+    {
+      "episode": "train-000",
+      "frame": 0
+    },
+    {
+      "episode": "train-000",
+      "frame": 1
+    },
+    {
+      "episode": "train-000",
+      "frame": 2
+    },
+    {
+      "episode": "train-001",
+      "frame": 0
+    },
+    {
+      "episode": "train-001",
+      "frame": 1
+    },
+    {
+      "episode": "train-001",
+      "frame": 2
+    },
+    {
+      "episode": "train-002",
+      "frame": 0
+    },
+    {
+      "episode": "train-002",
+      "frame": 1
+    },
+    {
+      "episode": "train-002",
+      "frame": 2
+    },
+    {
+      "episode": "train-003",
+      "frame": 0
+    },
+    {
+      "episode": "train-003",
+      "frame": 1
+    },
+    {
+      "episode": "train-003",
+      "frame": 2
+    }
+  ],
+  "zero_upgrade_logits_actions_memory_exact": true,
+  "old_default_unchanged": true,
+  "raw_cached_encoder_exact": true,
+  "finite_gradient": true,
+  "encoder_frozen": true,
+  "updates": 0,
+  "inference_encoded_only": {
+    "base": {
+      "p50_ms": 1.7774887382984161,
+      "p95_ms": 1.8026933073997498,
+      "p99_ms": 1.8394294567406178
+    },
+    "current_frame": {
+      "p50_ms": 1.9467025995254517,
+      "p95_ms": 2.032853849232197,
+      "p99_ms": 2.0967240631580353
+    }
+  },
+  "elapsed_seconds": 5.779267258942127,
+  "timing_limitation": "device forward only, not original-speed end-to-end control"
+}

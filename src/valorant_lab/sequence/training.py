@@ -44,8 +44,26 @@ class TrainConfig:
     lr_final_multiplier: float = 1.
     checkpoint_visual: bool = False
     initial_idle_jitter: int = 0
+    previous_action_dropout: float = 0.
+    trajectory_repeats: dict[str, int] | None = None
+    takeover_idle_mask_frames: int = 0
+    min_expert_frames_per_update: int = 0
 
     def validate(self):
+        if (type(self.min_expert_frames_per_update) is not int
+                or not 0 <= self.min_expert_frames_per_update <= 2048):
+            raise ValueError("Expert accumulation threshold must be bounded to 0..2048")
+        from .sampling import validate_repeats
+        validate_repeats(self.trajectory_repeats)
+        if type(self.takeover_idle_mask_frames) is not int or not 0 <= self.takeover_idle_mask_frames <= 20:
+            raise ValueError("Takeover reaction mask must be bounded to 0..20 frames")
+        if self.takeover_idle_mask_frames and self.initial_idle_jitter:
+            raise ValueError("Takeover loss masking must retain complete observation history")
+        if self.trajectory_repeats is not None and self.initial_idle_jitter:
+            raise ValueError("Whole-trajectory repetition must preserve all initial context")
+        if (isinstance(self.previous_action_dropout, bool) or not isinstance(self.previous_action_dropout, (int, float))
+                or not math.isfinite(self.previous_action_dropout) or not 0 <= self.previous_action_dropout <= 1):
+            raise ValueError("Previous-action context dropout must be a finite probability")
         if type(self.initial_idle_jitter) is not int or not 0 <= self.initial_idle_jitter <= 20:
             raise ValueError("Initial expert idle crop must be bounded to0..20frames")
         if type(self.checkpoint_visual) is not bool or (self.checkpoint_visual and self.freeze_visual):
@@ -211,7 +229,8 @@ def initialize_parent(checkpoint, expected_sha256, config):
 
 def train(dataset, reference, output, config: TrainConfig, *, device="cpu", features=None,
           validation_features=None, resume=None, stop_after_updates=None,
-          parent_checkpoint=None, parent_sha256=None, objective_dataset=None, objective_sha256=None):
+          parent_checkpoint=None, parent_sha256=None, objective_dataset=None, objective_sha256=None,
+          retention_options=None):
     """Resume the SAME frozen budget. stop_after_updates simulates a graceful pause.
 
     checkpoints are internal state_dict artifacts, loaded weights_only=True.
@@ -234,7 +253,7 @@ def train(dataset, reference, output, config: TrainConfig, *, device="cpu", feat
                              validation_features=validation_features, resume=resume,
                              stop_after_updates=stop_after_updates, parent_checkpoint=parent_checkpoint,
                              parent_sha256=parent_sha256, objective_dataset=objective_dataset,
-                             objective_sha256=objective_sha256)
+                             objective_sha256=objective_sha256, retention_options=retention_options)
     except BaseException as e:
         if not (output/"first-error.json").exists():
             write_json(output/"first-error.json", {"type": type(e).__name__, "message": str(e), "time": time.time()})
@@ -244,7 +263,8 @@ def train(dataset, reference, output, config: TrainConfig, *, device="cpu", feat
 
 
 def _train_locked(dataset, reference, output, config, *, device, features, validation_features, resume, stop_after_updates,
-                  parent_checkpoint=None, parent_sha256=None, objective_dataset=None, objective_sha256=None):
+                  parent_checkpoint=None, parent_sha256=None, objective_dataset=None, objective_sha256=None,
+                  retention_options=None):
     began = time.perf_counter()
     if config.deterministic:
         os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
@@ -258,8 +278,12 @@ def _train_locked(dataset, reference, output, config, *, device, features, valid
         torch.backends.cudnn.allow_tf32 = False
         torch.cuda.reset_peak_memory_stats()
     data = SequenceDataset(dataset)
+    from .sampling import episode_order
+    order = episode_order(data, config.trajectory_repeats)
     from .batching import initial_idle_limits
     idle_limits = initial_idle_limits(data, config.initial_idle_jitter) if config.initial_idle_jitter else None
+    from .supervision import takeover_idle_ranges, apply_takeover_idle_mask
+    reaction_ranges = takeover_idle_ranges(data, config.takeover_idle_mask_frames)
     from .objective import count_expert_actions,SequenceObjective
     weighting_data=SequenceDataset(objective_dataset) if objective_dataset is not None else data
     if objective_dataset is not None and weighting_data.manifest["identity_sha256"]!=objective_sha256:
@@ -275,14 +299,24 @@ def _train_locked(dataset, reference, output, config, *, device, features, valid
                                              seed=config.seed, freeze_visual=config.freeze_visual)
     model = model.to(device).train()
     model.checkpoint_visual = config.checkpoint_visual
+    # A new parent-initialized run uses its own frozen training regularization.
+    # Runtime inference remains unmasked; no new parameters or action protocol.
+    model.decoder.previous_action_dropout = float(config.previous_action_dropout)
     cache = FeatureCache(features, data, model) if features else None
     validation = SequenceDataset(dataset, split="validation") if any(e["split"] == "validation" for e in data.manifest["episodes"]) else None
     val_cache = FeatureCache(validation_features, validation, model) if validation_features and validation else None
+    retention = None
+    if retention_options is not None:
+        from .retention import RecurrentRetention
+        retention = RecurrentRetention(retention_options, data, model, parent_checkpoint, parent_sha256, config, device)
     groups = [{"params": model.decoder.parameters(), "lr": config.head_lr},
               {"params": model.memory.parameters(), "lr": config.memory_lr}]
     if model.visual_trainable: groups.append({"params": model.vision.parameters(), "lr": config.visual_lr})
     optimizer = torch.optim.Adam(groups)
     base_lrs = [group["lr"] for group in groups]
+    from .accumulation import ExpertGradientAccumulator
+    accumulation = (ExpertGradientAccumulator(config.min_expert_frames_per_update)
+                    if config.min_expert_frames_per_update else None)
     frozen = {"schema": "valorant-sequence-bc-v1", "config": dataclasses.asdict(config),
               "source": {p.name: sha256(p) for p in sorted(Path(__file__).parent.glob("*.py"))},
               "initialization": identity, "data": data.manifest["identity_sha256"],
@@ -291,6 +325,27 @@ def _train_locked(dataset, reference, output, config, *, device, features, valid
               "validation_features": val_cache.manifest["identity_sha256"] if val_cache else None,
               "selection": "last bounded checkpoint; no development/test tuning", "ppo_updates": 0}
     frozen["objective"]=objective.description
+    if retention is not None:
+        frozen['retention'] = retention.identity
+    if accumulation is not None:
+        frozen['expert_accumulation'] = {
+            'revision': 'valid-expert-weighted-gradient-v1',
+            'minimum_frames': config.min_expert_frames_per_update,
+            'flush': 'threshold, epoch boundary, expert budget or graceful wall-clock stop',
+            'history': 'full chronological chunks; detach at original TBPTT boundaries',
+            'checkpoint': 'only after optimizer update, never with pending gradients',
+            'retention': 'same per-supervised-chunk teacher sampling; weighted by correction expert count',
+        }
+    if config.takeover_idle_mask_frames:
+        frozen["takeover_idle_supervision"] = {
+            "revision": "takeover-leading-idle-loss-mask-v1",
+            "maximum_frames": config.takeover_idle_mask_frames,
+            "ranges": reaction_ranges,
+            "policy": "Train-only short leading human NOOPs after nonexpert prefix excluded from loss; all actual frames/actions retained as context; raw labels unchanged",
+        }
+    if order is not None:
+        frozen["trajectory_sampling"] = {"revision": "whole-trajectory-repetition-v1", "order": order,
+            "episode_visits": len(order), "context": "complete chronological prefix; no expert relabeling"}
     if idle_limits is not None:
         frozen['initial_idle_augmentation']={'maximum_frames':config.initial_idle_jitter,
             'eligible_episodes':sum(n>0 for n in idle_limits),'limits':idle_limits,
@@ -308,10 +363,14 @@ def _train_locked(dataset, reference, output, config, *, device, features, valid
             raise ValueError("Checkpoint does not belong to frozen run")
         model.load_state_dict(checkpoint["model"]); optimizer.load_state_dict(checkpoint["optimizer"])
         progress = checkpoint["progress"]; state = checkpoint["recurrent_state"]
+        if retention is not None:
+            retention.load_state_dict(checkpoint['retention_state'])
         _restore_rng(checkpoint["rng"])
     else:
         write_json(output/"frozen.json", frozen)
     def save():
+        if accumulation is not None and accumulation.frames:
+            raise RuntimeError('Pending gradients cannot enter a resumable checkpoint')
         name = f"checkpoint-u{progress['updates']:06d}-e{progress['epoch']:03d}-i{progress['episode']:03d}-s{progress['offset']:06d}.pt"
         path = output/name
         if not path.exists():
@@ -319,9 +378,24 @@ def _train_locked(dataset, reference, output, config, *, device, features, valid
             torch.save({"schema": "valorant-sequence-checkpoint-v1", "frozen_identity": frozen["identity_sha256"],
                         "architecture": model.architecture, "config": dataclasses.asdict(config),
                         "model": model.state_dict(), "optimizer": optimizer.state_dict(), "rng": _rng(),
-                        "progress": dict(progress), "recurrent_state": detach(state)}, temp)
+                        "progress": dict(progress), "recurrent_state": detach(state),
+                        **({'retention_state': retention.state_dict()} if retention is not None else {})}, temp)
             temp.replace(path)
         return {"file": name, "sha256": sha256(path)}
+    def flush_accumulation(reason):
+        mean_loss, frames, chunks = accumulation.normalize(model.parameters())
+        norm = torch.nn.utils.clip_grad_norm_(model.parameters(), config.grad_clip, error_if_nonfinite=True)
+        scale = learning_rate_multiplier(config, progress['updates'])
+        for group, base_lr in zip(optimizer.param_groups, base_lrs):
+            group['lr'] = base_lr * scale
+        optimizer.step()
+        progress['updates'] += 1
+        progress.update(last_loss=mean_loss, gradient_norm=float(norm), lr_multiplier=scale,
+                        last_update_expert_frames=frames, last_update_chunks=chunks,
+                        accumulation_flush_reason=reason, pending_expert_frames=0)
+        progress['minimum_update_expert_frames'] = min(progress.get('minimum_update_expert_frames', frames), frames)
+        progress['maximum_update_expert_frames'] = max(progress.get('maximum_update_expert_frames', frames), frames)
+        accumulation.clear()
     status = "completed"
     while (progress["updates"] < config.max_updates and progress["epoch"] < config.max_epochs
            and progress["expert_frames"] < config.max_expert_frames):
@@ -330,37 +404,64 @@ def _train_locked(dataset, reference, output, config, *, device, features, valid
         if stop_after_updates is not None and progress["updates"] >= stop_after_updates:
             status = "paused"; break
         at = time.perf_counter()
-        if config.batch_size == 1 and idle_limits is None:
+        chunk_epoch = progress['epoch']
+        did_update = False
+        if config.batch_size == 1 and idle_limits is None and order is None:
             item = data.chunk(progress["episode"], progress["offset"], config.chunk_length)
             batch = tensor_chunk(item, cache, device)
         else:
             from .batching import stream_items, tensor_batch, advance_streams
             items = stream_items(data, progress, batch_size=config.batch_size, length=config.chunk_length,
-                                 idle_limits=idle_limits, seed=config.seed)
+                                 idle_limits=idle_limits, seed=config.seed, episode_order=order)
             batch = tensor_batch(items, cache, device)
+        if reaction_ranges:
+            masking_items = [item] if config.batch_size == 1 and idle_limits is None and order is None else items
+            batch, excluded = apply_takeover_idle_mask(batch, masking_items, reaction_ranges)
+            progress["reaction_frames_excluded"] = progress.get("reaction_frames_excluded", 0) + excluded
         remaining = config.max_expert_frames-progress["expert_frames"]
         eligible = torch.nonzero((batch["expert"] & batch["valid"]).flatten()).flatten()
         if len(eligible) > remaining:
             batch["expert"].view(-1)[eligible[remaining:]] = False
         progress["read_seconds"] += time.perf_counter()-at; at = time.perf_counter()
-        optimizer.zero_grad(set_to_none=True)
+        if accumulation is None or not accumulation.frames:
+            optimizer.zero_grad(set_to_none=True)
         loss, state, supervised = sequence_chunk(model, batch, state, encoded=cache is not None,objective=objective)
         if loss is not None:
+            if retention is not None:
+                retention_loss = retention.loss(model)
+                progress['correction_loss'] = float(loss.detach())
+                progress['retention_loss'] = float(retention_loss.detach())
+                progress['retention_expert_context_frames'] = retention.progress['expert_context_frames']
+                progress['retention_replay_context_frames'] = retention.progress['replay_context_frames']
+                loss = loss + retention.weight * retention_loss
             if not torch.isfinite(loss): raise ValueError("Nonfinite expert loss")
-            loss.backward()
-            norm = torch.nn.utils.clip_grad_norm_(model.parameters(), config.grad_clip, error_if_nonfinite=True)
-            scale = learning_rate_multiplier(config, progress["updates"])
-            for group, base_lr in zip(optimizer.param_groups, base_lrs):
-                group["lr"] = base_lr * scale
-            optimizer.step()
-            progress["updates"] += 1; progress["expert_frames"] += supervised
-            progress["last_loss"] = float(loss.detach()); progress["gradient_norm"] = float(norm)
-            progress["lr_multiplier"] = scale
+            if accumulation is None:
+                loss.backward()
+                norm = torch.nn.utils.clip_grad_norm_(model.parameters(), config.grad_clip, error_if_nonfinite=True)
+                scale = learning_rate_multiplier(config, progress["updates"])
+                for group, base_lr in zip(optimizer.param_groups, base_lrs):
+                    group["lr"] = base_lr * scale
+                optimizer.step()
+                progress["updates"] += 1
+                progress["last_loss"] = float(loss.detach()); progress["gradient_norm"] = float(norm)
+                progress["lr_multiplier"] = scale
+                did_update = True
+            else:
+                accumulation.backward(loss, supervised)
+                progress['pending_expert_frames'] = accumulation.frames
+            progress["expert_frames"] += supervised
+            if order is not None:
+                counts = (batch["expert"] & batch["valid"]).sum(dim=1).cpu().tolist()
+                presentations = progress.setdefault("expert_presentations_by_episode", {})
+                for item, count in zip(items, counts):
+                    if item is not None:
+                        name = item["episode_id"]
+                        presentations[name] = presentations.get(name, 0) + int(count)
         state = detach(state)
         progress["context_frames"] += int((batch["valid"] & ~batch["expert"]).sum())
         if str(device).startswith("cuda"): torch.cuda.synchronize()
         progress["update_seconds"] += time.perf_counter()-at
-        if config.batch_size == 1 and idle_limits is None:
+        if config.batch_size == 1 and idle_limits is None and order is None:
             progress["offset"] = item["end"]
             if item["episode_end"]:
                 state = None; progress["offset"] = 0; progress["episode"] += 1
@@ -368,10 +469,20 @@ def _train_locked(dataset, reference, output, config, *, device, features, valid
                     progress["episode"] = 0; progress["epoch"] += 1
         else:
             old_epoch = progress["epoch"]
-            advance_streams(data, progress, items)
+            advance_streams(data, progress, items, episode_count=None if order is None else len(order))
             if progress["epoch"] != old_epoch:
                 state = None
-        if loss is not None:
+        if accumulation is not None and accumulation.frames:
+            reason = ('expert_budget' if progress['expert_frames'] >= config.max_expert_frames else
+                      'epoch_boundary' if progress['epoch'] != chunk_epoch else
+                      'threshold' if accumulation.ready else None)
+            if reason:
+                at_flush = time.perf_counter()
+                flush_accumulation(reason)
+                if str(device).startswith('cuda'): torch.cuda.synchronize()
+                progress['update_seconds'] += time.perf_counter() - at_flush
+                did_update = True
+        if did_update:
             if validation is not None and progress["updates"] % config.validation_interval == 0:
                 at = time.perf_counter()
                 validation_result = offline_evaluate(model, validation, length=config.chunk_length, device=device, cache=val_cache)
@@ -379,6 +490,13 @@ def _train_locked(dataset, reference, output, config, *, device, features, valid
                 write_json(output/f"validation-u{progress['updates']:06d}.json", validation_result)
             if progress["updates"] % config.checkpoint_interval == 0: save()
         write_json(output/"status.json", {**progress, "status": "running", "frozen_identity": frozen["identity_sha256"]})
+    if accumulation is not None and accumulation.frames:
+        # Deadline may arrive during status I/O. Commit already-consumed gradients
+        # once, without reading another chunk; the outer process has a hard cap.
+        at_flush = time.perf_counter()
+        flush_accumulation('graceful_stop')
+        if str(device).startswith('cuda'): torch.cuda.synchronize()
+        progress['update_seconds'] += time.perf_counter() - at_flush
     checkpoint = save()
     result = {**progress, "status": status, "checkpoint": checkpoint, "frozen_identity": frozen["identity_sha256"],
               "call_seconds": time.perf_counter()-began, "ppo_updates": 0, "device": str(device),
@@ -395,7 +513,8 @@ def load_policy(checkpoint, device="cpu"):
     if data.get("schema") != "valorant-sequence-checkpoint-v1": raise ValueError("Unknown checkpoint")
     config = TrainConfig(**data["config"]); config.validate()
     model = SequencePolicy(data["architecture"], related=config.related, seed=config.seed,
-                           freeze_visual=config.freeze_visual)
+                           freeze_visual=config.freeze_visual,
+                           previous_action_dropout=config.previous_action_dropout)
     model.initialization = config.initialization
     model.input_channels = "BGR" if config.initialization == "csgo" else "RGB"
     model.checkpoint_visual = config.checkpoint_visual

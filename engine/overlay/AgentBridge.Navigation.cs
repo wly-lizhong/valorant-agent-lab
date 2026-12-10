@@ -1,0 +1,52 @@
+using Godot;
+
+namespace CaValAim.AgentLab;
+
+public partial class AgentBridge
+{
+    readonly List<object> navigationExecutedTicks = new();
+
+    void NavigationExecutedTick(int tick, double began, double ended)
+    {
+        if (config.NavigationMinimap && !rtMode && !realtime)
+            navigationExecutedTicks.Add(new { tick, begin_wall = began, end_wall = ended,
+                action = session.AgentLastTickAction });
+    }
+
+    object? NavigationExecution() => config.NavigationMinimap && !rtMode && !realtime
+        ? new { schema = "navigation-lockstep-execution-v1", episode_id = navigationEpisode,
+            from_tick = ticks - navigationExecutedTicks.Count, to_tick = ticks,
+            physics_hz = config.PhysicsHz, ticks = navigationExecutedTicks.ToArray() } : null;
+
+    void NavigationScenarioReset(System.Text.Json.JsonElement data)
+    {
+        if (!data.TryGetProperty("nav_spawn", out var spawn)) return;
+        if (!config.NavigationMinimap) throw new ArgumentException("Navigation reset not enabled");
+        var p = spawn.EnumerateArray().Select(x => x.GetSingle()).ToArray();
+        float yaw = data.GetProperty("nav_yaw").GetSingle();
+        if (p.Length != 3 || !p.All(float.IsFinite) || !float.IsFinite(yaw)
+            || p.Any(x => Math.Abs(x) > 200)) throw new ArgumentException("Invalid scenario spawn");
+        config.Start = p; config.StartYaw = yaw; config.YawJitter = config.StartJitter = 0;
+    }
+
+    void ValidateNavigationAction(int[] action)
+    {
+        if (config.NavigationMinimap && (action.Length != 8 || action[4] != config.Noop[4]
+            || action[5] != 0 || action[6] != 0 || action[7] != 0))
+            throw new ArgumentException("Navigation forbids pitch, jump, fire and reload");
+    }
+
+    // Crop the actual human-visible viewport BEFORE the main RGB is resized.
+    // This payload contains no pose/goal/start/physics diagnostics.
+    object? NavigationPixels(Image viewport, string episode, int observation, double captured)
+    {
+        if (!config.NavigationMinimap) return null;
+        if (viewport.GetWidth() != 960 || viewport.GetHeight() != 540)
+            throw new InvalidOperationException("Navigation HUD viewport mismatch");
+        using var roi = viewport.GetRegion(PlayerHud.NavigationRoi);
+        return new { version = "nav-observation-v1", hud = "lotus-northup-centred-52m-224-v2",
+            episode_id = episode, frame_id = observation, capture_time = captured,
+            roi = new[] {12,12,224,224}, width = 224, height = 224,
+            rgb = Convert.ToBase64String(roi.GetData()) };
+    }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "verified-corrections-preflight-v1",
+  "status": "passed",
+  "created_at": "2026-12-05T15:38:18.087071+00:00",
+  "batch_sha256": "f2bb5b55d0d433cfcafcc5e21d922c1614824456b250a974afc645b3b65de2a7",
+  "approved_task_ids": [
+    "N04"
+  ],
+  "linux_verified": true,
+  "windows_verified": true,
+  "source_files": {
+    "src/valorant_lab/takeover.py": "72fb7ee5d30bb2cc0f7dba75a6f3c80d3a2f3aafeadb605c7e90a2e3479d6c31",
+    "src/valorant_lab/native_capture.py": "75a7cf6897af1f7e8c0afcac8b7e8dbfb56a3670fc8cec9ffa654e4a2569a701",
+    "src/valorant_lab/windows_app.py": "1ddf9e20da3c4a63201658678ec4946ba5952ff578678e44d840dfd42bd699ad",
+    "src/valorant_lab/recording_batch.py": "0e04ac465bb048418d7ab8fdcf4ac21f77b873fce2e86a0b14171ba2c21f2699",
+    "src/valorant_lab/dataset.py": "ce011cbfa0f44dca6cfc1107c81e82db6221536f2a68bb16460fb8990eabbbe1",
+    "scripts/record_verified_corrections.py": "dbdf7e1e690e0f4fb4585a8ef7e8a1ca37fe4eb2aaca55fe004bd4813bbb0b8e"
+  },
+  "data_files": {
+    "docs/navigation-extension-n04.md": "e4d72508e6a232f50be525e828aa473a1727c61b541d65cc261ad16950d63bd9",
+    "configs/navigation_extension_n04_rt091.json": "207938d894b0fb3f16393cfd487182ed8d981e3f34607b76a38b4a6c1b2c2525",
+    "assets/navigation-corrections/navigation_extension091/91af638083f42fe3/case.json": "d7c690490515ccb3f116413cf0ad38f7debe42e65e1eaa68b13d7e82c81f657c",
+    "assets/navigation-corrections/navigation_extension091/91af638083f42fe3/history-0.png": "bdc2e666d4d0537beebc8d9a5c9d65829d3a0ae07718e7e972dd96c04b0030af",
+    "assets/navigation-corrections/navigation_extension091/91af638083f42fe3/history-1.png": "f63969da87866b5c560e5efd9550aab17be4d5d266d1c762a9fe216105892ec4",
+    "assets/navigation-corrections/navigation_extension091/91af638083f42fe3/history-2.png": "b436cf27969ff8bf1235100b57bf4317929b2bea283896684729d04057c2a2f6",
+    "assets/navigation-corrections/navigation_extension091/91af638083f42fe3/history-3.png": "4a4f57fbca0731e2b0bfbae223b5842f7832ee93d19e6d70f86e5e2e37de842a",
+    "assets/navigation-corrections/navigation_extension091/91af638083f42fe3/replay-prefix.json": "017dad8d43967df9faa97836c9e0bda55a86e16c28352151df5c01f181b8f7ea",
+    "assets/navigation-corrections/navigation_extension091/91af638083f42fe3/takeover-reference.json": "18334fb9ded3b31f1f0ce75908d64fe1c0bebbf53ca98d170337d1177a4cc0c9"
+  },
+  "no_expert_samples": true,
+  "human_input_feel_tested": false,
+  "published": false,
+  "model_improvement": false,
+  "source_model": "02a62b0a96dd8d36f699adfcd9aded10859499eead819b84d79501554a1d9ab2"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "valorant-recording-batch-v1",
+  "id": "nav-stall-startup087",
+  "title": "起步与转向停顿纠正 · 只录 N02、N03",
+  "source_type": "human_practice",
+  "counts": {
+    "train": 2,
+    "validation": 0
+  },
+  "view_policy": "normal_view_v1",
+  "tasks": [
+    {
+      "id": "N02",
+      "title": "N02 · 起步不动，转正后继续走",
+      "scenario": "startup_correction_n02_rt087",
+      "seed": 48004,
+      "split": "train",
+      "instruction": "等待约3秒自动重放与校验，松开所有输入；中文提示后按 Enter。没有敌人：观察通路，小幅转正视角，正常走到终点，不用等、不用开枪，不要退回起点。任务完成后 Enter 保存，失败或失控按 Esc。N01 不用重录。",
+      "scenario_hash": "7a424fabc03091a1bf9e0c44160e6f3e2c4e6a735093c25f354d52cc6ff8a36f",
+      "file_sha256": "4a13c71199f9133f7e8788db3f147cd2e622627c0048542f5781718cd00ee482",
+      "case_id": "d1fc227ff4bae0dd",
+      "case_identity": "2543c42844eabaab169d2e1016342b3c72118bd24c43a4f8c74330f8d3a824b5"
+    },
+    {
+      "id": "N03",
+      "title": "N03 · 转向后停住，恢复后继续走",
+      "scenario": "startup_correction_n03_rt087",
+      "seed": 48006,
+      "split": "train",
+      "instruction": "等待约6.2秒自动重放与校验，松开所有输入；中文提示后按 Enter。没有敌人：观察通路，小幅转正视角，正常走到终点，不用等、不用开枪，不要退回起点。任务完成后 Enter 保存，失败或失控按 Esc。N01 不用重录。",
+      "scenario_hash": "fa0a1b4acb3ce76f1d713688d30a7484e1a0397504a79c7b43461661b6417bfa",
+      "file_sha256": "9956a2e34237f0a164da22424a3ffde29aa467b01526737762258d3e10cb8fbf",
+      "case_id": "c7381c842ca4b963",
+      "case_identity": "8ea16a72930e9d5a9b1e1e6b04ddf0c00d8cc9ac35cd8c45b0f76030532a3cd0"
+    }
+  ]
+}

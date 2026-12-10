@@ -1,0 +1,1964 @@
+{
+  "result": {
+    "status": "complete",
+    "frozen": {
+      "source_sha256": "0a4a598e2039f2f9b5c7eaafd5f78715fbb84154d75de1bb4d35561cd8c9067f",
+      "runner_sha256": "f75f5cc933171556a8787ccabc386e0c93695b436105625c831b6313679062ff",
+      "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+      "candidate_sha256": "e28eac7116bb9531c8bc3943e1c1e0d6e6fa635a4921ae06e77a086a7ea8b478",
+      "manifest_sha256": "08cc8a18899b4c8939717b434bc554f1913e0fbdde2ff97613bf1452f36aa741",
+      "max_seconds": 360,
+      "updates": 0,
+      "engine_games": 0,
+      "diagnostic": "TRAIN complete actual history, near-goal frame and sampling mass versus same-feature decoded actions"
+    },
+    "audit": {
+      "status": "complete",
+      "learning_updates": 0,
+      "engine_games": 0,
+      "expert_frames": 17237,
+      "base_sha256": "95e456d5f255ddee6ef195a2a26c8a6d4dee681cac801a15cb3448701363cbf9",
+      "manifest_sha256": "08cc8a18899b4c8939717b434bc554f1913e0fbdde2ff97613bf1452f36aa741",
+      "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+      "candidate_sha256": "e28eac7116bb9531c8bc3943e1c1e0d6e6fa635a4921ae06e77a086a7ea8b478",
+      "plan_sha256": "57e6c4c053bc6d735ea5bd393b34265a69b3ce9862b6740bcb730707f01c9c21",
+      "cache_sha256": "b4644c870899e0142c8b39dcdba03b1afa9560094c9f1e6b4853c7319faa6d70",
+      "rows": [
+        {
+          "group": "all",
+          "distance_m": [
+            0,
+            0.46
+          ],
+          "frames": 5135,
+          "episodes": 361,
+          "labels": {
+            "move": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 5135,
+              "presentations": 7309,
+              "weighted_presentations": 10518.19508522749
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                5135
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                5135
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "all",
+          "distance_m": [
+            0.46,
+            0.5
+          ],
+          "frames": 119,
+          "episodes": 96,
+          "labels": {
+            "move": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 119,
+              "presentations": 129,
+              "weighted_presentations": 908.5469614267349
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                19,
+                3,
+                97
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 22
+          },
+          "candidate": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                22,
+                4,
+                93
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 26
+          }
+        },
+        {
+          "group": "all",
+          "distance_m": [
+            0.5,
+            0.6
+          ],
+          "frames": 226,
+          "episodes": 210,
+          "labels": {
+            "move": {
+              "unique_frames": 225,
+              "presentations": 400,
+              "weighted_presentations": 2969.441223204136
+            },
+            "turn_only": {
+              "unique_frames": 1,
+              "presentations": 1,
+              "weighted_presentations": 13.903609275817871
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                212,
+                1,
+                12
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 12,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                206,
+                5,
+                14
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 14,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "all",
+          "distance_m": [
+            0.6,
+            0.8
+          ],
+          "frames": 753,
+          "episodes": 320,
+          "labels": {
+            "move": {
+              "unique_frames": 515,
+              "presentations": 637,
+              "weighted_presentations": 3414.060731589794
+            },
+            "turn_only": {
+              "unique_frames": 238,
+              "presentations": 238,
+              "weighted_presentations": 396.52069103717804
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                496,
+                1,
+                18
+              ],
+              [
+                2,
+                236,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 18,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                505,
+                1,
+                9
+              ],
+              [
+                18,
+                219,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 10,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "all",
+          "distance_m": [
+            0.8,
+            1.2
+          ],
+          "frames": 1080,
+          "episodes": 284,
+          "labels": {
+            "move": {
+              "unique_frames": 776,
+              "presentations": 1022,
+              "weighted_presentations": 5179.85295009613
+            },
+            "turn_only": {
+              "unique_frames": 304,
+              "presentations": 304,
+              "weighted_presentations": 504.9252774119377
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                768,
+                2,
+                6
+              ],
+              [
+                4,
+                299,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 7,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                774,
+                0,
+                2
+              ],
+              [
+                36,
+                264,
+                4
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 6,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "all",
+          "distance_m": [
+            1.2,
+            3
+          ],
+          "frames": 2343,
+          "episodes": 239,
+          "labels": {
+            "move": {
+              "unique_frames": 1770,
+              "presentations": 1903,
+              "weighted_presentations": 8347.19579911232
+            },
+            "turn_only": {
+              "unique_frames": 573,
+              "presentations": 573,
+              "weighted_presentations": 1021.8781705498695
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                1770,
+                0,
+                0
+              ],
+              [
+                12,
+                560,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 1,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                1768,
+                2,
+                0
+              ],
+              [
+                38,
+                525,
+                10
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 10,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "all",
+          "distance_m": [
+            3,
+            1000
+          ],
+          "frames": 7581,
+          "episodes": 161,
+          "labels": {
+            "move": {
+              "unique_frames": 6352,
+              "presentations": 11524,
+              "weighted_presentations": 54055.90200006962
+            },
+            "turn_only": {
+              "unique_frames": 1229,
+              "presentations": 2782,
+              "weighted_presentations": 7470.823342502117
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                6325,
+                27,
+                0
+              ],
+              [
+                43,
+                1186,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                6346,
+                6,
+                0
+              ],
+              [
+                66,
+                1159,
+                4
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 4,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "retained",
+          "distance_m": [
+            0,
+            0.46
+          ],
+          "frames": 5079,
+          "episodes": 357,
+          "labels": {
+            "move": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 5079,
+              "presentations": 5709,
+              "weighted_presentations": 7383.110788047314
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                5079
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                5079
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "retained",
+          "distance_m": [
+            0.46,
+            0.5
+          ],
+          "frames": 119,
+          "episodes": 96,
+          "labels": {
+            "move": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 119,
+              "presentations": 129,
+              "weighted_presentations": 908.5469614267349
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                19,
+                3,
+                97
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 22
+          },
+          "candidate": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                22,
+                4,
+                93
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 26
+          }
+        },
+        {
+          "group": "retained",
+          "distance_m": [
+            0.5,
+            0.6
+          ],
+          "frames": 222,
+          "episodes": 206,
+          "labels": {
+            "move": {
+              "unique_frames": 221,
+              "presentations": 272,
+              "weighted_presentations": 1670.9159546494484
+            },
+            "turn_only": {
+              "unique_frames": 1,
+              "presentations": 1,
+              "weighted_presentations": 13.903609275817871
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                210,
+                1,
+                10
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 10,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                202,
+                5,
+                14
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 14,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "retained",
+          "distance_m": [
+            0.6,
+            0.8
+          ],
+          "frames": 749,
+          "episodes": 317,
+          "labels": {
+            "move": {
+              "unique_frames": 511,
+              "presentations": 573,
+              "weighted_presentations": 3005.3664566874504
+            },
+            "turn_only": {
+              "unique_frames": 238,
+              "presentations": 238,
+              "weighted_presentations": 396.52069103717804
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                493,
+                1,
+                17
+              ],
+              [
+                2,
+                236,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 17,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                501,
+                1,
+                9
+              ],
+              [
+                18,
+                219,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 10,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "retained",
+          "distance_m": [
+            0.8,
+            1.2
+          ],
+          "frames": 1073,
+          "episodes": 281,
+          "labels": {
+            "move": {
+              "unique_frames": 769,
+              "presentations": 830,
+              "weighted_presentations": 4311.37761592865
+            },
+            "turn_only": {
+              "unique_frames": 304,
+              "presentations": 304,
+              "weighted_presentations": 504.9252774119377
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                764,
+                1,
+                4
+              ],
+              [
+                4,
+                299,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 5,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                767,
+                0,
+                2
+              ],
+              [
+                36,
+                264,
+                4
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 6,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "retained",
+          "distance_m": [
+            1.2,
+            3
+          ],
+          "frames": 2329,
+          "episodes": 237,
+          "labels": {
+            "move": {
+              "unique_frames": 1756,
+              "presentations": 1903,
+              "weighted_presentations": 8347.19579911232
+            },
+            "turn_only": {
+              "unique_frames": 573,
+              "presentations": 573,
+              "weighted_presentations": 1021.8781705498695
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                1756,
+                0,
+                0
+              ],
+              [
+                12,
+                560,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 1,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                1754,
+                2,
+                0
+              ],
+              [
+                38,
+                525,
+                10
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 10,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "retained",
+          "distance_m": [
+            3,
+            1000
+          ],
+          "frames": 7427,
+          "episodes": 159,
+          "labels": {
+            "move": {
+              "unique_frames": 6227,
+              "presentations": 7684,
+              "weighted_presentations": 31130.41286432743
+            },
+            "turn_only": {
+              "unique_frames": 1200,
+              "presentations": 1502,
+              "weighted_presentations": 3727.687508761883
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                6214,
+                13,
+                0
+              ],
+              [
+                36,
+                1164,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                6221,
+                6,
+                0
+              ],
+              [
+                62,
+                1134,
+                4
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 4,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "continuation",
+          "distance_m": [
+            0,
+            0.46
+          ],
+          "frames": 31,
+          "episodes": 2,
+          "labels": {
+            "move": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 31,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                31
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                31
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "continuation",
+          "distance_m": [
+            0.46,
+            0.5
+          ],
+          "frames": 0,
+          "episodes": 0,
+          "labels": {
+            "move": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "continuation",
+          "distance_m": [
+            0.5,
+            0.6
+          ],
+          "frames": 2,
+          "episodes": 2,
+          "labels": {
+            "move": {
+              "unique_frames": 2,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "continuation",
+          "distance_m": [
+            0.6,
+            0.8
+          ],
+          "frames": 3,
+          "episodes": 2,
+          "labels": {
+            "move": {
+              "unique_frames": 3,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "continuation",
+          "distance_m": [
+            0.8,
+            1.2
+          ],
+          "frames": 4,
+          "episodes": 2,
+          "labels": {
+            "move": {
+              "unique_frames": 4,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                4,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                4,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "continuation",
+          "distance_m": [
+            1.2,
+            3
+          ],
+          "frames": 14,
+          "episodes": 2,
+          "labels": {
+            "move": {
+              "unique_frames": 14,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                14,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                14,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "continuation",
+          "distance_m": [
+            3,
+            1000
+          ],
+          "frames": 154,
+          "episodes": 2,
+          "labels": {
+            "move": {
+              "unique_frames": 125,
+              "presentations": 3840,
+              "weighted_presentations": 22925.489135742188
+            },
+            "turn_only": {
+              "unique_frames": 29,
+              "presentations": 1280,
+              "weighted_presentations": 3743.1358337402344
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                111,
+                14,
+                0
+              ],
+              [
+                7,
+                22,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                125,
+                0,
+                0
+              ],
+              [
+                4,
+                25,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "drift",
+          "distance_m": [
+            0,
+            0.46
+          ],
+          "frames": 25,
+          "episodes": 2,
+          "labels": {
+            "move": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 25,
+              "presentations": 1600,
+              "weighted_presentations": 3135.084297180176
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                25
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                25
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "drift",
+          "distance_m": [
+            0.46,
+            0.5
+          ],
+          "frames": 0,
+          "episodes": 0,
+          "labels": {
+            "move": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "drift",
+          "distance_m": [
+            0.5,
+            0.6
+          ],
+          "frames": 2,
+          "episodes": 2,
+          "labels": {
+            "move": {
+              "unique_frames": 2,
+              "presentations": 128,
+              "weighted_presentations": 1298.5252685546875
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 2,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "drift",
+          "distance_m": [
+            0.6,
+            0.8
+          ],
+          "frames": 1,
+          "episodes": 1,
+          "labels": {
+            "move": {
+              "unique_frames": 1,
+              "presentations": 64,
+              "weighted_presentations": 408.69427490234375
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 1,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "drift",
+          "distance_m": [
+            0.8,
+            1.2
+          ],
+          "frames": 3,
+          "episodes": 1,
+          "labels": {
+            "move": {
+              "unique_frames": 3,
+              "presentations": 192,
+              "weighted_presentations": 868.4753341674805
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 2,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "drift",
+          "distance_m": [
+            1.2,
+            3
+          ],
+          "frames": 0,
+          "episodes": 0,
+          "labels": {
+            "move": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        },
+        {
+          "group": "drift",
+          "distance_m": [
+            3,
+            1000
+          ],
+          "frames": 0,
+          "episodes": 0,
+          "labels": {
+            "move": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "turn_only": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            },
+            "idle": {
+              "unique_frames": 0,
+              "presentations": 0,
+              "weighted_presentations": 0.0
+            }
+          },
+          "parent": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          },
+          "candidate": {
+            "confusion": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_idle": 0,
+            "missed_idle": 0
+          }
+        }
+      ],
+      "class_order": [
+        "move",
+        "turn_only",
+        "idle"
+      ],
+      "seconds": 67.84941476024687,
+      "limitation": "Actual expert-history TRAIN observations only; no autonomous or unseen success claim; weighted count is forward-head expert mass, not yaw-class weighting"
+    },
+    "ledger": [
+      {
+        "stage": "audit",
+        "seconds": 72.2033724244684,
+        "exit_code": 0
+      }
+    ],
+    "seconds": 72.69102203473449
+  },
+  "wait": {
+    "started_at": "2026-12-09T05:02:19.627358+00:00",
+    "returned_at": "2026-12-09T05:03:24.705246+00:00",
+    "wait_seconds": 65.0779270324856,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 73.5894479919225
+    }
+  }
+}

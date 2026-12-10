@@ -1,0 +1,97 @@
+{
+  "collection": {
+    "status": "complete",
+    "ledger": [
+      {
+        "stage": "tests",
+        "seconds": 0.415963975712657,
+        "exit_code": 0
+      },
+      {
+        "stage": "collect",
+        "seconds": 177.20202015899122,
+        "exit_code": 0
+      }
+    ],
+    "elapsed_seconds": 177.62315763533115,
+    "attempted": 16,
+    "accepted": 16,
+    "total_expert_frames": 7256,
+    "manifest_sha256": "f6b47f071ccfeb15cafcddde4d28aa7a0b8727d9917b0919874bb62890244de2",
+    "optimizer_updates": 0
+  },
+  "profile": {
+    "status": "complete",
+    "identical": false,
+    "adopt": false,
+    "comparison": "same six updates/parameters/optimizer/actions; CUDA synchronized stage timing",
+    "rows": [
+      {
+        "compact": false,
+        "updates": 6,
+        "expert_presentations": 684,
+        "wall_seconds": 4.615120677277446,
+        "timed_stage_seconds": 4.613020999357104,
+        "stages": {
+          "host_batch": 1.4670259151607752,
+          "transfer": 0.17305846884846687,
+          "warmup": 1.5701620448380709,
+          "forward_backward": 1.3039490953087807,
+          "optimizer": 0.0988254752010107
+        },
+        "model_sha256": "a3bdfb21f09caadff6d476a66c69bdb08e238e76b1bebafbdffd84bcd3a2158b",
+        "optimizer_sha256": "ae60fe2a24d1467457c70b8e7c2f870bd0e5d16d92a2093c76de2c10851fe9a6",
+        "actions": [
+          "2f76034e87364373dd3f7c0f5d1bdad227af32ff8bb83458ae3170b97184e820",
+          "8d7dccbba7416e63f4bf3d46e14d6b42af4dc4a58db7c3748b658ccbbd7b350c",
+          "429730006a4bca0aa274962358efbf49a70fded9e837f0db81ff67e50970794e",
+          "c830391acd4138f31cb4d2c678c871867d1ab3ca3422f1d1e01f41cc939a85e3",
+          "20b3024c282d7e6bc7268f41bdfd2af2e28dab9243ce4e3fea4d84543caa14e9",
+          "e915ea65023c7af4b44d6e50aab54f1335f4363ef6613134130beb00cb47a47b"
+        ],
+        "cuda_peak_bytes": 1085747200
+      },
+      {
+        "compact": true,
+        "updates": 6,
+        "expert_presentations": 684,
+        "wall_seconds": 1.9022275377064943,
+        "timed_stage_seconds": 1.662858197465539,
+        "stages": {
+          "host_batch": 0.1431699674576521,
+          "transfer": 0.08867721632122993,
+          "warmup": 0.25518329069018364,
+          "forward_backward": 1.1557928025722504,
+          "optimizer": 0.020034920424222946
+        },
+        "model_sha256": "e51e585002fa7efc809319287e2fcbb7e4cca5f46ea7468c60ce2070637516c1",
+        "optimizer_sha256": "708c466fc23588d6a820c75f0991af21acac47fbc6e7f55b364d1efec195f088",
+        "actions": [
+          "2f76034e87364373dd3f7c0f5d1bdad227af32ff8bb83458ae3170b97184e820",
+          "8d7dccbba7416e63f4bf3d46e14d6b42af4dc4a58db7c3748b658ccbbd7b350c",
+          "429730006a4bca0aa274962358efbf49a70fded9e837f0db81ff67e50970794e",
+          "c830391acd4138f31cb4d2c678c871867d1ab3ca3422f1d1e01f41cc939a85e3",
+          "20b3024c282d7e6bc7268f41bdfd2af2e28dab9243ce4e3fea4d84543caa14e9",
+          "e915ea65023c7af4b44d6e50aab54f1335f4363ef6613134130beb00cb47a47b"
+        ],
+        "cuda_peak_bytes": 1085747200
+      }
+    ],
+    "elapsed_seconds": 17.01784610375762,
+    "updates_are_diagnostic_only": true
+  },
+  "launch": {
+    "pid": 4112751,
+    "started_at": "2026-12-07T07:05:30.402497+00:00",
+    "max_seconds": 4000,
+    "prior_compute_seconds": 201.31082427501678,
+    "source_sha256": "82ed88f6d5b9f1756c4b07b2f33758aaf63786fc26fc7a018b8e52b3b553042b"
+  },
+  "health": {
+    "updates": 50,
+    "expert_presentations": 6466,
+    "phase": "training",
+    "guard_alive": true
+  },
+  "observed_at": "2026-12-07T15:06:05+08:00"
+}

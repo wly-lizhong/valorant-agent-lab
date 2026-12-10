@@ -1,0 +1,514 @@
+{
+  "teacher_preflight": [
+    {
+      "id": "dev-000",
+      "strict_success": true,
+      "false_arrival": false,
+      "path_metres": 9.737907606778,
+      "longest_no_progress_seconds": 0.6999994000000003,
+      "elapsed_sim_seconds": 2.899998,
+      "controls": [],
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-001",
+      "strict_success": true,
+      "false_arrival": false,
+      "path_metres": 4.067709818015725,
+      "longest_no_progress_seconds": 0.6999993,
+      "elapsed_sim_seconds": 1.8999989,
+      "controls": [],
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-002",
+      "strict_success": true,
+      "false_arrival": false,
+      "path_metres": 25.318921408168983,
+      "longest_no_progress_seconds": 0.7000093999999999,
+      "elapsed_sim_seconds": 6.6000314,
+      "controls": [],
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-003",
+      "strict_success": true,
+      "false_arrival": false,
+      "path_metres": 14.580373409533495,
+      "longest_no_progress_seconds": 0.7500077000000003,
+      "elapsed_sim_seconds": 4.6000047,
+      "controls": [],
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-006",
+      "strict_success": true,
+      "false_arrival": false,
+      "path_metres": 7.307826157697066,
+      "longest_no_progress_seconds": 0.8000105999999994,
+      "elapsed_sim_seconds": 4.9500093,
+      "controls": [
+        {
+          "event": {
+            "step": 35,
+            "kind": "pause"
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 1,
+          "episode": "5e7bfe27293b478ab54eeefe6336671d",
+          "generation": 2,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "5e7bfe27293b478ab54eeefe6336671d",
+            "from_tick": 105,
+            "to_tick": 108,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 105,
+                "begin_wall": 11495491.894191664,
+                "end_wall": 11495491.894355487,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 106,
+                "begin_wall": 11495491.89435679,
+                "end_wall": 11495491.89442441,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 107,
+                "begin_wall": 11495491.894424956,
+                "end_wall": 11495491.894488117,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 36,
+          "tick": 108
+        },
+        {
+          "event": {
+            "step": 38,
+            "kind": "goal",
+            "goal": [
+              -14.6931157111751,
+              22.77574969791676
+            ]
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 2,
+          "episode": "5e7bfe27293b478ab54eeefe6336671d",
+          "generation": 4,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "5e7bfe27293b478ab54eeefe6336671d",
+            "from_tick": 114,
+            "to_tick": 117,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 114,
+                "begin_wall": 11495492.020998178,
+                "end_wall": 11495492.021480665,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 115,
+                "begin_wall": 11495492.021482604,
+                "end_wall": 11495492.021628387,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 116,
+                "begin_wall": 11495492.021629924,
+                "end_wall": 11495492.0217626,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 39,
+          "tick": 117
+        }
+      ],
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-007",
+      "strict_success": true,
+      "false_arrival": false,
+      "path_metres": 25.780756740474057,
+      "longest_no_progress_seconds": 0.7500100000000005,
+      "elapsed_sim_seconds": 6.650032,
+      "controls": [
+        {
+          "event": {
+            "step": 30,
+            "kind": "takeover",
+            "action": [
+              0,
+              2,
+              1,
+              5,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 1,
+          "episode": "04dc91f1ca4548f7a5ac09e70e2e52a3",
+          "generation": 2,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "04dc91f1ca4548f7a5ac09e70e2e52a3",
+            "from_tick": 90,
+            "to_tick": 93,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 90,
+                "begin_wall": 11495498.263955984,
+                "end_wall": 11495498.264137736,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 91,
+                "begin_wall": 11495498.264138833,
+                "end_wall": 11495498.264220664,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 92,
+                "begin_wall": 11495498.26422107,
+                "end_wall": 11495498.264300616,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 31,
+          "tick": 93
+        },
+        {
+          "event": {
+            "step": 37,
+            "kind": "resume"
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 1,
+          "episode": "04dc91f1ca4548f7a5ac09e70e2e52a3",
+          "generation": 4,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "04dc91f1ca4548f7a5ac09e70e2e52a3",
+            "from_tick": 111,
+            "to_tick": 114,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 111,
+                "begin_wall": 11495498.522258848,
+                "end_wall": 11495498.522418568,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 112,
+                "begin_wall": 11495498.522419602,
+                "end_wall": 11495498.522526076,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 113,
+                "begin_wall": 11495498.522526544,
+                "end_wall": 11495498.52260631,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 38,
+          "tick": 114
+        }
+      ],
+      "recovery_interventions": 0
+    },
+    {
+      "id": "E07-public-position",
+      "strict_success": true,
+      "false_arrival": false,
+      "path_metres": 26.983473318859232,
+      "longest_no_progress_seconds": 0.6500086999999999,
+      "elapsed_sim_seconds": 7.9000487,
+      "controls": [],
+      "recovery_interventions": 0
+    },
+    {
+      "id": "E07-live-switch",
+      "strict_success": true,
+      "false_arrival": false,
+      "path_metres": 24.85376641103533,
+      "longest_no_progress_seconds": 0.649989999999999,
+      "elapsed_sim_seconds": 10.550011,
+      "controls": [
+        {
+          "event": {
+            "step": 60,
+            "kind": "pause"
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 1,
+          "episode": "47b97f962a1e46c5bdcd8da782007cea",
+          "generation": 2,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "47b97f962a1e46c5bdcd8da782007cea",
+            "from_tick": 180,
+            "to_tick": 183,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 180,
+                "begin_wall": 11495519.085430805,
+                "end_wall": 11495519.08562278,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 181,
+                "begin_wall": 11495519.085623976,
+                "end_wall": 11495519.08571949,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 182,
+                "begin_wall": 11495519.085719991,
+                "end_wall": 11495519.08581297,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 61,
+          "tick": 183
+        },
+        {
+          "event": {
+            "step": 63,
+            "kind": "goal",
+            "goal": [
+              0.0,
+              15.0
+            ]
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 2,
+          "episode": "47b97f962a1e46c5bdcd8da782007cea",
+          "generation": 4,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "47b97f962a1e46c5bdcd8da782007cea",
+            "from_tick": 189,
+            "to_tick": 192,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 189,
+                "begin_wall": 11495519.210411988,
+                "end_wall": 11495519.21060812,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 190,
+                "begin_wall": 11495519.210609397,
+                "end_wall": 11495519.210706238,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 191,
+                "begin_wall": 11495519.21070668,
+                "end_wall": 11495519.210799718,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 64,
+          "tick": 192
+        }
+      ],
+      "recovery_interventions": 0
+    }
+  ],
+  "data": {
+    "approved": 80,
+    "expert_frames": 6466,
+    "sha256": "ecc85d968c10c1ee38e88fe676309b160aca0bf56b6f5ebbc8826db3c68d7bd4"
+  },
+  "model_probe": {
+    "initial_sha256": "52c51a0a747c5f98de68c3693cd5fb21e96af96faa1bf8b45b4209d541a37e81",
+    "goal_logit_maxsum_delta": 0.7686149999499321,
+    "gradient_finite": true,
+    "rgb_frozen": true,
+    "optimizer_updates": 0
+  },
+  "source_sha256": "49d56f0690256b5f1c8f486511d40f40434bb3bebd564f11aec63b7ee6b4e016"
+}

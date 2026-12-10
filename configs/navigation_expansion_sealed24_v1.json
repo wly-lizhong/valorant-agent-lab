@@ -1,0 +1,367 @@
+{
+  "schema": "navigation-panel-v1",
+  "split": "final-test",
+  "purpose": "A expansion independent states; not ABC full-map test",
+  "tasks": [
+    {
+      "id": "expand-sealed-00",
+      "start": [
+        -17.078,
+        0.0,
+        28.79
+      ],
+      "goal": "a_root",
+      "yaw": -151.0,
+      "seed": 627500,
+      "split": "final-test",
+      "family": "a_root",
+      "group_id": "expand-sealed-0",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-01",
+      "start": [
+        -13.099999999999998,
+        0.0,
+        13.434000000000003
+      ],
+      "goal": "root_bend",
+      "yaw": -13.492999999999995,
+      "seed": 627501,
+      "split": "final-test",
+      "family": "root_bend",
+      "group_id": "expand-sealed-1",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-02",
+      "start": [
+        -5.585999999999999,
+        0.0,
+        22.146
+      ],
+      "goal": "a_turn",
+      "yaw": 124.01400000000001,
+      "seed": 627502,
+      "split": "final-test",
+      "family": "a_turn",
+      "group_id": "expand-sealed-2",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-03",
+      "start": [
+        -14.824,
+        0.0,
+        24.61
+      ],
+      "goal": "a_entry",
+      "yaw": -98.47899999999998,
+      "seed": 627503,
+      "split": "final-test",
+      "family": "a_entry",
+      "group_id": "expand-sealed-3",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-04",
+      "start": [
+        -7.203999999999998,
+        0.0,
+        6.456000000000001
+      ],
+      "goal": "a_site",
+      "yaw": 39.02800000000002,
+      "seed": 627504,
+      "split": "final-test",
+      "family": "a_site",
+      "group_id": "expand-sealed-4",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-05",
+      "start": [
+        -1.52,
+        0.0,
+        15.874
+      ],
+      "goal": "a_tree",
+      "yaw": 176.53500000000008,
+      "seed": 627505,
+      "split": "final-test",
+      "family": "a_tree",
+      "group_id": "expand-sealed-5",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-06",
+      "start": [
+        -16.014,
+        0.0,
+        26.206000000000003
+      ],
+      "goal": "a_root",
+      "yaw": -45.95799999999997,
+      "seed": 627506,
+      "split": "final-test",
+      "family": "a_root",
+      "group_id": "expand-sealed-6",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-07",
+      "start": [
+        -10.298,
+        0.0,
+        26.098
+      ],
+      "goal": "root_bend",
+      "yaw": 91.54899999999998,
+      "seed": 627507,
+      "split": "final-test",
+      "family": "root_bend",
+      "group_id": "expand-sealed-7",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-08",
+      "start": [
+        -15.861999999999998,
+        0.0,
+        24.86
+      ],
+      "goal": "a_turn",
+      "yaw": -130.94399999999996,
+      "seed": 627508,
+      "split": "final-test",
+      "family": "a_turn",
+      "group_id": "expand-sealed-8",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-09",
+      "start": [
+        -12.789999999999997,
+        0.0,
+        8.660000000000002
+      ],
+      "goal": "a_entry",
+      "yaw": 6.563000000000102,
+      "seed": 627509,
+      "split": "final-test",
+      "family": "a_entry",
+      "group_id": "expand-sealed-9",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-10",
+      "start": [
+        -4.867999999999999,
+        0.0,
+        19.036
+      ],
+      "goal": "a_site",
+      "yaw": 144.07000000000016,
+      "seed": 627510,
+      "split": "final-test",
+      "family": "a_site",
+      "group_id": "expand-sealed-10",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-11",
+      "start": [
+        -14.225999999999999,
+        0.0,
+        17.134
+      ],
+      "goal": "a_tree",
+      "yaw": -78.423,
+      "seed": 627511,
+      "split": "final-test",
+      "family": "a_tree",
+      "group_id": "expand-sealed-11",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-12",
+      "start": [
+        1.6000000000000014,
+        0.0,
+        3.3400000000000016
+      ],
+      "goal": "a_root",
+      "yaw": 59.08400000000006,
+      "seed": 627512,
+      "split": "final-test",
+      "family": "a_root",
+      "group_id": "expand-sealed-12",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-13",
+      "start": [
+        -16.622,
+        0.0,
+        27.71
+      ],
+      "goal": "root_bend",
+      "yaw": -163.40899999999988,
+      "seed": 627513,
+      "split": "final-test",
+      "family": "root_bend",
+      "group_id": "expand-sealed-13",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-14",
+      "start": [
+        -13.099999999999998,
+        0.0,
+        15.666000000000002
+      ],
+      "goal": "a_turn",
+      "yaw": -25.902000000000044,
+      "seed": 627514,
+      "split": "final-test",
+      "family": "a_turn",
+      "group_id": "expand-sealed-14",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-15",
+      "start": [
+        -5.5139999999999985,
+        0.0,
+        21.354
+      ],
+      "goal": "a_entry",
+      "yaw": 111.60500000000002,
+      "seed": 627515,
+      "split": "final-test",
+      "family": "a_entry",
+      "group_id": "expand-sealed-15",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-16",
+      "start": [
+        -15.976,
+        0.0,
+        26.89
+      ],
+      "goal": "a_site",
+      "yaw": -110.88799999999992,
+      "seed": 627516,
+      "split": "final-test",
+      "family": "a_site",
+      "group_id": "expand-sealed-16",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-17",
+      "start": [
+        -3.7959999999999976,
+        0.0,
+        5.544000000000002
+      ],
+      "goal": "a_tree",
+      "yaw": 26.619000000000142,
+      "seed": 627517,
+      "split": "final-test",
+      "family": "a_tree",
+      "group_id": "expand-sealed-17",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-18",
+      "start": [
+        -2.48,
+        0.0,
+        16.426000000000002
+      ],
+      "goal": "a_root",
+      "yaw": 164.1260000000002,
+      "seed": 627518,
+      "split": "final-test",
+      "family": "a_root",
+      "group_id": "expand-sealed-18",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-19",
+      "start": [
+        -14.886,
+        0.0,
+        23.494
+      ],
+      "goal": "root_bend",
+      "yaw": -58.366999999999734,
+      "seed": 627519,
+      "split": "final-test",
+      "family": "root_bend",
+      "group_id": "expand-sealed-19",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-20",
+      "start": [
+        -13.202,
+        0.0,
+        27.802
+      ],
+      "goal": "a_turn",
+      "yaw": 79.14000000000033,
+      "seed": 627520,
+      "split": "final-test",
+      "family": "a_turn",
+      "group_id": "expand-sealed-20",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-21",
+      "start": [
+        -15.838,
+        0.0,
+        24.14
+      ],
+      "goal": "a_entry",
+      "yaw": -143.35300000000007,
+      "seed": 627521,
+      "split": "final-test",
+      "family": "a_entry",
+      "group_id": "expand-sealed-21",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-22",
+      "start": [
+        -12.909999999999998,
+        0.0,
+        9.140000000000002
+      ],
+      "goal": "a_site",
+      "yaw": -5.846000000000004,
+      "seed": 627522,
+      "split": "final-test",
+      "family": "a_site",
+      "group_id": "expand-sealed-22",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-sealed-23",
+      "start": [
+        -4.531999999999999,
+        0.0,
+        18.364
+      ],
+      "goal": "a_tree",
+      "yaw": 131.66100000000006,
+      "seed": 627523,
+      "split": "final-test",
+      "family": "a_tree",
+      "group_id": "expand-sealed-23",
+      "max_sim_seconds": 30
+    }
+  ]
+}

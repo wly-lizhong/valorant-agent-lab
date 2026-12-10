@@ -1,6 +1,7 @@
 """Spatial recurrent policy with public goal and autoregressive eight-head actions."""
 from __future__ import annotations
 from dataclasses import dataclass
+import math
 import numpy as np
 import torch
 from torch import nn
@@ -28,8 +29,12 @@ def resize_rgb(frames):
 
 
 class ActionDecoder(nn.Module):
-    def __init__(self, memory_features, *, related=True):
+    def __init__(self, memory_features, *, related=True, previous_action_dropout=0.):
         super().__init__()
+        if (isinstance(previous_action_dropout, bool) or not isinstance(previous_action_dropout, (int, float))
+                or not math.isfinite(previous_action_dropout) or not 0 <= previous_action_dropout <= 1):
+            raise ValueError("Previous-action context dropout must be a finite probability")
+        self.previous_action_dropout = float(previous_action_dropout)
         self.related = related
         self.previous = nn.ModuleList(nn.Embedding(n, 8) for n in ACTION_SIZES)
         self.goal = nn.Embedding(1, 16)
@@ -37,12 +42,31 @@ class ActionDecoder(nn.Module):
         self.current = nn.ModuleList(nn.Embedding(n, 8) for n in ACTION_SIZES)
         self.heads = nn.ModuleList(nn.Linear(128 + (8*i if related else 0), n) for i, n in enumerate(ACTION_SIZES))
 
-    def forward(self, memory, previous_action, goal, labels=None):
+    def forward(self, memory, previous_action, goal, labels=None, *, look_uniforms=None, look_active_first=False,
+                forward_uniforms=None, forward_confidence=None):
         if previous_action.shape != (len(memory), 8) or torch.any(goal != 0):
             raise ValueError("Policy context is previous executed action and one public goal only")
-        return self._decode_validated(memory, previous_action, goal, labels)
+        if look_uniforms is not None:
+            if (labels is not None or look_uniforms.shape != (len(memory), 2)
+                    or not torch.isfinite(look_uniforms).all()
+                    or torch.any(look_uniforms < 0) or torch.any(look_uniforms >= 1)):
+                raise ValueError("Look sampling requires two uniform draws and no expert labels")
+        if type(look_active_first) is not bool or (look_active_first and (look_uniforms is not None or labels is not None)):
+            raise ValueError("Active-first look is deterministic inference only")
+        if forward_uniforms is not None and (labels is not None or look_uniforms is not None or look_active_first
+                or forward_uniforms.shape != (len(memory),) or not forward_uniforms.is_floating_point()
+                or not torch.isfinite(forward_uniforms).all()
+                or torch.any(forward_uniforms < 0) or torch.any(forward_uniforms >= 1)):
+            raise ValueError("Forward sampling requires one uniform draw per row, no labels or look experiment")
+        if forward_confidence is not None and (type(forward_confidence) is not float
+                or forward_confidence != .9 or forward_uniforms is None or labels is not None):
+            raise ValueError('Registered 0.9 forward confidence is inference sampling only')
+        return self._decode_validated(memory, previous_action, goal, labels, look_uniforms=look_uniforms,
+                                      look_active_first=look_active_first, forward_uniforms=forward_uniforms,
+                                      forward_confidence=forward_confidence)
 
-    def _decode_validated(self, memory, previous_action, goal, labels=None):
+    def _decode_validated(self, memory, previous_action, goal, labels=None, *, look_uniforms=None, look_active_first=False,
+                          forward_uniforms=None, forward_confidence=None):
         """Internal path after SequencePolicy validates the entire goal sequence.
 
         Do not perform the same host-synchronizing goal check for every frame.
@@ -50,12 +74,41 @@ class ActionDecoder(nn.Module):
         """
         flat = memory.permute(0, 2, 3, 1).reshape(len(memory), -1)
         prior = torch.cat([embed(previous_action[:, i]) for i, embed in enumerate(self.previous)], -1)
+        if self.training and self.previous_action_dropout:
+            # Mask the whole context for a row; never rewrite executed actions or
+            # expert labels. No rescaling, RNG draw at p=0, or inference-time mask.
+            keep = torch.rand((len(prior), 1), device=prior.device) >= self.previous_action_dropout
+            prior = prior * keep.to(prior.dtype)
         context = self.context(torch.cat((flat, prior, self.goal(goal)), -1))
         logits, chosen, condition = [], [], []
         for i, head in enumerate(self.heads):
             value = head(torch.cat([context, *condition], -1))
             logits.append(value)
-            action = value.argmax(-1) if labels is None else labels[:, i]
+            if forward_uniforms is not None and i == 0:
+                probabilities = value.softmax(-1)
+                cdf = probabilities.cumsum(-1)
+                action = (cdf <= forward_uniforms[:, None]).sum(-1).clamp_max(value.shape[-1] - 1)
+                if forward_confidence is not None:
+                    # Suppress rare sampled stops only when the current image/history
+                    # strongly supports forward. Uncertain startup still samples;
+                    # no held command, extra memory update or current-head mismatch.
+                    action = torch.where(probabilities[:, 1] >= forward_confidence,
+                                         torch.ones_like(action), action)
+            elif look_uniforms is not None and i in (3, 4):
+                # Sample the learned look distribution only. Later heads must
+                # condition on this selected action, not a discarded argmax.
+                cdf = value.softmax(-1).cumsum(-1)
+                action = (cdf <= look_uniforms[:, i - 3, None]).sum(-1).clamp_max(value.shape[-1] - 1)
+            elif look_active_first and i in (3, 4):
+                # Compare total nonneutral probability with neutral (fixed 0.5
+                # boundary), then choose the strongest active category. This is
+                # an opt-in diagnostic decoding rule, not a new learned head.
+                active = value.clone()
+                active[:, 4] = -torch.inf
+                needs_look = active.logsumexp(-1) > value[:, 4]
+                action = torch.where(needs_look, active.argmax(-1), torch.full_like(needs_look, 4, dtype=torch.long))
+            else:
+                action = value.argmax(-1) if labels is None else labels[:, i]
             chosen.append(action)
             if self.related: condition.append(self.current[i](action))
         return logits, torch.stack(chosen, -1)
@@ -70,7 +123,7 @@ class PolicyOutput:
 
 class SequencePolicy(nn.Module):
     def __init__(self, architecture, *, initialization="random", arrays=None, related=True,
-                 seed=12042, freeze_visual=True):
+                 seed=12042, freeze_visual=True, previous_action_dropout=0.):
         super().__init__()
         if initialization not in ("random", "imagenet", "csgo"):
             raise ValueError("Unknown initialization")
@@ -87,7 +140,8 @@ class SequencePolicy(nn.Module):
             if initialization == "csgo": self.memory.load_keras(arrays)
             # Same new head initialization for A/B regardless of pretrained memory.
             torch.manual_seed(seed + 1)
-            self.decoder = ActionDecoder(256 * 8 * 16, related=related)
+            self.decoder = ActionDecoder(256 * 8 * 16, related=related,
+                                         previous_action_dropout=previous_action_dropout)
         self.set_visual_trainable(not freeze_visual)
 
     def set_visual_trainable(self, enabled):

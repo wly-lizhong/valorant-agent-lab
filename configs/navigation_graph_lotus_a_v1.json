@@ -1,0 +1,111 @@
+{
+  "version": "lotus-a-corridors-v1",
+  "map_art_sha256": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+  "layer": "a-ground",
+  "arrival_radius": 0.8,
+  "controller_stop_radius": 0.5,
+  "stable_seconds": 0.5,
+  "max_seconds": 60,
+  "max_recoveries": 2,
+  "recovery_seconds": 6,
+  "status": "verified_a_root_to_a_entry_only",
+  "nodes": {
+    "a_root": {
+      "name": "A 根部",
+      "point": [
+        -18,
+        0,
+        30.5
+      ],
+      "target": true
+    },
+    "root_north": {
+      "name": "A 根部北侧",
+      "point": [
+        -17.26,
+        0,
+        26.57
+      ],
+      "target": false
+    },
+    "root_bend": {
+      "name": "A 根部转弯前",
+      "point": [
+        -16,
+        0,
+        23
+      ],
+      "target": true
+    },
+    "a_turn": {
+      "name": "A 通道转角",
+      "point": [
+        -13,
+        0,
+        21
+      ],
+      "target": true
+    },
+    "entry_south": {
+      "name": "A 入口南侧通道",
+      "point": [
+        -13,
+        0,
+        17
+      ],
+      "target": false
+    },
+    "a_entry": {
+      "name": "A 入口",
+      "point": [
+        -13,
+        0,
+        11.5
+      ],
+      "target": true
+    }
+  },
+  "edges": [
+    {
+      "a": "a_root",
+      "b": "root_north",
+      "bidirectional": true,
+      "attach_radius": 0.65,
+      "verified": true
+    },
+    {
+      "a": "root_north",
+      "b": "root_bend",
+      "bidirectional": true,
+      "attach_radius": 0.65,
+      "verified": true
+    },
+    {
+      "a": "root_bend",
+      "b": "a_turn",
+      "bidirectional": true,
+      "attach_radius": 0.65,
+      "verified": true
+    },
+    {
+      "a": "a_turn",
+      "b": "entry_south",
+      "bidirectional": true,
+      "attach_radius": 0.65,
+      "verified": true
+    },
+    {
+      "a": "entry_south",
+      "b": "a_entry",
+      "bidirectional": true,
+      "attach_radius": 0.65,
+      "verified": true
+    }
+  ],
+  "evidence": {
+    "engineering12": "nav002-A12:12/12",
+    "offset40": "nav003-A40:40/40",
+    "localization200": "nav002:200/200",
+    "scope": "only listed A-side ground corridors; no A site/tree/B/C claim"
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "status": "complete",
+  "contexts": {
+    "status": "complete",
+    "error": null,
+    "completed": 8,
+    "success": 2,
+    "false_arrivals": 0,
+    "elapsed_seconds": 77.16102012991905,
+    "controller": "N1-independent",
+    "model_sha256": "69d5e71294694a8cd99f6e385062dd45f129f1cc1ec5777d51715113ce88b84b",
+    "learning_updates": 0,
+    "scoring_version": "navigation-score-v2",
+    "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+    "recorded_data_kind": "unsupervised-policy-context"
+  },
+  "corrections": {
+    "status": "complete",
+    "completed": 6,
+    "accepted": 5,
+    "rejected": [
+      {
+        "id": "correction-r25-near-1-2-1-premature-stop",
+        "reason": "Unsupported continuous start/goal",
+        "strict_success": false
+      }
+    ],
+    "total_expert_frames": 16452,
+    "manifest_sha256": "424d279bcb48a6d8867905c0ff378ba2671159600ab45bc4da857d3d6cbe8a03",
+    "elapsed_seconds": 48.995426155626774,
+    "model_independent_success": null,
+    "learning_updates": 0
+  },
+  "new_groups": 5,
+  "new_expert_frames": 113,
+  "learning_gate": true,
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 0.4160235822200775,
+      "exit_code": 0
+    },
+    {
+      "stage": "contexts",
+      "seconds": 77.94749792478979,
+      "exit_code": 0
+    },
+    {
+      "stage": "corrections",
+      "seconds": 49.272961327806115,
+      "exit_code": 0
+    }
+  ],
+  "elapsed_seconds": 127.94887776859105,
+  "source_unchanged": true,
+  "parent_unchanged": true,
+  "context_rows": [
+    {
+      "id": "near-0-2-0",
+      "strict_success": false,
+      "reason": "budget_or_control_end",
+      "parking_error_metres": 1.3787227617030657,
+      "longest_no_displacement_seconds": 7.700049959999999,
+      "total_absolute_turn_degrees": 19.999877700000013
+    },
+    {
+      "id": "near-0-5-1",
+      "strict_success": true,
+      "reason": "arrived",
+      "parking_error_metres": 0.13720680976551555,
+      "longest_no_displacement_seconds": 0.7499993,
+      "total_absolute_turn_degrees": 3.999939999999981
+    },
+    {
+      "id": "near-1-2-1",
+      "strict_success": false,
+      "reason": "budget_or_control_end",
+      "parking_error_metres": 0.772463538132898,
+      "longest_no_displacement_seconds": 7.4000499,
+      "total_absolute_turn_degrees": 7.999695000000031
+    },
+    {
+      "id": "near-1-5-2",
+      "strict_success": false,
+      "reason": "budget_or_control_end",
+      "parking_error_metres": 0.8091528137513816,
+      "longest_no_displacement_seconds": 7.15005015,
+      "total_absolute_turn_degrees": 10.999509999999958
+    },
+    {
+      "id": "near-2-2-2",
+      "strict_success": false,
+      "reason": "budget_or_control_end",
+      "parking_error_metres": 1.6283493765943384,
+      "longest_no_displacement_seconds": 7.950049996,
+      "total_absolute_turn_degrees": 0.0
+    },
+    {
+      "id": "near-2-5-3",
+      "strict_success": false,
+      "reason": "budget_or_control_end",
+      "parking_error_metres": 1.2630478461929449,
+      "longest_no_displacement_seconds": 7.75005,
+      "total_absolute_turn_degrees": 12.0
+    },
+    {
+      "id": "near-3-2-3",
+      "strict_success": true,
+      "reason": "arrived",
+      "parking_error_metres": 0.16880069826279243,
+      "longest_no_displacement_seconds": 0.74999936,
+      "total_absolute_turn_degrees": 8.000609999999995
+    },
+    {
+      "id": "near-3-5-0",
+      "strict_success": false,
+      "reason": "budget_or_control_end",
+      "parking_error_metres": 2.412672333496765,
+      "longest_no_displacement_seconds": 7.600049869999999,
+      "total_absolute_turn_degrees": 20.000060999999988
+    }
+  ],
+  "suffix_rows": [
+    {
+      "id": "correction-r25-near-0-2-0-premature-stop",
+      "source_id": "near-0-2-0",
+      "cut": 15,
+      "trigger": "premature-stop",
+      "prefix_frames": 15,
+      "strict_success": true,
+      "reason": "arrived",
+      "replay_verified": true,
+      "suffix_elapsed_seconds": 1.2499989,
+      "teacher_recoveries": 0
+    },
+    {
+      "id": "correction-r25-near-1-2-1-premature-stop",
+      "source_id": "near-1-2-1",
+      "cut": 21,
+      "trigger": "premature-stop",
+      "prefix_frames": 21,
+      "strict_success": false,
+      "reason": "Unsupported continuous start/goal",
+      "replay_verified": true,
+      "suffix_elapsed_seconds": 0.09999990000000003,
+      "teacher_recoveries": 0
+    },
+    {
+      "id": "correction-r25-near-1-5-2-premature-stop",
+      "source_id": "near-1-5-2",
+      "cut": 26,
+      "trigger": "premature-stop",
+      "prefix_frames": 26,
+      "strict_success": true,
+      "reason": "arrived",
+      "replay_verified": true,
+      "suffix_elapsed_seconds": 0.8499991999999998,
+      "teacher_recoveries": 0
+    },
+    {
+      "id": "correction-r25-near-2-2-2-premature-stop",
+      "source_id": "near-2-2-2",
+      "cut": 10,
+      "trigger": "premature-stop",
+      "prefix_frames": 10,
+      "strict_success": true,
+      "reason": "arrived",
+      "replay_verified": true,
+      "suffix_elapsed_seconds": 1.29999887,
+      "teacher_recoveries": 0
+    },
+    {
+      "id": "correction-r25-near-2-5-3-premature-stop",
+      "source_id": "near-2-5-3",
+      "cut": 14,
+      "trigger": "premature-stop",
+      "prefix_frames": 14,
+      "strict_success": true,
+      "reason": "arrived",
+      "replay_verified": true,
+      "suffix_elapsed_seconds": 1.14999896,
+      "teacher_recoveries": 0
+    },
+    {
+      "id": "correction-r25-near-3-5-0-premature-stop",
+      "source_id": "near-3-5-0",
+      "cut": 16,
+      "trigger": "premature-stop",
+      "prefix_frames": 16,
+      "strict_success": true,
+      "reason": "arrived",
+      "replay_verified": true,
+      "suffix_elapsed_seconds": 1.3499987499999997,
+      "teacher_recoveries": 0
+    }
+  ],
+  "launch.json": {
+    "pid": 4192311,
+    "started_at": "2026-12-07T21:24:41.735661+00:00",
+    "max_seconds": 600,
+    "source_sha256": "1a27b52757afe876a974bd3b5e1f846fc69876d98580eaf8a42827ff199de6de",
+    "runner_sha256": "a3b32818678a156ea7f79b9d170be17ea6c81316a4da27c96460fc9ab6a871b6"
+  },
+  "freeze.json": {
+    "seconds": 0.13117698021233082,
+    "source_sha256": "1a27b52757afe876a974bd3b5e1f846fc69876d98580eaf8a42827ff199de6de"
+  },
+  "exit.json": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 128.84715291298926
+  },
+  "wait-return.json": {
+    "run_id": "r25-current-failure-correction",
+    "owner_pid": 4192311,
+    "started_at": "2026-12-07T21:25:21.439049+00:00",
+    "next_check_at": "2026-12-07T21:34:41.735661+00:00",
+    "returned_at": "2026-12-07T21:26:51.553285+00:00",
+    "elapsed_seconds": 90.114236,
+    "reason": "completed",
+    "exit.json": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 128.84715291298926
+    },
+    "progress.json": {
+      "phase": "corrections",
+      "elapsed_seconds": 78.47194357216358
+    }
+  },
+  "utc": "2026-12-07T21:27:33.708865+00:00"
+}

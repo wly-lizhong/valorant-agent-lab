@@ -26,6 +26,13 @@ def root(kind, project=None):
 def tree_bytes(directory):
     """Do not traverse links/junctions or assume apparent size is freed disk space."""
     total = 0
+    if os.name == 'nt':
+        # Roslyn analyzer caches can exceed MAX_PATH even in a valid build.
+        # Count them, rather than silently skipping them or failing preflight.
+        directory = os.path.abspath(directory)
+        if not directory.startswith('\\\\?\\'):
+            directory = ('\\\\?\\UNC\\'+directory[2:] if directory.startswith('\\\\')
+                         else '\\\\?\\'+directory)
     if not Path(directory).exists(): return total
     for parent, dirs, files in os.walk(directory, followlinks=False):
         dirs[:] = [n for n in dirs if not Path(parent, n).is_symlink()

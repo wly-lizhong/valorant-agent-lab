@@ -1,0 +1,366 @@
+{
+  "version": "nav-panel-v1",
+  "split_rule": "separate start bands and whole start-goal groups; all five edges represented",
+  "tasks": [
+    {
+      "id": "final-test-000",
+      "split": "final-test",
+      "start": [
+        -17.290780893672608,
+        0,
+        28.354713012387347
+      ],
+      "yaw": -97.0,
+      "goal": "a_root",
+      "seed": 628000,
+      "group_id": "final-test-edge0-band0-to-a_root",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-002",
+      "split": "final-test",
+      "start": [
+        -17.290780893672608,
+        0,
+        28.354713012387347
+      ],
+      "yaw": 178.014,
+      "goal": "a_turn",
+      "seed": 628002,
+      "group_id": "final-test-edge0-band0-to-a_turn",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-003",
+      "split": "final-test",
+      "start": [
+        -17.290780893672608,
+        0,
+        28.354713012387347
+      ],
+      "yaw": -44.478999999999985,
+      "goal": "a_entry",
+      "seed": 628003,
+      "group_id": "final-test-edge0-band0-to-a_entry",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-005",
+      "split": "final-test",
+      "start": [
+        -17.725019106327395,
+        0,
+        27.418386987612653
+      ],
+      "yaw": -129.46499999999992,
+      "goal": "root_bend",
+      "seed": 628005,
+      "group_id": "final-test-edge0-band1-to-root_bend",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-006",
+      "split": "final-test",
+      "start": [
+        -17.725019106327395,
+        0,
+        27.418386987612653
+      ],
+      "yaw": 8.04200000000003,
+      "goal": "a_turn",
+      "seed": 628006,
+      "group_id": "final-test-edge0-band1-to-a_turn",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-008",
+      "split": "final-test",
+      "start": [
+        -16.837297100074867,
+        0,
+        24.470953964679456
+      ],
+      "yaw": -76.94399999999996,
+      "goal": "a_root",
+      "seed": 628008,
+      "group_id": "final-test-edge1-band0-to-a_root",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-010",
+      "split": "final-test",
+      "start": [
+        -16.837297100074867,
+        0,
+        24.470953964679456
+      ],
+      "yaw": -161.92999999999984,
+      "goal": "a_turn",
+      "seed": 628010,
+      "group_id": "final-test-edge1-band0-to-a_turn",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-011",
+      "split": "final-test",
+      "start": [
+        -16.837297100074867,
+        0,
+        24.470953964679456
+      ],
+      "yaw": -24.423000000000002,
+      "goal": "a_entry",
+      "seed": 628011,
+      "group_id": "final-test-edge1-band0-to-a_entry",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-013",
+      "split": "final-test",
+      "start": [
+        -16.006902899925134,
+        0,
+        23.920946035320544
+      ],
+      "yaw": -109.40899999999988,
+      "goal": "a_turn",
+      "seed": 628013,
+      "group_id": "final-test-edge1-band1-to-a_turn",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-014",
+      "split": "final-test",
+      "start": [
+        -16.006902899925134,
+        0,
+        23.920946035320544
+      ],
+      "yaw": 28.097999999999956,
+      "goal": "a_entry",
+      "seed": 628014,
+      "group_id": "final-test-edge1-band1-to-a_entry",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-016",
+      "split": "final-test",
+      "start": [
+        -14.15358994113243,
+        0,
+        22.129615088301353
+      ],
+      "yaw": -56.88799999999992,
+      "goal": "root_bend",
+      "seed": 628016,
+      "group_id": "final-test-edge2-band0-to-root_bend",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-018",
+      "split": "final-test",
+      "start": [
+        -14.15358994113243,
+        0,
+        22.129615088301353
+      ],
+      "yaw": -141.8739999999998,
+      "goal": "a_entry",
+      "seed": 628018,
+      "group_id": "final-test-edge2-band0-to-a_entry",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-019",
+      "split": "final-test",
+      "start": [
+        -13.856410058867569,
+        0,
+        21.210384911698647
+      ],
+      "yaw": -4.366999999999734,
+      "goal": "a_root",
+      "seed": 628019,
+      "group_id": "final-test-edge2-band1-to-a_root",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-021",
+      "split": "final-test",
+      "start": [
+        -13.856410058867569,
+        0,
+        21.210384911698647
+      ],
+      "yaw": -89.35300000000007,
+      "goal": "a_entry",
+      "seed": 628021,
+      "group_id": "final-test-edge2-band1-to-a_entry",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-023",
+      "split": "final-test",
+      "start": [
+        -13.3,
+        0,
+        18.759999999999998
+      ],
+      "yaw": -174.33899999999994,
+      "goal": "root_bend",
+      "seed": 628023,
+      "group_id": "final-test-edge3-band0-to-root_bend",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-024",
+      "split": "final-test",
+      "start": [
+        -13.3,
+        0,
+        18.759999999999998
+      ],
+      "yaw": -36.83199999999988,
+      "goal": "a_turn",
+      "seed": 628024,
+      "group_id": "final-test-edge3-band0-to-a_turn",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-026",
+      "split": "final-test",
+      "start": [
+        -12.7,
+        0,
+        17.92
+      ],
+      "yaw": -121.81799999999976,
+      "goal": "a_root",
+      "seed": 628026,
+      "group_id": "final-test-edge3-band1-to-a_root",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-027",
+      "split": "final-test",
+      "start": [
+        -12.7,
+        0,
+        17.92
+      ],
+      "yaw": 15.689000000000306,
+      "goal": "root_bend",
+      "seed": 628027,
+      "group_id": "final-test-edge3-band1-to-root_bend",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-029",
+      "split": "final-test",
+      "start": [
+        -12.7,
+        0,
+        17.92
+      ],
+      "yaw": -69.29700000000003,
+      "goal": "a_entry",
+      "seed": 628029,
+      "group_id": "final-test-edge3-band1-to-a_entry",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-031",
+      "split": "final-test",
+      "start": [
+        -12.7,
+        0,
+        13.92
+      ],
+      "yaw": -154.28299999999945,
+      "goal": "root_bend",
+      "seed": 628031,
+      "group_id": "final-test-edge4-band0-to-root_bend",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-032",
+      "split": "final-test",
+      "start": [
+        -12.7,
+        0,
+        13.92
+      ],
+      "yaw": -16.77599999999984,
+      "goal": "a_turn",
+      "seed": 628032,
+      "group_id": "final-test-edge4-band0-to-a_turn",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-034",
+      "split": "final-test",
+      "start": [
+        -13.3,
+        0,
+        12.765
+      ],
+      "yaw": -101.76199999999972,
+      "goal": "a_root",
+      "seed": 628034,
+      "group_id": "final-test-edge4-band1-to-a_root",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-035",
+      "split": "final-test",
+      "start": [
+        -13.3,
+        0,
+        12.765
+      ],
+      "yaw": 35.74499999999989,
+      "goal": "root_bend",
+      "seed": 628035,
+      "group_id": "final-test-edge4-band1-to-root_bend",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "final-test-037",
+      "split": "final-test",
+      "start": [
+        -13.3,
+        0,
+        12.765
+      ],
+      "yaw": -49.240999999999985,
+      "goal": "a_entry",
+      "seed": 628037,
+      "group_id": "final-test-edge4-band1-to-a_entry",
+      "family": "sealed",
+      "max_sim_seconds": 60
+    }
+  ]
+}

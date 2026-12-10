@@ -115,6 +115,11 @@ def build_plan(root=ROOT):
                 'overlays': {p.name:checksum(p) for p in sorted((root/'engine/overlay').glob('*.cs'))},
                 'base_sources': {p.relative_to(source).as_posix():checksum(p) for p in sorted((source/'src').rglob('*.cs'))},
                 'csproj':checksum(source/'CaValAim.csproj'), 'project_godot':checksum(source/'project.godot')}
+    navigation_art=root/'nav-assets/lotus.png'
+    if navigation_art.exists():
+        if checksum(navigation_art)!='d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2':
+            raise ValueError('Navigation minimap identity mismatch')
+        identity['navigation_minimap_sha256']=checksum(navigation_art)
     fingerprint = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
     directory = root/'runs/source-plan-windows'/fingerprint[:16]
     project = directory/'CaValAim'
@@ -149,6 +154,10 @@ def prepare(root=ROOT):
                 or any(not (project/'src/AgentLab'/name).is_file() or checksum(project/'src/AgentLab'/name) != value
                        for name, value in plan['identity']['overlays'].items())):
             raise ValueError('Prepared engine changed; refusing to overwrite evidence')
+        if 'navigation_minimap_sha256' in plan['identity']:
+            art=project/'assets/maps/lotus.png'
+            if not art.is_file() or checksum(art)!=plan['identity']['navigation_minimap_sha256']:
+                raise ValueError('Prepared navigation minimap changed; preserving the existing runtime')
     else:
         occupied = tree_bytes(root/'runs/source-plan-windows')+tree_bytes(root/'.cache/managed')
         preflight(project, plan['expected_peak_bytes'], occupied_bytes=occupied)
@@ -160,6 +169,12 @@ def prepare(root=ROOT):
             overlays = project/'src/AgentLab'; overlays.mkdir(parents=True, exist_ok=True)
             for path in sorted((root/'engine/overlay').glob('*.cs')):
                 shutil.copyfile(path, overlays/path.name)
+            if 'navigation_minimap_sha256' in plan['identity']:
+                destination=project/'assets/maps/lotus.png'
+                destination.parent.mkdir(parents=True,exist_ok=True)
+                if destination.exists() and checksum(destination)!=plan['identity']['navigation_minimap_sha256']:
+                    raise ValueError('Preserving different existing minimap art')
+                if not destination.exists():shutil.copyfile(root/'nav-assets/lotus.png',destination)
             temporary = directory/'tmp'; temporary.mkdir()
             dotnet = Path(plan['runtime']['dotnet']).resolve()
             env = os.environ.copy()

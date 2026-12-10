@@ -1,0 +1,75 @@
+{
+  "round": "r108-r107-r54-anchored-uniform-steering-recal",
+  "worklog_id": "WL-20261209-E42",
+  "settled_at": "2026-12-09T13:21:59.096821+00:00",
+  "status": "mechanism-gate-underfit-at-128-updates-zero-games-spent",
+  "stop": "mechanism_gate_failed",
+  "gate_passed": false,
+  "engine_episodes": 0,
+  "checkpoint_sha256": "41f5a499d0c7a6f6e0c34fafce8e93146571542bbffe862953c5516dbc56a2e9",
+  "parent_v17_sha256": "88bba0817e9d14b04a0c3ba7780e3d31d65a713a3ad2aed021aeca9e7887100a",
+  "root_v12_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+  "updates": 128,
+  "raw_expert_presentations": 30837,
+  "nonterminal_expert_presentations": 20041,
+  "terminal_presentations_excluded": 10796,
+  "fit_seconds": 132.64574916101992,
+  "total_seconds": 250.20373808033764,
+  "gpu_fit": {
+    "mean_percent": 37.55,
+    "max_percent": 97.0,
+    "max_memory_mib": 1142.0
+  },
+  "disk_free_gib": 32.14,
+  "mechanism_gate": {
+    "passed": false,
+    "backward": {
+      "n": 9,
+      "forward_correct": 9,
+      "mode_correct": 9,
+      "yaw_correct": 8,
+      "full_noop_predicted": 0
+    },
+    "opposite_yaw": 8
+  },
+  "current_gate": {
+    "r96_first_move": [
+      true,
+      true
+    ],
+    "r104_first_move": [
+      true
+    ]
+  },
+  "continuation_audit": {
+    "r54_base_logit_yaw0_vs_yaw4_011": [
+      -9.73,
+      2.19
+    ],
+    "r108_128_logit_yaw0_vs_yaw4_011": [
+      1.02,
+      1.04
+    ],
+    "r54_base_logit_yaw0_vs_yaw4_013": [
+      -13.33,
+      -0.35
+    ],
+    "r108_128_logit_yaw0_vs_yaw4_013": [
+      -3.5,
+      0.95
+    ],
+    "correction_ce_curve": {
+      "update_1": 0.9694,
+      "update_64": 0.5369,
+      "update_128": 0.2142
+    },
+    "yaw_hunting_row_norm_reduction": {
+      "class6_r93": 0.4504,
+      "class6_r108": 0.2672,
+      "class7_r93": 0.4561,
+      "class7_r108": 0.2771
+    }
+  },
+  "dev_consumed": false,
+  "promoted": false
+}

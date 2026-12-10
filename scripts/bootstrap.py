@@ -91,6 +91,13 @@ def main() -> None:
     elif json.loads(stamp.read_text())["sha256"] != upstream["sha256"]:
         raise ValueError("Upstream stamp differs from lock")
     project = upstream_dir / "CaValAim"
+    navigation_art = ROOT / 'nav-assets' / 'lotus.png'
+    if navigation_art.exists():
+        expected='d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2'
+        if checksum(navigation_art)!=expected:raise ValueError('Navigation minimap art identity mismatch')
+        target=project/'assets'/'maps'/'lotus.png';target.parent.mkdir(parents=True,exist_ok=True)
+        if target.exists() and checksum(target)!=expected:raise ValueError('Preserving different existing minimap asset')
+        if not target.exists():shutil.copyfile(navigation_art,target)
     for overlay in (ROOT / "engine" / "overlay").glob("*.cs"):
         destination = project / "src" / "AgentLab" / overlay.name
         destination.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,994 @@
+{
+  "schema": "navigation-panel-v1",
+  "split": "dev",
+  "tasks": [
+    {
+      "id": "edge-00-0",
+      "start": [
+        -17.213875043858863,
+        0.0,
+        29.368897203704034
+      ],
+      "yaw": -163,
+      "goal": "a_root",
+      "seed": 627100,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-00",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "corridor_02"
+      ]
+    },
+    {
+      "id": "edge-00-1",
+      "start": [
+        -17.39812495614114,
+        0.0,
+        29.291102796295963
+      ],
+      "yaw": -72,
+      "goal": "corridor_02",
+      "seed": 627101,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-00",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "corridor_02"
+      ]
+    },
+    {
+      "id": "edge-00-2",
+      "start": [
+        -16.505124956141138,
+        0.0,
+        27.176102796295964
+      ],
+      "yaw": 19,
+      "goal": "a_root",
+      "seed": 627102,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-00",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "corridor_02"
+      ]
+    },
+    {
+      "id": "edge-00-3",
+      "start": [
+        -16.320875043858862,
+        0.0,
+        27.253897203704035
+      ],
+      "yaw": 110,
+      "goal": "corridor_02",
+      "seed": 627103,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-00",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "corridor_02"
+      ]
+    },
+    {
+      "id": "edge-01-0",
+      "start": [
+        -15.774055509302084,
+        0.0,
+        25.223331483023262
+      ],
+      "yaw": -92,
+      "goal": "corridor_02",
+      "seed": 627104,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-01",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_02",
+        "root_bend"
+      ]
+    },
+    {
+      "id": "edge-01-1",
+      "start": [
+        -15.973944490697914,
+        0.0,
+        25.216668516976736
+      ],
+      "yaw": -1,
+      "goal": "root_bend",
+      "seed": 627105,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-01",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_02",
+        "root_bend"
+      ]
+    },
+    {
+      "id": "edge-01-2",
+      "start": [
+        -15.926944490697913,
+        0.0,
+        23.806668516976735
+      ],
+      "yaw": 90,
+      "goal": "corridor_02",
+      "seed": 627106,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-01",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_02",
+        "root_bend"
+      ]
+    },
+    {
+      "id": "edge-01-3",
+      "start": [
+        -15.727055509302083,
+        0.0,
+        23.813331483023262
+      ],
+      "yaw": -179,
+      "goal": "root_bend",
+      "seed": 627107,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-01",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_02",
+        "root_bend"
+      ]
+    },
+    {
+      "id": "edge-02-0",
+      "start": [
+        -16.462745973619256,
+        0.0,
+        28.075096771223954
+      ],
+      "yaw": -21,
+      "goal": "a_root",
+      "seed": 627108,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-02",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "a_turn"
+      ]
+    },
+    {
+      "id": "edge-02-1",
+      "start": [
+        -16.641254026380743,
+        0.0,
+        27.984903228776048
+      ],
+      "yaw": 70,
+      "goal": "a_turn",
+      "seed": 627109,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-02",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "a_turn"
+      ]
+    },
+    {
+      "id": "edge-02-2",
+      "start": [
+        -14.385254026380743,
+        0.0,
+        23.519903228776048
+      ],
+      "yaw": 161,
+      "goal": "a_root",
+      "seed": 627110,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-02",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "a_turn"
+      ]
+    },
+    {
+      "id": "edge-02-3",
+      "start": [
+        -14.206745973619256,
+        0.0,
+        23.610096771223954
+      ],
+      "yaw": -108,
+      "goal": "a_turn",
+      "seed": 627111,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-02",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "a_turn"
+      ]
+    },
+    {
+      "id": "edge-03-0",
+      "start": [
+        -15.09973619760713,
+        0.0,
+        22.300553305346906
+      ],
+      "yaw": 50,
+      "goal": "corridor_02",
+      "seed": 627112,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-03",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_02",
+        "a_entry"
+      ]
+    },
+    {
+      "id": "edge-03-1",
+      "start": [
+        -15.296263802392867,
+        0.0,
+        22.263446694653094
+      ],
+      "yaw": 141,
+      "goal": "a_entry",
+      "seed": 627113,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-03",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_02",
+        "a_entry"
+      ]
+    },
+    {
+      "id": "edge-03-2",
+      "start": [
+        -14.027263802392866,
+        0.0,
+        15.542446694653096
+      ],
+      "yaw": -128,
+      "goal": "corridor_02",
+      "seed": 627114,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-03",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_02",
+        "a_entry"
+      ]
+    },
+    {
+      "id": "edge-03-3",
+      "start": [
+        -13.83073619760713,
+        0.0,
+        15.579553305346908
+      ],
+      "yaw": -37,
+      "goal": "a_entry",
+      "seed": 627115,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-03",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_02",
+        "a_entry"
+      ]
+    },
+    {
+      "id": "edge-04-0",
+      "start": [
+        -16.485668151487694,
+        0.0,
+        27.600403512213084
+      ],
+      "yaw": 121,
+      "goal": "a_root",
+      "seed": 627116,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-04",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "corridor_06"
+      ]
+    },
+    {
+      "id": "edge-04-1",
+      "start": [
+        -16.670331848512305,
+        0.0,
+        27.523596487786918
+      ],
+      "yaw": -148,
+      "goal": "corridor_06",
+      "seed": 627117,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-04",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "corridor_06"
+      ]
+    },
+    {
+      "id": "edge-04-2",
+      "start": [
+        -14.461331848512307,
+        0.0,
+        22.21259648778692
+      ],
+      "yaw": -57,
+      "goal": "a_root",
+      "seed": 627118,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-04",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "corridor_06"
+      ]
+    },
+    {
+      "id": "edge-04-3",
+      "start": [
+        -14.276668151487693,
+        0.0,
+        22.289403512213088
+      ],
+      "yaw": 34,
+      "goal": "corridor_06",
+      "seed": 627119,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-04",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "corridor_06"
+      ]
+    },
+    {
+      "id": "edge-05-0",
+      "start": [
+        -12.999999999999998,
+        0.0,
+        16.782000000000004
+      ],
+      "yaw": -168,
+      "goal": "corridor_06",
+      "seed": 627120,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-05",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_06",
+        "corridor_07"
+      ]
+    },
+    {
+      "id": "edge-05-1",
+      "start": [
+        -13.199999999999998,
+        0.0,
+        16.782000000000004
+      ],
+      "yaw": -77,
+      "goal": "corridor_07",
+      "seed": 627121,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-05",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_06",
+        "corridor_07"
+      ]
+    },
+    {
+      "id": "edge-05-2",
+      "start": [
+        -13.199999999999998,
+        0.0,
+        12.411000000000001
+      ],
+      "yaw": 14,
+      "goal": "corridor_06",
+      "seed": 627122,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-05",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_06",
+        "corridor_07"
+      ]
+    },
+    {
+      "id": "edge-05-3",
+      "start": [
+        -12.999999999999998,
+        0.0,
+        12.411000000000001
+      ],
+      "yaw": 105,
+      "goal": "corridor_07",
+      "seed": 627123,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-05",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_06",
+        "corridor_07"
+      ]
+    },
+    {
+      "id": "edge-06-0",
+      "start": [
+        -12.872985749985464,
+        0.0,
+        9.404253562503635
+      ],
+      "yaw": -97,
+      "goal": "corridor_07",
+      "seed": 627124,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-06",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_07",
+        "corridor_08"
+      ]
+    },
+    {
+      "id": "edge-06-1",
+      "start": [
+        -13.06701425001453,
+        0.0,
+        9.35574643749637
+      ],
+      "yaw": -6,
+      "goal": "corridor_08",
+      "seed": 627125,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-06",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_07",
+        "corridor_08"
+      ]
+    },
+    {
+      "id": "edge-06-2",
+      "start": [
+        -12.83201425001453,
+        0.0,
+        8.415746437496368
+      ],
+      "yaw": 85,
+      "goal": "corridor_07",
+      "seed": 627126,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-06",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_07",
+        "corridor_08"
+      ]
+    },
+    {
+      "id": "edge-06-3",
+      "start": [
+        -12.637985749985464,
+        0.0,
+        8.464253562503634
+      ],
+      "yaw": 176,
+      "goal": "corridor_08",
+      "seed": 627127,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-06",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_07",
+        "corridor_08"
+      ]
+    },
+    {
+      "id": "edge-07-0",
+      "start": [
+        -8.882149061704904,
+        0.0,
+        7.008600874681669
+      ],
+      "yaw": -26,
+      "goal": "corridor_08",
+      "seed": 627128,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-07",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_08",
+        "corridor_09"
+      ]
+    },
+    {
+      "id": "edge-07-1",
+      "start": [
+        -8.933850938295091,
+        0.0,
+        6.815399125318335
+      ],
+      "yaw": 65,
+      "goal": "corridor_09",
+      "seed": 627129,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-07",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_08",
+        "corridor_09"
+      ]
+    },
+    {
+      "id": "edge-07-2",
+      "start": [
+        -2.2598509382950924,
+        0.0,
+        5.029399125318334
+      ],
+      "yaw": 156,
+      "goal": "corridor_08",
+      "seed": 627130,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-07",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_08",
+        "corridor_09"
+      ]
+    },
+    {
+      "id": "edge-07-3",
+      "start": [
+        -2.208149061704904,
+        0.0,
+        5.222600874681668
+      ],
+      "yaw": -113,
+      "goal": "corridor_09",
+      "seed": 627131,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-07",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_08",
+        "corridor_09"
+      ]
+    },
+    {
+      "id": "edge-08-0",
+      "start": [
+        1.7000000000000015,
+        0.0,
+        3.5800000000000014
+      ],
+      "yaw": 45,
+      "goal": "corridor_09",
+      "seed": 627132,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-08",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_09",
+        "a_site"
+      ]
+    },
+    {
+      "id": "edge-08-1",
+      "start": [
+        1.5000000000000013,
+        0.0,
+        3.5800000000000014
+      ],
+      "yaw": 136,
+      "goal": "a_site",
+      "seed": 627133,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-08",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_09",
+        "a_site"
+      ]
+    },
+    {
+      "id": "edge-08-2",
+      "start": [
+        1.5000000000000013,
+        0.0,
+        2.6400000000000015
+      ],
+      "yaw": -133,
+      "goal": "corridor_09",
+      "seed": 627134,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-08",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_09",
+        "a_site"
+      ]
+    },
+    {
+      "id": "edge-08-3",
+      "start": [
+        1.7000000000000015,
+        0.0,
+        2.6400000000000015
+      ],
+      "yaw": -42,
+      "goal": "a_site",
+      "seed": 627135,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-08",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_09",
+        "a_site"
+      ]
+    },
+    {
+      "id": "edge-09-0",
+      "start": [
+        -14.60339146857593,
+        0.0,
+        28.74024834228609
+      ],
+      "yaw": 116,
+      "goal": "a_root",
+      "seed": 627136,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-09",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "corridor_11"
+      ]
+    },
+    {
+      "id": "edge-09-1",
+      "start": [
+        -14.70460853142407,
+        0.0,
+        28.56775165771391
+      ],
+      "yaw": -153,
+      "goal": "corridor_11",
+      "seed": 627137,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-09",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "corridor_11"
+      ]
+    },
+    {
+      "id": "edge-09-2",
+      "start": [
+        -9.01760853142407,
+        0.0,
+        25.23075165771391
+      ],
+      "yaw": -62,
+      "goal": "a_root",
+      "seed": 627138,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-09",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "corridor_11"
+      ]
+    },
+    {
+      "id": "edge-09-3",
+      "start": [
+        -8.916391468575931,
+        0.0,
+        25.40324834228609
+      ],
+      "yaw": 29,
+      "goal": "corridor_11",
+      "seed": 627139,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-09",
+      "max_sim_seconds": 20,
+      "edge": [
+        "a_root",
+        "corridor_11"
+      ]
+    },
+    {
+      "id": "edge-10-0",
+      "start": [
+        -5.522410679353229,
+        0.0,
+        22.55105357460425
+      ],
+      "yaw": -173,
+      "goal": "corridor_11",
+      "seed": 627140,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-10",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_11",
+        "corridor_12"
+      ]
+    },
+    {
+      "id": "edge-10-1",
+      "start": [
+        -5.721589320646769,
+        0.0,
+        22.532946425395746
+      ],
+      "yaw": -82,
+      "goal": "corridor_12",
+      "seed": 627141,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-10",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_11",
+        "corridor_12"
+      ]
+    },
+    {
+      "id": "edge-10-2",
+      "start": [
+        -5.580589320646769,
+        0.0,
+        20.981946425395748
+      ],
+      "yaw": 9,
+      "goal": "corridor_11",
+      "seed": 627142,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-10",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_11",
+        "corridor_12"
+      ]
+    },
+    {
+      "id": "edge-10-3",
+      "start": [
+        -5.381410679353229,
+        0.0,
+        21.00005357460425
+      ],
+      "yaw": 100,
+      "goal": "corridor_12",
+      "seed": 627143,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-10",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_11",
+        "corridor_12"
+      ]
+    },
+    {
+      "id": "edge-11-0",
+      "start": [
+        -4.946557280900007,
+        0.0,
+        19.416721359549996
+      ],
+      "yaw": -102,
+      "goal": "corridor_12",
+      "seed": 627144,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-11",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_12",
+        "corridor_13"
+      ]
+    },
+    {
+      "id": "edge-11-1",
+      "start": [
+        -5.125442719099991,
+        0.0,
+        19.327278640450004
+      ],
+      "yaw": -11,
+      "goal": "corridor_13",
+      "seed": 627145,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-11",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_12",
+        "corridor_13"
+      ]
+    },
+    {
+      "id": "edge-11-2",
+      "start": [
+        -4.467442719099992,
+        0.0,
+        18.011278640450005
+      ],
+      "yaw": 80,
+      "goal": "corridor_12",
+      "seed": 627146,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-11",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_12",
+        "corridor_13"
+      ]
+    },
+    {
+      "id": "edge-11-3",
+      "start": [
+        -4.288557280900008,
+        0.0,
+        18.100721359549997
+      ],
+      "yaw": 171,
+      "goal": "corridor_13",
+      "seed": 627147,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-11",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_12",
+        "corridor_13"
+      ]
+    },
+    {
+      "id": "edge-12-0",
+      "start": [
+        -2.9101528875741915,
+        0.0,
+        16.788690630305755
+      ],
+      "yaw": -31,
+      "goal": "corridor_13",
+      "seed": 627148,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-12",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_13",
+        "a_tree"
+      ]
+    },
+    {
+      "id": "edge-12-1",
+      "start": [
+        -3.0098471124258084,
+        0.0,
+        16.61530936969425
+      ],
+      "yaw": 60,
+      "goal": "a_tree",
+      "seed": 627149,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-12",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_13",
+        "a_tree"
+      ]
+    },
+    {
+      "id": "edge-12-2",
+      "start": [
+        -1.1298471124258083,
+        0.0,
+        15.534309369694247
+      ],
+      "yaw": 151,
+      "goal": "corridor_13",
+      "seed": 627150,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-12",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_13",
+        "a_tree"
+      ]
+    },
+    {
+      "id": "edge-12-3",
+      "start": [
+        -1.0301528875741919,
+        0.0,
+        15.707690630305754
+      ],
+      "yaw": -118,
+      "goal": "a_tree",
+      "seed": 627151,
+      "split": "dev",
+      "family": "edge-qualification",
+      "group_id": "edge-12",
+      "max_sim_seconds": 20,
+      "edge": [
+        "corridor_13",
+        "a_tree"
+      ]
+    }
+  ]
+}

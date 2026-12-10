@@ -1,0 +1,73 @@
+{
+  "status": "complete",
+  "source_sha256": "e482cd9e312c56e2734ce20b44783cf4c3513b26b90e0537343eab8b39dee79e",
+  "model_sha256": "6dc15f57be0e82776e71a6c67d704b656ec4dea2a0db0dfc6d99b5e144e83a30",
+  "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+  "learning_rate": 0.001,
+  "updates": 128,
+  "expert_presentations": 24838,
+  "stop": "mechanism_gate_failed",
+  "engine_games": 0,
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 0,
+      "exit_code": 0,
+      "reused_same_model_modules": true
+    },
+    {
+      "stage": "scale-audit",
+      "seconds": 12.204265758395195,
+      "exit_code": 0
+    },
+    {
+      "stage": "fit",
+      "seconds": 88.2637227345258,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-continuation",
+      "seconds": 14.904547540470958,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-return",
+      "seconds": 15.438768720254302,
+      "exit_code": 0
+    }
+  ],
+  "wait": {
+    "started_at": "2026-12-09T04:01:05.966852+00:00",
+    "returned_at": "2026-12-09T04:03:14.122332+00:00",
+    "wait_seconds": 128.1555192861706,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 134.69141090475023
+    }
+  },
+  "continuation": {
+    "edges": [
+      false,
+      false
+    ],
+    "first_five_correct": 2,
+    "total": 10
+  },
+  "mechanism": {
+    "passed": false,
+    "backward": {
+      "n": 9,
+      "forward_correct": 9,
+      "mode_correct": 9,
+      "yaw_correct": 8,
+      "full_noop_predicted": 0
+    },
+    "opposite_yaw": 5
+  }
+}

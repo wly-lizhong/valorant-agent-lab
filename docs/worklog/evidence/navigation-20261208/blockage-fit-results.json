@@ -1,0 +1,261 @@
+{
+  "status": "complete",
+  "frozen": {
+    "source_sha256": "af91c5cce2b8476d993c5de09b3a55b246915375acd51be697583c9c3ff9060a",
+    "runner_sha256": "2842fb42184ee70a7affb5c422b293bfcf47bd82ce38ab21135ca90f3aae6c6b",
+    "parent_sha256": "591e15e635ff13328f6433fb0fba858b8abbed5c444ca9ce9be2cd71c008bce3",
+    "manifest_sha256": "cd8c4033759b270ddf33a7ab5f57e58b22da8077f4f642c6a5f7bebcb46b6d59",
+    "admission_sha256": "efe5866a288b95bcc945e780f12b087002c0905f5354b5e7d86da243a92ffbe0",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+    "weight_recipe_sha256": "3b6e8d952dd6918b08e1fba826c533cb3ae1101454472277ff25c26062c31c9f",
+    "panel_shas": {
+      "new-train": "cff4e0753b64b1cdcdfdc181f37292f03b0737ae12462fbb7aa7e70e6c096e70",
+      "old-train": "e1289bf81ba1bebbfac66308d72faf4ff8d5cd8ef548704c2c95330325d76109",
+      "dev": "52d961b87cc79344b668cb1c21ef5da64dbb5e12d00b83aecbf16c9c201f8ef3"
+    },
+    "baseline_summary_sha256": "9efa2142cf4570f81c8bdec8662e7be8af458baa184fe2b8e3436b104f2f3bd8",
+    "unchanged_runtime": {
+      "scripts/navigation_direct_evaluate.py": "b15abe3acd1cf98cd55ce475d3a0d3c11f726692551e3c25edddd01038acd932",
+      "src/valorant_lab/navigation/policy.py": "e9b63406f418996a878d6f4caa0b44bfd7efb2890621467de039286c5eea01db",
+      "src/valorant_lab/navigation/direct_actor.py": "3d917ef752dab8817e1c51f4923e32d0da65883c90997ee5a6ad2a60d47f20c5",
+      "src/valorant_lab/navigation/localization.py": "2aee4332bb22fccbd40d3307dc549e32667fa8e1b379645d9607bb6cd960c978",
+      "src/valorant_lab/navigation/localization_region.py": "f4e52a1485f47db9f34f1480a38e0cd9273876b8f579d5cb26cc4a4e13ab4efa",
+      "src/valorant_lab/navigation/task.py": "9bd98aecea849511de392ee255fa0d101b3fa29f6e7c30f4cfc7721dfdfe5293",
+      "src/valorant_lab/navigation/observation.py": "ae53a73a0ecab022b84a39efc6b37c858aa63ef5f1234bfa55def246d7a5739b",
+      "src/valorant_lab/navigation/scoring.py": "ef9ac9044be04d8a699b41d393c8d0fe8d560ef93f4e9cd3d63e397696d22ac7",
+      "src/valorant_lab/navigation/travel.py": "43d9ad5fe3c2b8038a757a1f14aa8415f104dd120d46a9552f6f131f10cf026c"
+    },
+    "max_seconds": 2400,
+    "max_updates": 128,
+    "max_fit_seconds": 300,
+    "max_presentations": 32768,
+    "seed": 627321,
+    "learning_rate": 3e-05,
+    "candidates": 1,
+    "retry_limit": 1,
+    "max_engine_games": 80,
+    "initialization": "exact R40 v7 clone; fresh AdamW; frozen vision/memory/minimap/parking",
+    "difference": "4 actual qualified train suffixes,355 retained; no teacher return at deployment",
+    "gate": "newtrain>=43 retains41; oldtrain16 retains16; dev>=13 retains13, false/rules0, dev success-stall<=3 and turn<=360; no automatic promotion"
+  },
+  "fit": {
+    "status": "complete",
+    "updates": 128,
+    "raw_expert_presentations": 13472,
+    "old_presentations": 10498,
+    "correction_presentations": 2974,
+    "batch_plan_sha256": "ef02067239c6a205d666e61eee9400dd860f5ec9d650562d937b25d99f9de1ed",
+    "stop": "update_limit",
+    "receipt": {
+      "version": "frozen-memory-v1",
+      "mode": "all-expert",
+      "frozen_sha256": "9f76f347e34b42b0fe390318e3c8c9378f09f2bd84288aeefc0e45b5de7c8e2a",
+      "frozen_parameters_unchanged": true,
+      "parking_parent_verified": true,
+      "parent_sha256": "591e15e635ff13328f6433fb0fba858b8abbed5c444ca9ce9be2cd71c008bce3",
+      "source_sha256": "af91c5cce2b8476d993c5de09b3a55b246915375acd51be697583c9c3ff9060a",
+      "manifest_sha256": "cd8c4033759b270ddf33a7ab5f57e58b22da8077f4f642c6a5f7bebcb46b6d59",
+      "updates": 128,
+      "raw_expert_presentations": 13472,
+      "action_expert_presentations": 13472,
+      "terminal_only_noop_audit": true,
+      "supervised_recipe": "matched-correction-retention-v1",
+      "anchor": 1.0,
+      "batch_plan_sha256": "ef02067239c6a205d666e61eee9400dd860f5ec9d650562d937b25d99f9de1ed"
+    },
+    "anchor": 1.0,
+    "checkpoint": "checkpoint-last-v7.pt",
+    "checkpoint_sha256": "c5eca7376b19b33fb94a406d20d5658a656cbb52ec0766720d508c21c6839036",
+    "elapsed_seconds": 70.25511179864407,
+    "stage_seconds": {
+      "data": 3.082403650507331,
+      "transfer": 2.0095084086060524,
+      "warmup": 5.67962733656168,
+      "reference": 15.537284027785063,
+      "optimization": 17.40239623375237,
+      "checkpoint": 0.7235606610774994
+    },
+    "batch_view_cache": {
+      "hits": 512,
+      "misses": 359,
+      "cache_bytes": 2950991940,
+      "peak_bytes": 2950991940,
+      "budget_bytes": 4294967296,
+      "validation_seconds": 17.387963904067874,
+      "includes_rgb": false,
+      "includes_recurrent_state": false
+    },
+    "cuda_peak_bytes": 206441984
+  },
+  "metrics": {
+    "new-train": {
+      "success": 37,
+      "completed": 48,
+      "parent_success": 41,
+      "retained": 34,
+      "lost": [
+        "fresh-r38-005",
+        "fresh-r38-007",
+        "fresh-r38-014",
+        "fresh-r38-021",
+        "fresh-r38-025",
+        "fresh-r38-028",
+        "fresh-r38-047"
+      ],
+      "gained": [
+        "fresh-r38-002",
+        "fresh-r38-010",
+        "fresh-r38-019"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 1.6500124999999994,
+      "max_success_turn": 347.9982817200002
+    },
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "parent_success": 16,
+      "retained": 16,
+      "lost": [],
+      "gained": [],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.8499992000000001,
+      "max_success_turn": 327.49884399999956
+    },
+    "dev": {
+      "success": 7,
+      "completed": 16,
+      "parent_success": 13,
+      "retained": 7,
+      "lost": [
+        "dev-001",
+        "dev-002",
+        "dev-004",
+        "dev-008",
+        "dev-009",
+        "dev-011"
+      ],
+      "gained": [],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.8000054999999997,
+      "max_success_turn": 272.0012010000003
+    }
+  },
+  "gate_passed": false,
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 2.7730715349316597,
+      "exit_code": 0
+    },
+    {
+      "stage": "cache",
+      "seconds": 31.728815445676446,
+      "exit_code": 0
+    },
+    {
+      "stage": "fit",
+      "seconds": 72.66753043420613,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-stop",
+      "seconds": 11.704834947362542,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-return",
+      "seconds": 12.755462113767862,
+      "exit_code": 0
+    },
+    {
+      "stage": "new-train",
+      "seconds": 369.6864230707288,
+      "exit_code": 0
+    },
+    {
+      "stage": "old-train",
+      "seconds": 96.1102508623153,
+      "exit_code": 0
+    },
+    {
+      "stage": "dev",
+      "seconds": 170.30076286010444,
+      "exit_code": 0
+    }
+  ],
+  "seconds": 768.3992393352091,
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 769.3580765649676
+  },
+  "wait": {
+    "run_id": "r43-blockage-correction-fit",
+    "wait_started_at": "2026-12-08T02:10:19.272974+00:00",
+    "planned_check_at": "2026-12-08T02:29:30.892523+00:00",
+    "checks": "exit marker and owned PID only",
+    "returned_at": "2026-12-08T02:22:21.182673+00:00",
+    "trigger_reason": "completion_marker",
+    "wait_seconds": 721.909699,
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 769.3580765649676
+    }
+  },
+  "gpu": {
+    "probe-return": {
+      "samples": 6,
+      "mean": 6.0,
+      "peak_memory_mib": 578.0
+    },
+    "old-train": {
+      "samples": 46,
+      "mean": 19.847826086956523,
+      "peak_memory_mib": 710.0
+    },
+    "fit": {
+      "samples": 35,
+      "mean": 20.82857142857143,
+      "peak_memory_mib": 688.0
+    },
+    "dev": {
+      "samples": 81,
+      "mean": 22.049382716049383,
+      "peak_memory_mib": 710.0
+    },
+    "tests": {
+      "samples": 1,
+      "mean": 0.0,
+      "peak_memory_mib": 69.0
+    },
+    "probe-stop": {
+      "samples": 5,
+      "mean": 7.2,
+      "peak_memory_mib": 578.0
+    },
+    "cache": {
+      "samples": 15,
+      "mean": 3.466666666666667,
+      "peak_memory_mib": 544.0
+    },
+    "new-train": {
+      "samples": 177,
+      "mean": 21.56497175141243,
+      "peak_memory_mib": 710.0
+    }
+  }
+}

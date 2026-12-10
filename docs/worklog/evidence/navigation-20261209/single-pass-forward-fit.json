@@ -1,0 +1,267 @@
+{
+  "status": "rejected-in-favor-of-r101",
+  "frozen": {
+    "source_sha256": "d30f15a6632ace191bab978b29509e7db7e05d775f7fad6a5b378d49176348fe",
+    "runner_sha256": "bae6c37bafe5c44426a7a92b4d7e649b4e0a2ad489a50bab470d2055fac7ae73",
+    "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+    "source_v16_sha256": "1dfc6e9ca60a0cd386cb932d2acd8bde6650a7b445e817c084e31b4ad63144ad",
+    "manifest_sha256": "6befc02f64f1051b87c26f4cd342822a48bc8f10ec9c45216cb5a93c72c367a6",
+    "admission_sha256": "afa44ccf6a086cd274d9a56a3a8c7a0b57c2b87ef9103863aeff09b8164b530c",
+    "sequence_plan_sha256": "59629d7357cd00d111fa00ac5ab3d1ba013bac56ffa62081d9576d0d32bf5862",
+    "reference_manifest_sha256": "54185edeb67d5332e15ab127a9ddbff57d07e943eaf88518e167617e132b548b",
+    "weight_recipe_sha256": "3b6e8d952dd6918b08e1fba826c533cb3ae1101454472277ff25c26062c31c9f",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+    "panel_shas": {
+      "old-train": "e1289bf81ba1bebbfac66308d72faf4ff8d5cd8ef548704c2c95330325d76109",
+      "new-train": "cff4e0753b64b1cdcdfdc181f37292f03b0737ae12462fbb7aa7e70e6c096e70",
+      "dev": "52d961b87cc79344b668cb1c21ef5da64dbb5e12d00b83aecbf16c9c201f8ef3"
+    },
+    "recipe": "r93-anchored-forward-residual-v1",
+    "trainable_scope": "state_action_residual.heads.0 only (16643 params); heads.1..3 and base frozen at R93",
+    "stage_updates": 128,
+    "passes": 1,
+    "max_updates": 128,
+    "max_presentations": 32768,
+    "learning_rate": 0.001,
+    "old_head0_kl_weight": 0.5,
+    "ref_head0_kl_weight": 0.5,
+    "candidates": 1,
+    "max_seconds": 1700,
+    "max_engine_games": 80,
+    "retry_limit": 1,
+    "gate": "old16 retained first, then new>=46 retains42, dev>=13 retains13; false/rules0; success-stall<=3 and dev turn<=360",
+    "unchanged_runtime": {
+      "scripts/navigation_direct_evaluate.py": "b15abe3acd1cf98cd55ce475d3a0d3c11f726692551e3c25edddd01038acd932",
+      "src/valorant_lab/navigation/localization.py": "2aee4332bb22fccbd40d3307dc549e32667fa8e1b379645d9607bb6cd960c978",
+      "src/valorant_lab/navigation/localization_region.py": "f4e52a1485f47db9f34f1480a38e0cd9273876b8f579d5cb26cc4a4e13ab4efa",
+      "src/valorant_lab/navigation/task.py": "9bd98aecea849511de392ee255fa0d101b3fa29f6e7c30f4cfc7721dfdfe5293",
+      "src/valorant_lab/navigation/observation.py": "ae53a73a0ecab022b84a39efc6b37c858aa63ef5f1234bfa55def246d7a5739b",
+      "src/valorant_lab/navigation/scoring.py": "ef9ac9044be04d8a699b41d393c8d0fe8d560ef93f4e9cd3d63e397696d22ac7"
+    }
+  },
+  "fit": {
+    "checkpoint": "checkpoint-forward-v16.pt",
+    "checkpoint_sha256": "ffcd76771e8dc8f27fbc0bca88a7a2c467c87ce09c99342c4716afc38c0308b8",
+    "updates": 128,
+    "raw_expert_presentations": 30879,
+    "elapsed_seconds": 95.49620814435184,
+    "stages": {
+      "data": 8.280394615605474,
+      "transfer": 5.49514140561223,
+      "warmup": 9.801943132653832,
+      "reference": 23.20675102621317,
+      "optimization": 17.180319871753454,
+      "checkpoint": 1.7796881906688213
+    }
+  },
+  "mechanism_gate": true,
+  "current_gate": {
+    "first_move": [
+      true,
+      true
+    ]
+  },
+  "metrics": {
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "parent_success": 16,
+      "retained": 16,
+      "lost": [],
+      "gained": [],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.7999992999999996,
+      "max_success_turn": 372.4994739999999
+    },
+    "new-train": {
+      "success": 46,
+      "completed": 48,
+      "parent_success": 42,
+      "retained": 40,
+      "lost": [
+        "fresh-r38-012",
+        "fresh-r38-025"
+      ],
+      "gained": [
+        "fresh-r38-002",
+        "fresh-r38-011",
+        "fresh-r38-013",
+        "fresh-r38-019",
+        "fresh-r38-030",
+        "fresh-r38-039"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 2.0499985,
+      "max_success_turn": 428.9998181600005
+    }
+  },
+  "paired_control": {
+    "vs_r93": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-012",
+          "fresh-r38-025"
+        ],
+        "gained": [
+          "fresh-r38-007",
+          "fresh-r38-021"
+        ],
+        "old_success": 46,
+        "new_success": 46
+      }
+    },
+    "vs_r100": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-012",
+          "fresh-r38-025"
+        ],
+        "gained": [
+          "fresh-r38-034"
+        ],
+        "old_success": 47,
+        "new_success": 46
+      }
+    },
+    "vs_r101": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-025"
+        ],
+        "gained": [],
+        "old_success": 47,
+        "new_success": 46
+      }
+    },
+    "vs_e40": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-012",
+          "fresh-r38-025"
+        ],
+        "gained": [
+          "fresh-r38-002",
+          "fresh-r38-010",
+          "fresh-r38-011",
+          "fresh-r38-013",
+          "fresh-r38-019",
+          "fresh-r38-030",
+          "fresh-r38-039"
+        ],
+        "old_success": 41,
+        "new_success": 46
+      }
+    }
+  },
+  "gate_passed": false,
+  "stop": "new_state_gate_failed",
+  "engine_episodes": 64,
+  "dev_evaluated": false,
+  "finding": "012 stopped at identical 197 steps / 0.50339916m at both 128 and 256 updates while 256 updates (R101) fixed 025 and cut max stall from 2.05s to 1.10s; R101 retained as best single model (47/48) and 012 identified as uncovered 3.4mm near-goal approach heading pocket",
+  "gpu_summary": {
+    "fit": {
+      "samples": 48,
+      "gpu_mean_pct": 38.1,
+      "gpu_max_pct": 93.0,
+      "mem_max_mib": 992.0,
+      "presentations_per_sec": 314.1
+    },
+    "evaluation": {
+      "samples": 196,
+      "gpu_mean_pct": 21.47,
+      "gpu_max_pct": 32.0,
+      "mem_max_mib": 710.0,
+      "episodes_per_hour": 567.3
+    },
+    "free_gib": 32.85
+  },
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 8.23830165155232,
+      "exit_code": 0
+    },
+    {
+      "stage": "fit",
+      "seconds": 98.2994642816484,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-continuation",
+      "seconds": 15.208100317046046,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-return",
+      "seconds": 15.105394750833511,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-drift",
+      "seconds": 13.449550475925207,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-coverage",
+      "seconds": 19.976961385458708,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-current",
+      "seconds": 13.300851101055741,
+      "exit_code": 0
+    },
+    {
+      "stage": "old-train",
+      "seconds": 93.6563493590802,
+      "exit_code": 0
+    },
+    {
+      "stage": "new-train",
+      "seconds": 314.4423374403268,
+      "exit_code": 0
+    }
+  ],
+  "wait": {
+    "started_at": "2026-12-09T11:37:48.721940+00:00",
+    "returned_at": "2026-12-09T11:47:08.998481+00:00",
+    "wait_seconds": 560.2810000000027,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 596.1198284756392
+    }
+  }
+}

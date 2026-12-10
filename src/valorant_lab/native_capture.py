@@ -264,9 +264,11 @@ def import_capture(job, output):
             writer.finish({}, accepted=False, complete=False)
 
 
-def record_native(*, scenario, output=ROOT / "runs/demonstrations-v215", seed=42, split="train",
+def record_native(*, scenario, output=None, seed=42, split="train",
                   case=None, root=ROOT, script_test=False, test_steps=None, recording_session_id=None):
     root = Path(root)
+    # The source checkout and the user's recording root can be different.
+    output = root / "runs/demonstrations-v215" if output is None else Path(output)
     correction = load_case(case) if case else None
     config = correction["scenario"] if correction else load_scenario(scenario)
     validate_scenario(config)

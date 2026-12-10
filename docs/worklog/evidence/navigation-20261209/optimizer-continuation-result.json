@@ -1,0 +1,96 @@
+{
+  "status": "complete-not-promoted",
+  "model_sha256": "1dfc6e9ca60a0cd386cb932d2acd8bde6650a7b445e817c084e31b4ad63144ad",
+  "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+  "manifest_sha256": "4a207f73d34a09b07b48002a0fa9e400700cb94c589ad66efde9ab1ecc8e46b7",
+  "source_sha256": "115ed6c377a1e518b07d8ee31526d776947a9f7b9fc30b00ab1ad19a7b704930",
+  "trained_source_sha256": "e17c18d95f2992171d7cf192e6329dbb3ae0b8889824f1b8c0ce00d26ae5bb67",
+  "updates_this_stage": 128,
+  "updates_cumulative": 256,
+  "presentations_this_stage": 28959,
+  "presentations_cumulative": 57918,
+  "checkpoint_metadata_repair_only": true,
+  "recovery_updates": 0,
+  "old_checkpoint_preserved": true,
+  "mechanism_gate": true,
+  "metrics": {
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "parent_success": 16,
+      "retained": 16,
+      "lost": [],
+      "gained": [],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.7999992999999996,
+      "max_success_turn": 364.49923400000034
+    },
+    "new-train": {
+      "success": 46,
+      "completed": 48,
+      "parent_success": 42,
+      "retained": 40,
+      "lost": [
+        "fresh-r38-007",
+        "fresh-r38-021"
+      ],
+      "gained": [
+        "fresh-r38-002",
+        "fresh-r38-011",
+        "fresh-r38-013",
+        "fresh-r38-019",
+        "fresh-r38-030",
+        "fresh-r38-039"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 2.0999992,
+      "max_success_turn": 428.9998181600005
+    }
+  },
+  "gate_passed": false,
+  "stop": "new_state_gate_failed",
+  "engine_episodes": 64,
+  "dev_evaluated": false,
+  "final_evaluated": false,
+  "realtime_evaluated": false,
+  "compute_seconds": 594.6876903083175,
+  "extra_audit_upper_bound_seconds": 30,
+  "wait": {
+    "started_at": "2026-12-09T06:00:31.142843+00:00",
+    "returned_at": "2026-12-09T06:07:58.633383+00:00",
+    "wait_seconds": 447.4905814640224,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 487.5087680928409
+    }
+  },
+  "coverage": {
+    "first_move": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "required": 6,
+    "total": 7
+  },
+  "continuation": {
+    "edges": [
+      true,
+      true
+    ],
+    "first_five_correct": 8,
+    "total": 10
+  }
+}

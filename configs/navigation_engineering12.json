@@ -1,0 +1,149 @@
+{
+  "version": "nav-panel-v1",
+  "tasks": [
+    {
+      "id": "edgecheck-00",
+      "split": "engineering",
+      "start": [
+        -18,
+        0,
+        30.5
+      ],
+      "yaw": 0,
+      "goal": "root_bend",
+      "seed": 626000
+    },
+    {
+      "id": "edgecheck-01",
+      "split": "engineering",
+      "start": [
+        -18,
+        0,
+        30.5
+      ],
+      "yaw": 90,
+      "goal": "a_turn",
+      "seed": 626001
+    },
+    {
+      "id": "edgecheck-02",
+      "split": "engineering",
+      "start": [
+        -18,
+        0,
+        30.5
+      ],
+      "yaw": 180,
+      "goal": "a_entry",
+      "seed": 626002
+    },
+    {
+      "id": "edgecheck-03",
+      "split": "engineering",
+      "start": [
+        -16,
+        0,
+        23
+      ],
+      "yaw": -90,
+      "goal": "a_root",
+      "seed": 626003
+    },
+    {
+      "id": "edgecheck-04",
+      "split": "engineering",
+      "start": [
+        -16,
+        0,
+        23
+      ],
+      "yaw": 0,
+      "goal": "a_turn",
+      "seed": 626004
+    },
+    {
+      "id": "edgecheck-05",
+      "split": "engineering",
+      "start": [
+        -16,
+        0,
+        23
+      ],
+      "yaw": 90,
+      "goal": "a_entry",
+      "seed": 626005
+    },
+    {
+      "id": "edgecheck-06",
+      "split": "engineering",
+      "start": [
+        -13,
+        0,
+        21
+      ],
+      "yaw": 180,
+      "goal": "a_root",
+      "seed": 626006
+    },
+    {
+      "id": "edgecheck-07",
+      "split": "engineering",
+      "start": [
+        -13,
+        0,
+        21
+      ],
+      "yaw": -90,
+      "goal": "root_bend",
+      "seed": 626007
+    },
+    {
+      "id": "edgecheck-08",
+      "split": "engineering",
+      "start": [
+        -13,
+        0,
+        21
+      ],
+      "yaw": 0,
+      "goal": "a_entry",
+      "seed": 626008
+    },
+    {
+      "id": "edgecheck-09",
+      "split": "engineering",
+      "start": [
+        -13,
+        0,
+        11.5
+      ],
+      "yaw": 90,
+      "goal": "a_root",
+      "seed": 626009
+    },
+    {
+      "id": "edgecheck-10",
+      "split": "engineering",
+      "start": [
+        -13,
+        0,
+        11.5
+      ],
+      "yaw": 180,
+      "goal": "root_bend",
+      "seed": 626010
+    },
+    {
+      "id": "edgecheck-11",
+      "split": "engineering",
+      "start": [
+        -13,
+        0,
+        11.5
+      ],
+      "yaw": -90,
+      "goal": "a_turn",
+      "seed": 626011
+    }
+  ]
+}

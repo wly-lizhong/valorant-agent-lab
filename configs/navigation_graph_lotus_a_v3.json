@@ -1,0 +1,366 @@
+{
+  "version": "lotus-a-corridors-v3",
+  "map_art_sha256": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+  "layer": "a-ground",
+  "arrival_radius": 0.8,
+  "controller_stop_radius": 0.5,
+  "stable_seconds": 0.5,
+  "max_seconds": 60,
+  "max_recoveries": 2,
+  "recovery_seconds": 6,
+  "status": "keyboard_edges_qualified_independent_scope_pending",
+  "nodes": {
+    "a_root": {
+      "name": "A 根部",
+      "point": [
+        -17.8,
+        0.0,
+        30.5
+      ],
+      "target": true
+    },
+    "root_bend": {
+      "name": "A 根部转弯前",
+      "point": [
+        -15.799999999999999,
+        0.0,
+        23.0
+      ],
+      "target": true
+    },
+    "corridor_02": {
+      "name": "已知通路中点",
+      "point": [
+        -15.899999999999999,
+        0.0,
+        26.0
+      ],
+      "target": false
+    },
+    "a_turn": {
+      "name": "A 通道转角",
+      "point": [
+        -13.0,
+        0.0,
+        21.0
+      ],
+      "target": true
+    },
+    "a_entry": {
+      "name": "A 入口",
+      "point": [
+        -13.2,
+        0.0,
+        11.700000000000003
+      ],
+      "target": true
+    },
+    "a_site": {
+      "name": "A 包点前侧",
+      "point": [
+        1.6000000000000014,
+        0.0,
+        2.1000000000000014
+      ],
+      "target": true
+    },
+    "corridor_06": {
+      "name": "已知通路中点",
+      "point": [
+        -13.099999999999998,
+        0.0,
+        19.200000000000003
+      ],
+      "target": false
+    },
+    "corridor_07": {
+      "name": "已知通路中点",
+      "point": [
+        -13.099999999999998,
+        0.0,
+        9.900000000000002
+      ],
+      "target": false
+    },
+    "corridor_08": {
+      "name": "已知通路中点",
+      "point": [
+        -12.599999999999998,
+        0.0,
+        7.900000000000002
+      ],
+      "target": false
+    },
+    "corridor_09": {
+      "name": "已知通路中点",
+      "point": [
+        1.6000000000000014,
+        0.0,
+        4.100000000000001
+      ],
+      "target": false
+    },
+    "a_tree": {
+      "name": "A 树屋西侧地面",
+      "point": [
+        0.0,
+        0.0,
+        15.0
+      ],
+      "target": true
+    },
+    "corridor_11": {
+      "name": "已知通路中点",
+      "point": [
+        -5.699999999999999,
+        0.0,
+        23.4
+      ],
+      "target": false
+    },
+    "corridor_12": {
+      "name": "已知通路中点",
+      "point": [
+        -5.399999999999999,
+        0.0,
+        20.1
+      ],
+      "target": false
+    },
+    "corridor_13": {
+      "name": "已知通路中点",
+      "point": [
+        -4.0,
+        0.0,
+        17.3
+      ],
+      "target": false
+    }
+  },
+  "edges": [
+    {
+      "a": "a_root",
+      "b": "corridor_02",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-00-0",
+          "edge-00-1",
+          "edge-00-2",
+          "edge-00-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_02",
+      "b": "root_bend",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-01-0",
+          "edge-01-1",
+          "edge-01-2",
+          "edge-01-3"
+        ]
+      }
+    },
+    {
+      "a": "a_root",
+      "b": "a_turn",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-02-0",
+          "edge-02-1",
+          "edge-02-2",
+          "edge-02-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_02",
+      "b": "a_entry",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-03-0",
+          "edge-03-1",
+          "edge-03-2",
+          "edge-03-3"
+        ]
+      }
+    },
+    {
+      "a": "a_root",
+      "b": "corridor_06",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-04-0",
+          "edge-04-1",
+          "edge-04-2",
+          "edge-04-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_06",
+      "b": "corridor_07",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-05-0",
+          "edge-05-1",
+          "edge-05-2",
+          "edge-05-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_07",
+      "b": "corridor_08",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-06-0",
+          "edge-06-1",
+          "edge-06-2",
+          "edge-06-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_08",
+      "b": "corridor_09",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-07-0",
+          "edge-07-1",
+          "edge-07-2",
+          "edge-07-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_09",
+      "b": "a_site",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-08-0",
+          "edge-08-1",
+          "edge-08-2",
+          "edge-08-3"
+        ]
+      }
+    },
+    {
+      "a": "a_root",
+      "b": "corridor_11",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-09-0",
+          "edge-09-1",
+          "edge-09-2",
+          "edge-09-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_11",
+      "b": "corridor_12",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-10-0",
+          "edge-10-1",
+          "edge-10-2",
+          "edge-10-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_12",
+      "b": "corridor_13",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-11-0",
+          "edge-11-1",
+          "edge-11-2",
+          "edge-11-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_13",
+      "b": "a_tree",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-12-0",
+          "edge-12-1",
+          "edge-12-2",
+          "edge-12-3"
+        ]
+      }
+    }
+  ],
+  "static_accessibility": {
+    "file": "navigation_static_lotus_a_expansion_v1.json",
+    "sha256": "e0fc7b5a057f7d5ad3742fb691939afe08323c5ec2cf8abe785aab187c73a428"
+  },
+  "visible_region": {
+    "file": "navigation_visible_lotus_a_ground_v1.json",
+    "sha256": "ffd8e94adca86ac22247d55db48145187940d3c1b500604378adf4b1828b8f06"
+  },
+  "evidence": {
+    "qualification": [
+      "nav016-49of52",
+      "nav016-r1-10of10"
+    ],
+    "primary_sha256": "2660d37ba2270ee1439ade2d0367cbffce710f3a24a6b76d9f85dd26c2d9f3e6",
+    "repair_sha256": "806b9cf78267537ee9ba18fe15097cb3693a6b28440979bebaa9e07b6f4d0fa7"
+  }
+}

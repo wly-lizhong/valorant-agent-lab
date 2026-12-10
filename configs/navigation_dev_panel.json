@@ -1,0 +1,186 @@
+{
+  "version": "nav-panel-v1",
+  "split_rule": "separate longitudinal bands; full start-area/goal/direction combinations stay together",
+  "tasks": [
+    {
+      "id": "dev-000",
+      "split": "dev",
+      "start": [
+        -17.46838089367261,
+        0,
+        29.297913012387347
+      ],
+      "yaw": -133.0,
+      "goal": "a_root",
+      "seed": 627000,
+      "group_id": "dev-edge0-band0-to-a_root",
+      "family": "return",
+      "max_sim_seconds": 20
+    },
+    {
+      "id": "dev-003",
+      "split": "dev",
+      "start": [
+        -17.46838089367261,
+        0,
+        29.297913012387347
+      ],
+      "yaw": -80.47899999999998,
+      "goal": "a_entry",
+      "seed": 627003,
+      "group_id": "dev-edge0-band0-to-a_entry",
+      "family": "outbound",
+      "max_sim_seconds": 20
+    },
+    {
+      "id": "dev-006",
+      "split": "dev",
+      "start": [
+        -17.791619106327392,
+        0,
+        27.772086987612653
+      ],
+      "yaw": -27.95799999999997,
+      "goal": "a_turn",
+      "seed": 627006,
+      "group_id": "dev-edge0-band1-to-a_turn",
+      "family": "intermediate",
+      "max_sim_seconds": 20
+    },
+    {
+      "id": "dev-009",
+      "split": "dev",
+      "start": [
+        -17.139697100074866,
+        0,
+        25.32775396467946
+      ],
+      "yaw": 24.563000000000102,
+      "goal": "root_bend",
+      "seed": 627009,
+      "group_id": "dev-edge1-band0-to-root_bend",
+      "family": "intermediate",
+      "max_sim_seconds": 20
+    },
+    {
+      "id": "dev-012",
+      "split": "dev",
+      "start": [
+        -16.120302899925136,
+        0,
+        24.24224603532054
+      ],
+      "yaw": 77.08400000000006,
+      "goal": "a_root",
+      "seed": 627012,
+      "group_id": "dev-edge1-band1-to-a_root",
+      "family": "return",
+      "max_sim_seconds": 20
+    },
+    {
+      "id": "dev-015",
+      "split": "dev",
+      "start": [
+        -16.120302899925136,
+        0,
+        24.24224603532054
+      ],
+      "yaw": 129.60500000000002,
+      "goal": "a_entry",
+      "seed": 627015,
+      "group_id": "dev-edge1-band1-to-a_entry",
+      "family": "outbound",
+      "max_sim_seconds": 20
+    },
+    {
+      "id": "dev-018",
+      "split": "dev",
+      "start": [
+        -14.87358994113243,
+        0,
+        22.609615088301354
+      ],
+      "yaw": -177.8739999999998,
+      "goal": "a_turn",
+      "seed": 627018,
+      "group_id": "dev-edge2-band0-to-a_turn",
+      "family": "intermediate",
+      "max_sim_seconds": 20
+    },
+    {
+      "id": "dev-021",
+      "split": "dev",
+      "start": [
+        -14.12641005886757,
+        0,
+        21.390384911698646
+      ],
+      "yaw": -125.35300000000007,
+      "goal": "root_bend",
+      "seed": 627021,
+      "group_id": "dev-edge2-band1-to-root_bend",
+      "family": "intermediate",
+      "max_sim_seconds": 20
+    },
+    {
+      "id": "dev-024",
+      "split": "dev",
+      "start": [
+        -13.3,
+        0,
+        19.72
+      ],
+      "yaw": -72.83199999999988,
+      "goal": "a_root",
+      "seed": 627024,
+      "group_id": "dev-edge3-band0-to-a_root",
+      "family": "return",
+      "max_sim_seconds": 20
+    },
+    {
+      "id": "dev-027",
+      "split": "dev",
+      "start": [
+        -13.3,
+        0,
+        19.72
+      ],
+      "yaw": -20.310999999999694,
+      "goal": "a_entry",
+      "seed": 627027,
+      "group_id": "dev-edge3-band0-to-a_entry",
+      "family": "outbound",
+      "max_sim_seconds": 20
+    },
+    {
+      "id": "dev-030",
+      "split": "dev",
+      "start": [
+        -12.7,
+        0,
+        18.28
+      ],
+      "yaw": 32.210000000000036,
+      "goal": "a_turn",
+      "seed": 627030,
+      "group_id": "dev-edge3-band1-to-a_turn",
+      "family": "intermediate",
+      "max_sim_seconds": 20
+    },
+    {
+      "id": "dev-033",
+      "split": "dev",
+      "start": [
+        -12.7,
+        0,
+        15.24
+      ],
+      "yaw": 84.73099999999977,
+      "goal": "root_bend",
+      "seed": 627033,
+      "group_id": "dev-edge4-band0-to-root_bend",
+      "family": "intermediate",
+      "max_sim_seconds": 20
+    }
+  ]
+}

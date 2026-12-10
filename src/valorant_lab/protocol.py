@@ -38,7 +38,7 @@ class RpcClient:
         if count:
             frame = data.get('frame')
             if (not self.allow_binary_rgb or not isinstance(frame, dict)
-                    or frame.get('protocol') not in ('csgo-full-v1', 'source-plan-v2')
+                    or frame.get('protocol') not in ('csgo-full-v1', 'source-plan-v2', 'sequence-realtime-v1')
                     or frame.get('rgb_transport') != 'raw-bytes-v1'
                     or type(frame.get('width')) is not int or type(frame.get('height')) is not int
                     or frame['width'] <= 0 or frame['height'] <= 0

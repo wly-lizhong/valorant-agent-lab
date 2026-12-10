@@ -1,0 +1,30 @@
+{
+  "tasks": [
+    {
+      "id": "ab-rt-0",
+      "seed": 626301,
+      "split": "development-realtime",
+      "start": [
+        -17.799999999999997,
+        0.0,
+        30.400000000000006
+      ],
+      "yaw": 31,
+      "goal": "b_main",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "ab-rt-1",
+      "seed": 626302,
+      "split": "development-realtime",
+      "start": [
+        -56.0,
+        -0.949999988079071,
+        28.6
+      ],
+      "yaw": -121,
+      "goal": "a_root",
+      "max_sim_seconds": 60
+    }
+  ]
+}

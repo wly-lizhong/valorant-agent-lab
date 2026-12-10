@@ -1,5 +1,3 @@
-> **2026-12-07 文档发布说明：** 本页随工作记录和小型证据同步到 `main` 与 `windows-recorder`；本批导航源码、启动器、依赖配置和模型没有随本次发布。文中的运行入口仅适用于已准备好的维护者本机，另一台电脑仅拉取这次文档尚不能启动新版导航。历史“未推送”按原记录时刻理解；最新运行结论见[当日记录](../worklog/2026-12-07.md#wl-20261207-e04)，本次同步范围见[发布记录](../worklog/2026-12-07.md#wl-20261207-p02)。
-
 # 2026-12-07：Windows导航试玩、评分与执行事实验收
 
 本批为零学习更新的工程修复。默认仍为规则A；B保持冻结候选。源码在独立导航工作区，根目录只有桥接入口和共享文档，不能把根目录旧源码当成本批实现。未推送GitHub、未变更公共服务、未恢复旧长期目标。
@@ -80,4 +78,4 @@ B没有得到任何梯度更新。公共恢复的步数、原因和时间独立�
 2. 下一工程重点是本机真实渲染/读图/主线程时序，和多次实时换目标的连续事实审计。不要靠慢放、改频率名称或删除漏期来宣布20Hz通过。
 3. B暂不值得直接开启第三轮同配方学习。恢复收益证明部分失败可由公开反馈挽回；仍需明确3.35秒停顿与部分执行输入契约，保持冻结候选。全ABC、B包点/C碰撞和低配真实时序均未验收。
 
-逐局与身份见[小型证据](../worklog/evidence/navigation-20261207/delivery.json)，工作过程见[WL-E01至E04](../worklog/2026-12-07.md#wl-20261207-e01)。代表回放：[云端A实时](../worklog/evidence/navigation-20261207/cloud-a-realtime.webp)、[Windows兼容试玩](../worklog/evidence/navigation-20261207/windows-a-compatibility.webp)、[Windows实时失败](../worklog/evidence/navigation-20261207/windows-realtime-failure.webp)；按真实采样间隔呈现、仅供回看。完整事实位于云端 `navigation-windows-20261207`，本机为 `runs/nav-windows-20261207`；完整运行目录仅维护者保留；上述小型JSON和三份短回放随本次文档同步公开，完整模型与轨迹不在本次范围。
+逐局与身份见[小型证据](../worklog/evidence/navigation-20261207/delivery.json)，工作过程见[WL-E01至E04](../worklog/2026-12-07.md#wl-20261207-e01)。代表回放见同证据目录的 `cloud-a-realtime.webp`、`windows-a-compatibility.webp`、`windows-realtime-failure.webp`；按真实采样间隔呈现、仅供回看。完整事实位于云端 `navigation-windows-20261207`，本机为 `runs/nav-windows-20261207`；目前仅维护者保留，尚未公开同步。

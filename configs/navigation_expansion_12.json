@@ -1,0 +1,174 @@
+{
+  "schema": "navigation-panel-v1",
+  "split": "dev",
+  "tasks": [
+    {
+      "id": "expand-00",
+      "start": [
+        -17.8,
+        0.0,
+        30.5
+      ],
+      "yaw": -91.0,
+      "goal": "root_bend",
+      "seed": 626920,
+      "split": "dev",
+      "family": "expansion-engineering",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-01",
+      "start": [
+        -15.799999999999999,
+        0.0,
+        23.0
+      ],
+      "yaw": 46.507000000000005,
+      "goal": "a_root",
+      "seed": 626921,
+      "split": "dev",
+      "family": "expansion-engineering",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-02",
+      "start": [
+        -17.8,
+        0.0,
+        30.5
+      ],
+      "yaw": -175.986,
+      "goal": "a_turn",
+      "seed": 626922,
+      "split": "dev",
+      "family": "expansion-engineering",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-03",
+      "start": [
+        -13.0,
+        0.0,
+        21.0
+      ],
+      "yaw": -38.478999999999985,
+      "goal": "a_root",
+      "seed": 626923,
+      "split": "dev",
+      "family": "expansion-engineering",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-04",
+      "start": [
+        -17.8,
+        0.0,
+        30.5
+      ],
+      "yaw": 99.02800000000002,
+      "goal": "a_entry",
+      "seed": 626924,
+      "split": "dev",
+      "family": "expansion-engineering",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-05",
+      "start": [
+        -13.2,
+        0.0,
+        11.700000000000003
+      ],
+      "yaw": -123.46499999999992,
+      "goal": "a_root",
+      "seed": 626925,
+      "split": "dev",
+      "family": "expansion-engineering",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-06",
+      "start": [
+        -17.8,
+        0.0,
+        30.5
+      ],
+      "yaw": 14.04200000000003,
+      "goal": "a_site",
+      "seed": 626926,
+      "split": "dev",
+      "family": "expansion-engineering",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-07",
+      "start": [
+        1.6000000000000014,
+        0.0,
+        2.1000000000000014
+      ],
+      "yaw": 151.54899999999998,
+      "goal": "a_root",
+      "seed": 626927,
+      "split": "dev",
+      "family": "expansion-engineering",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-08",
+      "start": [
+        -17.8,
+        0.0,
+        30.5
+      ],
+      "yaw": -70.94399999999996,
+      "goal": "a_tree",
+      "seed": 626928,
+      "split": "dev",
+      "family": "expansion-engineering",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-09",
+      "start": [
+        0.0,
+        0.0,
+        15.0
+      ],
+      "yaw": 66.5630000000001,
+      "goal": "a_root",
+      "seed": 626929,
+      "split": "dev",
+      "family": "expansion-engineering",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-10",
+      "start": [
+        1.6000000000000014,
+        0.0,
+        2.1000000000000014
+      ],
+      "yaw": -155.92999999999984,
+      "goal": "a_tree",
+      "seed": 626930,
+      "split": "dev",
+      "family": "expansion-engineering",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expand-11",
+      "start": [
+        0.0,
+        0.0,
+        15.0
+      ],
+      "yaw": -18.423000000000002,
+      "goal": "a_site",
+      "seed": 626931,
+      "split": "dev",
+      "family": "expansion-engineering",
+      "max_sim_seconds": 30
+    }
+  ]
+}

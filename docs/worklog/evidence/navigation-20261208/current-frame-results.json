@@ -1,0 +1,368 @@
+{
+  "status": "complete",
+  "primary_gate": {
+    "success": 6,
+    "retained": 6,
+    "false_arrivals": 0,
+    "max_success_stall": 0.9999991000000001,
+    "max_success_turn": 723.9991309799999,
+    "rule_interventions": 0
+  },
+  "gate_passed": false,
+  "elapsed_seconds": 1517.3289242871106,
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 3.0745360273867846,
+      "exit_code": 0
+    },
+    {
+      "stage": "preflight",
+      "seconds": 7.943271996453404,
+      "exit_code": 0
+    },
+    {
+      "stage": "bc",
+      "seconds": 1505.3937637712806,
+      "exit_code": 0
+    }
+  ],
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 1518.2102526836097
+  },
+  "wait": {
+    "wait_started_at": "2026-12-07T17:35:41.882756+00:00",
+    "next_check_at": "2026-12-07T18:14:10.287677+00:00",
+    "mechanism": "completion file watcher",
+    "returned_at": "2026-12-07T17:59:06.562308+00:00",
+    "wait_seconds": 1404.6795791685581,
+    "reason": "completion",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 1518.2102526836097
+    }
+  },
+  "source_sha256": "b4bc7704427d7293fb65492dc955deb08926f0c0c68317ec0b7689afe6cd3b50",
+  "source_unchanged": true,
+  "training": {
+    "status": "complete",
+    "stop_reason": "expert_limit",
+    "updates": 1807,
+    "expert_presentations": 198264,
+    "epochs": 12,
+    "elapsed_seconds": 1502.707295557484,
+    "feature_cache_seconds": 4.872415704652667,
+    "selected": {
+      "score": [
+        6,
+        0,
+        -57.49998465
+      ],
+      "checkpoint": "checkpoint-e12-u1807.pt",
+      "sha256": "ac89617be6b8d2f87585b7dbd8d067cdc41ed69086c655177c8bf7a1229b08b5",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "scoring_version": "navigation-score-v2",
+      "selection": "closed-loop dev success, false-arrival, then cumulative translation stalls (whole episode for direct-goal-v2)"
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "updates": 156,
+      "expert_presentations": 17111,
+      "loss": 0.07253160964673719,
+      "training_seconds": 100.54316105879843,
+      "checkpoint": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "epoch": 2,
+      "updates": 312,
+      "expert_presentations": 34222,
+      "loss": 0.03436902971439756,
+      "training_seconds": 100.28514727577567,
+      "checkpoint": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "epoch": 3,
+      "updates": 468,
+      "expert_presentations": 51333,
+      "loss": 0.02416974915570627,
+      "training_seconds": 100.25122212991118,
+      "checkpoint": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "epoch": 4,
+      "updates": 624,
+      "expert_presentations": 68444,
+      "loss": 0.021553295207036756,
+      "training_seconds": 99.06250270083547,
+      "checkpoint": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "epoch": 5,
+      "updates": 780,
+      "expert_presentations": 85555,
+      "loss": 0.016154183486389976,
+      "training_seconds": 100.81919527240098,
+      "checkpoint": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "epoch": 6,
+      "updates": 936,
+      "expert_presentations": 102666,
+      "loss": 0.015276522995778717,
+      "training_seconds": 99.53951549716294,
+      "checkpoint": "checkpoint-e06-u0936.pt",
+      "checkpoint_sha256": "f0c30b8f7ad60b3c26a77adecd4d5fc1ac88f3e597fea601b134f6451e3e932b",
+      "dev": {
+        "completed": 16,
+        "success": 5,
+        "false_arrivals": 0,
+        "elapsed_seconds": 164.02227406948805
+      }
+    },
+    {
+      "epoch": 7,
+      "updates": 1092,
+      "expert_presentations": 119777,
+      "loss": 0.014681117477989458,
+      "training_seconds": 100.71764156967402,
+      "checkpoint": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "epoch": 8,
+      "updates": 1248,
+      "expert_presentations": 136888,
+      "loss": 0.011090653790280415,
+      "training_seconds": 102.01594785787165,
+      "checkpoint": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "epoch": 9,
+      "updates": 1404,
+      "expert_presentations": 153999,
+      "loss": 0.012791421700267865,
+      "training_seconds": 97.94120490923524,
+      "checkpoint": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "epoch": 10,
+      "updates": 1560,
+      "expert_presentations": 171110,
+      "loss": 0.010454775657283569,
+      "training_seconds": 100.48942051641643,
+      "checkpoint": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "epoch": 11,
+      "updates": 1716,
+      "expert_presentations": 188221,
+      "loss": 0.009603935050435188,
+      "training_seconds": 99.34042484685779,
+      "checkpoint": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "epoch": 12,
+      "updates": 1807,
+      "expert_presentations": 198264,
+      "loss": 0.00820407348846157,
+      "training_seconds": 59.12033528648317,
+      "checkpoint": "checkpoint-e12-u1807.pt",
+      "checkpoint_sha256": "ac89617be6b8d2f87585b7dbd8d067cdc41ed69086c655177c8bf7a1229b08b5",
+      "dev": {
+        "completed": 16,
+        "success": 6,
+        "false_arrivals": 0,
+        "elapsed_seconds": 148.4755910206586
+      }
+    }
+  ],
+  "episodes": [
+    {
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7999993000000001,
+      "total_absolute_turn_degrees": 100.99969999999996,
+      "id": "dev-000",
+      "recovery_interventions": 0
+    },
+    {
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.15003415,
+      "total_absolute_turn_degrees": 36.0,
+      "id": "dev-001",
+      "recovery_interventions": 0
+    },
+    {
+      "strict_success": false,
+      "reason": "localization_uncertain",
+      "longest_no_displacement_seconds": 0.9999991000000001,
+      "total_absolute_turn_degrees": 3.99975630000003,
+      "id": "dev-002",
+      "recovery_interventions": 0
+    },
+    {
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.8000106999999996,
+      "total_absolute_turn_degrees": 723.9991309799999,
+      "id": "dev-003",
+      "recovery_interventions": 0
+    },
+    {
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7999992000000002,
+      "total_absolute_turn_degrees": 163.00006,
+      "id": "dev-004",
+      "recovery_interventions": 0
+    },
+    {
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.099939299999999,
+      "total_absolute_turn_degrees": 240.99920308000011,
+      "id": "dev-005",
+      "recovery_interventions": 0
+    },
+    {
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7500099999999996,
+      "total_absolute_turn_degrees": 284.999089,
+      "id": "dev-006",
+      "recovery_interventions": 0
+    },
+    {
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.099945,
+      "total_absolute_turn_degrees": 99.49956699999998,
+      "id": "dev-007",
+      "recovery_interventions": 0
+    },
+    {
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.9999991000000001,
+      "total_absolute_turn_degrees": 175.999674,
+      "id": "dev-008",
+      "recovery_interventions": 0
+    },
+    {
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.100006,
+      "total_absolute_turn_degrees": 119.99944800000011,
+      "id": "dev-009",
+      "recovery_interventions": 0
+    },
+    {
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.1000276,
+      "total_absolute_turn_degrees": 100.00003299999997,
+      "id": "dev-010",
+      "recovery_interventions": 0
+    },
+    {
+      "strict_success": false,
+      "reason": "localization_uncertain",
+      "longest_no_displacement_seconds": 0.9999989999999999,
+      "total_absolute_turn_degrees": 112.00029999999992,
+      "id": "dev-011",
+      "recovery_interventions": 0
+    },
+    {
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7499992999999998,
+      "total_absolute_turn_degrees": 161.99981700000004,
+      "id": "dev-012",
+      "recovery_interventions": 0
+    },
+    {
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.1000276,
+      "total_absolute_turn_degrees": 160.00011999999998,
+      "id": "dev-013",
+      "recovery_interventions": 0
+    },
+    {
+      "strict_success": false,
+      "reason": "localization_uncertain",
+      "longest_no_displacement_seconds": 0.9999990999999999,
+      "total_absolute_turn_degrees": 0.0,
+      "id": "dev-014",
+      "recovery_interventions": 0
+    },
+    {
+      "strict_success": false,
+      "reason": "localization_uncertain",
+      "longest_no_displacement_seconds": 0.9500010000000003,
+      "total_absolute_turn_degrees": 193.50063999999983,
+      "id": "dev-015",
+      "recovery_interventions": 0
+    }
+  ],
+  "gpu_by_phase": {
+    "tests": {
+      "samples": 1,
+      "utilization_mean": 0.0,
+      "peak_mib": 69.0
+    },
+    "preflight": {
+      "samples": 4,
+      "utilization_mean": 1.0,
+      "peak_mib": 638.0
+    },
+    "bc": {
+      "samples": 10,
+      "utilization_mean": 0.0,
+      "peak_mib": 72.0
+    },
+    "bc:feature_cache": {
+      "samples": 6,
+      "utilization_mean": 9.0,
+      "peak_mib": 1624.0
+    },
+    "bc:training": {
+      "samples": 548,
+      "utilization_mean": 23.344890510948904,
+      "peak_mib": 1718.0
+    },
+    "bc:dev_evaluation": {
+      "samples": 151,
+      "utilization_mean": 20.47019867549669,
+      "peak_mib": 2356.0
+    },
+    "bc:complete": {
+      "samples": 1,
+      "utilization_mean": 30.0,
+      "peak_mib": 69.0
+    }
+  }
+}

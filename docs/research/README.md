@@ -1,4 +1,21 @@
-**本次共享（2026-12-07）：** [导航设计与算法依据](navigation-20261206/README.md) · [工程结果](navigation-windows-engineering-20261207.md) · [独立复核](navigation-batch-review-20261207.md) · [发布边界](../worklog/2026-12-07.md#wl-20261207-p02)。仅文档与小型证据。
+**2026-12-10 连续目标纯学习导航锁步全分级门通关总结与经验复盘（R01–R130 / `v20-v17`）：** [从零路点起步到全80局分级门通关总结及八条核心经验](navigation-direct-goal-r130-summary-20261210.md) · [工作记录](../worklog/2026-12-10.md#wl-20261210-s01) · [R130结算](../worklog/2026-12-10.md#wl-20261210-e03) · [证据JSON](../worklog/evidence/navigation-20261210/r130-stat-turn-head0-straight-cruise-antiphase-gate-v20-v17.json)。无路点模型独立达成 `old-train` 16/16 + `new-train` 48/48（保R54 42/42）+ `dev` 15/16（保e40 13/13，停顿0.80s，转角308.0°，0假到达/0规则介入，`gate_passed=True`）；Windows默认入口仍保规则A，待原速实时、封存确认及小地图双点UI接入。
+
+---
+
+[N1失败归因与初始化对照](navigation-n1-failure-analysis-20261207.md)
+
+**最新实测：** [连续目标N0/N1首批结果](navigation-direct-goal-n1-20261207.md)：无路点独立模型未晋升，教师与学习结果分开；[E09](../worklog/2026-12-07.md#wl-20261207-e09)。
+
+---
+
+<!-- NAV-DOCS-20261207-P03 -->
+**2026-12-07 当前导航设计入口（P03，本地文档）：** [任意可达点与完整游戏能力接口](../navigation-to-gameplay-contract.md) · [阶段实施/验收顺序](../navigation-stage-plan.md) · [本版风险自审](navigation-stage-review-20261207.md) · [记录](../worklog/2026-12-07.md#wl-20261207-p03)。已区分用户目标、设计建议与实测事实。后续战斗/交互接口已写入设计，尚未实现；旧规则A成绩与旧B成绩不等于新阶段完成。
+
+以下研究与实验快照按原日期保留，旧“当前/默认/唯一主线”不覆盖本版要求。
+
+---
+
+- [2026-12-07 A侧短连接与连续换目标修复](navigation-shortcuts-20261207.md)
 
 **2026-12-07实际工程结果：** [Windows导航、评分/恢复与动作终结](navigation-windows-engineering-20261207.md)。兼容可试玩、实时仍有缺口；各层收益分开记录，0学习更新。
 
@@ -81,3 +98,5 @@
 ### 上次发布快照（保留原文，非当前状态）
 
 当前实验接续：[rt049真实长停顿接管验收](../worklog/2026-12-05.md#wl-20261205-24)，一条真人纠正待录，0学习更新、未推送。
+
+- [2026-12-07 连续目标独立学习N0/N1首批](navigation-direct-goal-n1-20261207.md)：实现、数据与冻结配方，结果以E08后续为准。

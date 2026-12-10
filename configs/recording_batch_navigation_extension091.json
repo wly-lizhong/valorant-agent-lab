@@ -1,0 +1,25 @@
+{
+  "schema": "valorant-recording-batch-v1",
+  "id": "nav-stall-next091",
+  "title": "墙角起步纠正 · 只录 N04 一条",
+  "source_type": "human_practice",
+  "counts": {
+    "train": 1,
+    "validation": 0
+  },
+  "view_policy": "normal_view_v1",
+  "tasks": [
+    {
+      "id": "N04",
+      "title": "N04 · 墙角起步：转向右侧通道再前进",
+      "scenario": "navigation_extension_n04_rt091",
+      "seed": 48003,
+      "split": "train",
+      "instruction": "松开所有输入，等待约3秒自动重放。中文提示后按 Enter；没有敌人，先转向右侧通道，再正常前进并沿引导到终点。不用先撞墙、不用凑等待时间，不开枪。任务完成后 Enter 保存；失控按 Esc。N01–N03 不用重录。",
+      "scenario_hash": "b8fc4c07a1a5bf3f85a2a913b9e513785f1bec526bd5d21a9234976431d1796e",
+      "file_sha256": "207938d894b0fb3f16393cfd487182ed8d981e3f34607b76a38b4a6c1b2c2525",
+      "case_id": "91af638083f42fe3",
+      "case_identity": "ccc0fd207bf2a4871149234dd6b4a6abf24928fa81036272815c9ce6e087cbb3"
+    }
+  ]
+}

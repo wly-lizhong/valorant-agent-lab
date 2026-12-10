@@ -1,0 +1,8 @@
+{
+  "max_epochs": 20, "max_updates": 4000, "max_seconds": 5400,
+  "batch_size": 4, "sequence_steps": 40, "minimum_burn_in": 20,
+  "prefix": "full_actual_prefix_no_grad", "seed": 626101,
+  "new_lr": 0.0003, "memory_lr": 0.00001,
+  "eval_every": 2, "patience": 3, "gradient_clip": 1.0,
+  "rgb_frozen": true, "precision": "float32", "algorithm": "BC-only"
+}

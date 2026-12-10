@@ -1,6 +1,25 @@
-**2026-12-07 日志与分析更新：** [工作记录](docs/worklog/2026-12-07.md) · [当前状态](docs/worklog/STATUS.md) · [导航方案与首批结果](docs/research/navigation-20261206/README.md) · [独立复核](docs/research/navigation-batch-review-20261207.md) · [Windows工程结果](docs/research/navigation-windows-engineering-20261207.md)。
+**2026-12-10 纯学习连续目标导航锁步全分级门通关（R130 / `v20-v17`，`gate_passed = True`）：** [阶段总结与八条核心经验](docs/research/navigation-direct-goal-r130-summary-20261210.md) · [2026-12-10工作记录](docs/worklog/2026-12-10.md) · [当前状态](docs/worklog/STATUS.md) · [通关证据JSON](docs/worklog/evidence/navigation-20261210/r130-stat-turn-head0-straight-cruise-antiphase-gate-v20-v17.json) · [核心门控源码](src/valorant_lab/navigation/goal_forward_yaw_residual.py)。
 
-本次只同步文档、小型证据和3份短回放，保留本分支原有代码。新版导航源码/启动器/依赖及模型未随本次发布；文中的“本机可试玩”指维护者已有环境。Windows兼容3/3为慢放，真实实时仍未通过；规则A与冻结B+公共恢复的成绩分别记录，B未晋升。下方旧进展按各自日期阅读。
+本分支（`wly_navigation_direct_goal_20261210`）为**纯学习导航移动能力独立研发分支**，包含 `R01–R130` 完整导航源码、脚本、配置、42 项通过单测与工作记录。`R130` 在完全不消费外部 A\* 路点或规则代走的模型独立口径下，达成 7 组机制探针全满分、`old-train` **16/16**（`0.75s`、`321.5°`）、`new-train` **48/48**（保 R54 `42/42`、`1.50s`）、独立留出 `dev` **15/16**（保 `e40` `13/13`、`0.80s`、`308.0°`、0 假到达 / 0 规则介入）。重型 `.pt` 权重按资源规范保留在云服务器；Windows 本机默认入口在完成 20Hz 原速实时、封存确认及小地图双点 UI 升级前仍保持规则 A。下方旧进展按各自日期阅读。
+
+---
+
+**2026-12-07 连续目标首批已实际执行（本地未发布）：** 任务接口、教师采集、独立BC与锁步/原速评估已完成一轮；候选0/16未晋升，默认Windows仍规则A/v5。当前无本批作业，不需要补录。[结果/局限](docs/research/navigation-direct-goal-n1-20261207.md) · [E09](docs/worklog/2026-12-07.md#wl-20261207-e09) · [最后核查](docs/worklog/STATUS.md)。以下按原日期保留历史。
+
+---
+
+<!-- NAV-DOCS-20261207-P03 -->
+**2026-12-07 导航阶段设计更新（本地，尚未实现验收）：** 当前目标是从合法当前位置到任意可达目标，并为后续战斗、下包、守点、跟随和回防保留任务与动作接口。入口：[当前总方案](docs/navigation-to-gameplay-contract.md) · [实施与验收顺序](docs/navigation-stage-plan.md) · [风险自审](docs/research/navigation-stage-review-20261207.md) · [记录P03](docs/worklog/2026-12-07.md#wl-20261207-p03)。旧A/v5为规则工具，B依赖路点且未晋升；下方规则试玩成绩不代表新目标已完成。此次只更新文档，没有启动训练或推送GitHub。
+
+以下按原日期保留历史状态；实际实现与设计要求请分开阅读。
+
+---
+
+**导航绕路修复（12月7日，本地）：** A侧六目标不再固定绕回A根部；树屋↔包点规划65.39→18.64m，30目标对及本机连续三段通过。重开本机导航入口使用新版，仍为规则A兼容试玩。见[报告](docs/research/navigation-shortcuts-20261207.md)。
+
+**导航本机试玩（2026-12-07，本地未发布）：** 规则A的兼容模式已测3/3；可以选目的地、暂停、改目标和取消，低配机可能慢放。真实实时与50ms整链仍未过，B未晋升。见[操作说明](docs/navigation-minimap.md)、[工程报告](docs/research/navigation-windows-engineering-20261207.md)、[最后核查](docs/worklog/STATUS.md)。根目录桥接与导航工作区源码不同，旧录制器不变。
+
+**导航新任务（2026-12-06，本地未发布）：** 已实现正常小地图定位、静态走廊规划和目标条件ConvLSTM。规则A六目标独立24/24；B经过两轮纠正为22/24，但仍有长停顿，未晋升。A↔B主道修复后16/16锁步、4/4实时，新增独立可选入口；50ms整链与实际Windows仍待。见[运行入口](docs/navigation-minimap.md)、[实测报告](docs/research/navigation-20261206/implementation-results.md)、[当前状态](docs/worklog/STATUS.md)。
 
 **2026-12-06历史资产已归档：** [25份权重、源码快照与数据清单](docs/artifacts/2026-12-06-model-archive.md) · [当前状态](docs/worklog/STATUS.md)。为更换训练目标/框架保留可复用材料；无新训练、无模型晋升、无默认部署变更。以下为此前路线的历史记录。
 

@@ -1,0 +1,470 @@
+[
+  {
+    "id": "train-010",
+    "owned_differences": 91,
+    "first": [
+      {
+        "frame": 0,
+        "distance": 6.954476833343506,
+        "actual_previous": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "actual_executed": [
+          1,
+          0,
+          0,
+          8,
+          4,
+          0,
+          0,
+          0
+        ],
+        "predicted": [
+          1,
+          0,
+          0,
+          8,
+          4,
+          0,
+          0,
+          0
+        ],
+        "counterfactual": {
+          "parent": [
+            0,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_forward_residual": [
+            0,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_mode_residual": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_yaw_residual": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "frame": 1,
+        "distance": 6.946058750152588,
+        "actual_previous": [
+          1,
+          0,
+          0,
+          8,
+          4,
+          0,
+          0,
+          0
+        ],
+        "actual_executed": [
+          1,
+          0,
+          0,
+          7,
+          4,
+          0,
+          0,
+          0
+        ],
+        "predicted": [
+          1,
+          0,
+          0,
+          7,
+          4,
+          0,
+          0,
+          0
+        ],
+        "counterfactual": {
+          "parent": [
+            0,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_forward_residual": [
+            0,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_mode_residual": [
+            1,
+            0,
+            0,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_yaw_residual": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "frame": 2,
+        "distance": 6.915103435516357,
+        "actual_previous": [
+          1,
+          0,
+          0,
+          7,
+          4,
+          0,
+          0,
+          0
+        ],
+        "actual_executed": [
+          1,
+          0,
+          0,
+          7,
+          4,
+          0,
+          0,
+          0
+        ],
+        "predicted": [
+          1,
+          0,
+          0,
+          7,
+          4,
+          0,
+          0,
+          0
+        ],
+        "counterfactual": {
+          "parent": [
+            0,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_forward_residual": [
+            0,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_mode_residual": [
+            1,
+            0,
+            0,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_yaw_residual": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "train-007",
+    "owned_differences": 21,
+    "first": [
+      {
+        "frame": 90,
+        "distance": 11.819761276245117,
+        "actual_previous": [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "actual_executed": [
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "predicted": [
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "counterfactual": {
+          "parent": [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_forward_residual": [
+            1,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_mode_residual": [
+            1,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_yaw_residual": [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "frame": 92,
+        "distance": 11.197647094726562,
+        "actual_previous": [
+          1,
+          0,
+          0,
+          6,
+          4,
+          0,
+          0,
+          0
+        ],
+        "actual_executed": [
+          1,
+          0,
+          0,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        "predicted": [
+          1,
+          0,
+          0,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        "counterfactual": {
+          "parent": [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_forward_residual": [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_mode_residual": [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_yaw_residual": [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "frame": 93,
+        "distance": 10.921801567077637,
+        "actual_previous": [
+          1,
+          0,
+          0,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        "actual_executed": [
+          1,
+          0,
+          0,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        "predicted": [
+          1,
+          0,
+          0,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        "counterfactual": {
+          "parent": [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_forward_residual": [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_mode_residual": [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          "no_yaw_residual": [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  }
+]

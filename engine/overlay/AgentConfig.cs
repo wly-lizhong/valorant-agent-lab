@@ -33,6 +33,7 @@ public sealed class AgentConfig
     public int EnemyTier { get; set; }
     public int InitialAmmo { get; set; } = 25;
     public bool PlayerHud { get; set; }
+    public bool NavigationMinimap { get; set; }
     public float[] YawBins { get; set; } = new[] { -15f, -5f, 0f, 5f, 15f };
     public float[] PitchBins { get; set; } = new[] { -5f, 0f, 5f };
     public int[] ActionSizes => new[] { 3, 3, 3, YawBins.Length, PitchBins.Length, 2, 2, 2 };
@@ -66,6 +67,10 @@ public sealed class AgentConfig
             throw new ArgumentException("Invalid scenario dimensions, timing or coordinates");
         if (c.Map == "range" && c.RequireRealMap)
             throw new ArgumentException("Range cannot satisfy require_real_map");
+        if (c.NavigationMinimap && (c.Map != "lotus" || c.Mode != "navigation" || !c.PlayerHud
+            || c.GoalMarker || c.Enemies.Length != 0 || c.ActionRepeat != 3
+            || c.RenderWidth != 960 || c.RenderHeight != 540))
+            throw new ArgumentException("nav-observation-v1 requires its fixed HUD/clock and no target overlay");
         if (c.Map != "range" && !Maps.MapSpots.All.Any(s => s.Key == c.Map))
             throw new ArgumentException("Unknown map key");
         bool GoodPoint(float[] p) => p.Length == 3 && p.All(float.IsFinite);

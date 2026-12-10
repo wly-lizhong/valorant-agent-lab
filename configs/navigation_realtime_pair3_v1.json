@@ -1,0 +1,52 @@
+{
+  "schema": "navigation-panel-v1",
+  "split": "dev",
+  "purpose": "predeclared representative real-time A/B; already consumed old G2, never new final test",
+  "tasks": [
+    {
+      "id": "g2-v2-000",
+      "start": [
+        -16.884307155824754,
+        0,
+        29.189817335206172
+      ],
+      "goal": "a_root",
+      "yaw": -109.0,
+      "seed": 626500,
+      "split": "dev",
+      "group_id": "g2-v2-e0-f0.56-o-0.2-toa_root",
+      "family": "edge0",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-021",
+      "start": [
+        -15.623034284734974,
+        0,
+        24.245703068801205
+      ],
+      "goal": "root_bend",
+      "yaw": -101.35300000000007,
+      "seed": 626521,
+      "split": "dev",
+      "group_id": "g2-v2-e1-f0.77-o0.2-toroot_bend",
+      "family": "edge1",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "g2-v2-045",
+      "start": [
+        -12.8,
+        0,
+        18.759999999999998
+      ],
+      "goal": "a_entry",
+      "yaw": -41.18499999999949,
+      "seed": 626545,
+      "split": "dev",
+      "group_id": "g2-v2-e3-f0.56-o0.2-toa_entry",
+      "family": "edge3",
+      "max_sim_seconds": 30
+    }
+  ]
+}

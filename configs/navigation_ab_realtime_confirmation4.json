@@ -1,0 +1,56 @@
+{
+  "tasks": [
+    {
+      "id": "ab-confirm-rt-0",
+      "seed": 626401,
+      "split": "heldout-realtime-confirmation",
+      "start": [
+        -17.799999999999997,
+        0.0,
+        30.400000000000006
+      ],
+      "yaw": -37,
+      "goal": "b_main",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "ab-confirm-rt-1",
+      "seed": 626402,
+      "split": "heldout-realtime-confirmation",
+      "start": [
+        -56.0,
+        -0.949999988079071,
+        28.6
+      ],
+      "yaw": 67,
+      "goal": "a_root",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "ab-confirm-rt-2",
+      "seed": 626403,
+      "split": "heldout-realtime-confirmation",
+      "start": [
+        -17.799999999999997,
+        0.0,
+        30.400000000000006
+      ],
+      "yaw": 147,
+      "goal": "b_main",
+      "max_sim_seconds": 60
+    },
+    {
+      "id": "ab-confirm-rt-3",
+      "seed": 626404,
+      "split": "heldout-realtime-confirmation",
+      "start": [
+        -56.0,
+        -0.949999988079071,
+        28.6
+      ],
+      "yaw": -11,
+      "goal": "a_root",
+      "max_sim_seconds": 60
+    }
+  ]
+}

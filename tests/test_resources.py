@@ -4,6 +4,14 @@ import subprocess
 import sys
 from pathlib import Path
 import pytest
+
+
+@pytest.mark.skipif(os.name != 'nt',reason='Windows MAX_PATH regression')
+def test_tree_bytes_counts_deep_compiler_cache(tmp_path):
+    base=Path('\\\\?\\'+str(tmp_path.resolve()))
+    deep=base/('a'*90)/('b'*90)/('c'*60)
+    deep.mkdir(parents=True);(deep/'analyzer.dll').write_bytes(b'1234567')
+    assert r.tree_bytes(tmp_path)==7
 from valorant_lab import resources as r
 
 

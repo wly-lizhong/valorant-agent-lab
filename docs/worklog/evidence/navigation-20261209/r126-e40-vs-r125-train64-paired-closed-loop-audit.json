@@ -1,0 +1,81 @@
+{
+  "schema": "navigation-round-evidence-v1",
+  "entry": "WL-20261209-E60",
+  "round": "r126-e40-vs-r125-train64-paired-closed-loop-audit",
+  "recipe": "zero-update-train64-paired-e40-vs-r125-closed-loop-attribution",
+  "status": "complete",
+  "learning_updates": 0,
+  "dev_evaluated": false,
+  "not_model_promotion": true,
+  "identities": {
+    "source_sha256": "fdb056e2f3d8ba9b740a703e7c42e975b2917591ffd9107f307458c8823e682d",
+    "runner_sha256": "336aa241e5ae9b1b58a560d5ca8fb9fa8437e1b78961b368e6bf9573e1b005b7",
+    "e40_sha256": "591e15e635ff13328f6433fb0fba858b8abbed5c444ca9ce9be2cd71c008bce3",
+    "r125_sha256": "68520d01cdbe28b5f01efb75a5c9a31f1e4b4073344ea3acb9554701f34b7d4e",
+    "panel64_sha256": "bd7bb2a7df615355cc533cf455a7eb52bfed10d17b802718dcd65e5965801021"
+  },
+  "closed_loop_train64": {
+    "e40": {
+      "success": 58,
+      "completed": 64,
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall_seconds": 0.8,
+      "max_success_turn_degrees": 275.0
+    },
+    "r125": {
+      "success": 64,
+      "completed": 64,
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall_seconds": 1.2,
+      "max_success_turn_degrees": 619.5
+    },
+    "paired_vs_e40": {
+      "retained": 58,
+      "lost": [],
+      "gained": [
+        "train-005",
+        "train-017",
+        "train-019",
+        "train-052",
+        "train-065",
+        "train-075"
+      ]
+    },
+    "paired_vs_r107": {
+      "retained": 62,
+      "lost": [],
+      "gained": [
+        "train-005",
+        "train-055"
+      ]
+    },
+    "train80_combined": {
+      "e40_success": 74,
+      "r107_success": 78,
+      "r125_success": 80,
+      "total": 80
+    },
+    "all_train128_combined": {
+      "r125_success": 128,
+      "total": 128
+    }
+  },
+  "diagnostic_smoking_gun": {
+    "episode": "train-055",
+    "family": "real-action-deviation",
+    "e40_turn_deg": 228.5,
+    "e40_stall_s": 0.65,
+    "r107_strict_success": false,
+    "r107_reason": "translation_stall_8s",
+    "r125_turn_deg": 619.5,
+    "r125_stall_s": 1.2,
+    "mechanism": "At d=20.02m-20.48m post-deviation (yaw=-125..-139 deg, cos_goal > -0.35), forcing g≈1.0 on c0==0 causes R101 to alternate [0,0,0,0] <-> [0,0,0,8] for 19 consecutive frames (+391 deg extra spin vs e40) plus cruise [1,0,0,6/7/1/0] hunting from 0.45 straight-cruise floor"
+  },
+  "runtime": {
+    "wall_seconds": 783.845,
+    "disk_free_gib": 28.57,
+    "recoveries_used": 0
+  }
+}

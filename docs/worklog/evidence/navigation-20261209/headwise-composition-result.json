@@ -1,0 +1,266 @@
+{
+  "status": "complete-not-promoted",
+  "frozen": {
+    "source_sha256": "7ccc7dbb78896f1e05ff8232706eafe530f9cfc3cf23b56e05cfc1e2bfb6dc45",
+    "runner_sha256": "4e87cd63ae2ddd4517eae1b2823fc3a26996d03cc792537bea670eac4d33b623",
+    "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+    "steering_source_sha256": "1dfc6e9ca60a0cd386cb932d2acd8bde6650a7b445e817c084e31b4ad63144ad",
+    "forward_source_sha256": "d2d872a21729bff441a15e5f0e595e7dc79b47441b8707d70876e31daa77ec74",
+    "manifest_sha256": "6befc02f64f1051b87c26f4cd342822a48bc8f10ec9c45216cb5a93c72c367a6",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+    "panel_shas": {
+      "old-train": "e1289bf81ba1bebbfac66308d72faf4ff8d5cd8ef548704c2c95330325d76109",
+      "new-train": "cff4e0753b64b1cdcdfdc181f37292f03b0737ae12462fbb7aa7e70e6c096e70",
+      "dev": "52d961b87cc79344b668cb1c21ef5da64dbb5e12d00b83aecbf16c9c201f8ef3"
+    },
+    "recipe": "headwise-v16-residual-composition-v1",
+    "candidates": 1,
+    "learning_updates": 0,
+    "max_seconds": 1500,
+    "max_engine_games": 80,
+    "retry_limit": 1,
+    "mechanism_gate": "leave-backward stop and left-turn 2/2, first-five>=8/10; old backward>=6/9, mode>=8/9, yaw>=6/9; R84 drift 2/2; R90 coverage>=6/7; R96 current 2/2",
+    "gate": "old16 retained first, then new>=46 retains42, dev>=13 retains13; false/rules0; success-stall<=3 and dev turn<=360",
+    "unchanged_runtime": {
+      "scripts/navigation_direct_evaluate.py": "b15abe3acd1cf98cd55ce475d3a0d3c11f726692551e3c25edddd01038acd932",
+      "src/valorant_lab/navigation/localization.py": "2aee4332bb22fccbd40d3307dc549e32667fa8e1b379645d9607bb6cd960c978",
+      "src/valorant_lab/navigation/localization_region.py": "f4e52a1485f47db9f34f1480a38e0cd9273876b8f579d5cb26cc4a4e13ab4efa",
+      "src/valorant_lab/navigation/task.py": "9bd98aecea849511de392ee255fa0d101b3fa29f6e7c30f4cfc7721dfdfe5293",
+      "src/valorant_lab/navigation/observation.py": "ae53a73a0ecab022b84a39efc6b37c858aa63ef5f1234bfa55def246d7a5739b",
+      "src/valorant_lab/navigation/scoring.py": "ef9ac9044be04d8a699b41d393c8d0fe8d560ef93f4e9cd3d63e397696d22ac7"
+    }
+  },
+  "model": {
+    "status": "complete",
+    "checkpoint": "checkpoint-composed-v16.pt",
+    "checkpoint_sha256": "74c79454a5097cd328953cfd994262fceaaac93da1c273c6f67a95d3ca1bae96",
+    "optimizer_updates": 0,
+    "composition": {
+      "version": "headwise-v16-residual-composition-v1",
+      "steering_checkpoint_sha256": "1dfc6e9ca60a0cd386cb932d2acd8bde6650a7b445e817c084e31b4ad63144ad",
+      "forward_checkpoint_sha256": "d2d872a21729bff441a15e5f0e595e7dc79b47441b8707d70876e31daa77ec74",
+      "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+      "source_sha256": "7ccc7dbb78896f1e05ff8232706eafe530f9cfc3cf23b56e05cfc1e2bfb6dc45",
+      "frozen_sha256": "2465e07195c7e7cc5bf8435af41c06512ecede9cc4456d21c16bbab27cc4dbb2",
+      "base_sha256": "95e456d5f255ddee6ef195a2a26c8a6d4dee681cac801a15cb3448701363cbf9",
+      "optimizer_updates": 0,
+      "head_sources": {
+        "0": "forward_checkpoint",
+        "1": "steering_checkpoint",
+        "2": "steering_checkpoint",
+        "3": "steering_checkpoint"
+      },
+      "steering_cumulative_updates": 256,
+      "forward_cumulative_updates": 256,
+      "runtime_blending": false,
+      "rule_override": false
+    },
+    "roundtrip_exact": true,
+    "sources_unchanged": true
+  },
+  "mechanism_gate": true,
+  "current_gate": {
+    "first_move": [
+      true,
+      true
+    ]
+  },
+  "metrics": {
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "parent_success": 16,
+      "retained": 16,
+      "lost": [],
+      "gained": [],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.7999992999999996,
+      "max_success_turn": 364.49923400000034
+    },
+    "new-train": {
+      "success": 47,
+      "completed": 48,
+      "parent_success": 42,
+      "retained": 41,
+      "lost": [
+        "fresh-r38-034"
+      ],
+      "gained": [
+        "fresh-r38-002",
+        "fresh-r38-011",
+        "fresh-r38-013",
+        "fresh-r38-019",
+        "fresh-r38-030",
+        "fresh-r38-039"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 2.0999992,
+      "max_success_turn": 428.9998181600005
+    }
+  },
+  "paired_control": {
+    "vs_r93": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-034"
+        ],
+        "gained": [
+          "fresh-r38-007",
+          "fresh-r38-021"
+        ],
+        "old_success": 46,
+        "new_success": 47
+      }
+    },
+    "vs_r97": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-034"
+        ],
+        "gained": [
+          "fresh-r38-013",
+          "fresh-r38-025"
+        ],
+        "old_success": 46,
+        "new_success": 47
+      }
+    },
+    "vs_e40": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-034"
+        ],
+        "gained": [
+          "fresh-r38-002",
+          "fresh-r38-010",
+          "fresh-r38-011",
+          "fresh-r38-013",
+          "fresh-r38-019",
+          "fresh-r38-030",
+          "fresh-r38-039"
+        ],
+        "old_success": 41,
+        "new_success": 47
+      }
+    }
+  },
+  "gate_passed": false,
+  "stop": "new_state_gate_failed",
+  "learning_updates": 0,
+  "engine_episodes": 64,
+  "dev_evaluated": false,
+  "final_evaluated": false,
+  "realtime_evaluated": false,
+  "only_failure_diagnosis": {
+    "episode": "fresh-r38-034",
+    "first_divergence_vs_r93_frame": 41,
+    "distance_metres_at_divergence": 7.7567,
+    "r93_action": [
+      0,
+      0,
+      1,
+      8
+    ],
+    "r100_action": [
+      1,
+      0,
+      1,
+      8
+    ],
+    "terminal_parking_error_metres": 0.6903,
+    "cause": "Unanchored R97 head0 stepped forward 1 frame early during mid-route turn at 7.76m under R93 steering"
+  },
+  "gpu_summary": {
+    "evaluation": {
+      "samples": 194,
+      "gpu_mean_pct": 21.28,
+      "gpu_max_pct": 31.0,
+      "mem_max_mib": 710.0,
+      "episodes_per_hour": 569.6
+    },
+    "free_gib": 33.23
+  },
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 7.1308422815054655,
+      "exit_code": 0
+    },
+    {
+      "stage": "compose",
+      "seconds": 5.07651012763381,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-continuation",
+      "seconds": 15.809971015900373,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-return",
+      "seconds": 14.80648091249168,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-drift",
+      "seconds": 13.148722771555185,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-coverage",
+      "seconds": 19.249363532289863,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-current",
+      "seconds": 13.592886177822948,
+      "exit_code": 0
+    },
+    {
+      "stage": "old-train",
+      "seconds": 94.20062869600952,
+      "exit_code": 0
+    },
+    {
+      "stage": "new-train",
+      "seconds": 310.28282960131764,
+      "exit_code": 0
+    }
+  ],
+  "wait": {
+    "started_at": "2026-12-09T10:52:26.249877+00:00",
+    "returned_at": "2026-12-09T11:00:00.661108+00:00",
+    "wait_seconds": 454.40699999999924,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 494.9880833197385
+    }
+  }
+}

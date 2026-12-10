@@ -1,0 +1,162 @@
+{
+  "version": "nav-panel-v1",
+  "tasks": [
+    {
+      "id": "v2-edgecheck-00",
+      "split": "engineering",
+      "start": [
+        -17.8,
+        0,
+        30.5
+      ],
+      "yaw": 0,
+      "goal": "root_bend",
+      "seed": 626000,
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "v2-edgecheck-01",
+      "split": "engineering",
+      "start": [
+        -17.8,
+        0,
+        30.5
+      ],
+      "yaw": 90,
+      "goal": "a_turn",
+      "seed": 626001,
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "v2-edgecheck-02",
+      "split": "engineering",
+      "start": [
+        -17.8,
+        0,
+        30.5
+      ],
+      "yaw": 180,
+      "goal": "a_entry",
+      "seed": 626002,
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "v2-edgecheck-03",
+      "split": "engineering",
+      "start": [
+        -15.8,
+        0,
+        23
+      ],
+      "yaw": -90,
+      "goal": "a_root",
+      "seed": 626003,
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "v2-edgecheck-04",
+      "split": "engineering",
+      "start": [
+        -15.8,
+        0,
+        23
+      ],
+      "yaw": 0,
+      "goal": "a_turn",
+      "seed": 626004,
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "v2-edgecheck-05",
+      "split": "engineering",
+      "start": [
+        -15.8,
+        0,
+        23
+      ],
+      "yaw": 90,
+      "goal": "a_entry",
+      "seed": 626005,
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "v2-edgecheck-06",
+      "split": "engineering",
+      "start": [
+        -13,
+        0,
+        21
+      ],
+      "yaw": 180,
+      "goal": "a_root",
+      "seed": 626006,
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "v2-edgecheck-07",
+      "split": "engineering",
+      "start": [
+        -13,
+        0,
+        21
+      ],
+      "yaw": -90,
+      "goal": "root_bend",
+      "seed": 626007,
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "v2-edgecheck-08",
+      "split": "engineering",
+      "start": [
+        -13,
+        0,
+        21
+      ],
+      "yaw": 0,
+      "goal": "a_entry",
+      "seed": 626008,
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "v2-edgecheck-09",
+      "split": "engineering",
+      "start": [
+        -13.2,
+        0,
+        11.7
+      ],
+      "yaw": 90,
+      "goal": "a_root",
+      "seed": 626009,
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "v2-edgecheck-10",
+      "split": "engineering",
+      "start": [
+        -13.2,
+        0,
+        11.7
+      ],
+      "yaw": 180,
+      "goal": "root_bend",
+      "seed": 626010,
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "v2-edgecheck-11",
+      "split": "engineering",
+      "start": [
+        -13.2,
+        0,
+        11.7
+      ],
+      "yaw": -90,
+      "goal": "a_turn",
+      "seed": 626011,
+      "max_sim_seconds": 30
+    }
+  ],
+  "purpose": "v2 shifted safe ground anchors, engineering only"
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "startup-corrections-preflight-v1",
+  "status": "passed",
+  "created_at": "2026-12-05T11:54:10.056902+00:00",
+  "batch_sha256": "208fd088eed987811009a3e904390b42c41164f010c2b2d7860bc9d8246dea63",
+  "approved_task_ids": [
+    "N02",
+    "N03"
+  ],
+  "linux_verified": true,
+  "windows_verified": true,
+  "questions": [
+    {
+      "task_id": "N02",
+      "case_id": "d1fc227ff4bae0dd",
+      "full_prefix_steps": 60,
+      "source_final_success": true
+    },
+    {
+      "task_id": "N03",
+      "case_id": "c7381c842ca4b963",
+      "full_prefix_steps": 124,
+      "source_final_success": false
+    }
+  ],
+  "no_expert_samples": true,
+  "human_input_feel_tested": false,
+  "source_files": {
+    "src/valorant_lab/takeover.py": "72fb7ee5d30bb2cc0f7dba75a6f3c80d3a2f3aafeadb605c7e90a2e3479d6c31",
+    "src/valorant_lab/native_capture.py": "75a7cf6897af1f7e8c0afcac8b7e8dbfb56a3670fc8cec9ffa654e4a2569a701",
+    "src/valorant_lab/windows_app.py": "1ddf9e20da3c4a63201658678ec4946ba5952ff578678e44d840dfd42bd699ad",
+    "src/valorant_lab/recording_batch.py": "0e04ac465bb048418d7ab8fdcf4ac21f77b873fce2e86a0b14171ba2c21f2699",
+    "src/valorant_lab/dataset.py": "ce011cbfa0f44dca6cfc1107c81e82db6221536f2a68bb16460fb8990eabbbe1",
+    "scripts/record_startup_corrections.py": "f0cf781de9aae5f5be8a9e52a60ad1b133224f2cba1e3d15b58b5255009b9998"
+  },
+  "data_files": {
+    "docs/navigation-stall-correction.md": "01a5b375a9ab0ceb70db4b5f0de496ea1711c500cacc91734699a73492449d3c",
+    "assets/startup-coverage-corrections/d1fc227ff4bae0dd/case.json": "03d59f62fc00f712f95a8453364d70461c40090c8f9d1cb0ad44c279ca67adc9",
+    "assets/startup-coverage-corrections/d1fc227ff4bae0dd/history-0.png": "5d59d807f7eb36124b0efffcb3c620863358c7e0ce06ec753f59cc8f56493b0e",
+    "assets/startup-coverage-corrections/d1fc227ff4bae0dd/history-1.png": "e63605028c9a10da82f2fd23df24b18bbbe532b78f9cf739c49db21047d06661",
+    "assets/startup-coverage-corrections/d1fc227ff4bae0dd/history-2.png": "e71de26d1e800311fa26d884895b230b40a446241cd9b766ff75e8e2d087764b",
+    "assets/startup-coverage-corrections/d1fc227ff4bae0dd/history-3.png": "4a7378f1aa9bbdffbed41db9d05b728190a13dc14671f8240042995f4afb1af2",
+    "assets/startup-coverage-corrections/d1fc227ff4bae0dd/replay-prefix.json": "c3549d6147a9d5d97994dd9a2ae947b40fc5b1f8126fdf924433eadda721e809",
+    "assets/startup-coverage-corrections/d1fc227ff4bae0dd/takeover-reference.json": "b6d67314eff3b7f8d1946b5ad343a74a54b2f5d083654ec0a63525e3236b3b33",
+    "configs/startup_correction_n02_rt087.json": "4a13c71199f9133f7e8788db3f147cd2e622627c0048542f5781718cd00ee482",
+    "assets/startup-coverage-corrections/c7381c842ca4b963/case.json": "2faf257e51f8c97f8d4ac81475b5f35706badc96ba5843db4d623c4ede4cc16a",
+    "assets/startup-coverage-corrections/c7381c842ca4b963/history-0.png": "8a184c164a1c208602abf02eaa37cd108db58a9b5ce7338ade63465b5d8dca63",
+    "assets/startup-coverage-corrections/c7381c842ca4b963/history-1.png": "f3abc8c098222d44c8cbaaee7d25c251514253ea6bb9e2a3956d84e4cccca8b0",
+    "assets/startup-coverage-corrections/c7381c842ca4b963/history-2.png": "899fe68de7f2bb100796b6d3b0bb19b10d2c46b231cf065d0416aecfb249c07b",
+    "assets/startup-coverage-corrections/c7381c842ca4b963/history-3.png": "6726141480fae74996e0f3f76e608ee25cdadb4f364df96c0ced9c7292d42007",
+    "assets/startup-coverage-corrections/c7381c842ca4b963/replay-prefix.json": "bd50f7de3bc5fc0455d81557c24ea9c858242b5f9bee13612ab4cae314729a81",
+    "assets/startup-coverage-corrections/c7381c842ca4b963/takeover-reference.json": "2e664f680ff2f209cd95b60401773fdac14ab28bd71bdc62cfc2268578c2693e",
+    "configs/startup_correction_n03_rt087.json": "9956a2e34237f0a164da22424a3ffde29aa467b01526737762258d3e10cb8fbf"
+  },
+  "published": false,
+  "model_improvement": false,
+  "non_engine_amendments": [
+    {
+      "reason": "Default output follows explicit root; no capture/replay/input semantics change",
+      "previous_sha256": "9d6c24aadf22c70775d0d885b0cbb793023390359ba067d363e280ec1b611e4d",
+      "new_sha256": "75a7cf6897af1f7e8c0afcac8b7e8dbfb56a3670fc8cec9ffa654e4a2569a701",
+      "verification": "21 focused tests passed including explicit-root and explicit-output paths",
+      "created_at": "2026-12-05T14:14:54.078552+00:00"
+    }
+  ]
+}

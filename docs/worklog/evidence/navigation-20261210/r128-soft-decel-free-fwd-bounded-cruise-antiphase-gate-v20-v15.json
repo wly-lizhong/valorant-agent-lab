@@ -1,0 +1,108 @@
+{
+  "schema": "navigation-round-evidence-v1",
+  "worklog_id": "WL-20261210-E01",
+  "round": "r128-r101-soft-decel-free-fwd-and-bounded-cruise-antiphase-gate-v15",
+  "recipe": "public-soft-decel-free-fwd-and-bounded-cruise-antiphase-gate-v15",
+  "pid": 109612,
+  "source_sha256": "b27bfe8df2699df66d368941dbdd596f288c583f7768b43c4e642f5fae3a4b6e",
+  "runner_sha256": "c845756fe802162b36a404ad5a867ecaf39454be2946765292e9cdeff644c7db",
+  "patch_sha256": "b1ac1128be404c04341e84fb572dc2be43d4d5857a6a74be366e3a7879b583bc",
+  "checkpoint_sha256": "87d046a92c9b370321a92b83183a532b589ebfde984cbd8720a850ba1e91f3f6",
+  "root_v12_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+  "parent_v16_sha256": "591e099bbd47e37adfd07e273ad3d654dcf6e1a42dd0f31909c417de372f476d",
+  "manifest_sha256": "a16977f6662b321f64c4cecf8b8cc1dcae94d0a5ef06a7607b9046f368097b77",
+  "returncode": 0,
+  "recovery_count": 0,
+  "elapsed_seconds": 779.12,
+  "updates": 256,
+  "forward_updates": 256,
+  "mechanism_gate": {
+    "passed": true,
+    "return_backward": {
+      "n": 9,
+      "forward_correct": 9,
+      "mode_correct": 9,
+      "yaw_correct": 8,
+      "opposite_yaw": 1
+    },
+    "continuation": {
+      "edges": [
+        true,
+        true
+      ],
+      "first_five_correct": 10,
+      "total": 10
+    },
+    "drift": [
+      true,
+      true
+    ],
+    "coverage": {
+      "passed": 7,
+      "total": 7
+    },
+    "current_r96": [
+      true,
+      true
+    ],
+    "gap_r104": [
+      true
+    ],
+    "r112_first_active": [
+      true,
+      true
+    ]
+  },
+  "metrics": {
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "retained": 16,
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.7500101,
+      "max_success_turn": 321.499274
+    },
+    "new-train": {
+      "success": 48,
+      "completed": 48,
+      "retained": 42,
+      "lost": [],
+      "gained_vs_r127": [
+        "fresh-r38-002",
+        "fresh-r38-013",
+        "fresh-r38-014"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 1.4999998,
+      "max_success_turn": 491.4991496
+    },
+    "dev": {
+      "success": 14,
+      "completed": 16,
+      "parent_success": 13,
+      "retained": 12,
+      "lost_vs_e40": [
+        "dev-011"
+      ],
+      "gained_vs_e40": [
+        "dev-010",
+        "dev-014"
+      ],
+      "gained_vs_r107_r116": [
+        "dev-002",
+        "dev-010"
+      ],
+      "lost_vs_r125": [],
+      "gained_vs_r125": [],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.8000097,
+      "max_success_turn": 307.998946
+    }
+  },
+  "gate_passed": false,
+  "stop": "completed_game_comparison",
+  "promoted": false
+}

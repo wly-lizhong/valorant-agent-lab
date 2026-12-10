@@ -1,0 +1,1481 @@
+{
+  "paired-a": {
+    "updates": 400,
+    "epochs": 8,
+    "expert_presentations": 51728,
+    "elapsed_seconds": 653.2671943996102,
+    "feature_cache_seconds": 1.412613308057189,
+    "selected": {
+      "score": [
+        0,
+        0,
+        -108.100056692
+      ],
+      "checkpoint": "checkpoint-e04-u0200.pt",
+      "sha256": "1d4efb6254a8bc8b5290ec2f1df52c3d939f0a79a64d302d7a46d1f269bbda08",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "scoring_version": "navigation-score-v2",
+      "selection": "closed-loop dev success, false-arrival, then cumulative translation stalls (whole episode for direct-goal-v2)"
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "updates": 50,
+        "loss": 0.19288817614316942,
+        "training_seconds": 31.442416667938232
+      },
+      {
+        "epoch": 2,
+        "updates": 100,
+        "loss": 0.17460700616240502,
+        "training_seconds": 32.423959435895085
+      },
+      {
+        "epoch": 3,
+        "updates": 150,
+        "loss": 0.1641342408955097,
+        "training_seconds": 30.26871288754046
+      },
+      {
+        "epoch": 4,
+        "updates": 200,
+        "loss": 0.15883472561836243,
+        "training_seconds": 32.39597841538489,
+        "dev": {
+          "completed": 16,
+          "success": 0,
+          "false_arrivals": 0,
+          "elapsed_seconds": 192.1516640111804
+        }
+      },
+      {
+        "epoch": 5,
+        "updates": 250,
+        "loss": 0.14588424496352673,
+        "training_seconds": 32.16737021319568
+      },
+      {
+        "epoch": 6,
+        "updates": 300,
+        "loss": 0.1310272005200386,
+        "training_seconds": 32.43922611884773
+      },
+      {
+        "epoch": 7,
+        "updates": 350,
+        "loss": 0.13629374749958514,
+        "training_seconds": 31.83116010762751
+      },
+      {
+        "epoch": 8,
+        "updates": 400,
+        "loss": 0.12784887231886388,
+        "training_seconds": 32.47424775734544,
+        "dev": {
+          "completed": 16,
+          "success": 0,
+          "false_arrivals": 0,
+          "elapsed_seconds": 196.9958442337811
+        }
+      }
+    ],
+    "panels": {
+      "4": {
+        "status": "complete",
+        "success": 0,
+        "completed": 16,
+        "false_arrivals": 0,
+        "episodes": [
+          {
+            "id": "dev-000",
+            "family": "branch-0",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 0.6805908841723015,
+            "whole_episode": {
+              "first_move_seconds": 0.15,
+              "longest_no_progress_seconds": 8.1000145,
+              "longest_no_displacement_seconds": 8.1000145,
+              "path_metres": 10.642337020944279,
+              "turn_reversals": 0,
+              "total_absolute_turn_degrees": 27.99994000000001,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 10.400013
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-001",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 4.303750833411708,
+            "whole_episode": {
+              "first_move_seconds": null,
+              "longest_no_progress_seconds": 8.050047996,
+              "longest_no_displacement_seconds": 8.050047996,
+              "path_metres": 0.0,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 72.0,
+              "movement_releases": 0,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 8.100048
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-002",
+            "family": "branch-2",
+            "strict_success": false,
+            "reason": "localization_uncertain",
+            "parking_error_metres": 13.02967386426402,
+            "whole_episode": {
+              "first_move_seconds": 0.1,
+              "longest_no_progress_seconds": 0.9999991000000001,
+              "longest_no_displacement_seconds": 0.9999991000000001,
+              "path_metres": 7.969375284739988,
+              "turn_reversals": 0,
+              "total_absolute_turn_degrees": 0.0,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 2.6499982
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-003",
+            "family": "branch-3",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 9.627336170362272,
+            "whole_episode": {
+              "first_move_seconds": 0.30000004,
+              "longest_no_progress_seconds": 8.099945,
+              "longest_no_displacement_seconds": 8.099945,
+              "path_metres": 24.690549584664808,
+              "turn_reversals": 4,
+              "total_absolute_turn_degrees": 163.00012,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 13.699963
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-004",
+            "family": "branch-0",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 1.211191501850382,
+            "whole_episode": {
+              "first_move_seconds": 0.2,
+              "longest_no_progress_seconds": 8.1000173,
+              "longest_no_displacement_seconds": 8.1000173,
+              "path_metres": 9.413838886767241,
+              "turn_reversals": 0,
+              "total_absolute_turn_degrees": 39.99993999999998,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 10.200016
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-005",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 10.419847730334405,
+            "whole_episode": {
+              "first_move_seconds": 0.5000002,
+              "longest_no_progress_seconds": 8.0999887,
+              "longest_no_displacement_seconds": 8.0999887,
+              "path_metres": 15.407856201419886,
+              "turn_reversals": 0,
+              "total_absolute_turn_degrees": 111.99993650000002,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 12.149986
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-006",
+            "family": "midroute-goal-change",
+            "strict_success": false,
+            "reason": "localization_uncertain",
+            "parking_error_metres": 8.105488446062711,
+            "whole_episode": {
+              "first_move_seconds": 0.1,
+              "longest_no_progress_seconds": 0.9999990000000001,
+              "longest_no_displacement_seconds": 0.9999990000000001,
+              "path_metres": 8.351877040797467,
+              "turn_reversals": 0,
+              "total_absolute_turn_degrees": 3.999939000000012,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 2.6999981
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-007",
+            "family": "real-action-deviation",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 1.0508850094053759,
+            "whole_episode": {
+              "first_move_seconds": 0.1,
+              "longest_no_progress_seconds": 8.099936,
+              "longest_no_displacement_seconds": 8.099936,
+              "path_metres": 27.692111308494205,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 79.50021499999994,
+              "movement_releases": 4,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 13.999958
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-008",
+            "family": "branch-0",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 0.8630230409195495,
+            "whole_episode": {
+              "first_move_seconds": 0.30000004,
+              "longest_no_progress_seconds": 8.0500145,
+              "longest_no_displacement_seconds": 8.0500145,
+              "path_metres": 9.98110360016026,
+              "turn_reversals": 0,
+              "total_absolute_turn_degrees": 60.0,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 10.400013
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-009",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 2.7327097238544957,
+            "whole_episode": {
+              "first_move_seconds": 0.5000002,
+              "longest_no_progress_seconds": 8.0500183,
+              "longest_no_displacement_seconds": 8.0500183,
+              "path_metres": 7.550951671532902,
+              "turn_reversals": 0,
+              "total_absolute_turn_degrees": 111.99993600000002,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 10.150017
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-010",
+            "family": "branch-2",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 5.014834267277834,
+            "whole_episode": {
+              "first_move_seconds": 0.2,
+              "longest_no_progress_seconds": 8.1000154,
+              "longest_no_displacement_seconds": 8.1000154,
+              "path_metres": 7.616920407264708,
+              "turn_reversals": 0,
+              "total_absolute_turn_degrees": 144.000003,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 10.350014
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-011",
+            "family": "branch-3",
+            "strict_success": false,
+            "reason": "localization_uncertain",
+            "parking_error_metres": 15.274057854936988,
+            "whole_episode": {
+              "first_move_seconds": 0.30000004,
+              "longest_no_progress_seconds": 0.8999991,
+              "longest_no_displacement_seconds": 0.8999991,
+              "path_metres": 7.886686235919624,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 76.00003000000001,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 2.799998
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-012",
+            "family": "branch-0",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 5.666490321464194,
+            "whole_episode": {
+              "first_move_seconds": 0.5000002,
+              "longest_no_progress_seconds": 8.1000248,
+              "longest_no_displacement_seconds": 8.1000248,
+              "path_metres": 4.984927107195441,
+              "turn_reversals": 0,
+              "total_absolute_turn_degrees": 119.99999700000001,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 9.650024
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-013",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 4.4197713622485555,
+            "whole_episode": {
+              "first_move_seconds": 0.35000008,
+              "longest_no_progress_seconds": 8.050047996,
+              "longest_no_displacement_seconds": 8.050047996,
+              "path_metres": 0.07859566509341201,
+              "turn_reversals": 0,
+              "total_absolute_turn_degrees": 180.0,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 8.100048
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-014",
+            "family": "midroute-goal-change",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 3.1171417061637863,
+            "whole_episode": {
+              "first_move_seconds": 0.25,
+              "longest_no_progress_seconds": 8.200019,
+              "longest_no_displacement_seconds": 8.200019,
+              "path_metres": 7.956794259610437,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 51.99993900000001,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 10.050018
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-015",
+            "family": "real-action-deviation",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 5.23024298159467,
+            "whole_episode": {
+              "first_move_seconds": 0.55000013,
+              "longest_no_progress_seconds": 8.099969999999999,
+              "longest_no_displacement_seconds": 8.099969999999999,
+              "path_metres": 15.649626327543718,
+              "turn_reversals": 8,
+              "total_absolute_turn_degrees": 305.50024799999994,
+              "movement_releases": 4,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 12.799976
+            },
+            "recovery_interventions": 0
+          }
+        ]
+      },
+      "8": {
+        "status": "complete",
+        "success": 0,
+        "completed": 16,
+        "false_arrivals": 0,
+        "episodes": [
+          {
+            "id": "dev-000",
+            "family": "branch-0",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 6.286004424912008,
+            "whole_episode": {
+              "first_move_seconds": 0.15,
+              "longest_no_progress_seconds": 8.0500343,
+              "longest_no_displacement_seconds": 8.0500343,
+              "path_metres": 3.7441275909189127,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 24.99993999999998,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 9.050034
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-001",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 4.303750833411708,
+            "whole_episode": {
+              "first_move_seconds": null,
+              "longest_no_progress_seconds": 8.050047996,
+              "longest_no_displacement_seconds": 8.050047996,
+              "path_metres": 0.0,
+              "turn_reversals": 8,
+              "total_absolute_turn_degrees": 276.0,
+              "movement_releases": 0,
+              "stationary_oscillation_seconds": 1.2500000000000004,
+              "elapsed_sim_seconds": 8.100048
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-002",
+            "family": "branch-2",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 13.471714613019133,
+            "whole_episode": {
+              "first_move_seconds": 0.1,
+              "longest_no_progress_seconds": 8.0500277,
+              "longest_no_displacement_seconds": 8.0500277,
+              "path_metres": 6.388893499721354,
+              "turn_reversals": 19,
+              "total_absolute_turn_degrees": 364.99987454,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 1.3500000000000005,
+              "elapsed_sim_seconds": 9.500027
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-003",
+            "family": "branch-3",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 0.5221670477328885,
+            "whole_episode": {
+              "first_move_seconds": 0.35000008,
+              "longest_no_progress_seconds": 8.099992,
+              "longest_no_displacement_seconds": 8.099992,
+              "path_metres": 16.453272660274536,
+              "turn_reversals": 2,
+              "total_absolute_turn_degrees": 162.00011999999992,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 11.949989
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-004",
+            "family": "branch-0",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 7.021834588492632,
+            "whole_episode": {
+              "first_move_seconds": 0.2,
+              "longest_no_progress_seconds": 8.0500343,
+              "longest_no_displacement_seconds": 8.0500343,
+              "path_metres": 3.109387710334084,
+              "turn_reversals": 0,
+              "total_absolute_turn_degrees": 39.99993999999998,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 9.050034
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-005",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 20.573105279429022,
+            "whole_episode": {
+              "first_move_seconds": 0.55000013,
+              "longest_no_progress_seconds": 8.10003515,
+              "longest_no_displacement_seconds": 8.10003515,
+              "path_metres": 0.8264322606873978,
+              "turn_reversals": 0,
+              "total_absolute_turn_degrees": 180.0,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 8.950035
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-006",
+            "family": "midroute-goal-change",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 1.4414407437872478,
+            "whole_episode": {
+              "first_move_seconds": 0.1,
+              "longest_no_progress_seconds": 8.0499568,
+              "longest_no_displacement_seconds": 8.0499568,
+              "path_metres": 17.418854043634518,
+              "turn_reversals": 3,
+              "total_absolute_turn_degrees": 173.99945,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 13.2499695
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-007",
+            "family": "real-action-deviation",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 5.7046017864125025,
+            "whole_episode": {
+              "first_move_seconds": 0.1,
+              "longest_no_progress_seconds": 8.0999563,
+              "longest_no_displacement_seconds": 8.0999563,
+              "path_metres": 20.979020682903833,
+              "turn_reversals": 5,
+              "total_absolute_turn_degrees": 91.50027499999982,
+              "movement_releases": 4,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 13.299969
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-008",
+            "family": "branch-0",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 0.8048893029221857,
+            "whole_episode": {
+              "first_move_seconds": 0.35000008,
+              "longest_no_progress_seconds": 8.1000041,
+              "longest_no_displacement_seconds": 8.1000041,
+              "path_metres": 11.155125701961385,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 117.99918999999997,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 11.100002
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-009",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 2.411016282515838,
+            "whole_episode": {
+              "first_move_seconds": 0.55000013,
+              "longest_no_progress_seconds": 8.1500135,
+              "longest_no_displacement_seconds": 8.1500135,
+              "path_metres": 7.874607883218423,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 129.99975300000006,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 10.450012
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-010",
+            "family": "branch-2",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 4.6918041928368295,
+            "whole_episode": {
+              "first_move_seconds": 0.25,
+              "longest_no_progress_seconds": 8.10004346,
+              "longest_no_displacement_seconds": 8.10004346,
+              "path_metres": 0.14555026783737848,
+              "turn_reversals": 8,
+              "total_absolute_turn_degrees": 396.000009,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 1.1500000000000004,
+              "elapsed_sim_seconds": 8.4000435
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-011",
+            "family": "branch-3",
+            "strict_success": false,
+            "reason": "localization_uncertain",
+            "parking_error_metres": 15.302634297099084,
+            "whole_episode": {
+              "first_move_seconds": 0.35000008,
+              "longest_no_progress_seconds": 0.8999992000000003,
+              "longest_no_displacement_seconds": 0.8999992000000003,
+              "path_metres": 9.266904617866063,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 80.00005999999999,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 3.0999978
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-012",
+            "family": "branch-0",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 9.301696977960317,
+            "whole_episode": {
+              "first_move_seconds": 0.55000013,
+              "longest_no_progress_seconds": 8.1000333,
+              "longest_no_displacement_seconds": 8.1000333,
+              "path_metres": 1.2373303704038794,
+              "turn_reversals": 0,
+              "total_absolute_turn_degrees": 119.99999700000001,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 9.100033
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-013",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 4.459604946977648,
+            "whole_episode": {
+              "first_move_seconds": null,
+              "longest_no_progress_seconds": 8.050047996,
+              "longest_no_displacement_seconds": 8.050047996,
+              "path_metres": 0.0,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 204.0,
+              "movement_releases": 0,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 8.100048
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-014",
+            "family": "midroute-goal-change",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 3.116466581054564,
+            "whole_episode": {
+              "first_move_seconds": 0.25,
+              "longest_no_progress_seconds": 8.200019,
+              "longest_no_displacement_seconds": 8.200019,
+              "path_metres": 7.957335869340826,
+              "turn_reversals": 0,
+              "total_absolute_turn_degrees": 43.999878000000024,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 10.050018
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-015",
+            "family": "real-action-deviation",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 13.32264094687371,
+            "whole_episode": {
+              "first_move_seconds": 0.6000001,
+              "longest_no_progress_seconds": 8.1000201,
+              "longest_no_displacement_seconds": 8.1000201,
+              "path_metres": 0.9607959763117515,
+              "turn_reversals": 162,
+              "total_absolute_turn_degrees": 2281.500184,
+              "movement_releases": 3,
+              "stationary_oscillation_seconds": 7.099999999999983,
+              "elapsed_sim_seconds": 10.000019
+            },
+            "recovery_interventions": 0
+          }
+        ]
+      }
+    },
+    "yaw_balance": null
+  },
+  "paired-b": {
+    "updates": 400,
+    "epochs": 8,
+    "expert_presentations": 51728,
+    "elapsed_seconds": 673.1011161562055,
+    "feature_cache_seconds": 1.3516031056642532,
+    "selected": {
+      "score": [
+        1,
+        0,
+        -115.250080892
+      ],
+      "checkpoint": "checkpoint-e04-u0200.pt",
+      "sha256": "dc89bf2176a4cbb6fdab04abfc9e8d7ea56c0efee1dacc42cb85dd2cc8b52059",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "scoring_version": "navigation-score-v2",
+      "selection": "closed-loop dev success, false-arrival, then cumulative translation stalls (whole episode for direct-goal-v2)"
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "updates": 50,
+        "loss": 0.2737284415960312,
+        "training_seconds": 31.667639227584004
+      },
+      {
+        "epoch": 2,
+        "updates": 100,
+        "loss": 0.24643555670976638,
+        "training_seconds": 32.33792772516608
+      },
+      {
+        "epoch": 3,
+        "updates": 150,
+        "loss": 0.23426943123340607,
+        "training_seconds": 30.329938111826777
+      },
+      {
+        "epoch": 4,
+        "updates": 200,
+        "loss": 0.21292216166853906,
+        "training_seconds": 31.752412013709545,
+        "dev": {
+          "completed": 16,
+          "success": 1,
+          "false_arrivals": 0,
+          "elapsed_seconds": 201.25287002883852
+        }
+      },
+      {
+        "epoch": 5,
+        "updates": 250,
+        "loss": 0.20225222885608674,
+        "training_seconds": 31.806349080055952
+      },
+      {
+        "epoch": 6,
+        "updates": 300,
+        "loss": 0.1792880615592003,
+        "training_seconds": 32.04399987868965
+      },
+      {
+        "epoch": 7,
+        "updates": 350,
+        "loss": 0.17990510612726213,
+        "training_seconds": 30.940935818478465
+      },
+      {
+        "epoch": 8,
+        "updates": 400,
+        "loss": 0.16881502211093902,
+        "training_seconds": 31.227170145139098,
+        "dev": {
+          "completed": 16,
+          "success": 0,
+          "false_arrivals": 0,
+          "elapsed_seconds": 205.93878377601504
+        }
+      }
+    ],
+    "panels": {
+      "4": {
+        "status": "complete",
+        "success": 1,
+        "completed": 16,
+        "false_arrivals": 0,
+        "episodes": [
+          {
+            "id": "dev-000",
+            "family": "branch-0",
+            "strict_success": true,
+            "reason": "arrived",
+            "parking_error_metres": 0.37954032076370714,
+            "whole_episode": {
+              "first_move_seconds": 0.15,
+              "longest_no_progress_seconds": 0.7499994000000001,
+              "longest_no_displacement_seconds": 0.7499994000000001,
+              "path_metres": 10.386840110621216,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 28.99988000000002,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 2.949998
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-001",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 4.303750833411708,
+            "whole_episode": {
+              "first_move_seconds": null,
+              "longest_no_progress_seconds": 8.050047996,
+              "longest_no_displacement_seconds": 8.050047996,
+              "path_metres": 0.0,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 84.00000399999999,
+              "movement_releases": 0,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 8.100048
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-002",
+            "family": "branch-2",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 12.984932619088543,
+            "whole_episode": {
+              "first_move_seconds": 0.1,
+              "longest_no_progress_seconds": 8.1500172,
+              "longest_no_displacement_seconds": 8.1500172,
+              "path_metres": 10.094402024676716,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 3.999939000000012,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 10.200016
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-003",
+            "family": "branch-3",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 0.9628084403993601,
+            "whole_episode": {
+              "first_move_seconds": 0.30000004,
+              "longest_no_progress_seconds": 8.099987500000001,
+              "longest_no_displacement_seconds": 8.099987500000001,
+              "path_metres": 16.441642817671482,
+              "turn_reversals": 12,
+              "total_absolute_turn_degrees": 220.99963999999989,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 12.1999855
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-004",
+            "family": "branch-0",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 4.886993896009995,
+            "whole_episode": {
+              "first_move_seconds": 0.2,
+              "longest_no_progress_seconds": 8.050028600000001,
+              "longest_no_displacement_seconds": 8.050028600000001,
+              "path_metres": 5.277859109122714,
+              "turn_reversals": 0,
+              "total_absolute_turn_degrees": 39.99993999999998,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 9.400028
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-005",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 7.2068438907362955,
+            "whole_episode": {
+              "first_move_seconds": 0.55000013,
+              "longest_no_progress_seconds": 8.0999677,
+              "longest_no_displacement_seconds": 8.0999677,
+              "path_metres": 18.25090793082157,
+              "turn_reversals": 7,
+              "total_absolute_turn_degrees": 236.99944600000006,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 12.899975
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-006",
+            "family": "midroute-goal-change",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 8.375089149908984,
+            "whole_episode": {
+              "first_move_seconds": 0.1,
+              "longest_no_progress_seconds": 8.200019,
+              "longest_no_displacement_seconds": 8.200019,
+              "path_metres": 9.008942008911408,
+              "turn_reversals": 2,
+              "total_absolute_turn_degrees": 31.999878000000024,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 10.050018
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-007",
+            "family": "real-action-deviation",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 6.438217157702097,
+            "whole_episode": {
+              "first_move_seconds": 0.1,
+              "longest_no_progress_seconds": 8.1499683,
+              "longest_no_displacement_seconds": 8.1499683,
+              "path_metres": 19.530403544524397,
+              "turn_reversals": 12,
+              "total_absolute_turn_degrees": 132.50015499999978,
+              "movement_releases": 4,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 12.899975
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-008",
+            "family": "branch-0",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 0.528820955735562,
+            "whole_episode": {
+              "first_move_seconds": 0.30000004,
+              "longest_no_progress_seconds": 8.1500125,
+              "longest_no_displacement_seconds": 8.1500125,
+              "path_metres": 10.386760809679947,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 64.99986000000001,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 10.500011
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-009",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 2.4338710048476204,
+            "whole_episode": {
+              "first_move_seconds": 0.5000002,
+              "longest_no_progress_seconds": 8.0999985,
+              "longest_no_displacement_seconds": 8.0999985,
+              "path_metres": 12.73539769532651,
+              "turn_reversals": 3,
+              "total_absolute_turn_degrees": 165.9990210000001,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 11.499996
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-010",
+            "family": "branch-2",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 3.003824246267024,
+            "whole_episode": {
+              "first_move_seconds": 0.2,
+              "longest_no_progress_seconds": 8.1000309,
+              "longest_no_displacement_seconds": 8.1000309,
+              "path_metres": 2.054928250678558,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 176.00025299999996,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 9.2500305
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-011",
+            "family": "branch-3",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 6.314797508051644,
+            "whole_episode": {
+              "first_move_seconds": 0.30000004,
+              "longest_no_progress_seconds": 8.14997,
+              "longest_no_displacement_seconds": 8.14997,
+              "path_metres": 19.845433906468497,
+              "turn_reversals": 11,
+              "total_absolute_turn_degrees": 211.99987999999988,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 12.849976
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-012",
+            "family": "branch-0",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 6.539878982119212,
+            "whole_episode": {
+              "first_move_seconds": 0.5000002,
+              "longest_no_progress_seconds": 8.0500276,
+              "longest_no_displacement_seconds": 8.0500276,
+              "path_metres": 4.011671547201139,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 123.99993700000005,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 9.450027
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-013",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 4.459604946977648,
+            "whole_episode": {
+              "first_move_seconds": null,
+              "longest_no_progress_seconds": 8.050047996,
+              "longest_no_displacement_seconds": 8.050047996,
+              "path_metres": 0.0,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 184.00012,
+              "movement_releases": 0,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 8.100048
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-014",
+            "family": "midroute-goal-change",
+            "strict_success": false,
+            "reason": "localization_uncertain",
+            "parking_error_metres": 2.708612553071219,
+            "whole_episode": {
+              "first_move_seconds": 0.25,
+              "longest_no_progress_seconds": 0.9999990000000003,
+              "longest_no_displacement_seconds": 0.9999990000000003,
+              "path_metres": 8.391528394586851,
+              "turn_reversals": 2,
+              "total_absolute_turn_degrees": 56.999817000000036,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 3.1499977
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-015",
+            "family": "real-action-deviation",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 1.431482118131213,
+            "whole_episode": {
+              "first_move_seconds": 0.5000002,
+              "longest_no_progress_seconds": 8.0999587,
+              "longest_no_displacement_seconds": 8.0999587,
+              "path_metres": 18.764755713827718,
+              "turn_reversals": 14,
+              "total_absolute_turn_degrees": 288.5000099999999,
+              "movement_releases": 4,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 13.19997
+            },
+            "recovery_interventions": 0
+          }
+        ]
+      },
+      "8": {
+        "status": "complete",
+        "success": 0,
+        "completed": 16,
+        "false_arrivals": 0,
+        "episodes": [
+          {
+            "id": "dev-000",
+            "family": "branch-0",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 0.869277744361563,
+            "whole_episode": {
+              "first_move_seconds": 0.15,
+              "longest_no_progress_seconds": 8.1000117,
+              "longest_no_displacement_seconds": 8.1000117,
+              "path_metres": 9.570739585501698,
+              "turn_reversals": 6,
+              "total_absolute_turn_degrees": 38.9991,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 10.60001
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-001",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 4.303750833411708,
+            "whole_episode": {
+              "first_move_seconds": null,
+              "longest_no_progress_seconds": 8.050047996,
+              "longest_no_displacement_seconds": 8.050047996,
+              "path_metres": 0.0,
+              "turn_reversals": 63,
+              "total_absolute_turn_degrees": 1920.0,
+              "movement_releases": 0,
+              "stationary_oscillation_seconds": 7.049999999999983,
+              "elapsed_sim_seconds": 8.100048
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-002",
+            "family": "branch-2",
+            "strict_success": false,
+            "reason": "localization_uncertain",
+            "parking_error_metres": 12.958077864999762,
+            "whole_episode": {
+              "first_move_seconds": 0.1,
+              "longest_no_progress_seconds": 0.9999990000000001,
+              "longest_no_displacement_seconds": 0.9999990000000001,
+              "path_metres": 7.024500572181987,
+              "turn_reversals": 4,
+              "total_absolute_turn_degrees": 42.99920694000008,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 2.4999983
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-003",
+            "family": "branch-3",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 1.4891494995277197,
+            "whole_episode": {
+              "first_move_seconds": 0.35000008,
+              "longest_no_progress_seconds": 8.0999677,
+              "longest_no_displacement_seconds": 8.0999677,
+              "path_metres": 16.640473691082008,
+              "turn_reversals": 22,
+              "total_absolute_turn_degrees": 433.99820399999976,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 12.899975
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-004",
+            "family": "branch-0",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 6.326403342887975,
+            "whole_episode": {
+              "first_move_seconds": 0.2,
+              "longest_no_progress_seconds": 8.0500276,
+              "longest_no_displacement_seconds": 8.0500276,
+              "path_metres": 3.8113634147865154,
+              "turn_reversals": 1,
+              "total_absolute_turn_degrees": 45.99956,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 9.450027
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-005",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 14.324741633737974,
+            "whole_episode": {
+              "first_move_seconds": 0.55000013,
+              "longest_no_progress_seconds": 8.0500164,
+              "longest_no_displacement_seconds": 8.0500164,
+              "path_metres": 7.942390563422223,
+              "turn_reversals": 4,
+              "total_absolute_turn_degrees": 127.99969100000007,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 10.250015
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-006",
+            "family": "midroute-goal-change",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 1.6984942429230898,
+            "whole_episode": {
+              "first_move_seconds": 0.1,
+              "longest_no_progress_seconds": 8.049963,
+              "longest_no_displacement_seconds": 8.049963,
+              "path_metres": 17.70630199071318,
+              "turn_reversals": 6,
+              "total_absolute_turn_degrees": 207.99864800000012,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 13.049973
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-007",
+            "family": "real-action-deviation",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 8.37212574376094,
+            "whole_episode": {
+              "first_move_seconds": 0.1,
+              "longest_no_progress_seconds": 8.099877,
+              "longest_no_displacement_seconds": 8.099877,
+              "path_metres": 37.0708136013942,
+              "turn_reversals": 19,
+              "total_absolute_turn_degrees": 323.49802090000026,
+              "movement_releases": 5,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 18.749886
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-008",
+            "family": "branch-0",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 4.980274868914403,
+            "whole_episode": {
+              "first_move_seconds": 0.30000004,
+              "longest_no_progress_seconds": 8.050023900000001,
+              "longest_no_displacement_seconds": 8.050023900000001,
+              "path_metres": 5.012830202246622,
+              "turn_reversals": 6,
+              "total_absolute_turn_degrees": 75.99917000000008,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 9.750023
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-009",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "localization_uncertain",
+            "parking_error_metres": 4.13741183826869,
+            "whole_episode": {
+              "first_move_seconds": 0.5000002,
+              "longest_no_progress_seconds": 1.0000133,
+              "longest_no_displacement_seconds": 1.0000133,
+              "path_metres": 14.639657980717786,
+              "turn_reversals": 5,
+              "total_absolute_turn_degrees": 239.99870940000014,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 5.1000113
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-010",
+            "family": "branch-2",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 4.5160168527036735,
+            "whole_episode": {
+              "first_move_seconds": 0.2,
+              "longest_no_progress_seconds": 8.05003615,
+              "longest_no_displacement_seconds": 8.05003615,
+              "path_metres": 0.3872472772961769,
+              "turn_reversals": 53,
+              "total_absolute_turn_degrees": 2112.000009,
+              "movement_releases": 3,
+              "stationary_oscillation_seconds": 7.049999999999983,
+              "elapsed_sim_seconds": 8.900036
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-011",
+            "family": "branch-3",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 3.1585520243118386,
+            "whole_episode": {
+              "first_move_seconds": 0.30000004,
+              "longest_no_progress_seconds": 8.0499386,
+              "longest_no_displacement_seconds": 8.0499386,
+              "path_metres": 24.34894211812859,
+              "turn_reversals": 13,
+              "total_absolute_turn_degrees": 210.99846999999983,
+              "movement_releases": 2,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 13.89996
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-012",
+            "family": "branch-0",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 8.774397948697931,
+            "whole_episode": {
+              "first_move_seconds": 0.55000013,
+              "longest_no_progress_seconds": 8.1000313,
+              "longest_no_displacement_seconds": 8.1000313,
+              "path_metres": 1.759163662555742,
+              "turn_reversals": 2,
+              "total_absolute_turn_degrees": 124.99987700000005,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 9.200031
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-013",
+            "family": "branch-1",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 4.459604946977648,
+            "whole_episode": {
+              "first_move_seconds": null,
+              "longest_no_progress_seconds": 8.050047996,
+              "longest_no_displacement_seconds": 8.050047996,
+              "path_metres": 0.0,
+              "turn_reversals": 94,
+              "total_absolute_turn_degrees": 1632.0,
+              "movement_releases": 0,
+              "stationary_oscillation_seconds": 6.449999999999985,
+              "elapsed_sim_seconds": 8.100048
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-014",
+            "family": "midroute-goal-change",
+            "strict_success": false,
+            "reason": "translation_stall_8s",
+            "parking_error_metres": 3.208863455285473,
+            "whole_episode": {
+              "first_move_seconds": 0.25,
+              "longest_no_progress_seconds": 8.200019,
+              "longest_no_displacement_seconds": 8.200019,
+              "path_metres": 7.957505742447121,
+              "turn_reversals": 3,
+              "total_absolute_turn_degrees": 146.99945100000008,
+              "movement_releases": 1,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 10.050018
+            },
+            "recovery_interventions": 0
+          },
+          {
+            "id": "dev-015",
+            "family": "real-action-deviation",
+            "strict_success": false,
+            "reason": "localization_uncertain",
+            "parking_error_metres": 4.362313970929893,
+            "whole_episode": {
+              "first_move_seconds": 0.55000013,
+              "longest_no_progress_seconds": 2.0499985,
+              "longest_no_displacement_seconds": 2.0499985,
+              "path_metres": 24.508186026116714,
+              "turn_reversals": 28,
+              "total_absolute_turn_degrees": 705.4979778000004,
+              "movement_releases": 9,
+              "stationary_oscillation_seconds": 0.0,
+              "elapsed_sim_seconds": 11.000004
+            },
+            "recovery_interventions": 0
+          }
+        ]
+      }
+    },
+    "yaw_balance": {
+      "version": "inverse_sqrt_capped4_v1",
+      "train_expert_counts": [
+        494,
+        210,
+        377,
+        0,
+        4544,
+        0,
+        304,
+        156,
+        381
+      ],
+      "weights": [
+        1.681730031967163,
+        2.5793490409851074,
+        1.9250813722610474,
+        1.0,
+        0.5544987916946411,
+        1.0,
+        2.1437935829162598,
+        2.9926605224609375,
+        1.9149492979049683
+      ]
+    }
+  },
+  "resources": {
+    "paired-a/training": {
+      "n": 117,
+      "mean_gpu": 22.196581196581196,
+      "peak_memory_mib": 1584.0
+    },
+    "paired-a/dev_evaluation": {
+      "n": 189,
+      "mean_gpu": 20.95767195767196,
+      "peak_memory_mib": 2222.0
+    },
+    "paired-b/training": {
+      "n": 114,
+      "mean_gpu": 24.13157894736842,
+      "peak_memory_mib": 1586.0
+    },
+    "paired-b/dev_evaluation": {
+      "n": 199,
+      "mean_gpu": 20.984924623115578,
+      "peak_memory_mib": 2224.0
+    }
+  },
+  "guard": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 1335.2737025246024
+  },
+  "wait": {
+    "run_id": "r01-paired",
+    "started_at": 1796624660.0189524,
+    "next_check_at": 1796625260.0189524,
+    "mode": "completion file, no log reads",
+    "returned_at": 1796625158.5703576,
+    "reason": "completion"
+  }
+}

@@ -1,0 +1,787 @@
+{
+  "version": "lotus-a-shortcuts-v5",
+  "map_art_sha256": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+  "layer": "a-ground",
+  "arrival_radius": 0.8,
+  "controller_stop_radius": 0.5,
+  "stable_seconds": 0.5,
+  "max_seconds": 60,
+  "max_recoveries": 2,
+  "recovery_seconds": 6,
+  "status": "bidirectional_edges_goal_pairs_and_representative_realtime_passed",
+  "nodes": {
+    "a_root": {
+      "name": "A 根部",
+      "point": [
+        -17.8,
+        0.0,
+        30.5
+      ],
+      "target": true
+    },
+    "root_bend": {
+      "name": "A 根部转弯前",
+      "point": [
+        -15.799999999999999,
+        0.0,
+        23.0
+      ],
+      "target": true
+    },
+    "corridor_02": {
+      "name": "已知通路中点",
+      "point": [
+        -15.899999999999999,
+        0.0,
+        26.0
+      ],
+      "target": false
+    },
+    "a_turn": {
+      "name": "A 通道转角",
+      "point": [
+        -13.0,
+        0.0,
+        21.0
+      ],
+      "target": true
+    },
+    "a_entry": {
+      "name": "A 入口",
+      "point": [
+        -13.2,
+        0.0,
+        11.700000000000003
+      ],
+      "target": true
+    },
+    "a_site": {
+      "name": "A 包点前侧",
+      "point": [
+        1.6000000000000014,
+        0.0,
+        2.1000000000000014
+      ],
+      "target": true
+    },
+    "corridor_06": {
+      "name": "已知通路中点",
+      "point": [
+        -13.099999999999998,
+        0.0,
+        19.200000000000003
+      ],
+      "target": false
+    },
+    "corridor_07": {
+      "name": "已知通路中点",
+      "point": [
+        -13.099999999999998,
+        0.0,
+        9.900000000000002
+      ],
+      "target": false
+    },
+    "corridor_08": {
+      "name": "已知通路中点",
+      "point": [
+        -12.599999999999998,
+        0.0,
+        7.900000000000002
+      ],
+      "target": false
+    },
+    "corridor_09": {
+      "name": "已知通路中点",
+      "point": [
+        1.6000000000000014,
+        0.0,
+        4.100000000000001
+      ],
+      "target": false
+    },
+    "a_tree": {
+      "name": "A 树屋西侧地面",
+      "point": [
+        0.0,
+        0.0,
+        15.0
+      ],
+      "target": true
+    },
+    "corridor_11": {
+      "name": "已知通路中点",
+      "point": [
+        -5.699999999999999,
+        0.0,
+        23.4
+      ],
+      "target": false
+    },
+    "corridor_12": {
+      "name": "已知通路中点",
+      "point": [
+        -5.399999999999999,
+        0.0,
+        20.1
+      ],
+      "target": false
+    },
+    "corridor_13": {
+      "name": "已知通路中点",
+      "point": [
+        -4.0,
+        0.0,
+        17.3
+      ],
+      "target": false
+    },
+    "shortcut_14": {
+      "name": "已核查通路转角",
+      "point": [
+        -7.899999999999999,
+        0.0,
+        23.6
+      ],
+      "target": false
+    },
+    "shortcut_15": {
+      "name": "已核查通路转角",
+      "point": [
+        -5.899999999999999,
+        0.0,
+        23.6
+      ],
+      "target": false
+    },
+    "shortcut_16": {
+      "name": "已核查通路转角",
+      "point": [
+        -8.5,
+        0.0,
+        23.6
+      ],
+      "target": false
+    },
+    "shortcut_17": {
+      "name": "已核查通路转角",
+      "point": [
+        -13.0,
+        0.0,
+        8.400000000000002
+      ],
+      "target": false
+    },
+    "shortcut_18": {
+      "name": "已核查通路转角",
+      "point": [
+        -12.5,
+        0.0,
+        7.900000000000002
+      ],
+      "target": false
+    },
+    "shortcut_19": {
+      "name": "已核查通路转角",
+      "point": [
+        -12.599999999999998,
+        0.0,
+        15.600000000000001
+      ],
+      "target": false
+    },
+    "shortcut_20": {
+      "name": "已核查通路转角",
+      "point": [
+        -8.599999999999998,
+        0.0,
+        23.6
+      ],
+      "target": false
+    },
+    "shortcut_21": {
+      "name": "已核查通路转角",
+      "point": [
+        5.600000000000001,
+        0.0,
+        8.0
+      ],
+      "target": false
+    },
+    "shortcut_22": {
+      "name": "已核查通路转角",
+      "point": [
+        6.600000000000001,
+        0.0,
+        10.0
+      ],
+      "target": false
+    },
+    "shortcut_23": {
+      "name": "已核查通路转角",
+      "point": [
+        6.600000000000001,
+        0.0,
+        11.600000000000001
+      ],
+      "target": false
+    },
+    "shortcut_24": {
+      "name": "已核查通路转角",
+      "point": [
+        6.0,
+        0.0,
+        12.700000000000003
+      ],
+      "target": false
+    }
+  },
+  "edges": [
+    {
+      "a": "a_root",
+      "b": "corridor_02",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-00-0",
+          "edge-00-1",
+          "edge-00-2",
+          "edge-00-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_02",
+      "b": "root_bend",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-01-0",
+          "edge-01-1",
+          "edge-01-2",
+          "edge-01-3"
+        ]
+      }
+    },
+    {
+      "a": "a_root",
+      "b": "a_turn",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-02-0",
+          "edge-02-1",
+          "edge-02-2",
+          "edge-02-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_02",
+      "b": "a_entry",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-03-0",
+          "edge-03-1",
+          "edge-03-2",
+          "edge-03-3"
+        ]
+      }
+    },
+    {
+      "a": "a_root",
+      "b": "corridor_06",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-04-0",
+          "edge-04-1",
+          "edge-04-2",
+          "edge-04-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_06",
+      "b": "corridor_07",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-05-0",
+          "edge-05-1",
+          "edge-05-2",
+          "edge-05-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_07",
+      "b": "corridor_08",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-06-0",
+          "edge-06-1",
+          "edge-06-2",
+          "edge-06-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_08",
+      "b": "corridor_09",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-07-0",
+          "edge-07-1",
+          "edge-07-2",
+          "edge-07-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_09",
+      "b": "a_site",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-08-0",
+          "edge-08-1",
+          "edge-08-2",
+          "edge-08-3"
+        ]
+      }
+    },
+    {
+      "a": "a_root",
+      "b": "corridor_11",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-09-0",
+          "edge-09-1",
+          "edge-09-2",
+          "edge-09-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_11",
+      "b": "corridor_12",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-10-0",
+          "edge-10-1",
+          "edge-10-2",
+          "edge-10-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_12",
+      "b": "corridor_13",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-11-0",
+          "edge-11-1",
+          "edge-11-2",
+          "edge-11-3"
+        ]
+      }
+    },
+    {
+      "a": "corridor_13",
+      "b": "a_tree",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav016",
+        "rows": [
+          "edge-12-0",
+          "edge-12-1",
+          "edge-12-2",
+          "edge-12-3"
+        ]
+      }
+    },
+    {
+      "a": "root_bend",
+      "b": "a_turn",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-00-0",
+          "edge-00-1"
+        ]
+      }
+    },
+    {
+      "a": "root_bend",
+      "b": "a_entry",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-01-0",
+          "edge-01-1"
+        ]
+      }
+    },
+    {
+      "a": "root_bend",
+      "b": "corridor_07",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-02-0",
+          "edge-02-1"
+        ]
+      }
+    },
+    {
+      "a": "root_bend",
+      "b": "shortcut_14",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-03-0",
+          "edge-03-1"
+        ]
+      }
+    },
+    {
+      "a": "shortcut_14",
+      "b": "shortcut_15",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-04-0",
+          "edge-04-1"
+        ]
+      }
+    },
+    {
+      "a": "shortcut_15",
+      "b": "corridor_12",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-05-0",
+          "edge-05-1"
+        ]
+      }
+    },
+    {
+      "a": "a_turn",
+      "b": "a_entry",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-06-0",
+          "edge-06-1"
+        ]
+      }
+    },
+    {
+      "a": "a_turn",
+      "b": "corridor_07",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-07-0",
+          "edge-07-1"
+        ]
+      }
+    },
+    {
+      "a": "a_turn",
+      "b": "shortcut_16",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-08-0",
+          "edge-08-1"
+        ]
+      }
+    },
+    {
+      "a": "shortcut_16",
+      "b": "shortcut_15",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-09-0",
+          "edge-09-1"
+        ]
+      }
+    },
+    {
+      "a": "a_entry",
+      "b": "shortcut_17",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-10-0",
+          "edge-10-1"
+        ]
+      }
+    },
+    {
+      "a": "shortcut_17",
+      "b": "shortcut_18",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-11-0",
+          "edge-11-1"
+        ]
+      }
+    },
+    {
+      "a": "shortcut_18",
+      "b": "corridor_09",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-12-0",
+          "edge-12-1"
+        ]
+      }
+    },
+    {
+      "a": "a_entry",
+      "b": "shortcut_19",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-13-0",
+          "edge-13-1"
+        ]
+      }
+    },
+    {
+      "a": "shortcut_19",
+      "b": "shortcut_20",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-14-0",
+          "edge-14-1"
+        ]
+      }
+    },
+    {
+      "a": "shortcut_20",
+      "b": "shortcut_15",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-15-0",
+          "edge-15-1"
+        ]
+      }
+    },
+    {
+      "a": "a_site",
+      "b": "shortcut_21",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-16-0",
+          "edge-16-1"
+        ]
+      }
+    },
+    {
+      "a": "shortcut_21",
+      "b": "shortcut_22",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-17-0",
+          "edge-17-1"
+        ]
+      }
+    },
+    {
+      "a": "shortcut_22",
+      "b": "shortcut_23",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-18-0",
+          "edge-18-1"
+        ]
+      }
+    },
+    {
+      "a": "shortcut_23",
+      "b": "shortcut_24",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-19-0",
+          "edge-19-1"
+        ]
+      }
+    },
+    {
+      "a": "shortcut_24",
+      "b": "a_tree",
+      "bidirectional": true,
+      "attach_radius": 1.4,
+      "verified": true,
+      "evidence": {
+        "batch": "nav-shortcuts-20261207",
+        "result_sha256": "6f08b041aa8a5805d7d627a4e9e0bae720d80e96afe46e71d9f6f3fe3952208e",
+        "rows": [
+          "edge-20-0",
+          "edge-20-1"
+        ]
+      }
+    }
+  ],
+  "static_accessibility": {
+    "file": "navigation_static_lotus_a_expansion_v1.json",
+    "sha256": "e0fc7b5a057f7d5ad3742fb691939afe08323c5ec2cf8abe785aab187c73a428"
+  },
+  "visible_region": {
+    "file": "navigation_visible_lotus_a_ground_v1.json",
+    "sha256": "ffd8e94adca86ac22247d55db48145187940d3c1b500604378adf4b1828b8f06"
+  },
+  "evidence": {
+    "parent_sha256": "70e568938126b7c5501a93dca3961dd9976c287097e3b0414587acf542e3d158"
+  },
+  "runtime_qualified": true,
+  "qualification": {
+    "batch": "nav-shortcuts-20261207",
+    "learning_updates": 0,
+    "edges": "42/42",
+    "goal_pairs": "30/30",
+    "representative_realtime": "2/2",
+    "windows_continuous_goals": "3/3",
+    "all_results_sha256": "e18d0f0665ff2bc0bab10edbb0f149748dc8b2d11bc9f8ce7f2e9e69d8c8000e",
+    "tested_graph_sha256": "fd10cb4e0195512fad12f45f10953ab73cca4c63374aaa749cb9b00e5827673f",
+    "performance_50ms_passed": false
+  }
+}

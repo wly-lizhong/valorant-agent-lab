@@ -1,0 +1,536 @@
+[
+  {
+    "id": "fresh-r38-002",
+    "cut": 68,
+    "position": [
+      -12.23157645785468,
+      15.241677516192947
+    ],
+    "source_pose_valid": true,
+    "conservative_grid_contains": false,
+    "original_visible_contains": false,
+    "early_suffix": [
+      {
+        "phase": 2,
+        "pose": {
+          "x": -12.231536847726078,
+          "z": 15.241680805550628,
+          "yaw": 6.5,
+          "layer": "a-ground",
+          "confidence": 0.9515770077705383,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 69,
+          "capture_time": 11571235.912575392
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "phase": 2,
+        "pose": {
+          "x": -12.231536847726078,
+          "z": 15.241680805550628,
+          "yaw": 6.5,
+          "layer": null,
+          "confidence": 0.9515770077705383,
+          "yaw_confidence": 1.0,
+          "valid": false,
+          "reason": "outside_audited_single_layer_region",
+          "frame_id": 70,
+          "capture_time": 11571236.054517077
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "phase": 2,
+        "pose": {
+          "x": -12.231536847726078,
+          "z": 15.241680805550628,
+          "yaw": 6.5,
+          "layer": null,
+          "confidence": 0.9515770077705383,
+          "yaw_confidence": 1.0,
+          "valid": false,
+          "reason": "outside_audited_single_layer_region",
+          "frame_id": 71,
+          "capture_time": 11571236.246464886
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "accepted": false
+  },
+  {
+    "id": "fresh-r38-011",
+    "cut": 72,
+    "position": [
+      -12.002652047924077,
+      15.257829586504457
+    ],
+    "source_pose_valid": true,
+    "conservative_grid_contains": false,
+    "original_visible_contains": false,
+    "early_suffix": [
+      {
+        "phase": 2,
+        "pose": {
+          "x": -12.002806170402227,
+          "z": 15.257829276283873,
+          "yaw": -4.5,
+          "layer": "a-ground",
+          "confidence": 0.9523264765739441,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 73,
+          "capture_time": 11571244.283733591
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "phase": 2,
+        "pose": {
+          "x": -12.002806170402227,
+          "z": 15.257829276283873,
+          "yaw": -4.5,
+          "layer": null,
+          "confidence": 0.9523264765739441,
+          "yaw_confidence": 1.0,
+          "valid": false,
+          "reason": "outside_audited_single_layer_region",
+          "frame_id": 74,
+          "capture_time": 11571244.417096283
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "phase": 2,
+        "pose": {
+          "x": -12.002806170402227,
+          "z": 15.257829276283873,
+          "yaw": -4.5,
+          "layer": null,
+          "confidence": 0.9523264765739441,
+          "yaw_confidence": 1.0,
+          "valid": false,
+          "reason": "outside_audited_single_layer_region",
+          "frame_id": 75,
+          "capture_time": 11571244.61849956
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "accepted": false
+  },
+  {
+    "id": "fresh-r38-013",
+    "cut": 84,
+    "position": [
+      -11.733087674186061,
+      15.242093879089255
+    ],
+    "source_pose_valid": true,
+    "conservative_grid_contains": false,
+    "original_visible_contains": false,
+    "early_suffix": [
+      {
+        "phase": 2,
+        "pose": {
+          "x": -11.733087674186061,
+          "z": 15.242093879089255,
+          "yaw": -3.0,
+          "layer": "a-ground",
+          "confidence": 0.9562942385673523,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 85,
+          "capture_time": 11571253.387687555
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "phase": 2,
+        "pose": {
+          "x": -11.733087674186061,
+          "z": 15.242093879089255,
+          "yaw": -3.0,
+          "layer": null,
+          "confidence": 0.9562942385673523,
+          "yaw_confidence": 1.0,
+          "valid": false,
+          "reason": "outside_audited_single_layer_region",
+          "frame_id": 86,
+          "capture_time": 11571253.51316091
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "phase": 2,
+        "pose": {
+          "x": -11.733087674186061,
+          "z": 15.242093879089255,
+          "yaw": -3.0,
+          "layer": null,
+          "confidence": 0.9562942385673523,
+          "yaw_confidence": 1.0,
+          "valid": false,
+          "reason": "outside_audited_single_layer_region",
+          "frame_id": 87,
+          "capture_time": 11571253.69777593
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "accepted": false
+  },
+  {
+    "id": "fresh-r38-019",
+    "cut": 109,
+    "position": [
+      -12.296385481493305,
+      11.151949430045343
+    ],
+    "source_pose_valid": true,
+    "conservative_grid_contains": false,
+    "original_visible_contains": false,
+    "early_suffix": [
+      {
+        "phase": 2,
+        "pose": {
+          "x": -12.296443063937673,
+          "z": 11.151129446165493,
+          "yaw": 63.5,
+          "layer": "a-ground",
+          "confidence": 0.9553101658821106,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 110,
+          "capture_time": 11571263.172875669
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "phase": 2,
+        "pose": {
+          "x": -12.296443063937673,
+          "z": 11.151129446165493,
+          "yaw": 63.5,
+          "layer": null,
+          "confidence": 0.9553101658821106,
+          "yaw_confidence": 1.0,
+          "valid": false,
+          "reason": "outside_audited_single_layer_region",
+          "frame_id": 111,
+          "capture_time": 11571263.306774825
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "phase": 2,
+        "pose": {
+          "x": -12.296443063937673,
+          "z": 11.151129446165493,
+          "yaw": 63.5,
+          "layer": null,
+          "confidence": 0.9553101658821106,
+          "yaw_confidence": 1.0,
+          "valid": false,
+          "reason": "outside_audited_single_layer_region",
+          "frame_id": 112,
+          "capture_time": 11571263.499588365
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "accepted": false
+  },
+  {
+    "id": "fresh-r38-030",
+    "cut": 81,
+    "position": [
+      -9.472251719714572,
+      7.160987740746794
+    ],
+    "source_pose_valid": true,
+    "conservative_grid_contains": true,
+    "original_visible_contains": true,
+    "early_suffix": [
+      {
+        "phase": 2,
+        "pose": {
+          "x": -9.472251719714572,
+          "z": 7.160987740746794,
+          "yaw": 81.0,
+          "layer": "a-ground",
+          "confidence": 0.9759743809700012,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 82,
+          "capture_time": 11571271.993652645
+        },
+        "action": [
+          1,
+          0,
+          1,
+          1,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "phase": 2,
+        "pose": {
+          "x": -9.460773582945722,
+          "z": 7.15957272610423,
+          "yaw": 76.5,
+          "layer": "a-ground",
+          "confidence": 0.973589301109314,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 83,
+          "capture_time": 11571272.129127726
+        },
+        "action": [
+          1,
+          0,
+          1,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "phase": 2,
+        "pose": {
+          "x": -9.3655073257732,
+          "z": 7.143246244638832,
+          "yaw": 76.5,
+          "layer": "a-ground",
+          "confidence": 0.9482911825180054,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 84,
+          "capture_time": 11571272.247541316
+        },
+        "action": [
+          1,
+          0,
+          1,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "accepted": true
+  },
+  {
+    "id": "fresh-r38-039",
+    "cut": 71,
+    "position": [
+      -13.212173895825844,
+      14.392369388945156
+    ],
+    "source_pose_valid": true,
+    "conservative_grid_contains": true,
+    "original_visible_contains": true,
+    "early_suffix": [
+      {
+        "phase": 2,
+        "pose": {
+          "x": -13.212173895825844,
+          "z": 14.392369388945156,
+          "yaw": -179.0,
+          "layer": "a-ground",
+          "confidence": 0.9337944388389587,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 72,
+          "capture_time": 11571279.6015532
+        },
+        "action": [
+          1,
+          0,
+          1,
+          2,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "phase": 2,
+        "pose": {
+          "x": -13.24122745380248,
+          "z": 14.45209958370601,
+          "yaw": -180.0,
+          "layer": "a-ground",
+          "confidence": 0.9395080208778381,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 73,
+          "capture_time": 11571279.73510415
+        },
+        "action": [
+          1,
+          0,
+          1,
+          1,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "phase": 2,
+        "pose": {
+          "x": -13.22640068916717,
+          "z": 14.519046635091687,
+          "yaw": 175.5,
+          "layer": "a-ground",
+          "confidence": 0.959194004535675,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 74,
+          "capture_time": 11571279.851611955
+        },
+        "action": [
+          1,
+          0,
+          1,
+          6,
+          4,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "accepted": true
+  }
+]

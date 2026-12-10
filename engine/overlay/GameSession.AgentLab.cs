@@ -14,6 +14,10 @@ public partial class GameSession
     HashSet<ulong>? agentStaticNodes;
     PlayerHud? agentHud;
     int[] agentAction = new[] { 0, 0, 0, 2, 1, 0, 0, 0 };
+    readonly RelativeLookWindow agentLookWindow = new();
+    int[] agentLastTickAction = Array.Empty<int>();
+    public int AgentLookTicksRemaining => agentLookWindow.Remaining;
+    public int[] AgentLastTickAction => agentLastTickAction.ToArray();
     public void AgentReset(AgentConfig config, int seed)
     {
         if (!AgentControlled) throw new InvalidOperationException("Not an agent session");
@@ -50,6 +54,7 @@ public partial class GameSession
         sourceControl = sourceReload = false;
         sourceKeys = new bool[7]; sourceYaw = sourcePitch = 0;
         agentAction = config.Noop;
+        agentLookWindow.Reset(); agentLastTickAction = config.Noop;
         if (Gun != null)
         {
             Gun.ResetRecoil();
@@ -62,10 +67,10 @@ public partial class GameSession
         hud.Visible = false; // No coach, coordinates, score or goal-distance leaks into RGB.
         if (config.PlayerHud && agentHud == null)
         {
-            agentHud = new PlayerHud(this);
+            agentHud = new PlayerHud(this, config);
             hud.GetParent().AddChild(agentHud);
         }
-        if (agentHud != null) { agentHud.Visible = config.PlayerHud; agentHud.QueueRedraw(); }
+        if (agentHud != null) { agentHud.Visible = config.PlayerHud; agentHud.Refresh(); }
         if (Mode is MovementCombatMode task) task.ResetEpisode();
         UpdateCamera();
         // Visual state belongs to this episode too. Do not consume gameplay RNG.
@@ -94,16 +99,26 @@ public partial class GameSession
             || (key == p.KeyJump && agentAction[5] == 1);
     }
 
-    public void AgentSetAction(AgentConfig config, int[] action)
+    public void AgentSetAction(AgentConfig config, int[] action, bool boundedLook = false, bool triggerReload = true)
     {
         var sizes = config.ActionSizes;
         if (action.Length != sizes.Length || action.Where((a, i) => a < 0 || a >= sizes[i]).Any())
             throw new ArgumentException("Action must match the scenario's MultiDiscrete action sizes");
         bool oldFire = fireHeld;
         agentAction = action;
-        if (action[7] == 1) Gun?.StartReload(false);
+        agentLookWindow.Begin(config.ActionRepeat, boundedLook);
+        if (triggerReload && action[7] == 1) Gun?.StartReload(false);
         fireHeld = action[6] == 1;
         firePressedEdge = fireHeld && !oldFire;
+    }
+
+    // The realtime scheduler owns each physical slot. It can discard an expired
+    // slot but never compensates its angle later. Legacy callers are unchanged.
+    public void AgentScheduledTick(AgentConfig config, int[] action, bool first)
+    {
+        if (sourceControl) throw new InvalidOperationException("Reset before changing control protocol");
+        AgentSetAction(config, action, true, first);
+        AgentTick(config);
     }
 
     public void AgentSourceRelease()
@@ -137,14 +152,23 @@ public partial class GameSession
             }
             else
             {
-                View.Yaw = Mathf.Wrap(View.Yaw + config.YawBins[agentAction[3]] / config.ActionRepeat, -180f, 180f);
-                View.Pitch = Mathf.Clamp(View.Pitch + config.PitchBins[agentAction[4]] / config.ActionRepeat, -89, 89);
+                agentLastTickAction = agentAction.ToArray();
+                if (agentLookWindow.Consume())
+                {
+                    View.Yaw = Mathf.Wrap(View.Yaw + config.YawBins[agentAction[3]] / config.ActionRepeat, -180f, 180f);
+                    View.Pitch = Mathf.Clamp(View.Pitch + config.PitchBins[agentAction[4]] / config.ActionRepeat, -89, 89);
+                }
+                else
+                {
+                    agentLastTickAction[3] = config.Noop[3];
+                    agentLastTickAction[4] = config.Noop[4];
+                }
             }
             _Process(1.0 / config.PhysicsHz);
             viewmodel?.AgentTick(1.0 / config.PhysicsHz);
             foreach (var fx in World.GetChildren().OfType<CaValAim.Game.Fx.FxWorld>())
                 fx.AgentTick(1.0 / config.PhysicsHz);
-            agentHud?.QueueRedraw();
+            agentHud?.Refresh();
         }
         finally { agentTicking = false; }
     }

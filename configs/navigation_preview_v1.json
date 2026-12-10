@@ -1,0 +1,10 @@
+{
+  "id":"lotus-navigation-preview-v1","map":"lotus","mode":"navigation",
+  "family":"lotus-nav-v1","start":[-18,0,30.5],"start_yaw":0,
+  "goal":[-13,0,11.5],"goal_radius":0.8,"yaw_jitter":0,"max_steps":24000,
+  "physics_hz":60,"action_repeat":3,"width":280,"height":150,
+  "render_width":960,"render_height":540,"goal_marker":false,"player_hud":true,
+  "navigation_minimap":true,"require_real_map":true,
+  "yaw_bins":[-12,-4,-1,-0.25,0,0.25,1,4,12],
+  "pitch_bins":[-12,-4,-1,-0.25,0,0.25,1,4,12],"enemies":[]
+}

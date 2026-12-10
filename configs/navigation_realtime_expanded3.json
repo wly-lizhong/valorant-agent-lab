@@ -1,0 +1,45 @@
+{
+  "schema": "navigation-panel-v1",
+  "split": "dev",
+  "tasks": [
+    {
+      "id": "expanded-rt-0",
+      "start": [
+        -17.8,
+        0.0,
+        30.5
+      ],
+      "goal": "a_site",
+      "yaw": 163,
+      "seed": 627800,
+      "split": "dev",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expanded-rt-1",
+      "start": [
+        0.0,
+        0.0,
+        15.0
+      ],
+      "goal": "a_root",
+      "yaw": -89,
+      "seed": 627801,
+      "split": "dev",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "expanded-rt-2",
+      "start": [
+        1.6000000000000014,
+        0.0,
+        2.1000000000000014
+      ],
+      "goal": "a_tree",
+      "yaw": 43,
+      "seed": 627802,
+      "split": "dev",
+      "max_sim_seconds": 30
+    }
+  ]
+}

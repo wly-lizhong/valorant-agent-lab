@@ -1,0 +1,367 @@
+{
+  "schema": "navigation-panel-v1",
+  "split": "train",
+  "source": "new predefined train scenarios; not converted G2 episodes",
+  "tasks": [
+    {
+      "id": "correction1-000",
+      "start": [
+        -17.612322862329904,
+        0,
+        30.17332693408247
+      ],
+      "goal": "a_entry",
+      "yaw": -157.0,
+      "seed": 627000,
+      "split": "train",
+      "group_id": "nav-correction1-e0-fraction0.13-goala_entry",
+      "family": "outbound",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-003",
+      "start": [
+        -17.232322862329905,
+        0,
+        29.75332693408247
+      ],
+      "goal": "a_entry",
+      "yaw": -104.47899999999998,
+      "seed": 627003,
+      "split": "train",
+      "group_id": "nav-correction1-e0-fraction0.33-goala_entry",
+      "family": "outbound",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-006",
+      "start": [
+        -16.719322862329904,
+        0,
+        29.18632693408247
+      ],
+      "goal": "a_root",
+      "yaw": -51.95799999999997,
+      "seed": 627006,
+      "split": "train",
+      "group_id": "nav-correction1-e0-fraction0.6-goala_root",
+      "family": "return",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-009",
+      "start": [
+        -16.719322862329904,
+        0,
+        29.18632693408247
+      ],
+      "goal": "a_turn",
+      "yaw": 0.5630000000001019,
+      "seed": 627009,
+      "split": "train",
+      "group_id": "nav-correction1-e0-fraction0.6-goala_turn",
+      "family": "intermediate",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-012",
+      "start": [
+        -16.206322862329905,
+        0,
+        28.61932693408247
+      ],
+      "goal": "root_bend",
+      "yaw": 53.08400000000006,
+      "seed": 627012,
+      "split": "train",
+      "group_id": "nav-correction1-e0-fraction0.87-goalroot_bend",
+      "family": "intermediate",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-015",
+      "start": [
+        -15.96698628610601,
+        0,
+        27.696518772479518
+      ],
+      "goal": "a_entry",
+      "yaw": 105.60500000000002,
+      "seed": 627015,
+      "split": "train",
+      "group_id": "nav-correction1-e1-fraction0.13-goala_entry",
+      "family": "outbound",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-019",
+      "start": [
+        -15.94698628610601,
+        0,
+        26.616518772479516
+      ],
+      "goal": "a_entry",
+      "yaw": -64.36699999999973,
+      "seed": 627019,
+      "split": "train",
+      "group_id": "nav-correction1-e1-fraction0.33-goala_entry",
+      "family": "outbound",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-022",
+      "start": [
+        -15.91998628610601,
+        0,
+        25.158518772479518
+      ],
+      "goal": "a_root",
+      "yaw": -11.846000000000004,
+      "seed": 627022,
+      "split": "train",
+      "group_id": "nav-correction1-e1-fraction0.6-goala_root",
+      "family": "return",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-025",
+      "start": [
+        -15.91998628610601,
+        0,
+        25.158518772479518
+      ],
+      "goal": "a_turn",
+      "yaw": 40.67500000000018,
+      "seed": 627025,
+      "split": "train",
+      "group_id": "nav-correction1-e1-fraction0.6-goala_turn",
+      "family": "intermediate",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-028",
+      "start": [
+        -15.89298628610601,
+        0,
+        23.700518772479516
+      ],
+      "goal": "a_turn",
+      "yaw": 93.19599999999991,
+      "seed": 627028,
+      "split": "train",
+      "group_id": "nav-correction1-e1-fraction0.87-goala_turn",
+      "family": "intermediate",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-031",
+      "start": [
+        -15.482499055497527,
+        0,
+        22.67490132230346
+      ],
+      "goal": "a_turn",
+      "yaw": 145.71700000000055,
+      "seed": 627031,
+      "split": "train",
+      "group_id": "nav-correction1-e2-fraction0.13-goala_turn",
+      "family": "intermediate",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-034",
+      "start": [
+        -14.922499055497529,
+        0,
+        22.27490132230346
+      ],
+      "goal": "a_turn",
+      "yaw": -161.76199999999972,
+      "seed": 627034,
+      "split": "train",
+      "group_id": "nav-correction1-e2-fraction0.33-goala_turn",
+      "family": "intermediate",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-037",
+      "start": [
+        -14.166499055497528,
+        0,
+        21.73490132230346
+      ],
+      "goal": "root_bend",
+      "yaw": -109.24099999999999,
+      "seed": 627037,
+      "split": "train",
+      "group_id": "nav-correction1-e2-fraction0.6-goalroot_bend",
+      "family": "intermediate",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-040",
+      "start": [
+        -13.410499055497528,
+        0,
+        21.194901322303462
+      ],
+      "goal": "a_entry",
+      "yaw": -56.719999999999345,
+      "seed": 627040,
+      "split": "train",
+      "group_id": "nav-correction1-e2-fraction0.87-goala_entry",
+      "family": "outbound",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-043",
+      "start": [
+        -13.08,
+        0,
+        20.48
+      ],
+      "goal": "a_entry",
+      "yaw": -4.198999999999614,
+      "seed": 627043,
+      "split": "train",
+      "group_id": "nav-correction1-e3-fraction0.13-goala_entry",
+      "family": "outbound",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-046",
+      "start": [
+        -13.08,
+        0,
+        19.68
+      ],
+      "goal": "a_entry",
+      "yaw": 48.322000000000116,
+      "seed": 627046,
+      "split": "train",
+      "group_id": "nav-correction1-e3-fraction0.33-goala_entry",
+      "family": "outbound",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-049",
+      "start": [
+        -13.08,
+        0,
+        18.6
+      ],
+      "goal": "a_root",
+      "yaw": 100.84299999999985,
+      "seed": 627049,
+      "split": "train",
+      "group_id": "nav-correction1-e3-fraction0.6-goala_root",
+      "family": "return",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-052",
+      "start": [
+        -13.08,
+        0,
+        18.6
+      ],
+      "goal": "a_turn",
+      "yaw": 153.3640000000005,
+      "seed": 627052,
+      "split": "train",
+      "group_id": "nav-correction1-e3-fraction0.6-goala_turn",
+      "family": "intermediate",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-056",
+      "start": [
+        -13.08,
+        0,
+        17.52
+      ],
+      "goal": "a_turn",
+      "yaw": -16.608000000000175,
+      "seed": 627056,
+      "split": "train",
+      "group_id": "nav-correction1-e3-fraction0.87-goala_turn",
+      "family": "intermediate",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-059",
+      "start": [
+        -13.105943100988535,
+        0,
+        16.31401672079202
+      ],
+      "goal": "root_bend",
+      "yaw": 35.913000000000466,
+      "seed": 627059,
+      "split": "train",
+      "group_id": "nav-correction1-e4-fraction0.13-goalroot_bend",
+      "family": "intermediate",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-062",
+      "start": [
+        -13.145943100988534,
+        0,
+        15.25401672079202
+      ],
+      "goal": "a_entry",
+      "yaw": 88.4340000000011,
+      "seed": 627062,
+      "split": "train",
+      "group_id": "nav-correction1-e4-fraction0.33-goala_entry",
+      "family": "outbound",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-065",
+      "start": [
+        -13.199943100988534,
+        0,
+        13.82301672079202
+      ],
+      "goal": "a_root",
+      "yaw": 140.95499999999993,
+      "seed": 627065,
+      "split": "train",
+      "group_id": "nav-correction1-e4-fraction0.6-goala_root",
+      "family": "return",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-068",
+      "start": [
+        -13.199943100988534,
+        0,
+        13.82301672079202
+      ],
+      "goal": "a_turn",
+      "yaw": -166.52399999999943,
+      "seed": 627068,
+      "split": "train",
+      "group_id": "nav-correction1-e4-fraction0.6-goala_turn",
+      "family": "intermediate",
+      "max_sim_seconds": 30
+    },
+    {
+      "id": "correction1-071",
+      "start": [
+        -13.253943100988534,
+        0,
+        12.39201672079202
+      ],
+      "goal": "a_turn",
+      "yaw": -114.00299999999879,
+      "seed": 627071,
+      "split": "train",
+      "group_id": "nav-correction1-e4-fraction0.87-goala_turn",
+      "family": "intermediate",
+      "max_sim_seconds": 30
+    }
+  ]
+}

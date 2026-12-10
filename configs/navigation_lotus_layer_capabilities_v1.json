@@ -1,0 +1,21 @@
+{
+  "schema": "navigation-static-layer-capabilities-v1",
+  "map": "lotus",
+  "layer": "a-ground",
+  "source": "CA-VAL-AIM v2.15.0 static map and movement definitions; no live state",
+  "source_files": {
+    "src/Maps/MapSpots.Lotus.cs": "8f70c1156dd1c4c40c39b487fe985cc64fa894b85519fc4fbdb5a752c4ed99d3",
+    "src/Game/MovementBody.cs": "691889c41300edbb71c8cd3cc01aa7beddc7406716cec4ff0b748ecbcec55f12"
+  },
+  "unsupported_regions": [
+    {
+      "id": "lotus-a-top-automatic-ascender",
+      "kind": "automatic_layer_transition",
+      "center": [-4.18, -12.28],
+      "radius": 0.85,
+      "uncertainty_margin": 0.124,
+      "reason": "Automatic movement changes height; current single-layer observation cannot safely re-establish ground from XZ alone."
+    }
+  ],
+  "scope": "Opt-in localization rejection only. No route, movement, target admission or expert labels."
+}
