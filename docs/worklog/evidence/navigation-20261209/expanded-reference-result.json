@@ -1,0 +1,199 @@
+{
+  "status": "rejected",
+  "frozen": {
+    "source_sha256": "93836c8602b8ccfb8e124e0d8bd55690336ba3a1a7216abe16d05f6199fef715",
+    "runner_sha256": "9c6fc35299139753b1edb571f80c41146a829b951927560df475673ab2b328a1",
+    "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+    "manifest_sha256": "4a207f73d34a09b07b48002a0fa9e400700cb94c589ad66efde9ab1ecc8e46b7",
+    "admission_sha256": "4c73c561838a39b616c7ecc6d0e9f4470c949a679f094c33d72557369fbfd67c",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+    "weight_recipe_sha256": "3b6e8d952dd6918b08e1fba826c533cb3ae1101454472277ff25c26062c31c9f",
+    "panel_shas": {
+      "new-train": "cff4e0753b64b1cdcdfdc181f37292f03b0737ae12462fbb7aa7e70e6c096e70",
+      "old-train": "e1289bf81ba1bebbfac66308d72faf4ff8d5cd8ef548704c2c95330325d76109",
+      "dev": "52d961b87cc79344b668cb1c21ef5da64dbb5e12d00b83aecbf16c9c201f8ef3"
+    },
+    "max_seconds": 1800,
+    "max_updates": 128,
+    "max_fit_seconds": 600,
+    "max_presentations": 32768,
+    "seed": 627321,
+    "learning_rate": 0.001,
+    "trainable_scope": "frozen-state-action-residual-v1",
+    "candidates": 1,
+    "retry_limit": 1,
+    "max_engine_games": 80,
+    "initialization": "same R91 complete candidate and AdamW as R93; R54 base frozen",
+    "difference": "vs R93 only add R94 actual reference coverage; same 128 updates, expert plan, Adam and loss",
+    "mechanism_gate": "leave-backward stop and left-turn 2/2, first-five stop and left>=8/10; old backward>=6/9, mode>=8/9,yaw>=6/9; R90 first active move>=6/7",
+    "gate": "old16 retained first, then new>=46 retains42, dev>=13 retains13; false/rules0; success-stall<=3 and dev turn<=360",
+    "unchanged_runtime": {
+      "scripts/navigation_direct_evaluate.py": "b15abe3acd1cf98cd55ce475d3a0d3c11f726692551e3c25edddd01038acd932",
+      "src/valorant_lab/navigation/localization.py": "2aee4332bb22fccbd40d3307dc549e32667fa8e1b379645d9607bb6cd960c978",
+      "src/valorant_lab/navigation/localization_region.py": "f4e52a1485f47db9f34f1480a38e0cd9273876b8f579d5cb26cc4a4e13ab4efa",
+      "src/valorant_lab/navigation/task.py": "9bd98aecea849511de392ee255fa0d101b3fa29f6e7c30f4cfc7721dfdfe5293",
+      "src/valorant_lab/navigation/observation.py": "ae53a73a0ecab022b84a39efc6b37c858aa63ef5f1234bfa55def246d7a5739b",
+      "src/valorant_lab/navigation/scoring.py": "ef9ac9044be04d8a699b41d393c8d0fe8d560ef93f4e9cd3d63e397696d22ac7"
+    },
+    "sequence_plan_sha256": "ce52b05418e2dafa7ac8710edf3939d4461c08f862e71b8092398998476b595a",
+    "retained_episodes": 359,
+    "new_episodes": 11,
+    "transition_presentations_per_source": 64,
+    "coverage_presentations_per_source": [
+      18,
+      19
+    ],
+    "retention_barrier": null,
+    "prior_compute_seconds": 0,
+    "recovery_index": 0,
+    "state_reference_manifest_sha256": "97e67097e64af9ef9541b5c550801a14d424ac2800a5672b17cb28835b10ef34",
+    "reference_expansion": {
+      "version": "additive-actual-reference-coverage-v1",
+      "old_manifest_sha256": "54185edeb67d5332e15ab127a9ddbff57d07e943eaf88518e167617e132b548b",
+      "new_manifest_sha256": "97e67097e64af9ef9541b5c550801a14d424ac2800a5672b17cb28835b10ef34",
+      "base_sha256": "95e456d5f255ddee6ef195a2a26c8a6d4dee681cac801a15cb3448701363cbf9",
+      "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+      "old_states": 991,
+      "new_states": 1126,
+      "added_ids": [
+        "fresh-r38-007",
+        "fresh-r38-021"
+      ],
+      "all_original_entries_preserved": true,
+      "expert_labels_added": 0,
+      "split": "train"
+    },
+    "paired_control_model_sha256": "1dfc6e9ca60a0cd386cb932d2acd8bde6650a7b445e817c084e31b4ad63144ad",
+    "reference_presentations_limit": 4096,
+    "resume_sha256": "5623a53c9d8f7ebb7841f347baa10688447fe2f9f4d22098a53cf676e33922ad",
+    "max_cumulative_updates": 256,
+    "previous_updates": 128,
+    "previous_expert_presentations": 28959,
+    "extension_limit": 1
+  },
+  "metrics": {
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "parent_success": 16,
+      "retained": 16,
+      "lost": [],
+      "gained": [],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.7999992999999996,
+      "max_success_turn": 314.49953400000004
+    },
+    "new-train": {
+      "success": 42,
+      "completed": 48,
+      "parent_success": 42,
+      "retained": 39,
+      "lost": [
+        "fresh-r38-007",
+        "fresh-r38-040",
+        "fresh-r38-044"
+      ],
+      "gained": [
+        "fresh-r38-019",
+        "fresh-r38-030",
+        "fresh-r38-039"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 4.950035,
+      "max_success_turn": 1014.9979130600009
+    }
+  },
+  "paired_control": {
+    "old-train": {
+      "lost": [],
+      "gained": [],
+      "old_success": 16,
+      "new_success": 16
+    },
+    "new-train": {
+      "lost": [
+        "fresh-r38-002",
+        "fresh-r38-011",
+        "fresh-r38-013",
+        "fresh-r38-040",
+        "fresh-r38-044"
+      ],
+      "gained": [
+        "fresh-r38-021"
+      ],
+      "old_success": 46,
+      "new_success": 42
+    }
+  },
+  "gate_passed": false,
+  "stop": "new_state_gate_failed",
+  "mechanism_gate": true,
+  "fit": {
+    "updates": 128,
+    "cumulative_updates": 256,
+    "raw_expert_presentations": 28959,
+    "checkpoint_sha256": "387dd60a4386d0a8060f5949b9fd327d0c0cdfe43df874572d913d63b41ad3cf"
+  },
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 3.9251844324171543,
+      "exit_code": 0
+    },
+    {
+      "stage": "fit",
+      "seconds": 98.31267634779215,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-continuation",
+      "seconds": 15.306504158303142,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-return",
+      "seconds": 15.002476183697581,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-drift",
+      "seconds": 13.184905961155891,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-coverage",
+      "seconds": 20.985913712531328,
+      "exit_code": 0
+    },
+    {
+      "stage": "old-train",
+      "seconds": 98.74934849515557,
+      "exit_code": 0
+    },
+    {
+      "stage": "new-train",
+      "seconds": 351.8055583368987,
+      "exit_code": 0
+    }
+  ],
+  "wait": {
+    "started_at": "2026-12-09T06:23:54.179207+00:00",
+    "returned_at": "2026-12-09T06:33:48.835975+00:00",
+    "wait_seconds": 594.6568237878382,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 624.2702901922166
+    }
+  },
+  "dev_evaluated": false,
+  "tests_passed": 22
+}

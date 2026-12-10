@@ -1,0 +1,540 @@
+{
+  "status": "complete",
+  "frozen": {
+    "source_sha256": "b99346747c03af13d249a52922f01722602364e2e7a5d772513ef717cc9edd9c",
+    "runner_sha256": "26dbbcce0cd8baa59545c9da154be815ef3204a3afcc916b1055163f3a13039c",
+    "model_shas": {
+      "candidate": "6dc15f57be0e82776e71a6c67d704b656ec4dea2a0db0dfc6d99b5e144e83a30",
+      "parent": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7"
+    },
+    "manifest_sha256": "dfb4aaffce8369879b043c8e96db436cb96401ca0649e77a8766e2e57abe7d52",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "panel_sha256": "8c5c9f9d37063a78a37d59a4070de959e78f77d86afa7e0d9442013c2b8d36fe",
+    "contexts_result_sha256": "be86a176864550f8fc7e9d04437d24ec2e2a3ff1c51d726866439a24d3ea7fa9",
+    "max_seconds": 600,
+    "max_engine_games": 4,
+    "learning_updates": 0,
+    "candidates": 0,
+    "retry_limit": 1,
+    "hypothesis": "Offline first-action mismatch may overstate failure; test actual model-owned suffix at unchanged real train states",
+    "purpose": "diagnostic only; R71 remains unpromoted; no offline gate or success criterion changed",
+    "episode_limit_sim_seconds": 25,
+    "prefix_frames": 72,
+    "neutral_windows": 0,
+    "decision": "If no suffix gain stop the residual-rate recipe; if suffix gains retain evidence then compare independent starts, never claim full-episode learned from controlled prefix",
+    "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d"
+  },
+  "metrics": [
+    {
+      "model": "parent",
+      "source_id": "fresh-r38-011",
+      "strict_suffix": false,
+      "false_arrival": false,
+      "reason": "localization_uncertain",
+      "stall": 1.3500179999999995,
+      "path": 4.392192573978546,
+      "turn_degrees": 372.9977430000001,
+      "turn_reversals": 15,
+      "suffix_seconds": 7.050011700000001,
+      "first_model_actions": [
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "replay_verified": true,
+      "cycle_ms": [
+        52.49330587685108,
+        114.24055993556976,
+        132.75554440915585
+      ]
+    },
+    {
+      "model": "candidate",
+      "source_id": "fresh-r38-011",
+      "strict_suffix": false,
+      "false_arrival": false,
+      "reason": "localization_uncertain",
+      "stall": 2.9000296000000008,
+      "path": 5.9658983489801996,
+      "turn_degrees": 471.9988416000001,
+      "turn_reversals": 27,
+      "suffix_seconds": 9.199978699999999,
+      "first_model_actions": [
+        [
+          2,
+          0,
+          1,
+          1,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          6,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          6,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          1,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          8,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "replay_verified": true,
+      "cycle_ms": [
+        50.26751197874546,
+        108.26046206057072,
+        122.85556010901918
+      ]
+    },
+    {
+      "model": "candidate",
+      "source_id": "fresh-r38-013",
+      "strict_suffix": false,
+      "false_arrival": false,
+      "reason": "localization_uncertain",
+      "stall": 1.8999710000000007,
+      "path": 8.02748824760777,
+      "turn_degrees": 2845.9977092799986,
+      "turn_reversals": 162,
+      "suffix_seconds": 16.099873700000003,
+      "first_model_actions": [
+        [
+          1,
+          0,
+          0,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          7,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          7,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          1,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          7,
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "replay_verified": true,
+      "cycle_ms": [
+        51.41655635088682,
+        99.50003810226916,
+        113.90764862298964
+      ]
+    },
+    {
+      "model": "parent",
+      "source_id": "fresh-r38-013",
+      "strict_suffix": false,
+      "false_arrival": false,
+      "reason": "localization_uncertain",
+      "stall": 0.9000120000000003,
+      "path": 2.6613840826375195,
+      "turn_degrees": 211.99932920000003,
+      "turn_reversals": 10,
+      "suffix_seconds": 2.6000287,
+      "first_model_actions": [
+        [
+          1,
+          0,
+          0,
+          8,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          8,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "replay_verified": true,
+      "cycle_ms": [
+        50.63507612794638,
+        108.49543502554297,
+        117.05480962991713
+      ]
+    }
+  ],
+  "learning_updates": 0,
+  "engine_games": 4,
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 0.516149478033185,
+      "exit_code": 0
+    },
+    {
+      "stage": "game-probe",
+      "seconds": 84.58501989208162,
+      "exit_code": 0
+    }
+  ],
+  "seconds": 85.5342459809035,
+  "promotion": false,
+  "wait": {
+    "started_at": "2026-12-09T04:06:06.951032+00:00",
+    "returned_at": "2026-12-09T04:07:26.037108+00:00",
+    "wait_seconds": 79.08611997403204,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 86.51159488968551
+    }
+  }
+}

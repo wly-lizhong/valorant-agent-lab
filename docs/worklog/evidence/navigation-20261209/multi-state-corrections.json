@@ -1,0 +1,252 @@
+{
+  "status": "complete",
+  "frozen": {
+    "source_sha256": "b6c24ad3648b5fe0369ad92c48086097f977f05424c4a17699e30c1e4dd7a50a",
+    "runner_sha256": "cd1d61ac532f0bc6f36eba51307132f5afd499aa30a9fe1f469d07791a3aad3d",
+    "model_sha256": "e28eac7116bb9531c8bc3943e1c1e0d6e6fa635a4921ae06e77a086a7ea8b478",
+    "manifest_sha256": "08cc8a18899b4c8939717b434bc554f1913e0fbdde2ff97613bf1452f36aa741",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+    "panel_sha256": "3609f89c2006300c7a3bbba1fa9f61b1c1414ce350a13d96d1dca37353ac017c",
+    "qualification_sha256": "bab0e14d940ecff265860eb2fb76fe01eda130841d365b4f356733f6a42c8f02",
+    "max_seconds": 1200,
+    "learning_updates": 0,
+    "max_context_games": 8,
+    "max_teacher_games": 8,
+    "retry_limit": 1,
+    "selection": "first real stationary alternating turn loop or premature stop; train only",
+    "teacher": "qualified conservative continuous A; actual atomic offline handoff",
+    "new_labels": "only independently passing executed teacher suffix; policy prefix stays unexpert",
+    "goal": "repair coverage after actual candidate drift, not freeze every old action"
+  },
+  "counts": [
+    {
+      "id": "correction-r90-fresh-r38-000-premature-stop",
+      "sha256": "462758ea7c2c8f82608004f8f807d6cc3bd345c57263f98e69949a8faed80ff6",
+      "prefix_frames": 62,
+      "expert_frames": 14,
+      "active_expert_frames": 2,
+      "first_expert_frame": 62,
+      "first_expert_action": [
+        1,
+        0,
+        1,
+        7,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "correction-r90-fresh-r38-009-premature-stop",
+      "sha256": "a110b42c71e1c0c18b931c0c0d6bed86ad32b237e570e7ac9d224e2bfb3f2f62",
+      "prefix_frames": 105,
+      "expert_frames": 16,
+      "active_expert_frames": 3,
+      "first_expert_frame": 105,
+      "first_expert_action": [
+        1,
+        0,
+        1,
+        2,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "correction-r90-fresh-r38-010-stationary-turn-loop",
+      "sha256": "001304ab453f0440575f9e23084e5c48c5a08464c7667d3e956b0bde05eabab0",
+      "prefix_frames": 159,
+      "expert_frames": 17,
+      "active_expert_frames": 3,
+      "first_expert_frame": 159,
+      "first_expert_action": [
+        1,
+        0,
+        1,
+        7,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "correction-r90-fresh-r38-021-premature-stop",
+      "sha256": "b69dde42de122f50247e9c7aac3e89f9f3427bb90c27b3acc738a444785d81db",
+      "prefix_frames": 133,
+      "expert_frames": 20,
+      "active_expert_frames": 5,
+      "first_expert_frame": 133,
+      "first_expert_action": [
+        1,
+        0,
+        1,
+        7,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "correction-r90-fresh-r38-030-premature-stop",
+      "sha256": "703db03a1ec5d4ad9a730a02c025b00e3a4ba90fdc9eabc40c3604bded2054cf",
+      "prefix_frames": 79,
+      "expert_frames": 15,
+      "active_expert_frames": 3,
+      "first_expert_frame": 79,
+      "first_expert_action": [
+        1,
+        0,
+        1,
+        8,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "correction-r90-fresh-r38-034-premature-stop",
+      "sha256": "443f06ecc0d2eae5323e9586c89e54c920e4d6bae2844e43ea099bd34a9674b9",
+      "prefix_frames": 101,
+      "expert_frames": 18,
+      "active_expert_frames": 4,
+      "first_expert_frame": 101,
+      "first_expert_action": [
+        1,
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "correction-r90-fresh-r38-041-premature-stop",
+      "sha256": "911df0fc58fde078fd5e00fc9ce6818c3a34383e4a759f1022f7125cf07fe980",
+      "prefix_frames": 74,
+      "expert_frames": 17,
+      "active_expert_frames": 2,
+      "first_expert_frame": 74,
+      "first_expert_action": [
+        1,
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "manifest_sha256": "4a207f73d34a09b07b48002a0fa9e400700cb94c589ad66efde9ab1ecc8e46b7",
+  "total_episodes": 370,
+  "expert_frames": 17354,
+  "collection_gate": true,
+  "rejected": [
+    {
+      "id": "correction-r90-fresh-r38-022-stationary-turn-loop",
+      "reason": "Unsupported continuous start/goal",
+      "strict_success": false,
+      "ground_scope_passed": true
+    }
+  ],
+  "teacher_only": true,
+  "learning_updates": 0,
+  "seconds": 233.92336615547538,
+  "wait": {
+    "started_at": "2026-12-09T05:15:30.962804+00:00",
+    "returned_at": "2026-12-09T05:19:19.212293+00:00",
+    "wait_seconds": 228.24954300373793,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 235.00500387139618
+    }
+  },
+  "teacher_metrics": [
+    {
+      "id": "correction-r90-fresh-r38-000-premature-stop",
+      "strict_success": true,
+      "false_arrival": false,
+      "parking_error_metres": 0.42565613827663107,
+      "longest_no_displacement_seconds": 0.5499993999999999,
+      "teacher_recoveries": 0,
+      "suffix_elapsed_seconds": 0.7499992,
+      "expert_admitted": true
+    },
+    {
+      "id": "correction-r90-fresh-r38-009-premature-stop",
+      "strict_success": true,
+      "false_arrival": false,
+      "parking_error_metres": 0.35779124247447147,
+      "longest_no_displacement_seconds": 0.6000079999999999,
+      "teacher_recoveries": 0,
+      "suffix_elapsed_seconds": 0.8500112999999994,
+      "expert_admitted": true
+    },
+    {
+      "id": "correction-r90-fresh-r38-010-stationary-turn-loop",
+      "strict_success": true,
+      "false_arrival": false,
+      "parking_error_metres": 0.34596327817597655,
+      "longest_no_displacement_seconds": 0.649989999999999,
+      "teacher_recoveries": 0,
+      "suffix_elapsed_seconds": 0.8999876000000002,
+      "expert_admitted": true
+    },
+    {
+      "id": "correction-r90-fresh-r38-021-premature-stop",
+      "strict_success": true,
+      "false_arrival": false,
+      "parking_error_metres": 0.23717701023049842,
+      "longest_no_displacement_seconds": 0.7000093999999999,
+      "teacher_recoveries": 0,
+      "suffix_elapsed_seconds": 1.050014,
+      "expert_admitted": true
+    },
+    {
+      "id": "correction-r90-fresh-r38-030-premature-stop",
+      "strict_success": true,
+      "false_arrival": false,
+      "parking_error_metres": 0.2877252387957994,
+      "longest_no_displacement_seconds": 0.5500072999999999,
+      "teacher_recoveries": 0,
+      "suffix_elapsed_seconds": 0.8000096999999999,
+      "expert_admitted": true
+    },
+    {
+      "id": "correction-r90-fresh-r38-034-premature-stop",
+      "strict_success": true,
+      "false_arrival": false,
+      "parking_error_metres": 0.19833787047079293,
+      "longest_no_displacement_seconds": 0.6500086999999999,
+      "teacher_recoveries": 0,
+      "suffix_elapsed_seconds": 0.9500127000000003,
+      "expert_admitted": true
+    },
+    {
+      "id": "correction-r90-fresh-r38-041-premature-stop",
+      "strict_success": true,
+      "false_arrival": false,
+      "parking_error_metres": 0.43407989398277735,
+      "longest_no_displacement_seconds": 0.7000070000000003,
+      "teacher_recoveries": 0,
+      "suffix_elapsed_seconds": 0.9000075000000005,
+      "expert_admitted": true
+    }
+  ]
+}

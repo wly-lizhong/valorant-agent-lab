@@ -1,0 +1,104 @@
+{
+  "status": "complete",
+  "primary_gate": {
+    "success": 7,
+    "retained": 7,
+    "false_arrivals": 0,
+    "max_success_stall": 1.1000095,
+    "max_success_turn": 295.999626,
+    "rule_interventions": 0
+  },
+  "gate_passed": false,
+  "confirmation_ran": false,
+  "training": {
+    "status": "complete",
+    "stop_reason": "expert_limit",
+    "updates": 1807,
+    "epochs": 12,
+    "expert_presentations": 198264,
+    "elapsed_seconds": 1478.810738824308,
+    "feature_cache_seconds": 37.9433331284672
+  },
+  "primary": {
+    "checkpoint": "checkpoint-e12-u1807.pt",
+    "sha256": "0cfa4a2efafe25a9d075ac53989a5d943b5f74ab6e1554f503cea1644ad97d03"
+  },
+  "source_sha256": "5892dc68c02dddcba0894c3a5b642a659ef289ca30c5b8c8a4cff935d7660086",
+  "source_unchanged": true,
+  "gpu_by_phase": {
+    "bc": {
+      "samples": 11,
+      "gpu_mean_pct": 0.0,
+      "vram_max_mib": 406.0
+    },
+    "bc:complete": {
+      "samples": 1,
+      "gpu_mean_pct": 0.0,
+      "vram_max_mib": 1686.0
+    },
+    "bc:dev_evaluation": {
+      "samples": 144,
+      "gpu_mean_pct": 20.15277777777778,
+      "vram_max_mib": 2324.0
+    },
+    "bc:feature_cache": {
+      "samples": 21,
+      "gpu_mean_pct": 15.904761904761905,
+      "vram_max_mib": 1594.0
+    },
+    "bc:training": {
+      "samples": 527,
+      "gpu_mean_pct": 23.352941176470587,
+      "vram_max_mib": 1686.0
+    },
+    "collection": {
+      "samples": 73,
+      "gpu_mean_pct": 17.80821917808219,
+      "vram_max_mib": 202.0
+    }
+  },
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 0.5160986967384815,
+      "exit_code": 0
+    },
+    {
+      "stage": "collection",
+      "seconds": 154.49456974305212,
+      "exit_code": 0
+    },
+    {
+      "stage": "bc",
+      "seconds": 1481.4230152461678,
+      "exit_code": 0
+    }
+  ],
+  "wait": {
+    "wait_started_at": "2026-12-07T16:56:46.990584+00:00",
+    "next_check_at": "2026-12-07T17:35:09.092769+00:00",
+    "mechanism": "completion file watcher",
+    "returned_at": "2026-12-07T17:18:44.571657+00:00",
+    "wait_seconds": 1317.581086,
+    "reason": "completion",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 1638.2402609549463
+    }
+  },
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 1638.2402609549463
+  },
+  "round_compute_seconds": 2072.0312861949205
+}

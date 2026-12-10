@@ -1,0 +1,648 @@
+{
+  "status": "complete",
+  "frozen": {
+    "source_sha256": "44b39562a820c525c122c63009a72d6153a155a12a5053f8d98bbe03d076404f",
+    "runner_sha256": "8633cd894c808844016c650e6dfff127ebdd144204e84bdb2b5e47387fb4ef04",
+    "model_sha256": "cc1adf39ec22deb9d8068b486c3acf7a978284a6915ce37e2553588219248dba",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+    "source_panel_sha256": "bf4f6bdfdb9d832cd8248f116d7f3c3a6d5d01dd30e527865afe5207bc79e9bd",
+    "panel_sha256": "cff4e0753b64b1cdcdfdc181f37292f03b0737ae12462fbb7aa7e70e6c096e70",
+    "old_manifest_sha256": "a57d30036876d5b82e13e46457d80fa9f8d62a3b97ef9d6368ba7bd526b1387b",
+    "qualification_sha256": "bab0e14d940ecff265860eb2fb76fe01eda130841d365b4f356733f6a42c8f02",
+    "learning_updates": 0,
+    "max_seconds": 3000,
+    "max_context_games": 48,
+    "max_correction_games": 16,
+    "source_model": "R33+R34-region-v2; independent12/16 consumed dev, not promoted",
+    "sampling_seed": 628038,
+    "selection": "fresh existing-train bands only; six families8each; failed or actual >3s translation stall and genuine premature NOOP; round robin at most16 sources",
+    "expert_admission": "exact prefix; teacher strict success/no recovery/stall<=3s/no oscillation/all valid/>=10frames; no automatic labels",
+    "learning_gate": ">=4 sources >=2families >=80 admitted expert frames; separate recipe registration required",
+    "retry_limit": 1
+  },
+  "metrics": {
+    "context_success": 37,
+    "context_completed": 48,
+    "actual_long_stalls": 11,
+    "eligible_actual_corrections": 8,
+    "selected": 8,
+    "admitted": 8,
+    "new_groups": 8,
+    "new_families": 3,
+    "new_expert_frames": 137,
+    "total_episodes": 355
+  },
+  "learning_gate": true,
+  "manifest_sha256": "d1d9963ed44f7309e43242ad6dcfd8e463742dcdd455305626dd95f6a996608a",
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 0.4656156674027443,
+      "exit_code": 0
+    },
+    {
+      "stage": "contexts",
+      "seconds": 405.9762344080955,
+      "exit_code": 0
+    },
+    {
+      "stage": "corrections-0",
+      "seconds": 88.58471082895994,
+      "exit_code": 0
+    }
+  ],
+  "seconds": 495.9754375759512,
+  "learning_updates": 0,
+  "unchanged": true,
+  "gpu": {
+    "corrections-0": {
+      "samples": 43,
+      "mean": 11.209302325581396,
+      "peak_memory_mib": 202.0
+    },
+    "contexts": {
+      "samples": 193,
+      "mean": 20.89119170984456,
+      "peak_memory_mib": 710.0
+    }
+  },
+  "manifest_relative": "corrections-0/dataset/manifest.json",
+  "context_rows": [
+    {
+      "id": "fresh-r38-000",
+      "family": "branch-0",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 5.1000485,
+      "total_absolute_turn_degrees": 65.99906999999999,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-001",
+      "family": "branch-1",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7499992999999998,
+      "total_absolute_turn_degrees": 20.99963199999999,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-002",
+      "family": "branch-2",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.6500087000000008,
+      "total_absolute_turn_degrees": 316.9988908,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-003",
+      "family": "branch-3",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7500005000000001,
+      "total_absolute_turn_degrees": 139.00015999999988,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-004",
+      "family": "midroute-goal-change",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7000005000000002,
+      "total_absolute_turn_degrees": 219.99957600000002,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-005",
+      "family": "real-action-deviation",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.6499994,
+      "total_absolute_turn_degrees": 133.49884500000002,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-006",
+      "family": "branch-0",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.6499992999999997,
+      "total_absolute_turn_degrees": 102.99898000000002,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-007",
+      "family": "branch-1",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.74999936,
+      "total_absolute_turn_degrees": 20.999638000000033,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-008",
+      "family": "branch-2",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7000093000000005,
+      "total_absolute_turn_degrees": 172.9993198000001,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-009",
+      "family": "branch-3",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.049969299999999,
+      "total_absolute_turn_degrees": 270.0001259999999,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-010",
+      "family": "midroute-goal-change",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.0499727,
+      "total_absolute_turn_degrees": 2051.99926796,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-011",
+      "family": "real-action-deviation",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 4.900028,
+      "total_absolute_turn_degrees": 160.49926900000014,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-012",
+      "family": "branch-0",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.1000229,
+      "total_absolute_turn_degrees": 109.99951999999996,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-013",
+      "family": "branch-1",
+      "strict_success": false,
+      "reason": "localization_uncertain",
+      "longest_no_displacement_seconds": 2.5000224,
+      "total_absolute_turn_degrees": 235.99714048000004,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-014",
+      "family": "branch-2",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.6999993,
+      "total_absolute_turn_degrees": 79.99969150000001,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-015",
+      "family": "branch-3",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.099949,
+      "total_absolute_turn_degrees": 291.99976000000004,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-016",
+      "family": "midroute-goal-change",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.6999993,
+      "total_absolute_turn_degrees": 46.999539999999996,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-017",
+      "family": "real-action-deviation",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7000093999999999,
+      "total_absolute_turn_degrees": 233.49901999999994,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-018",
+      "family": "branch-0",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.6999993,
+      "total_absolute_turn_degrees": 197.99942800000002,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-019",
+      "family": "branch-1",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.199994700000001,
+      "total_absolute_turn_degrees": 2208.999357,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-020",
+      "family": "branch-2",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7999992999999996,
+      "total_absolute_turn_degrees": 129.9993870000001,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-021",
+      "family": "branch-3",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.149938299999999,
+      "total_absolute_turn_degrees": 310.99970199999984,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-022",
+      "family": "midroute-goal-change",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7000093000000005,
+      "total_absolute_turn_degrees": 144.9995899999998,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-023",
+      "family": "real-action-deviation",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7500005000000001,
+      "total_absolute_turn_degrees": 226.49909459999998,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-024",
+      "family": "branch-0",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7500054999999999,
+      "total_absolute_turn_degrees": 203.99939392000013,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-025",
+      "family": "branch-1",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7999993000000001,
+      "total_absolute_turn_degrees": 127.99841700000019,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-026",
+      "family": "branch-2",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.6499994,
+      "total_absolute_turn_degrees": 113.99981999999997,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-027",
+      "family": "branch-3",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.6500087000000008,
+      "total_absolute_turn_degrees": 209.99961799999997,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-028",
+      "family": "midroute-goal-change",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.049993,
+      "total_absolute_turn_degrees": 170.99983249999997,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-029",
+      "family": "real-action-deviation",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7499994000000001,
+      "total_absolute_turn_degrees": 153.49932700000014,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-030",
+      "family": "branch-0",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.1499947,
+      "total_absolute_turn_degrees": 345.99989159999996,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-031",
+      "family": "branch-1",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7499994000000001,
+      "total_absolute_turn_degrees": 175.99970000000005,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-032",
+      "family": "branch-2",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.5999994000000002,
+      "total_absolute_turn_degrees": 114.99976000000004,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-033",
+      "family": "branch-3",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7000092999999996,
+      "total_absolute_turn_degrees": 305.998623,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-034",
+      "family": "midroute-goal-change",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7000093999999999,
+      "total_absolute_turn_degrees": 207.99919500000001,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-035",
+      "family": "real-action-deviation",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.5999994000000002,
+      "total_absolute_turn_degrees": 112.50012799999996,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-036",
+      "family": "branch-0",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 2.4999988,
+      "total_absolute_turn_degrees": 28.99954999999997,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-037",
+      "family": "branch-1",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.6999993999999998,
+      "total_absolute_turn_degrees": 159.99969000000004,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-038",
+      "family": "branch-2",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7000093000000005,
+      "total_absolute_turn_degrees": 243.99994364,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-039",
+      "family": "branch-3",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7499992,
+      "total_absolute_turn_degrees": 177.99975799999996,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-040",
+      "family": "midroute-goal-change",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "longest_no_displacement_seconds": 8.100007000000002,
+      "total_absolute_turn_degrees": 160.00003,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-041",
+      "family": "real-action-deviation",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.8500033,
+      "total_absolute_turn_degrees": 171.4994479999999,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-042",
+      "family": "branch-0",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7499993000000003,
+      "total_absolute_turn_degrees": 150.99902500000005,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-043",
+      "family": "branch-1",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7499993,
+      "total_absolute_turn_degrees": 86.00043029999995,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-044",
+      "family": "branch-2",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.6500086999999999,
+      "total_absolute_turn_degrees": 161.99962340000005,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-045",
+      "family": "branch-3",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.8000054999999997,
+      "total_absolute_turn_degrees": 134.99993999999995,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-046",
+      "family": "midroute-goal-change",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.7000094000000008,
+      "total_absolute_turn_degrees": 123.99908000000002,
+      "false_arrival": false
+    },
+    {
+      "id": "fresh-r38-047",
+      "family": "real-action-deviation",
+      "strict_success": true,
+      "reason": "arrived",
+      "longest_no_displacement_seconds": 0.8000061000000005,
+      "total_absolute_turn_degrees": 188.499038,
+      "false_arrival": false
+    }
+  ],
+  "correction_rows": [
+    {
+      "id": "correction-r380-fresh-r38-000-premature-stop",
+      "source_id": "fresh-r38-000",
+      "family": "branch-0",
+      "strict_success": true,
+      "reason": "arrived",
+      "cut": 62,
+      "prefix_frames": 62,
+      "replay_verified": true,
+      "teacher_recoveries": 0,
+      "longest_no_progress_seconds": 0.5999995
+    },
+    {
+      "id": "correction-r380-fresh-r38-009-premature-stop",
+      "source_id": "fresh-r38-009",
+      "family": "branch-3",
+      "strict_success": true,
+      "reason": "arrived",
+      "cut": 104,
+      "prefix_frames": 104,
+      "replay_verified": true,
+      "teacher_recoveries": 0,
+      "longest_no_progress_seconds": 0.5500072999999999
+    },
+    {
+      "id": "correction-r380-fresh-r38-028-premature-stop",
+      "source_id": "fresh-r38-028",
+      "family": "midroute-goal-change",
+      "strict_success": true,
+      "reason": "arrived",
+      "cut": 86,
+      "prefix_frames": 86,
+      "replay_verified": true,
+      "teacher_recoveries": 0,
+      "longest_no_progress_seconds": 0.6500086999999999
+    },
+    {
+      "id": "correction-r380-fresh-r38-012-premature-stop",
+      "source_id": "fresh-r38-012",
+      "family": "branch-0",
+      "strict_success": true,
+      "reason": "arrived",
+      "cut": 43,
+      "prefix_frames": 43,
+      "replay_verified": true,
+      "teacher_recoveries": 0,
+      "longest_no_progress_seconds": 0.6499994
+    },
+    {
+      "id": "correction-r380-fresh-r38-015-premature-stop",
+      "source_id": "fresh-r38-015",
+      "family": "branch-3",
+      "strict_success": true,
+      "reason": "arrived",
+      "cut": 118,
+      "prefix_frames": 118,
+      "replay_verified": true,
+      "teacher_recoveries": 0,
+      "longest_no_progress_seconds": 0.6500086000000005
+    },
+    {
+      "id": "correction-r380-fresh-r38-040-premature-stop",
+      "source_id": "fresh-r38-040",
+      "family": "midroute-goal-change",
+      "strict_success": true,
+      "reason": "arrived",
+      "cut": 66,
+      "prefix_frames": 66,
+      "replay_verified": true,
+      "teacher_recoveries": 0,
+      "longest_no_progress_seconds": 0.7000027000000002
+    },
+    {
+      "id": "correction-r380-fresh-r38-030-premature-stop",
+      "source_id": "fresh-r38-030",
+      "family": "branch-0",
+      "strict_success": true,
+      "reason": "arrived",
+      "cut": 81,
+      "prefix_frames": 81,
+      "replay_verified": true,
+      "teacher_recoveries": 0,
+      "longest_no_progress_seconds": 0.6500086000000005
+    },
+    {
+      "id": "correction-r380-fresh-r38-021-premature-stop",
+      "source_id": "fresh-r38-021",
+      "family": "branch-3",
+      "strict_success": true,
+      "reason": "arrived",
+      "cut": 131,
+      "prefix_frames": 131,
+      "replay_verified": true,
+      "teacher_recoveries": 0,
+      "longest_no_progress_seconds": 0.6000079999999999
+    }
+  ],
+  "rejected": [],
+  "launch": {
+    "pid": 16802,
+    "started_at": "2026-12-08T00:41:32.717877+00:00",
+    "source_sha256": "44b39562a820c525c122c63009a72d6153a155a12a5053f8d98bbe03d076404f",
+    "runner_sha256": "8633cd894c808844016c650e6dfff127ebdd144204e84bdb2b5e47387fb4ef04",
+    "guard_seconds": 2998,
+    "learning_updates": 0,
+    "recovery_index": 0
+  },
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 496.8557531647384
+  },
+  "wait": {
+    "wait_started_at": "2026-12-08T00:42:34.203498+00:00",
+    "planned_check_at": "2026-12-08T00:53:32.717877+00:00",
+    "run_id": "r38-fresh-state-correction",
+    "checks": "exit marker and owned PID only",
+    "returned_at": "2026-12-08T00:49:49.754898+00:00",
+    "trigger_reason": "completion_marker",
+    "wait_seconds": 435.5514,
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 496.8557531647384
+    }
+  },
+  "preparation": {
+    "compute_seconds": 0.23784209601581097,
+    "free_gib": 35.855384826660156,
+    "active_compute_pids": [],
+    "source_sha256": "44b39562a820c525c122c63009a72d6153a155a12a5053f8d98bbe03d076404f",
+    "patch_sha256": "3385bab446d2734781024317d6d77c7c989e0e368af4f1cfe2af0df868365aa6",
+    "runner_sha256": "8633cd894c808844016c650e6dfff127ebdd144204e84bdb2b5e47387fb4ef04"
+  }
+}

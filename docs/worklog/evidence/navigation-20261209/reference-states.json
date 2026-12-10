@@ -1,0 +1,272 @@
+{
+  "status": "complete",
+  "admitted": true,
+  "manifest_sha256": "54185edeb67d5332e15ab127a9ddbff57d07e943eaf88518e167617e132b548b",
+  "entries": [
+    {
+      "id": "train-000",
+      "split": "train",
+      "file": "train-000/reference-states.npz",
+      "sha256": "3f01b653a27aec36970ca851b8b21631b5d9d87b76d2bd225a8c9256f5ed7426",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.7499993,
+      "frames": 40,
+      "eligible": 24,
+      "expert_frames": 0
+    },
+    {
+      "id": "train-008",
+      "split": "train",
+      "file": "train-008/reference-states.npz",
+      "sha256": "51f330f29c5e1568213e12af6c63060f5f61bacc36e06aa3900285dd78df3314",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.7499993,
+      "frames": 37,
+      "eligible": 21,
+      "expert_frames": 0
+    },
+    {
+      "id": "train-001",
+      "split": "train",
+      "file": "train-001/reference-states.npz",
+      "sha256": "8a59c75d793028c9da701f4a08110418e9fb2d007e55a0c83c9758dc59f237c0",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.6999992000000002,
+      "frames": 55,
+      "eligible": 40,
+      "expert_frames": 0
+    },
+    {
+      "id": "train-009",
+      "split": "train",
+      "file": "train-009/reference-states.npz",
+      "sha256": "744ba27b68733d93a83dc2a59bcfc659b5266f384497dcb76009461ff66e5f7b",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.7499993000000003,
+      "frames": 66,
+      "eligible": 50,
+      "expert_frames": 0
+    },
+    {
+      "id": "train-002",
+      "split": "train",
+      "file": "train-002/reference-states.npz",
+      "sha256": "7bb1ea71d3211e14d84b3939438e0aaa009137556d0d1b8221500b2308504a65",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.7000092999999996,
+      "frames": 119,
+      "eligible": 104,
+      "expert_frames": 0
+    },
+    {
+      "id": "train-010",
+      "split": "train",
+      "file": "train-010/reference-states.npz",
+      "sha256": "9fc56cbcff1be9a4616edc20a54c6910d9ece5bbc5808cfb7e61f096cb50bd25",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.5999993999999997,
+      "frames": 44,
+      "eligible": 32,
+      "expert_frames": 0
+    },
+    {
+      "id": "train-003",
+      "split": "train",
+      "file": "train-003/reference-states.npz",
+      "sha256": "788b64f04ecba7668381185fcb4d52144292e2784ccef2d16cdbb80bbe781e01",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.7999992999999996,
+      "frames": 71,
+      "eligible": 55,
+      "expert_frames": 0
+    },
+    {
+      "id": "train-011",
+      "split": "train",
+      "file": "train-011/reference-states.npz",
+      "sha256": "1ff2515ea4007dfb0ef64d415626e5a6b3ac08988293e9711b22293eda923f3a",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.7000093000000005,
+      "frames": 124,
+      "eligible": 109,
+      "expert_frames": 0
+    },
+    {
+      "id": "train-006",
+      "split": "train",
+      "file": "train-006/reference-states.npz",
+      "sha256": "ef06e6a0c19cf3e8e963a33b6c14ca79a50d84a713c30b828fae2114fcaeb281",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.6500086999999999,
+      "frames": 110,
+      "eligible": 87,
+      "expert_frames": 0
+    },
+    {
+      "id": "train-014",
+      "split": "train",
+      "file": "train-014/reference-states.npz",
+      "sha256": "84adb8ec2ef6cf20a559614a4d6b1ae862ae83d8b9f2835a41ae91788cff584c",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.6999993999999998,
+      "frames": 68,
+      "eligible": 49,
+      "expert_frames": 0
+    },
+    {
+      "id": "train-007",
+      "split": "train",
+      "file": "train-007/reference-states.npz",
+      "sha256": "ba3fb309d7a90f76f1a940ce0463a5f7e4a0a3d61494f4ab9808a1584fafce1b",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.6500086000000005,
+      "frames": 157,
+      "eligible": 135,
+      "expert_frames": 0
+    },
+    {
+      "id": "train-015",
+      "split": "train",
+      "file": "train-015/reference-states.npz",
+      "sha256": "28359de30477cfc0e239aeb0d19dab154be3f30b12222f65cfb7333137eb28d0",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.7500100999999999,
+      "frames": 105,
+      "eligible": 81,
+      "expert_frames": 0
+    },
+    {
+      "id": "train-020",
+      "split": "train",
+      "file": "train-020/reference-states.npz",
+      "sha256": "70dfac7a7fd0b705299fa68e57fd51e0cd6390d8594e3efebb155b685a6ec360",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.6999994,
+      "frames": 30,
+      "eligible": 15,
+      "expert_frames": 0
+    },
+    {
+      "id": "train-021",
+      "split": "train",
+      "file": "train-021/reference-states.npz",
+      "sha256": "262d7a454dcc2ff1ba7452a44887caeb79faabd4a1cb4e9c80cc8df4b8b2cffd",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.7499992999999998,
+      "frames": 69,
+      "eligible": 54,
+      "expert_frames": 0
+    },
+    {
+      "id": "train-018",
+      "split": "train",
+      "file": "train-018/reference-states.npz",
+      "sha256": "664097b0f0838617a7deffd635d5e5143a16cbb3ddaa0cc2282ecb1bd444e121",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.7499993,
+      "frames": 42,
+      "eligible": 26,
+      "expert_frames": 0
+    },
+    {
+      "id": "train-023",
+      "split": "train",
+      "file": "train-023/reference-states.npz",
+      "sha256": "c341f64f3c34070e7cc3bdeae767d5e58713b45504f4ae0b15e21c57866a7dba",
+      "strict_success": true,
+      "false_arrival": false,
+      "max_stall": 0.6000079999999999,
+      "frames": 130,
+      "eligible": 109,
+      "expert_frames": 0
+    }
+  ],
+  "candidate_audits": {
+    "R76": {
+      "states": 991,
+      "wrong_heads": [
+        12,
+        0,
+        7,
+        98
+      ],
+      "kl": 0.04185123750648633,
+      "model_sha256": "7786fa5e7920dbb866cee6bb68d56af85a852c4a8e7dfb9fc72e4722546d6f95"
+    },
+    "R79": {
+      "states": 991,
+      "wrong_heads": [
+        7,
+        0,
+        2,
+        50
+      ],
+      "kl": 0.015157548784006736,
+      "model_sha256": "8a78a842dd7a8eca34952ee8817ab0f10ececa23b380a904cc9587cda5164b35"
+    }
+  },
+  "learning_updates": 0,
+  "seconds": 96.87232153117657,
+  "frozen": {
+    "source_sha256": "9ac82ce56dc0185d9907d831d263823707646f8c692f2dc300d26bb4c47710f1",
+    "runner_sha256": "22637980805bab81330997cf1c7d0148b0c4a707fba4233cf56ea11b35d15694",
+    "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "panel_sha256": "e1289bf81ba1bebbfac66308d72faf4ff8d5cd8ef548704c2c95330325d76109",
+    "candidate_shas": {
+      "R76": "7786fa5e7920dbb866cee6bb68d56af85a852c4a8e7dfb9fc72e4722546d6f95",
+      "R79": "8a78a842dd7a8eca34952ee8817ab0f10ececa23b380a904cc9587cda5164b35"
+    },
+    "max_seconds": 900,
+    "max_games": 16,
+    "learning_updates": 0,
+    "retry_limit": 1,
+    "role": "reference-consistency-only",
+    "expert_labels": 0,
+    "hypothesis": "Old expert images do not cover the reference policy actual trajectory; measure residual drift on qualified owned TRAIN states"
+  },
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 2.5204464476555586,
+      "exit_code": 0
+    },
+    {
+      "stage": "collection",
+      "seconds": 100.08187020383775,
+      "exit_code": 0
+    }
+  ],
+  "compute_seconds": 103.00183182395995,
+  "wait": {
+    "started_at": "2026-12-09T04:29:35.166451+00:00",
+    "returned_at": "2026-12-09T04:31:13.274487+00:00",
+    "wait_seconds": 98.10807531513274,
+    "reason": "exit-file",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 104.04126247763634
+    }
+  },
+  "tests": "7 passed"
+}

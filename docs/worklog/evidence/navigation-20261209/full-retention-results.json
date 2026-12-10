@@ -1,0 +1,182 @@
+{
+  "status": "complete",
+  "frozen": {
+    "source_sha256": "34af83217a73ae90afeb72c45e6a30a8e79f891450fadbb65f5278ee6e9f2093",
+    "runner_sha256": "2f30bf63c5b6206cc16fc151e22dbd88149d81840a42d6cb4e286b78a6a37748",
+    "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+    "manifest_sha256": "dfb4aaffce8369879b043c8e96db436cb96401ca0649e77a8766e2e57abe7d52",
+    "admission_sha256": "260155ca5cf8600506e5517111ac27cbcd5d7176e79709e110e1bc83917014b8",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+    "weight_recipe_sha256": "3b6e8d952dd6918b08e1fba826c533cb3ae1101454472277ff25c26062c31c9f",
+    "panel_shas": {
+      "new-train": "cff4e0753b64b1cdcdfdc181f37292f03b0737ae12462fbb7aa7e70e6c096e70",
+      "old-train": "e1289bf81ba1bebbfac66308d72faf4ff8d5cd8ef548704c2c95330325d76109",
+      "dev": "52d961b87cc79344b668cb1c21ef5da64dbb5e12d00b83aecbf16c9c201f8ef3"
+    },
+    "max_seconds": 1800,
+    "max_updates": 128,
+    "max_fit_seconds": 600,
+    "max_presentations": 32768,
+    "seed": 627321,
+    "learning_rate": 0.0001,
+    "trainable_scope": "retained-condition-fusion-v1",
+    "candidates": 1,
+    "retry_limit": 1,
+    "max_engine_games": 80,
+    "initialization": "R54 exact tensors; existing fusion and heads only; backward residual fixed; fresh AdamW",
+    "difference": "vs R63: complete old355 supervised-window coverage, same correction128 windows and updates128",
+    "mechanism_gate": "leave-backward stop and left-turn 2/2, first-five stop and left>=8/10; old backward>=6/9, mode>=8/9,yaw>=6/9",
+    "gate": "old16 retained first, then new>=43 retains42, dev>=13 retains13; false/rules0; success-stall<=3 and dev turn<=360",
+    "unchanged_runtime": {
+      "scripts/navigation_direct_evaluate.py": "b15abe3acd1cf98cd55ce475d3a0d3c11f726692551e3c25edddd01038acd932",
+      "src/valorant_lab/navigation/localization.py": "2aee4332bb22fccbd40d3307dc549e32667fa8e1b379645d9607bb6cd960c978",
+      "src/valorant_lab/navigation/localization_region.py": "f4e52a1485f47db9f34f1480a38e0cd9273876b8f579d5cb26cc4a4e13ab4efa",
+      "src/valorant_lab/navigation/task.py": "9bd98aecea849511de392ee255fa0d101b3fa29f6e7c30f4cfc7721dfdfe5293",
+      "src/valorant_lab/navigation/observation.py": "ae53a73a0ecab022b84a39efc6b37c858aa63ef5f1234bfa55def246d7a5739b",
+      "src/valorant_lab/navigation/scoring.py": "ef9ac9044be04d8a699b41d393c8d0fe8d560ef93f4e9cd3d63e397696d22ac7"
+    },
+    "engineering_recovery": 1,
+    "prior_attempt_seconds": 9.447503415867686,
+    "batch_remaining_seconds": 1790,
+    "sequence_plan_sha256": "930f41242efdaa632618b3ae4fd5088ab50c807b9d3cf9c7bdcde2a5550b5920",
+    "retained_episodes": 359,
+    "new_episodes": 2,
+    "transition_presentations_per_source": 64
+  },
+  "fit": {
+    "status": "complete",
+    "updates": 128,
+    "raw_expert_presentations": 24838,
+    "old_presentations": 19718,
+    "correction_presentations": 5120,
+    "batch_plan_sha256": "d36b8067a05d732c4a99bd980ef9e95f97e3f7aa38dd85b9885c35d36b10afd4",
+    "stop": "update_limit",
+    "receipt": {
+      "version": "output-heads-only-v1",
+      "mode": "all-expert",
+      "frozen_sha256": "32892dc345b2bd9e9a01e24d77fc139d14dc55b931d5ac100022750adc3b3152",
+      "frozen_parameters_unchanged": true,
+      "parking_parent_verified": true,
+      "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+      "source_sha256": "34af83217a73ae90afeb72c45e6a30a8e79f891450fadbb65f5278ee6e9f2093",
+      "manifest_sha256": "dfb4aaffce8369879b043c8e96db436cb96401ca0649e77a8766e2e57abe7d52",
+      "updates": 128,
+      "raw_expert_presentations": 24838,
+      "action_expert_presentations": 24838,
+      "terminal_only_noop_audit": true,
+      "supervised_recipe": "matched-correction-retention-v2",
+      "anchor": 1.0,
+      "batch_plan_sha256": "d36b8067a05d732c4a99bd980ef9e95f97e3f7aa38dd85b9885c35d36b10afd4",
+      "anchor_mask": "reference-correct-expert-heads-v1",
+      "backward_initialization": {
+        "version": "unseen-backward-midpoint-v1",
+        "old_backward_frames": 0,
+        "new_backward_frames": 9,
+        "weight_rule": "mean-retained-rows",
+        "bias_margin": 0.6931471805599453,
+        "changed_rows": [
+          "heads.0.weight[2]",
+          "heads.0.bias[2]"
+        ]
+      },
+      "backward_residual": "current-backward-mode-yaw-residual-v1",
+      "head_continuation": "retained-backward-output-heads-v1",
+      "backward_residual_retained": true,
+      "condition_adaptation": "retained-condition-fusion-v1",
+      "unadapted_parameters_unchanged": true
+    },
+    "anchor": 1.0,
+    "checkpoint": "checkpoint-last-v14.pt",
+    "checkpoint_sha256": "944732496b8d7e01ae3ebfbafcef5f7f5fd00b2ec8a0e751ae0428d9f837e6d2",
+    "elapsed_seconds": 79.61014456674457,
+    "stage_seconds": {
+      "data": 5.532110057771206,
+      "transfer": 3.38756213337183,
+      "warmup": 7.702331254258752,
+      "reference": 18.284399451687932,
+      "optimization": 17.61259680427611,
+      "checkpoint": 0.7445246279239655
+    },
+    "batch_view_cache": {
+      "hits": 854,
+      "misses": 361,
+      "cache_bytes": 3004048900,
+      "peak_bytes": 3004048900,
+      "budget_bytes": 4294967296,
+      "validation_seconds": 17.321090346202254,
+      "includes_rgb": false,
+      "includes_recurrent_state": false
+    },
+    "cuda_peak_bytes": 326791168
+  },
+  "mechanism": {
+    "passed": false,
+    "backward": {
+      "n": 9,
+      "forward_correct": 7,
+      "mode_correct": 8,
+      "yaw_correct": 3,
+      "full_noop_predicted": 0
+    },
+    "opposite_yaw": 4
+  },
+  "continuation": {
+    "edges": [
+      true,
+      true
+    ],
+    "first_five_correct": 8,
+    "total": 10
+  },
+  "wait": {
+    "started_at": "2026-12-08T09:13:17.639852+00:00",
+    "returned_at": "2026-12-08T09:14:36.733685+00:00",
+    "wait_seconds": 79.09386960789561,
+    "reason": "completion",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 112.83890148252249
+    }
+  },
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 112.83890148252249
+  },
+  "stop": "mechanism_gate_failed",
+  "tests": "5/runs/navigation-continuous-20261207/r66-full-retention-coverage/source/tests/test_navigation_retention_loss.py:30: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n    assert abs(float(terms['kl']))<1e-7\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n25 passed, 1 warning in 4.57s\n",
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 0,
+      "exit_code": 0,
+      "reused_same_source": true,
+      "source_sha256": "34af83217a73ae90afeb72c45e6a30a8e79f891450fadbb65f5278ee6e9f2093"
+    },
+    {
+      "stage": "fit",
+      "seconds": 82.04302568547428,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-continuation",
+      "seconds": 13.261042933911085,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-return",
+      "seconds": 13.611130395904183,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "round": "r106-r101-unparked-goal-forward-residual/recovery-r1",
+  "worklog_id": "WL-20261209-E40",
+  "settled_at": "2026-12-09T12:40:18.177678+00:00",
+  "status": "rejected-stall-gate-only-after-48-of-48-breakthrough",
+  "stop": "new_state_gate_failed",
+  "gate_passed": false,
+  "checkpoint_sha256": "eb35405faaf4a141c87273416cc5bbe4091e24ad88ef7c4f4faa7682bbbd78ac",
+  "parent_v16_sha256": "591e099bbd47e37adfd07e273ad3d654dcf6e1a42dd0f31909c417de372f476d",
+  "root_v12_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+  "manifest_sha256": "2b82a742d1064c3b5aa51889bb5ba23be1f5fa9e4fe70802d876a2e3e565cc69",
+  "updates": 128,
+  "raw_expert_presentations": 30837,
+  "unparked_expert_presentations": 20278,
+  "parked_terminal_presentations_excluded": 10559,
+  "fit_seconds": 102.96130505949259,
+  "total_seconds": 639.3784181587398,
+  "gpu_fit": {
+    "mean_percent": 32.67,
+    "max_percent": 95.0,
+    "max_memory_mib": 1018.0
+  },
+  "disk_free_gib": 32.45,
+  "mechanism_gate": {
+    "passed": true,
+    "backward": {
+      "n": 9,
+      "forward_correct": 9,
+      "mode_correct": 9,
+      "yaw_correct": 8,
+      "full_noop_predicted": 0
+    },
+    "opposite_yaw": 1
+  },
+  "current_gate": {
+    "r96_first_move": [
+      true,
+      true
+    ],
+    "r104_first_move": [
+      true
+    ]
+  },
+  "metrics": {
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "parent_success": 16,
+      "retained": 16,
+      "lost": [],
+      "gained": [],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.7999992999999996,
+      "max_success_turn": 323.4993540000004
+    },
+    "new-train": {
+      "success": 48,
+      "completed": 48,
+      "parent_success": 42,
+      "retained": 42,
+      "lost": [],
+      "gained": [
+        "fresh-r38-002",
+        "fresh-r38-011",
+        "fresh-r38-013",
+        "fresh-r38-019",
+        "fresh-r38-030",
+        "fresh-r38-039"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 7.2000341,
+      "max_success_turn": 396.99995248000005
+    }
+  },
+  "paired_control": {
+    "vs_r93": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [],
+        "gained": [
+          "fresh-r38-007",
+          "fresh-r38-021"
+        ],
+        "old_success": 46,
+        "new_success": 48
+      }
+    },
+    "vs_r101": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [],
+        "gained": [
+          "fresh-r38-012"
+        ],
+        "old_success": 47,
+        "new_success": 48
+      }
+    },
+    "vs_r102": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [],
+        "gained": [
+          "fresh-r38-013"
+        ],
+        "old_success": 47,
+        "new_success": 48
+      }
+    },
+    "vs_e40": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [],
+        "gained": [
+          "fresh-r38-002",
+          "fresh-r38-010",
+          "fresh-r38-011",
+          "fresh-r38-013",
+          "fresh-r38-019",
+          "fresh-r38-030",
+          "fresh-r38-039"
+        ],
+        "old_success": 41,
+        "new_success": 48
+      }
+    }
+  },
+  "attribution": {
+    "ep012_fixed": {
+      "steps": 50,
+      "parking_error_metres": 0.196,
+      "max_stall_seconds": 0.6,
+      "first_diff_dist_metres": 0.5246
+    },
+    "stall_outliers": [
+      {
+        "id": "fresh-r38-035",
+        "r106_stall_seconds": 7.2,
+        "r101_stall_seconds": 0.6,
+        "first_diff_step": 1,
+        "first_diff_dist_metres": 5.894,
+        "stall_dist_metres": 0.5772
+      },
+      {
+        "id": "fresh-r38-017",
+        "r106_stall_seconds": 5.05,
+        "r101_stall_seconds": 0.7,
+        "first_diff_step": 41,
+        "first_diff_dist_metres": 18.3861,
+        "stall_dist_metres": 0.565
+      }
+    ],
+    "third_highest_stall_across_48_episodes_seconds": 1.1,
+    "remaining_braking_leak": "126 terminal full-NOOP frames across 102 old episodes in (0.4586m, 0.5000m] with 8x transition weight + unlocalized residual active >1.0m"
+  },
+  "dev_consumed": false,
+  "promoted": false
+}

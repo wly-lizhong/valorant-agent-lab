@@ -1,0 +1,349 @@
+{
+  "round": "r117-r101-clean-approach-fwd-and-r54-kl-head3-v5",
+  "worklog_id": "WL-20261209-E51",
+  "settled_at": "2026-12-09T17:57:30+00:00",
+  "recipe": "public-clean-approach-forward-and-r54-expert-kl-head3-v5",
+  "source_sha256": "5cd6358e49cc785bc1aa851a995a7fd747d479b3f6d1b53b97e27bba9a46eb6e",
+  "runner_sha256": "a951b52856033765a86d45ceabaaee3cdb2ddf8971585c7b7932c9f8c1930670",
+  "checkpoint_sha256": "d81801b81699436c8414d18710a7e4cdcdce841dc52397d711339cd452c13419",
+  "parent_v16_sha256": "591e099bbd47e37adfd07e273ad3d654dcf6e1a42dd0f31909c417de372f476d",
+  "root_v12_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+  "manifest_sha256": "a16977f6662b321f64c4cecf8b8cc1dcae94d0a5ef06a7607b9046f368097b77",
+  "updates": 256,
+  "passes": 2,
+  "raw_expert_presentations": 63680,
+  "nonterminal_expert_presentations": 42792,
+  "terminal_presentations_excluded": 20888,
+  "fit_seconds": 124.00165754370391,
+  "total_seconds": 710.1626012753695,
+  "gpu_fit": {
+    "mean_percent": 36.23,
+    "max_percent": 76.0,
+    "max_memory_mib": 920.0
+  },
+  "disk_free_gib": 30.47,
+  "mechanism_gate": {
+    "passed": true,
+    "backward": {
+      "n": 9,
+      "forward_correct": 9,
+      "mode_correct": 9,
+      "yaw_correct": 8,
+      "full_noop_predicted": 0
+    },
+    "opposite_yaw": 8
+  },
+  "continuation_gate": {
+    "edges": [
+      true,
+      true
+    ],
+    "first_five_correct": 10,
+    "total": 10
+  },
+  "drift_gate": {
+    "first_move": [
+      true,
+      true
+    ]
+  },
+  "coverage_gate": {
+    "first_move": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "required": 6,
+    "total": 7
+  },
+  "current_gate": {
+    "r96_first_move": [
+      true,
+      true
+    ],
+    "r104_first_move": [
+      true
+    ],
+    "r112_first_active": [
+      true,
+      true
+    ]
+  },
+  "metrics": {
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "parent_success": 16,
+      "retained": 16,
+      "lost": [],
+      "gained": [],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.7999993000000001,
+      "max_success_turn": 321.4992239999997
+    },
+    "new-train": {
+      "success": 42,
+      "completed": 48,
+      "parent_success": 42,
+      "retained": 37,
+      "lost": [
+        "fresh-r38-005",
+        "fresh-r38-010",
+        "fresh-r38-028",
+        "fresh-r38-045",
+        "fresh-r38-046"
+      ],
+      "gained": [
+        "fresh-r38-002",
+        "fresh-r38-013",
+        "fresh-r38-019",
+        "fresh-r38-030",
+        "fresh-r38-039"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 1.7999981999999999,
+      "max_success_turn": 636.994363000002
+    }
+  },
+  "paired_control": {
+    "vs_r93": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-010",
+          "fresh-r38-011",
+          "fresh-r38-028",
+          "fresh-r38-045",
+          "fresh-r38-046"
+        ],
+        "gained": [
+          "fresh-r38-007",
+          "fresh-r38-021"
+        ],
+        "old_success": 46,
+        "new_success": 42
+      }
+    },
+    "vs_r101": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-010",
+          "fresh-r38-011",
+          "fresh-r38-028",
+          "fresh-r38-045",
+          "fresh-r38-046"
+        ],
+        "gained": [
+          "fresh-r38-012"
+        ],
+        "old_success": 47,
+        "new_success": 42
+      }
+    },
+    "vs_r107": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-010",
+          "fresh-r38-011",
+          "fresh-r38-028",
+          "fresh-r38-045",
+          "fresh-r38-046"
+        ],
+        "gained": [],
+        "old_success": 48,
+        "new_success": 42
+      }
+    },
+    "vs_r115": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-010",
+          "fresh-r38-011",
+          "fresh-r38-028",
+          "fresh-r38-045",
+          "fresh-r38-046"
+        ],
+        "gained": [],
+        "old_success": 48,
+        "new_success": 42
+      }
+    },
+    "vs_r116": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-010",
+          "fresh-r38-011",
+          "fresh-r38-028",
+          "fresh-r38-045",
+          "fresh-r38-046"
+        ],
+        "gained": [],
+        "old_success": 48,
+        "new_success": 42
+      }
+    },
+    "vs_e40": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-028",
+          "fresh-r38-045",
+          "fresh-r38-046"
+        ],
+        "gained": [
+          "fresh-r38-002",
+          "fresh-r38-013",
+          "fresh-r38-019",
+          "fresh-r38-030",
+          "fresh-r38-039"
+        ],
+        "old_success": 41,
+        "new_success": 42
+      }
+    }
+  },
+  "episode_notes": {
+    "old-train": [],
+    "new-train": [
+      {
+        "id": "fresh-r38-005",
+        "ok": false,
+        "err": 0.7761,
+        "stall": 8.05,
+        "turn": 108.5,
+        "steps": 206,
+        "reason": "translation_stall_8s"
+      },
+      {
+        "id": "fresh-r38-010",
+        "ok": false,
+        "err": 10.6687,
+        "stall": 10.8,
+        "turn": 4578.0,
+        "steps": 473,
+        "reason": "translation_stall_8s"
+      },
+      {
+        "id": "fresh-r38-011",
+        "ok": false,
+        "err": 9.3842,
+        "stall": 6.1,
+        "turn": 974.5,
+        "steps": 500,
+        "reason": "budget_or_control_end"
+      },
+      {
+        "id": "fresh-r38-021",
+        "ok": true,
+        "err": 0.2838,
+        "stall": 0.65,
+        "turn": 343.0,
+        "steps": 142,
+        "reason": "arrived"
+      },
+      {
+        "id": "fresh-r38-028",
+        "ok": false,
+        "err": 5.0243,
+        "stall": 8.05,
+        "turn": 0.0,
+        "steps": 201,
+        "reason": "translation_stall_8s"
+      },
+      {
+        "id": "fresh-r38-030",
+        "ok": true,
+        "err": 0.2223,
+        "stall": 0.65,
+        "turn": 375.0,
+        "steps": 90,
+        "reason": "arrived"
+      },
+      {
+        "id": "fresh-r38-033",
+        "ok": true,
+        "err": 0.2526,
+        "stall": 1.0,
+        "turn": 636.99,
+        "steps": 238,
+        "reason": "arrived"
+      },
+      {
+        "id": "fresh-r38-045",
+        "ok": false,
+        "err": 7.4016,
+        "stall": 0.95,
+        "turn": 69.0,
+        "steps": 42,
+        "reason": "localization_uncertain"
+      },
+      {
+        "id": "fresh-r38-046",
+        "ok": false,
+        "err": 0.8894,
+        "stall": 8.05,
+        "turn": 124.0,
+        "steps": 276,
+        "reason": "translation_stall_8s"
+      }
+    ]
+  },
+  "gate_passed": false,
+  "stop": "new_state_gate_failed",
+  "dev_consumed": false,
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 711.2272916845977
+  }
+}

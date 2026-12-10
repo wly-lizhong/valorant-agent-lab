@@ -1,0 +1,164 @@
+{
+  "schema": "navigation-round-evidence-v1",
+  "worklog_id": "WL-20261210-E03",
+  "round": "r130-r101-stat-turn-head0-and-straight-cruise-antiphase-gate-v17",
+  "recipe": "public-stat-turn-head0-and-straight-cruise-antiphase-gate-v17",
+  "status": "complete",
+  "gate_passed": true,
+  "stop": "completed_game_comparison",
+  "promoted_to_default": false,
+  "default_entry_remains": "Rule A (pending post-lockstep realtime pacing, N0-N2 interface, Windows compatibility, and sealed confirmation gates)",
+  "recovery_count": 0,
+  "elapsed_seconds": 831.59,
+  "source_sha256": "f18d77cdbb76ee19bc1b0fdcd1877ed0d5770be0a4283b0f75852b8240081228",
+  "runner_sha256": "97a8340e1b31d85594648af2c1e437345c7ac99d510595f514496ca1985d0c63",
+  "patch_sha256": "8eaa67beca96470f71e7df4e89a5558e0fdc162c98f7f04c64ecc2bfda296d73",
+  "root_v12_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+  "parent_v16_sha256": "591e099bbd47e37adfd07e273ad3d654dcf6e1a42dd0f31909c417de372f476d",
+  "manifest_sha256": "a16977f6662b321f64c4cecf8b8cc1dcae94d0a5ef06a7607b9046f368097b77",
+  "checkpoint": "checkpoint-stat-turn-head0-straight-cruise-antiphase-gate-v20.pt",
+  "checkpoint_sha256": "aa7288e79753bd9d5e65111b118cd5a8cc5bab319db8a838bdb646ff5225481c",
+  "fit": {
+    "updates": 256,
+    "forward_updates": 256,
+    "raw_expert_presentations": 64440,
+    "nonterminal_expert_presentations": 43744,
+    "terminal_presentations_excluded": 20696,
+    "fit_seconds": 157.6,
+    "gpu_mean_pct": 22.25,
+    "gpu_max_pct": 75.0,
+    "gpu_max_mem_mib": 922.0
+  },
+  "probes": {
+    "mechanism_passed": true,
+    "return_backward": {
+      "n": 9,
+      "forward_correct": 9,
+      "mode_correct": 9,
+      "yaw_correct": 8,
+      "opposite_yaw": 2
+    },
+    "continuation": {
+      "edges": [
+        true,
+        true
+      ],
+      "first_five_correct": 10,
+      "total": 10
+    },
+    "drift": {
+      "first_move": [
+        true,
+        true
+      ]
+    },
+    "coverage": {
+      "first_move_sum": 7,
+      "total": 7
+    },
+    "current": {
+      "r96": [
+        true,
+        true
+      ],
+      "r104": [
+        true
+      ],
+      "r112": [
+        true,
+        true
+      ]
+    }
+  },
+  "metrics": {
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "retained": 16,
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.7500101,
+      "max_success_turn": 321.499274
+    },
+    "new-train": {
+      "success": 48,
+      "completed": 48,
+      "parent_success": 42,
+      "retained": 42,
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 1.4999998,
+      "max_success_turn": 523.49848776
+    },
+    "dev": {
+      "success": 15,
+      "completed": 16,
+      "parent_success": 13,
+      "retained": 13,
+      "lost": [],
+      "gained": [
+        "dev-010",
+        "dev-014"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.8000061,
+      "max_success_turn": 307.998946
+    }
+  },
+  "paired_control": {
+    "vs_e40_dev": {
+      "lost": [],
+      "gained": [
+        "dev-010",
+        "dev-014"
+      ],
+      "old_success": 13,
+      "new_success": 15
+    },
+    "vs_r107_dev": {
+      "lost": [],
+      "gained": [
+        "dev-002",
+        "dev-010",
+        "dev-011"
+      ],
+      "old_success": 12,
+      "new_success": 15
+    },
+    "vs_r116_dev": {
+      "lost": [],
+      "gained": [
+        "dev-002",
+        "dev-010",
+        "dev-011"
+      ],
+      "old_success": 12,
+      "new_success": 15
+    },
+    "vs_r125_dev": {
+      "lost": [],
+      "gained": [
+        "dev-011"
+      ],
+      "old_success": 14,
+      "new_success": 15
+    },
+    "vs_r128_dev": {
+      "lost": [],
+      "gained": [
+        "dev-011"
+      ],
+      "old_success": 14,
+      "new_success": 15
+    },
+    "vs_r129_dev": {
+      "lost": [],
+      "gained": [
+        "dev-011"
+      ],
+      "old_success": 14,
+      "new_success": 15
+    }
+  }
+}

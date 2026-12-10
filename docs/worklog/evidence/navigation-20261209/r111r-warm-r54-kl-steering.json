@@ -1,0 +1,196 @@
+{
+  "round": "r111-r107-warm-r54-kl-steering-calibration/recovery-r1",
+  "worklog_id": "WL-20261209-E45",
+  "settled_at": "2026-12-09T14:17:18.735506+00:00",
+  "status": "rejected-unfiltered-r54-kl-distills-old-wrong-answers-stop-same-373-retraining",
+  "stop": "new_state_gate_failed",
+  "gate_passed": false,
+  "engine_episodes": 64,
+  "checkpoint_sha256": "f05132bc4eb8ecf51d26f738b75a01540cd3bb09497ea69d18624794a9440d55",
+  "parent_v17_sha256": "88bba0817e9d14b04a0c3ba7780e3d31d65a713a3ad2aed021aeca9e7887100a",
+  "root_v12_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+  "updates": 128,
+  "raw_expert_presentations": 30837,
+  "nonterminal_expert_presentations": 20041,
+  "terminal_presentations_excluded": 10796,
+  "fit_seconds": 127.09873978048563,
+  "total_seconds": 704.394260827452,
+  "gpu_fit": {
+    "mean_percent": 43.42,
+    "max_percent": 99.0,
+    "max_memory_mib": 1062.0
+  },
+  "disk_free_gib": 31.44,
+  "mechanism_gate": {
+    "passed": true,
+    "backward": {
+      "n": 9,
+      "forward_correct": 9,
+      "mode_correct": 9,
+      "yaw_correct": 8,
+      "full_noop_predicted": 0
+    },
+    "opposite_yaw": 6
+  },
+  "current_gate": {
+    "r96_first_move": [
+      true,
+      true
+    ],
+    "r104_first_move": [
+      true
+    ]
+  },
+  "metrics": {
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "parent_success": 16,
+      "retained": 16,
+      "lost": [],
+      "gained": [],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.7999992999999996,
+      "max_success_turn": 315.4988439999996
+    },
+    "new-train": {
+      "success": 43,
+      "completed": 48,
+      "parent_success": 42,
+      "retained": 39,
+      "lost": [
+        "fresh-r38-005",
+        "fresh-r38-028",
+        "fresh-r38-040"
+      ],
+      "gained": [
+        "fresh-r38-002",
+        "fresh-r38-019",
+        "fresh-r38-030",
+        "fresh-r38-039"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 6.4000465,
+      "max_success_turn": 449.9999272000009
+    }
+  },
+  "paired_control": {
+    "vs_r54": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-028",
+          "fresh-r38-040"
+        ],
+        "gained": [
+          "fresh-r38-002",
+          "fresh-r38-019",
+          "fresh-r38-030",
+          "fresh-r38-039"
+        ],
+        "old_success": 42,
+        "new_success": 43
+      }
+    },
+    "vs_r93": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-011",
+          "fresh-r38-013",
+          "fresh-r38-028",
+          "fresh-r38-040"
+        ],
+        "gained": [
+          "fresh-r38-007",
+          "fresh-r38-021"
+        ],
+        "old_success": 46,
+        "new_success": 43
+      }
+    },
+    "vs_r101": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-011",
+          "fresh-r38-013",
+          "fresh-r38-028",
+          "fresh-r38-040"
+        ],
+        "gained": [
+          "fresh-r38-012"
+        ],
+        "old_success": 47,
+        "new_success": 43
+      }
+    },
+    "vs_r107": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-011",
+          "fresh-r38-013",
+          "fresh-r38-028",
+          "fresh-r38-040"
+        ],
+        "gained": [],
+        "old_success": 48,
+        "new_success": 43
+      }
+    },
+    "vs_e40": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-005",
+          "fresh-r38-028",
+          "fresh-r38-040"
+        ],
+        "gained": [
+          "fresh-r38-002",
+          "fresh-r38-010",
+          "fresh-r38-019",
+          "fresh-r38-030",
+          "fresh-r38-039"
+        ],
+        "old_success": 41,
+        "new_success": 43
+      }
+    }
+  },
+  "decision": "Warm proximal R54-KL reduced old-train max turn to 315.5deg (16/16, 0.80s stall), but unconditional R54-KL across all valid old_rows frames distilled R54 wrong predictions on prior unexpert prefixes (028/040 0.0deg turn, 43/48 new-train). Per navigation-stage-plan.md Section 5, when familiar panels reach 64/64 (R107: 16/16 + 48/48, 1.10s stall) while held-out dev is 12/16, stop re-churning the same 373-episode manifest and audit real state distribution coverage on the remaining 64 untested approved train-split tasks of panels-r1/train.json.",
+  "dev_consumed": false,
+  "promoted": false
+}

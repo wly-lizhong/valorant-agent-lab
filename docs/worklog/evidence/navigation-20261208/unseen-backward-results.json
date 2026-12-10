@@ -1,0 +1,987 @@
+{
+  "result": {
+    "status": "complete",
+    "frozen": {
+      "source_sha256": "d82fe7ac7e067e5888de593f6f8044c0e63d4b2dce78591313405b4e42485c36",
+      "runner_sha256": "5d30c9a771cbc259c3356c80aabd7bf3ad90db1353f83a7d14068a9d8b674f3d",
+      "parent_sha256": "591e15e635ff13328f6433fb0fba858b8abbed5c444ca9ce9be2cd71c008bce3",
+      "manifest_sha256": "cd8c4033759b270ddf33a7ab5f57e58b22da8077f4f642c6a5f7bebcb46b6d59",
+      "admission_sha256": "efe5866a288b95bcc945e780f12b087002c0905f5354b5e7d86da243a92ffbe0",
+      "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+      "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+      "weight_recipe_sha256": "3b6e8d952dd6918b08e1fba826c533cb3ae1101454472277ff25c26062c31c9f",
+      "panel_shas": {
+        "new-train": "cff4e0753b64b1cdcdfdc181f37292f03b0737ae12462fbb7aa7e70e6c096e70",
+        "old-train": "e1289bf81ba1bebbfac66308d72faf4ff8d5cd8ef548704c2c95330325d76109",
+        "dev": "52d961b87cc79344b668cb1c21ef5da64dbb5e12d00b83aecbf16c9c201f8ef3"
+      },
+      "max_seconds": 1800,
+      "max_updates": 128,
+      "max_fit_seconds": 300,
+      "max_presentations": 32768,
+      "seed": 627321,
+      "learning_rate": 0.001,
+      "trainable_scope": "output-heads-only-v1",
+      "candidates": 1,
+      "retry_limit": 1,
+      "max_engine_games": 80,
+      "initialization": "backward row mean of retained rows, bias minus ln2; original R40 KL reference; all other tensors identical",
+      "difference": "same r45 recipe, unseen backward row initialization only",
+      "mechanism_gate": "backward>=6/9; opposite maximum yaw<=6/14; otherwise no games",
+      "gate": "old16 retained first, then new>=43 retains41, dev>=13 retains13; false/rules0; success-stall<=3 and dev turn<=360",
+      "unchanged_runtime": {
+        "scripts/navigation_direct_evaluate.py": "b15abe3acd1cf98cd55ce475d3a0d3c11f726692551e3c25edddd01038acd932",
+        "src/valorant_lab/navigation/localization.py": "2aee4332bb22fccbd40d3307dc549e32667fa8e1b379645d9607bb6cd960c978",
+        "src/valorant_lab/navigation/localization_region.py": "f4e52a1485f47db9f34f1480a38e0cd9273876b8f579d5cb26cc4a4e13ab4efa",
+        "src/valorant_lab/navigation/task.py": "9bd98aecea849511de392ee255fa0d101b3fa29f6e7c30f4cfc7721dfdfe5293",
+        "src/valorant_lab/navigation/observation.py": "ae53a73a0ecab022b84a39efc6b37c858aa63ef5f1234bfa55def246d7a5739b",
+        "src/valorant_lab/navigation/scoring.py": "ef9ac9044be04d8a699b41d393c8d0fe8d560ef93f4e9cd3d63e397696d22ac7"
+      }
+    },
+    "fit": {
+      "status": "complete",
+      "updates": 128,
+      "raw_expert_presentations": 13472,
+      "old_presentations": 10498,
+      "correction_presentations": 2974,
+      "batch_plan_sha256": "ef02067239c6a205d666e61eee9400dd860f5ec9d650562d937b25d99f9de1ed",
+      "stop": "update_limit",
+      "receipt": {
+        "version": "output-heads-only-v1",
+        "mode": "all-expert",
+        "frozen_sha256": "7e2a6cca574fdd8680bf1cc816ee86874d2f9a680bdcbffd2111efbd5bbdf7ae",
+        "frozen_parameters_unchanged": true,
+        "parking_parent_verified": true,
+        "parent_sha256": "591e15e635ff13328f6433fb0fba858b8abbed5c444ca9ce9be2cd71c008bce3",
+        "source_sha256": "d82fe7ac7e067e5888de593f6f8044c0e63d4b2dce78591313405b4e42485c36",
+        "manifest_sha256": "cd8c4033759b270ddf33a7ab5f57e58b22da8077f4f642c6a5f7bebcb46b6d59",
+        "updates": 128,
+        "raw_expert_presentations": 13472,
+        "action_expert_presentations": 13472,
+        "terminal_only_noop_audit": true,
+        "supervised_recipe": "matched-correction-retention-v1",
+        "anchor": 1.0,
+        "batch_plan_sha256": "ef02067239c6a205d666e61eee9400dd860f5ec9d650562d937b25d99f9de1ed",
+        "backward_initialization": {
+          "version": "unseen-backward-midpoint-v1",
+          "old_backward_frames": 0,
+          "new_backward_frames": 9,
+          "weight_rule": "mean-retained-rows",
+          "bias_margin": 0.6931471805599453,
+          "changed_rows": [
+            "heads.0.weight[2]",
+            "heads.0.bias[2]"
+          ]
+        }
+      },
+      "anchor": 1.0,
+      "checkpoint": "checkpoint-last-v10.pt",
+      "checkpoint_sha256": "7cda3d3931ac56eb6392707bd114f28d4fd189c9966f8462a3d67e621699add3",
+      "elapsed_seconds": 69.6647621858865,
+      "stage_seconds": {
+        "data": 3.1057094242423773,
+        "transfer": 2.0476642716675997,
+        "warmup": 5.711194651201367,
+        "reference": 15.515406806021929,
+        "optimization": 15.325142309069633,
+        "checkpoint": 0.7705266401171684
+      },
+      "batch_view_cache": {
+        "hits": 512,
+        "misses": 359,
+        "cache_bytes": 2950991940,
+        "peak_bytes": 2950991940,
+        "budget_bytes": 4294967296,
+        "validation_seconds": 16.916597690433264,
+        "includes_rgb": false,
+        "includes_recurrent_state": false
+      },
+      "cuda_peak_bytes": 203898880
+    },
+    "metrics": {
+      "old-train": {
+        "success": 13,
+        "completed": 16,
+        "parent_success": 16,
+        "retained": 13,
+        "lost": [
+          "train-009",
+          "train-010",
+          "train-011"
+        ],
+        "gained": [],
+        "false_arrivals": 0,
+        "rule_interventions": 0,
+        "max_success_stall": 0.7999993000000001,
+        "max_success_turn": 320.499154
+      }
+    },
+    "gate_passed": false,
+    "mechanism_gate": true,
+    "stop": "old_skill_gate_failed",
+    "ledger": [
+      {
+        "stage": "tests",
+        "seconds": 5.378038896247745,
+        "exit_code": 0
+      },
+      {
+        "stage": "fit",
+        "seconds": 72.45937319844961,
+        "exit_code": 0
+      },
+      {
+        "stage": "probe-stop",
+        "seconds": 11.48855004645884,
+        "exit_code": 0
+      },
+      {
+        "stage": "probe-return",
+        "seconds": 13.20673219114542,
+        "exit_code": 0
+      },
+      {
+        "stage": "old-train",
+        "seconds": 123.47639953158796,
+        "exit_code": 0
+      }
+    ],
+    "seconds": 226.46350923739374
+  },
+  "probe_summary": {
+    "stop": {
+      "actual_correction": {
+        "candidate": {
+          "free": {
+            "all": {
+              "n": 39,
+              "head_accuracy": [
+                0.9230769230769231,
+                1.0,
+                0.9230769230769231,
+                0.8205128205128205
+              ],
+              "joint_accuracy": 0.8205128205128205
+            },
+            "turn": {
+              "n": 5,
+              "head_accuracy": [
+                0.4,
+                1.0,
+                0.4,
+                0.4
+              ],
+              "joint_accuracy": 0.4,
+              "direction_accuracy": 0.4,
+              "missed_zero": 3,
+              "absolute_degree_error": 1.8
+            },
+            "changed": {
+              "n": 9,
+              "head_accuracy": [
+                0.6666666666666666,
+                1.0,
+                0.6666666666666666,
+                0.4444444444444444
+              ],
+              "joint_accuracy": 0.4444444444444444
+            },
+            "stop": {
+              "n": 30,
+              "head_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "joint_accuracy": 1.0
+            },
+            "yaw_confusion": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                30,
+                0,
+                1,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_turns": 4,
+            "stop_detection": {
+              "tp": 30,
+              "fp": 3,
+              "fn": 0,
+              "f1": 0.9523809523809523
+            },
+            "near_small_bearing": {
+              "n": 9,
+              "forward_correct": 6,
+              "yaw_correct": 2,
+              "full_noop_predicted": 3
+            },
+            "starting": {
+              "n": 2,
+              "forward_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 2
+            },
+            "backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "after_backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "braking": {
+              "n": 2,
+              "forward_correct": 2,
+              "yaw_correct": 2,
+              "full_noop_predicted": 2
+            },
+            "false_backward": {
+              "negative_frames": 39,
+              "predicted": 0
+            },
+            "wrong_stop_distance": {
+              "n": 3,
+              "values_metres": [
+                0.9911444187164307,
+                0.6271256804466248,
+                0.5683404207229614
+              ]
+            }
+          },
+          "teacher_heads": {
+            "all": {
+              "n": 39,
+              "head_accuracy": [
+                0.9230769230769231,
+                1.0,
+                1.0,
+                0.8717948717948718
+              ],
+              "joint_accuracy": 0.8205128205128205
+            },
+            "turn": {
+              "n": 5,
+              "head_accuracy": [
+                0.4,
+                1.0,
+                1.0,
+                0.8
+              ],
+              "joint_accuracy": 0.4,
+              "direction_accuracy": 0.8,
+              "missed_zero": 1,
+              "absolute_degree_error": 0.2
+            },
+            "changed": {
+              "n": 9,
+              "head_accuracy": [
+                0.6666666666666666,
+                1.0,
+                1.0,
+                0.6666666666666666
+              ],
+              "joint_accuracy": 0.4444444444444444
+            },
+            "stop": {
+              "n": 30,
+              "head_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "joint_accuracy": 1.0
+            },
+            "yaw_confusion": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                30,
+                0,
+                1,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_turns": 4,
+            "stop_detection": {
+              "tp": 30,
+              "fp": 1,
+              "fn": 0,
+              "f1": 0.9836065573770492
+            },
+            "near_small_bearing": {
+              "n": 9,
+              "forward_correct": 6,
+              "yaw_correct": 4,
+              "full_noop_predicted": 1
+            },
+            "starting": {
+              "n": 2,
+              "forward_correct": 0,
+              "yaw_correct": 1,
+              "full_noop_predicted": 1
+            },
+            "backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "after_backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "braking": {
+              "n": 2,
+              "forward_correct": 2,
+              "yaw_correct": 2,
+              "full_noop_predicted": 2
+            },
+            "false_backward": {
+              "negative_frames": 39,
+              "predicted": 0
+            },
+            "wrong_stop_distance": {
+              "n": 1,
+              "values_metres": [
+                0.6271256804466248
+              ]
+            }
+          }
+        }
+      }
+    },
+    "return": {
+      "actual_correction": {
+        "candidate": {
+          "free": {
+            "all": {
+              "n": 215,
+              "head_accuracy": [
+                0.9209302325581395,
+                1.0,
+                0.9209302325581395,
+                0.5953488372093023
+              ],
+              "joint_accuracy": 0.5395348837209303
+            },
+            "turn": {
+              "n": 102,
+              "head_accuracy": [
+                0.8529411764705882,
+                1.0,
+                0.8823529411764706,
+                0.6666666666666666
+              ],
+              "joint_accuracy": 0.5686274509803921,
+              "direction_accuracy": 0.8137254901960784,
+              "missed_zero": 4,
+              "absolute_degree_error": 2.7254901960784315
+            },
+            "changed": {
+              "n": 99,
+              "head_accuracy": [
+                0.8787878787878788,
+                1.0,
+                0.9090909090909091,
+                0.494949494949495
+              ],
+              "joint_accuracy": 0.45454545454545453
+            },
+            "stop": {
+              "n": 30,
+              "head_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "joint_accuracy": 1.0
+            },
+            "yaw_confusion": [
+              [
+                8,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                4
+              ],
+              [
+                0,
+                4,
+                9,
+                0,
+                1,
+                0,
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                18,
+                0,
+                60,
+                0,
+                28,
+                2,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                3,
+                0,
+                3,
+                0,
+                10,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                6,
+                3
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                25
+              ]
+            ],
+            "false_turns": 53,
+            "stop_detection": {
+              "tp": 30,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1.0
+            },
+            "near_small_bearing": {
+              "n": 22,
+              "forward_correct": 22,
+              "yaw_correct": 15,
+              "full_noop_predicted": 0
+            },
+            "starting": {
+              "n": 9,
+              "forward_correct": 7,
+              "yaw_correct": 7,
+              "full_noop_predicted": 0
+            },
+            "backward": {
+              "n": 9,
+              "forward_correct": 9,
+              "yaw_correct": 4,
+              "full_noop_predicted": 0
+            },
+            "after_backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "braking": {
+              "n": 7,
+              "forward_correct": 6,
+              "yaw_correct": 5,
+              "full_noop_predicted": 2
+            },
+            "false_backward": {
+              "negative_frames": 206,
+              "predicted": 3
+            },
+            "wrong_stop_distance": {
+              "n": 0,
+              "values_metres": []
+            }
+          },
+          "teacher_heads": {
+            "all": {
+              "n": 215,
+              "head_accuracy": [
+                0.9209302325581395,
+                1.0,
+                0.9395348837209302,
+                0.6046511627906976
+              ],
+              "joint_accuracy": 0.5395348837209303
+            },
+            "turn": {
+              "n": 102,
+              "head_accuracy": [
+                0.8529411764705882,
+                1.0,
+                0.9117647058823529,
+                0.6862745098039216
+              ],
+              "joint_accuracy": 0.5686274509803921,
+              "direction_accuracy": 0.803921568627451,
+              "missed_zero": 5,
+              "absolute_degree_error": 2.4411764705882355
+            },
+            "changed": {
+              "n": 99,
+              "head_accuracy": [
+                0.8787878787878788,
+                1.0,
+                0.9393939393939394,
+                0.5151515151515151
+              ],
+              "joint_accuracy": 0.45454545454545453
+            },
+            "stop": {
+              "n": 30,
+              "head_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "joint_accuracy": 1.0
+            },
+            "yaw_confusion": [
+              [
+                8,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                10,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                9,
+                0,
+                2,
+                0,
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                18,
+                0,
+                60,
+                0,
+                28,
+                2,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                3,
+                0,
+                3,
+                0,
+                10,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                7,
+                2
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                26
+              ]
+            ],
+            "false_turns": 53,
+            "stop_detection": {
+              "tp": 30,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1.0
+            },
+            "near_small_bearing": {
+              "n": 22,
+              "forward_correct": 22,
+              "yaw_correct": 15,
+              "full_noop_predicted": 0
+            },
+            "starting": {
+              "n": 9,
+              "forward_correct": 7,
+              "yaw_correct": 6,
+              "full_noop_predicted": 0
+            },
+            "backward": {
+              "n": 9,
+              "forward_correct": 9,
+              "yaw_correct": 3,
+              "full_noop_predicted": 0
+            },
+            "after_backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "braking": {
+              "n": 7,
+              "forward_correct": 6,
+              "yaw_correct": 7,
+              "full_noop_predicted": 2
+            },
+            "false_backward": {
+              "negative_frames": 206,
+              "predicted": 3
+            },
+            "wrong_stop_distance": {
+              "n": 0,
+              "values_metres": []
+            }
+          }
+        }
+      }
+    }
+  },
+  "wait": {
+    "wait_started_at": "2026-12-08T06:26:16.306997+00:00",
+    "planned_check_at": "2026-12-08T06:51:40.690866+00:00",
+    "returned_at": "2026-12-08T06:26:16.307088+00:00",
+    "wait_seconds": 0.00010415539145469666,
+    "trigger": "completion",
+    "launch": {
+      "pid": 39401,
+      "started_at": "2026-12-08T06:21:27.690866+00:00",
+      "source_sha256": "d82fe7ac7e067e5888de593f6f8044c0e63d4b2dce78591313405b4e42485c36",
+      "runner_sha256": "5d30c9a771cbc259c3356c80aabd7bf3ad90db1353f83a7d14068a9d8b674f3d",
+      "guard_seconds": 1798,
+      "learning_updates_limit": 128,
+      "recovery_index": 0
+    },
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 227.36302631162107
+    }
+  },
+  "gpu": {
+    "fit": {
+      "samples": 34,
+      "gpu_mean": 21.147058823529413,
+      "memory_max_mib": 680.0
+    },
+    "old-train": {
+      "samples": 58,
+      "gpu_mean": 20.362068965517242,
+      "memory_max_mib": 710.0
+    },
+    "probe-return": {
+      "samples": 6,
+      "gpu_mean": 6.5,
+      "memory_max_mib": 548.0
+    },
+    "probe-stop": {
+      "samples": 5,
+      "gpu_mean": 5.8,
+      "memory_max_mib": 548.0
+    },
+    "tests": {
+      "samples": 2,
+      "gpu_mean": 0.0,
+      "memory_max_mib": 68.0
+    }
+  }
+}

@@ -1,0 +1,1069 @@
+{
+  "result": {
+    "status": "complete",
+    "policy_updates": 0,
+    "diagnostic_updates": 0,
+    "engine_episodes": 0,
+    "model_sha256": "51c3f76e4881fc2d7408c40fce8eeeeddae384031888871088be988c24233f8a",
+    "descriptor_sha256": "6797d19e015d9c729b75297cf9f798fd524133e0c9ec487a186988cbb6056ee4",
+    "manifest_sha256": "cd8c4033759b270ddf33a7ab5f57e58b22da8077f4f642c6a5f7bebcb46b6d59",
+    "cached_representation_verified": true,
+    "identities": [
+      {
+        "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+        "frame": 73
+      },
+      {
+        "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+        "frame": 74
+      },
+      {
+        "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+        "frame": 75
+      },
+      {
+        "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+        "frame": 76
+      },
+      {
+        "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+        "frame": 77
+      },
+      {
+        "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+        "frame": 85
+      },
+      {
+        "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+        "frame": 86
+      },
+      {
+        "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+        "frame": 87
+      },
+      {
+        "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+        "frame": 89
+      }
+    ],
+    "labels": [
+      [
+        2,
+        0,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        1,
+        4
+      ],
+      [
+        2,
+        0,
+        1,
+        6
+      ],
+      [
+        2,
+        0,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        1,
+        7
+      ],
+      [
+        2,
+        0,
+        1,
+        8
+      ],
+      [
+        2,
+        0,
+        1,
+        4
+      ],
+      [
+        2,
+        0,
+        1,
+        4
+      ],
+      [
+        2,
+        0,
+        1,
+        0
+      ]
+    ],
+    "modes": {
+      "free": {
+        "head_correct": [
+          9,
+          9,
+          1,
+          4
+        ],
+        "predictions": [
+          [
+            2,
+            0,
+            0,
+            4
+          ],
+          [
+            2,
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            0,
+            0,
+            8
+          ],
+          [
+            2,
+            0,
+            0,
+            4
+          ],
+          [
+            2,
+            0,
+            0,
+            8
+          ],
+          [
+            2,
+            0,
+            0,
+            8
+          ],
+          [
+            2,
+            0,
+            0,
+            4
+          ],
+          [
+            2,
+            0,
+            0,
+            4
+          ],
+          [
+            2,
+            0,
+            0,
+            8
+          ]
+        ],
+        "logits": [
+          [
+            [
+              -4.74050235748291,
+              5.759408473968506,
+              6.363410949707031
+            ],
+            [
+              -4.918969631195068,
+              3.914034128189087,
+              4.384951591491699
+            ],
+            [
+              -2.174182653427124,
+              0.401669442653656,
+              1.9000954627990723
+            ],
+            [
+              -2.1952500343322754,
+              2.841719150543213,
+              3.7997095584869385
+            ],
+            [
+              -1.3347073793411255,
+              -0.5097041130065918,
+              0.7057688236236572
+            ],
+            [
+              -1.799033522605896,
+              0.024035990238189697,
+              2.806267499923706
+            ],
+            [
+              -4.001285552978516,
+              6.0239458084106445,
+              6.580256462097168
+            ],
+            [
+              -3.0809247493743896,
+              3.6921019554138184,
+              5.348322868347168
+            ],
+            [
+              -1.4207414388656616,
+              1.0125906467437744,
+              1.9169580936431885
+            ]
+          ],
+          [
+            [
+              14.570768356323242,
+              -15.523964881896973,
+              -15.71822738647461
+            ],
+            [
+              13.597488403320312,
+              -14.33900260925293,
+              -14.333259582519531
+            ],
+            [
+              13.240995407104492,
+              -13.809751510620117,
+              -13.26037883758545
+            ],
+            [
+              18.614192962646484,
+              -18.926136016845703,
+              -17.016006469726562
+            ],
+            [
+              17.991504669189453,
+              -17.897491455078125,
+              -16.526836395263672
+            ],
+            [
+              14.617860794067383,
+              -16.323455810546875,
+              -14.847038269042969
+            ],
+            [
+              20.032390594482422,
+              -21.248767852783203,
+              -19.948780059814453
+            ],
+            [
+              18.11572265625,
+              -19.411636352539062,
+              -18.076587677001953
+            ],
+            [
+              22.895038604736328,
+              -22.226524353027344,
+              -21.448854446411133
+            ]
+          ],
+          [
+            [
+              3.7084550857543945,
+              -3.804934024810791,
+              -24.014629364013672
+            ],
+            [
+              -2.0302278995513916,
+              0.4938894510269165,
+              -20.760730743408203
+            ],
+            [
+              -0.04656592756509781,
+              -1.009779453277588,
+              -19.8909854888916
+            ],
+            [
+              2.070807933807373,
+              -0.40826141834259033,
+              -26.635623931884766
+            ],
+            [
+              1.466445803642273,
+              -2.3921284675598145,
+              -25.39474105834961
+            ],
+            [
+              1.3228095769882202,
+              -4.001296520233154,
+              -23.165616989135742
+            ],
+            [
+              1.6149576902389526,
+              0.4128802418708801,
+              -30.716196060180664
+            ],
+            [
+              2.854226589202881,
+              -1.3114947080612183,
+              -28.4780216217041
+            ],
+            [
+              5.64555025100708,
+              -4.2084550857543945,
+              -33.543155670166016
+            ]
+          ],
+          [
+            [
+              -8.789422035217285,
+              -4.094882965087891,
+              -2.3476977348327637,
+              -20.879779815673828,
+              3.2116377353668213,
+              -20.340259552001953,
+              -9.250121116638184,
+              -9.214200973510742,
+              -5.36577844619751
+            ],
+            [
+              -8.774134635925293,
+              -4.463813781738281,
+              -4.28814697265625,
+              -19.901002883911133,
+              1.6207149028778076,
+              -19.269203186035156,
+              -4.906740188598633,
+              -5.480992317199707,
+              -2.3749852180480957
+            ],
+            [
+              -8.790985107421875,
+              -10.426009178161621,
+              -8.25783920288086,
+              -17.341907501220703,
+              2.9359817504882812,
+              -19.048233032226562,
+              -4.041745185852051,
+              -2.714841842651367,
+              4.282057285308838
+            ],
+            [
+              -9.056899070739746,
+              -12.75168514251709,
+              -7.481601715087891,
+              -23.298086166381836,
+              3.957028388977051,
+              -25.21194076538086,
+              -5.923903465270996,
+              -3.4127583503723145,
+              2.5907206535339355
+            ],
+            [
+              -11.703804969787598,
+              -14.908764839172363,
+              -7.237027645111084,
+              -23.832765579223633,
+              0.3268677592277527,
+              -23.15062713623047,
+              -2.840026378631592,
+              -1.430545449256897,
+              7.817905902862549
+            ],
+            [
+              -10.138354301452637,
+              -11.990079879760742,
+              -4.284234523773193,
+              -20.6926326751709,
+              1.4941771030426025,
+              -19.445030212402344,
+              -11.449365615844727,
+              -2.412898302078247,
+              2.137486457824707
+            ],
+            [
+              -14.6624755859375,
+              -9.668315887451172,
+              1.7446651458740234,
+              -28.448030471801758,
+              1.977736234664917,
+              -26.486202239990234,
+              -16.686067581176758,
+              -3.7369284629821777,
+              -4.34683084487915
+            ],
+            [
+              -10.403252601623535,
+              -8.087200164794922,
+              0.13028234243392944,
+              -25.505693435668945,
+              1.905271291732788,
+              -25.59337043762207,
+              -13.869035720825195,
+              -5.697360038757324,
+              -3.7082643508911133
+            ],
+            [
+              -10.862836837768555,
+              -9.294950485229492,
+              -7.0859808921813965,
+              -28.864351272583008,
+              0.6954789161682129,
+              -29.98740005493164,
+              -15.024703979492188,
+              -3.7864842414855957,
+              4.089500904083252
+            ]
+          ]
+        ]
+      },
+      "expert_upstream": {
+        "head_correct": [
+          9,
+          9,
+          1,
+          3
+        ],
+        "predictions": [
+          [
+            2,
+            0,
+            0,
+            4
+          ],
+          [
+            2,
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            0,
+            0,
+            8
+          ],
+          [
+            2,
+            0,
+            0,
+            4
+          ],
+          [
+            2,
+            0,
+            0,
+            8
+          ],
+          [
+            2,
+            0,
+            0,
+            8
+          ],
+          [
+            2,
+            0,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            0,
+            4
+          ],
+          [
+            2,
+            0,
+            0,
+            8
+          ]
+        ],
+        "logits": [
+          [
+            [
+              -4.74050235748291,
+              5.759408473968506,
+              6.363410949707031
+            ],
+            [
+              -4.918969631195068,
+              3.914034128189087,
+              4.384951591491699
+            ],
+            [
+              -2.174182653427124,
+              0.401669442653656,
+              1.9000954627990723
+            ],
+            [
+              -2.1952500343322754,
+              2.841719150543213,
+              3.7997095584869385
+            ],
+            [
+              -1.3347073793411255,
+              -0.5097041130065918,
+              0.7057688236236572
+            ],
+            [
+              -1.799033522605896,
+              0.024035990238189697,
+              2.806267499923706
+            ],
+            [
+              -4.001285552978516,
+              6.0239458084106445,
+              6.580256462097168
+            ],
+            [
+              -3.0809247493743896,
+              3.6921019554138184,
+              5.348322868347168
+            ],
+            [
+              -1.4207414388656616,
+              1.0125906467437744,
+              1.9169580936431885
+            ]
+          ],
+          [
+            [
+              14.570768356323242,
+              -15.523964881896973,
+              -15.71822738647461
+            ],
+            [
+              13.597488403320312,
+              -14.33900260925293,
+              -14.333259582519531
+            ],
+            [
+              13.240995407104492,
+              -13.809751510620117,
+              -13.26037883758545
+            ],
+            [
+              18.614192962646484,
+              -18.926136016845703,
+              -17.016006469726562
+            ],
+            [
+              17.991504669189453,
+              -17.897491455078125,
+              -16.526836395263672
+            ],
+            [
+              14.617860794067383,
+              -16.323455810546875,
+              -14.847038269042969
+            ],
+            [
+              20.032390594482422,
+              -21.248767852783203,
+              -19.948780059814453
+            ],
+            [
+              18.11572265625,
+              -19.411636352539062,
+              -18.076587677001953
+            ],
+            [
+              22.895038604736328,
+              -22.226524353027344,
+              -21.448854446411133
+            ]
+          ],
+          [
+            [
+              3.7084550857543945,
+              -3.804934024810791,
+              -24.014629364013672
+            ],
+            [
+              -2.0302278995513916,
+              0.4938894510269165,
+              -20.760730743408203
+            ],
+            [
+              -0.04656592756509781,
+              -1.009779453277588,
+              -19.8909854888916
+            ],
+            [
+              2.070807933807373,
+              -0.40826141834259033,
+              -26.635623931884766
+            ],
+            [
+              1.466445803642273,
+              -2.3921284675598145,
+              -25.39474105834961
+            ],
+            [
+              1.3228095769882202,
+              -4.001296520233154,
+              -23.165616989135742
+            ],
+            [
+              1.6149576902389526,
+              0.4128802418708801,
+              -30.716196060180664
+            ],
+            [
+              2.854226589202881,
+              -1.3114947080612183,
+              -28.4780216217041
+            ],
+            [
+              5.64555025100708,
+              -4.2084550857543945,
+              -33.543155670166016
+            ]
+          ],
+          [
+            [
+              -9.369549751281738,
+              -2.9697084426879883,
+              -2.0054171085357666,
+              -21.603025436401367,
+              2.1579697132110596,
+              -20.93478775024414,
+              -8.479384422302246,
+              -8.158833503723145,
+              -5.775390148162842
+            ],
+            [
+              -8.774134635925293,
+              -4.463813781738281,
+              -4.28814697265625,
+              -19.901002883911133,
+              1.6207149028778076,
+              -19.269203186035156,
+              -4.906740188598633,
+              -5.480992317199707,
+              -2.3749852180480957
+            ],
+            [
+              -9.371113777160645,
+              -9.300833702087402,
+              -7.915557384490967,
+              -18.065153121948242,
+              1.8823139667510986,
+              -19.642765045166016,
+              -3.271008253097534,
+              -1.6594740152359009,
+              3.872446060180664
+            ],
+            [
+              -9.6370267868042,
+              -11.626511573791504,
+              -7.1393208503723145,
+              -24.021331787109375,
+              2.90336012840271,
+              -25.806472778320312,
+              -5.1531662940979,
+              -2.3573901653289795,
+              2.1811089515686035
+            ],
+            [
+              -12.283933639526367,
+              -13.783590316772461,
+              -6.894746780395508,
+              -24.556011199951172,
+              -0.7268000245094299,
+              -23.745159149169922,
+              -2.0692901611328125,
+              -0.3751775324344635,
+              7.408294677734375
+            ],
+            [
+              -10.71848201751709,
+              -10.864906311035156,
+              -3.9419538974761963,
+              -21.415876388549805,
+              0.44050896167755127,
+              -20.039560317993164,
+              -10.678628921508789,
+              -1.3575303554534912,
+              1.7278748750686646
+            ],
+            [
+              -15.24260425567627,
+              -8.543142318725586,
+              2.0869460105895996,
+              -29.171274185180664,
+              0.9240684509277344,
+              -27.080732345581055,
+              -15.91533088684082,
+              -2.6815602779388428,
+              -4.756442546844482
+            ],
+            [
+              -10.983382225036621,
+              -6.9620256423950195,
+              0.47256332635879517,
+              -26.22893714904785,
+              0.8516032695770264,
+              -26.18790054321289,
+              -13.098299026489258,
+              -4.64199161529541,
+              -4.117875576019287
+            ],
+            [
+              -11.442965507507324,
+              -8.16977596282959,
+              -6.7437005043029785,
+              -29.587594985961914,
+              -0.35818910598754883,
+              -30.581932067871094,
+              -14.25396728515625,
+              -2.73111629486084,
+              3.679889440536499
+            ]
+          ]
+        ]
+      }
+    },
+    "downstream_shift_bounds": {
+      "1": {
+        "pairs": [],
+        "conflicting_pairs": 0,
+        "all_pairwise_necessary_conditions_hold": true,
+        "limitation": "Passing is not sufficient for the shared 8D embedding or generalization; a conflict disproves exact fit by any constant class shift."
+      },
+      "2": {
+        "pairs": [],
+        "conflicting_pairs": 0,
+        "all_pairwise_necessary_conditions_hold": true,
+        "limitation": "Passing is not sufficient for the shared 8D embedding or generalization; a conflict disproves exact fit by any constant class shift."
+      },
+      "3": {
+        "pairs": [
+          {
+            "classes": [
+              0,
+              1
+            ],
+            "meaning": "shift_u minus shift_v",
+            "lower": 3.2732895446777346,
+            "upper": -1.9895847869873047,
+            "conflict": true,
+            "lower_source": {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 89
+            },
+            "upper_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 76
+            }
+          },
+          {
+            "classes": [
+              0,
+              4
+            ],
+            "meaning": "shift_u minus shift_v",
+            "lower": 11.084876401519775,
+            "upper": 10.3947495388031,
+            "conflict": true,
+            "lower_source": {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 89
+            },
+            "upper_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 74
+            }
+          },
+          {
+            "classes": [
+              0,
+              6
+            ],
+            "meaning": "shift_u minus shift_v",
+            "lower": -2.8109017776489256,
+            "upper": 6.100005524063111,
+            "conflict": false,
+            "lower_source": {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 89
+            },
+            "upper_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 75
+            }
+          },
+          {
+            "classes": [
+              0,
+              7
+            ],
+            "meaning": "shift_u minus shift_v",
+            "lower": 8.711949212646484,
+            "upper": 11.908656107091904,
+            "conflict": false,
+            "lower_source": {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 89
+            },
+            "upper_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 77
+            }
+          },
+          {
+            "classes": [
+              0,
+              8
+            ],
+            "meaning": "shift_u minus shift_v",
+            "lower": 15.122954948043823,
+            "upper": 12.446256892585755,
+            "conflict": true,
+            "lower_source": {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 89
+            },
+            "upper_source": {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 85
+            }
+          },
+          {
+            "classes": [
+              1,
+              4
+            ],
+            "meaning": "shift_u minus shift_v",
+            "lower": 14.529971702194214,
+            "upper": 6.084428684616089,
+            "conflict": true,
+            "lower_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 76
+            },
+            "upper_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 74
+            }
+          },
+          {
+            "classes": [
+              1,
+              6
+            ],
+            "meaning": "shift_u minus shift_v",
+            "lower": 6.473445279693603,
+            "upper": 6.029725448989868,
+            "conflict": true,
+            "lower_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 76
+            },
+            "upper_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 75
+            }
+          },
+          {
+            "classes": [
+              1,
+              7
+            ],
+            "meaning": "shift_u minus shift_v",
+            "lower": 9.269221408462524,
+            "upper": 13.408312784337998,
+            "conflict": false,
+            "lower_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 76
+            },
+            "upper_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 77
+            }
+          },
+          {
+            "classes": [
+              1,
+              8
+            ],
+            "meaning": "shift_u minus shift_v",
+            "lower": 13.807720525360107,
+            "upper": 12.592681186103821,
+            "conflict": true,
+            "lower_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 76
+            },
+            "upper_source": {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 85
+            }
+          },
+          {
+            "classes": [
+              4,
+              6
+            ],
+            "meaning": "shift_u minus shift_v",
+            "lower": -6.527355091476441,
+            "upper": -5.153422219848633,
+            "conflict": false,
+            "lower_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 74
+            },
+            "upper_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 75
+            }
+          },
+          {
+            "classes": [
+              4,
+              7
+            ],
+            "meaning": "shift_u minus shift_v",
+            "lower": -3.605528728866577,
+            "upper": 0.35152249207496644,
+            "conflict": false,
+            "lower_source": {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 86
+            },
+            "upper_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 77
+            }
+          },
+          {
+            "classes": [
+              4,
+              8
+            ],
+            "meaning": "shift_u minus shift_v",
+            "lower": -3.995600120925903,
+            "upper": 1.2872659133911133,
+            "conflict": false,
+            "lower_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 74
+            },
+            "upper_source": {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 85
+            }
+          },
+          {
+            "classes": [
+              6,
+              7
+            ],
+            "meaning": "shift_u minus shift_v",
+            "lower": 1.6116342378616333,
+            "upper": 1.694012628698349,
+            "conflict": false,
+            "lower_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 75
+            },
+            "upper_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 77
+            }
+          },
+          {
+            "classes": [
+              6,
+              8
+            ],
+            "meaning": "shift_u minus shift_v",
+            "lower": 7.143554313278198,
+            "upper": 12.406403796577454,
+            "conflict": false,
+            "lower_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 75
+            },
+            "upper_source": {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 85
+            }
+          },
+          {
+            "classes": [
+              7,
+              8
+            ],
+            "meaning": "shift_u minus shift_v",
+            "lower": 7.783572210168838,
+            "upper": 3.0853052305221556,
+            "conflict": true,
+            "lower_source": {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 77
+            },
+            "upper_source": {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 85
+            }
+          }
+        ],
+        "conflicting_pairs": 7,
+        "all_pairwise_necessary_conditions_hold": false,
+        "limitation": "Passing is not sufficient for the shared 8D embedding or generalization; a conflict disproves exact fit by any constant class shift."
+      }
+    },
+    "any_constant_shift_impossible": true,
+    "actual_execution": [
+      {
+        "episode": "fresh-r38-011",
+        "actual_backward_steps": 18,
+        "first_invalid": 135
+      },
+      {
+        "episode": "fresh-r38-013",
+        "actual_backward_steps": 11,
+        "first_invalid": 96
+      }
+    ],
+    "seconds": 3.720779364928603,
+    "limitation": "Only TRAIN algebra under correct upstream expert labels; no rollout or learned candidate; pairwise pass does not prove feasible embedding.",
+    "frozen": {
+      "source_sha256": "bf7333b26162c9655ba8088370257c9820374030d0a70d63612272c854e32776",
+      "runner_sha256": "705fe674df138307bbdf4ce3fe4344293d8444d916f2c10f22326327cb10c86d",
+      "parent_run": "r51-isolated-backward-learning",
+      "max_seconds": 120,
+      "policy_updates": 0,
+      "diagnostic_classifier_max_updates": 0,
+      "engine_episodes": 0,
+      "retry_limit": 1,
+      "comparison": "read-only train downstream conditioning necessary-bound audit; no model change"
+    },
+    "run_seconds": 6.248797522857785,
+    "ledger": [
+      {
+        "stage": "tests",
+        "seconds": 0.4157940689474344,
+        "exit_code": 0
+      },
+      {
+        "stage": "audit",
+        "seconds": 5.785914231091738,
+        "exit_code": 0
+      }
+    ]
+  },
+  "wait": {
+    "wait_started_at": "2026-12-08T07:04:32.116370+00:00",
+    "returned_at": "2026-12-08T07:04:32.116652+00:00",
+    "elapsed_seconds": 0.0002708751708269119,
+    "trigger": "completion",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 7.304745629429817
+    }
+  }
+}

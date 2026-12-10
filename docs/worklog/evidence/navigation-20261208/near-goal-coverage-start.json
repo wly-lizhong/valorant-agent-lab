@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-07T20:51:31.354221+00:00",
+  "launch.json": {
+    "run_id": "r23-near-goal-coverage",
+    "pid": 4189393,
+    "started_at": "2026-12-07T20:51:11.332556+00:00",
+    "max_seconds": 3300,
+    "source_sha256": "a2ca43d9cc216b350de20053cfcd13a78e846d6f0bd4c0a47637ca84acc82af6",
+    "runner_sha256": "3022a7bebe3556a74541fc8ee70e9a9d2a1a6e0e6af4d591e2db2c0be5b3b9e6"
+  },
+  "ledger.json": [
+    {
+      "stage": "tests",
+      "seconds": 0.466108288615942,
+      "exit_code": 0
+    },
+    {
+      "stage": "panel",
+      "seconds": 0.31596493534743786,
+      "exit_code": 0
+    }
+  ],
+  "progress.json": {
+    "phase": "collect",
+    "elapsed_seconds": 0.8911848440766335
+  },
+  "collection/progress.json": {
+    "completed": 6,
+    "total": 128,
+    "success": 6
+  }
+}

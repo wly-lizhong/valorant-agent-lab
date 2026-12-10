@@ -1,0 +1,2216 @@
+{
+  "status": "complete",
+  "frozen": {
+    "source_sha256": "c69a687680ad9884735dde9b5312652ee0d53f9e34b0deb7f5f27cf8e8aa39c0",
+    "runner_sha256": "7a777f92dbcfa6db3e4fa11b20fb8015ebd58c325d8794a47c0c4f34b2c9ef63",
+    "model_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+    "manifest_sha256": "dfb4aaffce8369879b043c8e96db436cb96401ca0649e77a8766e2e57abe7d52",
+    "max_seconds": 900,
+    "learning_updates": 0,
+    "engine_games": 0,
+    "max_episodes": 361,
+    "queries": 10,
+    "retry_limit": 0,
+    "hypothesis": "Do nearby frozen fused states contain opposing old expert labels? Inspect genuine public inputs before modifying representation or retention.",
+    "input_agreement": [
+      {
+        "model": "parent",
+        "source": "fresh-r38-011",
+        "offline": [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "live": [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "equal": true
+      },
+      {
+        "model": "candidate",
+        "source": "fresh-r38-011",
+        "offline": [
+          2,
+          0,
+          1,
+          1,
+          4,
+          0,
+          0,
+          0
+        ],
+        "live": [
+          2,
+          0,
+          1,
+          1,
+          4,
+          0,
+          0,
+          0
+        ],
+        "equal": true
+      },
+      {
+        "model": "candidate",
+        "source": "fresh-r38-013",
+        "offline": [
+          1,
+          0,
+          0,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        "live": [
+          1,
+          0,
+          0,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        "equal": true
+      },
+      {
+        "model": "parent",
+        "source": "fresh-r38-013",
+        "offline": [
+          1,
+          0,
+          0,
+          8,
+          4,
+          0,
+          0,
+          0
+        ],
+        "live": [
+          1,
+          0,
+          0,
+          8,
+          4,
+          0,
+          0,
+          0
+        ],
+        "equal": true
+      }
+    ],
+    "scope": "all old train expert states; no dev/final data, no relabelling, no nearest-neighbour policy"
+  },
+  "result": {
+    "status": "complete",
+    "model_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+    "manifest_sha256": "dfb4aaffce8369879b043c8e96db436cb96401ca0649e77a8766e2e57abe7d52",
+    "optimizer_updates": 0,
+    "engine_games": 0,
+    "episodes": 361,
+    "expert_frames": 17206,
+    "queries": [
+      {
+        "episode": "correction-r56collection-fresh-r38-011-post-backward-return",
+        "frame": 72,
+        "action": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "previous": [
+          2,
+          0,
+          1,
+          6,
+          4,
+          0,
+          0,
+          0
+        ],
+        "neighbours": {
+          "old_all": [
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 79,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.2115461826324463,
+              "cosine": 0.8560016751289368,
+              "goal_max_abs": 0.046561598777770996,
+              "rgb_mean_abs": 10.580833333333333,
+              "minimap_mean_abs": 4.875584608843537,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 76,
+              "action": [
+                2,
+                0,
+                1,
+                1,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                2,
+                0,
+                1,
+                6,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.2818140983581543,
+              "cosine": 0.8399328589439392,
+              "goal_max_abs": 0.04323124885559082,
+              "rgb_mean_abs": 9.663396825396825,
+              "minimap_mean_abs": 3.8579865539965987,
+              "equal_public_inputs": false,
+              "same_action": false
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 77,
+              "action": [
+                2,
+                0,
+                1,
+                7,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                2,
+                0,
+                1,
+                1,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.5353857278823853,
+              "cosine": 0.7652962803840637,
+              "goal_max_abs": 0.03437453508377075,
+              "rgb_mean_abs": 10.101968253968254,
+              "minimap_mean_abs": 0.9563934948979592,
+              "equal_public_inputs": false,
+              "same_action": false
+            }
+          ],
+          "old_same_previous": [
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 76,
+              "action": [
+                2,
+                0,
+                1,
+                1,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                2,
+                0,
+                1,
+                6,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.2818140983581543,
+              "cosine": 0.8399328589439392,
+              "goal_max_abs": 0.04323124885559082,
+              "rgb_mean_abs": 9.663396825396825,
+              "minimap_mean_abs": 3.8579865539965987,
+              "equal_public_inputs": false,
+              "same_action": false
+            }
+          ]
+        }
+      },
+      {
+        "episode": "correction-r56collection-fresh-r38-011-post-backward-return",
+        "frame": 73,
+        "action": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "previous": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "neighbours": {
+          "old_all": [
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 80,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.2692821025848389,
+              "cosine": 0.8833104372024536,
+              "goal_max_abs": 0.0248795747756958,
+              "rgb_mean_abs": 10.132436507936507,
+              "minimap_mean_abs": 3.9146205357142856,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 106,
+              "action": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.5735584497451782,
+              "cosine": 0.8459059000015259,
+              "goal_max_abs": 0.6417008638381958,
+              "rgb_mean_abs": 33.785269841269844,
+              "minimap_mean_abs": 11.590514721513605,
+              "equal_public_inputs": false,
+              "same_action": false
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 89,
+              "action": [
+                0,
+                0,
+                0,
+                8,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                1,
+                0,
+                1,
+                7,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.5824369192123413,
+              "cosine": 0.8554935455322266,
+              "goal_max_abs": 0.7720934748649597,
+              "rgb_mean_abs": 36.738436507936505,
+              "minimap_mean_abs": 10.18325494260204,
+              "equal_public_inputs": false,
+              "same_action": false
+            }
+          ],
+          "old_same_previous": [
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 80,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.2692821025848389,
+              "cosine": 0.8833104372024536,
+              "goal_max_abs": 0.0248795747756958,
+              "rgb_mean_abs": 10.132436507936507,
+              "minimap_mean_abs": 3.9146205357142856,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 81,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.6588890552520752,
+              "cosine": 0.839562714099884,
+              "goal_max_abs": 0.16483068466186523,
+              "rgb_mean_abs": 22.58554761904762,
+              "minimap_mean_abs": 4.7954201211734695,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 92,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.6642777919769287,
+              "cosine": 0.799832284450531,
+              "goal_max_abs": 0.2433532178401947,
+              "rgb_mean_abs": 14.841103174603175,
+              "minimap_mean_abs": 4.320657950680272,
+              "equal_public_inputs": false,
+              "same_action": true
+            }
+          ]
+        }
+      },
+      {
+        "episode": "correction-r56collection-fresh-r38-011-post-backward-return",
+        "frame": 74,
+        "action": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "previous": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "neighbours": {
+          "old_all": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 93,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.1499872207641602,
+              "cosine": 0.9316359758377075,
+              "goal_max_abs": 0.2773156464099884,
+              "rgb_mean_abs": 17.56280158730159,
+              "minimap_mean_abs": 3.9509592899659864,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 81,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.2730683088302612,
+              "cosine": 0.911728024482727,
+              "goal_max_abs": 0.027064025402069092,
+              "rgb_mean_abs": 11.47636507936508,
+              "minimap_mean_abs": 3.330596301020408,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 92,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.4508458375930786,
+              "cosine": 0.8756887912750244,
+              "goal_max_abs": 0.10906967520713806,
+              "rgb_mean_abs": 20.770650793650795,
+              "minimap_mean_abs": 4.46184762967687,
+              "equal_public_inputs": false,
+              "same_action": true
+            }
+          ],
+          "old_same_previous": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 93,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.1499872207641602,
+              "cosine": 0.9316359758377075,
+              "goal_max_abs": 0.2773156464099884,
+              "rgb_mean_abs": 17.56280158730159,
+              "minimap_mean_abs": 3.9509592899659864,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 81,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.2730683088302612,
+              "cosine": 0.911728024482727,
+              "goal_max_abs": 0.027064025402069092,
+              "rgb_mean_abs": 11.47636507936508,
+              "minimap_mean_abs": 3.330596301020408,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 92,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.4508458375930786,
+              "cosine": 0.8756887912750244,
+              "goal_max_abs": 0.10906967520713806,
+              "rgb_mean_abs": 20.770650793650795,
+              "minimap_mean_abs": 4.46184762967687,
+              "equal_public_inputs": false,
+              "same_action": true
+            }
+          ]
+        }
+      },
+      {
+        "episode": "correction-r56collection-fresh-r38-011-post-backward-return",
+        "frame": 75,
+        "action": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "previous": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "neighbours": {
+          "old_all": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 94,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 0.8339917063713074,
+              "cosine": 0.9725163578987122,
+              "goal_max_abs": 0.30720338225364685,
+              "rgb_mean_abs": 21.354388888888888,
+              "minimap_mean_abs": 3.9242200786564627,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 93,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.055616855621338,
+              "cosine": 0.9499534368515015,
+              "goal_max_abs": 0.10991543531417847,
+              "rgb_mean_abs": 25.184174603174604,
+              "minimap_mean_abs": 4.024885735544218,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 95,
+              "action": [
+                1,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.1673846244812012,
+              "cosine": 0.9455574750900269,
+              "goal_max_abs": 0.5161341428756714,
+              "rgb_mean_abs": 27.465214285714286,
+              "minimap_mean_abs": 4.034471991921769,
+              "equal_public_inputs": false,
+              "same_action": false
+            }
+          ],
+          "old_same_previous": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 94,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 0.8339917063713074,
+              "cosine": 0.9725163578987122,
+              "goal_max_abs": 0.30720338225364685,
+              "rgb_mean_abs": 21.354388888888888,
+              "minimap_mean_abs": 3.9242200786564627,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 93,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.055616855621338,
+              "cosine": 0.9499534368515015,
+              "goal_max_abs": 0.10991543531417847,
+              "rgb_mean_abs": 25.184174603174604,
+              "minimap_mean_abs": 4.024885735544218,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 95,
+              "action": [
+                1,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.1673846244812012,
+              "cosine": 0.9455574750900269,
+              "goal_max_abs": 0.5161341428756714,
+              "rgb_mean_abs": 27.465214285714286,
+              "minimap_mean_abs": 4.034471991921769,
+              "equal_public_inputs": false,
+              "same_action": false
+            }
+          ]
+        }
+      },
+      {
+        "episode": "correction-r56collection-fresh-r38-011-post-backward-return",
+        "frame": 76,
+        "action": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "previous": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "neighbours": {
+          "old_all": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 95,
+              "action": [
+                1,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 0.8476290106773376,
+              "cosine": 0.9719733595848083,
+              "goal_max_abs": 0.3238658010959625,
+              "rgb_mean_abs": 15.936984126984127,
+              "minimap_mean_abs": 3.924273224914966,
+              "equal_public_inputs": false,
+              "same_action": false
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 94,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.0162646770477295,
+              "cosine": 0.9584411382675171,
+              "goal_max_abs": 0.11493507027626038,
+              "rgb_mean_abs": 19.723126984126985,
+              "minimap_mean_abs": 3.9458240327380953,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 96,
+              "action": [
+                1,
+                0,
+                1,
+                1,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                1,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.1344232559204102,
+              "cosine": 0.9486491680145264,
+              "goal_max_abs": 0.5450875759124756,
+              "rgb_mean_abs": 22.112150793650795,
+              "minimap_mean_abs": 3.7385270514455784,
+              "equal_public_inputs": false,
+              "same_action": false
+            }
+          ],
+          "old_same_previous": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 95,
+              "action": [
+                1,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 0.8476290106773376,
+              "cosine": 0.9719733595848083,
+              "goal_max_abs": 0.3238658010959625,
+              "rgb_mean_abs": 15.936984126984127,
+              "minimap_mean_abs": 3.924273224914966,
+              "equal_public_inputs": false,
+              "same_action": false
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 94,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.0162646770477295,
+              "cosine": 0.9584411382675171,
+              "goal_max_abs": 0.11493507027626038,
+              "rgb_mean_abs": 19.723126984126985,
+              "minimap_mean_abs": 3.9458240327380953,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 83,
+              "action": [
+                1,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.3113179206848145,
+              "cosine": 0.9277981519699097,
+              "goal_max_abs": 0.03238549828529358,
+              "rgb_mean_abs": 10.188396825396826,
+              "minimap_mean_abs": 3.299333014455782,
+              "equal_public_inputs": false,
+              "same_action": false
+            }
+          ]
+        }
+      },
+      {
+        "episode": "correction-r56collection-fresh-r38-013-post-backward-return",
+        "frame": 72,
+        "action": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "previous": [
+          2,
+          0,
+          1,
+          1,
+          4,
+          0,
+          0,
+          0
+        ],
+        "neighbours": {
+          "old_all": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 91,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.1425446271896362,
+              "cosine": 0.886302649974823,
+              "goal_max_abs": 0.08548744022846222,
+              "rgb_mean_abs": 14.520936507936508,
+              "minimap_mean_abs": 4.2325746704931975,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 77,
+              "action": [
+                2,
+                0,
+                1,
+                7,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                2,
+                0,
+                1,
+                1,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.4498589038848877,
+              "cosine": 0.7946224808692932,
+              "goal_max_abs": 0.12842601537704468,
+              "rgb_mean_abs": 15.53,
+              "minimap_mean_abs": 5.763060693027211,
+              "equal_public_inputs": false,
+              "same_action": false
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 80,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.5259214639663696,
+              "cosine": 0.8154784440994263,
+              "goal_max_abs": 0.16913370788097382,
+              "rgb_mean_abs": 20.312277777777776,
+              "minimap_mean_abs": 9.383955144557824,
+              "equal_public_inputs": false,
+              "same_action": true
+            }
+          ],
+          "old_same_previous": [
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 77,
+              "action": [
+                2,
+                0,
+                1,
+                7,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                2,
+                0,
+                1,
+                1,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.4498589038848877,
+              "cosine": 0.7946224808692932,
+              "goal_max_abs": 0.12842601537704468,
+              "rgb_mean_abs": 15.53,
+              "minimap_mean_abs": 5.763060693027211,
+              "equal_public_inputs": false,
+              "same_action": false
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 74,
+              "action": [
+                2,
+                0,
+                1,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                2,
+                0,
+                1,
+                1,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.9980168342590332,
+              "cosine": 0.581984281539917,
+              "goal_max_abs": 0.1388983130455017,
+              "rgb_mean_abs": 16.582293650793652,
+              "minimap_mean_abs": 10.220875850340136,
+              "equal_public_inputs": false,
+              "same_action": false
+            }
+          ]
+        }
+      },
+      {
+        "episode": "correction-r56collection-fresh-r38-013-post-backward-return",
+        "frame": 73,
+        "action": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "previous": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "neighbours": {
+          "old_all": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 91,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.1996283531188965,
+              "cosine": 0.8764892220497131,
+              "goal_max_abs": 0.10009825229644775,
+              "rgb_mean_abs": 13.053015873015873,
+              "minimap_mean_abs": 3.3803013392857144,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 92,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.3501615524291992,
+              "cosine": 0.8592554926872253,
+              "goal_max_abs": 0.09654620289802551,
+              "rgb_mean_abs": 14.207833333333333,
+              "minimap_mean_abs": 3.3129185267857144,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 80,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.5666723251342773,
+              "cosine": 0.8074340224266052,
+              "goal_max_abs": 0.1699851155281067,
+              "rgb_mean_abs": 9.089293650793651,
+              "minimap_mean_abs": 7.373584980867347,
+              "equal_public_inputs": false,
+              "same_action": true
+            }
+          ],
+          "old_same_previous": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 92,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.3501615524291992,
+              "cosine": 0.8592554926872253,
+              "goal_max_abs": 0.09654620289802551,
+              "rgb_mean_abs": 14.207833333333333,
+              "minimap_mean_abs": 3.3129185267857144,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 80,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.5666723251342773,
+              "cosine": 0.8074340224266052,
+              "goal_max_abs": 0.1699851155281067,
+              "rgb_mean_abs": 9.089293650793651,
+              "minimap_mean_abs": 7.373584980867347,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 93,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.8092784881591797,
+              "cosine": 0.8239998817443848,
+              "goal_max_abs": 0.28971603512763977,
+              "rgb_mean_abs": 22.944666666666667,
+              "minimap_mean_abs": 3.664686968537415,
+              "equal_public_inputs": false,
+              "same_action": true
+            }
+          ]
+        }
+      },
+      {
+        "episode": "correction-r56collection-fresh-r38-013-post-backward-return",
+        "frame": 74,
+        "action": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "previous": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "neighbours": {
+          "old_all": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 93,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.0225512981414795,
+              "cosine": 0.9471354484558105,
+              "goal_max_abs": 0.10768687725067139,
+              "rgb_mean_abs": 16.184238095238094,
+              "minimap_mean_abs": 3.275908801020408,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 92,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.0985559225082397,
+              "cosine": 0.9233148097991943,
+              "goal_max_abs": 0.09154811501502991,
+              "rgb_mean_abs": 14.15038888888889,
+              "minimap_mean_abs": 3.7430311968537415,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 81,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.473718285560608,
+              "cosine": 0.8776682019233704,
+              "goal_max_abs": 0.1966927945613861,
+              "rgb_mean_abs": 10.25654761904762,
+              "minimap_mean_abs": 7.109933035714286,
+              "equal_public_inputs": false,
+              "same_action": true
+            }
+          ],
+          "old_same_previous": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 93,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.0225512981414795,
+              "cosine": 0.9471354484558105,
+              "goal_max_abs": 0.10768687725067139,
+              "rgb_mean_abs": 16.184238095238094,
+              "minimap_mean_abs": 3.275908801020408,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 92,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.0985559225082397,
+              "cosine": 0.9233148097991943,
+              "goal_max_abs": 0.09154811501502991,
+              "rgb_mean_abs": 14.15038888888889,
+              "minimap_mean_abs": 3.7430311968537415,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 81,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.473718285560608,
+              "cosine": 0.8776682019233704,
+              "goal_max_abs": 0.1966927945613861,
+              "rgb_mean_abs": 10.25654761904762,
+              "minimap_mean_abs": 7.109933035714286,
+              "equal_public_inputs": false,
+              "same_action": true
+            }
+          ]
+        }
+      },
+      {
+        "episode": "correction-r56collection-fresh-r38-013-post-backward-return",
+        "frame": 75,
+        "action": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "previous": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "neighbours": {
+          "old_all": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 94,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 0.6906265616416931,
+              "cosine": 0.9814374446868896,
+              "goal_max_abs": 0.12207545340061188,
+              "rgb_mean_abs": 18.37690476190476,
+              "minimap_mean_abs": 3.2245828018707483,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 93,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 0.9392662644386292,
+              "cosine": 0.9614239931106567,
+              "goal_max_abs": 0.0922161191701889,
+              "rgb_mean_abs": 15.648531746031747,
+              "minimap_mean_abs": 3.2957655718537415,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 95,
+              "action": [
+                1,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 0.9403491616249084,
+              "cosine": 0.9652029275894165,
+              "goal_max_abs": 0.33100616931915283,
+              "rgb_mean_abs": 26.341428571428573,
+              "minimap_mean_abs": 3.3311144770408165,
+              "equal_public_inputs": false,
+              "same_action": false
+            }
+          ],
+          "old_same_previous": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 94,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 0.6906265616416931,
+              "cosine": 0.9814374446868896,
+              "goal_max_abs": 0.12207545340061188,
+              "rgb_mean_abs": 18.37690476190476,
+              "minimap_mean_abs": 3.2245828018707483,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 93,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 0.9392662644386292,
+              "cosine": 0.9614239931106567,
+              "goal_max_abs": 0.0922161191701889,
+              "rgb_mean_abs": 15.648531746031747,
+              "minimap_mean_abs": 3.2957655718537415,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 95,
+              "action": [
+                1,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 0.9403491616249084,
+              "cosine": 0.9652029275894165,
+              "goal_max_abs": 0.33100616931915283,
+              "rgb_mean_abs": 26.341428571428573,
+              "minimap_mean_abs": 3.3311144770408165,
+              "equal_public_inputs": false,
+              "same_action": false
+            }
+          ]
+        }
+      },
+      {
+        "episode": "correction-r56collection-fresh-r38-013-post-backward-return",
+        "frame": 76,
+        "action": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "previous": [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "neighbours": {
+          "old_all": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 95,
+              "action": [
+                1,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 0.6176861524581909,
+              "cosine": 0.9850584864616394,
+              "goal_max_abs": 0.12274645268917084,
+              "rgb_mean_abs": 17.184261904761904,
+              "minimap_mean_abs": 3.213395514455782,
+              "equal_public_inputs": false,
+              "same_action": false
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 96,
+              "action": [
+                1,
+                0,
+                1,
+                1,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                1,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 0.9560492634773254,
+              "cosine": 0.9640470743179321,
+              "goal_max_abs": 0.3439682424068451,
+              "rgb_mean_abs": 22.623,
+              "minimap_mean_abs": 4.1805511267006805,
+              "equal_public_inputs": false,
+              "same_action": false
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 94,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 0.9942653775215149,
+              "cosine": 0.9607635140419006,
+              "goal_max_abs": 0.08618427813053131,
+              "rgb_mean_abs": 18.17618253968254,
+              "minimap_mean_abs": 3.232700892857143,
+              "equal_public_inputs": false,
+              "same_action": true
+            }
+          ],
+          "old_same_previous": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 95,
+              "action": [
+                1,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 0.6176861524581909,
+              "cosine": 0.9850584864616394,
+              "goal_max_abs": 0.12274645268917084,
+              "rgb_mean_abs": 17.184261904761904,
+              "minimap_mean_abs": 3.213395514455782,
+              "equal_public_inputs": false,
+              "same_action": false
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 94,
+              "action": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 0.9942653775215149,
+              "cosine": 0.9607635140419006,
+              "goal_max_abs": 0.08618427813053131,
+              "rgb_mean_abs": 18.17618253968254,
+              "minimap_mean_abs": 3.232700892857143,
+              "equal_public_inputs": false,
+              "same_action": true
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 83,
+              "action": [
+                1,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "previous": [
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              "latent_rms": 1.3535258769989014,
+              "cosine": 0.9257609844207764,
+              "goal_max_abs": 0.23350484669208527,
+              "rgb_mean_abs": 8.299071428571429,
+              "minimap_mean_abs": 7.113354326105442,
+              "equal_public_inputs": false,
+              "same_action": false
+            }
+          ]
+        }
+      }
+    ],
+    "seconds": 78.64768061228096,
+    "limitation": "Latent proximity is not proof of identical observations or irreducible conflict; no labels changed or exported for learning."
+  },
+  "seconds": 81.05841651372612,
+  "audit_seconds": 80.93526544421911,
+  "wait": {
+    "started_at": "2026-12-09T04:09:04.100958+00:00",
+    "returned_at": "2026-12-09T04:10:19.190536+00:00",
+    "wait_seconds": 75.08961775898933,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 81.79503796994686
+    }
+  }
+}

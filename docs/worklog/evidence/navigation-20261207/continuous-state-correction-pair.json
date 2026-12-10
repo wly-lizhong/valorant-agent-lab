@@ -1,0 +1,470 @@
+{
+  "status": "complete",
+  "guard": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 1020.5816478542984
+  },
+  "results": [
+    {
+      "name": "paired-old",
+      "updates": 400,
+      "presentations": 51728,
+      "epochs": 8,
+      "selected": {
+        "score": [
+          2,
+          0,
+          -107.449774692
+        ],
+        "checkpoint": "checkpoint-e08-u0400.pt",
+        "sha256": "10fd03c31e5aae3ffffbd62b5562cbb51245e3d056e49324f8fa56d261b150b9",
+        "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+        "scoring_version": "navigation-score-v2",
+        "selection": "closed-loop dev success, false-arrival, then cumulative translation stalls (whole episode for direct-goal-v2)"
+      },
+      "train_seconds": 260.66269554011524,
+      "cache_seconds": 1.472534142434597,
+      "eval_seconds": 209.42616325616837,
+      "success": 2,
+      "completed": 16,
+      "false_arrivals": 0,
+      "cases": [
+        {
+          "id": "dev-000",
+          "family": "branch-0",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 0.8163194430866578,
+          "longest_no_progress_seconds": 8.0500164,
+          "turn_reversals": 1,
+          "total_absolute_turn_degrees": 25.99987999999999,
+          "movement_releases": 1
+        },
+        {
+          "id": "dev-001",
+          "family": "branch-1",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 4.303750833411708,
+          "longest_no_progress_seconds": 8.050047996,
+          "turn_reversals": 80,
+          "total_absolute_turn_degrees": 1920.0,
+          "movement_releases": 0
+        },
+        {
+          "id": "dev-002",
+          "family": "branch-2",
+          "strict_success": false,
+          "reason": "localization_uncertain",
+          "parking_error_metres": 13.018689443377655,
+          "longest_no_progress_seconds": 0.9999991000000001,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 3.999939000000012,
+          "movement_releases": 1
+        },
+        {
+          "id": "dev-003",
+          "family": "branch-3",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 2.5517110274938646,
+          "longest_no_progress_seconds": 8.049980000000001,
+          "turn_reversals": 13,
+          "total_absolute_turn_degrees": 176.99936999999997,
+          "movement_releases": 2
+        },
+        {
+          "id": "dev-004",
+          "family": "branch-0",
+          "strict_success": true,
+          "reason": "arrived",
+          "parking_error_metres": 0.31679948597292096,
+          "longest_no_progress_seconds": 0.6999993,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 35.99981,
+          "movement_releases": 1
+        },
+        {
+          "id": "dev-005",
+          "family": "branch-1",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 7.2741209462365655,
+          "longest_no_progress_seconds": 8.099977299999999,
+          "turn_reversals": 9,
+          "total_absolute_turn_degrees": 234.99895440000012,
+          "movement_releases": 2
+        },
+        {
+          "id": "dev-006",
+          "family": "midroute-goal-change",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 1.6413710229434813,
+          "longest_no_progress_seconds": 8.0499727,
+          "turn_reversals": 3,
+          "total_absolute_turn_degrees": 155.99961600000006,
+          "movement_releases": 1
+        },
+        {
+          "id": "dev-007",
+          "family": "real-action-deviation",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 5.20156232690637,
+          "longest_no_progress_seconds": 8.099875999999998,
+          "turn_reversals": 20,
+          "total_absolute_turn_degrees": 362.49887880000006,
+          "movement_releases": 6
+        },
+        {
+          "id": "dev-008",
+          "family": "branch-0",
+          "strict_success": true,
+          "reason": "arrived",
+          "parking_error_metres": 0.37141256716437043,
+          "longest_no_progress_seconds": 0.6999994000000003,
+          "turn_reversals": 1,
+          "total_absolute_turn_degrees": 64.99986000000001,
+          "movement_releases": 1
+        },
+        {
+          "id": "dev-009",
+          "family": "branch-1",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 2.3259476052620043,
+          "longest_no_progress_seconds": 8.1000135,
+          "turn_reversals": 5,
+          "total_absolute_turn_degrees": 126.99920400000016,
+          "movement_releases": 1
+        },
+        {
+          "id": "dev-010",
+          "family": "branch-2",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 1.3700056358837565,
+          "longest_no_progress_seconds": 8.099923,
+          "turn_reversals": 14,
+          "total_absolute_turn_degrees": 559.9987812000004,
+          "movement_releases": 4
+        },
+        {
+          "id": "dev-011",
+          "family": "branch-3",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 4.123942822408307,
+          "longest_no_progress_seconds": 8.09994,
+          "turn_reversals": 8,
+          "total_absolute_turn_degrees": 158.00024799999989,
+          "movement_releases": 2
+        },
+        {
+          "id": "dev-012",
+          "family": "branch-0",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 1.2578265335731003,
+          "longest_no_progress_seconds": 8.050009000000001,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 115.999877,
+          "movement_releases": 2
+        },
+        {
+          "id": "dev-013",
+          "family": "branch-1",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 4.459604946977648,
+          "longest_no_progress_seconds": 8.050047996,
+          "turn_reversals": 16,
+          "total_absolute_turn_degrees": 384.0,
+          "movement_releases": 0
+        },
+        {
+          "id": "dev-014",
+          "family": "midroute-goal-change",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 3.0109134849840067,
+          "longest_no_progress_seconds": 8.0500192,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 0.0,
+          "movement_releases": 0
+        },
+        {
+          "id": "dev-015",
+          "family": "real-action-deviation",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 1.9117368985978185,
+          "longest_no_progress_seconds": 8.049954,
+          "turn_reversals": 23,
+          "total_absolute_turn_degrees": 339.4991079999999,
+          "movement_releases": 4
+        }
+      ]
+    },
+    {
+      "name": "paired-correction",
+      "updates": 428,
+      "presentations": 51728,
+      "epochs": 8,
+      "selected": {
+        "score": [
+          2,
+          0,
+          -65.999805892
+        ],
+        "checkpoint": "checkpoint-e08-u0428.pt",
+        "sha256": "66b1dd2828a78232005242f703519c9210078cdbdeed3fe2f20ef4b8f86b64b9",
+        "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+        "scoring_version": "navigation-score-v2",
+        "selection": "closed-loop dev success, false-arrival, then cumulative translation stalls (whole episode for direct-goal-v2)"
+      },
+      "train_seconds": 298.07349795661867,
+      "cache_seconds": 16.1909460388124,
+      "eval_seconds": 203.61750543676317,
+      "success": 2,
+      "completed": 16,
+      "false_arrivals": 0,
+      "cases": [
+        {
+          "id": "dev-000",
+          "family": "branch-0",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 0.6470020465002752,
+          "longest_no_progress_seconds": 8.100015899999999,
+          "turn_reversals": 2,
+          "total_absolute_turn_degrees": 26.99982,
+          "movement_releases": 1
+        },
+        {
+          "id": "dev-001",
+          "family": "branch-1",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 4.303750833411708,
+          "longest_no_progress_seconds": 8.050047996,
+          "turn_reversals": 88,
+          "total_absolute_turn_degrees": 1920.0,
+          "movement_releases": 0
+        },
+        {
+          "id": "dev-002",
+          "family": "branch-2",
+          "strict_success": false,
+          "reason": "localization_uncertain",
+          "parking_error_metres": 13.242535045306207,
+          "longest_no_progress_seconds": 0.9999991000000001,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 4.999694800000043,
+          "movement_releases": 1
+        },
+        {
+          "id": "dev-003",
+          "family": "branch-3",
+          "strict_success": false,
+          "reason": "localization_uncertain",
+          "parking_error_metres": 4.42516657757201,
+          "longest_no_progress_seconds": 0.9999850000000006,
+          "turn_reversals": 14,
+          "total_absolute_turn_degrees": 498.99711860000036,
+          "movement_releases": 5
+        },
+        {
+          "id": "dev-004",
+          "family": "branch-0",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 4.077645901538974,
+          "longest_no_progress_seconds": 8.099969999999999,
+          "turn_reversals": 8,
+          "total_absolute_turn_degrees": 260.9986510000001,
+          "movement_releases": 3
+        },
+        {
+          "id": "dev-005",
+          "family": "branch-1",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 7.273860562847075,
+          "longest_no_progress_seconds": 8.0999693,
+          "turn_reversals": 9,
+          "total_absolute_turn_degrees": 259.00042740000015,
+          "movement_releases": 2
+        },
+        {
+          "id": "dev-006",
+          "family": "midroute-goal-change",
+          "strict_success": false,
+          "reason": "localization_uncertain",
+          "parking_error_metres": 12.384883664235868,
+          "longest_no_progress_seconds": 0.8999859999999984,
+          "turn_reversals": 9,
+          "total_absolute_turn_degrees": 559.9982394000006,
+          "movement_releases": 4
+        },
+        {
+          "id": "dev-007",
+          "family": "real-action-deviation",
+          "strict_success": false,
+          "reason": "localization_uncertain",
+          "parking_error_metres": 14.910619518121695,
+          "longest_no_progress_seconds": 2.200013,
+          "turn_reversals": 16,
+          "total_absolute_turn_degrees": 429.4981094000006,
+          "movement_releases": 6
+        },
+        {
+          "id": "dev-008",
+          "family": "branch-0",
+          "strict_success": true,
+          "reason": "arrived",
+          "parking_error_metres": 0.3133156221310352,
+          "longest_no_progress_seconds": 0.6999994000000003,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 63.999930000000006,
+          "movement_releases": 1
+        },
+        {
+          "id": "dev-009",
+          "family": "branch-1",
+          "strict_success": false,
+          "reason": "localization_uncertain",
+          "parking_error_metres": 4.455800863085602,
+          "longest_no_progress_seconds": 0.9000119999999994,
+          "turn_reversals": 9,
+          "total_absolute_turn_degrees": 242.99944600000012,
+          "movement_releases": 2
+        },
+        {
+          "id": "dev-010",
+          "family": "branch-2",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 1.3033218492231189,
+          "longest_no_progress_seconds": 8.0998765,
+          "turn_reversals": 8,
+          "total_absolute_turn_degrees": 656.9987180000003,
+          "movement_releases": 5
+        },
+        {
+          "id": "dev-011",
+          "family": "branch-3",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 1.223454230970413,
+          "longest_no_progress_seconds": 8.0999003,
+          "turn_reversals": 9,
+          "total_absolute_turn_degrees": 268.999624,
+          "movement_releases": 4
+        },
+        {
+          "id": "dev-012",
+          "family": "branch-0",
+          "strict_success": true,
+          "reason": "arrived",
+          "parking_error_metres": 0.3139492441600377,
+          "longest_no_progress_seconds": 0.7499992999999998,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 111.99993700000002,
+          "movement_releases": 1
+        },
+        {
+          "id": "dev-013",
+          "family": "branch-1",
+          "strict_success": false,
+          "reason": "translation_stall_8s",
+          "parking_error_metres": 4.459604946977648,
+          "longest_no_progress_seconds": 8.050047996,
+          "turn_reversals": 126,
+          "total_absolute_turn_degrees": 1788.0,
+          "movement_releases": 0
+        },
+        {
+          "id": "dev-014",
+          "family": "midroute-goal-change",
+          "strict_success": false,
+          "reason": "localization_uncertain",
+          "parking_error_metres": 2.6501698646769185,
+          "longest_no_progress_seconds": 0.9999991000000001,
+          "turn_reversals": 0,
+          "total_absolute_turn_degrees": 3.999939000000012,
+          "movement_releases": 1
+        },
+        {
+          "id": "dev-015",
+          "family": "real-action-deviation",
+          "strict_success": false,
+          "reason": "localization_uncertain",
+          "parking_error_metres": 4.6237406760696365,
+          "longest_no_progress_seconds": 0.9499849999999999,
+          "turn_reversals": 24,
+          "total_absolute_turn_degrees": 617.4973614000002,
+          "movement_releases": 6
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "paired-old": {
+      "n": 5,
+      "gpu_mean": 0.6,
+      "peak_mib": 406
+    },
+    "paired-old:feature_cache": {
+      "n": 4,
+      "gpu_mean": 2.25,
+      "peak_mib": 1634
+    },
+    "paired-old:training": {
+      "n": 122,
+      "gpu_mean": 23.868852459016395,
+      "peak_mib": 1634
+    },
+    "paired-old:dev_evaluation": {
+      "n": 100,
+      "gpu_mean": 20.99,
+      "peak_mib": 2272
+    },
+    "paired-old:complete": {
+      "n": 1,
+      "gpu_mean": 0.0,
+      "peak_mib": 1634
+    },
+    "paired-correction": {
+      "n": 6,
+      "gpu_mean": 0.0,
+      "peak_mib": 406
+    },
+    "paired-correction:feature_cache": {
+      "n": 11,
+      "gpu_mean": 8.545454545454545,
+      "peak_mib": 1594
+    },
+    "paired-correction:training": {
+      "n": 139,
+      "gpu_mean": 23.510791366906474,
+      "peak_mib": 1686
+    },
+    "paired-correction:dev_evaluation": {
+      "n": 98,
+      "gpu_mean": 20.163265306122447,
+      "peak_mib": 2324
+    },
+    "paired-correction:complete": {
+      "n": 1,
+      "gpu_mean": 0.0,
+      "peak_mib": 69
+    }
+  }
+}

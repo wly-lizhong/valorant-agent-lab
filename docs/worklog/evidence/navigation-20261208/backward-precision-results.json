@@ -1,0 +1,344 @@
+{
+  "result": {
+    "status": "complete",
+    "policy_updates": 0,
+    "diagnostic_classifier_updates": 400,
+    "engine_episodes": 0,
+    "folds": [
+      {
+        "name": "train-r38-source-011",
+        "train": {
+          "positive_n": 4,
+          "positive_correct": 4,
+          "positive_probs": [
+            0.9756972789764404,
+            0.9877298474311829,
+            0.9867063164710999,
+            0.9529364109039307
+          ],
+          "negative_n": 14096,
+          "false_positives": 12,
+          "negative_fpr": 0.000851305334846765,
+          "false_positive_examples": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 88,
+              "group": "train-r38-source-013",
+              "probability": 0.9469509720802307
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 91,
+              "group": "train-r38-source-013",
+              "probability": 0.7890597581863403
+            },
+            {
+              "episode": "correction-r07-fresh-r07-005-premature-stop",
+              "frame": 53,
+              "group": "train-r07-source-005",
+              "probability": 0.7694713473320007
+            },
+            {
+              "episode": "correction-r07-fresh-r07-005-premature-stop",
+              "frame": 54,
+              "group": "train-r07-source-005",
+              "probability": 0.7195222973823547
+            },
+            {
+              "episode": "correction-r07-fresh-r07-005-premature-stop",
+              "frame": 56,
+              "group": "train-r07-source-005",
+              "probability": 0.705464780330658
+            },
+            {
+              "episode": "correction-r07-fresh-r07-005-premature-stop",
+              "frame": 55,
+              "group": "train-r07-source-005",
+              "probability": 0.6928794384002686
+            },
+            {
+              "episode": "train-017",
+              "frame": 87,
+              "group": "train-source-017",
+              "probability": 0.5835025906562805
+            },
+            {
+              "episode": "correction-train-002-early-divergence",
+              "frame": 84,
+              "group": "train-source-002",
+              "probability": 0.5681767463684082
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 92,
+              "group": "train-r38-source-013",
+              "probability": 0.5594573020935059
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 131,
+              "group": "train-r38-source-013",
+              "probability": 0.5250990390777588
+            }
+          ]
+        },
+        "updates": 200,
+        "loss": 0.17902114987373352,
+        "held": {
+          "positive_n": 5,
+          "positive_correct": 5,
+          "positive_probs": [
+            0.8659841418266296,
+            0.7503236532211304,
+            0.6590637564659119,
+            0.700127363204956,
+            0.5034878253936768
+          ],
+          "negative_n": 2893,
+          "false_positives": 7,
+          "negative_fpr": 0.0024196335983408227,
+          "false_positive_examples": [
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 80,
+              "group": "train-r38-source-011",
+              "probability": 0.8519483208656311
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 79,
+              "group": "train-r38-source-011",
+              "probability": 0.7073439955711365
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 81,
+              "group": "train-r38-source-011",
+              "probability": 0.6666814088821411
+            },
+            {
+              "episode": "train-077",
+              "frame": 76,
+              "group": "train-source-077",
+              "probability": 0.5231900811195374
+            },
+            {
+              "episode": "train-065",
+              "frame": 99,
+              "group": "train-source-065",
+              "probability": 0.5224865078926086
+            },
+            {
+              "episode": "train-053",
+              "frame": 49,
+              "group": "train-source-053",
+              "probability": 0.5076293349266052
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 82,
+              "group": "train-r38-source-011",
+              "probability": 0.5010440349578857
+            }
+          ]
+        },
+        "first_held_positive": {
+          "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+          "frame": 73,
+          "probability": 0.8659841418266296,
+          "predicted": true
+        }
+      },
+      {
+        "name": "train-r38-source-013",
+        "train": {
+          "positive_n": 5,
+          "positive_correct": 5,
+          "positive_probs": [
+            0.9755128026008606,
+            0.9842950105667114,
+            0.9766209125518799,
+            0.9540819525718689,
+            0.9602687358856201
+          ],
+          "negative_n": 14080,
+          "false_positives": 6,
+          "negative_fpr": 0.0004261363636363636,
+          "false_positive_examples": [
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 79,
+              "group": "train-r38-source-011",
+              "probability": 0.9564318060874939
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 80,
+              "group": "train-r38-source-011",
+              "probability": 0.8741816878318787
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 81,
+              "group": "train-r38-source-011",
+              "probability": 0.7103692293167114
+            },
+            {
+              "episode": "correction-r07-fresh-r07-005-premature-stop",
+              "frame": 53,
+              "group": "train-r07-source-005",
+              "probability": 0.6157726645469666
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+              "frame": 82,
+              "group": "train-r38-source-011",
+              "probability": 0.5301672220230103
+            },
+            {
+              "episode": "correction-r07-fresh-r07-005-premature-stop",
+              "frame": 61,
+              "group": "train-r07-source-005",
+              "probability": 0.5256460905075073
+            }
+          ]
+        },
+        "updates": 200,
+        "loss": 0.18037854135036469,
+        "held": {
+          "positive_n": 4,
+          "positive_correct": 4,
+          "positive_probs": [
+            0.941743791103363,
+            0.8445624113082886,
+            0.905105471611023,
+            0.5621105432510376
+          ],
+          "negative_n": 2909,
+          "false_positives": 8,
+          "negative_fpr": 0.002750085940185631,
+          "false_positive_examples": [
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 88,
+              "group": "train-r38-source-013",
+              "probability": 0.8366042375564575
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 91,
+              "group": "train-r38-source-013",
+              "probability": 0.6725121140480042
+            },
+            {
+              "episode": "train-053",
+              "frame": 49,
+              "group": "train-source-053",
+              "probability": 0.5950949788093567
+            },
+            {
+              "episode": "train-053",
+              "frame": 41,
+              "group": "train-source-053",
+              "probability": 0.5718022584915161
+            },
+            {
+              "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+              "frame": 92,
+              "group": "train-r38-source-013",
+              "probability": 0.5404182076454163
+            },
+            {
+              "episode": "train-053",
+              "frame": 39,
+              "group": "train-source-053",
+              "probability": 0.5269389748573303
+            },
+            {
+              "episode": "train-053",
+              "frame": 30,
+              "group": "train-source-053",
+              "probability": 0.5204832553863525
+            },
+            {
+              "episode": "train-053",
+              "frame": 43,
+              "group": "train-source-053",
+              "probability": 0.506605863571167
+            }
+          ]
+        },
+        "first_held_positive": {
+          "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+          "frame": 85,
+          "probability": 0.941743791103363,
+          "predicted": true
+        }
+      }
+    ],
+    "precision_gate": false,
+    "full": null,
+    "descriptor_sha256": "6797d19e015d9c729b75297cf9f798fd524133e0c9ec487a186988cbb6056ee4",
+    "parent_sha256": "591e15e635ff13328f6433fb0fba858b8abbed5c444ca9ce9be2cd71c008bce3",
+    "manifest_sha256": "cd8c4033759b270ddf33a7ab5f57e58b22da8077f4f642c6a5f7bebcb46b6d59",
+    "seconds": 3.17879325337708,
+    "recipe": {
+      "positive_mixture": 0.1,
+      "negative_mixture": 0.9,
+      "max_updates_per_fit": 200,
+      "max_fits": 3,
+      "learning_rate": 0.01,
+      "weight_decay": 0.01,
+      "clip": 1.0,
+      "threshold": 0.5
+    },
+    "limitation": "Same consumed TRAIN internal folds, not final validation; no navigation candidate or gameplay claim; no automatic integration.",
+    "frozen": {
+      "source_sha256": "fd3c7c279b4ac758cc55a17ac43f52450f3ec576a855a4d2cf91783dd191b41b",
+      "runner_sha256": "34ec2eaeb9e17ec417153d9c5d45b987f2686bf004c09547dfdfaba6f4d0aa26",
+      "parent_run": "r46-motion-feasibility",
+      "max_seconds": 120,
+      "policy_updates": 0,
+      "diagnostic_classifier_max_updates": 600,
+      "engine_episodes": 0,
+      "retry_limit": 1,
+      "comparison": "same fused inputs, positive/negative cost 0.1/0.9 only",
+      "folds": 2,
+      "threshold": 0.5,
+      "negative_fpr_limit": 0.001
+    },
+    "run_seconds": 5.442848909646273,
+    "ledger": [
+      {
+        "stage": "audit",
+        "seconds": 5.382024487480521,
+        "exit_code": 0
+      }
+    ]
+  },
+  "wait": {
+    "wait_started_at": "2026-12-08T03:11:00.411325+00:00",
+    "returned_at": "2026-12-08T03:11:00.411556+00:00",
+    "wait_seconds": 0.0002472810447216034,
+    "planned_seconds": 45,
+    "trigger": "completion",
+    "launch": {
+      "pid": 30485,
+      "started_at": "2026-12-08T03:10:38.652493+00:00",
+      "source_sha256": "fd3c7c279b4ac758cc55a17ac43f52450f3ec576a855a4d2cf91783dd191b41b",
+      "runner_sha256": "34ec2eaeb9e17ec417153d9c5d45b987f2686bf004c09547dfdfaba6f4d0aa26",
+      "guard_seconds": 118,
+      "learning_updates_limit": 0,
+      "recovery_index": 0
+    },
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 6.433552218601108
+    }
+  }
+}

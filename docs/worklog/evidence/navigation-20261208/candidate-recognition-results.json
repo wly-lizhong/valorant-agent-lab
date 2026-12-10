@@ -1,0 +1,263 @@
+{
+  "status": "complete",
+  "frozen": {
+    "source_sha256": "7a5344b5cad6408ee6315ee5c832590343a3b718c7ebf6afa09438de627b0873",
+    "runner_sha256": "6e3e3eecbf550b130111bcfea653c3dbb2b08a6cb52a0ef5b2b0983386bafeeb",
+    "model_sha256": "cc1adf39ec22deb9d8068b486c3acf7a978284a6915ce37e2553588219248dba",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+    "panel_sha256": "52d961b87cc79344b668cb1c21ef5da64dbb5e12d00b83aecbf16c9c201f8ef3",
+    "learning_updates": 0,
+    "max_seconds": 600,
+    "max_engine_games": 16,
+    "max_evaluation_seconds": 350,
+    "engineering_retries": 1,
+    "default_changed": false,
+    "unique_change": "R33 same weights, validated R34 region-v2 instead of prior conservative region",
+    "comparison": "R33 original9/16; E08 same region10/16; same consumed dev, not sealed",
+    "gate": "success>=11 and parent successes retained>=9; old candidate successes all retained; false/rule0; successful stall<=3s turn<=360deg; no promotion without independent confirmation and realtime"
+  },
+  "metrics": {
+    "old_success": 9,
+    "success": 12,
+    "retained_parent": 10,
+    "lost_parent": [],
+    "gained_vs_old": [
+      "dev-003",
+      "dev-011",
+      "dev-015"
+    ],
+    "lost_vs_old": [],
+    "false_arrivals": 0,
+    "rule_interventions": 0,
+    "max_success_stall": 7.750040200000001,
+    "max_success_turn": 301.9987760000002
+  },
+  "gate_passed": false,
+  "learning_updates": 0,
+  "unchanged": true,
+  "default_changed": false,
+  "seconds": 143.0727121718228,
+  "evaluation_seconds": 142.94905153475702,
+  "gpu": {
+    "samples": 129,
+    "mean": 21.837209302325583,
+    "peak_memory_mib": 710.0
+  },
+  "episodes": [
+    {
+      "id": "dev-000",
+      "strict_success": true,
+      "reason": "arrived",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 57,
+      "longest_no_displacement_seconds": 0.6999993,
+      "total_absolute_turn_degrees": 31.99970000000002,
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-001",
+      "strict_success": true,
+      "reason": "arrived",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 193,
+      "longest_no_displacement_seconds": 7.750040200000001,
+      "total_absolute_turn_degrees": 99.00102999999996,
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-002",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 278,
+      "longest_no_displacement_seconds": 8.099939299999999,
+      "total_absolute_turn_degrees": 169.00079812000016,
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-003",
+      "strict_success": true,
+      "reason": "arrived",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 87,
+      "longest_no_displacement_seconds": 0.8000039999999999,
+      "total_absolute_turn_degrees": 170.99946000000003,
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-004",
+      "strict_success": true,
+      "reason": "arrived",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 66,
+      "longest_no_displacement_seconds": 0.7499993000000003,
+      "total_absolute_turn_degrees": 106.99987999999993,
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-005",
+      "strict_success": true,
+      "reason": "arrived",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 138,
+      "longest_no_displacement_seconds": 0.6500086999999999,
+      "total_absolute_turn_degrees": 240.00031040000016,
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-006",
+      "strict_success": true,
+      "reason": "arrived",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 98,
+      "longest_no_displacement_seconds": 0.8500113999999996,
+      "total_absolute_turn_degrees": 147.99994,
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-007",
+      "strict_success": true,
+      "reason": "arrived",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 136,
+      "longest_no_displacement_seconds": 0.7000093000000005,
+      "total_absolute_turn_degrees": 181.50022299999986,
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-008",
+      "strict_success": true,
+      "reason": "arrived",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 67,
+      "longest_no_displacement_seconds": 0.6499994,
+      "total_absolute_turn_degrees": 155.99971,
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-009",
+      "strict_success": true,
+      "reason": "arrived",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 107,
+      "longest_no_displacement_seconds": 0.7000093999999999,
+      "total_absolute_turn_degrees": 301.9987760000002,
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-010",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 189,
+      "longest_no_displacement_seconds": 8.1000276,
+      "total_absolute_turn_degrees": 111.00028699999993,
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-011",
+      "strict_success": true,
+      "reason": "arrived",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 134,
+      "longest_no_displacement_seconds": 0.7500100000000005,
+      "total_absolute_turn_degrees": 285.99904599999996,
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-012",
+      "strict_success": true,
+      "reason": "arrived",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 69,
+      "longest_no_displacement_seconds": 0.7499992999999998,
+      "total_absolute_turn_degrees": 129.99974700000004,
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-013",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 162,
+      "longest_no_displacement_seconds": 8.050047996,
+      "total_absolute_turn_degrees": 0.0,
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-014",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 304,
+      "longest_no_displacement_seconds": 8.5999086,
+      "total_absolute_turn_degrees": 46.999139999999954,
+      "recovery_interventions": 0
+    },
+    {
+      "id": "dev-015",
+      "strict_success": true,
+      "reason": "arrived",
+      "false_arrival": false,
+      "elapsed_seconds": null,
+      "steps": 108,
+      "longest_no_displacement_seconds": 0.7500100999999999,
+      "total_absolute_turn_degrees": 253.50047999999975,
+      "recovery_interventions": 0
+    }
+  ],
+  "launch": {
+    "pid": 14081,
+    "started_at": "2026-12-08T00:15:43.787347+00:00",
+    "source_sha256": "7a5344b5cad6408ee6315ee5c832590343a3b718c7ebf6afa09438de627b0873",
+    "runner_sha256": "6e3e3eecbf550b130111bcfea653c3dbb2b08a6cb52a0ef5b2b0983386bafeeb",
+    "guard_seconds": 599,
+    "learning_updates": 0
+  },
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 143.97310766763985
+  },
+  "wait": {
+    "wait_started_at": "2026-12-08T00:16:17.655420+00:00",
+    "planned_check_at": "2026-12-08T00:20:43.787347+00:00",
+    "run_id": "r36-candidate-recognition",
+    "checks": "exit marker and owned PID only",
+    "returned_at": "2026-12-08T00:18:08.781102+00:00",
+    "wait_seconds": 111.125711,
+    "trigger_reason": "completion_marker",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 143.97310766763985
+    }
+  },
+  "preparation": {
+    "compute_seconds": 0.019859574735164642
+  }
+}

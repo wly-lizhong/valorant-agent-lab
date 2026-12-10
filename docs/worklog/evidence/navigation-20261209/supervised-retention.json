@@ -1,0 +1,65 @@
+{
+  "status": "complete",
+  "source_sha256": "0ad6310b1559a3cc1b0572ab923a5e9ef324344dcaf092d1d4aa76931d48627f",
+  "model_sha256": "7786fa5e7920dbb866cee6bb68d56af85a852c4a8e7dfb9fc72e4722546d6f95",
+  "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+  "updates": 128,
+  "presentations": 24838,
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 0,
+      "exit_code": 0,
+      "reused_same_model_modules": true
+    },
+    {
+      "stage": "fit",
+      "seconds": 69.50606377609074,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-continuation",
+      "seconds": 13.665156887844205,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-return",
+      "seconds": 15.164205837994814,
+      "exit_code": 0
+    }
+  ],
+  "wait": {
+    "started_at": "2026-12-09T04:15:37.767762+00:00",
+    "returned_at": "2026-12-09T04:17:11.878543+00:00",
+    "wait_seconds": 94.11081869527698,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 102.47838152013719
+    }
+  },
+  "mechanism": {
+    "passed": false,
+    "backward": {
+      "n": 9,
+      "forward_correct": 7,
+      "mode_correct": 9,
+      "yaw_correct": 3,
+      "full_noop_predicted": 0
+    },
+    "opposite_yaw": 3
+  },
+  "continuation": {
+    "edges": [
+      true,
+      true
+    ],
+    "first_five_correct": 8,
+    "total": 10
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "kind": "new-train-source-actual-failure-corrections",
+  "checked_at_utc": "2026-12-07T23:14:54.094268+00:00",
+  "launch": {
+    "pid": 7606,
+    "started_at": "2026-12-07T23:06:36.194223+00:00",
+    "source_sha256": "48650cbf39bcd007639686137d850af138d358a2cf273c5df1c6d60065c20292",
+    "runner_sha256": "f07e6cd045a2a9c3abc673de519a2c4e0ca07bcab7de7393d92bc0c997d355ab",
+    "max_seconds": 1800
+  },
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 233.78774979524314
+  },
+  "source_unchanged": true,
+  "model_unchanged": true,
+  "new_groups": 8,
+  "new_expert_frames": 135,
+  "total_episodes": 346,
+  "manifest_sha256": "70dd9b637e7b7414195e09da8dba28e76ca5f939c7e789ca34c8e1063c2c65ff",
+  "learning_gate": true,
+  "ledger": [
+    {
+      "stage": "contexts",
+      "seconds": 126.63819803670049,
+      "exit_code": 0
+    },
+    {
+      "stage": "corrections-0",
+      "seconds": 32.36767411790788,
+      "exit_code": 0
+    },
+    {
+      "stage": "corrections-1",
+      "seconds": 33.026309091597795,
+      "exit_code": 0
+    },
+    {
+      "stage": "corrections-2",
+      "seconds": 40.442692913115025,
+      "exit_code": 0
+    }
+  ],
+  "learning_updates": 0,
+  "contexts": {
+    "completed": 24,
+    "success": 16,
+    "false_arrivals": 0
+  },
+  "suffixes": [
+    {
+      "id": "correction-r320-near-1-0-1-premature-stop",
+      "source_id": "near-1-0-1",
+      "source_group_id": "train-source-001",
+      "cut": 16,
+      "prefix_frames": 16,
+      "handoff_frames": 1,
+      "strict_success": true,
+      "false_arrival": false,
+      "teacher_recoveries": 0,
+      "replay_verified": true,
+      "source_model_sha256": "977b2e4ae1ed13123b83c66b33945492bcdf51ceb374ecdf96456b3b90653cfa",
+      "source_context_sha256": "6e4805fc0756afef59b86900471666adcc630f64b97ba0a9b74553784730a2a3"
+    },
+    {
+      "id": "correction-r320-near-1-1-2-premature-stop",
+      "source_id": "near-1-1-2",
+      "source_group_id": "train-source-005",
+      "cut": 13,
+      "prefix_frames": 13,
+      "handoff_frames": 1,
+      "strict_success": true,
+      "false_arrival": false,
+      "teacher_recoveries": 0,
+      "replay_verified": true,
+      "source_model_sha256": "977b2e4ae1ed13123b83c66b33945492bcdf51ceb374ecdf96456b3b90653cfa",
+      "source_context_sha256": "a98ee6de5e43d73978600181e80702d5f8e9cc5884c95a8c70b7f094bc3b8d03"
+    },
+    {
+      "id": "correction-r321-near-1-4-1-premature-stop",
+      "source_id": "near-1-4-1",
+      "source_group_id": "train-source-017",
+      "cut": 10,
+      "prefix_frames": 10,
+      "handoff_frames": 1,
+      "strict_success": true,
+      "false_arrival": false,
+      "teacher_recoveries": 0,
+      "replay_verified": true,
+      "source_model_sha256": "977b2e4ae1ed13123b83c66b33945492bcdf51ceb374ecdf96456b3b90653cfa",
+      "source_context_sha256": "afa4356a14464e843f49f4fce0182cbc33d9cfa9ad60c6ef6117b6a9248667bb"
+    },
+    {
+      "id": "correction-r321-near-3-3-2-premature-stop",
+      "source_id": "near-3-3-2",
+      "source_group_id": "train-source-027",
+      "cut": 13,
+      "prefix_frames": 13,
+      "handoff_frames": 1,
+      "strict_success": true,
+      "false_arrival": false,
+      "teacher_recoveries": 0,
+      "replay_verified": true,
+      "source_model_sha256": "977b2e4ae1ed13123b83c66b33945492bcdf51ceb374ecdf96456b3b90653cfa",
+      "source_context_sha256": "1f285ebd0c8fbf0dc23dcc0b3972a964672ced78fd51f7ce897dcea490662841"
+    },
+    {
+      "id": "correction-r322-near-2-4-2-premature-stop",
+      "source_id": "near-2-4-2",
+      "source_group_id": "train-source-034",
+      "cut": 10,
+      "prefix_frames": 10,
+      "handoff_frames": 1,
+      "strict_success": true,
+      "false_arrival": false,
+      "teacher_recoveries": 0,
+      "replay_verified": true,
+      "source_model_sha256": "977b2e4ae1ed13123b83c66b33945492bcdf51ceb374ecdf96456b3b90653cfa",
+      "source_context_sha256": "79fdec13251d9e2b247adea8997548dde156a01c5b1ac8827db6bd8e2804ec47"
+    },
+    {
+      "id": "correction-r322-near-3-4-3-premature-stop",
+      "source_id": "near-3-4-3",
+      "source_group_id": "train-source-035",
+      "cut": 15,
+      "prefix_frames": 15,
+      "handoff_frames": 1,
+      "strict_success": true,
+      "false_arrival": false,
+      "teacher_recoveries": 0,
+      "replay_verified": true,
+      "source_model_sha256": "977b2e4ae1ed13123b83c66b33945492bcdf51ceb374ecdf96456b3b90653cfa",
+      "source_context_sha256": "790597f08fedc72540636fc426b42476ccb787d0163c10aaec979a5de2b3bb48"
+    },
+    {
+      "id": "correction-r322-near-3-6-1-premature-stop",
+      "source_id": "near-3-6-1",
+      "source_group_id": "train-source-051",
+      "cut": 13,
+      "prefix_frames": 13,
+      "handoff_frames": 1,
+      "strict_success": true,
+      "false_arrival": false,
+      "teacher_recoveries": 0,
+      "replay_verified": true,
+      "source_model_sha256": "977b2e4ae1ed13123b83c66b33945492bcdf51ceb374ecdf96456b3b90653cfa",
+      "source_context_sha256": "ed3e2adca8c3cb300b2ba299f1d9ef7f7453b0a7a95444d7bc203fac4d90f6b4"
+    },
+    {
+      "id": "correction-r322-near-3-7-2-premature-stop",
+      "source_id": "near-3-7-2",
+      "source_group_id": "train-source-059",
+      "cut": 13,
+      "prefix_frames": 13,
+      "handoff_frames": 1,
+      "strict_success": true,
+      "false_arrival": false,
+      "teacher_recoveries": 0,
+      "replay_verified": true,
+      "source_model_sha256": "977b2e4ae1ed13123b83c66b33945492bcdf51ceb374ecdf96456b3b90653cfa",
+      "source_context_sha256": "6feb38a421dde20e26a6e8f5c8bde5094f8b108bf2d2de71614e9d1a1b066874"
+    }
+  ]
+}

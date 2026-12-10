@@ -1,0 +1,3858 @@
+{
+  "status": "complete",
+  "optimizer_updates": 0,
+  "engine_episodes": 0,
+  "models_unchanged": true,
+  "models": {
+    "parent10": {
+      "path": "runs/navigation-continuous-20261207/r19-learned-parking/recovery-r1/fit/checkpoint-parking-v6.pt",
+      "sha256": "69d5e71294694a8cd99f6e385062dd45f129f1cc1ec5777d51715113ce88b84b"
+    },
+    "control8": {
+      "path": "runs/navigation-continuous-20261207/r21-travel-factorization/all-expert/checkpoint-last-v7.pt",
+      "sha256": "0f2df8ce94a9c71aa6033ad2cb779f2ccb4dea164b7f542841352e4d161f1356"
+    },
+    "coverage6": {
+      "path": "runs/navigation-continuous-20261207/r23-near-goal-coverage/fit/checkpoint-last-v7.pt",
+      "sha256": "a41f4fdf81dd84598e83507e1e4c035f495336f2a879dc2e2feee8a6a21d6148"
+    }
+  },
+  "manifest_sha256": "87004c59b2d5fa9f6a61c442930031b2c3e190f3754fa76d2e540faaa5e701fb",
+  "episodes": 461,
+  "summary": {
+    "other_old": {
+      "parent10": {
+        "free": {
+          "all": {
+            "n": 12191,
+            "head_accuracy": [
+              0.9942580592240177,
+              1.0,
+              0.9937658928717906,
+              0.9701419079648921
+            ],
+            "joint_accuracy": 0.9607087195472069
+          },
+          "turn": {
+            "n": 3540,
+            "head_accuracy": [
+              0.981638418079096,
+              1.0,
+              0.9912429378531074,
+              0.9822033898305085
+            ],
+            "joint_accuracy": 0.9598870056497175,
+            "direction_accuracy": 0.9867231638418079,
+            "missed_zero": 40,
+            "absolute_degree_error": 0.059322033898305086
+          },
+          "changed": {
+            "n": 3498,
+            "head_accuracy": [
+              0.9939965694682675,
+              1.0,
+              0.9879931389365352,
+              0.9419668381932533
+            ],
+            "joint_accuracy": 0.9299599771297884
+          },
+          "stop": {
+            "n": 2958,
+            "head_accuracy": [
+              0.9983096686950642,
+              1.0,
+              0.9983096686950642,
+              0.9993238674780257
+            ],
+            "joint_accuracy": 0.9983096686950642
+          },
+          "yaw_confusion": [
+            [
+              806,
+              5,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              382,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              675,
+              0,
+              34,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              127,
+              0,
+              8350,
+              0,
+              142,
+              20,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              551,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              287,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              3,
+              0,
+              0,
+              2,
+              776
+            ]
+          ],
+          "false_turns": 301,
+          "stop_detection": {
+            "tp": 2953,
+            "fp": 3,
+            "fn": 5,
+            "f1": 0.9986472776462632
+          },
+          "near_small_bearing": {
+            "n": 2090,
+            "forward_correct": 2070,
+            "yaw_correct": 1999,
+            "full_noop_predicted": 0
+          },
+          "starting": {
+            "n": 257,
+            "forward_correct": 256,
+            "yaw_correct": 255,
+            "full_noop_predicted": 0
+          },
+          "braking": {
+            "n": 245,
+            "forward_correct": 225,
+            "yaw_correct": 242,
+            "full_noop_predicted": 172
+          },
+          "wrong_stop_distance": {
+            "n": 0,
+            "values_metres": []
+          }
+        },
+        "teacher_heads": {
+          "all": {
+            "n": 12191,
+            "head_accuracy": [
+              0.9942580592240177,
+              1.0,
+              0.9949963087523583,
+              0.9707161020424904
+            ],
+            "joint_accuracy": 0.9607087195472069
+          },
+          "turn": {
+            "n": 3540,
+            "head_accuracy": [
+              0.981638418079096,
+              1.0,
+              0.9943502824858758,
+              0.9819209039548022
+            ],
+            "joint_accuracy": 0.9598870056497175,
+            "direction_accuracy": 0.9864406779661017,
+            "missed_zero": 41,
+            "absolute_degree_error": 0.0596045197740113
+          },
+          "changed": {
+            "n": 3498,
+            "head_accuracy": [
+              0.9939965694682675,
+              1.0,
+              0.9911377930245855,
+              0.9422527158376215
+            ],
+            "joint_accuracy": 0.9299599771297884
+          },
+          "stop": {
+            "n": 2958,
+            "head_accuracy": [
+              0.9983096686950642,
+              1.0,
+              0.9996619337390128,
+              1.0
+            ],
+            "joint_accuracy": 0.9983096686950642
+          },
+          "yaw_confusion": [
+            [
+              806,
+              5,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              382,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              674,
+              0,
+              35,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              127,
+              0,
+              8358,
+              0,
+              134,
+              20,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              551,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              287,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              3,
+              0,
+              0,
+              2,
+              776
+            ]
+          ],
+          "false_turns": 293,
+          "stop_detection": {
+            "tp": 2953,
+            "fp": 3,
+            "fn": 5,
+            "f1": 0.9986472776462632
+          },
+          "near_small_bearing": {
+            "n": 2090,
+            "forward_correct": 2070,
+            "yaw_correct": 2002,
+            "full_noop_predicted": 0
+          },
+          "starting": {
+            "n": 257,
+            "forward_correct": 256,
+            "yaw_correct": 255,
+            "full_noop_predicted": 0
+          },
+          "braking": {
+            "n": 245,
+            "forward_correct": 225,
+            "yaw_correct": 244,
+            "full_noop_predicted": 172
+          },
+          "wrong_stop_distance": {
+            "n": 0,
+            "values_metres": []
+          }
+        }
+      },
+      "control8": {
+        "free": {
+          "all": {
+            "n": 12191,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              0.9999179722746289,
+              0.9952423919284719
+            ],
+            "joint_accuracy": 0.9951603642031006
+          },
+          "turn": {
+            "n": 3540,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.9988700564971752
+            ],
+            "joint_accuracy": 0.9988700564971752,
+            "direction_accuracy": 0.9988700564971752,
+            "missed_zero": 4,
+            "absolute_degree_error": 0.0011299435028248588
+          },
+          "changed": {
+            "n": 3498,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              0.9997141223556318,
+              0.9925671812464265
+            ],
+            "joint_accuracy": 0.9922813036020584
+          },
+          "stop": {
+            "n": 2958,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "joint_accuracy": 1.0
+          },
+          "yaw_confusion": [
+            [
+              812,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              386,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              716,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              40,
+              0,
+              8597,
+              0,
+              12,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              552,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              288,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              782
+            ]
+          ],
+          "false_turns": 54,
+          "stop_detection": {
+            "tp": 2958,
+            "fp": 0,
+            "fn": 0,
+            "f1": 1.0
+          },
+          "near_small_bearing": {
+            "n": 2090,
+            "forward_correct": 2090,
+            "yaw_correct": 2067,
+            "full_noop_predicted": 0
+          },
+          "starting": {
+            "n": 257,
+            "forward_correct": 257,
+            "yaw_correct": 257,
+            "full_noop_predicted": 0
+          },
+          "braking": {
+            "n": 245,
+            "forward_correct": 245,
+            "yaw_correct": 245,
+            "full_noop_predicted": 177
+          },
+          "wrong_stop_distance": {
+            "n": 0,
+            "values_metres": []
+          }
+        },
+        "teacher_heads": {
+          "all": {
+            "n": 12191,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              0.9999179722746289,
+              0.9952423919284719
+            ],
+            "joint_accuracy": 0.9951603642031006
+          },
+          "turn": {
+            "n": 3540,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.9988700564971752
+            ],
+            "joint_accuracy": 0.9988700564971752,
+            "direction_accuracy": 0.9988700564971752,
+            "missed_zero": 4,
+            "absolute_degree_error": 0.0011299435028248588
+          },
+          "changed": {
+            "n": 3498,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              0.9997141223556318,
+              0.9925671812464265
+            ],
+            "joint_accuracy": 0.9922813036020584
+          },
+          "stop": {
+            "n": 2958,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "joint_accuracy": 1.0
+          },
+          "yaw_confusion": [
+            [
+              812,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              386,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              716,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              40,
+              0,
+              8597,
+              0,
+              12,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              552,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              288,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              782
+            ]
+          ],
+          "false_turns": 54,
+          "stop_detection": {
+            "tp": 2958,
+            "fp": 0,
+            "fn": 0,
+            "f1": 1.0
+          },
+          "near_small_bearing": {
+            "n": 2090,
+            "forward_correct": 2090,
+            "yaw_correct": 2067,
+            "full_noop_predicted": 0
+          },
+          "starting": {
+            "n": 257,
+            "forward_correct": 257,
+            "yaw_correct": 257,
+            "full_noop_predicted": 0
+          },
+          "braking": {
+            "n": 245,
+            "forward_correct": 245,
+            "yaw_correct": 245,
+            "full_noop_predicted": 177
+          },
+          "wrong_stop_distance": {
+            "n": 0,
+            "values_metres": []
+          }
+        }
+      },
+      "coverage6": {
+        "free": {
+          "all": {
+            "n": 12191,
+            "head_accuracy": [
+              0.999507833647773,
+              1.0,
+              0.9990156672955459,
+              0.9885981461734066
+            ],
+            "joint_accuracy": 0.9875317857435814
+          },
+          "turn": {
+            "n": 3540,
+            "head_accuracy": [
+              0.9991525423728813,
+              1.0,
+              0.998587570621469,
+              0.996045197740113
+            ],
+            "joint_accuracy": 0.9940677966101695,
+            "direction_accuracy": 0.997457627118644,
+            "missed_zero": 9,
+            "absolute_degree_error": 0.011016949152542373
+          },
+          "changed": {
+            "n": 3498,
+            "head_accuracy": [
+              0.998570611778159,
+              1.0,
+              0.9965694682675815,
+              0.9797026872498571
+            ],
+            "joint_accuracy": 0.9762721555174385
+          },
+          "stop": {
+            "n": 2958,
+            "head_accuracy": [
+              0.9993238674780257,
+              1.0,
+              0.9993238674780257,
+              0.9996619337390128
+            ],
+            "joint_accuracy": 0.9993238674780257
+          },
+          "yaw_confusion": [
+            [
+              809,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              386,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              710,
+              0,
+              7,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              75,
+              0,
+              8526,
+              0,
+              34,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              552,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              287,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              782
+            ]
+          ],
+          "false_turns": 125,
+          "stop_detection": {
+            "tp": 2956,
+            "fp": 1,
+            "fn": 2,
+            "f1": 0.9994928148774302
+          },
+          "near_small_bearing": {
+            "n": 2090,
+            "forward_correct": 2086,
+            "yaw_correct": 2028,
+            "full_noop_predicted": 1
+          },
+          "starting": {
+            "n": 257,
+            "forward_correct": 256,
+            "yaw_correct": 256,
+            "full_noop_predicted": 0
+          },
+          "braking": {
+            "n": 245,
+            "forward_correct": 243,
+            "yaw_correct": 244,
+            "full_noop_predicted": 175
+          },
+          "wrong_stop_distance": {
+            "n": 1,
+            "values_metres": [
+              0.578222393989563
+            ]
+          }
+        },
+        "teacher_heads": {
+          "all": {
+            "n": 12191,
+            "head_accuracy": [
+              0.999507833647773,
+              1.0,
+              0.9993437781970306,
+              0.9885981461734066
+            ],
+            "joint_accuracy": 0.9875317857435814
+          },
+          "turn": {
+            "n": 3540,
+            "head_accuracy": [
+              0.9991525423728813,
+              1.0,
+              0.9988700564971752,
+              0.996045197740113
+            ],
+            "joint_accuracy": 0.9940677966101695,
+            "direction_accuracy": 0.997457627118644,
+            "missed_zero": 9,
+            "absolute_degree_error": 0.011016949152542373
+          },
+          "changed": {
+            "n": 3498,
+            "head_accuracy": [
+              0.998570611778159,
+              1.0,
+              0.9977129788450543,
+              0.9797026872498571
+            ],
+            "joint_accuracy": 0.9762721555174385
+          },
+          "stop": {
+            "n": 2958,
+            "head_accuracy": [
+              0.9993238674780257,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "joint_accuracy": 0.9993238674780257
+          },
+          "yaw_confusion": [
+            [
+              809,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              386,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              710,
+              0,
+              7,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              76,
+              0,
+              8526,
+              0,
+              33,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              552,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              287,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              782
+            ]
+          ],
+          "false_turns": 125,
+          "stop_detection": {
+            "tp": 2956,
+            "fp": 1,
+            "fn": 2,
+            "f1": 0.9994928148774302
+          },
+          "near_small_bearing": {
+            "n": 2090,
+            "forward_correct": 2086,
+            "yaw_correct": 2027,
+            "full_noop_predicted": 1
+          },
+          "starting": {
+            "n": 257,
+            "forward_correct": 256,
+            "yaw_correct": 256,
+            "full_noop_predicted": 0
+          },
+          "braking": {
+            "n": 245,
+            "forward_correct": 243,
+            "yaw_correct": 245,
+            "full_noop_predicted": 175
+          },
+          "wrong_stop_distance": {
+            "n": 1,
+            "values_metres": [
+              0.578222393989563
+            ]
+          }
+        }
+      }
+    },
+    "local_old": {
+      "parent10": {
+        "free": {
+          "all": {
+            "n": 4148,
+            "head_accuracy": [
+              0.9893924783027965,
+              1.0,
+              0.9922854387656702,
+              0.9599807135969142
+            ],
+            "joint_accuracy": 0.9484088717454194
+          },
+          "turn": {
+            "n": 1628,
+            "head_accuracy": [
+              0.976044226044226,
+              1.0,
+              0.9907862407862408,
+              0.9864864864864865
+            ],
+            "joint_accuracy": 0.9631449631449631,
+            "direction_accuracy": 0.9957002457002457,
+            "missed_zero": 7,
+            "absolute_degree_error": 0.060196560196560195
+          },
+          "changed": {
+            "n": 1082,
+            "head_accuracy": [
+              0.9916820702402958,
+              1.0,
+              0.9842883548983364,
+              0.9011090573012939
+            ],
+            "joint_accuracy": 0.8918669131238447
+          },
+          "stop": {
+            "n": 1881,
+            "head_accuracy": [
+              0.9984051036682615,
+              1.0,
+              0.9984051036682615,
+              0.998936735778841
+            ],
+            "joint_accuracy": 0.9984051036682615
+          },
+          "yaw_confusion": [
+            [
+              577,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              82,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              151,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              58,
+              0,
+              2376,
+              0,
+              79,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              161,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              65,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              5,
+              570
+            ]
+          ],
+          "false_turns": 144,
+          "stop_detection": {
+            "tp": 1878,
+            "fp": 6,
+            "fn": 3,
+            "f1": 0.9976095617529881
+          },
+          "near_small_bearing": {
+            "n": 1166,
+            "forward_correct": 1142,
+            "yaw_correct": 1034,
+            "full_noop_predicted": 6
+          },
+          "starting": {
+            "n": 128,
+            "forward_correct": 128,
+            "yaw_correct": 124,
+            "full_noop_predicted": 0
+          },
+          "braking": {
+            "n": 128,
+            "forward_correct": 125,
+            "yaw_correct": 126,
+            "full_noop_predicted": 125
+          },
+          "wrong_stop_distance": {
+            "n": 6,
+            "values_metres": [
+              0.6921195983886719,
+              0.5294283032417297,
+              0.691878616809845,
+              0.5288236141204834,
+              0.6556358337402344,
+              0.6552367210388184
+            ]
+          }
+        },
+        "teacher_heads": {
+          "all": {
+            "n": 4148,
+            "head_accuracy": [
+              0.9893924783027965,
+              1.0,
+              0.996142719382835,
+              0.9611861137897783
+            ],
+            "joint_accuracy": 0.9484088717454194
+          },
+          "turn": {
+            "n": 1628,
+            "head_accuracy": [
+              0.976044226044226,
+              1.0,
+              0.9975429975429976,
+              0.9889434889434889
+            ],
+            "joint_accuracy": 0.9631449631449631,
+            "direction_accuracy": 0.9981572481572482,
+            "missed_zero": 3,
+            "absolute_degree_error": 0.055896805896805894
+          },
+          "changed": {
+            "n": 1082,
+            "head_accuracy": [
+              0.9916820702402958,
+              1.0,
+              0.9926062846580407,
+              0.9057301293900185
+            ],
+            "joint_accuracy": 0.8918669131238447
+          },
+          "stop": {
+            "n": 1881,
+            "head_accuracy": [
+              0.9984051036682615,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "joint_accuracy": 0.9984051036682615
+          },
+          "yaw_confusion": [
+            [
+              577,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              82,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              152,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              59,
+              0,
+              2377,
+              0,
+              78,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              163,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              66,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              5,
+              570
+            ]
+          ],
+          "false_turns": 143,
+          "stop_detection": {
+            "tp": 1878,
+            "fp": 0,
+            "fn": 3,
+            "f1": 0.9992019154030327
+          },
+          "near_small_bearing": {
+            "n": 1166,
+            "forward_correct": 1142,
+            "yaw_correct": 1037,
+            "full_noop_predicted": 0
+          },
+          "starting": {
+            "n": 128,
+            "forward_correct": 128,
+            "yaw_correct": 124,
+            "full_noop_predicted": 0
+          },
+          "braking": {
+            "n": 128,
+            "forward_correct": 125,
+            "yaw_correct": 128,
+            "full_noop_predicted": 125
+          },
+          "wrong_stop_distance": {
+            "n": 0,
+            "values_metres": []
+          }
+        }
+      },
+      "control8": {
+        "free": {
+          "all": {
+            "n": 4148,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.9884281581485053
+            ],
+            "joint_accuracy": 0.9884281581485053
+          },
+          "turn": {
+            "n": 1628,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "joint_accuracy": 1.0,
+            "direction_accuracy": 1.0,
+            "missed_zero": 0,
+            "absolute_degree_error": 0.0
+          },
+          "changed": {
+            "n": 1082,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.966728280961183
+            ],
+            "joint_accuracy": 0.966728280961183
+          },
+          "stop": {
+            "n": 1881,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "joint_accuracy": 1.0
+          },
+          "yaw_confusion": [
+            [
+              577,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              86,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              159,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              29,
+              0,
+              2472,
+              0,
+              18,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              164,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              66,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              576
+            ]
+          ],
+          "false_turns": 48,
+          "stop_detection": {
+            "tp": 1881,
+            "fp": 0,
+            "fn": 0,
+            "f1": 1.0
+          },
+          "near_small_bearing": {
+            "n": 1166,
+            "forward_correct": 1166,
+            "yaw_correct": 1127,
+            "full_noop_predicted": 0
+          },
+          "starting": {
+            "n": 128,
+            "forward_correct": 128,
+            "yaw_correct": 128,
+            "full_noop_predicted": 0
+          },
+          "braking": {
+            "n": 128,
+            "forward_correct": 128,
+            "yaw_correct": 128,
+            "full_noop_predicted": 128
+          },
+          "wrong_stop_distance": {
+            "n": 0,
+            "values_metres": []
+          }
+        },
+        "teacher_heads": {
+          "all": {
+            "n": 4148,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.9884281581485053
+            ],
+            "joint_accuracy": 0.9884281581485053
+          },
+          "turn": {
+            "n": 1628,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "joint_accuracy": 1.0,
+            "direction_accuracy": 1.0,
+            "missed_zero": 0,
+            "absolute_degree_error": 0.0
+          },
+          "changed": {
+            "n": 1082,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.966728280961183
+            ],
+            "joint_accuracy": 0.966728280961183
+          },
+          "stop": {
+            "n": 1881,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "joint_accuracy": 1.0
+          },
+          "yaw_confusion": [
+            [
+              577,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              86,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              159,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              29,
+              0,
+              2472,
+              0,
+              18,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              164,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              66,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              576
+            ]
+          ],
+          "false_turns": 48,
+          "stop_detection": {
+            "tp": 1881,
+            "fp": 0,
+            "fn": 0,
+            "f1": 1.0
+          },
+          "near_small_bearing": {
+            "n": 1166,
+            "forward_correct": 1166,
+            "yaw_correct": 1127,
+            "full_noop_predicted": 0
+          },
+          "starting": {
+            "n": 128,
+            "forward_correct": 128,
+            "yaw_correct": 128,
+            "full_noop_predicted": 0
+          },
+          "braking": {
+            "n": 128,
+            "forward_correct": 128,
+            "yaw_correct": 128,
+            "full_noop_predicted": 128
+          },
+          "wrong_stop_distance": {
+            "n": 0,
+            "values_metres": []
+          }
+        }
+      },
+      "coverage6": {
+        "free": {
+          "all": {
+            "n": 4148,
+            "head_accuracy": [
+              0.9980713596914176,
+              1.0,
+              0.9980713596914176,
+              0.9715525554484089
+            ],
+            "joint_accuracy": 0.9708293153326905
+          },
+          "turn": {
+            "n": 1628,
+            "head_accuracy": [
+              0.9975429975429976,
+              1.0,
+              0.9975429975429976,
+              0.9907862407862408
+            ],
+            "joint_accuracy": 0.9889434889434889,
+            "direction_accuracy": 0.995085995085995,
+            "missed_zero": 6,
+            "absolute_degree_error": 0.022727272727272728
+          },
+          "changed": {
+            "n": 1082,
+            "head_accuracy": [
+              0.9926062846580407,
+              1.0,
+              0.9926062846580407,
+              0.9149722735674677
+            ],
+            "joint_accuracy": 0.9121996303142329
+          },
+          "stop": {
+            "n": 1881,
+            "head_accuracy": [
+              0.9978734715576821,
+              1.0,
+              0.9978734715576821,
+              0.9978734715576821
+            ],
+            "joint_accuracy": 0.9978734715576821
+          },
+          "yaw_confusion": [
+            [
+              577,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              85,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              153,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              9,
+              58,
+              0,
+              2417,
+              0,
+              34,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              3,
+              0,
+              158,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              576
+            ]
+          ],
+          "false_turns": 103,
+          "stop_detection": {
+            "tp": 1877,
+            "fp": 2,
+            "fn": 4,
+            "f1": 0.9984042553191489
+          },
+          "near_small_bearing": {
+            "n": 1166,
+            "forward_correct": 1162,
+            "yaw_correct": 1070,
+            "full_noop_predicted": 2
+          },
+          "starting": {
+            "n": 128,
+            "forward_correct": 126,
+            "yaw_correct": 128,
+            "full_noop_predicted": 0
+          },
+          "braking": {
+            "n": 128,
+            "forward_correct": 124,
+            "yaw_correct": 124,
+            "full_noop_predicted": 124
+          },
+          "wrong_stop_distance": {
+            "n": 2,
+            "values_metres": [
+              0.5415604710578918,
+              0.6812750101089478
+            ]
+          }
+        },
+        "teacher_heads": {
+          "all": {
+            "n": 4148,
+            "head_accuracy": [
+              0.9980713596914176,
+              1.0,
+              0.9995178399228544,
+              0.9732401157184185
+            ],
+            "joint_accuracy": 0.9708293153326905
+          },
+          "turn": {
+            "n": 1628,
+            "head_accuracy": [
+              0.9975429975429976,
+              1.0,
+              0.9987714987714987,
+              0.9926289926289926
+            ],
+            "joint_accuracy": 0.9889434889434889,
+            "direction_accuracy": 0.9969287469287469,
+            "missed_zero": 3,
+            "absolute_degree_error": 0.0171990171990172
+          },
+          "changed": {
+            "n": 1082,
+            "head_accuracy": [
+              0.9926062846580407,
+              1.0,
+              0.9981515711645101,
+              0.9214417744916821
+            ],
+            "joint_accuracy": 0.9121996303142329
+          },
+          "stop": {
+            "n": 1881,
+            "head_accuracy": [
+              0.9978734715576821,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "joint_accuracy": 0.9978734715576821
+          },
+          "yaw_confusion": [
+            [
+              577,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              85,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              153,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              9,
+              54,
+              0,
+              2421,
+              0,
+              34,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              2,
+              0,
+              159,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              66,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              576
+            ]
+          ],
+          "false_turns": 99,
+          "stop_detection": {
+            "tp": 1877,
+            "fp": 0,
+            "fn": 4,
+            "f1": 0.9989356040447046
+          },
+          "near_small_bearing": {
+            "n": 1166,
+            "forward_correct": 1162,
+            "yaw_correct": 1073,
+            "full_noop_predicted": 0
+          },
+          "starting": {
+            "n": 128,
+            "forward_correct": 126,
+            "yaw_correct": 128,
+            "full_noop_predicted": 0
+          },
+          "braking": {
+            "n": 128,
+            "forward_correct": 124,
+            "yaw_correct": 128,
+            "full_noop_predicted": 124
+          },
+          "wrong_stop_distance": {
+            "n": 0,
+            "values_metres": []
+          }
+        }
+      }
+    },
+    "near_new": {
+      "parent10": {
+        "free": {
+          "all": {
+            "n": 2872,
+            "head_accuracy": [
+              0.9268802228412256,
+              1.0,
+              0.9115598885793872,
+              0.8018802228412256
+            ],
+            "joint_accuracy": 0.7510445682451253
+          },
+          "turn": {
+            "n": 616,
+            "head_accuracy": [
+              0.7954545454545454,
+              1.0,
+              0.762987012987013,
+              0.26461038961038963
+            ],
+            "joint_accuracy": 0.16558441558441558,
+            "direction_accuracy": 0.49188311688311687,
+            "missed_zero": 264,
+            "absolute_degree_error": 2.8912337662337664
+          },
+          "changed": {
+            "n": 800,
+            "head_accuracy": [
+              0.795,
+              1.0,
+              0.75375,
+              0.44875
+            ],
+            "joint_accuracy": 0.31375
+          },
+          "stop": {
+            "n": 1934,
+            "head_accuracy": [
+              0.9886246122026887,
+              1.0,
+              0.9881075491209927,
+              0.9932781799379524
+            ],
+            "joint_accuracy": 0.9881075491209927
+          },
+          "yaw_confusion": [
+            [
+              52,
+              7,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              32,
+              19,
+              24,
+              0,
+              54,
+              0,
+              3,
+              6,
+              0
+            ],
+            [
+              4,
+              26,
+              14,
+              0,
+              93,
+              0,
+              6,
+              7,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              45,
+              33,
+              0,
+              2140,
+              0,
+              21,
+              17,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              5,
+              6,
+              0,
+              76,
+              0,
+              15,
+              11,
+              0
+            ],
+            [
+              6,
+              5,
+              3,
+              0,
+              23,
+              0,
+              16,
+              21,
+              2
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              17,
+              0,
+              2,
+              16,
+              42
+            ]
+          ],
+          "false_turns": 116,
+          "stop_detection": {
+            "tp": 1912,
+            "fp": 146,
+            "fn": 22,
+            "f1": 0.9579158316633266
+          },
+          "near_small_bearing": {
+            "n": 908,
+            "forward_correct": 724,
+            "yaw_correct": 368,
+            "full_noop_predicted": 146
+          },
+          "starting": {
+            "n": 128,
+            "forward_correct": 84,
+            "yaw_correct": 63,
+            "full_noop_predicted": 17
+          },
+          "braking": {
+            "n": 128,
+            "forward_correct": 106,
+            "yaw_correct": 115,
+            "full_noop_predicted": 106
+          },
+          "wrong_stop_distance": {
+            "n": 145,
+            "values_metres": [
+              0.5484334826469421,
+              0.8577527403831482,
+              0.5439608097076416,
+              1.0612808465957642,
+              0.8577725887298584,
+              0.5445653796195984,
+              0.8577725887298584,
+              0.5445653796195984,
+              1.236153244972229,
+              1.0981794595718384,
+              0.9805012345314026,
+              0.5180209875106812,
+              1.7554816007614136,
+              1.6767981052398682,
+              1.461961269378662,
+              1.236093282699585,
+              1.0940489768981934,
+              0.980255663394928,
+              0.5172460675239563,
+              1.7554535865783691,
+              1.6770565509796143,
+              1.4620965719223022,
+              1.2361911535263062,
+              1.0955816507339478,
+              0.5172478556632996,
+              1.6770565509796143,
+              1.2361911535263062,
+              1.0955816507339478,
+              0.5172478556632996,
+              0.7783313393592834,
+              0.5019984841346741,
+              0.5789485573768616,
+              0.5012618899345398,
+              0.5792133808135986,
+              0.5012615323066711,
+              0.8861770033836365,
+              0.8417178988456726,
+              0.7691853642463684,
+              0.594576895236969,
+              0.8417178988456726,
+              0.7691853642463684,
+              0.594576895236969,
+              0.7541559338569641,
+              0.7530450224876404,
+              0.7530450224876404,
+              0.5993072986602783,
+              0.7703503370285034,
+              0.5800173282623291,
+              0.7689642906188965,
+              0.5993634462356567,
+              2.479264736175537,
+              2.4719624519348145,
+              0.9412450790405273,
+              0.9412090182304382,
+              0.9716282486915588,
+              0.7089698910713196,
+              0.8435937762260437,
+              0.5927719473838806,
+              0.8438441753387451,
+              0.5934683084487915,
+              0.8438441753387451,
+              0.5934683084487915,
+              0.5641328692436218,
+              0.886269748210907,
+              0.8269345164299011,
+              0.6678045988082886,
+              0.5645983815193176,
+              0.5649731159210205,
+              0.5649731159210205,
+              0.894856333732605,
+              0.8950985670089722,
+              0.8375111818313599,
+              0.652243971824646,
+              0.5643592476844788,
+              1.1067384481430054,
+              1.002291202545166,
+              0.8371694087982178,
+              0.6510884761810303,
+              0.5634291172027588,
+              1.5994704961776733,
+              1.1064664125442505,
+              1.002035140991211,
+              0.8368805050849915,
+              0.6508924961090088,
+              0.5632691979408264,
+              0.837670087814331,
+              0.6522667407989502,
+              0.5644229650497437,
+              0.6372665762901306,
+              0.6208922266960144,
+              0.5569738149642944,
+              0.7306001782417297,
+              0.6748145222663879,
+              0.617859959602356,
+              0.5569007992744446,
+              0.7309606671333313,
+              0.6179563999176025,
+              0.557339072227478,
+              0.7309606671333313,
+              0.557339072227478,
+              1.2694756984710693,
+              0.923224151134491,
+              0.8119803071022034,
+              0.6178350448608398,
+              0.5181041955947876,
+              1.3340930938720703,
+              1.2696298360824585,
+              0.9193164110183716,
+              1.5584959983825684,
+              1.2699815034866333,
+              1.2699815034866333,
+              0.5525193810462952,
+              0.8635724782943726,
+              0.576161801815033,
+              0.7145653367042542,
+              0.5767269134521484,
+              1.368819236755371,
+              0.6825526356697083,
+              0.5096340775489807,
+              0.6825526356697083,
+              0.5096340775489807,
+              0.6827947497367859,
+              0.5101407170295715,
+              0.6827947497367859,
+              0.5101407170295715,
+              0.6641566753387451,
+              0.7635040283203125,
+              0.6638391017913818,
+              0.7642420530319214,
+              0.6639523506164551,
+              0.6639523506164551,
+              0.9678823947906494,
+              0.7991572618484497,
+              0.7099853157997131,
+              1.1329201459884644,
+              0.9678823947906494,
+              0.7991572618484497,
+              0.7099853157997131,
+              1.1330984830856323,
+              0.967763364315033,
+              0.7994154691696167,
+              0.7097402811050415,
+              0.9683039784431458,
+              0.8014737367630005,
+              0.7099878191947937
+            ]
+          }
+        },
+        "teacher_heads": {
+          "all": {
+            "n": 2872,
+            "head_accuracy": [
+              0.9268802228412256,
+              1.0,
+              0.9505571030640668,
+              0.8116295264623955
+            ],
+            "joint_accuracy": 0.7510445682451253
+          },
+          "turn": {
+            "n": 616,
+            "head_accuracy": [
+              0.7954545454545454,
+              1.0,
+              0.8668831168831169,
+              0.2922077922077922
+            ],
+            "joint_accuracy": 0.16558441558441558,
+            "direction_accuracy": 0.5243506493506493,
+            "missed_zero": 242,
+            "absolute_degree_error": 2.792207792207792
+          },
+          "changed": {
+            "n": 800,
+            "head_accuracy": [
+              0.795,
+              1.0,
+              0.85625,
+              0.4825
+            ],
+            "joint_accuracy": 0.31375
+          },
+          "stop": {
+            "n": 1934,
+            "head_accuracy": [
+              0.9886246122026887,
+              1.0,
+              0.9917269906928645,
+              0.9979317476732161
+            ],
+            "joint_accuracy": 0.9881075491209927
+          },
+          "yaw_confusion": [
+            [
+              52,
+              7,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              32,
+              31,
+              24,
+              0,
+              42,
+              0,
+              3,
+              6,
+              0
+            ],
+            [
+              4,
+              28,
+              17,
+              0,
+              89,
+              0,
+              5,
+              7,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              42,
+              30,
+              0,
+              2151,
+              0,
+              17,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              6,
+              6,
+              0,
+              74,
+              0,
+              15,
+              12,
+              0
+            ],
+            [
+              6,
+              5,
+              5,
+              0,
+              21,
+              0,
+              16,
+              21,
+              2
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              16,
+              0,
+              2,
+              15,
+              44
+            ]
+          ],
+          "false_turns": 105,
+          "stop_detection": {
+            "tp": 1912,
+            "fp": 119,
+            "fn": 22,
+            "f1": 0.964438839848676
+          },
+          "near_small_bearing": {
+            "n": 908,
+            "forward_correct": 724,
+            "yaw_correct": 387,
+            "full_noop_predicted": 119
+          },
+          "starting": {
+            "n": 128,
+            "forward_correct": 84,
+            "yaw_correct": 64,
+            "full_noop_predicted": 15
+          },
+          "braking": {
+            "n": 128,
+            "forward_correct": 106,
+            "yaw_correct": 124,
+            "full_noop_predicted": 106
+          },
+          "wrong_stop_distance": {
+            "n": 118,
+            "values_metres": [
+              0.5484334826469421,
+              0.8577527403831482,
+              0.5439608097076416,
+              1.0612808465957642,
+              0.8577725887298584,
+              0.5445653796195984,
+              0.8577725887298584,
+              0.5445653796195984,
+              1.236153244972229,
+              1.0981794595718384,
+              0.9805012345314026,
+              0.5180209875106812,
+              1.7554816007614136,
+              1.6767981052398682,
+              1.461961269378662,
+              1.236093282699585,
+              1.0940489768981934,
+              0.980255663394928,
+              0.5172460675239563,
+              1.7554535865783691,
+              1.6770565509796143,
+              1.4620965719223022,
+              1.2361911535263062,
+              1.0955816507339478,
+              0.5172478556632996,
+              1.6770565509796143,
+              1.2361911535263062,
+              1.0955816507339478,
+              0.5172478556632996,
+              0.7783313393592834,
+              0.5019984841346741,
+              0.5789485573768616,
+              0.5012618899345398,
+              0.5792133808135986,
+              0.5012615323066711,
+              0.8861770033836365,
+              0.8417178988456726,
+              0.7691853642463684,
+              0.594576895236969,
+              0.8417178988456726,
+              0.7691853642463684,
+              0.594576895236969,
+              0.7703503370285034,
+              0.7689642906188965,
+              0.5993634462356567,
+              2.479264736175537,
+              0.9412450790405273,
+              0.9412090182304382,
+              0.9716282486915588,
+              0.7089698910713196,
+              0.8435937762260437,
+              0.8438441753387451,
+              0.8438441753387451,
+              0.5641328692436218,
+              0.886269748210907,
+              0.8269345164299011,
+              0.6678045988082886,
+              0.5645983815193176,
+              0.5649731159210205,
+              0.5649731159210205,
+              0.8950985670089722,
+              0.8375111818313599,
+              0.652243971824646,
+              0.5643592476844788,
+              1.1067384481430054,
+              1.002291202545166,
+              0.8371694087982178,
+              0.6510884761810303,
+              0.5634291172027588,
+              1.5994704961776733,
+              1.1064664125442505,
+              1.002035140991211,
+              0.8368805050849915,
+              0.6508924961090088,
+              0.5632691979408264,
+              0.837670087814331,
+              0.6522667407989502,
+              0.5644229650497437,
+              0.6372665762901306,
+              0.6208922266960144,
+              0.5569738149642944,
+              0.7306001782417297,
+              0.6748145222663879,
+              0.617859959602356,
+              0.5569007992744446,
+              0.7309606671333313,
+              0.6179563999176025,
+              0.557339072227478,
+              0.7309606671333313,
+              0.557339072227478,
+              1.2694756984710693,
+              0.923224151134491,
+              0.8119803071022034,
+              1.3340930938720703,
+              1.2696298360824585,
+              1.5584959983825684,
+              1.2699815034866333,
+              1.2699815034866333,
+              0.5525193810462952,
+              0.8635724782943726,
+              0.576161801815033,
+              0.5767269134521484,
+              1.368819236755371,
+              0.5096340775489807,
+              0.5096340775489807,
+              0.5101407170295715,
+              0.6641566753387451,
+              0.7635040283203125,
+              0.6638391017913818,
+              0.7642420530319214,
+              0.6639523506164551,
+              0.6639523506164551,
+              0.9678823947906494,
+              1.1330984830856323,
+              0.967763364315033,
+              0.9683039784431458,
+              0.8014737367630005,
+              0.7099878191947937
+            ]
+          }
+        }
+      },
+      "control8": {
+        "free": {
+          "all": {
+            "n": 2872,
+            "head_accuracy": [
+              0.9227019498607242,
+              1.0,
+              0.8979805013927576,
+              0.8192896935933147
+            ],
+            "joint_accuracy": 0.7566155988857939
+          },
+          "turn": {
+            "n": 616,
+            "head_accuracy": [
+              0.775974025974026,
+              1.0,
+              0.724025974025974,
+              0.26785714285714285
+            ],
+            "joint_accuracy": 0.1461038961038961,
+            "direction_accuracy": 0.4772727272727273,
+            "missed_zero": 283,
+            "absolute_degree_error": 2.8068181818181817
+          },
+          "changed": {
+            "n": 800,
+            "head_accuracy": [
+              0.7825,
+              1.0,
+              0.71875,
+              0.48625
+            ],
+            "joint_accuracy": 0.315
+          },
+          "stop": {
+            "n": 1934,
+            "head_accuracy": [
+              0.9896587383660806,
+              1.0,
+              0.9896587383660806,
+              0.9953464322647363
+            ],
+            "joint_accuracy": 0.9896587383660806
+          },
+          "yaw_confusion": [
+            [
+              50,
+              8,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              29,
+              23,
+              16,
+              0,
+              61,
+              0,
+              3,
+              6,
+              0
+            ],
+            [
+              5,
+              26,
+              17,
+              0,
+              92,
+              0,
+              5,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              27,
+              17,
+              0,
+              2188,
+              0,
+              12,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              3,
+              0,
+              87,
+              0,
+              9,
+              11,
+              0
+            ],
+            [
+              5,
+              5,
+              2,
+              0,
+              28,
+              0,
+              12,
+              16,
+              8
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              13,
+              0,
+              2,
+              12,
+              50
+            ]
+          ],
+          "false_turns": 68,
+          "stop_detection": {
+            "tp": 1914,
+            "fp": 154,
+            "fn": 20,
+            "f1": 0.9565217391304348
+          },
+          "near_small_bearing": {
+            "n": 908,
+            "forward_correct": 710,
+            "yaw_correct": 410,
+            "full_noop_predicted": 154
+          },
+          "starting": {
+            "n": 128,
+            "forward_correct": 73,
+            "yaw_correct": 66,
+            "full_noop_predicted": 17
+          },
+          "braking": {
+            "n": 128,
+            "forward_correct": 108,
+            "yaw_correct": 119,
+            "full_noop_predicted": 108
+          },
+          "wrong_stop_distance": {
+            "n": 153,
+            "values_metres": [
+              0.5484334826469421,
+              0.8577527403831482,
+              0.5439608097076416,
+              1.0612808465957642,
+              0.8577725887298584,
+              0.6595720648765564,
+              0.5445653796195984,
+              0.8577725887298584,
+              0.5445653796195984,
+              1.4625815153121948,
+              1.236153244972229,
+              1.0981794595718384,
+              0.9805012345314026,
+              0.6958358883857727,
+              0.5180209875106812,
+              1.7554816007614136,
+              1.6767981052398682,
+              1.461961269378662,
+              1.236093282699585,
+              1.0940489768981934,
+              0.980255663394928,
+              0.784534752368927,
+              0.5172460675239563,
+              1.9731953144073486,
+              1.7554535865783691,
+              1.6770565509796143,
+              1.4620965719223022,
+              1.2361911535263062,
+              1.0955816507339478,
+              0.9803889989852905,
+              0.5172478556632996,
+              1.6770565509796143,
+              1.4620965719223022,
+              1.2361911535263062,
+              1.0955816507339478,
+              0.9803889989852905,
+              0.5172478556632996,
+              0.5801045298576355,
+              0.5019984841346741,
+              0.5789485573768616,
+              0.5012618899345398,
+              0.7886840105056763,
+              0.5792133808135986,
+              0.5012615323066711,
+              0.5012615323066711,
+              0.8418931365013123,
+              0.7694792151451111,
+              0.9222152829170227,
+              0.8861770033836365,
+              0.8417178988456726,
+              0.7691853642463684,
+              0.594576895236969,
+              0.8417178988456726,
+              0.7691853642463684,
+              0.594576895236969,
+              0.9437410831451416,
+              0.7541559338569641,
+              0.6413460373878479,
+              0.9437410831451416,
+              0.7541559338569641,
+              0.6413460373878479,
+              0.9438817501068115,
+              0.7530450224876404,
+              0.6412962675094604,
+              1.194196343421936,
+              1.127909779548645,
+              0.9438817501068115,
+              0.7530450224876404,
+              0.6412962675094604,
+              0.5993072986602783,
+              0.7703503370285034,
+              0.5800173282623291,
+              0.7689642906188965,
+              0.5993634462356567,
+              2.479264736175537,
+              2.4719624519348145,
+              0.9412450790405273,
+              0.9260280728340149,
+              0.9412090182304382,
+              0.9716282486915588,
+              0.7089698910713196,
+              0.5927719473838806,
+              0.5641328692436218,
+              0.886269748210907,
+              0.8269345164299011,
+              0.6678045988082886,
+              0.5645983815193176,
+              0.5649731159210205,
+              0.5649731159210205,
+              0.8950985670089722,
+              0.652243971824646,
+              0.5643592476844788,
+              1.5994704961776733,
+              0.6508924961090088,
+              0.5632691979408264,
+              0.6522667407989502,
+              0.5644229650497437,
+              0.63707435131073,
+              0.6372665762901306,
+              0.6208922266960144,
+              0.5836547613143921,
+              0.6747865080833435,
+              0.6178700923919678,
+              0.5569738149642944,
+              0.7306001782417297,
+              0.6748145222663879,
+              0.617859959602356,
+              0.5569007992744446,
+              0.7309606671333313,
+              0.6750269532203674,
+              0.6179563999176025,
+              0.557339072227478,
+              0.6179563999176025,
+              0.557339072227478,
+              1.5584959983825684,
+              0.6480705142021179,
+              0.5525193810462952,
+              0.5527788400650024,
+              0.576161801815033,
+              0.5182337760925293,
+              0.6688884496688843,
+              0.5767269134521484,
+              0.5767269134521484,
+              1.368819236755371,
+              0.6825526356697083,
+              0.5096340775489807,
+              0.6825526356697083,
+              0.5096340775489807,
+              0.6827947497367859,
+              0.5101407170295715,
+              0.6827947497367859,
+              0.5101407170295715,
+              0.6641566753387451,
+              0.8859109282493591,
+              0.7635040283203125,
+              0.6638391017913818,
+              0.7642420530319214,
+              0.6639523506164551,
+              0.6639523506164551,
+              0.9678823947906494,
+              0.7991572618484497,
+              0.7099853157997131,
+              1.1329201459884644,
+              0.9678823947906494,
+              0.7991572618484497,
+              0.7099853157997131,
+              1.1330984830856323,
+              0.967763364315033,
+              0.7994154691696167,
+              0.7097402811050415,
+              0.9683039784431458,
+              0.8014737367630005,
+              0.7099878191947937
+            ]
+          }
+        },
+        "teacher_heads": {
+          "all": {
+            "n": 2872,
+            "head_accuracy": [
+              0.9227019498607242,
+              1.0,
+              0.9289693593314763,
+              0.8245125348189415
+            ],
+            "joint_accuracy": 0.7566155988857939
+          },
+          "turn": {
+            "n": 616,
+            "head_accuracy": [
+              0.775974025974026,
+              1.0,
+              0.8181818181818182,
+              0.2824675324675325
+            ],
+            "joint_accuracy": 0.1461038961038961,
+            "direction_accuracy": 0.49512987012987014,
+            "missed_zero": 272,
+            "absolute_degree_error": 2.7386363636363638
+          },
+          "changed": {
+            "n": 800,
+            "head_accuracy": [
+              0.7825,
+              1.0,
+              0.81375,
+              0.5025
+            ],
+            "joint_accuracy": 0.315
+          },
+          "stop": {
+            "n": 1934,
+            "head_accuracy": [
+              0.9896587383660806,
+              1.0,
+              0.9937952430196484,
+              0.9979317476732161
+            ],
+            "joint_accuracy": 0.9896587383660806
+          },
+          "yaw_confusion": [
+            [
+              50,
+              9,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              31,
+              29,
+              16,
+              0,
+              53,
+              0,
+              3,
+              6,
+              0
+            ],
+            [
+              5,
+              25,
+              17,
+              0,
+              93,
+              0,
+              5,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              26,
+              14,
+              0,
+              2194,
+              0,
+              10,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              3,
+              0,
+              87,
+              0,
+              9,
+              11,
+              0
+            ],
+            [
+              5,
+              5,
+              2,
+              0,
+              26,
+              0,
+              12,
+              18,
+              8
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              12,
+              0,
+              2,
+              12,
+              51
+            ]
+          ],
+          "false_turns": 62,
+          "stop_detection": {
+            "tp": 1914,
+            "fp": 144,
+            "fn": 20,
+            "f1": 0.9589178356713427
+          },
+          "near_small_bearing": {
+            "n": 908,
+            "forward_correct": 710,
+            "yaw_correct": 420,
+            "full_noop_predicted": 144
+          },
+          "starting": {
+            "n": 128,
+            "forward_correct": 73,
+            "yaw_correct": 67,
+            "full_noop_predicted": 16
+          },
+          "braking": {
+            "n": 128,
+            "forward_correct": 108,
+            "yaw_correct": 124,
+            "full_noop_predicted": 108
+          },
+          "wrong_stop_distance": {
+            "n": 143,
+            "values_metres": [
+              0.5484334826469421,
+              0.8577527403831482,
+              0.5439608097076416,
+              1.0612808465957642,
+              0.8577725887298584,
+              0.6595720648765564,
+              0.5445653796195984,
+              0.8577725887298584,
+              0.5445653796195984,
+              1.4625815153121948,
+              1.236153244972229,
+              1.0981794595718384,
+              0.9805012345314026,
+              0.6958358883857727,
+              0.5180209875106812,
+              1.7554816007614136,
+              1.6767981052398682,
+              1.461961269378662,
+              1.236093282699585,
+              1.0940489768981934,
+              0.980255663394928,
+              0.784534752368927,
+              0.5172460675239563,
+              1.9731953144073486,
+              1.7554535865783691,
+              1.6770565509796143,
+              1.4620965719223022,
+              1.2361911535263062,
+              1.0955816507339478,
+              0.9803889989852905,
+              0.5172478556632996,
+              1.6770565509796143,
+              1.4620965719223022,
+              1.2361911535263062,
+              1.0955816507339478,
+              0.9803889989852905,
+              0.5172478556632996,
+              0.5801045298576355,
+              0.5019984841346741,
+              0.5789485573768616,
+              0.5012618899345398,
+              0.7886840105056763,
+              0.5792133808135986,
+              0.5012615323066711,
+              0.5012615323066711,
+              0.8418931365013123,
+              0.7694792151451111,
+              0.9222152829170227,
+              0.8861770033836365,
+              0.8417178988456726,
+              0.7691853642463684,
+              0.594576895236969,
+              0.8417178988456726,
+              0.7691853642463684,
+              0.594576895236969,
+              0.9437410831451416,
+              0.7541559338569641,
+              0.6413460373878479,
+              0.9437410831451416,
+              0.6413460373878479,
+              0.9438817501068115,
+              0.6412962675094604,
+              1.194196343421936,
+              1.127909779548645,
+              0.9438817501068115,
+              0.7530450224876404,
+              0.6412962675094604,
+              0.7703503370285034,
+              0.7689642906188965,
+              0.5993634462356567,
+              2.479264736175537,
+              2.4719624519348145,
+              0.9412450790405273,
+              0.9260280728340149,
+              0.9412090182304382,
+              0.9716282486915588,
+              0.7089698910713196,
+              0.5927719473838806,
+              0.5641328692436218,
+              0.886269748210907,
+              0.8269345164299011,
+              0.6678045988082886,
+              0.5645983815193176,
+              0.5649731159210205,
+              0.5649731159210205,
+              0.8950985670089722,
+              0.652243971824646,
+              0.5643592476844788,
+              1.5994704961776733,
+              0.6508924961090088,
+              0.5632691979408264,
+              0.6522667407989502,
+              0.5644229650497437,
+              0.63707435131073,
+              0.6372665762901306,
+              0.6208922266960144,
+              0.5836547613143921,
+              0.6178700923919678,
+              0.5569738149642944,
+              0.7306001782417297,
+              0.6748145222663879,
+              0.617859959602356,
+              0.5569007992744446,
+              0.7309606671333313,
+              0.6750269532203674,
+              0.6179563999176025,
+              0.557339072227478,
+              0.6179563999176025,
+              0.557339072227478,
+              1.5584959983825684,
+              0.6480705142021179,
+              0.5525193810462952,
+              0.5527788400650024,
+              0.576161801815033,
+              0.6688884496688843,
+              0.5767269134521484,
+              0.5767269134521484,
+              1.368819236755371,
+              0.6825526356697083,
+              0.5096340775489807,
+              0.5096340775489807,
+              0.5101407170295715,
+              0.5101407170295715,
+              0.6641566753387451,
+              0.7635040283203125,
+              0.6638391017913818,
+              0.7642420530319214,
+              0.6639523506164551,
+              0.6639523506164551,
+              0.9678823947906494,
+              0.7991572618484497,
+              0.7099853157997131,
+              1.1329201459884644,
+              0.9678823947906494,
+              0.7991572618484497,
+              0.7099853157997131,
+              1.1330984830856323,
+              0.967763364315033,
+              0.7994154691696167,
+              0.7097402811050415,
+              0.9683039784431458,
+              0.8014737367630005,
+              0.7099878191947937
+            ]
+          }
+        }
+      },
+      "coverage6": {
+        "free": {
+          "all": {
+            "n": 2872,
+            "head_accuracy": [
+              0.9822423398328691,
+              1.0,
+              0.9724930362116991,
+              0.911908077994429
+            ],
+            "joint_accuracy": 0.887883008356546
+          },
+          "turn": {
+            "n": 616,
+            "head_accuracy": [
+              0.952922077922078,
+              1.0,
+              0.9301948051948052,
+              0.7792207792207793
+            ],
+            "joint_accuracy": 0.7012987012987013,
+            "direction_accuracy": 0.9204545454545454,
+            "missed_zero": 32,
+            "absolute_degree_error": 0.7857142857142857
+          },
+          "changed": {
+            "n": 800,
+            "head_accuracy": [
+              0.9475,
+              1.0,
+              0.91625,
+              0.75375
+            ],
+            "joint_accuracy": 0.675
+          },
+          "stop": {
+            "n": 1934,
+            "head_accuracy": [
+              0.9927611168562565,
+              1.0,
+              0.9922440537745605,
+              0.9948293691830403
+            ],
+            "joint_accuracy": 0.9922440537745605
+          },
+          "yaw_confusion": [
+            [
+              44,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              118,
+              15,
+              0,
+              2,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              37,
+              95,
+              0,
+              13,
+              0,
+              1,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              30,
+              42,
+              0,
+              2139,
+              0,
+              32,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              9,
+              0,
+              15,
+              0,
+              82,
+              7,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              6,
+              65,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              76
+            ]
+          ],
+          "false_turns": 117,
+          "stop_detection": {
+            "tp": 1920,
+            "fp": 15,
+            "fn": 14,
+            "f1": 0.9925045231325924
+          },
+          "near_small_bearing": {
+            "n": 908,
+            "forward_correct": 872,
+            "yaw_correct": 668,
+            "full_noop_predicted": 15
+          },
+          "starting": {
+            "n": 128,
+            "forward_correct": 115,
+            "yaw_correct": 109,
+            "full_noop_predicted": 2
+          },
+          "braking": {
+            "n": 128,
+            "forward_correct": 114,
+            "yaw_correct": 118,
+            "full_noop_predicted": 114
+          },
+          "wrong_stop_distance": {
+            "n": 15,
+            "values_metres": [
+              0.5445653796195984,
+              0.8577725887298584,
+              0.5445653796195984,
+              0.5180209875106812,
+              0.5172460675239563,
+              0.5172478556632996,
+              0.5172478556632996,
+              0.7530450224876404,
+              0.5645983815193176,
+              0.7306001782417297,
+              0.5569007992744446,
+              0.7309606671333313,
+              0.6638391017913818,
+              0.6639523506164551,
+              0.6639523506164551
+            ]
+          }
+        },
+        "teacher_heads": {
+          "all": {
+            "n": 2872,
+            "head_accuracy": [
+              0.9822423398328691,
+              1.0,
+              0.9818941504178273,
+              0.9171309192200557
+            ],
+            "joint_accuracy": 0.887883008356546
+          },
+          "turn": {
+            "n": 616,
+            "head_accuracy": [
+              0.952922077922078,
+              1.0,
+              0.9415584415584416,
+              0.7905844155844156
+            ],
+            "joint_accuracy": 0.7012987012987013,
+            "direction_accuracy": 0.9301948051948052,
+            "missed_zero": 26,
+            "absolute_degree_error": 0.7516233766233766
+          },
+          "changed": {
+            "n": 800,
+            "head_accuracy": [
+              0.9475,
+              1.0,
+              0.93875,
+              0.76625
+            ],
+            "joint_accuracy": 0.675
+          },
+          "stop": {
+            "n": 1934,
+            "head_accuracy": [
+              0.9927611168562565,
+              1.0,
+              0.9984488107549121,
+              0.999482936918304
+            ],
+            "joint_accuracy": 0.9922440537745605
+          },
+          "yaw_confusion": [
+            [
+              45,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              120,
+              15,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              35,
+              100,
+              0,
+              10,
+              0,
+              1,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              27,
+              43,
+              0,
+              2147,
+              0,
+              28,
+              11,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              9,
+              0,
+              15,
+              0,
+              82,
+              7,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              6,
+              65,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              75
+            ]
+          ],
+          "false_turns": 109,
+          "stop_detection": {
+            "tp": 1920,
+            "fp": 9,
+            "fn": 14,
+            "f1": 0.9940460781775822
+          },
+          "near_small_bearing": {
+            "n": 908,
+            "forward_correct": 872,
+            "yaw_correct": 674,
+            "full_noop_predicted": 9
+          },
+          "starting": {
+            "n": 128,
+            "forward_correct": 115,
+            "yaw_correct": 110,
+            "full_noop_predicted": 0
+          },
+          "braking": {
+            "n": 128,
+            "forward_correct": 114,
+            "yaw_correct": 127,
+            "full_noop_predicted": 114
+          },
+          "wrong_stop_distance": {
+            "n": 9,
+            "values_metres": [
+              0.5445653796195984,
+              0.8577725887298584,
+              0.5445653796195984,
+              0.5180209875106812,
+              0.5172460675239563,
+              0.5172478556632996,
+              0.5172478556632996,
+              0.5645983815193176,
+              0.5569007992744446
+            ]
+          }
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 246.0733678881079,
+  "limitation": "TRAIN fit under genuine expert image/action history; not autonomous success. teacher_heads never executed.",
+  "launch.json": {
+    "pid": 4191660,
+    "started_at": "2026-12-07T21:13:20.645631+00:00",
+    "max_seconds": 600,
+    "source_sha256": "f14fb15f82d611f09e62d9d85aa1ed461d760399b116572f1e5fa6cad99fae33",
+    "runner_sha256": "ae703f2d25e91bb4606cbb277ba29c7b2f8f8fdfe37dd0c00dea1d650b629191",
+    "engineering_retry": 1
+  },
+  "exit.json": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 249.70486517436802
+  },
+  "wait-return.json": {
+    "started_at": "2026-12-07T21:14:05.686031+00:00",
+    "next_check_at": "2026-12-07T21:23:20.645631+00:00",
+    "owner_pid": 4191660,
+    "run_id": "r24-retention-probe/recovery-r1",
+    "returned_at": "2026-12-07T21:17:30.961396+00:00",
+    "elapsed_seconds": 205.275365,
+    "reason": "completed",
+    "exit.json": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 249.70486517436802
+    },
+    "probe/status.json": {
+      "episodes": 449,
+      "total": 461,
+      "elapsed_seconds": 242.35125494748354,
+      "updates": 0
+    }
+  },
+  "freeze.json": {
+    "seconds": 0.13987157121300697,
+    "source_sha256": "f14fb15f82d611f09e62d9d85aa1ed461d760399b116572f1e5fa6cad99fae33"
+  },
+  "first_error_exit": {
+    "returncode": 1,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 11.52942443266511
+  },
+  "utc": "2026-12-07T21:18:22.527287+00:00"
+}

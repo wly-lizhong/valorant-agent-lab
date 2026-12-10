@@ -1,0 +1,937 @@
+{
+  "status": "complete",
+  "frozen": {
+    "source_sha256": "65a800a3678b240f3ce11f48adfda042277b81f819672f979aa119f1835e85a8",
+    "runner_sha256": "2ab9f68199b4f41652efa22a8307e5db0f8d64de100e5ab273471438bc4cd814",
+    "parent_sha256": "cc1adf39ec22deb9d8068b486c3acf7a978284a6915ce37e2553588219248dba",
+    "adapted_sha256": "4ece5bc85a3a2c52dbf8406f23bed22f15a7edb58d4b083ace28995ad3432ba5",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+    "alpha": 0.5,
+    "candidates": 1,
+    "learning_updates": 0,
+    "max_seconds": 1200,
+    "max_games": 80,
+    "retry_limit": 1,
+    "panels": {
+      "dev": "52d961b87cc79344b668cb1c21ef5da64dbb5e12d00b83aecbf16c9c201f8ef3",
+      "new-train": "cff4e0753b64b1cdcdfdc181f37292f03b0737ae12462fbb7aa7e70e6c096e70",
+      "old-train": "e1289bf81ba1bebbfac66308d72faf4ff8d5cd8ef548704c2c95330325d76109"
+    },
+    "gate": "newtrain>=40/48 retains37; oldtrain retains all parent successes; dev>=13 retains12, false/rules0, success-stall<=3 and turn<=360; never auto-promote",
+    "order": "dev16 first; skip64train if dev retention/stall gate fails; no ratio sweep"
+  },
+  "model": {
+    "status": "complete",
+    "checkpoint": "checkpoint-half-delta-v7.pt",
+    "checkpoint_sha256": "591e15e635ff13328f6433fb0fba858b8abbed5c444ca9ce9be2cd71c008bce3",
+    "provenance": {
+      "schema": "navigation-parameter-interpolation-v1",
+      "alpha": 0.5,
+      "parent_sha256": "cc1adf39ec22deb9d8068b486c3acf7a978284a6915ce37e2553588219248dba",
+      "adapted_sha256": "4ece5bc85a3a2c52dbf8406f23bed22f15a7edb58d4b083ace28995ad3432ba5",
+      "optimizer_updates": 0,
+      "inherited_adapted_updates": 128,
+      "selection": "one preregistered half-delta; no sweep",
+      "limitation": "parameter diagnostic; no causal attribution to training data"
+    },
+    "roundtrip_exact": true,
+    "sources_unchanged": true
+  },
+  "metrics": {
+    "dev": {
+      "success": 13,
+      "completed": 16,
+      "parent_success": 12,
+      "retained": 12,
+      "lost": [],
+      "gained": [
+        "dev-002"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 1.4999985999999998,
+      "max_success_turn": 312.9989679999999
+    },
+    "new-train": {
+      "success": 41,
+      "completed": 48,
+      "parent_success": 37,
+      "retained": 35,
+      "lost": [
+        "fresh-r38-002",
+        "fresh-r38-039"
+      ],
+      "gained": [
+        "fresh-r38-009",
+        "fresh-r38-012",
+        "fresh-r38-015",
+        "fresh-r38-021",
+        "fresh-r38-028",
+        "fresh-r38-040"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.8500047,
+      "max_success_turn": 382.9994600000002
+    },
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "parent_success": 15,
+      "retained": 15,
+      "lost": [],
+      "gained": [
+        "train-023"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.7999992999999996,
+      "max_success_turn": 332.49916399999995
+    }
+  },
+  "gate_passed": false,
+  "learning_updates": 0,
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 2.9727709870785475,
+      "exit_code": 0
+    },
+    {
+      "stage": "interpolate",
+      "seconds": 3.6302704978734255,
+      "exit_code": 0
+    },
+    {
+      "stage": "dev",
+      "seconds": 125.636375233531,
+      "exit_code": 0
+    },
+    {
+      "stage": "new-train",
+      "seconds": 348.6358862891793,
+      "exit_code": 0
+    },
+    {
+      "stage": "old-train",
+      "seconds": 93.63840634562075,
+      "exit_code": 0
+    }
+  ],
+  "seconds": 575.1620773393661,
+  "unchanged": true,
+  "rows": {
+    "dev": [
+      {
+        "id": "dev-000",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6999993,
+        "total_absolute_turn_degrees": 31.99970000000002,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "dev-001",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 1.4999985999999998,
+        "total_absolute_turn_degrees": 38.000549999999976,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "dev-002",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7000093999999999,
+        "total_absolute_turn_degrees": 166.0008031200002,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "dev-003",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.8000061000000005,
+        "total_absolute_turn_degrees": 191.99963999999997,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "dev-004",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499993000000003,
+        "total_absolute_turn_degrees": 106.99987999999993,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "dev-005",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6500086999999999,
+        "total_absolute_turn_degrees": 253.00080040000017,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "dev-006",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.8500113999999996,
+        "total_absolute_turn_degrees": 147.99994,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "dev-007",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7000093000000005,
+        "total_absolute_turn_degrees": 181.50022299999986,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "dev-008",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6499994,
+        "total_absolute_turn_degrees": 155.99971,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "dev-009",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7000093999999999,
+        "total_absolute_turn_degrees": 301.9987760000002,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "dev-010",
+        "strict_success": false,
+        "reason": "translation_stall_8s",
+        "longest_no_displacement_seconds": 8.1500257,
+        "total_absolute_turn_degrees": 118.00041299999992,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "dev-011",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 1.3499987,
+        "total_absolute_turn_degrees": 312.9989679999999,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "dev-012",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499992999999998,
+        "total_absolute_turn_degrees": 129.99974700000004,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "dev-013",
+        "strict_success": false,
+        "reason": "translation_stall_8s",
+        "longest_no_displacement_seconds": 8.050047996,
+        "total_absolute_turn_degrees": 0.0,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "dev-014",
+        "strict_success": false,
+        "reason": "translation_stall_8s",
+        "longest_no_displacement_seconds": 7.600001799999999,
+        "total_absolute_turn_degrees": 41.99889599999986,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "dev-015",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7500099999999996,
+        "total_absolute_turn_degrees": 279.5005399999998,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      }
+    ],
+    "new-train": [
+      {
+        "id": "fresh-r38-000",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6499994,
+        "total_absolute_turn_degrees": 51.99903000000006,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-001",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499992999999998,
+        "total_absolute_turn_degrees": 28.99950599999997,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-002",
+        "strict_success": false,
+        "reason": "budget_or_control_end",
+        "longest_no_displacement_seconds": 6.499902000000002,
+        "total_absolute_turn_degrees": 216.99920320000007,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-003",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7500005000000001,
+        "total_absolute_turn_degrees": 145.00015999999994,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-004",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7500012000000003,
+        "total_absolute_turn_degrees": 220.99951499999997,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-005",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6499994,
+        "total_absolute_turn_degrees": 133.49884500000002,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-006",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6499992999999997,
+        "total_absolute_turn_degrees": 102.99898000000002,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-007",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499993,
+        "total_absolute_turn_degrees": 21.999577000000016,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-008",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7000093000000005,
+        "total_absolute_turn_degrees": 174.99955980000007,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-009",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7000093999999999,
+        "total_absolute_turn_degrees": 283.99988399999995,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-010",
+        "strict_success": false,
+        "reason": "localization_uncertain",
+        "longest_no_displacement_seconds": 1.3000174000000007,
+        "total_absolute_turn_degrees": 297.9986526000001,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-011",
+        "strict_success": false,
+        "reason": "localization_uncertain",
+        "longest_no_displacement_seconds": 5.7500458000000005,
+        "total_absolute_turn_degrees": 376.4935914000007,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-012",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.5999994000000002,
+        "total_absolute_turn_degrees": 110.99946000000003,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-013",
+        "strict_success": false,
+        "reason": "localization_uncertain",
+        "longest_no_displacement_seconds": 1.6000096,
+        "total_absolute_turn_degrees": 273.9959148000001,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-014",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499992999999998,
+        "total_absolute_turn_degrees": 78.99975260000002,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-015",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.8000106999999996,
+        "total_absolute_turn_degrees": 382.9994600000002,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-016",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6500086999999999,
+        "total_absolute_turn_degrees": 159.99938899999998,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-017",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7500099999999996,
+        "total_absolute_turn_degrees": 247.49885799999998,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-018",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499993000000003,
+        "total_absolute_turn_degrees": 173.99944799999997,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-019",
+        "strict_success": false,
+        "reason": "localization_uncertain",
+        "longest_no_displacement_seconds": 1.2500167000000006,
+        "total_absolute_turn_degrees": 560.998504,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-020",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7999992999999996,
+        "total_absolute_turn_degrees": 129.9993870000001,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-021",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7000093000000005,
+        "total_absolute_turn_degrees": 287.99957199999983,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-022",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7000093000000005,
+        "total_absolute_turn_degrees": 136.9994199999999,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-023",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.699999936,
+        "total_absolute_turn_degrees": 210.4989746,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-024",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7000040999999997,
+        "total_absolute_turn_degrees": 203.9996309200002,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-025",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7999991999999998,
+        "total_absolute_turn_degrees": 111.9988460000001,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-026",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6499994,
+        "total_absolute_turn_degrees": 113.99981999999997,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-027",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7500100999999999,
+        "total_absolute_turn_degrees": 204.99972799999992,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-028",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.8000106999999996,
+        "total_absolute_turn_degrees": 177.9997636,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-029",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499994000000001,
+        "total_absolute_turn_degrees": 153.49932700000014,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-030",
+        "strict_success": false,
+        "reason": "translation_stall_8s",
+        "longest_no_displacement_seconds": 8.1499947,
+        "total_absolute_turn_degrees": 342.99989159999996,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-031",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499994000000001,
+        "total_absolute_turn_degrees": 175.99970000000005,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-032",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.5999994000000002,
+        "total_absolute_turn_degrees": 112.99988000000002,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-033",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7500099999999996,
+        "total_absolute_turn_degrees": 239.00019299999988,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-034",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7000093999999999,
+        "total_absolute_turn_degrees": 207.99919500000001,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-035",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.5999993999999997,
+        "total_absolute_turn_degrees": 97.49987999999999,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-036",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6999994,
+        "total_absolute_turn_degrees": 14.999479999999977,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-037",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6999993999999998,
+        "total_absolute_turn_degrees": 171.99950700000002,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-038",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7000093000000005,
+        "total_absolute_turn_degrees": 241.99969564,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-039",
+        "strict_success": false,
+        "reason": "translation_stall_8s",
+        "longest_no_displacement_seconds": 8.1000032,
+        "total_absolute_turn_degrees": 174.00011599999988,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-040",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499992,
+        "total_absolute_turn_degrees": 161.00006,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-041",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499992999999998,
+        "total_absolute_turn_degrees": 148.49958000000004,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-042",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499994000000001,
+        "total_absolute_turn_degrees": 153.99882500000004,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-043",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499993,
+        "total_absolute_turn_degrees": 88.00055029999993,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-044",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6500086999999999,
+        "total_absolute_turn_degrees": 165.99974540000005,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-045",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7500047999999997,
+        "total_absolute_turn_degrees": 144.9996899999999,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-046",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7000094000000008,
+        "total_absolute_turn_degrees": 139.99886000000006,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "fresh-r38-047",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.8500047,
+        "total_absolute_turn_degrees": 188.499038,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      }
+    ],
+    "old-train": [
+      {
+        "id": "train-000",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499993,
+        "total_absolute_turn_degrees": 160.99987530000004,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "train-008",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499993,
+        "total_absolute_turn_degrees": 114.99974600000002,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "train-001",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6999992000000002,
+        "total_absolute_turn_degrees": 169.99951599999986,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "train-009",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499993000000003,
+        "total_absolute_turn_degrees": 42.99902400000005,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "train-002",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7000092999999996,
+        "total_absolute_turn_degrees": 301.9993354000003,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "train-010",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.5999993999999997,
+        "total_absolute_turn_degrees": 40.99953999999997,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "train-003",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7999992999999996,
+        "total_absolute_turn_degrees": 97.99963999999989,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "train-011",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7000093000000005,
+        "total_absolute_turn_degrees": 243.99969999999985,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "train-006",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6500086999999999,
+        "total_absolute_turn_degrees": 175.99952,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "train-014",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6999993999999998,
+        "total_absolute_turn_degrees": 127.99987899999996,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "train-007",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6500086000000005,
+        "total_absolute_turn_degrees": 317.49934400000006,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "train-015",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7500100999999999,
+        "total_absolute_turn_degrees": 279.499817,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "train-020",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6999994,
+        "total_absolute_turn_degrees": 2.9998200000001134,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "train-021",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499992999999998,
+        "total_absolute_turn_degrees": 79.99914299999992,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "train-018",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.7499993,
+        "total_absolute_turn_degrees": 6.999573000000083,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      },
+      {
+        "id": "train-023",
+        "strict_success": true,
+        "reason": "arrived",
+        "longest_no_displacement_seconds": 0.6000079999999999,
+        "total_absolute_turn_degrees": 332.49916399999995,
+        "false_arrival": false,
+        "recovery_interventions": 0
+      }
+    ]
+  },
+  "gpu": {
+    "interpolate": {
+      "samples": 2,
+      "mean": 0.0,
+      "peak_memory_mib": 69.0
+    },
+    "old-train": {
+      "samples": 44,
+      "mean": 21.09090909090909,
+      "peak_memory_mib": 710.0
+    },
+    "tests": {
+      "samples": 1,
+      "mean": 0.0,
+      "peak_memory_mib": 69.0
+    },
+    "new-train": {
+      "samples": 166,
+      "mean": 21.35542168674699,
+      "peak_memory_mib": 710.0
+    },
+    "dev": {
+      "samples": 60,
+      "mean": 22.016666666666666,
+      "peak_memory_mib": 710.0
+    }
+  },
+  "launch": {
+    "pid": 20948,
+    "started_at": "2026-12-08T01:19:02.101515+00:00",
+    "source_sha256": "65a800a3678b240f3ce11f48adfda042277b81f819672f979aa119f1835e85a8",
+    "runner_sha256": "2ab9f68199b4f41652efa22a8307e5db0f8d64de100e5ab273471438bc4cd814",
+    "guard_seconds": 1198,
+    "learning_updates": 0,
+    "recovery_index": 0
+  },
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [
+        {
+          "pid": 22553,
+          "ppid": 20948,
+          "start": 1157032501,
+          "state": "Z"
+        }
+      ],
+      "remaining": []
+    },
+    "elapsed_seconds": 576.0690761357546
+  },
+  "wait": {
+    "wait_started_at": "2026-12-08T01:19:42.579096+00:00",
+    "planned_check_at": "2026-12-08T01:29:02.101515+00:00",
+    "run_id": "r40-half-delta-diagnostic",
+    "checks": "exit marker and owned PID only",
+    "returned_at": "2026-12-08T01:28:39.252294+00:00",
+    "trigger_reason": "completion_marker",
+    "wait_seconds": 536.673198,
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [
+          {
+            "pid": 22553,
+            "ppid": 20948,
+            "start": 1157032501,
+            "state": "Z"
+          }
+        ],
+        "remaining": []
+      },
+      "elapsed_seconds": 576.0690761357546
+    }
+  },
+  "preparation": {
+    "compute_seconds": 0.24579175934195518,
+    "free_gib": 35.41353988647461,
+    "active_compute_pids": [],
+    "source_sha256": "65a800a3678b240f3ce11f48adfda042277b81f819672f979aa119f1835e85a8",
+    "patch_sha256": "7edf7f9e68b547d5a52d6d6cdc125f6f7af66f96e65fe9515348190019c92448",
+    "runner_sha256": "2ab9f68199b4f41652efa22a8307e5db0f8d64de100e5ab273471438bc4cd814"
+  }
+}

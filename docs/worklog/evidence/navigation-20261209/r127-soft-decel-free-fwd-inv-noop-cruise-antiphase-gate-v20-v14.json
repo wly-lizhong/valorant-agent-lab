@@ -1,0 +1,100 @@
+{
+  "schema": "navigation-round-evidence-v1",
+  "worklog_id": "WL-20261209-E61",
+  "round": "r127-r101-soft-decel-free-fwd-and-inv-noop-cruise-antiphase-gate-v14",
+  "recipe": "public-soft-decel-free-fwd-and-inv-noop-cruise-antiphase-gate-v14",
+  "pid": 108090,
+  "source_sha256": "c10231201c6d21fa409d0a6cd92f82d438c12b87b38290cbad0fe95205e5fe6a",
+  "runner_sha256": "5c4d51ef8ddb00c81649feb32ad4f3579472093a1dc1778dfd20c96de68c25b0",
+  "patch_sha256": "5c73ce56745426470276e12d015b47544ba24c423fb08cb68604d0c182480ebd",
+  "checkpoint_sha256": "e79a4ea558eda1ae6e2cb6a52b6629b9bf74f1e4828a4d81fd99f8df1aadee44",
+  "root_v12_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+  "parent_v16_sha256": "591e099bbd47e37adfd07e273ad3d654dcf6e1a42dd0f31909c417de372f476d",
+  "manifest_sha256": "a16977f6662b321f64c4cecf8b8cc1dcae94d0a5ef06a7607b9046f368097b77",
+  "returncode": 0,
+  "recovery_count": 0,
+  "elapsed_seconds": 695.36,
+  "updates": 256,
+  "forward_updates": 256,
+  "head0_max_diff_vs_r125": 0.0,
+  "mechanism_gate": {
+    "passed": true,
+    "return_backward": {
+      "n": 9,
+      "forward_correct": 9,
+      "mode_correct": 9,
+      "yaw_correct": 8,
+      "opposite_yaw": 1
+    },
+    "continuation": {
+      "edges": [
+        true,
+        true
+      ],
+      "first_five_correct": 10,
+      "total": 10
+    },
+    "drift": [
+      true,
+      true
+    ],
+    "coverage": {
+      "passed": 7,
+      "total": 7
+    },
+    "current_r96": [
+      true,
+      true
+    ],
+    "gap_r104": [
+      true
+    ],
+    "r112_first_active": [
+      true,
+      true
+    ]
+  },
+  "metrics": {
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "retained": 16,
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.7500101,
+      "max_success_turn": 321.499274
+    },
+    "new-train": {
+      "success": 45,
+      "completed": 48,
+      "retained": 41,
+      "lost_vs_r54": [
+        "fresh-r38-014"
+      ],
+      "lost_vs_r125": [
+        "fresh-r38-002",
+        "fresh-r38-013",
+        "fresh-r38-014"
+      ],
+      "gained_vs_r54": [
+        "fresh-r38-011",
+        "fresh-r38-019",
+        "fresh-r38-030",
+        "fresh-r38-039"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 1.4999998,
+      "max_success_turn": 489.4989056
+    },
+    "dev": "unconsumed_stopped_at_new_state_gate"
+  },
+  "first_divergence_attribution_vs_r125": {
+    "fresh-r38-002": "frame 54 (c0==1 cruise): R125=[1,0,0,1] vs R127=[1,0,0,4]; stationary frames 52-53 were 100% identical; 0.45*(1-p54_noop) zeroed cruise floor where R54 wrongly predicted straight",
+    "fresh-r38-013": "frame 47 (c0==1 cruise): R125=[1,0,1,0] vs R127=[1,0,1,4]; 0.45*(1-p54_noop) suppressed R101 doorway turn by 8 deg",
+    "fresh-r38-014": "frame 35 (c0==1 cruise): R125=[1,0,1,7] vs R127=[1,0,1,4]; 0.45*(1-p54_noop) suppressed R101 corner turn by 4 deg"
+  },
+  "gate_passed": false,
+  "stop": "new_state_gate_failed",
+  "promoted": false
+}

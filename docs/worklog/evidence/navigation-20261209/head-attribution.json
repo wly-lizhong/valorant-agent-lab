@@ -1,0 +1,974 @@
+{
+  "status": "complete",
+  "frozen": {
+    "source_sha256": "50b9ce174c60ece9eb02b9341ab41acb473bae177045ff9a1e44589c15d660ac",
+    "runner_sha256": "f275acf40c816a185ec534a7ea914339adead2f37f29c9965d82fea75ac00867",
+    "model_sha256": "7786fa5e7920dbb866cee6bb68d56af85a852c4a8e7dfb9fc72e4722546d6f95",
+    "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "panel_sha256": "aef510a62860d9f18f0c872046edc5f8ec3a3e6eacf7802b0399ccb4824861e5",
+    "max_seconds": 600,
+    "max_games": 2,
+    "learning_updates": 0,
+    "retry_limit": 1,
+    "expert_labels": 0,
+    "hypothesis": "Counterfactual base/current forward/mode/yaw decisions on identical frozen actual-observation features identify early stopping and reversal interference; counterfactuals never execute"
+  },
+  "wait": {
+    "started_at": "2026-12-09T04:23:50.894651+00:00",
+    "returned_at": "2026-12-09T04:24:34.942288+00:00",
+    "wait_seconds": 44.047677079215646,
+    "reason": "exit-file",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 48.93126307055354
+    }
+  },
+  "first_differences": [
+    {
+      "id": "train-010",
+      "different": 92,
+      "first": [
+        {
+          "frame": 0,
+          "distance": 6.954476833343506,
+          "actual_previous": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "predicted": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "counterfactual": {
+            "parent": [
+              0,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_forward_residual": [
+              0,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_mode_residual": [
+              1,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_yaw_residual": [
+              1,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "frame": 1,
+          "distance": 6.946058750152588,
+          "actual_previous": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "predicted": [
+            1,
+            0,
+            0,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "counterfactual": {
+            "parent": [
+              0,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_forward_residual": [
+              0,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_mode_residual": [
+              1,
+              0,
+              0,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_yaw_residual": [
+              1,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "frame": 2,
+          "distance": 6.915103435516357,
+          "actual_previous": [
+            1,
+            0,
+            0,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "predicted": [
+            1,
+            0,
+            0,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "counterfactual": {
+            "parent": [
+              0,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_forward_residual": [
+              0,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_mode_residual": [
+              1,
+              0,
+              0,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_yaw_residual": [
+              1,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "frame": 3,
+          "distance": 6.773449420928955,
+          "actual_previous": [
+            1,
+            0,
+            0,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "predicted": [
+            1,
+            0,
+            0,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "counterfactual": {
+            "parent": [
+              1,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_forward_residual": [
+              1,
+              0,
+              0,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_mode_residual": [
+              1,
+              0,
+              0,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_yaw_residual": [
+              1,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "train-007",
+      "different": 22,
+      "first": [
+        {
+          "frame": 32,
+          "distance": 21.151784896850586,
+          "actual_previous": [
+            0,
+            2,
+            1,
+            5,
+            4,
+            0,
+            0,
+            0
+          ],
+          "predicted": [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "counterfactual": {
+            "parent": [
+              1,
+              0,
+              0,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_forward_residual": [
+              1,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_mode_residual": [
+              1,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_yaw_residual": [
+              1,
+              0,
+              0,
+              6,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "frame": 90,
+          "distance": 11.819761276245117,
+          "actual_previous": [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "predicted": [
+            1,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "counterfactual": {
+            "parent": [
+              1,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_forward_residual": [
+              1,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_mode_residual": [
+              1,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_yaw_residual": [
+              1,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "frame": 92,
+          "distance": 11.197647094726562,
+          "actual_previous": [
+            1,
+            0,
+            0,
+            6,
+            4,
+            0,
+            0,
+            0
+          ],
+          "predicted": [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          "counterfactual": {
+            "parent": [
+              1,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_forward_residual": [
+              1,
+              0,
+              0,
+              2,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_mode_residual": [
+              1,
+              0,
+              0,
+              2,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_yaw_residual": [
+              1,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "frame": 93,
+          "distance": 10.921801567077637,
+          "actual_previous": [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          "predicted": [
+            1,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          "counterfactual": {
+            "parent": [
+              1,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_forward_residual": [
+              1,
+              0,
+              0,
+              2,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_mode_residual": [
+              1,
+              0,
+              0,
+              2,
+              4,
+              0,
+              0,
+              0
+            ],
+            "no_yaw_residual": [
+              1,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "no_counterfactual_execution": true,
+  "inherited_tensors_identical": true,
+  "episodes": [
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": false,
+      "false_arrival": false,
+      "reason": "translation_stall_8s",
+      "first_move_seconds": 0.1,
+      "longest_no_progress_seconds": 8.1000248,
+      "longest_no_displacement_seconds": 8.1000248,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 0.05,
+      "stationary_oscillation_seconds": 7.099999999999983,
+      "longest_stationary_oscillation_seconds": 7.099999999999983,
+      "elapsed_sim_seconds": 9.700024,
+      "path_metres": 6.649802671002014,
+      "parking_error_metres": 0.5943692964528925,
+      "turn_reversals": 157,
+      "total_absolute_turn_degrees": 1982.9993,
+      "movement_releases": 1,
+      "state_changes": 1,
+      "state_seconds": {
+        "running": 9.650000000000002,
+        "failed": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.1,
+        "longest_no_progress_seconds": 8.1000248,
+        "longest_no_displacement_seconds": 8.1000248,
+        "path_metres": 6.649802671002014,
+        "turn_reversals": 157,
+        "total_absolute_turn_degrees": 1982.9993,
+        "movement_releases": 1,
+        "stationary_oscillation_seconds": 7.099999999999983,
+        "elapsed_sim_seconds": 9.700024
+      },
+      "max_segment_no_progress_seconds": 8.1000248,
+      "id": "train-010",
+      "split": "train",
+      "family": "branch-2",
+      "controller": "nonbackward-state-residual-diagnostic-v1",
+      "steps": 194,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "a29c04252e3d4d4684a4a3f56f0fe66e",
+        "from_tick": 582,
+        "to_tick": 585,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 582,
+            "begin_wall": 11667257.15274178,
+            "end_wall": 11667257.152918346,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 583,
+            "begin_wall": 11667257.152919894,
+            "end_wall": 11667257.153006583,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 584,
+            "begin_wall": 11667257.153007276,
+            "end_wall": 11667257.15309084,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 14.972026128772262,
+      "wall_seconds": 12.957501461729407,
+      "cycle_ms": [
+        61.90855801105499,
+        70.70201179012656,
+        81.65193129330817
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 9.750023,
+      "first_move_goal_seconds": 0.1,
+      "diagnostic_only": true,
+      "not_full_visual_candidate": true,
+      "audited_calls": 194,
+      "near_counts": {
+        "parent": 2,
+        "no_forward_residual": 2,
+        "no_mode_residual": 4,
+        "no_yaw_residual": 4,
+        "total": 167,
+        "candidate_forward": 4
+      }
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": false,
+      "false_arrival": false,
+      "reason": "translation_stall_8s",
+      "first_move_seconds": 0.7,
+      "longest_no_progress_seconds": 8.1499026,
+      "longest_no_displacement_seconds": 8.1499026,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 7.7499999999999805,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 15.19994,
+      "path_metres": 27.452101949252892,
+      "parking_error_metres": 0.7802547587170864,
+      "turn_reversals": 17,
+      "total_absolute_turn_degrees": 326.4987940000001,
+      "movement_releases": 5,
+      "state_changes": 3,
+      "state_seconds": {
+        "running": 14.800000000000075,
+        "suspended": 0.35,
+        "failed": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.7,
+        "longest_no_progress_seconds": 8.1499026,
+        "longest_no_displacement_seconds": 8.1499026,
+        "path_metres": 27.452101949252892,
+        "turn_reversals": 17,
+        "total_absolute_turn_degrees": 326.4987940000001,
+        "movement_releases": 5,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 15.19994
+      },
+      "max_segment_no_progress_seconds": 8.1499026,
+      "id": "train-007",
+      "split": "train",
+      "family": "real-action-deviation",
+      "controller": "nonbackward-state-residual-diagnostic-v1",
+      "steps": 304,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [
+        {
+          "event": {
+            "step": 30,
+            "kind": "takeover",
+            "action": [
+              0,
+              2,
+              1,
+              5,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 1,
+          "episode": "8875e797dd22443a9284a39a7fec8b64",
+          "generation": 2,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "8875e797dd22443a9284a39a7fec8b64",
+            "from_tick": 90,
+            "to_tick": 93,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 90,
+                "begin_wall": 11667260.86459886,
+                "end_wall": 11667260.86479255,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 91,
+                "begin_wall": 11667260.864793988,
+                "end_wall": 11667260.864896491,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 92,
+                "begin_wall": 11667260.864897132,
+                "end_wall": 11667260.864996664,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 31,
+          "tick": 93
+        },
+        {
+          "event": {
+            "step": 37,
+            "kind": "resume"
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 1,
+          "episode": "8875e797dd22443a9284a39a7fec8b64",
+          "generation": 4,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "8875e797dd22443a9284a39a7fec8b64",
+            "from_tick": 111,
+            "to_tick": 114,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 111,
+                "begin_wall": 11667261.314589735,
+                "end_wall": 11667261.314783815,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 112,
+                "begin_wall": 11667261.314785251,
+                "end_wall": 11667261.31491802,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 113,
+                "begin_wall": 11667261.31491874,
+                "end_wall": 11667261.31501742,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 38,
+          "tick": 114
+        }
+      ],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "8875e797dd22443a9284a39a7fec8b64",
+        "from_tick": 912,
+        "to_tick": 915,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 912,
+            "begin_wall": 11667278.438424068,
+            "end_wall": 11667278.438715123,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 913,
+            "begin_wall": 11667278.438716752,
+            "end_wall": 11667278.438912967,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 914,
+            "begin_wall": 11667278.438913995,
+            "end_wall": 11667278.439109296,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 15.387453213848774,
+      "wall_seconds": 19.75636162981391,
+      "cycle_ms": [
+        64.99947141855955,
+        74.4112992659211,
+        84.06533697620016
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 15.249939,
+      "first_move_goal_seconds": 0.7,
+      "diagnostic_only": true,
+      "not_full_visual_candidate": true,
+      "audited_calls": 304,
+      "near_counts": {
+        "parent": 2,
+        "no_forward_residual": 2,
+        "no_mode_residual": 2,
+        "no_yaw_residual": 2,
+        "total": 166,
+        "candidate_forward": 2
+      }
+    }
+  ]
+}

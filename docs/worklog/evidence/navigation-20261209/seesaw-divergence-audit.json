@@ -1,0 +1,889 @@
+{
+  "status": "complete",
+  "frozen": {
+    "source_sha256": "bdb8320e87a0ffeae55ec53dbe7eac2aa62ccf9f94f71b2ac840c2f210299370",
+    "runner_sha256": "e0ce9730e1919635b4655e3d9eeed9b92e31dc638603385e8a3ddfa62e1c2968",
+    "r54_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+    "r93_sha256": "1dfc6e9ca60a0cd386cb932d2acd8bde6650a7b445e817c084e31b4ad63144ad",
+    "r97_stage1_sha256": "9d7ce28db88e5fc603f951bf40f052e507b68bf5386634d71b0ed81476c955a5",
+    "r97_sha256": "d2d872a21729bff441a15e5f0e595e7dc79b47441b8707d70876e31daa77ec74",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "learning_updates": 0,
+    "max_games": 2,
+    "dev_games": 0,
+    "max_seconds": 580,
+    "seesaw_ids": [
+      "fresh-r38-007",
+      "fresh-r38-013",
+      "fresh-r38-021",
+      "fresh-r38-025"
+    ],
+    "capture_ids": [
+      "fresh-r38-013",
+      "fresh-r38-025"
+    ]
+  },
+  "learning_updates": 0,
+  "engine_episodes": 2,
+  "dev_evaluated": false,
+  "identical_r93_r97_of_48": 5,
+  "param_geometry": {
+    "total_r93_l2": 12.986,
+    "total_r97_s1_l2": 11.5971,
+    "total_r97_l2": 13.0191,
+    "diff_93_97_l2": 3.7772,
+    "cosine_93_97": 0.95781,
+    "per_head": {
+      "head_0": {
+        "r93_l2": 6.7251,
+        "r97_l2": 6.7467,
+        "diff_l2": 2.4809,
+        "cosine": 0.93218
+      },
+      "head_1": {
+        "r93_l2": 4.6177,
+        "r97_l2": 4.6177,
+        "diff_l2": 0.0,
+        "cosine": 1.0
+      },
+      "head_2": {
+        "r93_l2": 6.2133,
+        "r97_l2": 6.176,
+        "diff_l2": 1.4993,
+        "cosine": 0.97073
+      },
+      "head_3": {
+        "r93_l2": 7.9676,
+        "r97_l2": 8.0321,
+        "diff_l2": 2.4217,
+        "cosine": 0.95421
+      }
+    }
+  },
+  "r80_reference_audit": {
+    "r54": {
+      "eligible": 991,
+      "changed_frames": 0,
+      "changed_by_head": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "r93": {
+      "eligible": 991,
+      "changed_frames": 26,
+      "changed_by_head": [
+        0,
+        0,
+        2,
+        25
+      ]
+    },
+    "r97_s1": {
+      "eligible": 991,
+      "changed_frames": 48,
+      "changed_by_head": [
+        4,
+        0,
+        1,
+        44
+      ]
+    },
+    "r97": {
+      "eligible": 991,
+      "changed_frames": 26,
+      "changed_by_head": [
+        1,
+        0,
+        3,
+        25
+      ]
+    },
+    "lerp_25": {
+      "eligible": 991,
+      "changed_frames": 27,
+      "changed_by_head": [
+        1,
+        0,
+        2,
+        25
+      ]
+    },
+    "lerp_50": {
+      "eligible": 991,
+      "changed_frames": 28,
+      "changed_by_head": [
+        2,
+        0,
+        3,
+        26
+      ]
+    },
+    "lerp_75": {
+      "eligible": 991,
+      "changed_frames": 25,
+      "changed_by_head": [
+        1,
+        0,
+        3,
+        24
+      ]
+    },
+    "h0_r97_rest_r93": {
+      "eligible": 991,
+      "changed_frames": 27,
+      "changed_by_head": [
+        1,
+        0,
+        3,
+        26
+      ]
+    },
+    "h3_r97_rest_r93": {
+      "eligible": 991,
+      "changed_frames": 25,
+      "changed_by_head": [
+        0,
+        0,
+        2,
+        24
+      ]
+    },
+    "h012_r97_h3_r93": {
+      "eligible": 991,
+      "changed_frames": 27,
+      "changed_by_head": [
+        1,
+        0,
+        3,
+        26
+      ]
+    }
+  },
+  "mechanism_summary": {
+    "r54": {
+      "all_passed": false,
+      "return_backward": {
+        "n": 9,
+        "forward": 9,
+        "mode": 9,
+        "yaw": 8,
+        "passed": true
+      },
+      "continuation": {
+        "edges": [
+          false,
+          false
+        ],
+        "first_five": 0,
+        "total": 10,
+        "passed": false
+      },
+      "drift": [
+        false,
+        false
+      ],
+      "coverage_sum": 0,
+      "current": [
+        false,
+        false
+      ]
+    },
+    "r93": {
+      "all_passed": false,
+      "return_backward": {
+        "n": 9,
+        "forward": 9,
+        "mode": 9,
+        "yaw": 8,
+        "passed": true
+      },
+      "continuation": {
+        "edges": [
+          true,
+          true
+        ],
+        "first_five": 8,
+        "total": 10,
+        "passed": true
+      },
+      "drift": [
+        true,
+        true
+      ],
+      "coverage_sum": 7,
+      "current": [
+        false,
+        false
+      ]
+    },
+    "r97_s1": {
+      "all_passed": false,
+      "return_backward": {
+        "n": 9,
+        "forward": 9,
+        "mode": 9,
+        "yaw": 7,
+        "passed": true
+      },
+      "continuation": {
+        "edges": [
+          true,
+          true
+        ],
+        "first_five": 6,
+        "total": 10,
+        "passed": false
+      },
+      "drift": [
+        true,
+        true
+      ],
+      "coverage_sum": 4,
+      "current": [
+        false,
+        true
+      ]
+    },
+    "r97": {
+      "all_passed": true,
+      "return_backward": {
+        "n": 9,
+        "forward": 9,
+        "mode": 9,
+        "yaw": 8,
+        "passed": true
+      },
+      "continuation": {
+        "edges": [
+          true,
+          true
+        ],
+        "first_five": 8,
+        "total": 10,
+        "passed": true
+      },
+      "drift": [
+        true,
+        true
+      ],
+      "coverage_sum": 6,
+      "current": [
+        true,
+        true
+      ]
+    },
+    "lerp_25": {
+      "all_passed": false,
+      "return_backward": {
+        "n": 9,
+        "forward": 9,
+        "mode": 9,
+        "yaw": 8,
+        "passed": true
+      },
+      "continuation": {
+        "edges": [
+          true,
+          true
+        ],
+        "first_five": 8,
+        "total": 10,
+        "passed": true
+      },
+      "drift": [
+        true,
+        true
+      ],
+      "coverage_sum": 6,
+      "current": [
+        false,
+        false
+      ]
+    },
+    "lerp_50": {
+      "all_passed": false,
+      "return_backward": {
+        "n": 9,
+        "forward": 9,
+        "mode": 9,
+        "yaw": 8,
+        "passed": true
+      },
+      "continuation": {
+        "edges": [
+          true,
+          true
+        ],
+        "first_five": 8,
+        "total": 10,
+        "passed": true
+      },
+      "drift": [
+        true,
+        true
+      ],
+      "coverage_sum": 6,
+      "current": [
+        false,
+        false
+      ]
+    },
+    "lerp_75": {
+      "all_passed": false,
+      "return_backward": {
+        "n": 9,
+        "forward": 9,
+        "mode": 9,
+        "yaw": 8,
+        "passed": true
+      },
+      "continuation": {
+        "edges": [
+          true,
+          true
+        ],
+        "first_five": 8,
+        "total": 10,
+        "passed": true
+      },
+      "drift": [
+        true,
+        true
+      ],
+      "coverage_sum": 6,
+      "current": [
+        false,
+        true
+      ]
+    },
+    "h0_r97_rest_r93": {
+      "all_passed": true,
+      "return_backward": {
+        "n": 9,
+        "forward": 9,
+        "mode": 9,
+        "yaw": 8,
+        "passed": true
+      },
+      "continuation": {
+        "edges": [
+          true,
+          true
+        ],
+        "first_five": 8,
+        "total": 10,
+        "passed": true
+      },
+      "drift": [
+        true,
+        true
+      ],
+      "coverage_sum": 6,
+      "current": [
+        true,
+        true
+      ]
+    },
+    "h3_r97_rest_r93": {
+      "all_passed": false,
+      "return_backward": {
+        "n": 9,
+        "forward": 9,
+        "mode": 9,
+        "yaw": 8,
+        "passed": true
+      },
+      "continuation": {
+        "edges": [
+          true,
+          true
+        ],
+        "first_five": 8,
+        "total": 10,
+        "passed": true
+      },
+      "drift": [
+        true,
+        true
+      ],
+      "coverage_sum": 7,
+      "current": [
+        false,
+        false
+      ]
+    },
+    "h012_r97_h3_r93": {
+      "all_passed": true,
+      "return_backward": {
+        "n": 9,
+        "forward": 9,
+        "mode": 9,
+        "yaw": 8,
+        "passed": true
+      },
+      "continuation": {
+        "edges": [
+          true,
+          true
+        ],
+        "first_five": 8,
+        "total": 10,
+        "passed": true
+      },
+      "drift": [
+        true,
+        true
+      ],
+      "coverage_sum": 6,
+      "current": [
+        true,
+        true
+      ]
+    }
+  },
+  "seesaw_same_feature_summary": {
+    "fresh-r38-007": {
+      "r54": {
+        "eligible": 14,
+        "changed_frames": 0,
+        "changed_by_head": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "r93": {
+        "eligible": 14,
+        "changed_frames": 7,
+        "changed_by_head": [
+          3,
+          0,
+          3,
+          7
+        ]
+      },
+      "r97_s1": {
+        "eligible": 14,
+        "changed_frames": 6,
+        "changed_by_head": [
+          1,
+          0,
+          2,
+          5
+        ]
+      },
+      "r97": {
+        "eligible": 14,
+        "changed_frames": 6,
+        "changed_by_head": [
+          1,
+          0,
+          1,
+          6
+        ]
+      },
+      "lerp_25": {
+        "eligible": 14,
+        "changed_frames": 7,
+        "changed_by_head": [
+          2,
+          0,
+          2,
+          7
+        ]
+      },
+      "lerp_50": {
+        "eligible": 14,
+        "changed_frames": 6,
+        "changed_by_head": [
+          2,
+          0,
+          2,
+          6
+        ]
+      },
+      "lerp_75": {
+        "eligible": 14,
+        "changed_frames": 5,
+        "changed_by_head": [
+          1,
+          0,
+          1,
+          5
+        ]
+      },
+      "h0_r97_rest_r93": {
+        "eligible": 14,
+        "changed_frames": 6,
+        "changed_by_head": [
+          1,
+          0,
+          1,
+          6
+        ]
+      },
+      "h3_r97_rest_r93": {
+        "eligible": 14,
+        "changed_frames": 6,
+        "changed_by_head": [
+          3,
+          0,
+          3,
+          6
+        ]
+      },
+      "h012_r97_h3_r93": {
+        "eligible": 14,
+        "changed_frames": 6,
+        "changed_by_head": [
+          1,
+          0,
+          1,
+          6
+        ]
+      }
+    },
+    "fresh-r38-021": {
+      "r54": {
+        "eligible": 121,
+        "changed_frames": 0,
+        "changed_by_head": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "r93": {
+        "eligible": 121,
+        "changed_frames": 11,
+        "changed_by_head": [
+          1,
+          0,
+          2,
+          9
+        ]
+      },
+      "r97_s1": {
+        "eligible": 121,
+        "changed_frames": 15,
+        "changed_by_head": [
+          1,
+          0,
+          2,
+          13
+        ]
+      },
+      "r97": {
+        "eligible": 121,
+        "changed_frames": 13,
+        "changed_by_head": [
+          1,
+          0,
+          2,
+          11
+        ]
+      },
+      "lerp_25": {
+        "eligible": 121,
+        "changed_frames": 11,
+        "changed_by_head": [
+          1,
+          0,
+          2,
+          9
+        ]
+      },
+      "lerp_50": {
+        "eligible": 121,
+        "changed_frames": 10,
+        "changed_by_head": [
+          1,
+          0,
+          2,
+          8
+        ]
+      },
+      "lerp_75": {
+        "eligible": 121,
+        "changed_frames": 10,
+        "changed_by_head": [
+          1,
+          0,
+          2,
+          8
+        ]
+      },
+      "h0_r97_rest_r93": {
+        "eligible": 121,
+        "changed_frames": 11,
+        "changed_by_head": [
+          1,
+          0,
+          2,
+          9
+        ]
+      },
+      "h3_r97_rest_r93": {
+        "eligible": 121,
+        "changed_frames": 13,
+        "changed_by_head": [
+          1,
+          0,
+          2,
+          11
+        ]
+      },
+      "h012_r97_h3_r93": {
+        "eligible": 121,
+        "changed_frames": 11,
+        "changed_by_head": [
+          1,
+          0,
+          2,
+          9
+        ]
+      }
+    },
+    "fresh-r38-013": {
+      "r54": {
+        "eligible": 143,
+        "changed_frames": 23,
+        "changed_by_head": [
+          0,
+          0,
+          7,
+          19
+        ]
+      },
+      "r93": {
+        "eligible": 143,
+        "changed_frames": 0,
+        "changed_by_head": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "r97_s1": {
+        "eligible": 143,
+        "changed_frames": 13,
+        "changed_by_head": [
+          1,
+          0,
+          4,
+          12
+        ]
+      },
+      "r97": {
+        "eligible": 143,
+        "changed_frames": 9,
+        "changed_by_head": [
+          0,
+          0,
+          1,
+          8
+        ]
+      },
+      "lerp_25": {
+        "eligible": 143,
+        "changed_frames": 3,
+        "changed_by_head": [
+          1,
+          0,
+          0,
+          2
+        ]
+      },
+      "lerp_50": {
+        "eligible": 143,
+        "changed_frames": 4,
+        "changed_by_head": [
+          1,
+          0,
+          0,
+          3
+        ]
+      },
+      "lerp_75": {
+        "eligible": 143,
+        "changed_frames": 6,
+        "changed_by_head": [
+          1,
+          0,
+          0,
+          5
+        ]
+      },
+      "h0_r97_rest_r93": {
+        "eligible": 143,
+        "changed_frames": 0,
+        "changed_by_head": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "h3_r97_rest_r93": {
+        "eligible": 143,
+        "changed_frames": 8,
+        "changed_by_head": [
+          0,
+          0,
+          0,
+          8
+        ]
+      },
+      "h012_r97_h3_r93": {
+        "eligible": 143,
+        "changed_frames": 1,
+        "changed_by_head": [
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "fresh-r38-025": {
+      "r54": {
+        "eligible": 71,
+        "changed_frames": 14,
+        "changed_by_head": [
+          5,
+          0,
+          4,
+          10
+        ]
+      },
+      "r93": {
+        "eligible": 71,
+        "changed_frames": 0,
+        "changed_by_head": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "r97_s1": {
+        "eligible": 71,
+        "changed_frames": 8,
+        "changed_by_head": [
+          4,
+          0,
+          5,
+          6
+        ]
+      },
+      "r97": {
+        "eligible": 71,
+        "changed_frames": 4,
+        "changed_by_head": [
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      "lerp_25": {
+        "eligible": 71,
+        "changed_frames": 2,
+        "changed_by_head": [
+          1,
+          0,
+          1,
+          2
+        ]
+      },
+      "lerp_50": {
+        "eligible": 71,
+        "changed_frames": 2,
+        "changed_by_head": [
+          1,
+          0,
+          1,
+          2
+        ]
+      },
+      "lerp_75": {
+        "eligible": 71,
+        "changed_frames": 5,
+        "changed_by_head": [
+          1,
+          0,
+          2,
+          4
+        ]
+      },
+      "h0_r97_rest_r93": {
+        "eligible": 71,
+        "changed_frames": 0,
+        "changed_by_head": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "h3_r97_rest_r93": {
+        "eligible": 71,
+        "changed_frames": 3,
+        "changed_by_head": [
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      "h012_r97_h3_r93": {
+        "eligible": 71,
+        "changed_frames": 1,
+        "changed_by_head": [
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "ledger": [
+    {
+      "stage": "trace-audit",
+      "seconds": 0.41277363151311874,
+      "exit_code": 0
+    },
+    {
+      "stage": "capture-r93-013-025",
+      "seconds": 28.165838807821274,
+      "exit_code": 0
+    },
+    {
+      "stage": "variant-attribution",
+      "seconds": 76.79606431163847,
+      "exit_code": 0
+    }
+  ],
+  "wait": {
+    "started_at": "2026-12-09T10:38:00.915081+00:00",
+    "returned_at": "2026-12-09T10:39:17.663320+00:00",
+    "wait_seconds": 76.75,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 107.56033689156175
+    }
+  }
+}

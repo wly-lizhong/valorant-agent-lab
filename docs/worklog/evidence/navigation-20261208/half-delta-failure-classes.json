@@ -1,0 +1,975 @@
+[
+  {
+    "id": "fresh-r38-002",
+    "reason": "budget_or_control_end",
+    "height_min": 0.0,
+    "height_max": 0.0,
+    "first_invalid": null,
+    "samples": [
+      {
+        "index": 0,
+        "pose": {
+          "x": -14.007550134899988,
+          "z": 23.27420859371256,
+          "yaw": -176.5,
+          "layer": "a-ground",
+          "confidence": 0.9599316120147705,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 0,
+          "capture_time": 11569900.337672612
+        },
+        "goal": {
+          "x": -8.976365533816278,
+          "z": 6.933863204128646,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": null
+      },
+      {
+        "index": 499,
+        "pose": {
+          "x": -11.888393388285436,
+          "z": 15.248107848978167,
+          "yaw": 3.5,
+          "layer": "a-ground",
+          "confidence": 0.9873482584953308,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 499,
+          "capture_time": 11569926.3605323
+        },
+        "goal": {
+          "x": -8.976365533816278,
+          "z": 6.933863204128646,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          1,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": [
+          -11.910915,
+          0.0,
+          15.26
+        ]
+      }
+    ],
+    "max_turn": 216.99920320000007,
+    "stall": 6.499902000000002
+  },
+  {
+    "id": "fresh-r38-010",
+    "reason": "localization_uncertain",
+    "height_min": 0.0,
+    "height_max": 0.5,
+    "first_invalid": 115,
+    "samples": [
+      {
+        "index": 0,
+        "pose": {
+          "x": -15.48975352236842,
+          "z": 25.40776321344862,
+          "yaw": 81.0,
+          "layer": "a-ground",
+          "confidence": 0.9650703072547913,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 0,
+          "capture_time": 11569964.62143844
+        },
+        "goal": {
+          "x": -13.538790183040332,
+          "z": 23.140526474532837,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": null
+      },
+      {
+        "index": 110,
+        "pose": {
+          "x": -12.295116055316853,
+          "z": 11.160849686377615,
+          "yaw": 46.0,
+          "layer": "a-ground",
+          "confidence": 0.9564903974533081,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 110,
+          "capture_time": 11569970.753448963
+        },
+        "goal": {
+          "x": -5.72362960681149,
+          "z": 6.210555201374679,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 2,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          1,
+          0,
+          0,
+          8,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": [
+          -12.26,
+          0.5,
+          11.118241
+        ]
+      },
+      {
+        "index": 114,
+        "pose": {
+          "x": -12.274193519618452,
+          "z": 11.053933769823383,
+          "yaw": 46.0,
+          "layer": "a-ground",
+          "confidence": 0.9304398894309998,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 114,
+          "capture_time": 11569970.961867357
+        },
+        "goal": {
+          "x": -5.72362960681149,
+          "z": 6.210555201374679,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 2,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          1,
+          0,
+          0,
+          8,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": [
+          -12.26,
+          0.5,
+          11.067712
+        ]
+      },
+      {
+        "index": 115,
+        "pose": {
+          "x": -12.276243581713901,
+          "z": 11.026802586969044,
+          "yaw": 58.0,
+          "layer": null,
+          "confidence": 0.941161572933197,
+          "yaw_confidence": 1.0,
+          "valid": false,
+          "reason": "outside_audited_single_layer_region",
+          "frame_id": 115,
+          "capture_time": 11569971.011694545
+        },
+        "goal": {
+          "x": -5.72362960681149,
+          "z": 6.210555201374679,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 2,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": [
+          -12.26,
+          0.5,
+          11.054462
+        ]
+      }
+    ],
+    "max_turn": 297.9986526000001,
+    "stall": 1.3000174000000007
+  },
+  {
+    "id": "fresh-r38-011",
+    "reason": "localization_uncertain",
+    "height_min": 0.0,
+    "height_max": 0.0,
+    "first_invalid": 428,
+    "samples": [
+      {
+        "index": 0,
+        "pose": {
+          "x": -11.660151449646516,
+          "z": 23.29727302355246,
+          "yaw": -144.0,
+          "layer": "a-ground",
+          "confidence": 0.9710098505020142,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 0,
+          "capture_time": 11569973.464421213
+        },
+        "goal": {
+          "x": -8.030923115931673,
+          "z": 6.7870272459828715,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          0,
+          0,
+          0,
+          8,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": null
+      },
+      {
+        "index": 423,
+        "pose": {
+          "x": -11.360881326882291,
+          "z": 15.254500187292605,
+          "yaw": 16.5,
+          "layer": "a-ground",
+          "confidence": 0.9778425693511963,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 423,
+          "capture_time": 11569995.566719705
+        },
+        "goal": {
+          "x": -8.030923115931673,
+          "z": 6.7870272459828715,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          1,
+          0,
+          1,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": [
+          -11.331652,
+          0.0,
+          15.26
+        ]
+      },
+      {
+        "index": 427,
+        "pose": {
+          "x": -11.350968288112373,
+          "z": 15.255262570815512,
+          "yaw": 14.5,
+          "layer": "a-ground",
+          "confidence": 0.9737690687179565,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 427,
+          "capture_time": 11569995.78440738
+        },
+        "goal": {
+          "x": -8.030923115931673,
+          "z": 6.7870272459828715,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          1,
+          0,
+          1,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": [
+          -11.320364,
+          0.0,
+          15.26
+        ]
+      },
+      {
+        "index": 428,
+        "pose": {
+          "x": -11.348042605257026,
+          "z": 15.255433300237069,
+          "yaw": 14.5,
+          "layer": null,
+          "confidence": 0.9725141525268555,
+          "yaw_confidence": 1.0,
+          "valid": false,
+          "reason": "outside_audited_single_layer_region",
+          "frame_id": 428,
+          "capture_time": 11569995.833986323
+        },
+        "goal": {
+          "x": -8.030923115931673,
+          "z": 6.7870272459828715,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": [
+          -11.317838,
+          0.0,
+          15.26
+        ]
+      }
+    ],
+    "max_turn": 376.4935914000007,
+    "stall": 5.7500458000000005
+  },
+  {
+    "id": "fresh-r38-013",
+    "reason": "localization_uncertain",
+    "height_min": 0.0,
+    "height_max": 0.0,
+    "first_invalid": 165,
+    "samples": [
+      {
+        "index": 0,
+        "pose": {
+          "x": -16.805955642985257,
+          "z": 27.914378212341273,
+          "yaw": 115.0,
+          "layer": "a-ground",
+          "confidence": 0.9733561277389526,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 0,
+          "capture_time": 11570002.990456251
+        },
+        "goal": {
+          "x": -4.672825731403112,
+          "z": 5.721761238809549,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": null
+      },
+      {
+        "index": 160,
+        "pose": {
+          "x": -11.38327991464758,
+          "z": 15.251818308112487,
+          "yaw": 32.5,
+          "layer": "a-ground",
+          "confidence": 0.9853648543357849,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 160,
+          "capture_time": 11570011.903277056
+        },
+        "goal": {
+          "x": -4.672825731403112,
+          "z": 5.721761238809549,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          1,
+          0,
+          1,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": [
+          -11.370658,
+          0.0,
+          15.26
+        ]
+      },
+      {
+        "index": 164,
+        "pose": {
+          "x": -11.35556337525365,
+          "z": 15.254946987679295,
+          "yaw": 41.0,
+          "layer": "a-ground",
+          "confidence": 0.9756757616996765,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 164,
+          "capture_time": 11570012.113717351
+        },
+        "goal": {
+          "x": -4.672825731403112,
+          "z": 5.721761238809549,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          1,
+          0,
+          1,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": [
+          -11.3252,
+          0.0,
+          15.26
+        ]
+      },
+      {
+        "index": 165,
+        "pose": {
+          "x": -11.336833023179048,
+          "z": 15.256039440590714,
+          "yaw": 41.0,
+          "layer": null,
+          "confidence": 0.9676846861839294,
+          "yaw_confidence": 1.0,
+          "valid": false,
+          "reason": "outside_audited_single_layer_region",
+          "frame_id": 165,
+          "capture_time": 11570012.163913164
+        },
+        "goal": {
+          "x": -4.672825731403112,
+          "z": 5.721761238809549,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": [
+          -11.309045,
+          0.0,
+          15.26
+        ]
+      }
+    ],
+    "max_turn": 273.9959148000001,
+    "stall": 1.6000096
+  },
+  {
+    "id": "fresh-r38-019",
+    "reason": "localization_uncertain",
+    "height_min": 0.0,
+    "height_max": 0.5,
+    "first_invalid": 114,
+    "samples": [
+      {
+        "index": 0,
+        "pose": {
+          "x": -15.464934931527806,
+          "z": 25.009777881529985,
+          "yaw": -68.5,
+          "layer": "a-ground",
+          "confidence": 0.9942902326583862,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 0,
+          "capture_time": 11570047.397996146
+        },
+        "goal": {
+          "x": -5.406716514007314,
+          "z": 6.196970587826716,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          0,
+          0,
+          0,
+          8,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": null
+      },
+      {
+        "index": 109,
+        "pose": {
+          "x": -12.296385481493305,
+          "z": 11.151949430045343,
+          "yaw": 63.5,
+          "layer": "a-ground",
+          "confidence": 0.9556790590286255,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 109,
+          "capture_time": 11570053.707603736
+        },
+        "goal": {
+          "x": -5.406716514007314,
+          "z": 6.196970587826716,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": [
+          -12.26,
+          0.5,
+          11.110152
+        ]
+      },
+      {
+        "index": 113,
+        "pose": {
+          "x": -12.274235434677761,
+          "z": 11.068342764687161,
+          "yaw": 63.5,
+          "layer": "a-ground",
+          "confidence": 0.9298959970474243,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 113,
+          "capture_time": 11570053.915259823
+        },
+        "goal": {
+          "x": -5.406716514007314,
+          "z": 6.196970587826716,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": [
+          -12.26,
+          0.5,
+          11.072532
+        ]
+      },
+      {
+        "index": 114,
+        "pose": {
+          "x": -12.274601898857723,
+          "z": 11.043872168547152,
+          "yaw": 51.0,
+          "layer": null,
+          "confidence": 0.9345628023147583,
+          "yaw_confidence": 1.0,
+          "valid": false,
+          "reason": "outside_audited_single_layer_region",
+          "frame_id": 114,
+          "capture_time": 11570053.965298008
+        },
+        "goal": {
+          "x": -5.406716514007314,
+          "z": 6.196970587826716,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": [
+          -12.26,
+          0.5,
+          11.063453
+        ]
+      }
+    ],
+    "max_turn": 560.998504,
+    "stall": 1.2500167000000006
+  },
+  {
+    "id": "fresh-r38-030",
+    "reason": "translation_stall_8s",
+    "height_min": 0.0,
+    "height_max": 0.0,
+    "first_invalid": null,
+    "samples": [
+      {
+        "index": 0,
+        "pose": {
+          "x": -12.946330757031033,
+          "z": 14.086629467038984,
+          "yaw": -165.5,
+          "layer": "a-ground",
+          "confidence": 0.9394920468330383,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 0,
+          "capture_time": 11570116.132604122
+        },
+        "goal": {
+          "x": -8.504200510146953,
+          "z": 6.948280974726826,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": null
+      },
+      {
+        "index": 234,
+        "pose": {
+          "x": -9.472251719714572,
+          "z": 7.160987740746794,
+          "yaw": 81.0,
+          "layer": "a-ground",
+          "confidence": 0.9759743809700012,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 234,
+          "capture_time": 11570128.723668464
+        },
+        "goal": {
+          "x": -8.504200510146953,
+          "z": 6.948280974726826,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": [
+          -9.460175,
+          0.0,
+          7.183036
+        ]
+      }
+    ],
+    "max_turn": 342.99989159999996,
+    "stall": 8.1499947
+  },
+  {
+    "id": "fresh-r38-039",
+    "reason": "translation_stall_8s",
+    "height_min": 0.0,
+    "height_max": 0.0,
+    "first_invalid": null,
+    "samples": [
+      {
+        "index": 0,
+        "pose": {
+          "x": -8.529395997153408,
+          "z": 6.678452829992211,
+          "yaw": -37.0,
+          "layer": "a-ground",
+          "confidence": 0.981561541557312,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 0,
+          "capture_time": 11570171.119960332
+        },
+        "goal": {
+          "x": -13.20825725567049,
+          "z": 15.019482870152373,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": null
+      },
+      {
+        "index": 223,
+        "pose": {
+          "x": -13.212173895825844,
+          "z": 14.392369388945156,
+          "yaw": -179.0,
+          "layer": "a-ground",
+          "confidence": 0.9337944388389587,
+          "yaw_confidence": 1.0,
+          "valid": true,
+          "reason": "",
+          "frame_id": 223,
+          "capture_time": 11570183.038238237
+        },
+        "goal": {
+          "x": -13.20825725567049,
+          "z": 15.019482870152373,
+          "layer": "a-ground",
+          "map_version": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+          "revision": 1,
+          "radius": 0.8,
+          "schema": "continuous-navigation-goal-v1",
+          "observation": "nav-observation-v1",
+          "purpose": "navigate",
+          "facing": null
+        },
+        "action": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0
+        ],
+        "truth_before": [
+          -13.206932,
+          0.0,
+          14.399306
+        ]
+      }
+    ],
+    "max_turn": 174.00011599999988,
+    "stall": 8.1000032
+  }
+]

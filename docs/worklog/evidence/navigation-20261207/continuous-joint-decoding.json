@@ -1,0 +1,320 @@
+{
+  "status": "complete",
+  "source_identity": "c57203854ae094292058600ae1609b8553596052412634df28efc5544a2d8c41",
+  "model_sha256": "7f1cef4a7458668cac3ff48ac56245d72af724d79515c60003ad3d5175eb439d",
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 139.91474112682045
+  },
+  "wait": {
+    "wait_started_at": "2026-12-07T13:20:26.710546+00:00",
+    "planned_check_at": "2026-12-07T13:29:37.321710+00:00",
+    "returned_at": "2026-12-07T13:21:57.813061+00:00",
+    "reason": "completed",
+    "wait_seconds": 91.10261183977127
+  },
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 2.3722926191985607,
+      "returncode": 0
+    },
+    {
+      "stage": "train-fit",
+      "seconds": 61.209095638245344,
+      "returncode": 0
+    },
+    {
+      "stage": "joint-gameplay",
+      "seconds": 75.19838429242373,
+      "returncode": 0
+    }
+  ],
+  "frames": 903,
+  "joint_greedy_different": 0,
+  "episodes": [
+    {
+      "id": "dev-000",
+      "strict_success": true,
+      "reason": "arrived",
+      "reference_action_exact": true,
+      "frames": 87,
+      "different": 0,
+      "far_noop": 0,
+      "changed_far_noop": 0,
+      "total_turn": 437.99982,
+      "reversals": 29
+    },
+    {
+      "id": "dev-001",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "reference_action_exact": true,
+      "frames": 177,
+      "different": 0,
+      "far_noop": 164,
+      "changed_far_noop": 0,
+      "total_turn": 40.00006000000002,
+      "reversals": 0
+    },
+    {
+      "id": "dev-006",
+      "strict_success": true,
+      "reason": "arrived",
+      "reference_action_exact": true,
+      "frames": 98,
+      "different": 0,
+      "far_noop": 3,
+      "changed_far_noop": 0,
+      "total_turn": 175.99969999999996,
+      "reversals": 1
+    },
+    {
+      "id": "dev-008",
+      "strict_success": true,
+      "reason": "arrived",
+      "reference_action_exact": true,
+      "frames": 83,
+      "different": 0,
+      "far_noop": 0,
+      "changed_far_noop": 0,
+      "total_turn": 352.99962000000005,
+      "reversals": 4
+    },
+    {
+      "id": "dev-011",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "reference_action_exact": true,
+      "frames": 270,
+      "different": 0,
+      "far_noop": 3,
+      "changed_far_noop": 0,
+      "total_turn": 2147.9996199999996,
+      "reversals": 167
+    },
+    {
+      "id": "dev-013",
+      "strict_success": false,
+      "reason": "translation_stall_8s",
+      "reference_action_exact": true,
+      "frames": 188,
+      "different": 0,
+      "far_noop": 164,
+      "changed_far_noop": 0,
+      "total_turn": 161.00023999999996,
+      "reversals": 0
+    }
+  ],
+  "train_fit": {
+    "all/all": {
+      "all": {
+        "n": 16339,
+        "head_accuracy": [
+          0.987759348797356,
+          1.0,
+          0.985250015300814,
+          0.9393475732908991
+        ],
+        "joint_accuracy": 0.9242915723116469
+      },
+      "turn": {
+        "n": 5168,
+        "head_accuracy": [
+          0.9779411764705882,
+          1.0,
+          0.975812693498452,
+          0.9212461300309598
+        ],
+        "joint_accuracy": 0.8974458204334366,
+        "direction_accuracy": 0.9375,
+        "missed_zero": 292,
+        "absolute_degree_error": 0.14976780185758515
+      },
+      "changed": {
+        "n": 4580,
+        "head_accuracy": [
+          0.969650655021834,
+          1.0,
+          0.9606986899563319,
+          0.8486899563318777
+        ],
+        "joint_accuracy": 0.8082969432314411
+      },
+      "stop": {
+        "n": 4839,
+        "head_accuracy": [
+          0.9993800371977681,
+          1.0,
+          0.9993800371977681,
+          0.9962802231866088
+        ],
+        "joint_accuracy": 0.9960735689191982
+      },
+      "stop_detection": {
+        "tp": 4820,
+        "fp": 132,
+        "fn": 19,
+        "f1": 0.9845776733735063
+      }
+    },
+    "local-goal/all": {
+      "all": {
+        "n": 4148,
+        "head_accuracy": [
+          0.9783027965284474,
+          1.0,
+          0.9710703953712633,
+          0.9361137897782064
+        ],
+        "joint_accuracy": 0.9059787849566056
+      },
+      "turn": {
+        "n": 1628,
+        "head_accuracy": [
+          0.9711302211302212,
+          1.0,
+          0.9600737100737101,
+          0.9428746928746928
+        ],
+        "joint_accuracy": 0.9023341523341524,
+        "direction_accuracy": 0.9557739557739557,
+        "missed_zero": 66,
+        "absolute_degree_error": 0.10135135135135136
+      },
+      "changed": {
+        "n": 1082,
+        "head_accuracy": [
+          0.9491682070240296,
+          1.0,
+          0.9232902033271719,
+          0.8243992606284658
+        ],
+        "joint_accuracy": 0.7458410351201479
+      },
+      "stop": {
+        "n": 1881,
+        "head_accuracy": [
+          0.9984051036682615,
+          1.0,
+          0.9984051036682615,
+          0.998936735778841
+        ],
+        "joint_accuracy": 0.9984051036682615
+      },
+      "stop_detection": {
+        "tp": 1878,
+        "fp": 59,
+        "fn": 3,
+        "f1": 0.9837611314824516
+      }
+    },
+    "local-goal/start_move": {
+      "all": {
+        "n": 128,
+        "head_accuracy": [
+          0.796875,
+          1.0,
+          0.9609375,
+          1.0
+        ],
+        "joint_accuracy": 0.796875
+      },
+      "turn": {
+        "n": 128,
+        "head_accuracy": [
+          0.796875,
+          1.0,
+          0.9609375,
+          1.0
+        ],
+        "joint_accuracy": 0.796875,
+        "direction_accuracy": 1.0,
+        "missed_zero": 0,
+        "absolute_degree_error": 0.0
+      },
+      "changed": {
+        "n": 128,
+        "head_accuracy": [
+          0.796875,
+          1.0,
+          0.9609375,
+          1.0
+        ],
+        "joint_accuracy": 0.796875
+      },
+      "stop": {
+        "n": 0,
+        "head_accuracy": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "joint_accuracy": null
+      },
+      "stop_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": 0.0
+      }
+    },
+    "local-goal/brake": {
+      "all": {
+        "n": 128,
+        "head_accuracy": [
+          0.9765625,
+          1.0,
+          0.9765625,
+          0.984375
+        ],
+        "joint_accuracy": 0.9765625
+      },
+      "turn": {
+        "n": 0,
+        "head_accuracy": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "joint_accuracy": null,
+        "direction_accuracy": null,
+        "missed_zero": 0,
+        "absolute_degree_error": null
+      },
+      "changed": {
+        "n": 128,
+        "head_accuracy": [
+          0.9765625,
+          1.0,
+          0.9765625,
+          0.984375
+        ],
+        "joint_accuracy": 0.9765625
+      },
+      "stop": {
+        "n": 128,
+        "head_accuracy": [
+          0.9765625,
+          1.0,
+          0.9765625,
+          0.984375
+        ],
+        "joint_accuracy": 0.9765625
+      },
+      "stop_detection": {
+        "tp": 125,
+        "fp": 0,
+        "fn": 3,
+        "f1": 0.9881422924901185
+      }
+    }
+  }
+}

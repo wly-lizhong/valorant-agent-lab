@@ -1,0 +1,125 @@
+{
+  "status": "complete",
+  "stop": "gradient_hypothesis_not_supported",
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 0,
+      "exit_code": 0,
+      "reused_same_model_modules": true
+    },
+    {
+      "stage": "pressure-audit",
+      "seconds": 13.392715429887176,
+      "exit_code": 0
+    }
+  ],
+  "wait": {
+    "started_at": "2026-12-09T04:11:53.965235+00:00",
+    "returned_at": "2026-12-09T04:12:03.976176+00:00",
+    "wait_seconds": 10.010982183739543,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 17.23914434015751
+    }
+  },
+  "rows": [
+    {
+      "batch": 0,
+      "terms": {
+        "correction": {
+          "loss": 0.2885441780090332,
+          "norm": 0.7406766414642334,
+          "cosine_to_correction": 1.0,
+          "projection_relative_to_correction": 1.0
+        },
+        "old_ce": {
+          "loss": 0.01472390629351139,
+          "norm": 0.031167814508080482,
+          "cosine_to_correction": -0.011363201774656773,
+          "projection_relative_to_correction": -0.00047816571895964444
+        },
+        "kl": {
+          "loss": 0.0010224272264167666,
+          "norm": 0.020496243610978127,
+          "cosine_to_correction": -0.19076962769031525,
+          "projection_relative_to_correction": -0.005279039032757282
+        },
+        "barrier": {
+          "loss": 0.08176779747009277,
+          "norm": 1.662765622138977,
+          "cosine_to_correction": -0.007805753033608198,
+          "projection_relative_to_correction": -0.017523353919386864
+        }
+      },
+      "new_source": "correction-r56collection-fresh-r38-013-post-backward-return"
+    },
+    {
+      "batch": 63,
+      "terms": {
+        "correction": {
+          "loss": 0.4988383650779724,
+          "norm": 1.2215471267700195,
+          "cosine_to_correction": 0.9999999403953552,
+          "projection_relative_to_correction": 0.9999999403953552
+        },
+        "old_ce": {
+          "loss": 0.1254599392414093,
+          "norm": 0.19338253140449524,
+          "cosine_to_correction": -0.1532401442527771,
+          "projection_relative_to_correction": -0.024259371683001518
+        },
+        "kl": {
+          "loss": 0.00303847948089242,
+          "norm": 0.05429429933428764,
+          "cosine_to_correction": -0.27654120326042175,
+          "projection_relative_to_correction": -0.012291469611227512
+        },
+        "barrier": {
+          "loss": 0.12720194458961487,
+          "norm": 4.950891971588135,
+          "cosine_to_correction": 0.025995170697569847,
+          "projection_relative_to_correction": 0.10535760968923569
+        }
+      },
+      "new_source": "correction-r56collection-fresh-r38-011-post-backward-return"
+    },
+    {
+      "batch": 127,
+      "terms": {
+        "correction": {
+          "loss": 0.4988383650779724,
+          "norm": 1.2215471267700195,
+          "cosine_to_correction": 0.9999999403953552,
+          "projection_relative_to_correction": 0.9999999403953552
+        },
+        "old_ce": {
+          "loss": 0.19903770089149475,
+          "norm": 0.42336493730545044,
+          "cosine_to_correction": 0.5177618861198425,
+          "projection_relative_to_correction": 0.17944639921188354
+        },
+        "kl": {
+          "loss": 0.01098383218050003,
+          "norm": 0.1681927740573883,
+          "cosine_to_correction": -0.5873368382453918,
+          "projection_relative_to_correction": -0.08086942136287689
+        },
+        "barrier": {
+          "loss": 0.1345139443874359,
+          "norm": 16.39195442199707,
+          "cosine_to_correction": -0.5411053895950317,
+          "projection_relative_to_correction": -7.261098861694336
+        }
+      },
+      "new_source": "correction-r56collection-fresh-r38-011-post-backward-return"
+    }
+  ],
+  "dominated_batches": 1
+}

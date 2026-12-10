@@ -1,0 +1,3485 @@
+{
+  "frozen": {
+    "source_sha256": "dd13e6b87269eda3980475c0cb1f27ab7359de213a22931dc569cfc7816bfe93",
+    "runner_sha256": "2b09aac1f25c709668ab2659cc4fd94658348dafb6157f6ec6e327f46a4bc086",
+    "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+    "manifest_sha256": "dfb4aaffce8369879b043c8e96db436cb96401ca0649e77a8766e2e57abe7d52",
+    "admission_sha256": "65a4e121e9f6500aad5a0c9c4de54eb86549cbe69217d3f5938759a530d39721",
+    "max_seconds": 360,
+    "updates": 0,
+    "engine_games": 0,
+    "diagnostic": "full actual prefix, new two suffixes only; no teacher head actions executed"
+  },
+  "probe": {
+    "status": "complete",
+    "optimizer_updates": 0,
+    "engine_episodes": 0,
+    "models_unchanged": true,
+    "models": {
+      "r54": {
+        "path": "runs/navigation-continuous-20261207/r54-backward-conditional-residual/fit/checkpoint-last-v12.pt",
+        "sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7"
+      }
+    },
+    "manifest_sha256": "dfb4aaffce8369879b043c8e96db436cb96401ca0649e77a8766e2e57abe7d52",
+    "episodes": 2,
+    "summary": {
+      "actual_correction": {
+        "r54": {
+          "free": {
+            "all": {
+              "n": 208,
+              "head_accuracy": [
+                0.8990384615384616,
+                1.0,
+                0.8894230769230769,
+                0.6394230769230769
+              ],
+              "joint_accuracy": 0.6201923076923077
+            },
+            "turn": {
+              "n": 99,
+              "head_accuracy": [
+                0.8181818181818182,
+                1.0,
+                0.8181818181818182,
+                0.5353535353535354
+              ],
+              "joint_accuracy": 0.5050505050505051,
+              "direction_accuracy": 0.6868686868686869,
+              "missed_zero": 11,
+              "absolute_degree_error": 4.838383838383838
+            },
+            "changed": {
+              "n": 89,
+              "head_accuracy": [
+                0.7865168539325843,
+                1.0,
+                0.8539325842696629,
+                0.5168539325842697
+              ],
+              "joint_accuracy": 0.47191011235955055
+            },
+            "stop": {
+              "n": 31,
+              "head_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "joint_accuracy": 1.0
+            },
+            "yaw_confusion": [
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1,
+                11
+              ],
+              [
+                0,
+                8,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                11,
+                0,
+                4,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                12,
+                0,
+                80,
+                0,
+                11,
+                1,
+                3
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                5,
+                0,
+                4,
+                4,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1,
+                6,
+                6
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                24
+              ]
+            ],
+            "false_turns": 29,
+            "stop_detection": {
+              "tp": 31,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1.0
+            },
+            "near_small_bearing": {
+              "n": 23,
+              "forward_correct": 23,
+              "mode_correct": 19,
+              "yaw_correct": 12,
+              "full_noop_predicted": 0
+            },
+            "starting": {
+              "n": 7,
+              "forward_correct": 4,
+              "mode_correct": 5,
+              "yaw_correct": 5,
+              "full_noop_predicted": 0
+            },
+            "backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "after_backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "leave_backward": {
+              "n": 2,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "braking": {
+              "n": 9,
+              "forward_correct": 4,
+              "mode_correct": 5,
+              "yaw_correct": 6,
+              "full_noop_predicted": 2
+            },
+            "false_backward": {
+              "negative_frames": 208,
+              "predicted": 1
+            },
+            "wrong_stop_distance": {
+              "n": 0,
+              "values_metres": []
+            }
+          },
+          "teacher_heads": {
+            "all": {
+              "n": 208,
+              "head_accuracy": [
+                0.8990384615384616,
+                1.0,
+                0.9326923076923077,
+                0.6442307692307693
+              ],
+              "joint_accuracy": 0.6201923076923077
+            },
+            "turn": {
+              "n": 99,
+              "head_accuracy": [
+                0.8181818181818182,
+                1.0,
+                0.898989898989899,
+                0.5353535353535354
+              ],
+              "joint_accuracy": 0.5050505050505051,
+              "direction_accuracy": 0.6868686868686869,
+              "missed_zero": 12,
+              "absolute_degree_error": 4.878787878787879
+            },
+            "changed": {
+              "n": 89,
+              "head_accuracy": [
+                0.7865168539325843,
+                1.0,
+                0.9662921348314607,
+                0.5056179775280899
+              ],
+              "joint_accuracy": 0.47191011235955055
+            },
+            "stop": {
+              "n": 31,
+              "head_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "joint_accuracy": 1.0
+            },
+            "yaw_confusion": [
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                12
+              ],
+              [
+                0,
+                8,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                11,
+                0,
+                4,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                11,
+                0,
+                81,
+                0,
+                11,
+                1,
+                3
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                5,
+                0,
+                4,
+                4,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1,
+                6,
+                6
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1,
+                24
+              ]
+            ],
+            "false_turns": 28,
+            "stop_detection": {
+              "tp": 31,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1.0
+            },
+            "near_small_bearing": {
+              "n": 23,
+              "forward_correct": 23,
+              "mode_correct": 19,
+              "yaw_correct": 13,
+              "full_noop_predicted": 0
+            },
+            "starting": {
+              "n": 7,
+              "forward_correct": 4,
+              "mode_correct": 7,
+              "yaw_correct": 5,
+              "full_noop_predicted": 0
+            },
+            "backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "after_backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "leave_backward": {
+              "n": 2,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "braking": {
+              "n": 9,
+              "forward_correct": 4,
+              "mode_correct": 7,
+              "yaw_correct": 6,
+              "full_noop_predicted": 2
+            },
+            "false_backward": {
+              "negative_frames": 208,
+              "predicted": 1
+            },
+            "wrong_stop_distance": {
+              "n": 0,
+              "values_metres": []
+            }
+          }
+        }
+      }
+    },
+    "episode_prefix": "correction-r56collection-",
+    "elapsed_seconds": 10.343228235840797,
+    "limitation": "TRAIN fit under genuine expert image/action history; not autonomous success. teacher_heads never executed."
+  },
+  "episodes": [
+    {
+      "id": "correction-r56collection-fresh-r38-011-post-backward-return",
+      "group": "train-r38-source-011",
+      "kind": "actual_correction",
+      "models": {
+        "r54": {
+          "free": {
+            "all": {
+              "n": 98,
+              "head_accuracy": [
+                0.8979591836734694,
+                1.0,
+                0.8673469387755102,
+                0.5918367346938775
+              ],
+              "joint_accuracy": 0.5510204081632653
+            },
+            "turn": {
+              "n": 50,
+              "head_accuracy": [
+                0.82,
+                1.0,
+                0.82,
+                0.5
+              ],
+              "joint_accuracy": 0.44,
+              "direction_accuracy": 0.66,
+              "missed_zero": 7,
+              "absolute_degree_error": 4.96
+            },
+            "changed": {
+              "n": 44,
+              "head_accuracy": [
+                0.7727272727272727,
+                1.0,
+                0.8636363636363636,
+                0.4772727272727273
+              ],
+              "joint_accuracy": 0.38636363636363635
+            },
+            "stop": {
+              "n": 15,
+              "head_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "joint_accuracy": 1.0
+            },
+            "yaw_confusion": [
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                6
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                5,
+                0,
+                3,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                9,
+                0,
+                33,
+                0,
+                5,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                2,
+                0,
+                1,
+                3,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1,
+                3,
+                4
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                13
+              ]
+            ],
+            "false_turns": 15,
+            "stop_detection": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1.0
+            },
+            "near_small_bearing": {
+              "n": 12,
+              "forward_correct": 12,
+              "mode_correct": 8,
+              "yaw_correct": 4,
+              "full_noop_predicted": 0
+            },
+            "starting": {
+              "n": 4,
+              "forward_correct": 2,
+              "mode_correct": 3,
+              "yaw_correct": 3,
+              "full_noop_predicted": 0
+            },
+            "backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "after_backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "leave_backward": {
+              "n": 1,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "braking": {
+              "n": 5,
+              "forward_correct": 2,
+              "mode_correct": 3,
+              "yaw_correct": 4,
+              "full_noop_predicted": 1
+            },
+            "false_backward": {
+              "negative_frames": 98,
+              "predicted": 0
+            },
+            "wrong_stop_distance": {
+              "n": 0,
+              "values_metres": []
+            },
+            "first_expert_steps": [
+              {
+                "frame": 72,
+                "previous": [
+                  2,
+                  0,
+                  1,
+                  6,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  1,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.607213020324707
+              },
+              {
+                "frame": 73,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.72714614868164
+              },
+              {
+                "frame": 74,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.735505104064941
+              },
+              {
+                "frame": 75,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.735528945922852
+              },
+              {
+                "frame": 76,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.735443115234375
+              },
+              {
+                "frame": 77,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.735495567321777
+              },
+              {
+                "frame": 78,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.73910903930664
+              },
+              {
+                "frame": 79,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  7,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.792598724365234
+              },
+              {
+                "frame": 80,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  7,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  2,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.813005447387695
+              },
+              {
+                "frame": 81,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  2,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  7,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.880149841308594
+              },
+              {
+                "frame": 82,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  7,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.85820484161377
+              },
+              {
+                "frame": 83,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.895733833312988
+              },
+              {
+                "frame": 84,
+                "previous": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.889700889587402
+              },
+              {
+                "frame": 85,
+                "previous": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.894075393676758
+              },
+              {
+                "frame": 86,
+                "previous": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.894147872924805
+              },
+              {
+                "frame": 87,
+                "previous": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.89405632019043
+              }
+            ]
+          },
+          "teacher_heads": {
+            "all": {
+              "n": 98,
+              "head_accuracy": [
+                0.8979591836734694,
+                1.0,
+                0.9081632653061225,
+                0.6020408163265306
+              ],
+              "joint_accuracy": 0.5510204081632653
+            },
+            "turn": {
+              "n": 50,
+              "head_accuracy": [
+                0.82,
+                1.0,
+                0.9,
+                0.5
+              ],
+              "joint_accuracy": 0.44,
+              "direction_accuracy": 0.66,
+              "missed_zero": 7,
+              "absolute_degree_error": 4.96
+            },
+            "changed": {
+              "n": 44,
+              "head_accuracy": [
+                0.7727272727272727,
+                1.0,
+                0.9545454545454546,
+                0.45454545454545453
+              ],
+              "joint_accuracy": 0.38636363636363635
+            },
+            "stop": {
+              "n": 15,
+              "head_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "joint_accuracy": 1.0
+            },
+            "yaw_confusion": [
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                6
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                5,
+                0,
+                3,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                8,
+                0,
+                34,
+                0,
+                5,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                2,
+                0,
+                1,
+                3,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1,
+                3,
+                4
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                13
+              ]
+            ],
+            "false_turns": 14,
+            "stop_detection": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1.0
+            },
+            "near_small_bearing": {
+              "n": 12,
+              "forward_correct": 12,
+              "mode_correct": 8,
+              "yaw_correct": 5,
+              "full_noop_predicted": 0
+            },
+            "starting": {
+              "n": 4,
+              "forward_correct": 2,
+              "mode_correct": 4,
+              "yaw_correct": 3,
+              "full_noop_predicted": 0
+            },
+            "backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "after_backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "leave_backward": {
+              "n": 1,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "braking": {
+              "n": 5,
+              "forward_correct": 2,
+              "mode_correct": 4,
+              "yaw_correct": 4,
+              "full_noop_predicted": 1
+            },
+            "false_backward": {
+              "negative_frames": 98,
+              "predicted": 0
+            },
+            "wrong_stop_distance": {
+              "n": 0,
+              "values_metres": []
+            },
+            "first_expert_steps": [
+              {
+                "frame": 72,
+                "previous": [
+                  2,
+                  0,
+                  1,
+                  6,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  1,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.607213020324707
+              },
+              {
+                "frame": 73,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.72714614868164
+              },
+              {
+                "frame": 74,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.735505104064941
+              },
+              {
+                "frame": 75,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.735528945922852
+              },
+              {
+                "frame": 76,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.735443115234375
+              },
+              {
+                "frame": 77,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.735495567321777
+              },
+              {
+                "frame": 78,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.73910903930664
+              },
+              {
+                "frame": 79,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  7,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.792598724365234
+              },
+              {
+                "frame": 80,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  7,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  2,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.813005447387695
+              },
+              {
+                "frame": 81,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  2,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  7,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.880149841308594
+              },
+              {
+                "frame": 82,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  7,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.85820484161377
+              },
+              {
+                "frame": 83,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.895733833312988
+              },
+              {
+                "frame": 84,
+                "previous": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.889700889587402
+              },
+              {
+                "frame": 85,
+                "previous": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.894075393676758
+              },
+              {
+                "frame": 86,
+                "previous": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.894147872924805
+              },
+              {
+                "frame": 87,
+                "previous": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 9.89405632019043
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "correction-r56collection-fresh-r38-013-post-backward-return",
+      "group": "train-r38-source-013",
+      "kind": "actual_correction",
+      "models": {
+        "r54": {
+          "free": {
+            "all": {
+              "n": 110,
+              "head_accuracy": [
+                0.9,
+                1.0,
+                0.9090909090909091,
+                0.6818181818181818
+              ],
+              "joint_accuracy": 0.6818181818181818
+            },
+            "turn": {
+              "n": 49,
+              "head_accuracy": [
+                0.8163265306122449,
+                1.0,
+                0.8163265306122449,
+                0.5714285714285714
+              ],
+              "joint_accuracy": 0.5714285714285714,
+              "direction_accuracy": 0.7142857142857143,
+              "missed_zero": 4,
+              "absolute_degree_error": 4.714285714285714
+            },
+            "changed": {
+              "n": 45,
+              "head_accuracy": [
+                0.8,
+                1.0,
+                0.8444444444444444,
+                0.5555555555555556
+              ],
+              "joint_accuracy": 0.5555555555555556
+            },
+            "stop": {
+              "n": 16,
+              "head_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "joint_accuracy": 1.0
+            },
+            "yaw_confusion": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                5
+              ],
+              [
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                6,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                3,
+                0,
+                47,
+                0,
+                6,
+                1,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                3,
+                0,
+                3,
+                1,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                11
+              ]
+            ],
+            "false_turns": 14,
+            "stop_detection": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1.0
+            },
+            "near_small_bearing": {
+              "n": 11,
+              "forward_correct": 11,
+              "mode_correct": 11,
+              "yaw_correct": 8,
+              "full_noop_predicted": 0
+            },
+            "starting": {
+              "n": 3,
+              "forward_correct": 2,
+              "mode_correct": 2,
+              "yaw_correct": 2,
+              "full_noop_predicted": 0
+            },
+            "backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "after_backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "leave_backward": {
+              "n": 1,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "braking": {
+              "n": 4,
+              "forward_correct": 2,
+              "mode_correct": 2,
+              "yaw_correct": 2,
+              "full_noop_predicted": 1
+            },
+            "false_backward": {
+              "negative_frames": 110,
+              "predicted": 1
+            },
+            "wrong_stop_distance": {
+              "n": 0,
+              "values_metres": []
+            },
+            "first_expert_steps": [
+              {
+                "frame": 72,
+                "previous": [
+                  2,
+                  0,
+                  1,
+                  1,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  1,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.097373008728027
+              },
+              {
+                "frame": 73,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  1,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.199564933776855
+              },
+              {
+                "frame": 74,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  2,
+                  0,
+                  1,
+                  7,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.205217361450195
+              },
+              {
+                "frame": 75,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.20530891418457
+              },
+              {
+                "frame": 76,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.205159187316895
+              },
+              {
+                "frame": 77,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.205224990844727
+              },
+              {
+                "frame": 78,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  1,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.213050842285156
+              },
+              {
+                "frame": 79,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  1,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  7,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.295884132385254
+              },
+              {
+                "frame": 80,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  7,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.323415756225586
+              },
+              {
+                "frame": 81,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  6,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.433530807495117
+              },
+              {
+                "frame": 82,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  6,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.460103034973145
+              },
+              {
+                "frame": 83,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  6,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.552616119384766
+              },
+              {
+                "frame": 84,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  6,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.54770565032959
+              },
+              {
+                "frame": 85,
+                "previous": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.605561256408691
+              },
+              {
+                "frame": 86,
+                "previous": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.605274200439453
+              },
+              {
+                "frame": 87,
+                "previous": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.60527515411377
+              }
+            ]
+          },
+          "teacher_heads": {
+            "all": {
+              "n": 110,
+              "head_accuracy": [
+                0.9,
+                1.0,
+                0.9545454545454546,
+                0.6818181818181818
+              ],
+              "joint_accuracy": 0.6818181818181818
+            },
+            "turn": {
+              "n": 49,
+              "head_accuracy": [
+                0.8163265306122449,
+                1.0,
+                0.8979591836734694,
+                0.5714285714285714
+              ],
+              "joint_accuracy": 0.5714285714285714,
+              "direction_accuracy": 0.7142857142857143,
+              "missed_zero": 5,
+              "absolute_degree_error": 4.795918367346939
+            },
+            "changed": {
+              "n": 45,
+              "head_accuracy": [
+                0.8,
+                1.0,
+                0.9777777777777777,
+                0.5555555555555556
+              ],
+              "joint_accuracy": 0.5555555555555556
+            },
+            "stop": {
+              "n": 16,
+              "head_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "joint_accuracy": 1.0
+            },
+            "yaw_confusion": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6
+              ],
+              [
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                6,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                3,
+                0,
+                47,
+                0,
+                6,
+                1,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                3,
+                0,
+                3,
+                1,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1,
+                11
+              ]
+            ],
+            "false_turns": 14,
+            "stop_detection": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1.0
+            },
+            "near_small_bearing": {
+              "n": 11,
+              "forward_correct": 11,
+              "mode_correct": 11,
+              "yaw_correct": 8,
+              "full_noop_predicted": 0
+            },
+            "starting": {
+              "n": 3,
+              "forward_correct": 2,
+              "mode_correct": 3,
+              "yaw_correct": 2,
+              "full_noop_predicted": 0
+            },
+            "backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "after_backward": {
+              "n": 0,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "leave_backward": {
+              "n": 1,
+              "forward_correct": 0,
+              "mode_correct": 0,
+              "yaw_correct": 0,
+              "full_noop_predicted": 0
+            },
+            "braking": {
+              "n": 4,
+              "forward_correct": 2,
+              "mode_correct": 3,
+              "yaw_correct": 2,
+              "full_noop_predicted": 1
+            },
+            "false_backward": {
+              "negative_frames": 110,
+              "predicted": 1
+            },
+            "wrong_stop_distance": {
+              "n": 0,
+              "values_metres": []
+            },
+            "first_expert_steps": [
+              {
+                "frame": 72,
+                "previous": [
+                  2,
+                  0,
+                  1,
+                  1,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  1,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.097373008728027
+              },
+              {
+                "frame": 73,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  1,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.199564933776855
+              },
+              {
+                "frame": 74,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  2,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.205217361450195
+              },
+              {
+                "frame": 75,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.20530891418457
+              },
+              {
+                "frame": 76,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.205159187316895
+              },
+              {
+                "frame": 77,
+                "previous": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.205224990844727
+              },
+              {
+                "frame": 78,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  1,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.213050842285156
+              },
+              {
+                "frame": 79,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  1,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  7,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.295884132385254
+              },
+              {
+                "frame": 80,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  7,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.323415756225586
+              },
+              {
+                "frame": 81,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  6,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.433530807495117
+              },
+              {
+                "frame": 82,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  6,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.460103034973145
+              },
+              {
+                "frame": 83,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  1,
+                  0,
+                  1,
+                  6,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  1,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.552616119384766
+              },
+              {
+                "frame": 84,
+                "previous": [
+                  1,
+                  0,
+                  1,
+                  6,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.54770565032959
+              },
+              {
+                "frame": 85,
+                "previous": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.605561256408691
+              },
+              {
+                "frame": 86,
+                "previous": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.605274200439453
+              },
+              {
+                "frame": 87,
+                "previous": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "label": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "prediction": [
+                  0,
+                  0,
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "visible_distance_m": 12.60527515411377
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "ledger": [
+    {
+      "stage": "cache",
+      "seconds": 21.70668487623334,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe",
+      "seconds": 12.605532132089138,
+      "exit_code": 0
+    }
+  ],
+  "wait": {
+    "started_at": "2026-12-08T07:54:28.302774+00:00",
+    "returned_at": "2026-12-08T07:54:32.307858+00:00",
+    "wait_seconds": 4.005120564252138,
+    "reason": "completion",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 35.516010815277696
+    }
+  }
+}

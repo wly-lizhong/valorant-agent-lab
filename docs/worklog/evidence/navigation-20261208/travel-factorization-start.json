@@ -1,0 +1,33 @@
+{
+  "utc": "2026-12-07T20:15:47.083375+00:00",
+  "launch.json": {
+    "run_id": "r21-travel-factorization",
+    "pid": 4185794,
+    "started_at": "2026-12-07T20:15:18.718923+00:00",
+    "max_seconds": 3300,
+    "source_sha256": "cc1f6ee2eb65bbca2b9b701570b4977cf80bfe6e36c69fd460f7f3b0b89ab5f3",
+    "runner_sha256": "51aff89527f04ac5283e94da0cb154e39e16e54c616b81d80495516c29d7d0b5",
+    "freeze_seconds": 0.2668838743120432
+  },
+  "ledger.json": [
+    {
+      "stage": "tests",
+      "seconds": 4.7283218037337065,
+      "exit_code": 0
+    }
+  ],
+  "all-expert/status.json": {
+    "phase": "training",
+    "epoch": 1,
+    "updates": 20,
+    "raw_expert_presentations": 2329,
+    "action_expert_presentations": 2329,
+    "elapsed_seconds": 18.122394323349
+  },
+  "all-expert/mechanism.json": {
+    "real_parent_parity": true,
+    "frozen_gradient_gate": true,
+    "optimizer_updates": 0,
+    "elapsed_seconds": 10.401068842038512
+  }
+}

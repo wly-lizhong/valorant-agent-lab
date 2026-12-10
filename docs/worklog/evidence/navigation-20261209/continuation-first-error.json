@@ -1,0 +1,78 @@
+{
+  "exit": {
+    "returncode": 1,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 107.17892221547663
+  },
+  "saved_checkpoint_audit": {
+    "sha256": "ed637af522a81bfd6d1131c1249456c2d8ea5d880b6670401af5ae336d0d81aa",
+    "checkpoint_updates": 256,
+    "optimizer_steps": [
+      256.0
+    ],
+    "receipt": {
+      "updates": 256,
+      "stage_updates": 128,
+      "raw_expert_presentations": 57918,
+      "stage_expert_presentations": 28959,
+      "continuation": {
+        "version": "matched-v16-optimizer-continuation-v1",
+        "source_checkpoint_sha256": "5623a53c9d8f7ebb7841f347baa10688447fe2f9f4d22098a53cf676e33922ad",
+        "previous_updates": 128,
+        "previous_expert_presentations": 28959,
+        "optimizer_restored": true,
+        "model_tensors_identical": true,
+        "base_parameters_unchanged": true,
+        "recipe_keys": [
+          "seed",
+          "anchor",
+          "temperature",
+          "sequence_steps",
+          "full_actual_prefix",
+          "learning_rate",
+          "weight_decay",
+          "event_weight",
+          "old_ce_mixture",
+          "correction_ce_mixture",
+          "normalizers",
+          "weighted_masses",
+          "batch_plan_sha256",
+          "trainable_scope",
+          "precision",
+          "clip_grad_norm",
+          "parent_sha256",
+          "manifest_sha256",
+          "cache_identity_sha256",
+          "weight_recipe_sha256",
+          "anchor_mask",
+          "state_reference"
+        ],
+        "parent_anchor_unchanged": true,
+        "plan_semantics": "one additional bounded pass over exactly the recorded sequence and reference plans"
+      }
+    },
+    "reference_presentations": 4096,
+    "last_training_status": {
+      "updates": 128,
+      "proposals": 128,
+      "presentations": 28959,
+      "old_presentations": 19718,
+      "correction_presentations": 9241,
+      "loss": 0.11108227074146271,
+      "terms": {
+        "supervised": 0.09134253859519958,
+        "old": 0.11327239871025085,
+        "correction": 0.06941268593072891,
+        "kl": 0.0,
+        "owned_state_kl": 0.00595528120175004,
+        "old_backward_kl": 0.03352418541908264
+      },
+      "elapsed_seconds": 95.36721777543426
+    }
+  },
+  "error": "ValueError: Unverified actual-state reference consistency recipe"
+}
