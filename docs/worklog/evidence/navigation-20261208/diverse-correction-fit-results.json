@@ -1,0 +1,5007 @@
+{
+  "launch.json": {
+    "pid": 8973,
+    "started_at": "2026-12-07T23:16:50.331218+00:00",
+    "source_sha256": "f9f5fb7b5d94bb70890f38a5bd8a0ecb8cce9ed37e35ef72645eddd447ddfe50",
+    "runner_sha256": "7f7d2179267abc3069f7c5cf6999f1af50f6ee2d93c0e72d0738aea0dc4a20e1",
+    "max_seconds": 1799,
+    "preparation_seconds": 0.17455700412392616
+  },
+  "exit.json": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 415.69548216834664
+  },
+  "wait-result.json": {
+    "run_id": "r33-diverse-correction-fit",
+    "started_at": "2026-12-07T23:18:18.442841+00:00",
+    "planned_check_at": "2026-12-07T23:46:49.331218+00:00",
+    "owner_pid": 8973,
+    "returned_at": "2026-12-07T23:23:46.920998+00:00",
+    "elapsed_seconds": 328.478183,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 415.69548216834664
+    },
+    "progress": {
+      "phase": "dev",
+      "elapsed_seconds": 287.81570334360003
+    }
+  },
+  "frozen.json": {
+    "source_sha256": "f9f5fb7b5d94bb70890f38a5bd8a0ecb8cce9ed37e35ef72645eddd447ddfe50",
+    "runner_sha256": "7f7d2179267abc3069f7c5cf6999f1af50f6ee2d93c0e72d0738aea0dc4a20e1",
+    "manifest_sha256": "70dd9b637e7b7414195e09da8dba28e76ca5f939c7e789ca34c8e1063c2c65ff",
+    "parent_sha256": "69d5e71294694a8cd99f6e385062dd45f129f1cc1ec5777d51715113ce88b84b",
+    "admission_sha256": "78c2d19af39cdfbe02d82af6875855e11e2f1a09420a55be4948546c602246cc",
+    "weight_recipe_sha256": "3b6e8d952dd6918b08e1fba826c533cb3ae1101454472277ff25c26062c31c9f",
+    "train_panel_sha256": "9b0a4fa0a8cf11301b9e870d4a0ba31ba49c5687be5508d2b5fbceb77ee24866",
+    "max_seconds": 1800,
+    "candidates": 1,
+    "max_updates": 384,
+    "max_presentations": 65536,
+    "max_fit_seconds": 600,
+    "dev_games": 16,
+    "train_mechanism_games": 32,
+    "expert_probe_frames": 248,
+    "retry_limit": 1,
+    "unique_change": "13 actual failure corrections/248 expert vs r30 B five/113; all other recipe choices fixed",
+    "comparison": "same update/window budget; actual expert counts reported, not asserted equal",
+    "gate": "dev>=11 retained>=9 false/rule0 success-stall<=3 turn<=360; old train>=5/8 new train>=17/24; no default promotion without separate confirmation/real-time"
+  },
+  "gpu": {
+    "cache": {
+      "n": 12,
+      "gpu_mean": 0.6666666666666666,
+      "memory_peak_mib": 544.0
+    },
+    "dev": {
+      "n": 41,
+      "gpu_mean": 20.609756097560975,
+      "memory_peak_mib": 710.0
+    },
+    "fit": {
+      "n": 10,
+      "gpu_mean": 9.5,
+      "memory_peak_mib": 688.0
+    },
+    "fit:training": {
+      "n": 33,
+      "gpu_mean": 33.96969696969697,
+      "memory_peak_mib": 740.0
+    },
+    "probe-new": {
+      "n": 4,
+      "gpu_mean": 9.75,
+      "memory_peak_mib": 576.0
+    },
+    "probe-old": {
+      "n": 4,
+      "gpu_mean": 10.5,
+      "memory_peak_mib": 604.0
+    },
+    "train": {
+      "n": 29,
+      "gpu_mean": 19.586206896551722,
+      "memory_peak_mib": 709.0
+    }
+  },
+  "fit": {
+    "status": "complete",
+    "updates": 384,
+    "raw_expert_presentations": 39365,
+    "old_presentations": 32985,
+    "correction_presentations": 6380,
+    "batch_plan_sha256": "cc7b74306f16b96655fbe8b1bb7601193f57df694c9c57fdaa5d560d44926dad",
+    "stop": "update_limit",
+    "receipt": {
+      "version": "frozen-memory-v1",
+      "mode": "all-expert",
+      "frozen_sha256": "9f76f347e34b42b0fe390318e3c8c9378f09f2bd84288aeefc0e45b5de7c8e2a",
+      "frozen_parameters_unchanged": true,
+      "parking_parent_verified": true,
+      "parent_sha256": "69d5e71294694a8cd99f6e385062dd45f129f1cc1ec5777d51715113ce88b84b",
+      "source_sha256": "f9f5fb7b5d94bb70890f38a5bd8a0ecb8cce9ed37e35ef72645eddd447ddfe50",
+      "manifest_sha256": "70dd9b637e7b7414195e09da8dba28e76ca5f939c7e789ca34c8e1063c2c65ff",
+      "updates": 384,
+      "raw_expert_presentations": 39365,
+      "action_expert_presentations": 39365,
+      "terminal_only_noop_audit": true,
+      "supervised_recipe": "matched-correction-retention-v1",
+      "anchor": 1.0,
+      "batch_plan_sha256": "cc7b74306f16b96655fbe8b1bb7601193f57df694c9c57fdaa5d560d44926dad"
+    },
+    "anchor": 1.0,
+    "checkpoint": "checkpoint-last-v7.pt",
+    "checkpoint_sha256": "cc1adf39ec22deb9d8068b486c3acf7a978284a6915ce37e2553588219248dba",
+    "elapsed_seconds": 130.59652133286,
+    "stage_seconds": {
+      "data": 7.44120174087584,
+      "transfer": 4.479928076267242,
+      "warmup": 8.19261122867465,
+      "reference": 36.19037499465048,
+      "optimization": 49.462248323485255,
+      "checkpoint": 0.7351289018988609
+    },
+    "batch_view_cache": {
+      "hits": 1536,
+      "misses": 346,
+      "cache_bytes": 2718566280,
+      "peak_bytes": 2718566280,
+      "budget_bytes": 4294967296,
+      "validation_seconds": 15.196456564590335,
+      "includes_rgb": false,
+      "includes_recurrent_state": false
+    },
+    "cuda_peak_bytes": 193859072
+  },
+  "cache": {
+    "status": "complete",
+    "cache": "runs/navigation-continuous-20261207/r33-diverse-correction-fit/feature-cache/step-4",
+    "cache_identity_sha256": "d70b7f42ec1af53bdd74c653287a93457d0b6a138e564eb0ac7f478121b96288",
+    "admission": {
+      "admission_sha256": "78c2d19af39cdfbe02d82af6875855e11e2f1a09420a55be4948546c602246cc",
+      "ancestry_sha256": [
+        "7631d5569567e0a83b72658c3e093942b4d12ce4c36333f04bb9a2d4b6260a09",
+        "424d279bcb48a6d8867905c0ff378ba2671159600ab45bc4da857d3d6cbe8a03",
+        "676255523053ac6d4ef38d5fea03a8b97c4eb2eb94de55fec0d42f1b2f951482",
+        "e5d0e149d64d6be75663d919d10f45ead2a7a7d50271de7a50a65f198d393de3",
+        "70dd9b637e7b7414195e09da8dba28e76ca5f939c7e789ca34c8e1063c2c65ff"
+      ],
+      "retained_episodes": 333,
+      "correction_episodes": 13,
+      "correction_expert_frames": 248,
+      "correction_source_groups": [
+        "train-source-001",
+        "train-source-005",
+        "train-source-008",
+        "train-source-017",
+        "train-source-018",
+        "train-source-021",
+        "train-source-027",
+        "train-source-034",
+        "train-source-035",
+        "train-source-042",
+        "train-source-043",
+        "train-source-051",
+        "train-source-059"
+      ]
+    },
+    "stages": [
+      {
+        "manifest_sha256": "676255523053ac6d4ef38d5fea03a8b97c4eb2eb94de55fec0d42f1b2f951482",
+        "reused_rows": 338,
+        "rows": 340,
+        "identity_sha256": "c90a79254f50286245fa8247982a018f51b66f081862d59d60bca156537c1d88"
+      },
+      {
+        "manifest_sha256": "e5d0e149d64d6be75663d919d10f45ead2a7a7d50271de7a50a65f198d393de3",
+        "reused_rows": 340,
+        "rows": 342,
+        "identity_sha256": "34187148d6b0781c055619f895f5ab781db66b6cfa013b9b6895be512eaa1775"
+      },
+      {
+        "manifest_sha256": "70dd9b637e7b7414195e09da8dba28e76ca5f939c7e789ca34c8e1063c2c65ff",
+        "reused_rows": 342,
+        "rows": 346,
+        "identity_sha256": "d70b7f42ec1af53bdd74c653287a93457d0b6a138e564eb0ac7f478121b96288"
+      }
+    ],
+    "seconds": 34.170777754858136,
+    "optimizer_updates": 0
+  },
+  "metrics": {
+    "success": 9,
+    "retained": 7,
+    "false_arrivals": 0,
+    "rule_interventions": 0,
+    "max_success_stall": 7.750040200000001,
+    "max_success_turn": 301.9987760000002,
+    "old_train": 7,
+    "new_train": 23
+  },
+  "gate_passed": false,
+  "promoted": false,
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 2.372457515448332,
+      "exit_code": 0
+    },
+    {
+      "stage": "cache",
+      "seconds": 36.19257381185889,
+      "exit_code": 0
+    },
+    {
+      "stage": "fit",
+      "seconds": 133.0138647966087,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-old",
+      "seconds": 12.35648513585329,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-new",
+      "seconds": 12.957880200818181,
+      "exit_code": 0
+    },
+    {
+      "stage": "train",
+      "seconds": 90.44095479138196,
+      "exit_code": 0
+    },
+    {
+      "stage": "dev",
+      "seconds": 126.74532189592719,
+      "exit_code": 0
+    }
+  ],
+  "probes": {
+    "old": {
+      "status": "complete",
+      "optimizer_updates": 0,
+      "engine_episodes": 0,
+      "models_unchanged": true,
+      "models": {
+        "parent": {
+          "path": "runs/navigation-continuous-20261207/r19-learned-parking/recovery-r1/fit/checkpoint-parking-v6.pt",
+          "sha256": "69d5e71294694a8cd99f6e385062dd45f129f1cc1ec5777d51715113ce88b84b"
+        },
+        "r30B": {
+          "path": "runs/navigation-continuous-20261207/r30-anchored-correction-pair/B/fit/checkpoint-last-v7.pt",
+          "sha256": "977b2e4ae1ed13123b83c66b33945492bcdf51ceb374ecdf96456b3b90653cfa"
+        },
+        "r33": {
+          "path": "runs/navigation-continuous-20261207/r33-diverse-correction-fit/fit/checkpoint-last-v7.pt",
+          "sha256": "cc1adf39ec22deb9d8068b486c3acf7a978284a6915ce37e2553588219248dba"
+        }
+      },
+      "manifest_sha256": "70dd9b637e7b7414195e09da8dba28e76ca5f939c7e789ca34c8e1063c2c65ff",
+      "episodes": 5,
+      "summary": {
+        "actual_correction": {
+          "parent": {
+            "free": {
+              "all": {
+                "n": 113,
+                "head_accuracy": [
+                  0.7964601769911505,
+                  1.0,
+                  0.7964601769911505,
+                  0.8407079646017699
+                ],
+                "joint_accuracy": 0.7168141592920354
+              },
+              "turn": {
+                "n": 16,
+                "head_accuracy": [
+                  0.375,
+                  1.0,
+                  0.5,
+                  0.25
+                ],
+                "joint_accuracy": 0.25,
+                "direction_accuracy": 0.3125,
+                "missed_zero": 11,
+                "absolute_degree_error": 2.8125
+              },
+              "changed": {
+                "n": 32,
+                "head_accuracy": [
+                  0.5,
+                  1.0,
+                  0.5,
+                  0.59375
+                ],
+                "joint_accuracy": 0.34375
+              },
+              "stop": {
+                "n": 72,
+                "head_accuracy": [
+                  0.9861111111111112,
+                  1.0,
+                  0.9861111111111112,
+                  1.0
+                ],
+                "joint_accuracy": 0.9861111111111112
+              },
+              "yaw_confusion": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  3,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  2,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  3,
+                  0,
+                  91,
+                  0,
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "false_turns": 6,
+              "stop_detection": {
+                "tp": 71,
+                "fp": 22,
+                "fn": 1,
+                "f1": 0.8606060606060606
+              },
+              "near_small_bearing": {
+                "n": 41,
+                "forward_correct": 19,
+                "yaw_correct": 23,
+                "full_noop_predicted": 22
+              },
+              "starting": {
+                "n": 5,
+                "forward_correct": 0,
+                "yaw_correct": 0,
+                "full_noop_predicted": 5
+              },
+              "braking": {
+                "n": 5,
+                "forward_correct": 4,
+                "yaw_correct": 5,
+                "full_noop_predicted": 4
+              },
+              "wrong_stop_distance": {
+                "n": 22,
+                "values_metres": [
+                  1.40126371383667,
+                  1.3295737504959106,
+                  1.2428967952728271,
+                  1.197376012802124,
+                  1.001909613609314,
+                  0.5436838865280151,
+                  0.8306410312652588,
+                  0.8229950666427612,
+                  0.7866225242614746,
+                  0.5984225869178772,
+                  1.5994704961776733,
+                  0.8368805050849915,
+                  0.6508924961090088,
+                  0.5632691979408264,
+                  1.2927433252334595,
+                  1.2791647911071777,
+                  1.1756386756896973,
+                  1.072647213935852,
+                  0.8961548209190369,
+                  0.802344560623169,
+                  0.6090080142021179,
+                  2.401303768157959
+                ]
+              }
+            },
+            "teacher_heads": {
+              "all": {
+                "n": 113,
+                "head_accuracy": [
+                  0.7964601769911505,
+                  1.0,
+                  0.8938053097345132,
+                  0.831858407079646
+                ],
+                "joint_accuracy": 0.7168141592920354
+              },
+              "turn": {
+                "n": 16,
+                "head_accuracy": [
+                  0.375,
+                  1.0,
+                  0.75,
+                  0.25
+                ],
+                "joint_accuracy": 0.25,
+                "direction_accuracy": 0.3125,
+                "missed_zero": 11,
+                "absolute_degree_error": 2.8125
+              },
+              "changed": {
+                "n": 32,
+                "head_accuracy": [
+                  0.5,
+                  1.0,
+                  0.71875,
+                  0.5625
+                ],
+                "joint_accuracy": 0.34375
+              },
+              "stop": {
+                "n": 72,
+                "head_accuracy": [
+                  0.9861111111111112,
+                  1.0,
+                  0.9861111111111112,
+                  1.0
+                ],
+                "joint_accuracy": 0.9861111111111112
+              },
+              "yaw_confusion": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  3,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  2,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  4,
+                  0,
+                  90,
+                  0,
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "false_turns": 7,
+              "stop_detection": {
+                "tp": 71,
+                "fp": 22,
+                "fn": 1,
+                "f1": 0.8606060606060606
+              },
+              "near_small_bearing": {
+                "n": 41,
+                "forward_correct": 19,
+                "yaw_correct": 22,
+                "full_noop_predicted": 22
+              },
+              "starting": {
+                "n": 5,
+                "forward_correct": 0,
+                "yaw_correct": 0,
+                "full_noop_predicted": 5
+              },
+              "braking": {
+                "n": 5,
+                "forward_correct": 4,
+                "yaw_correct": 5,
+                "full_noop_predicted": 4
+              },
+              "wrong_stop_distance": {
+                "n": 22,
+                "values_metres": [
+                  1.40126371383667,
+                  1.3295737504959106,
+                  1.2428967952728271,
+                  1.197376012802124,
+                  1.001909613609314,
+                  0.5436838865280151,
+                  0.8306410312652588,
+                  0.8229950666427612,
+                  0.7866225242614746,
+                  0.5984225869178772,
+                  1.5994704961776733,
+                  0.8368805050849915,
+                  0.6508924961090088,
+                  0.5632691979408264,
+                  1.2927433252334595,
+                  1.2791647911071777,
+                  1.1756386756896973,
+                  1.072647213935852,
+                  0.8961548209190369,
+                  0.802344560623169,
+                  0.6090080142021179,
+                  2.401303768157959
+                ]
+              }
+            }
+          },
+          "r30B": {
+            "free": {
+              "all": {
+                "n": 113,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  0.9380530973451328
+                ],
+                "joint_accuracy": 0.9380530973451328
+              },
+              "turn": {
+                "n": 16,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "joint_accuracy": 1.0,
+                "direction_accuracy": 1.0,
+                "missed_zero": 0,
+                "absolute_degree_error": 0.0
+              },
+              "changed": {
+                "n": 32,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "joint_accuracy": 1.0
+              },
+              "stop": {
+                "n": 72,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "joint_accuracy": 1.0
+              },
+              "yaw_confusion": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  90,
+                  0,
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  5,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "false_turns": 7,
+              "stop_detection": {
+                "tp": 72,
+                "fp": 0,
+                "fn": 0,
+                "f1": 1.0
+              },
+              "near_small_bearing": {
+                "n": 41,
+                "forward_correct": 41,
+                "yaw_correct": 34,
+                "full_noop_predicted": 0
+              },
+              "starting": {
+                "n": 5,
+                "forward_correct": 5,
+                "yaw_correct": 5,
+                "full_noop_predicted": 0
+              },
+              "braking": {
+                "n": 5,
+                "forward_correct": 5,
+                "yaw_correct": 5,
+                "full_noop_predicted": 5
+              },
+              "wrong_stop_distance": {
+                "n": 0,
+                "values_metres": []
+              }
+            },
+            "teacher_heads": {
+              "all": {
+                "n": 113,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  0.9380530973451328
+                ],
+                "joint_accuracy": 0.9380530973451328
+              },
+              "turn": {
+                "n": 16,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "joint_accuracy": 1.0,
+                "direction_accuracy": 1.0,
+                "missed_zero": 0,
+                "absolute_degree_error": 0.0
+              },
+              "changed": {
+                "n": 32,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "joint_accuracy": 1.0
+              },
+              "stop": {
+                "n": 72,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "joint_accuracy": 1.0
+              },
+              "yaw_confusion": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  90,
+                  0,
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  5,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "false_turns": 7,
+              "stop_detection": {
+                "tp": 72,
+                "fp": 0,
+                "fn": 0,
+                "f1": 1.0
+              },
+              "near_small_bearing": {
+                "n": 41,
+                "forward_correct": 41,
+                "yaw_correct": 34,
+                "full_noop_predicted": 0
+              },
+              "starting": {
+                "n": 5,
+                "forward_correct": 5,
+                "yaw_correct": 5,
+                "full_noop_predicted": 0
+              },
+              "braking": {
+                "n": 5,
+                "forward_correct": 5,
+                "yaw_correct": 5,
+                "full_noop_predicted": 5
+              },
+              "wrong_stop_distance": {
+                "n": 0,
+                "values_metres": []
+              }
+            }
+          },
+          "r33": {
+            "free": {
+              "all": {
+                "n": 113,
+                "head_accuracy": [
+                  0.9911504424778761,
+                  1.0,
+                  0.9911504424778761,
+                  0.9203539823008849
+                ],
+                "joint_accuracy": 0.911504424778761
+              },
+              "turn": {
+                "n": 16,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "joint_accuracy": 1.0,
+                "direction_accuracy": 1.0,
+                "missed_zero": 0,
+                "absolute_degree_error": 0.0
+              },
+              "changed": {
+                "n": 32,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "joint_accuracy": 1.0
+              },
+              "stop": {
+                "n": 72,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "joint_accuracy": 1.0
+              },
+              "yaw_confusion": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  2,
+                  0,
+                  88,
+                  0,
+                  7,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  5,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "false_turns": 9,
+              "stop_detection": {
+                "tp": 72,
+                "fp": 1,
+                "fn": 0,
+                "f1": 0.993103448275862
+              },
+              "near_small_bearing": {
+                "n": 41,
+                "forward_correct": 40,
+                "yaw_correct": 32,
+                "full_noop_predicted": 1
+              },
+              "starting": {
+                "n": 5,
+                "forward_correct": 5,
+                "yaw_correct": 5,
+                "full_noop_predicted": 0
+              },
+              "braking": {
+                "n": 5,
+                "forward_correct": 5,
+                "yaw_correct": 5,
+                "full_noop_predicted": 5
+              },
+              "wrong_stop_distance": {
+                "n": 1,
+                "values_metres": [
+                  0.5984225869178772
+                ]
+              }
+            },
+            "teacher_heads": {
+              "all": {
+                "n": 113,
+                "head_accuracy": [
+                  0.9911504424778761,
+                  1.0,
+                  1.0,
+                  0.9203539823008849
+                ],
+                "joint_accuracy": 0.911504424778761
+              },
+              "turn": {
+                "n": 16,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "joint_accuracy": 1.0,
+                "direction_accuracy": 1.0,
+                "missed_zero": 0,
+                "absolute_degree_error": 0.0
+              },
+              "changed": {
+                "n": 32,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "joint_accuracy": 1.0
+              },
+              "stop": {
+                "n": 72,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "joint_accuracy": 1.0
+              },
+              "yaw_confusion": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  2,
+                  0,
+                  88,
+                  0,
+                  7,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  5,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "false_turns": 9,
+              "stop_detection": {
+                "tp": 72,
+                "fp": 1,
+                "fn": 0,
+                "f1": 0.993103448275862
+              },
+              "near_small_bearing": {
+                "n": 41,
+                "forward_correct": 40,
+                "yaw_correct": 32,
+                "full_noop_predicted": 1
+              },
+              "starting": {
+                "n": 5,
+                "forward_correct": 5,
+                "yaw_correct": 5,
+                "full_noop_predicted": 0
+              },
+              "braking": {
+                "n": 5,
+                "forward_correct": 5,
+                "yaw_correct": 5,
+                "full_noop_predicted": 5
+              },
+              "wrong_stop_distance": {
+                "n": 1,
+                "values_metres": [
+                  0.5984225869178772
+                ]
+              }
+            }
+          }
+        }
+      },
+      "episode_prefix": "correction-r25-",
+      "elapsed_seconds": 10.396363973617554,
+      "limitation": "TRAIN fit under genuine expert image/action history; not autonomous success. teacher_heads never executed."
+    },
+    "new": {
+      "status": "complete",
+      "optimizer_updates": 0,
+      "engine_episodes": 0,
+      "models_unchanged": true,
+      "models": {
+        "parent": {
+          "path": "runs/navigation-continuous-20261207/r19-learned-parking/recovery-r1/fit/checkpoint-parking-v6.pt",
+          "sha256": "69d5e71294694a8cd99f6e385062dd45f129f1cc1ec5777d51715113ce88b84b"
+        },
+        "r30B": {
+          "path": "runs/navigation-continuous-20261207/r30-anchored-correction-pair/B/fit/checkpoint-last-v7.pt",
+          "sha256": "977b2e4ae1ed13123b83c66b33945492bcdf51ceb374ecdf96456b3b90653cfa"
+        },
+        "r33": {
+          "path": "runs/navigation-continuous-20261207/r33-diverse-correction-fit/fit/checkpoint-last-v7.pt",
+          "sha256": "cc1adf39ec22deb9d8068b486c3acf7a978284a6915ce37e2553588219248dba"
+        }
+      },
+      "manifest_sha256": "70dd9b637e7b7414195e09da8dba28e76ca5f939c7e789ca34c8e1063c2c65ff",
+      "episodes": 8,
+      "summary": {
+        "actual_correction": {
+          "parent": {
+            "free": {
+              "all": {
+                "n": 135,
+                "head_accuracy": [
+                  0.7851851851851852,
+                  1.0,
+                  0.762962962962963,
+                  0.7777777777777778
+                ],
+                "joint_accuracy": 0.7111111111111111
+              },
+              "turn": {
+                "n": 20,
+                "head_accuracy": [
+                  0.45,
+                  1.0,
+                  0.35,
+                  0.1
+                ],
+                "joint_accuracy": 0.05,
+                "direction_accuracy": 0.15,
+                "missed_zero": 15,
+                "absolute_degree_error": 4.35
+              },
+              "changed": {
+                "n": 32,
+                "head_accuracy": [
+                  0.5,
+                  1.0,
+                  0.4375,
+                  0.40625
+                ],
+                "joint_accuracy": 0.25
+              },
+              "stop": {
+                "n": 105,
+                "head_accuracy": [
+                  0.8952380952380953,
+                  1.0,
+                  0.8857142857142857,
+                  0.8952380952380953
+                ],
+                "joint_accuracy": 0.8857142857142857
+              },
+              "yaw_confusion": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  5,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  103,
+                  0,
+                  0,
+                  11,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "false_turns": 12,
+              "stop_detection": {
+                "tp": 94,
+                "fp": 19,
+                "fn": 11,
+                "f1": 0.8623853211009175
+              },
+              "near_small_bearing": {
+                "n": 29,
+                "forward_correct": 11,
+                "yaw_correct": 11,
+                "full_noop_predicted": 18
+              },
+              "starting": {
+                "n": 8,
+                "forward_correct": 1,
+                "yaw_correct": 0,
+                "full_noop_predicted": 7
+              },
+              "braking": {
+                "n": 8,
+                "forward_correct": 7,
+                "yaw_correct": 7,
+                "full_noop_predicted": 7
+              },
+              "wrong_stop_distance": {
+                "n": 18,
+                "values_metres": [
+                  0.6476847529411316,
+                  0.6402094960212708,
+                  0.6093509197235107,
+                  0.6676919460296631,
+                  0.6268749833106995,
+                  0.9716283679008484,
+                  0.7976477742195129,
+                  0.6393281817436218,
+                  0.5964697599411011,
+                  0.5419822931289673,
+                  0.7309606671333313,
+                  0.6750269532203674,
+                  0.6179563999176025,
+                  0.557339072227478,
+                  0.5665814280509949,
+                  0.5032018423080444,
+                  0.9785683751106262,
+                  0.869249165058136
+                ]
+              }
+            },
+            "teacher_heads": {
+              "all": {
+                "n": 135,
+                "head_accuracy": [
+                  0.7851851851851852,
+                  1.0,
+                  0.8666666666666667,
+                  0.837037037037037
+                ],
+                "joint_accuracy": 0.7111111111111111
+              },
+              "turn": {
+                "n": 20,
+                "head_accuracy": [
+                  0.45,
+                  1.0,
+                  0.35,
+                  0.1
+                ],
+                "joint_accuracy": 0.05,
+                "direction_accuracy": 0.15,
+                "missed_zero": 14,
+                "absolute_degree_error": 4.55
+              },
+              "changed": {
+                "n": 32,
+                "head_accuracy": [
+                  0.5,
+                  1.0,
+                  0.53125,
+                  0.40625
+                ],
+                "joint_accuracy": 0.25
+              },
+              "stop": {
+                "n": 105,
+                "head_accuracy": [
+                  0.8952380952380953,
+                  1.0,
+                  0.9809523809523809,
+                  0.9714285714285714
+                ],
+                "joint_accuracy": 0.8857142857142857
+              },
+              "yaw_confusion": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  5,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  111,
+                  0,
+                  0,
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "false_turns": 4,
+              "stop_detection": {
+                "tp": 94,
+                "fp": 18,
+                "fn": 11,
+                "f1": 0.8663594470046083
+              },
+              "near_small_bearing": {
+                "n": 29,
+                "forward_correct": 11,
+                "yaw_correct": 11,
+                "full_noop_predicted": 17
+              },
+              "starting": {
+                "n": 8,
+                "forward_correct": 1,
+                "yaw_correct": 0,
+                "full_noop_predicted": 7
+              },
+              "braking": {
+                "n": 8,
+                "forward_correct": 7,
+                "yaw_correct": 7,
+                "full_noop_predicted": 7
+              },
+              "wrong_stop_distance": {
+                "n": 17,
+                "values_metres": [
+                  0.6476847529411316,
+                  0.6402094960212708,
+                  0.6093509197235107,
+                  0.6676919460296631,
+                  0.6268749833106995,
+                  0.9716283679008484,
+                  0.7976477742195129,
+                  0.6393281817436218,
+                  0.5964697599411011,
+                  0.7309606671333313,
+                  0.6750269532203674,
+                  0.6179563999176025,
+                  0.557339072227478,
+                  0.5665814280509949,
+                  0.5032018423080444,
+                  0.9785683751106262,
+                  0.869249165058136
+                ]
+              }
+            }
+          },
+          "r30B": {
+            "free": {
+              "all": {
+                "n": 135,
+                "head_accuracy": [
+                  0.8814814814814815,
+                  1.0,
+                  0.8666666666666667,
+                  0.7777777777777778
+                ],
+                "joint_accuracy": 0.7407407407407407
+              },
+              "turn": {
+                "n": 20,
+                "head_accuracy": [
+                  0.45,
+                  1.0,
+                  0.35,
+                  0.1
+                ],
+                "joint_accuracy": 0.05,
+                "direction_accuracy": 0.2,
+                "missed_zero": 14,
+                "absolute_degree_error": 4.45
+              },
+              "changed": {
+                "n": 32,
+                "head_accuracy": [
+                  0.5625,
+                  1.0,
+                  0.53125,
+                  0.40625
+                ],
+                "joint_accuracy": 0.34375
+              },
+              "stop": {
+                "n": 105,
+                "head_accuracy": [
+                  0.9809523809523809,
+                  1.0,
+                  0.9809523809523809,
+                  0.8952380952380953
+                ],
+                "joint_accuracy": 0.8857142857142857
+              },
+              "yaw_confusion": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  5,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  103,
+                  0,
+                  0,
+                  11,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "false_turns": 12,
+              "stop_detection": {
+                "tp": 93,
+                "fp": 15,
+                "fn": 12,
+                "f1": 0.8732394366197183
+              },
+              "near_small_bearing": {
+                "n": 29,
+                "forward_correct": 15,
+                "yaw_correct": 11,
+                "full_noop_predicted": 14
+              },
+              "starting": {
+                "n": 8,
+                "forward_correct": 1,
+                "yaw_correct": 0,
+                "full_noop_predicted": 7
+              },
+              "braking": {
+                "n": 8,
+                "forward_correct": 6,
+                "yaw_correct": 7,
+                "full_noop_predicted": 6
+              },
+              "wrong_stop_distance": {
+                "n": 14,
+                "values_metres": [
+                  0.6476847529411316,
+                  0.6402094960212708,
+                  0.6676919460296631,
+                  0.6268749833106995,
+                  0.9716283679008484,
+                  0.5964697599411011,
+                  0.5419822931289673,
+                  0.7309606671333313,
+                  0.6179563999176025,
+                  0.557339072227478,
+                  0.5665814280509949,
+                  0.5032018423080444,
+                  0.9785683751106262,
+                  0.869249165058136
+                ]
+              }
+            },
+            "teacher_heads": {
+              "all": {
+                "n": 135,
+                "head_accuracy": [
+                  0.8814814814814815,
+                  1.0,
+                  0.9185185185185185,
+                  0.7851851851851852
+                ],
+                "joint_accuracy": 0.7407407407407407
+              },
+              "turn": {
+                "n": 20,
+                "head_accuracy": [
+                  0.45,
+                  1.0,
+                  0.55,
+                  0.15
+                ],
+                "joint_accuracy": 0.05,
+                "direction_accuracy": 0.3,
+                "missed_zero": 11,
+                "absolute_degree_error": 4.55
+              },
+              "changed": {
+                "n": 32,
+                "head_accuracy": [
+                  0.5625,
+                  1.0,
+                  0.6875,
+                  0.4375
+                ],
+                "joint_accuracy": 0.34375
+              },
+              "stop": {
+                "n": 105,
+                "head_accuracy": [
+                  0.9809523809523809,
+                  1.0,
+                  0.9809523809523809,
+                  0.8952380952380953
+                ],
+                "joint_accuracy": 0.8857142857142857
+              },
+              "yaw_confusion": [
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  5,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  3,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  103,
+                  0,
+                  0,
+                  11,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "false_turns": 12,
+              "stop_detection": {
+                "tp": 93,
+                "fp": 12,
+                "fn": 12,
+                "f1": 0.8857142857142857
+              },
+              "near_small_bearing": {
+                "n": 29,
+                "forward_correct": 15,
+                "yaw_correct": 12,
+                "full_noop_predicted": 11
+              },
+              "starting": {
+                "n": 8,
+                "forward_correct": 1,
+                "yaw_correct": 0,
+                "full_noop_predicted": 6
+              },
+              "braking": {
+                "n": 8,
+                "forward_correct": 6,
+                "yaw_correct": 7,
+                "full_noop_predicted": 6
+              },
+              "wrong_stop_distance": {
+                "n": 11,
+                "values_metres": [
+                  0.6476847529411316,
+                  0.6402094960212708,
+                  0.6676919460296631,
+                  0.6268749833106995,
+                  0.9716283679008484,
+                  0.5964697599411011,
+                  0.7309606671333313,
+                  0.6179563999176025,
+                  0.557339072227478,
+                  0.5032018423080444,
+                  0.869249165058136
+                ]
+              }
+            }
+          },
+          "r33": {
+            "free": {
+              "all": {
+                "n": 135,
+                "head_accuracy": [
+                  0.9925925925925926,
+                  1.0,
+                  0.9925925925925926,
+                  0.9777777777777777
+                ],
+                "joint_accuracy": 0.9777777777777777
+              },
+              "turn": {
+                "n": 20,
+                "head_accuracy": [
+                  0.95,
+                  1.0,
+                  0.95,
+                  0.9
+                ],
+                "joint_accuracy": 0.9,
+                "direction_accuracy": 0.9,
+                "missed_zero": 1,
+                "absolute_degree_error": 0.85
+              },
+              "changed": {
+                "n": 32,
+                "head_accuracy": [
+                  0.96875,
+                  1.0,
+                  0.96875,
+                  0.9375
+                ],
+                "joint_accuracy": 0.9375
+              },
+              "stop": {
+                "n": 105,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "joint_accuracy": 1.0
+              },
+              "yaw_confusion": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  114,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4
+                ]
+              ],
+              "false_turns": 1,
+              "stop_detection": {
+                "tp": 105,
+                "fp": 1,
+                "fn": 0,
+                "f1": 0.995260663507109
+              },
+              "near_small_bearing": {
+                "n": 29,
+                "forward_correct": 28,
+                "yaw_correct": 26,
+                "full_noop_predicted": 1
+              },
+              "starting": {
+                "n": 8,
+                "forward_correct": 7,
+                "yaw_correct": 7,
+                "full_noop_predicted": 1
+              },
+              "braking": {
+                "n": 8,
+                "forward_correct": 8,
+                "yaw_correct": 8,
+                "full_noop_predicted": 8
+              },
+              "wrong_stop_distance": {
+                "n": 1,
+                "values_metres": [
+                  0.5665814280509949
+                ]
+              }
+            },
+            "teacher_heads": {
+              "all": {
+                "n": 135,
+                "head_accuracy": [
+                  0.9925925925925926,
+                  1.0,
+                  1.0,
+                  0.9777777777777777
+                ],
+                "joint_accuracy": 0.9777777777777777
+              },
+              "turn": {
+                "n": 20,
+                "head_accuracy": [
+                  0.95,
+                  1.0,
+                  1.0,
+                  0.9
+                ],
+                "joint_accuracy": 0.9,
+                "direction_accuracy": 0.95,
+                "missed_zero": 0,
+                "absolute_degree_error": 0.65
+              },
+              "changed": {
+                "n": 32,
+                "head_accuracy": [
+                  0.96875,
+                  1.0,
+                  1.0,
+                  0.9375
+                ],
+                "joint_accuracy": 0.9375
+              },
+              "stop": {
+                "n": 105,
+                "head_accuracy": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "joint_accuracy": 1.0
+              },
+              "yaw_confusion": [
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  114,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4
+                ]
+              ],
+              "false_turns": 1,
+              "stop_detection": {
+                "tp": 105,
+                "fp": 0,
+                "fn": 0,
+                "f1": 1.0
+              },
+              "near_small_bearing": {
+                "n": 29,
+                "forward_correct": 28,
+                "yaw_correct": 26,
+                "full_noop_predicted": 0
+              },
+              "starting": {
+                "n": 8,
+                "forward_correct": 7,
+                "yaw_correct": 7,
+                "full_noop_predicted": 0
+              },
+              "braking": {
+                "n": 8,
+                "forward_correct": 8,
+                "yaw_correct": 8,
+                "full_noop_predicted": 8
+              },
+              "wrong_stop_distance": {
+                "n": 0,
+                "values_metres": []
+              }
+            }
+          }
+        }
+      },
+      "episode_prefix": "correction-r32",
+      "elapsed_seconds": 10.95284072495997,
+      "limitation": "TRAIN fit under genuine expert image/action history; not autonomous success. teacher_heads never executed."
+    }
+  },
+  "dev_results": [
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": true,
+      "false_arrival": false,
+      "reason": "arrived",
+      "first_move_seconds": 0.15,
+      "longest_no_progress_seconds": 0.6999993,
+      "longest_no_displacement_seconds": 0.6999993,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 0.65,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 2.849998,
+      "path_metres": 9.71090265177788,
+      "parking_error_metres": 0.32438732347383437,
+      "turn_reversals": 2,
+      "total_absolute_turn_degrees": 31.99970000000002,
+      "movement_releases": 1,
+      "state_changes": 1,
+      "state_seconds": {
+        "running": 2.799999999999998,
+        "arrived": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.15,
+        "longest_no_progress_seconds": 0.6999993,
+        "longest_no_displacement_seconds": 0.6999993,
+        "path_metres": 9.71090265177788,
+        "turn_reversals": 2,
+        "total_absolute_turn_degrees": 31.99970000000002,
+        "movement_releases": 1,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 2.849998
+      },
+      "max_segment_no_progress_seconds": 0.6999993,
+      "id": "dev-000",
+      "split": "dev",
+      "family": "branch-0",
+      "controller": "N1-independent",
+      "steps": 57,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "24fe8fd107404b40b230ab3d7cb0b34a",
+        "from_tick": 171,
+        "to_tick": 174,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 171,
+            "begin_wall": 11562719.224297708,
+            "end_wall": 11562719.224461583,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 172,
+            "begin_wall": 11562719.2244629,
+            "end_wall": 11562719.224551793,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 173,
+            "begin_wall": 11562719.224552574,
+            "end_wall": 11562719.224638669,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 15.435302461591489,
+      "wall_seconds": 3.6928371470421553,
+      "cycle_ms": [
+        51.41547881066799,
+        63.15642111003399,
+        329.692394286393
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 2.899998,
+      "first_move_goal_seconds": 0.15
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": true,
+      "false_arrival": false,
+      "reason": "arrived",
+      "first_move_seconds": 0.15,
+      "longest_no_progress_seconds": 7.750040200000001,
+      "longest_no_displacement_seconds": 7.750040200000001,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 7.549999999999981,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 9.650024,
+      "path_metres": 4.152561823292874,
+      "parking_error_metres": 0.19445301049072117,
+      "turn_reversals": 4,
+      "total_absolute_turn_degrees": 99.00102999999996,
+      "movement_releases": 2,
+      "state_changes": 1,
+      "state_seconds": {
+        "running": 9.600000000000001,
+        "arrived": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.15,
+        "longest_no_progress_seconds": 7.750040200000001,
+        "longest_no_displacement_seconds": 7.750040200000001,
+        "path_metres": 4.152561823292874,
+        "turn_reversals": 4,
+        "total_absolute_turn_degrees": 99.00102999999996,
+        "movement_releases": 2,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 9.650024
+      },
+      "max_segment_no_progress_seconds": 7.750040200000001,
+      "id": "dev-001",
+      "split": "dev",
+      "family": "branch-1",
+      "controller": "N1-independent",
+      "steps": 193,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "e23f1aeac5714680aa3278edfe44d2eb",
+        "from_tick": 579,
+        "to_tick": 582,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 579,
+            "begin_wall": 11562730.18418358,
+            "end_wall": 11562730.18434048,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 580,
+            "begin_wall": 11562730.184341831,
+            "end_wall": 11562730.184440684,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 581,
+            "begin_wall": 11562730.18444146,
+            "end_wall": 11562730.18453738,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 19.309577245589658,
+      "wall_seconds": 9.995043504983187,
+      "cycle_ms": [
+        50.18875375390053,
+        58.35380144417285,
+        78.00792880356265
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 9.700024,
+      "first_move_goal_seconds": 0.15
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": false,
+      "false_arrival": false,
+      "reason": "translation_stall_8s",
+      "first_move_seconds": 0.1,
+      "longest_no_progress_seconds": 8.099939299999999,
+      "longest_no_displacement_seconds": 8.099939299999999,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 8.04999999999998,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 13.89996,
+      "path_metres": 25.698974011398136,
+      "parking_error_metres": 0.5246246473407862,
+      "turn_reversals": 11,
+      "total_absolute_turn_degrees": 169.00079812000016,
+      "movement_releases": 2,
+      "state_changes": 1,
+      "state_seconds": {
+        "running": 13.850000000000062,
+        "failed": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.1,
+        "longest_no_progress_seconds": 8.099939299999999,
+        "longest_no_displacement_seconds": 8.099939299999999,
+        "path_metres": 25.698974011398136,
+        "turn_reversals": 11,
+        "total_absolute_turn_degrees": 169.00079812000016,
+        "movement_releases": 2,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 13.89996
+      },
+      "max_segment_no_progress_seconds": 8.099939299999999,
+      "id": "dev-002",
+      "split": "dev",
+      "family": "branch-2",
+      "controller": "N1-independent",
+      "steps": 278,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "5e958b7b5e854e51b56abb935558fdaa",
+        "from_tick": 834,
+        "to_tick": 837,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 834,
+            "begin_wall": 11562745.96819224,
+            "end_wall": 11562745.968377119,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 835,
+            "begin_wall": 11562745.96837864,
+            "end_wall": 11562745.96849813,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 836,
+            "begin_wall": 11562745.968498964,
+            "end_wall": 11562745.968615543,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 19.324686120131506,
+      "wall_seconds": 14.385747388005257,
+      "cycle_ms": [
+        50.44946726411581,
+        58.17375620827078,
+        69.92202024906955
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 13.949959,
+      "first_move_goal_seconds": 0.1
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": false,
+      "false_arrival": false,
+      "reason": "localization_uncertain",
+      "first_move_seconds": 0.15,
+      "longest_no_progress_seconds": 0.9499992000000002,
+      "longest_no_displacement_seconds": 0.9499992000000002,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 0.9000000000000002,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 3.999997,
+      "path_metres": 11.980434752321996,
+      "parking_error_metres": 2.528672387167715,
+      "turn_reversals": 12,
+      "total_absolute_turn_degrees": 164.99964,
+      "movement_releases": 3,
+      "state_changes": 1,
+      "state_seconds": {
+        "running": 3.949999999999994,
+        "failed": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.15,
+        "longest_no_progress_seconds": 0.9499992000000002,
+        "longest_no_displacement_seconds": 0.9499992000000002,
+        "path_metres": 11.980434752321996,
+        "turn_reversals": 12,
+        "total_absolute_turn_degrees": 164.99964,
+        "movement_releases": 3,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 3.999997
+      },
+      "max_segment_no_progress_seconds": 0.9499992000000002,
+      "id": "dev-003",
+      "split": "dev",
+      "family": "branch-3",
+      "controller": "N1-independent",
+      "steps": 80,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "24e19555cc18409fa31500b57dd848e4",
+        "from_tick": 240,
+        "to_tick": 243,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 240,
+            "begin_wall": 11562752.803395575,
+            "end_wall": 11562752.803524751,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 241,
+            "begin_wall": 11562752.803525634,
+            "end_wall": 11562752.803583749,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 242,
+            "begin_wall": 11562752.803584222,
+            "end_wall": 11562752.803639883,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 15.510740208180138,
+      "wall_seconds": 5.157718857750297,
+      "cycle_ms": [
+        53.11932507902384,
+        108.94307168200612,
+        111.49177711457013
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 4.0499973,
+      "first_move_goal_seconds": 0.15
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": true,
+      "false_arrival": false,
+      "reason": "arrived",
+      "first_move_seconds": 0.2,
+      "longest_no_progress_seconds": 0.7499993000000003,
+      "longest_no_displacement_seconds": 0.7499993000000003,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 0.7000000000000001,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 3.2999976,
+      "path_metres": 10.363790111904404,
+      "parking_error_metres": 0.21913776390149534,
+      "turn_reversals": 2,
+      "total_absolute_turn_degrees": 106.99987999999993,
+      "movement_releases": 2,
+      "state_changes": 1,
+      "state_seconds": {
+        "running": 3.2499999999999964,
+        "arrived": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.2,
+        "longest_no_progress_seconds": 0.7499993000000003,
+        "longest_no_displacement_seconds": 0.7499993000000003,
+        "path_metres": 10.363790111904404,
+        "turn_reversals": 2,
+        "total_absolute_turn_degrees": 106.99987999999993,
+        "movement_releases": 2,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 3.2999976
+      },
+      "max_segment_no_progress_seconds": 0.7499993000000003,
+      "id": "dev-004",
+      "split": "dev",
+      "family": "branch-0",
+      "controller": "N1-independent",
+      "steps": 66,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "f1c21c47b7b1466989ecf448711d1712",
+        "from_tick": 198,
+        "to_tick": 201,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 198,
+            "begin_wall": 11562757.202433407,
+            "end_wall": 11562757.202554278,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 199,
+            "begin_wall": 11562757.202555265,
+            "end_wall": 11562757.202621058,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 200,
+            "begin_wall": 11562757.20262168,
+            "end_wall": 11562757.202685196,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 18.52300645543459,
+      "wall_seconds": 3.563138861209154,
+      "cycle_ms": [
+        51.6322823241353,
+        64.30326215922832,
+        104.92513282224526
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 3.3499975,
+      "first_move_goal_seconds": 0.2
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": true,
+      "false_arrival": false,
+      "reason": "arrived",
+      "first_move_seconds": 0.5000002,
+      "longest_no_progress_seconds": 0.6500086999999999,
+      "longest_no_displacement_seconds": 0.6500086999999999,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 0.6,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 6.9000354,
+      "path_metres": 25.298377627675773,
+      "parking_error_metres": 0.26887713679058955,
+      "turn_reversals": 10,
+      "total_absolute_turn_degrees": 240.00031040000016,
+      "movement_releases": 2,
+      "state_changes": 1,
+      "state_seconds": {
+        "running": 6.849999999999984,
+        "arrived": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.5000002,
+        "longest_no_progress_seconds": 0.6500086999999999,
+        "longest_no_displacement_seconds": 0.6500086999999999,
+        "path_metres": 25.298377627675773,
+        "turn_reversals": 10,
+        "total_absolute_turn_degrees": 240.00031040000016,
+        "movement_releases": 2,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 6.9000354
+      },
+      "max_segment_no_progress_seconds": 0.6500086999999999,
+      "id": "dev-005",
+      "split": "dev",
+      "family": "branch-1",
+      "controller": "N1-independent",
+      "steps": 138,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "f9a9e8e3899646d3a88a52876f953901",
+        "from_tick": 414,
+        "to_tick": 417,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 414,
+            "begin_wall": 11562765.33218295,
+            "end_wall": 11562765.332373232,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 415,
+            "begin_wall": 11562765.33237486,
+            "end_wall": 11562765.332506156,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 416,
+            "begin_wall": 11562765.332507128,
+            "end_wall": 11562765.332649045,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 19.236017531065443,
+      "wall_seconds": 7.174045378342271,
+      "cycle_ms": [
+        50.288078375160694,
+        58.37700134143233,
+        89.34032395482042
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 6.950036,
+      "first_move_goal_seconds": 0.5000002
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": true,
+      "false_arrival": false,
+      "reason": "arrived",
+      "first_move_seconds": 2.5499983,
+      "longest_no_progress_seconds": 0.8500113999999996,
+      "longest_no_displacement_seconds": 0.8500113999999996,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 0.8000000000000002,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 4.9000087,
+      "path_metres": 7.251668037647593,
+      "parking_error_metres": 0.22829643857566587,
+      "turn_reversals": 1,
+      "total_absolute_turn_degrees": 147.99994,
+      "movement_releases": 1,
+      "state_changes": 1,
+      "state_seconds": {
+        "running": 2.8999999999999977,
+        "arrived": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.1,
+        "longest_no_progress_seconds": 0.8500113999999996,
+        "longest_no_displacement_seconds": 0.8500113999999996,
+        "path_metres": 15.59031452167698,
+        "turn_reversals": 5,
+        "total_absolute_turn_degrees": 173.99963500000004,
+        "movement_releases": 2,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 4.9000087
+      },
+      "max_segment_no_progress_seconds": 0.8500113999999996,
+      "id": "dev-006",
+      "split": "dev",
+      "family": "midroute-goal-change",
+      "controller": "N1-independent",
+      "steps": 98,
+      "goal_revision": 2,
+      "segments": [
+        {
+          "goal_revision": 1,
+          "result": {
+            "scoring_version": "navigation-score-v2",
+            "selection_version": "success-false-arrival-translation-stall-v2",
+            "strict_success": false,
+            "false_arrival": false,
+            "reason": "goal_replaced",
+            "first_move_seconds": 0.1,
+            "longest_no_progress_seconds": 0.14999990000000007,
+            "longest_no_displacement_seconds": 0.14999990000000007,
+            "longest_no_route_progress_seconds": null,
+            "route_progress_reference": "not_available",
+            "legacy_v1_longest_no_progress_seconds": 0.1,
+            "stationary_oscillation_seconds": 0.0,
+            "longest_stationary_oscillation_seconds": 0.0,
+            "elapsed_sim_seconds": 1.9499989,
+            "path_metres": 8.338646484029395,
+            "parking_error_metres": 2.823185081977828,
+            "turn_reversals": 3,
+            "total_absolute_turn_degrees": 13.999695000000031,
+            "movement_releases": 1,
+            "state_changes": 1,
+            "state_seconds": {
+              "running": 1.800000000000001,
+              "suspended": 0.15000000000000002
+            }
+          }
+        }
+      ],
+      "controls": [
+        {
+          "event": {
+            "step": 35,
+            "kind": "pause"
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 1,
+          "episode": "71f2f966486d415d9180bff789802a29",
+          "generation": 2,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "71f2f966486d415d9180bff789802a29",
+            "from_tick": 105,
+            "to_tick": 108,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 105,
+                "begin_wall": 11562768.6594177,
+                "end_wall": 11562768.659571914,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 106,
+                "begin_wall": 11562768.659573192,
+                "end_wall": 11562768.659657001,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 107,
+                "begin_wall": 11562768.659657737,
+                "end_wall": 11562768.659738433,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 36,
+          "tick": 108
+        },
+        {
+          "event": {
+            "step": 38,
+            "kind": "goal",
+            "goal": [
+              -14.6931157111751,
+              22.77574969791676
+            ]
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 2,
+          "episode": "71f2f966486d415d9180bff789802a29",
+          "generation": 4,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "71f2f966486d415d9180bff789802a29",
+            "from_tick": 114,
+            "to_tick": 117,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 114,
+                "begin_wall": 11562768.809388353,
+                "end_wall": 11562768.809527596,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 115,
+                "begin_wall": 11562768.809528789,
+                "end_wall": 11562768.809602745,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 116,
+                "begin_wall": 11562768.809603427,
+                "end_wall": 11562768.80967611,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 39,
+          "tick": 117
+        }
+      ],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "71f2f966486d415d9180bff789802a29",
+        "from_tick": 294,
+        "to_tick": 297,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 294,
+            "begin_wall": 11562771.63430756,
+            "end_wall": 11562771.634466631,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 295,
+            "begin_wall": 11562771.634468105,
+            "end_wall": 11562771.634559829,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 296,
+            "begin_wall": 11562771.634560648,
+            "end_wall": 11562771.634646391,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 19.863362716479273,
+      "wall_seconds": 4.933709008619189,
+      "cycle_ms": [
+        49.785115756094456,
+        55.89027982205152,
+        124.9233652278781
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 3.0000104,
+      "first_move_goal_seconds": 0.5999994
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": true,
+      "false_arrival": false,
+      "reason": "arrived",
+      "first_move_seconds": 0.1,
+      "longest_no_progress_seconds": 0.7000093000000005,
+      "longest_no_displacement_seconds": 0.7000093000000005,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 0.65,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 6.800034,
+      "path_metres": 26.144972347900087,
+      "parking_error_metres": 0.2591617382648318,
+      "turn_reversals": 12,
+      "total_absolute_turn_degrees": 181.50022299999986,
+      "movement_releases": 5,
+      "state_changes": 3,
+      "state_seconds": {
+        "running": 6.399999999999985,
+        "suspended": 0.35,
+        "arrived": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.1,
+        "longest_no_progress_seconds": 0.7000093000000005,
+        "longest_no_displacement_seconds": 0.7000093000000005,
+        "path_metres": 26.144972347900087,
+        "turn_reversals": 12,
+        "total_absolute_turn_degrees": 181.50022299999986,
+        "movement_releases": 5,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 6.800034
+      },
+      "max_segment_no_progress_seconds": 0.7000093000000005,
+      "id": "dev-007",
+      "split": "dev",
+      "family": "real-action-deviation",
+      "controller": "N1-independent",
+      "steps": 136,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [
+        {
+          "event": {
+            "step": 30,
+            "kind": "takeover",
+            "action": [
+              0,
+              2,
+              1,
+              5,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 1,
+          "episode": "f14e4ceb01b74bda9cee55ff53c60aec",
+          "generation": 2,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "f14e4ceb01b74bda9cee55ff53c60aec",
+            "from_tick": 90,
+            "to_tick": 93,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 90,
+                "begin_wall": 11562774.367188405,
+                "end_wall": 11562774.367354838,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 91,
+                "begin_wall": 11562774.367355917,
+                "end_wall": 11562774.367457809,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 92,
+                "begin_wall": 11562774.367458452,
+                "end_wall": 11562774.3675571,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 31,
+          "tick": 93
+        },
+        {
+          "event": {
+            "step": 37,
+            "kind": "resume"
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 1,
+          "episode": "f14e4ceb01b74bda9cee55ff53c60aec",
+          "generation": 4,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "f14e4ceb01b74bda9cee55ff53c60aec",
+            "from_tick": 111,
+            "to_tick": 114,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 111,
+                "begin_wall": 11562774.717173193,
+                "end_wall": 11562774.717366446,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 112,
+                "begin_wall": 11562774.717367714,
+                "end_wall": 11562774.717494223,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 113,
+                "begin_wall": 11562774.71749482,
+                "end_wall": 11562774.717591314,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 38,
+          "tick": 114
+        }
+      ],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "f14e4ceb01b74bda9cee55ff53c60aec",
+        "from_tick": 408,
+        "to_tick": 411,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 408,
+            "begin_wall": 11562779.592529949,
+            "end_wall": 11562779.592670916,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 409,
+            "begin_wall": 11562779.592672223,
+            "end_wall": 11562779.592757083,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 410,
+            "begin_wall": 11562779.592757797,
+            "end_wall": 11562779.592839109,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 19.74092438441121,
+      "wall_seconds": 6.889243887737393,
+      "cycle_ms": [
+        49.89960789680481,
+        52.544121630489826,
+        87.14590640738629
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 6.8500347,
+      "first_move_goal_seconds": 0.1
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": true,
+      "false_arrival": false,
+      "reason": "arrived",
+      "first_move_seconds": 0.30000004,
+      "longest_no_progress_seconds": 0.6499994,
+      "longest_no_displacement_seconds": 0.6499994,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 0.6,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 3.3499975,
+      "path_metres": 10.180681550259912,
+      "parking_error_metres": 0.35113767700917736,
+      "turn_reversals": 2,
+      "total_absolute_turn_degrees": 155.99971,
+      "movement_releases": 2,
+      "state_changes": 1,
+      "state_seconds": {
+        "running": 3.2999999999999963,
+        "arrived": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.30000004,
+        "longest_no_progress_seconds": 0.6499994,
+        "longest_no_displacement_seconds": 0.6499994,
+        "path_metres": 10.180681550259912,
+        "turn_reversals": 2,
+        "total_absolute_turn_degrees": 155.99971,
+        "movement_releases": 2,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 3.3499975
+      },
+      "max_segment_no_progress_seconds": 0.6499994,
+      "id": "dev-008",
+      "split": "dev",
+      "family": "branch-0",
+      "controller": "N1-independent",
+      "steps": 67,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "2afbe2c3fd904d95bb829177de277f54",
+        "from_tick": 201,
+        "to_tick": 204,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 201,
+            "begin_wall": 11562784.340788614,
+            "end_wall": 11562784.340896398,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 202,
+            "begin_wall": 11562784.340897279,
+            "end_wall": 11562784.340956528,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 203,
+            "begin_wall": 11562784.340957075,
+            "end_wall": 11562784.341014296,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 19.096787958679247,
+      "wall_seconds": 3.5084458105266094,
+      "cycle_ms": [
+        49.997661262750626,
+        57.995349168777466,
+        103.58676876872781
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 3.3999975,
+      "first_move_goal_seconds": 0.30000004
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": true,
+      "false_arrival": false,
+      "reason": "arrived",
+      "first_move_seconds": 0.5000002,
+      "longest_no_progress_seconds": 0.7000093999999999,
+      "longest_no_displacement_seconds": 0.7000093999999999,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 0.65,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 5.3500147,
+      "path_metres": 14.240590885379694,
+      "parking_error_metres": 0.28811638409200147,
+      "turn_reversals": 11,
+      "total_absolute_turn_degrees": 301.9987760000002,
+      "movement_releases": 2,
+      "state_changes": 1,
+      "state_seconds": {
+        "running": 5.299999999999989,
+        "arrived": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.5000002,
+        "longest_no_progress_seconds": 0.7000093999999999,
+        "longest_no_displacement_seconds": 0.7000093999999999,
+        "path_metres": 14.240590885379694,
+        "turn_reversals": 11,
+        "total_absolute_turn_degrees": 301.9987760000002,
+        "movement_releases": 2,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 5.3500147
+      },
+      "max_segment_no_progress_seconds": 0.7000093999999999,
+      "id": "dev-009",
+      "split": "dev",
+      "family": "branch-1",
+      "controller": "N1-independent",
+      "steps": 107,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "dbd522daf106473f867bad65558c88c0",
+        "from_tick": 321,
+        "to_tick": 324,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 321,
+            "begin_wall": 11562790.859491892,
+            "end_wall": 11562790.859640071,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 322,
+            "begin_wall": 11562790.859642314,
+            "end_wall": 11562790.859728774,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 323,
+            "begin_wall": 11562790.859731214,
+            "end_wall": 11562790.85981478,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 19.311776470726514,
+      "wall_seconds": 5.540663093328476,
+      "cycle_ms": [
+        50.19367299973965,
+        56.52810726314783,
+        112.24783558398472
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 5.4000154,
+      "first_move_goal_seconds": 0.5000002
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": false,
+      "false_arrival": false,
+      "reason": "translation_stall_8s",
+      "first_move_seconds": 0.45000017,
+      "longest_no_progress_seconds": 8.1000276,
+      "longest_no_displacement_seconds": 8.1000276,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 8.04999999999998,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 9.450027,
+      "path_metres": 3.4063339242233646,
+      "parking_error_metres": 1.3918780810912375,
+      "turn_reversals": 3,
+      "total_absolute_turn_degrees": 111.00028699999993,
+      "movement_releases": 1,
+      "state_changes": 1,
+      "state_seconds": {
+        "running": 9.399999999999999,
+        "failed": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.45000017,
+        "longest_no_progress_seconds": 8.1000276,
+        "longest_no_displacement_seconds": 8.1000276,
+        "path_metres": 3.4063339242233646,
+        "turn_reversals": 3,
+        "total_absolute_turn_degrees": 111.00028699999993,
+        "movement_releases": 1,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 9.450027
+      },
+      "max_segment_no_progress_seconds": 8.1000276,
+      "id": "dev-010",
+      "split": "dev",
+      "family": "branch-2",
+      "controller": "N1-independent",
+      "steps": 189,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "0f25c276045a4ee4bf5045edfd65a94b",
+        "from_tick": 567,
+        "to_tick": 570,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 567,
+            "begin_wall": 11562801.831896877,
+            "end_wall": 11562801.832068387,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 568,
+            "begin_wall": 11562801.83206978,
+            "end_wall": 11562801.832156932,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 569,
+            "begin_wall": 11562801.832157675,
+            "end_wall": 11562801.832239691,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 19.284971568708173,
+      "wall_seconds": 9.800380235537887,
+      "cycle_ms": [
+        50.33961124718189,
+        58.72497446835041,
+        67.02589124441165
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 9.500027,
+      "first_move_goal_seconds": 0.45000017
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": false,
+      "false_arrival": false,
+      "reason": "localization_uncertain",
+      "first_move_seconds": 0.15,
+      "longest_no_progress_seconds": 0.9499991999999999,
+      "longest_no_displacement_seconds": 0.9499991999999999,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 0.9000000000000002,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 2.949998,
+      "path_metres": 9.275295742408657,
+      "parking_error_metres": 15.301082772784126,
+      "turn_reversals": 3,
+      "total_absolute_turn_degrees": 101.00033399999992,
+      "movement_releases": 1,
+      "state_changes": 1,
+      "state_seconds": {
+        "running": 2.8999999999999977,
+        "failed": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.15,
+        "longest_no_progress_seconds": 0.9499991999999999,
+        "longest_no_displacement_seconds": 0.9499991999999999,
+        "path_metres": 9.275295742408657,
+        "turn_reversals": 3,
+        "total_absolute_turn_degrees": 101.00033399999992,
+        "movement_releases": 1,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 2.949998
+      },
+      "max_segment_no_progress_seconds": 0.9499991999999999,
+      "id": "dev-011",
+      "split": "dev",
+      "family": "branch-3",
+      "controller": "N1-independent",
+      "steps": 59,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "928b45760fd348df934cf3f3c204f8f7",
+        "from_tick": 177,
+        "to_tick": 180,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 177,
+            "begin_wall": 11562806.94183545,
+            "end_wall": 11562806.942021608,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 178,
+            "begin_wall": 11562806.942022787,
+            "end_wall": 11562806.942134185,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 179,
+            "begin_wall": 11562806.942134757,
+            "end_wall": 11562806.942241356,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 15.025346486126201,
+      "wall_seconds": 3.9267001636326313,
+      "cycle_ms": [
+        52.73391678929329,
+        108.09652488678694,
+        114.18845780193807
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 2.9999979,
+      "first_move_goal_seconds": 0.15
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": true,
+      "false_arrival": false,
+      "reason": "arrived",
+      "first_move_seconds": 0.5000002,
+      "longest_no_progress_seconds": 0.7499992999999998,
+      "longest_no_displacement_seconds": 0.7499992999999998,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 0.7000000000000001,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 3.4499974,
+      "path_metres": 10.426166182240825,
+      "parking_error_metres": 0.18824135155861668,
+      "turn_reversals": 1,
+      "total_absolute_turn_degrees": 129.99974700000004,
+      "movement_releases": 1,
+      "state_changes": 1,
+      "state_seconds": {
+        "running": 3.399999999999996,
+        "arrived": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.5000002,
+        "longest_no_progress_seconds": 0.7499992999999998,
+        "longest_no_displacement_seconds": 0.7499992999999998,
+        "path_metres": 10.426166182240825,
+        "turn_reversals": 1,
+        "total_absolute_turn_degrees": 129.99974700000004,
+        "movement_releases": 1,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 3.4499974
+      },
+      "max_segment_no_progress_seconds": 0.7499992999999998,
+      "id": "dev-012",
+      "split": "dev",
+      "family": "branch-0",
+      "controller": "N1-independent",
+      "steps": 69,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "853cc174e4144cfc8a0d28839287690b",
+        "from_tick": 207,
+        "to_tick": 210,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 207,
+            "begin_wall": 11562811.223527305,
+            "end_wall": 11562811.223689217,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 208,
+            "begin_wall": 11562811.223690495,
+            "end_wall": 11562811.223780932,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 209,
+            "begin_wall": 11562811.223781675,
+            "end_wall": 11562811.223866036,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 19.410544759219036,
+      "wall_seconds": 3.554771488532424,
+      "cycle_ms": [
+        49.82946440577507,
+        58.22966210544109,
+        101.93643309175962
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 3.4999974,
+      "first_move_goal_seconds": 0.5000002
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": false,
+      "false_arrival": false,
+      "reason": "translation_stall_8s",
+      "first_move_seconds": null,
+      "longest_no_progress_seconds": 8.050047996,
+      "longest_no_displacement_seconds": 8.050047996,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 8.04999999999998,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 8.100048,
+      "path_metres": 0.0,
+      "parking_error_metres": 4.459604946977648,
+      "turn_reversals": 0,
+      "total_absolute_turn_degrees": 0.0,
+      "movement_releases": 0,
+      "state_changes": 1,
+      "state_seconds": {
+        "running": 8.04999999999998,
+        "failed": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": null,
+        "longest_no_progress_seconds": 8.050047996,
+        "longest_no_displacement_seconds": 8.050047996,
+        "path_metres": 0.0,
+        "turn_reversals": 0,
+        "total_absolute_turn_degrees": 0.0,
+        "movement_releases": 0,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 8.100048
+      },
+      "max_segment_no_progress_seconds": 8.050047996,
+      "id": "dev-013",
+      "split": "dev",
+      "family": "branch-1",
+      "controller": "N1-independent",
+      "steps": 162,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "2e6ab990f2344a9eb0bec1068826411a",
+        "from_tick": 486,
+        "to_tick": 489,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 486,
+            "begin_wall": 11562820.380656669,
+            "end_wall": 11562820.380778529,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 487,
+            "begin_wall": 11562820.380779581,
+            "end_wall": 11562820.380847871,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 488,
+            "begin_wall": 11562820.380848965,
+            "end_wall": 11562820.380914666,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 19.85851279403175,
+      "wall_seconds": 8.157713258638978,
+      "cycle_ms": [
+        49.794784747064114,
+        56.37902971357106,
+        89.94504252448631
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 8.150047,
+      "first_move_goal_seconds": null
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": false,
+      "false_arrival": false,
+      "reason": "localization_uncertain",
+      "first_move_seconds": null,
+      "longest_no_progress_seconds": 0.6999993000000002,
+      "longest_no_displacement_seconds": 0.6999993000000002,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 0.7000000000000001,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 2.6999981,
+      "path_metres": 0.0,
+      "parking_error_metres": 2.7132405025535515,
+      "turn_reversals": 0,
+      "total_absolute_turn_degrees": 0.0,
+      "movement_releases": 0,
+      "state_changes": 1,
+      "state_seconds": {
+        "running": 0.7000000000000001,
+        "failed": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.1,
+        "longest_no_progress_seconds": 0.9499991000000001,
+        "longest_no_displacement_seconds": 0.9499991000000001,
+        "path_metres": 8.399552306721352,
+        "turn_reversals": 0,
+        "total_absolute_turn_degrees": 43.99969500000006,
+        "movement_releases": 1,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 2.6999981
+      },
+      "max_segment_no_progress_seconds": 0.6999993000000002,
+      "id": "dev-014",
+      "split": "dev",
+      "family": "midroute-goal-change",
+      "controller": "N1-independent",
+      "steps": 54,
+      "goal_revision": 2,
+      "segments": [
+        {
+          "goal_revision": 1,
+          "result": {
+            "scoring_version": "navigation-score-v2",
+            "selection_version": "success-false-arrival-translation-stall-v2",
+            "strict_success": false,
+            "false_arrival": false,
+            "reason": "goal_replaced",
+            "first_move_seconds": 0.1,
+            "longest_no_progress_seconds": 0.1999998999999999,
+            "longest_no_displacement_seconds": 0.1999998999999999,
+            "longest_no_route_progress_seconds": null,
+            "route_progress_reference": "not_available",
+            "legacy_v1_longest_no_progress_seconds": 0.2,
+            "stationary_oscillation_seconds": 0.0,
+            "longest_stationary_oscillation_seconds": 0.0,
+            "elapsed_sim_seconds": 1.9499989,
+            "path_metres": 8.399552306721352,
+            "parking_error_metres": 13.39487073669024,
+            "turn_reversals": 0,
+            "total_absolute_turn_degrees": 43.99969500000006,
+            "movement_releases": 1,
+            "state_changes": 1,
+            "state_seconds": {
+              "running": 1.800000000000001,
+              "suspended": 0.15000000000000002
+            }
+          }
+        }
+      ],
+      "controls": [
+        {
+          "event": {
+            "step": 35,
+            "kind": "pause"
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 1,
+          "episode": "2876cd9682db4e7c9abd87e52bce63c1",
+          "generation": 2,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "2876cd9682db4e7c9abd87e52bce63c1",
+            "from_tick": 105,
+            "to_tick": 108,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 105,
+                "begin_wall": 11562823.3972619,
+                "end_wall": 11562823.397505509,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 106,
+                "begin_wall": 11562823.397507308,
+                "end_wall": 11562823.397644456,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 107,
+                "begin_wall": 11562823.397645168,
+                "end_wall": 11562823.397777127,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 36,
+          "tick": 108
+        },
+        {
+          "event": {
+            "step": 38,
+            "kind": "goal",
+            "goal": [
+              -12.917955404450163,
+              12.730036650360518
+            ]
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 2,
+          "episode": "2876cd9682db4e7c9abd87e52bce63c1",
+          "generation": 4,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "2876cd9682db4e7c9abd87e52bce63c1",
+            "from_tick": 114,
+            "to_tick": 117,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 114,
+                "begin_wall": 11562823.722234491,
+                "end_wall": 11562823.722477864,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 115,
+                "begin_wall": 11562823.722479304,
+                "end_wall": 11562823.722617572,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 116,
+                "begin_wall": 11562823.72261837,
+                "end_wall": 11562823.7227507,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 39,
+          "tick": 117
+        }
+      ],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "2876cd9682db4e7c9abd87e52bce63c1",
+        "from_tick": 162,
+        "to_tick": 165,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 162,
+            "begin_wall": 11562825.224637872,
+            "end_wall": 11562825.224842157,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 163,
+            "begin_wall": 11562825.224843306,
+            "end_wall": 11562825.224984316,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 164,
+            "begin_wall": 11562825.224985452,
+            "end_wall": 11562825.225115402,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 14.394146531559818,
+      "wall_seconds": 3.7515274081379175,
+      "cycle_ms": [
+        52.1687688305974,
+        109.4490537419915,
+        115.02068566158414
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 0.7999991000000002,
+      "first_move_goal_seconds": null
+    },
+    {
+      "scoring_version": "navigation-score-v2",
+      "selection_version": "direct-goal-success-false-arrival-whole-episode-stall-v2",
+      "strict_success": false,
+      "false_arrival": false,
+      "reason": "localization_uncertain",
+      "first_move_seconds": 0.45000017,
+      "longest_no_progress_seconds": 0.9500010000000003,
+      "longest_no_displacement_seconds": 0.9500010000000003,
+      "longest_no_route_progress_seconds": null,
+      "route_progress_reference": "not_available",
+      "legacy_v1_longest_no_progress_seconds": 0.9000000000000002,
+      "stationary_oscillation_seconds": 0.0,
+      "longest_stationary_oscillation_seconds": 0.0,
+      "elapsed_sim_seconds": 4.1499987,
+      "path_metres": 11.058980959913589,
+      "parking_error_metres": 4.534560742323641,
+      "turn_reversals": 11,
+      "total_absolute_turn_degrees": 172.50081999999972,
+      "movement_releases": 4,
+      "state_changes": 3,
+      "state_seconds": {
+        "running": 3.7499999999999947,
+        "suspended": 0.35,
+        "failed": 0.05
+      },
+      "trace_schema": "direct-goal-trace-v2",
+      "whole_episode": {
+        "first_move_seconds": 0.45000017,
+        "longest_no_progress_seconds": 0.9500010000000003,
+        "longest_no_displacement_seconds": 0.9500010000000003,
+        "path_metres": 11.058980959913589,
+        "turn_reversals": 11,
+        "total_absolute_turn_degrees": 172.50081999999972,
+        "movement_releases": 4,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 4.1499987
+      },
+      "max_segment_no_progress_seconds": 0.9500010000000003,
+      "id": "dev-015",
+      "split": "dev",
+      "family": "real-action-deviation",
+      "controller": "N1-independent",
+      "steps": 83,
+      "goal_revision": 1,
+      "segments": [],
+      "controls": [
+        {
+          "event": {
+            "step": 30,
+            "kind": "takeover",
+            "action": [
+              0,
+              2,
+              1,
+              5,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 1,
+          "episode": "6deea296e47548408ad3102ecccd3d66",
+          "generation": 2,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "6deea296e47548408ad3102ecccd3d66",
+            "from_tick": 90,
+            "to_tick": 93,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 90,
+                "begin_wall": 11562827.645290485,
+                "end_wall": 11562827.64553448,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 91,
+                "begin_wall": 11562827.645535912,
+                "end_wall": 11562827.645680416,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 92,
+                "begin_wall": 11562827.645681128,
+                "end_wall": 11562827.645821868,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 31,
+          "tick": 93
+        },
+        {
+          "event": {
+            "step": 37,
+            "kind": "resume"
+          },
+          "old_goal_revision": 1,
+          "goal_revision": 1,
+          "episode": "6deea296e47548408ad3102ecccd3d66",
+          "generation": 4,
+          "release": {
+            "schema": "navigation-lockstep-execution-v1",
+            "episode_id": "6deea296e47548408ad3102ecccd3d66",
+            "from_tick": 111,
+            "to_tick": 114,
+            "physics_hz": 60,
+            "ticks": [
+              {
+                "tick": 111,
+                "begin_wall": 11562827.988972438,
+                "end_wall": 11562827.989256144,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 112,
+                "begin_wall": 11562827.989257365,
+                "end_wall": 11562827.989488954,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "tick": 113,
+                "begin_wall": 11562827.989489572,
+                "end_wall": 11562827.989659576,
+                "action": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "frame": 38,
+          "tick": 114
+        }
+      ],
+      "terminal_release": {
+        "schema": "navigation-lockstep-execution-v1",
+        "episode_id": "6deea296e47548408ad3102ecccd3d66",
+        "from_tick": 249,
+        "to_tick": 252,
+        "physics_hz": 60,
+        "ticks": [
+          {
+            "tick": 249,
+            "begin_wall": 11562831.221958527,
+            "end_wall": 11562831.22216455,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 250,
+            "begin_wall": 11562831.2221658,
+            "end_wall": 11562831.222286437,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tick": 251,
+            "begin_wall": 11562831.222287081,
+            "end_wall": 11562831.222403927,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "independent_observation_hz": 15.79024706497803,
+      "wall_seconds": 5.256411073729396,
+      "cycle_ms": [
+        50.49154534935951,
+        107.31611512601376,
+        117.65160523355003
+      ],
+      "clock": "lockstep-unpaced",
+      "realtime_passed": false,
+      "recovery_interventions": 0,
+      "learning_updates": 0,
+      "train_eligible": false,
+      "elapsed_goal_sim_seconds": 4.1999993,
+      "first_move_goal_seconds": 0.45000017
+    }
+  ],
+  "source_unchanged": true,
+  "parent_unchanged": true,
+  "manifest_unchanged": true
+}

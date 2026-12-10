@@ -1,0 +1,266 @@
+{
+  "status": "complete-not-promoted",
+  "frozen": {
+    "source_sha256": "d30f15a6632ace191bab978b29509e7db7e05d775f7fad6a5b378d49176348fe",
+    "runner_sha256": "ce836cd27cfe2409171f44f9483e24a1f9512d190afe00772ec7cdd7c95fbdc0",
+    "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+    "model_a_sha256": "74c79454a5097cd328953cfd994262fceaaac93da1c273c6f67a95d3ca1bae96",
+    "model_b_sha256": "591e099bbd47e37adfd07e273ad3d654dcf6e1a42dd0f31909c417de372f476d",
+    "alpha": 0.5,
+    "manifest_sha256": "6befc02f64f1051b87c26f4cd342822a48bc8f10ec9c45216cb5a93c72c367a6",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+    "panel_shas": {
+      "old-train": "e1289bf81ba1bebbfac66308d72faf4ff8d5cd8ef548704c2c95330325d76109",
+      "new-train": "cff4e0753b64b1cdcdfdc181f37292f03b0737ae12462fbb7aa7e70e6c096e70",
+      "dev": "52d961b87cc79344b668cb1c21ef5da64dbb5e12d00b83aecbf16c9c201f8ef3"
+    },
+    "recipe": "forward-head-sibling-midpoint-v1",
+    "candidates": 1,
+    "learning_updates": 0,
+    "max_seconds": 1500,
+    "max_engine_games": 80,
+    "retry_limit": 1,
+    "gate": "old16 retained first, then new>=46 retains42, dev>=13 retains13; false/rules0; success-stall<=3 and dev turn<=360",
+    "unchanged_runtime": {
+      "scripts/navigation_direct_evaluate.py": "b15abe3acd1cf98cd55ce475d3a0d3c11f726692551e3c25edddd01038acd932",
+      "src/valorant_lab/navigation/localization.py": "2aee4332bb22fccbd40d3307dc549e32667fa8e1b379645d9607bb6cd960c978",
+      "src/valorant_lab/navigation/localization_region.py": "f4e52a1485f47db9f34f1480a38e0cd9273876b8f579d5cb26cc4a4e13ab4efa",
+      "src/valorant_lab/navigation/task.py": "9bd98aecea849511de392ee255fa0d101b3fa29f6e7c30f4cfc7721dfdfe5293",
+      "src/valorant_lab/navigation/observation.py": "ae53a73a0ecab022b84a39efc6b37c858aa63ef5f1234bfa55def246d7a5739b",
+      "src/valorant_lab/navigation/scoring.py": "ef9ac9044be04d8a699b41d393c8d0fe8d560ef93f4e9cd3d63e397696d22ac7"
+    }
+  },
+  "model": {
+    "status": "complete",
+    "checkpoint": "checkpoint-forward-midpoint-v16.pt",
+    "checkpoint_sha256": "adf367c1a6f4fc529a3a78ae3c54f8121c00a888104fc0a65feb69a5e7d01f48",
+    "optimizer_updates": 0,
+    "midpoint": {
+      "version": "forward-head-sibling-midpoint-v1",
+      "alpha": 0.5,
+      "selection": "single preregistered midpoint on forward residual head only; no sweep",
+      "model_a_sha256": "74c79454a5097cd328953cfd994262fceaaac93da1c273c6f67a95d3ca1bae96",
+      "model_b_sha256": "591e099bbd47e37adfd07e273ad3d654dcf6e1a42dd0f31909c417de372f476d",
+      "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+      "source_sha256": "d30f15a6632ace191bab978b29509e7db7e05d775f7fad6a5b378d49176348fe",
+      "frozen_sha256": "2465e07195c7e7cc5bf8435af41c06512ecede9cc4456d21c16bbab27cc4dbb2",
+      "base_sha256": "95e456d5f255ddee6ef195a2a26c8a6d4dee681cac801a15cb3448701363cbf9",
+      "non_forward_sha256": "fac51b678a3a90a61ce7190e5afa62b03083b9a1b3cde7cf98c8bcaf5caeb1dd",
+      "optimizer_updates": 0,
+      "interpolated_parameters": 16643,
+      "identical_frozen_residual_parameters": 53391,
+      "runtime_blending": false,
+      "rule_override": false
+    },
+    "roundtrip_exact": true,
+    "sources_unchanged": true
+  },
+  "mechanism_gate": true,
+  "current_gate": {
+    "first_move": [
+      true,
+      true
+    ]
+  },
+  "metrics": {
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "parent_success": 16,
+      "retained": 16,
+      "lost": [],
+      "gained": [],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.7999992999999996,
+      "max_success_turn": 323.4993540000004
+    },
+    "new-train": {
+      "success": 47,
+      "completed": 48,
+      "parent_success": 42,
+      "retained": 42,
+      "lost": [],
+      "gained": [
+        "fresh-r38-002",
+        "fresh-r38-011",
+        "fresh-r38-019",
+        "fresh-r38-030",
+        "fresh-r38-039"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 3.6000148999999997,
+      "max_success_turn": 428.9998181600005
+    }
+  },
+  "paired_control": {
+    "vs_r93": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-013"
+        ],
+        "gained": [
+          "fresh-r38-007",
+          "fresh-r38-021"
+        ],
+        "old_success": 46,
+        "new_success": 47
+      }
+    },
+    "vs_r100": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-013"
+        ],
+        "gained": [
+          "fresh-r38-034"
+        ],
+        "old_success": 47,
+        "new_success": 47
+      }
+    },
+    "vs_r101": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-013"
+        ],
+        "gained": [
+          "fresh-r38-012"
+        ],
+        "old_success": 47,
+        "new_success": 47
+      }
+    },
+    "vs_e40": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [],
+        "gained": [
+          "fresh-r38-002",
+          "fresh-r38-010",
+          "fresh-r38-011",
+          "fresh-r38-019",
+          "fresh-r38-030",
+          "fresh-r38-039"
+        ],
+        "old_success": 41,
+        "new_success": 47
+      }
+    }
+  },
+  "gate_passed": false,
+  "stop": "new_state_gate_failed",
+  "learning_updates": 0,
+  "engine_episodes": 64,
+  "dev_evaluated": false,
+  "high_stalls_over_2s": [
+    {
+      "id": "fresh-r38-012",
+      "stall_seconds": 3.6,
+      "steps": 120
+    },
+    {
+      "id": "fresh-r38-028",
+      "stall_seconds": 2.1,
+      "steps": 121
+    }
+  ],
+  "decision": "Stop all cross-branch parameter interpolation recipes due to SiLU hidden-layer hesitation pocket (3.60s on 012 and regression on 013); test single-pass 128-update R101 gradient control",
+  "gpu_summary": {
+    "evaluation": {
+      "samples": 191,
+      "gpu_mean_pct": 21.45,
+      "gpu_max_pct": 32.0,
+      "mem_max_mib": 710.0,
+      "episodes_per_hour": 581.8
+    },
+    "free_gib": 32.98
+  },
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 8.03111319616437,
+      "exit_code": 0
+    },
+    {
+      "stage": "midpoint",
+      "seconds": 5.983967136591673,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-continuation",
+      "seconds": 15.504060976207256,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-return",
+      "seconds": 15.503929749131203,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-drift",
+      "seconds": 14.20087562687695,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-coverage",
+      "seconds": 20.410825349390507,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-current",
+      "seconds": 13.239294381812215,
+      "exit_code": 0
+    },
+    {
+      "stage": "old-train",
+      "seconds": 92.88355362415314,
+      "exit_code": 0
+    },
+    {
+      "stage": "new-train",
+      "seconds": 303.1373464819044,
+      "exit_code": 0
+    }
+  ],
+  "wait": {
+    "started_at": "2026-12-09T11:26:56.965795+00:00",
+    "returned_at": "2026-12-09T11:34:22.320532+00:00",
+    "wait_seconds": 445.3440000000046,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 490.76983647607267
+    }
+  }
+}

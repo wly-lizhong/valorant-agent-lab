@@ -1,0 +1,265 @@
+{
+  "status": "complete-not-promoted",
+  "frozen": {
+    "source_sha256": "bdb8320e87a0ffeae55ec53dbe7eac2aa62ccf9f94f71b2ac840c2f210299370",
+    "runner_sha256": "10a9a75c8ad77ff07aae1a857a1868405adda71f3a0e7cc98d40632c4dc8242d",
+    "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+    "manifest_sha256": "6befc02f64f1051b87c26f4cd342822a48bc8f10ec9c45216cb5a93c72c367a6",
+    "admission_sha256": "afa44ccf6a086cd274d9a56a3a8c7a0b57c2b87ef9103863aeff09b8164b530c",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+    "weight_recipe_sha256": "3b6e8d952dd6918b08e1fba826c533cb3ae1101454472277ff25c26062c31c9f",
+    "panel_shas": {
+      "new-train": "cff4e0753b64b1cdcdfdc181f37292f03b0737ae12462fbb7aa7e70e6c096e70",
+      "old-train": "e1289bf81ba1bebbfac66308d72faf4ff8d5cd8ef548704c2c95330325d76109",
+      "dev": "52d961b87cc79344b668cb1c21ef5da64dbb5e12d00b83aecbf16c9c201f8ef3"
+    },
+    "max_seconds": 1800,
+    "max_updates": 256,
+    "max_fit_seconds": 600,
+    "max_presentations": 65536,
+    "seed": 627321,
+    "learning_rate": 0.001,
+    "trainable_scope": "frozen-state-action-residual-v1",
+    "candidates": 1,
+    "retry_limit": 1,
+    "max_engine_games": 80,
+    "initialization": "R54 from identical seed, then exact Adam continuation",
+    "difference": "vs R93 only append two actual R96 recoveries; same 256 updates and original reference",
+    "mechanism_gate": "leave-backward stop and left-turn 2/2, first-five stop and left>=8/10; old backward>=6/9, mode>=8/9,yaw>=6/9; R90 first active move>=6/7",
+    "gate": "old16 retained first, then new>=46 retains42, dev>=13 retains13; false/rules0; success-stall<=3 and dev turn<=360",
+    "unchanged_runtime": {
+      "scripts/navigation_direct_evaluate.py": "b15abe3acd1cf98cd55ce475d3a0d3c11f726692551e3c25edddd01038acd932",
+      "src/valorant_lab/navigation/localization.py": "2aee4332bb22fccbd40d3307dc549e32667fa8e1b379645d9607bb6cd960c978",
+      "src/valorant_lab/navigation/localization_region.py": "f4e52a1485f47db9f34f1480a38e0cd9273876b8f579d5cb26cc4a4e13ab4efa",
+      "src/valorant_lab/navigation/task.py": "9bd98aecea849511de392ee255fa0d101b3fa29f6e7c30f4cfc7721dfdfe5293",
+      "src/valorant_lab/navigation/observation.py": "ae53a73a0ecab022b84a39efc6b37c858aa63ef5f1234bfa55def246d7a5739b",
+      "src/valorant_lab/navigation/scoring.py": "ef9ac9044be04d8a699b41d393c8d0fe8d560ef93f4e9cd3d63e397696d22ac7"
+    },
+    "sequence_plan_sha256": "11f503e0c22e6d9066dcafcb2fd848661517f8597494a2ddc3a6d7a135c74d0e",
+    "retained_episodes": 359,
+    "new_episodes": 13,
+    "transition_presentations_per_source": 64,
+    "coverage_presentations_per_source": [
+      18,
+      19
+    ],
+    "retention_barrier": null,
+    "prior_compute_seconds": 0,
+    "recovery_index": 0,
+    "state_reference_manifest_sha256": "54185edeb67d5332e15ab127a9ddbff57d07e943eaf88518e167617e132b548b",
+    "reference_presentations_limit": 8192,
+    "training_stages": 2,
+    "stage_updates": 128,
+    "stage_seconds": 300,
+    "stage_presentations": 32768,
+    "paired_control_model_sha256": "1dfc6e9ca60a0cd386cb932d2acd8bde6650a7b445e817c084e31b4ad63144ad"
+  },
+  "fit": {
+    "updates": 128,
+    "cumulative_updates": 256,
+    "raw_expert_presentations": 30879,
+    "cumulative_expert_presentations": 61758,
+    "checkpoint_sha256": "d2d872a21729bff441a15e5f0e595e7dc79b47441b8707d70876e31daa77ec74",
+    "continuation": {
+      "version": "matched-v16-optimizer-continuation-v1",
+      "source_checkpoint_sha256": "9d7ce28db88e5fc603f951bf40f052e507b68bf5386634d71b0ed81476c955a5",
+      "previous_updates": 128,
+      "previous_expert_presentations": 30879,
+      "optimizer_restored": true,
+      "model_tensors_identical": true,
+      "base_parameters_unchanged": true,
+      "recipe_keys": [
+        "seed",
+        "anchor",
+        "temperature",
+        "sequence_steps",
+        "full_actual_prefix",
+        "learning_rate",
+        "weight_decay",
+        "event_weight",
+        "old_ce_mixture",
+        "correction_ce_mixture",
+        "normalizers",
+        "weighted_masses",
+        "batch_plan_sha256",
+        "trainable_scope",
+        "precision",
+        "clip_grad_norm",
+        "parent_sha256",
+        "manifest_sha256",
+        "cache_identity_sha256",
+        "weight_recipe_sha256",
+        "anchor_mask",
+        "state_reference"
+      ],
+      "parent_anchor_unchanged": true,
+      "plan_semantics": "one additional bounded pass over exactly the recorded sequence and reference plans"
+    }
+  },
+  "mechanism_gate": true,
+  "current_gate": {
+    "first_move": [
+      true,
+      true
+    ]
+  },
+  "metrics": {
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "parent_success": 16,
+      "retained": 16,
+      "lost": [],
+      "gained": [],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.8000026,
+      "max_success_turn": 313.9994454000002
+    },
+    "new-train": {
+      "success": 46,
+      "completed": 48,
+      "parent_success": 42,
+      "retained": 41,
+      "lost": [
+        "fresh-r38-025"
+      ],
+      "gained": [
+        "fresh-r38-002",
+        "fresh-r38-011",
+        "fresh-r38-019",
+        "fresh-r38-030",
+        "fresh-r38-039"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 1.1499988999999997,
+      "max_success_turn": 416.99559000000033
+    }
+  },
+  "paired_vs_r93": {
+    "old-train": {
+      "lost": [],
+      "gained": [],
+      "old_success": 16,
+      "new_success": 16
+    },
+    "new-train": {
+      "lost": [
+        "fresh-r38-013",
+        "fresh-r38-025"
+      ],
+      "gained": [
+        "fresh-r38-007",
+        "fresh-r38-021"
+      ],
+      "old_success": 46,
+      "new_success": 46
+    }
+  },
+  "gate_passed": false,
+  "stop": "new_state_gate_failed",
+  "engine_episodes": 64,
+  "dev_evaluated": false,
+  "final_evaluated": false,
+  "realtime_evaluated": false,
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 2.8240848295390606,
+      "exit_code": 0
+    },
+    {
+      "stage": "feature-cache",
+      "seconds": 22.25208411924541,
+      "exit_code": 0
+    },
+    {
+      "stage": "fit-initial",
+      "seconds": 101.20702136866748,
+      "exit_code": 0
+    },
+    {
+      "stage": "fit",
+      "seconds": 101.46030720882118,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-continuation",
+      "seconds": 15.069701172411442,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-return",
+      "seconds": 15.56467567011714,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-drift",
+      "seconds": 13.258171167224646,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-coverage",
+      "seconds": 19.3310965038836,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-current",
+      "seconds": 12.857411785051227,
+      "exit_code": 0
+    },
+    {
+      "stage": "old-train",
+      "seconds": 100.04784904234111,
+      "exit_code": 0
+    },
+    {
+      "stage": "new-train",
+      "seconds": 323.58809031546116,
+      "exit_code": 0
+    }
+  ],
+  "gpu_summary": {
+    "fit": {
+      "samples": 97,
+      "gpu_mean_pct": 37.09,
+      "gpu_max_pct": 99.0,
+      "mem_max_mib": 1024.0,
+      "presentations_per_sec": 304.7
+    },
+    "evaluation": {
+      "samples": 203,
+      "gpu_mean_pct": 21.19,
+      "gpu_max_pct": 31.0,
+      "mem_max_mib": 710.0,
+      "episodes_per_hour": 543.9
+    },
+    "free_gib": 33.38
+  },
+  "wait": [
+    {
+      "started_at": "2026-12-09T06:46:00.688579+00:00",
+      "returned_at": "2026-12-09T06:56:01.370628+00:00",
+      "wait_seconds": 600.6820851359516,
+      "reason": "check_due",
+      "exit": null
+    },
+    {
+      "started_at": "2026-12-09T06:56:50.060119+00:00",
+      "returned_at": "2026-12-09T06:57:29.106161+00:00",
+      "wait_seconds": 39.04608175903559,
+      "reason": "completed",
+      "exit": {
+        "returncode": 0,
+        "timed_out": false,
+        "cleanup": {
+          "observed": [],
+          "remaining": []
+        },
+        "elapsed_seconds": 732.2705027349293
+      }
+    }
+  ]
+}

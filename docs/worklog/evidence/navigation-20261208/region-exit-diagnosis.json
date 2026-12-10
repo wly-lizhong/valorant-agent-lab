@@ -1,0 +1,58 @@
+[
+  {
+    "id": "dev-002",
+    "frame": 34,
+    "pose": {
+      "x": -12.031129235539723,
+      "z": 15.280818371125129,
+      "yaw": -3.0,
+      "confidence": 0.9552373290061951,
+      "yaw_confidence": 1.0,
+      "reason": "outside_audited_single_layer_region"
+    },
+    "position_error_metres": 0.02900401024488421,
+    "classification": "left_audited_region_not_registration_failure"
+  },
+  {
+    "id": "dev-011",
+    "frame": 43,
+    "pose": {
+      "x": -12.056895793021928,
+      "z": 8.16100403486563,
+      "yaw": -113.5,
+      "confidence": 0.9401058554649353,
+      "yaw_confidence": 1.0,
+      "reason": "outside_audited_single_layer_region"
+    },
+    "position_error_metres": 0.031809468028820315,
+    "classification": "left_audited_region_not_registration_failure"
+  },
+  {
+    "id": "dev-014",
+    "frame": 40,
+    "pose": {
+      "x": -11.852770936728511,
+      "z": 15.336781092984412,
+      "yaw": -24.5,
+      "confidence": 0.9603149890899658,
+      "yaw_confidence": 1.0,
+      "reason": "outside_audited_single_layer_region"
+    },
+    "position_error_metres": 0.01996771848265567,
+    "classification": "left_audited_region_not_registration_failure"
+  },
+  {
+    "id": "dev-015",
+    "frame": 65,
+    "pose": {
+      "x": -11.774342685813178,
+      "z": 8.285718426022,
+      "yaw": -132.5,
+      "confidence": 0.9348731637001038,
+      "yaw_confidence": 1.0,
+      "reason": "outside_audited_single_layer_region"
+    },
+    "position_error_metres": 0.04800241082792506,
+    "classification": "left_audited_region_not_registration_failure"
+  }
+]

@@ -1,0 +1,203 @@
+{
+  "round": "r107-r101-localized-nonterminal-forward-residual",
+  "worklog_id": "WL-20261209-E41",
+  "settled_at": "2026-12-09T13:08:00.934005+00:00",
+  "status": "train-gates-100pct-passed-dev-unlocked-steering-oscillation-attributed",
+  "stop": "completed_game_comparison",
+  "gate_passed": false,
+  "checkpoint_sha256": "88bba0817e9d14b04a0c3ba7780e3d31d65a713a3ad2aed021aeca9e7887100a",
+  "parent_v16_sha256": "591e099bbd47e37adfd07e273ad3d654dcf6e1a42dd0f31909c417de372f476d",
+  "root_v12_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+  "manifest_sha256": "2b82a742d1064c3b5aa51889bb5ba23be1f5fa9e4fe70802d876a2e3e565cc69",
+  "updates": 128,
+  "raw_expert_presentations": 30837,
+  "nonterminal_expert_presentations": 20041,
+  "terminal_presentations_excluded": 10796,
+  "fit_seconds": 100.94571997411549,
+  "total_seconds": 736.3533635437489,
+  "gpu_fit": {
+    "mean_percent": 34.43,
+    "max_percent": 99.0,
+    "max_memory_mib": 1018.0
+  },
+  "gpu_eval": {
+    "mean_percent": 22.26
+  },
+  "disk_free_gib": 32.29,
+  "mechanism_gate": {
+    "passed": true,
+    "backward": {
+      "n": 9,
+      "forward_correct": 9,
+      "mode_correct": 9,
+      "yaw_correct": 8,
+      "full_noop_predicted": 0
+    },
+    "opposite_yaw": 1
+  },
+  "current_gate": {
+    "r96_first_move": [
+      true,
+      true
+    ],
+    "r104_first_move": [
+      true
+    ]
+  },
+  "metrics": {
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "parent_success": 16,
+      "retained": 16,
+      "lost": [],
+      "gained": [],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.7999992999999996,
+      "max_success_turn": 372.4994739999999
+    },
+    "new-train": {
+      "success": 48,
+      "completed": 48,
+      "parent_success": 42,
+      "retained": 42,
+      "lost": [],
+      "gained": [
+        "fresh-r38-002",
+        "fresh-r38-011",
+        "fresh-r38-013",
+        "fresh-r38-019",
+        "fresh-r38-030",
+        "fresh-r38-039"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 1.0999989,
+      "max_success_turn": 428.9998181600005
+    },
+    "dev": {
+      "success": 12,
+      "completed": 16,
+      "parent_success": 13,
+      "retained": 11,
+      "lost": [
+        "dev-002",
+        "dev-011"
+      ],
+      "gained": [
+        "dev-014"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 1.749974,
+      "max_success_turn": 744.4914500000009
+    }
+  },
+  "paired_control": {
+    "vs_r93": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [],
+        "gained": [
+          "fresh-r38-007",
+          "fresh-r38-021"
+        ],
+        "old_success": 46,
+        "new_success": 48
+      }
+    },
+    "vs_r101": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [],
+        "gained": [
+          "fresh-r38-012"
+        ],
+        "old_success": 47,
+        "new_success": 48
+      }
+    },
+    "vs_r102": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [],
+        "gained": [
+          "fresh-r38-013"
+        ],
+        "old_success": 47,
+        "new_success": 48
+      }
+    },
+    "vs_r106r": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 48,
+        "new_success": 48
+      }
+    },
+    "vs_e40": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [],
+        "gained": [
+          "fresh-r38-002",
+          "fresh-r38-010",
+          "fresh-r38-011",
+          "fresh-r38-013",
+          "fresh-r38-019",
+          "fresh-r38-030",
+          "fresh-r38-039"
+        ],
+        "old_success": 41,
+        "new_success": 48
+      },
+      "dev": {
+        "lost": [
+          "dev-002",
+          "dev-011"
+        ],
+        "gained": [
+          "dev-014"
+        ],
+        "old_success": 13,
+        "new_success": 12
+      }
+    }
+  },
+  "attribution": {
+    "train_breakthrough": "old-train 16/16 (max stall 0.800s) + new-train 48/48 (100%, retained 42/42 of R54, max stall reduced from 7.200s in R106r to 1.100s!)",
+    "r54_vs_e40_tensor_audit": "279/281 shared tensors of R54 are bit-for-bit identical to e40 (13/16 dev, 313deg turn); only heads.0 backward row[2] and backward_residual differ",
+    "steering_root_cause": "Inherited R93 state_action_residual.heads.1..3 was trained for 256 updates with double-counted class-imbalance yaw_weights (class 1=2.64x, class 7=3.06x vs straight class 4=0.55x -> 5.51x turn amplification on top of already weighted R54) and without all-valid-old-frames KL anchoring on 343/359 corridors, causing 1<->7 yaw hunting (+187deg on train 038, +125deg on train 029, 744.5deg spin on dev-015, off-corridor boundary clip at 15.38m on dev-011, and off-axis 1.07m stop on dev-002), while R107 forward stack gained dev-014 (0.33m, 0.75s)"
+  },
+  "dev_consumed": true,
+  "final_consumed": false,
+  "promoted": false
+}

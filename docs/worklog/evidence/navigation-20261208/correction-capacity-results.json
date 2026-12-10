@@ -1,0 +1,3551 @@
+{
+  "summary": {
+    "status": "complete",
+    "result": {
+      "status": "complete",
+      "diagnostic_only": true,
+      "updates": 128,
+      "presentations": 7232,
+      "elapsed_seconds": 32.92298591695726,
+      "checkpoint_sha256": "9e56ad2aed80c1ab3f563e710632e657c9ece1dd9a66f5804be2bd7a2137f857",
+      "frozen_parameters_unchanged": true,
+      "before": {
+        "updates": 0,
+        "presentations": 0,
+        "metrics": {
+          "all": {
+            "n": 113,
+            "head_accuracy": [
+              0.7964601769911505,
+              1.0,
+              0.7964601769911505,
+              0.8407079646017699
+            ],
+            "joint_accuracy": 0.7168141592920354
+          },
+          "turn": {
+            "n": 16,
+            "head_accuracy": [
+              0.375,
+              1.0,
+              0.5,
+              0.25
+            ],
+            "joint_accuracy": 0.25,
+            "direction_accuracy": 0.3125,
+            "missed_zero": 11,
+            "absolute_degree_error": 2.8125
+          },
+          "changed": {
+            "n": 32,
+            "head_accuracy": [
+              0.5,
+              1.0,
+              0.5,
+              0.59375
+            ],
+            "joint_accuracy": 0.34375
+          },
+          "stop": {
+            "n": 72,
+            "head_accuracy": [
+              0.9861111111111112,
+              1.0,
+              0.9861111111111112,
+              1.0
+            ],
+            "joint_accuracy": 0.9861111111111112
+          },
+          "yaw_confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              0,
+              91,
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "false_turns": 6,
+          "stop_detection": {
+            "tp": 71,
+            "fp": 22,
+            "fn": 1,
+            "f1": 0.8606060606060606
+          }
+        },
+        "first": [
+          {
+            "id": "correction-r25-near-0-2-0-premature-stop",
+            "frame": 16,
+            "forward_correct": false,
+            "yaw_correct": false,
+            "label": [
+              1,
+              0,
+              1,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "prediction": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "forward_logits": [
+              5.269590854644775,
+              -8.656310081481934,
+              -30.545042037963867
+            ]
+          },
+          {
+            "id": "correction-r25-near-1-5-2-premature-stop",
+            "frame": 27,
+            "forward_correct": false,
+            "yaw_correct": false,
+            "label": [
+              1,
+              0,
+              1,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "prediction": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "forward_logits": [
+              3.596724510192871,
+              -5.498390197753906,
+              -33.262237548828125
+            ]
+          },
+          {
+            "id": "correction-r25-near-2-2-2-premature-stop",
+            "frame": 11,
+            "forward_correct": false,
+            "yaw_correct": false,
+            "label": [
+              1,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "prediction": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "forward_logits": [
+              3.8068089485168457,
+              -6.131267070770264,
+              -28.180025100708008
+            ]
+          },
+          {
+            "id": "correction-r25-near-2-5-3-premature-stop",
+            "frame": 15,
+            "forward_correct": false,
+            "yaw_correct": false,
+            "label": [
+              1,
+              0,
+              1,
+              1,
+              4,
+              0,
+              0,
+              0
+            ],
+            "prediction": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "forward_logits": [
+              4.08833646774292,
+              -5.285033702850342,
+              -28.54308319091797
+            ]
+          },
+          {
+            "id": "correction-r25-near-3-5-0-premature-stop",
+            "frame": 17,
+            "forward_correct": false,
+            "yaw_correct": false,
+            "label": [
+              1,
+              0,
+              0,
+              1,
+              4,
+              0,
+              0,
+              0
+            ],
+            "prediction": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "forward_logits": [
+              2.3658435344696045,
+              -4.011467933654785,
+              -22.495405197143555
+            ]
+          }
+        ],
+        "onsets_correct": 0,
+        "elapsed_seconds": 8.978250665590167
+      },
+      "after": {
+        "updates": 128,
+        "presentations": 7232,
+        "metrics": {
+          "all": {
+            "n": 113,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.9380530973451328
+            ],
+            "joint_accuracy": 0.9380530973451328
+          },
+          "turn": {
+            "n": 16,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "joint_accuracy": 1.0,
+            "direction_accuracy": 1.0,
+            "missed_zero": 0,
+            "absolute_degree_error": 0.0
+          },
+          "changed": {
+            "n": 32,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "joint_accuracy": 1.0
+          },
+          "stop": {
+            "n": 72,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "joint_accuracy": 1.0
+          },
+          "yaw_confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              90,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "false_turns": 7,
+          "stop_detection": {
+            "tp": 72,
+            "fp": 0,
+            "fn": 0,
+            "f1": 1.0
+          }
+        },
+        "first": [
+          {
+            "id": "correction-r25-near-0-2-0-premature-stop",
+            "frame": 16,
+            "forward_correct": true,
+            "yaw_correct": true,
+            "label": [
+              1,
+              0,
+              1,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "prediction": [
+              1,
+              0,
+              1,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "forward_logits": [
+              -3.2076354026794434,
+              0.1856517344713211,
+              -31.31708335876465
+            ]
+          },
+          {
+            "id": "correction-r25-near-1-5-2-premature-stop",
+            "frame": 27,
+            "forward_correct": true,
+            "yaw_correct": true,
+            "label": [
+              1,
+              0,
+              1,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "prediction": [
+              1,
+              0,
+              1,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "forward_logits": [
+              -2.481154680252075,
+              1.0846580266952515,
+              -34.0484504699707
+            ]
+          },
+          {
+            "id": "correction-r25-near-2-2-2-premature-stop",
+            "frame": 11,
+            "forward_correct": true,
+            "yaw_correct": true,
+            "label": [
+              1,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "prediction": [
+              1,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "forward_logits": [
+              -2.643040180206299,
+              0.43004950881004333,
+              -28.296247482299805
+            ]
+          },
+          {
+            "id": "correction-r25-near-2-5-3-premature-stop",
+            "frame": 15,
+            "forward_correct": true,
+            "yaw_correct": true,
+            "label": [
+              1,
+              0,
+              1,
+              1,
+              4,
+              0,
+              0,
+              0
+            ],
+            "prediction": [
+              1,
+              0,
+              1,
+              1,
+              4,
+              0,
+              0,
+              0
+            ],
+            "forward_logits": [
+              -1.9360040426254272,
+              0.29681310057640076,
+              -29.796762466430664
+            ]
+          },
+          {
+            "id": "correction-r25-near-3-5-0-premature-stop",
+            "frame": 17,
+            "forward_correct": true,
+            "yaw_correct": true,
+            "label": [
+              1,
+              0,
+              0,
+              1,
+              4,
+              0,
+              0,
+              0
+            ],
+            "prediction": [
+              1,
+              0,
+              0,
+              1,
+              4,
+              0,
+              0,
+              0
+            ],
+            "forward_logits": [
+              -2.6373751163482666,
+              1.4653522968292236,
+              -24.169103622436523
+            ]
+          }
+        ],
+        "onsets_correct": 5,
+        "elapsed_seconds": 32.80734057724476,
+        "loss": 0.04054221068508923,
+        "gradient_norm": 0.11531520634889603
+      },
+      "stop": "budget",
+      "gate": false
+    },
+    "elapsed_seconds": 35.62690378166735,
+    "source_unchanged": true,
+    "parent_unchanged": true
+  },
+  "history": [
+    {
+      "updates": 0,
+      "presentations": 0,
+      "metrics": {
+        "all": {
+          "n": 113,
+          "head_accuracy": [
+            0.7964601769911505,
+            1.0,
+            0.7964601769911505,
+            0.8407079646017699
+          ],
+          "joint_accuracy": 0.7168141592920354
+        },
+        "turn": {
+          "n": 16,
+          "head_accuracy": [
+            0.375,
+            1.0,
+            0.5,
+            0.25
+          ],
+          "joint_accuracy": 0.25,
+          "direction_accuracy": 0.3125,
+          "missed_zero": 11,
+          "absolute_degree_error": 2.8125
+        },
+        "changed": {
+          "n": 32,
+          "head_accuracy": [
+            0.5,
+            1.0,
+            0.5,
+            0.59375
+          ],
+          "joint_accuracy": 0.34375
+        },
+        "stop": {
+          "n": 72,
+          "head_accuracy": [
+            0.9861111111111112,
+            1.0,
+            0.9861111111111112,
+            1.0
+          ],
+          "joint_accuracy": 0.9861111111111112
+        },
+        "yaw_confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            91,
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_turns": 6,
+        "stop_detection": {
+          "tp": 71,
+          "fp": 22,
+          "fn": 1,
+          "f1": 0.8606060606060606
+        }
+      },
+      "first": [
+        {
+          "id": "correction-r25-near-0-2-0-premature-stop",
+          "frame": 16,
+          "forward_correct": false,
+          "yaw_correct": false,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            5.269590854644775,
+            -8.656310081481934,
+            -30.545042037963867
+          ]
+        },
+        {
+          "id": "correction-r25-near-1-5-2-premature-stop",
+          "frame": 27,
+          "forward_correct": false,
+          "yaw_correct": false,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            3.596724510192871,
+            -5.498390197753906,
+            -33.262237548828125
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-2-2-premature-stop",
+          "frame": 11,
+          "forward_correct": false,
+          "yaw_correct": false,
+          "label": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            3.8068089485168457,
+            -6.131267070770264,
+            -28.180025100708008
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-5-3-premature-stop",
+          "frame": 15,
+          "forward_correct": false,
+          "yaw_correct": false,
+          "label": [
+            1,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            4.08833646774292,
+            -5.285033702850342,
+            -28.54308319091797
+          ]
+        },
+        {
+          "id": "correction-r25-near-3-5-0-premature-stop",
+          "frame": 17,
+          "forward_correct": false,
+          "yaw_correct": false,
+          "label": [
+            1,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            2.3658435344696045,
+            -4.011467933654785,
+            -22.495405197143555
+          ]
+        }
+      ],
+      "onsets_correct": 0,
+      "elapsed_seconds": 8.978250665590167
+    },
+    {
+      "updates": 16,
+      "presentations": 904,
+      "metrics": {
+        "all": {
+          "n": 113,
+          "head_accuracy": [
+            0.9203539823008849,
+            1.0,
+            0.9292035398230089,
+            0.7345132743362832
+          ],
+          "joint_accuracy": 0.7345132743362832
+        },
+        "turn": {
+          "n": 16,
+          "head_accuracy": [
+            0.625,
+            1.0,
+            0.75,
+            0.375
+          ],
+          "joint_accuracy": 0.375,
+          "direction_accuracy": 0.375,
+          "missed_zero": 9,
+          "absolute_degree_error": 2.3125
+        },
+        "changed": {
+          "n": 32,
+          "head_accuracy": [
+            0.71875,
+            1.0,
+            0.75,
+            0.375
+          ],
+          "joint_accuracy": 0.375
+        },
+        "stop": {
+          "n": 72,
+          "head_accuracy": [
+            0.9583333333333334,
+            1.0,
+            0.9583333333333334,
+            0.9583333333333334
+          ],
+          "joint_accuracy": 0.9583333333333334
+        },
+        "yaw_confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            6,
+            0,
+            77,
+            0,
+            7,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_turns": 20,
+        "stop_detection": {
+          "tp": 69,
+          "fp": 6,
+          "fn": 3,
+          "f1": 0.9387755102040817
+        }
+      },
+      "first": [
+        {
+          "id": "correction-r25-near-0-2-0-premature-stop",
+          "frame": 16,
+          "forward_correct": false,
+          "yaw_correct": false,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            2.2643556594848633,
+            -5.406440258026123,
+            -29.542491912841797
+          ]
+        },
+        {
+          "id": "correction-r25-near-1-5-2-premature-stop",
+          "frame": 27,
+          "forward_correct": false,
+          "yaw_correct": false,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -0.4034084975719452,
+            -1.0568968057632446,
+            -32.82563781738281
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-2-2-premature-stop",
+          "frame": 11,
+          "forward_correct": false,
+          "yaw_correct": false,
+          "label": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            1.1698822975158691,
+            -3.186021089553833,
+            -26.76295280456543
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-5-3-premature-stop",
+          "frame": 15,
+          "forward_correct": false,
+          "yaw_correct": false,
+          "label": [
+            1,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            0.6208367943763733,
+            -1.750895619392395,
+            -27.899139404296875
+          ]
+        },
+        {
+          "id": "correction-r25-near-3-5-0-premature-stop",
+          "frame": 17,
+          "forward_correct": false,
+          "yaw_correct": false,
+          "label": [
+            1,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -0.1880188137292862,
+            -1.3231850862503052,
+            -22.060365676879883
+          ]
+        }
+      ],
+      "onsets_correct": 0,
+      "elapsed_seconds": 12.277641197666526,
+      "loss": 1.1669327318668365,
+      "gradient_norm": 5.222083568572998
+    },
+    {
+      "updates": 32,
+      "presentations": 1808,
+      "metrics": {
+        "all": {
+          "n": 113,
+          "head_accuracy": [
+            0.9469026548672567,
+            1.0,
+            0.9469026548672567,
+            0.7433628318584071
+          ],
+          "joint_accuracy": 0.7345132743362832
+        },
+        "turn": {
+          "n": 16,
+          "head_accuracy": [
+            0.8125,
+            1.0,
+            0.875,
+            0.5625
+          ],
+          "joint_accuracy": 0.5625,
+          "direction_accuracy": 0.625,
+          "missed_zero": 5,
+          "absolute_degree_error": 1.875
+        },
+        "changed": {
+          "n": 32,
+          "head_accuracy": [
+            0.8125,
+            1.0,
+            0.8125,
+            0.5
+          ],
+          "joint_accuracy": 0.46875
+        },
+        "stop": {
+          "n": 72,
+          "head_accuracy": [
+            0.9583333333333334,
+            1.0,
+            0.9583333333333334,
+            0.9583333333333334
+          ],
+          "joint_accuracy": 0.9583333333333334
+        },
+        "yaw_confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            4,
+            0,
+            75,
+            0,
+            11,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_turns": 22,
+        "stop_detection": {
+          "tp": 69,
+          "fp": 3,
+          "fn": 3,
+          "f1": 0.9583333333333334
+        }
+      },
+      "first": [
+        {
+          "id": "correction-r25-near-0-2-0-premature-stop",
+          "frame": 16,
+          "forward_correct": false,
+          "yaw_correct": false,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            0.2502770721912384,
+            -3.4463448524475098,
+            -29.467151641845703
+          ]
+        },
+        {
+          "id": "correction-r25-near-1-5-2-premature-stop",
+          "frame": 27,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -1.1059504747390747,
+            -0.39595264196395874,
+            -32.43183135986328
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-2-2-premature-stop",
+          "frame": 11,
+          "forward_correct": false,
+          "yaw_correct": false,
+          "label": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -0.19566592574119568,
+            -1.8468464612960815,
+            -26.48984146118164
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-5-3-premature-stop",
+          "frame": 15,
+          "forward_correct": false,
+          "yaw_correct": false,
+          "label": [
+            1,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -0.5305277705192566,
+            -0.7158638834953308,
+            -27.00705337524414
+          ]
+        },
+        {
+          "id": "correction-r25-near-3-5-0-premature-stop",
+          "frame": 17,
+          "forward_correct": true,
+          "yaw_correct": false,
+          "label": [
+            1,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -1.3492029905319214,
+            -0.06909303367137909,
+            -21.721168518066406
+          ]
+        }
+      ],
+      "onsets_correct": 2,
+      "elapsed_seconds": 15.22201058641076,
+      "loss": 0.47961906623095274,
+      "gradient_norm": 2.103925943374634
+    },
+    {
+      "updates": 48,
+      "presentations": 2712,
+      "metrics": {
+        "all": {
+          "n": 113,
+          "head_accuracy": [
+            0.9911504424778761,
+            1.0,
+            0.9911504424778761,
+            0.8407079646017699
+          ],
+          "joint_accuracy": 0.8407079646017699
+        },
+        "turn": {
+          "n": 16,
+          "head_accuracy": [
+            1.0,
+            1.0,
+            1.0,
+            0.9375
+          ],
+          "joint_accuracy": 0.9375,
+          "direction_accuracy": 0.9375,
+          "missed_zero": 1,
+          "absolute_degree_error": 0.25
+        },
+        "changed": {
+          "n": 32,
+          "head_accuracy": [
+            0.96875,
+            1.0,
+            0.96875,
+            0.8125
+          ],
+          "joint_accuracy": 0.8125
+        },
+        "stop": {
+          "n": 72,
+          "head_accuracy": [
+            0.9861111111111112,
+            1.0,
+            0.9861111111111112,
+            0.9861111111111112
+          ],
+          "joint_accuracy": 0.9861111111111112
+        },
+        "yaw_confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            5,
+            0,
+            80,
+            0,
+            8,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "false_turns": 17,
+        "stop_detection": {
+          "tp": 71,
+          "fp": 0,
+          "fn": 1,
+          "f1": 0.993006993006993
+        }
+      },
+      "first": [
+        {
+          "id": "correction-r25-near-0-2-0-premature-stop",
+          "frame": 16,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -1.8857743740081787,
+            -1.3464257717132568,
+            -29.80080223083496
+          ]
+        },
+        {
+          "id": "correction-r25-near-1-5-2-premature-stop",
+          "frame": 27,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -1.6698120832443237,
+            0.14004771411418915,
+            -32.550697326660156
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-2-2-premature-stop",
+          "frame": 11,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -1.23776376247406,
+            -0.812433660030365,
+            -26.69919204711914
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-5-3-premature-stop",
+          "frame": 15,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -0.8064640164375305,
+            -0.5937906503677368,
+            -27.117719650268555
+          ]
+        },
+        {
+          "id": "correction-r25-near-3-5-0-premature-stop",
+          "frame": 17,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -1.5131767988204956,
+            0.23316331207752228,
+            -22.06747817993164
+          ]
+        }
+      ],
+      "onsets_correct": 5,
+      "elapsed_seconds": 18.143951389938593,
+      "loss": 0.2200989183038473,
+      "gradient_norm": 0.5856810212135315
+    },
+    {
+      "updates": 64,
+      "presentations": 3616,
+      "metrics": {
+        "all": {
+          "n": 113,
+          "head_accuracy": [
+            0.9911504424778761,
+            1.0,
+            0.9911504424778761,
+            0.8672566371681416
+          ],
+          "joint_accuracy": 0.8672566371681416
+        },
+        "turn": {
+          "n": 16,
+          "head_accuracy": [
+            1.0,
+            1.0,
+            1.0,
+            0.9375
+          ],
+          "joint_accuracy": 0.9375,
+          "direction_accuracy": 0.9375,
+          "missed_zero": 1,
+          "absolute_degree_error": 0.25
+        },
+        "changed": {
+          "n": 32,
+          "head_accuracy": [
+            0.96875,
+            1.0,
+            0.96875,
+            0.875
+          ],
+          "joint_accuracy": 0.875
+        },
+        "stop": {
+          "n": 72,
+          "head_accuracy": [
+            0.9861111111111112,
+            1.0,
+            0.9861111111111112,
+            0.9861111111111112
+          ],
+          "joint_accuracy": 0.9861111111111112
+        },
+        "yaw_confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            83,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "false_turns": 14,
+        "stop_detection": {
+          "tp": 71,
+          "fp": 0,
+          "fn": 1,
+          "f1": 0.993006993006993
+        }
+      },
+      "first": [
+        {
+          "id": "correction-r25-near-0-2-0-premature-stop",
+          "frame": 16,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -2.8043620586395264,
+            -0.4470907747745514,
+            -30.258573532104492
+          ]
+        },
+        {
+          "id": "correction-r25-near-1-5-2-premature-stop",
+          "frame": 27,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -1.9815070629119873,
+            0.4613860547542572,
+            -32.906829833984375
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-2-2-premature-stop",
+          "frame": 11,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -1.966430425643921,
+            -0.07066145539283752,
+            -27.169687271118164
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-5-3-premature-stop",
+          "frame": 15,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -1.1054258346557617,
+            -0.39294615387916565,
+            -27.826953887939453
+          ]
+        },
+        {
+          "id": "correction-r25-near-3-5-0-premature-stop",
+          "frame": 17,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -1.7295944690704346,
+            0.5310863256454468,
+            -22.629480361938477
+          ]
+        }
+      ],
+      "onsets_correct": 5,
+      "elapsed_seconds": 21.12806967832148,
+      "loss": 0.11759014101698995,
+      "gradient_norm": 0.4291788935661316
+    },
+    {
+      "updates": 80,
+      "presentations": 4520,
+      "metrics": {
+        "all": {
+          "n": 113,
+          "head_accuracy": [
+            0.9911504424778761,
+            1.0,
+            0.9911504424778761,
+            0.8938053097345132
+          ],
+          "joint_accuracy": 0.8938053097345132
+        },
+        "turn": {
+          "n": 16,
+          "head_accuracy": [
+            1.0,
+            1.0,
+            1.0,
+            0.9375
+          ],
+          "joint_accuracy": 0.9375,
+          "direction_accuracy": 0.9375,
+          "missed_zero": 1,
+          "absolute_degree_error": 0.25
+        },
+        "changed": {
+          "n": 32,
+          "head_accuracy": [
+            0.96875,
+            1.0,
+            0.96875,
+            0.9375
+          ],
+          "joint_accuracy": 0.9375
+        },
+        "stop": {
+          "n": 72,
+          "head_accuracy": [
+            0.9861111111111112,
+            1.0,
+            0.9861111111111112,
+            0.9861111111111112
+          ],
+          "joint_accuracy": 0.9861111111111112
+        },
+        "yaw_confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            86,
+            0,
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "false_turns": 11,
+        "stop_detection": {
+          "tp": 71,
+          "fp": 0,
+          "fn": 1,
+          "f1": 0.993006993006993
+        }
+      },
+      "first": [
+        {
+          "id": "correction-r25-near-0-2-0-premature-stop",
+          "frame": 16,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -2.9730873107910156,
+            -0.2018173635005951,
+            -30.614744186401367
+          ]
+        },
+        {
+          "id": "correction-r25-near-1-5-2-premature-stop",
+          "frame": 27,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -2.1829986572265625,
+            0.6970523595809937,
+            -33.24949264526367
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-2-2-premature-stop",
+          "frame": 11,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -2.2728939056396484,
+            0.19697245955467224,
+            -27.544361114501953
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-5-3-premature-stop",
+          "frame": 15,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -1.3750790357589722,
+            -0.15845754742622375,
+            -28.392627716064453
+          ]
+        },
+        {
+          "id": "correction-r25-near-3-5-0-premature-stop",
+          "frame": 17,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -2.1582953929901123,
+            0.9950352907180786,
+            -23.123493194580078
+          ]
+        }
+      ],
+      "onsets_correct": 5,
+      "elapsed_seconds": 24.046148043125868,
+      "loss": 0.07507469388656318,
+      "gradient_norm": 0.19864238798618317
+    },
+    {
+      "updates": 96,
+      "presentations": 5424,
+      "metrics": {
+        "all": {
+          "n": 113,
+          "head_accuracy": [
+            0.9911504424778761,
+            1.0,
+            0.9911504424778761,
+            0.911504424778761
+          ],
+          "joint_accuracy": 0.911504424778761
+        },
+        "turn": {
+          "n": 16,
+          "head_accuracy": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint_accuracy": 1.0,
+          "direction_accuracy": 1.0,
+          "missed_zero": 0,
+          "absolute_degree_error": 0.0
+        },
+        "changed": {
+          "n": 32,
+          "head_accuracy": [
+            0.96875,
+            1.0,
+            0.96875,
+            0.9375
+          ],
+          "joint_accuracy": 0.9375
+        },
+        "stop": {
+          "n": 72,
+          "head_accuracy": [
+            0.9861111111111112,
+            1.0,
+            0.9861111111111112,
+            0.9861111111111112
+          ],
+          "joint_accuracy": 0.9861111111111112
+        },
+        "yaw_confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            87,
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "false_turns": 10,
+        "stop_detection": {
+          "tp": 71,
+          "fp": 0,
+          "fn": 1,
+          "f1": 0.993006993006993
+        }
+      },
+      "first": [
+        {
+          "id": "correction-r25-near-0-2-0-premature-stop",
+          "frame": 16,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -3.0952930450439453,
+            -0.01391628012061119,
+            -30.90287971496582
+          ]
+        },
+        {
+          "id": "correction-r25-near-1-5-2-premature-stop",
+          "frame": 27,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -2.2791974544525146,
+            0.8276388645172119,
+            -33.51470184326172
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-2-2-premature-stop",
+          "frame": 11,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -2.4342122077941895,
+            0.3128151595592499,
+            -27.82193946838379
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-5-3-premature-stop",
+          "frame": 15,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -1.611513614654541,
+            0.04882976785302162,
+            -28.927677154541016
+          ]
+        },
+        {
+          "id": "correction-r25-near-3-5-0-premature-stop",
+          "frame": 17,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -2.3724005222320557,
+            1.213814377784729,
+            -23.516159057617188
+          ]
+        }
+      ],
+      "onsets_correct": 5,
+      "elapsed_seconds": 26.96199943125248,
+      "loss": 0.06024783430621028,
+      "gradient_norm": 0.1652131974697113
+    },
+    {
+      "updates": 112,
+      "presentations": 6328,
+      "metrics": {
+        "all": {
+          "n": 113,
+          "head_accuracy": [
+            1.0,
+            1.0,
+            1.0,
+            0.9292035398230089
+          ],
+          "joint_accuracy": 0.9292035398230089
+        },
+        "turn": {
+          "n": 16,
+          "head_accuracy": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint_accuracy": 1.0,
+          "direction_accuracy": 1.0,
+          "missed_zero": 0,
+          "absolute_degree_error": 0.0
+        },
+        "changed": {
+          "n": 32,
+          "head_accuracy": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint_accuracy": 1.0
+        },
+        "stop": {
+          "n": 72,
+          "head_accuracy": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint_accuracy": 1.0
+        },
+        "yaw_confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            89,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "false_turns": 8,
+        "stop_detection": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0
+        }
+      },
+      "first": [
+        {
+          "id": "correction-r25-near-0-2-0-premature-stop",
+          "frame": 16,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -3.167452573776245,
+            0.1050427258014679,
+            -31.135290145874023
+          ]
+        },
+        {
+          "id": "correction-r25-near-1-5-2-premature-stop",
+          "frame": 27,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -2.384477138519287,
+            0.9627559781074524,
+            -33.81542205810547
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-2-2-premature-stop",
+          "frame": 11,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -2.537105083465576,
+            0.3637182414531708,
+            -28.078569412231445
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-5-3-premature-stop",
+          "frame": 15,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -1.7978764772415161,
+            0.20045480132102966,
+            -29.394216537475586
+          ]
+        },
+        {
+          "id": "correction-r25-near-3-5-0-premature-stop",
+          "frame": 17,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -2.5058302879333496,
+            1.341056227684021,
+            -23.85211753845215
+          ]
+        }
+      ],
+      "onsets_correct": 5,
+      "elapsed_seconds": 29.854833010584116,
+      "loss": 0.04908379912376404,
+      "gradient_norm": 0.12180360406637192
+    },
+    {
+      "updates": 128,
+      "presentations": 7232,
+      "metrics": {
+        "all": {
+          "n": 113,
+          "head_accuracy": [
+            1.0,
+            1.0,
+            1.0,
+            0.9380530973451328
+          ],
+          "joint_accuracy": 0.9380530973451328
+        },
+        "turn": {
+          "n": 16,
+          "head_accuracy": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint_accuracy": 1.0,
+          "direction_accuracy": 1.0,
+          "missed_zero": 0,
+          "absolute_degree_error": 0.0
+        },
+        "changed": {
+          "n": 32,
+          "head_accuracy": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint_accuracy": 1.0
+        },
+        "stop": {
+          "n": 72,
+          "head_accuracy": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint_accuracy": 1.0
+        },
+        "yaw_confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            90,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "false_turns": 7,
+        "stop_detection": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0
+        }
+      },
+      "first": [
+        {
+          "id": "correction-r25-near-0-2-0-premature-stop",
+          "frame": 16,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -3.2076354026794434,
+            0.1856517344713211,
+            -31.31708335876465
+          ]
+        },
+        {
+          "id": "correction-r25-near-1-5-2-premature-stop",
+          "frame": 27,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            7,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -2.481154680252075,
+            1.0846580266952515,
+            -34.0484504699707
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-2-2-premature-stop",
+          "frame": 11,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            0,
+            8,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -2.643040180206299,
+            0.43004950881004333,
+            -28.296247482299805
+          ]
+        },
+        {
+          "id": "correction-r25-near-2-5-3-premature-stop",
+          "frame": 15,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -1.9360040426254272,
+            0.29681310057640076,
+            -29.796762466430664
+          ]
+        },
+        {
+          "id": "correction-r25-near-3-5-0-premature-stop",
+          "frame": 17,
+          "forward_correct": true,
+          "yaw_correct": true,
+          "label": [
+            1,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "prediction": [
+            1,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "forward_logits": [
+            -2.6373751163482666,
+            1.4653522968292236,
+            -24.169103622436523
+          ]
+        }
+      ],
+      "onsets_correct": 5,
+      "elapsed_seconds": 32.80734057724476,
+      "loss": 0.04054221068508923,
+      "gradient_norm": 0.11531520634889603
+    }
+  ],
+  "wait": {
+    "run_id": "r29-correction-capacity",
+    "started_at": "2026-12-07T22:22:58.253684+00:00",
+    "planned_check_at": "2026-12-07T22:26:19.090367+00:00",
+    "confirmed_updates": 80,
+    "returned_at": "2026-12-07T22:22:58.253915+00:00",
+    "wait_seconds": 0.0002065598964691162,
+    "trigger": "completion",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 36.52677610702813
+    }
+  },
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 36.52677610702813
+  },
+  "launch": {
+    "pid": 3783,
+    "started_at": "2026-12-07T22:22:19.090367+00:00",
+    "source_sha256": "d12df2a6218a0a7e2509f9440ccb289e6744c5b875503facebb41702653460d1",
+    "runner_sha256": "8427e02989db211a4b8b9d0c0b37548fd17fc76198f458138bd4d72554820544",
+    "max_seconds": 240,
+    "max_updates": 128,
+    "diagnostic_only": true
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "kind": "matched-correction-retention-pair",
+  "checked_at_utc": "2026-12-07T22:48:45.078076+00:00",
+  "source_sha256": "48650cbf39bcd007639686137d850af138d358a2cf273c5df1c6d60065c20292",
+  "runner_sha256": "f574e3fb8caca74e37215c1c99f736bcb81e86f7fc9926b80c5c311ff4422dc2",
+  "parent_sha256": "69d5e71294694a8cd99f6e385062dd45f129f1cc1ec5777d51715113ce88b84b",
+  "manifest_sha256": "424d279bcb48a6d8867905c0ff378ba2671159600ab45bc4da857d3d6cbe8a03",
+  "paired_budget_verified": true,
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 4.729124726727605,
+      "exit_code": 0
+    },
+    {
+      "stage": "A-fit",
+      "seconds": 98.08756141737103,
+      "exit_code": 0
+    },
+    {
+      "stage": "A-probe",
+      "seconds": 11.25154628045857,
+      "exit_code": 0
+    },
+    {
+      "stage": "A-train",
+      "seconds": 43.14614160172641,
+      "exit_code": 0
+    },
+    {
+      "stage": "A-dev",
+      "seconds": 130.74668813496828,
+      "exit_code": 0
+    },
+    {
+      "stage": "B-fit",
+      "seconds": 133.50295630656183,
+      "exit_code": 0
+    },
+    {
+      "stage": "B-probe",
+      "seconds": 11.05326958745718,
+      "exit_code": 0
+    },
+    {
+      "stage": "B-train",
+      "seconds": 43.74779428355396,
+      "exit_code": 0
+    },
+    {
+      "stage": "B-dev",
+      "seconds": 139.2909983303398,
+      "exit_code": 0
+    }
+  ],
+  "candidates": {
+    "A": {
+      "anchor": 0.0,
+      "checkpoint_sha256": "a76a2fdf197b96aecaf2357006f26d4f841dd6464e5f18139e1db549ab2c18a3",
+      "updates": 384,
+      "raw_expert_presentations": 39178,
+      "old_presentations": 32985,
+      "correction_presentations": 6193,
+      "batch_plan_sha256": "195c001d13aacef74980d2e9f960f77d21a4c50510da165c67f743f8f686474f",
+      "metrics": {
+        "success": 7,
+        "retained": 7,
+        "false_arrivals": 0,
+        "rule_interventions": 0,
+        "max_success_stall": 0.8000106999999996,
+        "max_success_turn": 252.49999999999994,
+        "train_mechanism_success": 6,
+        "onsets": {
+          "n": 5,
+          "forward_correct": 5,
+          "yaw_correct": 5,
+          "full_noop_predicted": 0
+        }
+      },
+      "gate_passed": false,
+      "failures": [
+        {
+          "id": "dev-001",
+          "reason": "translation_stall_8s"
+        },
+        {
+          "id": "dev-002",
+          "reason": "localization_uncertain"
+        },
+        {
+          "id": "dev-003",
+          "reason": "localization_uncertain"
+        },
+        {
+          "id": "dev-005",
+          "reason": "translation_stall_8s"
+        },
+        {
+          "id": "dev-009",
+          "reason": "translation_stall_8s"
+        },
+        {
+          "id": "dev-010",
+          "reason": "translation_stall_8s"
+        },
+        {
+          "id": "dev-011",
+          "reason": "localization_uncertain"
+        },
+        {
+          "id": "dev-013",
+          "reason": "translation_stall_8s"
+        },
+        {
+          "id": "dev-014",
+          "reason": "localization_uncertain"
+        }
+      ]
+    },
+    "B": {
+      "anchor": 1.0,
+      "checkpoint_sha256": "977b2e4ae1ed13123b83c66b33945492bcdf51ceb374ecdf96456b3b90653cfa",
+      "updates": 384,
+      "raw_expert_presentations": 39178,
+      "old_presentations": 32985,
+      "correction_presentations": 6193,
+      "batch_plan_sha256": "195c001d13aacef74980d2e9f960f77d21a4c50510da165c67f743f8f686474f",
+      "metrics": {
+        "success": 10,
+        "retained": 9,
+        "false_arrivals": 0,
+        "rule_interventions": 0,
+        "max_success_stall": 2.2000275999999994,
+        "max_success_turn": 299.9991499999999,
+        "train_mechanism_success": 6,
+        "onsets": {
+          "n": 5,
+          "forward_correct": 5,
+          "yaw_correct": 5,
+          "full_noop_predicted": 0
+        }
+      },
+      "gate_passed": false,
+      "failures": [
+        {
+          "id": "dev-001",
+          "reason": "translation_stall_8s"
+        },
+        {
+          "id": "dev-002",
+          "reason": "translation_stall_8s"
+        },
+        {
+          "id": "dev-009",
+          "reason": "translation_stall_8s"
+        },
+        {
+          "id": "dev-010",
+          "reason": "translation_stall_8s"
+        },
+        {
+          "id": "dev-013",
+          "reason": "translation_stall_8s"
+        },
+        {
+          "id": "dev-014",
+          "reason": "localization_uncertain"
+        }
+      ]
+    }
+  },
+  "promoted": false,
+  "default": "rule-A unchanged",
+  "native_goal_status": "active",
+  "compute_seconds": 616.91682,
+  "wait_seconds": 549.711589,
+  "wait_trigger": "completion file; exit 0; no remaining owned process",
+  "remaining_limits": "sealed24 and sealed16 not consumed; no real-time claim"
+}

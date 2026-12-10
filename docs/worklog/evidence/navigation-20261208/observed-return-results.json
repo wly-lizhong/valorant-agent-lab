@@ -1,0 +1,674 @@
+{
+  "status": "complete",
+  "frozen": {
+    "source_sha256": "95883080e7e05fd9b6b1a800442969d78126a2e0e2672343c0f78c77821102d7",
+    "runner_sha256": "9966898243e38d817cbbee123d6824bfe486d4e45927e0c66e1fd29201de8c47",
+    "model_sha256": "591e15e635ff13328f6433fb0fba858b8abbed5c444ca9ce9be2cd71c008bce3",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+    "context_sha256": "3c7df586e34ae2317cb58d92577a747dfae2ca137c05a2bb0d85a48d3b91b820",
+    "old_manifest_sha256": "7bfa39928dbba1218124daca369a349add07de59ea5bb865c8d32b34d2b81fdc",
+    "reference_manifest_sha256": "d1d9963ed44f7309e43242ad6dcfd8e463742dcdd455305626dd95f6a996608a",
+    "qualification_sha256": "bab0e14d940ecff265860eb2fb76fe01eda130841d365b4f356733f6a42c8f02",
+    "qualification_panel_sha256": "993cb61df9ce2c20c5f72e08273eb72243b54c2b220e5aa02a4f33b02438f8d3",
+    "collection_panel_sha256": "8c5c9f9d37063a78a37d59a4070de959e78f77d86afa7e0d9442013c2b8d36fe",
+    "learning_updates": 0,
+    "max_seconds": 900,
+    "max_qualification_games": 1,
+    "max_collection_games": 2,
+    "retry_limit": 1,
+    "teacher": "observed-history-return-v1; offline only; no runtime model intervention",
+    "quality": "original strict actual replay/success/parking/validity/stall; height<=.4; return<=3s; original grid unchanged",
+    "learning_gate": "relative to355:>=4groups >=2families >=80expert >=30active; qualification source excluded",
+    "engineering_recovery": 1,
+    "first_error_sha256": "48c47b1384450eb74a2cb7a868181845a3543256d8bd5869247bda80c14a499e",
+    "shared_batch_seconds": 900
+  },
+  "qualification": {
+    "status": "complete",
+    "completed": 1,
+    "accepted": 0,
+    "rejected": [],
+    "qualified": 1,
+    "qualification_only": true,
+    "total_expert_frames": 16783,
+    "manifest_sha256": "8f1d81a7dbc782ce5bb23db61215ffd5e1b41f80e4e4ff0351166920ab768685",
+    "elapsed_seconds": 38.295058719813824,
+    "model_independent_success": null,
+    "teacher_suffix_results": [
+      {
+        "scoring_version": "navigation-score-v2",
+        "selection_version": "success-false-arrival-translation-stall-v2",
+        "strict_success": true,
+        "false_arrival": false,
+        "reason": "arrived",
+        "first_move_seconds": 3.5499973,
+        "longest_no_progress_seconds": 0.7500025999999993,
+        "longest_no_displacement_seconds": 0.7500025999999993,
+        "longest_no_route_progress_seconds": null,
+        "route_progress_reference": "not_available",
+        "legacy_v1_longest_no_progress_seconds": 0.7000000000000001,
+        "stationary_oscillation_seconds": 0.0,
+        "longest_stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 8.250046,
+        "path_metres": 12.125399426519046,
+        "parking_error_metres": 0.23877961153274221,
+        "turn_reversals": 21,
+        "total_absolute_turn_degrees": 317.9998220400003,
+        "movement_releases": 4,
+        "state_changes": 4,
+        "state_seconds": {
+          "observed_return": 0.2,
+          "observed_return_complete": 0.05,
+          "following": 3.7499999999999947,
+          "parking": 0.7500000000000001,
+          "arrived": 0.05
+        },
+        "id": "correction-r42qualification-fresh-r38-002-blocked-motion",
+        "source_id": "fresh-r38-002",
+        "source_group_id": "train-r38-source-002",
+        "family": "branch-2",
+        "cut": 68,
+        "trigger": "blocked-motion",
+        "prefix_frames": 68,
+        "handoff_frames": 1,
+        "source_model_sha256": "591e15e635ff13328f6433fb0fba858b8abbed5c444ca9ce9be2cd71c008bce3",
+        "source_context_sha256": "9322231fb3525871ed7441e42a44caaeee7607e96f6c7d21ce3aa8983d57e41b",
+        "whole_episode": {
+          "scoring_version": "navigation-score-v2",
+          "selection_version": "success-false-arrival-translation-stall-v2",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "contains_unexpert_policy_prefix",
+          "first_move_seconds": 0.40000013,
+          "longest_no_progress_seconds": 1.099999,
+          "longest_no_displacement_seconds": 1.099999,
+          "longest_no_route_progress_seconds": null,
+          "route_progress_reference": "not_available",
+          "legacy_v1_longest_no_progress_seconds": 0.7000000000000001,
+          "stationary_oscillation_seconds": 0.0,
+          "longest_stationary_oscillation_seconds": 0.0,
+          "elapsed_sim_seconds": 8.250046,
+          "path_metres": 20.666804047780936,
+          "parking_error_metres": 0.23877961153274221,
+          "turn_reversals": 26,
+          "total_absolute_turn_degrees": 535.9991476400007,
+          "movement_releases": 5,
+          "state_changes": 6,
+          "state_seconds": {
+            "policy-prefix": 3.399999999999996,
+            "handoff": 0.05,
+            "observed_return": 0.2,
+            "observed_return_complete": 0.05,
+            "following": 3.7499999999999947,
+            "parking": 0.7500000000000001,
+            "arrived": 0.05
+          }
+        },
+        "teacher_recoveries": 0,
+        "suffix_elapsed_seconds": 4.850047600000001,
+        "terminal_release": {
+          "schema": "navigation-lockstep-execution-v1",
+          "episode_id": "6b723921a28e4ea197234bcccb62fc89",
+          "from_tick": 495,
+          "to_tick": 498,
+          "physics_hz": 60,
+          "ticks": [
+            {
+              "tick": 495,
+              "begin_wall": 11572360.184156088,
+              "end_wall": 11572360.184365751,
+              "action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "tick": 496,
+              "begin_wall": 11572360.184369788,
+              "end_wall": 11572360.184551371,
+              "action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "tick": 497,
+              "begin_wall": 11572360.184552409,
+              "end_wall": 11572360.184717804,
+              "action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "replay_verified": true,
+        "expert_admitted": false,
+        "localization_region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+        "teacher_strategy": "observed-history-return-v1",
+        "observed_return": {
+          "plan": {
+            "version": "observed-history-return-v1",
+            "start": [
+              -12.23157645785468,
+              15.241677516192947
+            ],
+            "target": [
+              -12.308587034242139,
+              15.726216405126253
+            ],
+            "source_frame": 46,
+            "last_frame": 68,
+            "distance_metres": 0.4906205904405678,
+            "observed_line_error_metres": 0.03803966706002305,
+            "max_seconds": 3.0,
+            "max_line_departure_metres": 0.2,
+            "completion_radius_metres": 0.12
+          },
+          "seconds": 0.25,
+          "steps": 5,
+          "completed": true,
+          "interventions": 1
+        },
+        "maximum_suffix_height_metres": 0.0,
+        "teacher_quality_passed": true,
+        "qualification_only": true
+      }
+    ],
+    "learning_updates": 0
+  },
+  "qualification_passed": true,
+  "collection": {
+    "status": "complete",
+    "completed": 2,
+    "accepted": 2,
+    "rejected": [],
+    "qualified": 2,
+    "qualification_only": false,
+    "total_expert_frames": 16998,
+    "manifest_sha256": "cd8c4033759b270ddf33a7ab5f57e58b22da8077f4f642c6a5f7bebcb46b6d59",
+    "elapsed_seconds": 52.668559182435274,
+    "model_independent_success": null,
+    "teacher_suffix_results": [
+      {
+        "scoring_version": "navigation-score-v2",
+        "selection_version": "success-false-arrival-translation-stall-v2",
+        "strict_success": true,
+        "false_arrival": false,
+        "reason": "arrived",
+        "first_move_seconds": 3.7499971,
+        "longest_no_progress_seconds": 0.6999890000000004,
+        "longest_no_displacement_seconds": 0.6999890000000004,
+        "longest_no_route_progress_seconds": null,
+        "route_progress_reference": "not_available",
+        "legacy_v1_longest_no_progress_seconds": 0.65,
+        "stationary_oscillation_seconds": 0.0,
+        "longest_stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 8.700039,
+        "path_metres": 13.64712320691067,
+        "parking_error_metres": 0.32770315120427823,
+        "turn_reversals": 19,
+        "total_absolute_turn_degrees": 285.99926700000026,
+        "movement_releases": 4,
+        "state_changes": 4,
+        "state_seconds": {
+          "observed_return": 0.25,
+          "observed_return_complete": 0.05,
+          "following": 3.999999999999994,
+          "parking": 0.7000000000000001,
+          "arrived": 0.05
+        },
+        "id": "correction-r42collection-fresh-r38-011-blocked-motion",
+        "source_id": "fresh-r38-011",
+        "source_group_id": "train-r38-source-011",
+        "family": "real-action-deviation",
+        "cut": 72,
+        "trigger": "blocked-motion",
+        "prefix_frames": 72,
+        "handoff_frames": 1,
+        "source_model_sha256": "591e15e635ff13328f6433fb0fba858b8abbed5c444ca9ce9be2cd71c008bce3",
+        "source_context_sha256": "61c2b2765fc245334b7dc0df7fbe6598b0d4cd8497e9c71b8c827958443f1a65",
+        "whole_episode": {
+          "scoring_version": "navigation-score-v2",
+          "selection_version": "success-false-arrival-translation-stall-v2",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "contains_unexpert_policy_prefix",
+          "first_move_seconds": 0.55000013,
+          "longest_no_progress_seconds": 1.1499989,
+          "longest_no_displacement_seconds": 1.1499989,
+          "longest_no_route_progress_seconds": null,
+          "route_progress_reference": "not_available",
+          "legacy_v1_longest_no_progress_seconds": 0.8500000000000002,
+          "stationary_oscillation_seconds": 0.0,
+          "longest_stationary_oscillation_seconds": 0.0,
+          "elapsed_sim_seconds": 8.700039,
+          "path_metres": 22.402366131634054,
+          "parking_error_metres": 0.32770315120427823,
+          "turn_reversals": 22,
+          "total_absolute_turn_degrees": 420.49865800000066,
+          "movement_releases": 7,
+          "state_changes": 6,
+          "state_seconds": {
+            "policy-prefix": 3.599999999999995,
+            "handoff": 0.05,
+            "observed_return": 0.25,
+            "observed_return_complete": 0.05,
+            "following": 3.999999999999994,
+            "parking": 0.7000000000000001,
+            "arrived": 0.05
+          }
+        },
+        "teacher_recoveries": 0,
+        "suffix_elapsed_seconds": 5.1000408,
+        "terminal_release": {
+          "schema": "navigation-lockstep-execution-v1",
+          "episode_id": "547c22c9d80e4ffea569503ce820c63a",
+          "from_tick": 522,
+          "to_tick": 525,
+          "physics_hz": 60,
+          "ticks": [
+            {
+              "tick": 522,
+              "begin_wall": 11572398.359354224,
+              "end_wall": 11572398.359572643,
+              "action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "tick": 523,
+              "begin_wall": 11572398.359573979,
+              "end_wall": 11572398.359718101,
+              "action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "tick": 524,
+              "begin_wall": 11572398.3597189,
+              "end_wall": 11572398.359858165,
+              "action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "replay_verified": true,
+        "expert_admitted": true,
+        "localization_region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+        "teacher_strategy": "observed-history-return-v1",
+        "observed_return": {
+          "plan": {
+            "version": "observed-history-return-v1",
+            "start": [
+              -12.002652047924077,
+              15.257829586504457
+            ],
+            "target": [
+              -11.88702542047461,
+              15.847273516122343
+            ],
+            "source_frame": 50,
+            "last_frame": 72,
+            "distance_metres": 0.6006776699184956,
+            "observed_line_error_metres": 0.07993395676881236,
+            "max_seconds": 3.0,
+            "max_line_departure_metres": 0.2,
+            "completion_radius_metres": 0.12
+          },
+          "seconds": 0.3,
+          "steps": 6,
+          "completed": true,
+          "interventions": 1
+        },
+        "maximum_suffix_height_metres": 0.0,
+        "teacher_quality_passed": true
+      },
+      {
+        "scoring_version": "navigation-score-v2",
+        "selection_version": "success-false-arrival-translation-stall-v2",
+        "strict_success": true,
+        "false_arrival": false,
+        "reason": "arrived",
+        "first_move_seconds": 4.3500013,
+        "longest_no_progress_seconds": 0.6999890000000004,
+        "longest_no_displacement_seconds": 0.6999890000000004,
+        "longest_no_route_progress_seconds": null,
+        "route_progress_reference": "not_available",
+        "legacy_v1_longest_no_progress_seconds": 0.65,
+        "stationary_oscillation_seconds": 0.0,
+        "longest_stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 10.050018,
+        "path_metres": 17.12131908914587,
+        "parking_error_metres": 0.24596879810277342,
+        "turn_reversals": 17,
+        "total_absolute_turn_degrees": 340.00087200000036,
+        "movement_releases": 5,
+        "state_changes": 4,
+        "state_seconds": {
+          "observed_return": 0.25,
+          "observed_return_complete": 0.05,
+          "following": 4.749999999999991,
+          "parking": 0.7000000000000001,
+          "arrived": 0.05
+        },
+        "id": "correction-r42collection-fresh-r38-013-blocked-motion",
+        "source_id": "fresh-r38-013",
+        "source_group_id": "train-r38-source-013",
+        "family": "branch-1",
+        "cut": 84,
+        "trigger": "blocked-motion",
+        "prefix_frames": 84,
+        "handoff_frames": 1,
+        "source_model_sha256": "591e15e635ff13328f6433fb0fba858b8abbed5c444ca9ce9be2cd71c008bce3",
+        "source_context_sha256": "99335d971b50ee4ed54f19195c169d4347e65c66383692ef77dddd98dbaa7263",
+        "whole_episode": {
+          "scoring_version": "navigation-score-v2",
+          "selection_version": "success-false-arrival-translation-stall-v2",
+          "strict_success": false,
+          "false_arrival": false,
+          "reason": "contains_unexpert_policy_prefix",
+          "first_move_seconds": 0.25,
+          "longest_no_progress_seconds": 1.1500035999999998,
+          "longest_no_displacement_seconds": 1.1500035999999998,
+          "longest_no_route_progress_seconds": null,
+          "route_progress_reference": "not_available",
+          "legacy_v1_longest_no_progress_seconds": 0.65,
+          "stationary_oscillation_seconds": 0.0,
+          "longest_stationary_oscillation_seconds": 0.0,
+          "elapsed_sim_seconds": 10.050018,
+          "path_metres": 31.100515777385382,
+          "parking_error_metres": 0.24596879810277342,
+          "turn_reversals": 24,
+          "total_absolute_turn_degrees": 492.99959400000074,
+          "movement_releases": 6,
+          "state_changes": 6,
+          "state_seconds": {
+            "policy-prefix": 4.199999999999993,
+            "handoff": 0.05,
+            "observed_return": 0.25,
+            "observed_return_complete": 0.05,
+            "following": 4.749999999999991,
+            "parking": 0.7000000000000001,
+            "arrived": 0.05
+          }
+        },
+        "teacher_recoveries": 0,
+        "suffix_elapsed_seconds": 5.850018,
+        "terminal_release": {
+          "schema": "navigation-lockstep-execution-v1",
+          "episode_id": "d6227c66a22b4518b6909ea8f36b63e4",
+          "from_tick": 603,
+          "to_tick": 606,
+          "physics_hz": 60,
+          "ticks": [
+            {
+              "tick": 603,
+              "begin_wall": 11572410.448870696,
+              "end_wall": 11572410.449124327,
+              "action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "tick": 604,
+              "begin_wall": 11572410.449125744,
+              "end_wall": 11572410.449273527,
+              "action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "tick": 605,
+              "begin_wall": 11572410.449274413,
+              "end_wall": 11572410.449416477,
+              "action": [
+                0,
+                0,
+                0,
+                4,
+                4,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "replay_verified": true,
+        "expert_admitted": true,
+        "localization_region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+        "teacher_strategy": "observed-history-return-v1",
+        "observed_return": {
+          "plan": {
+            "version": "observed-history-return-v1",
+            "start": [
+              -11.733087674186061,
+              15.242093879089255
+            ],
+            "target": [
+              -11.803787504540969,
+              15.633115685081085
+            ],
+            "source_frame": 63,
+            "last_frame": 84,
+            "distance_metres": 0.3973619493274678,
+            "observed_line_error_metres": 0.012440945503463547,
+            "max_seconds": 3.0,
+            "max_line_departure_metres": 0.2,
+            "completion_radius_metres": 0.12
+          },
+          "seconds": 0.3,
+          "steps": 6,
+          "completed": true,
+          "interventions": 1
+        },
+        "maximum_suffix_height_metres": 0.0,
+        "teacher_quality_passed": true
+      }
+    ],
+    "learning_updates": 0
+  },
+  "metrics": {
+    "total_episodes": 359,
+    "new_sources": 4,
+    "new_families": 4,
+    "new_expert_frames": 254,
+    "new_active_frames": 194
+  },
+  "action_counts": [
+    {
+      "id": "correction-r41r1-fresh-r38-030-premature-stop",
+      "family": "branch-0",
+      "group": "train-r38-source-030",
+      "frames": 20,
+      "active": 6,
+      "reverse": 0,
+      "turn": 2
+    },
+    {
+      "id": "correction-r41r1-fresh-r38-039-premature-stop",
+      "family": "branch-3",
+      "group": "train-r38-source-039",
+      "frames": 19,
+      "active": 3,
+      "reverse": 0,
+      "turn": 3
+    },
+    {
+      "id": "correction-r42collection-fresh-r38-011-blocked-motion",
+      "family": "real-action-deviation",
+      "group": "train-r38-source-011",
+      "frames": 100,
+      "active": 85,
+      "reverse": 5,
+      "turn": 47
+    },
+    {
+      "id": "correction-r42collection-fresh-r38-013-blocked-motion",
+      "family": "branch-1",
+      "group": "train-r38-source-013",
+      "frames": 115,
+      "active": 100,
+      "reverse": 4,
+      "turn": 55
+    }
+  ],
+  "learning_gate": true,
+  "manifest": "runs/navigation-continuous-20261207/r42-observed-history-return/recovery-r1/collection/dataset/manifest.json",
+  "manifest_sha256": "cd8c4033759b270ddf33a7ab5f57e58b22da8077f4f642c6a5f7bebcb46b6d59",
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 0.51646788418293,
+      "exit_code": 0
+    },
+    {
+      "stage": "qualification",
+      "seconds": 38.53836430609226,
+      "exit_code": 0
+    },
+    {
+      "stage": "collection",
+      "seconds": 52.88280993886292,
+      "exit_code": 0
+    }
+  ],
+  "seconds": 92.39245904609561,
+  "learning_updates": 0,
+  "unchanged": true,
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [
+        {
+          "pid": 25681,
+          "ppid": 25218,
+          "start": 1157243406,
+          "state": "Z"
+        }
+      ],
+      "remaining": []
+    },
+    "elapsed_seconds": 93.34790466725826
+  },
+  "wait": {
+    "run_id": "r42/recovery-r1",
+    "wait_started_at": "2026-12-08T02:03:00.093422+00:00",
+    "planned_check_at": "2026-12-08T02:07:13.847819+00:00",
+    "checks": "exit marker and owned PID only",
+    "returned_at": "2026-12-08T02:03:48.155050+00:00",
+    "trigger_reason": "completion_marker",
+    "wait_seconds": 48.061628,
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [
+          {
+            "pid": 25681,
+            "ppid": 25218,
+            "start": 1157243406,
+            "state": "Z"
+          }
+        ],
+        "remaining": []
+      },
+      "elapsed_seconds": 93.34790466725826
+    }
+  },
+  "preparation": {
+    "compute_seconds": 0.24405036680400372,
+    "free_gib": 35.215335845947266,
+    "active_compute_pids": [],
+    "source_sha256": "95883080e7e05fd9b6b1a800442969d78126a2e0e2672343c0f78c77821102d7",
+    "patch_sha256": "480b7a9042007bfe07f6dd00fbfbd5d09bdd8880e2f4320f00854d3ea02037aa",
+    "runner_sha256": "9966898243e38d817cbbee123d6824bfe486d4e45927e0c66e1fd29201de8c47"
+  },
+  "initial_exit": {
+    "returncode": 1,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 1.8788359127938747
+  },
+  "initial_preparation": {
+    "compute_seconds": 0.2853912003338337,
+    "free_gib": 35.21277618408203,
+    "active_compute_pids": [],
+    "source_sha256": "f3896ad782d4c48b67b048af5ca6c24859dc1e157498e73bbc23eeb8cf2c576e",
+    "patch_sha256": "2e8d7a12d5f946466f38469be8e7b0e3f60d6142794bc1f180e153f8907e439a",
+    "runner_sha256": "02468d414c008878160700acad1c55e288596a7994ed17f32fd100d68762719e"
+  },
+  "tests": ".................                                                        [100%]\n17 passed in 0.24s\n",
+  "gpu": {
+    "collection": {
+      "samples": 25,
+      "mean": 11.28,
+      "peak_memory_mib": 202.0
+    },
+    "qualification": {
+      "samples": 18,
+      "mean": 5.0,
+      "peak_memory_mib": 202.0
+    }
+  }
+}

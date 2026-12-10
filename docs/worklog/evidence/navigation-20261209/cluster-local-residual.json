@@ -1,0 +1,1095 @@
+{
+  "result": {
+    "status": "complete",
+    "stop": "support_gate_failed",
+    "frozen": {
+      "source_sha256": "6fb9909457f503031c4db52690a22890ace662ca2246f3c316ffe9d4f999bbee",
+      "runner_sha256": "aec48a046dda52cb2757fc217fac104f569ab4bf2957e17a1054ebb055877117",
+      "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+      "manifest_sha256": "08cc8a18899b4c8939717b434bc554f1913e0fbdde2ff97613bf1452f36aa741",
+      "admission_sha256": "ba40b99c0677af9e8d1e4e159d82035df67084ccadd6ee1f727be32ade3f4301",
+      "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+      "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+      "weight_recipe_sha256": "3b6e8d952dd6918b08e1fba826c533cb3ae1101454472277ff25c26062c31c9f",
+      "panel_shas": {
+        "new-train": "cff4e0753b64b1cdcdfdc181f37292f03b0737ae12462fbb7aa7e70e6c096e70",
+        "old-train": "e1289bf81ba1bebbfac66308d72faf4ff8d5cd8ef548704c2c95330325d76109",
+        "dev": "52d961b87cc79344b668cb1c21ef5da64dbb5e12d00b83aecbf16c9c201f8ef3"
+      },
+      "max_seconds": 1800,
+      "max_updates": 128,
+      "max_fit_seconds": 600,
+      "max_presentations": 32768,
+      "seed": 627321,
+      "learning_rate": 0.03,
+      "trainable_scope": "frozen-state-local-residual-v1",
+      "candidates": 1,
+      "retry_limit": 1,
+      "max_engine_games": 80,
+      "initialization": "R54 frozen; compact-support TRAIN features with zero-output learned linear coefficients; fresh AdamW",
+      "difference": "same R88 candidate; support radius from assigned cluster only, no cross-center expansion; gates unchanged",
+      "mechanism_gate": "leave-backward stop and left-turn 2/2, first-five stop and left>=8/10; old backward>=6/9, mode>=8/9,yaw>=6/9",
+      "gate": "old16 retained first, then new>=43 retains42, dev>=13 retains13; false/rules0; success-stall<=3 and dev turn<=360",
+      "unchanged_runtime": {
+        "scripts/navigation_direct_evaluate.py": "b15abe3acd1cf98cd55ce475d3a0d3c11f726692551e3c25edddd01038acd932",
+        "src/valorant_lab/navigation/localization.py": "2aee4332bb22fccbd40d3307dc549e32667fa8e1b379645d9607bb6cd960c978",
+        "src/valorant_lab/navigation/localization_region.py": "f4e52a1485f47db9f34f1480a38e0cd9273876b8f579d5cb26cc4a4e13ab4efa",
+        "src/valorant_lab/navigation/task.py": "9bd98aecea849511de392ee255fa0d101b3fa29f6e7c30f4cfc7721dfdfe5293",
+        "src/valorant_lab/navigation/observation.py": "ae53a73a0ecab022b84a39efc6b37c858aa63ef5f1234bfa55def246d7a5739b",
+        "src/valorant_lab/navigation/scoring.py": "ef9ac9044be04d8a699b41d393c8d0fe8d560ef93f4e9cd3d63e397696d22ac7"
+      },
+      "sequence_plan_sha256": "57e6c4c053bc6d735ea5bd393b34265a69b3ce9862b6740bcb730707f01c9c21",
+      "retained_episodes": 359,
+      "new_episodes": 4,
+      "transition_presentations_per_source": 64,
+      "retention_barrier": null,
+      "prior_compute_seconds": 0,
+      "recovery_index": 0,
+      "state_reference_manifest_sha256": "54185edeb67d5332e15ab127a9ddbff57d07e943eaf88518e167617e132b548b",
+      "reference_presentations_limit": 4096
+    },
+    "support": {
+      "status": "complete",
+      "gate": false,
+      "statistics": [
+        {
+          "head": 0,
+          "centers": 38,
+          "active_correction_frames": 86,
+          "correction_covered": 1.0,
+          "old_active_covered": 0.9078252117755599,
+          "radii_min": 0.07999999821186066,
+          "radii_max": 1.6670889854431152,
+          "center_rows": [
+            16998,
+            17003,
+            17034,
+            17035,
+            17023,
+            17037,
+            17015,
+            17012,
+            17007,
+            17033,
+            17017,
+            17000,
+            17028,
+            17031,
+            17036,
+            17030,
+            17096,
+            17133,
+            17117,
+            17114,
+            17101,
+            17134,
+            17131,
+            17110,
+            17105,
+            17129,
+            17135,
+            17115,
+            17112,
+            17098,
+            17130,
+            17128,
+            17206,
+            17207,
+            17210,
+            17208,
+            17209,
+            17224
+          ],
+          "radius_components": [
+            {
+              "cluster_radius": 0.0,
+              "next_center": 1.0601482391357422,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.4375966787338257,
+              "next_center": 0.9153757691383362,
+              "radius": 0.8751933574676514
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8467730283737183,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 1.02703857421875,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.8018519282341003,
+              "next_center": 0.8817047476768494,
+              "radius": 1.6037038564682007
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8151472210884094,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.7680273652076721,
+              "next_center": 0.9641901254653931,
+              "radius": 1.5360547304153442
+            },
+            {
+              "cluster_radius": 0.7956268191337585,
+              "next_center": 1.0200831890106201,
+              "radius": 1.591253638267517
+            },
+            {
+              "cluster_radius": 0.7370264530181885,
+              "next_center": 1.0677902698516846,
+              "radius": 1.474052906036377
+            },
+            {
+              "cluster_radius": 0.6825341582298279,
+              "next_center": 0.8692376017570496,
+              "radius": 1.3650683164596558
+            },
+            {
+              "cluster_radius": 0.49149036407470703,
+              "next_center": 0.9641901254653931,
+              "radius": 0.9829807281494141
+            },
+            {
+              "cluster_radius": 0.7095412611961365,
+              "next_center": 0.9153757691383362,
+              "radius": 1.419082522392273
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.808472216129303,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8205980658531189,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8151472210884094,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.808472216129303,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.6576051115989685,
+              "next_center": 0.8464351892471313,
+              "radius": 1.315210223197937
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 1.015989899635315,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.6687105298042297,
+              "next_center": 0.9559920430183411,
+              "radius": 1.3374210596084595
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8655128479003906,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.7527902722358704,
+              "next_center": 0.8765787482261658,
+              "radius": 1.5055805444717407
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.9816983342170715,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.3961566090583801,
+              "next_center": 0.8348810076713562,
+              "radius": 0.7923132181167603
+            },
+            {
+              "cluster_radius": 0.604733407497406,
+              "next_center": 0.938876748085022,
+              "radius": 1.209466814994812
+            },
+            {
+              "cluster_radius": 0.6078358888626099,
+              "next_center": 1.1098278760910034,
+              "radius": 1.2156717777252197
+            },
+            {
+              "cluster_radius": 0.8335444927215576,
+              "next_center": 0.8407344818115234,
+              "radius": 1.6670889854431152
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.9185553789138794,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.5550832748413086,
+              "next_center": 0.8572819828987122,
+              "radius": 1.1101665496826172
+            },
+            {
+              "cluster_radius": 0.5634868741035461,
+              "next_center": 0.8655128479003906,
+              "radius": 1.1269737482070923
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8464351892471313,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8407344818115234,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.6971960663795471,
+              "next_center": 0.8348810076713562,
+              "radius": 1.3943921327590942
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.4145960807800293,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.36616793274879456,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.30927950143814087,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.15869221091270447,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.15869221091270447,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.0,
+              "radius": 0.08
+            }
+          ]
+        },
+        {
+          "head": 1,
+          "centers": 38,
+          "active_correction_frames": 86,
+          "correction_covered": 1.0,
+          "old_active_covered": 0.9071542397047723,
+          "radii_min": 0.07999999821186066,
+          "radii_max": 1.641635775566101,
+          "center_rows": [
+            16998,
+            17003,
+            17034,
+            17035,
+            17037,
+            17023,
+            17015,
+            17012,
+            17007,
+            17033,
+            17000,
+            17017,
+            17028,
+            17031,
+            17036,
+            17030,
+            17096,
+            17133,
+            17117,
+            17114,
+            17101,
+            17134,
+            17131,
+            17105,
+            17110,
+            17129,
+            17135,
+            17115,
+            17112,
+            17098,
+            17130,
+            17128,
+            17206,
+            17207,
+            17210,
+            17208,
+            17209,
+            17224
+          ],
+          "radius_components": [
+            {
+              "cluster_radius": 0.0,
+              "next_center": 1.1012487411499023,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.5505477786064148,
+              "next_center": 0.9671680331230164,
+              "radius": 1.1010955572128296
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8338444232940674,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 1.0113576650619507,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.802701473236084,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.7896091938018799,
+              "next_center": 0.8682428002357483,
+              "radius": 1.5792183876037598
+            },
+            {
+              "cluster_radius": 0.7563010454177856,
+              "next_center": 0.9494687914848328,
+              "radius": 1.5126020908355713
+            },
+            {
+              "cluster_radius": 0.7834791541099548,
+              "next_center": 1.0045084953308105,
+              "radius": 1.5669583082199097
+            },
+            {
+              "cluster_radius": 0.7257735133171082,
+              "next_center": 1.1083852052688599,
+              "radius": 1.4515470266342163
+            },
+            {
+              "cluster_radius": 0.6721131205558777,
+              "next_center": 0.8559660315513611,
+              "radius": 1.3442262411117554
+            },
+            {
+              "cluster_radius": 0.6987079977989197,
+              "next_center": 0.9671680331230164,
+              "radius": 1.3974159955978394
+            },
+            {
+              "cluster_radius": 0.4839862585067749,
+              "next_center": 0.9494687914848328,
+              "radius": 0.9679725170135498
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.7961283922195435,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.808069109916687,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.802701473236084,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.7961283922195435,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.647564709186554,
+              "next_center": 0.8335117697715759,
+              "radius": 1.295129418373108
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 1.00047767162323,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.658500611782074,
+              "next_center": 0.9413958787918091,
+              "radius": 1.317001223564148
+            },
+            {
+              "cluster_radius": 0.5950966477394104,
+              "next_center": 0.9215772747993469,
+              "radius": 1.1901932954788208
+            },
+            {
+              "cluster_radius": 0.7412965893745422,
+              "next_center": 0.931664228439331,
+              "radius": 1.4825931787490845
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.9667096734046936,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.39010804891586304,
+              "next_center": 0.8221339583396912,
+              "radius": 0.7802160978317261
+            },
+            {
+              "cluster_radius": 0.6893497109413147,
+              "next_center": 1.1477307081222534,
+              "radius": 1.3786994218826294
+            },
+            {
+              "cluster_radius": 0.5955002903938293,
+              "next_center": 0.9245418906211853,
+              "radius": 1.1910005807876587
+            },
+            {
+              "cluster_radius": 0.8208178877830505,
+              "next_center": 0.8278980851173401,
+              "radius": 1.641635775566101
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.9045307636260986,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.5466082096099854,
+              "next_center": 0.8441929817199707,
+              "radius": 1.0932164192199707
+            },
+            {
+              "cluster_radius": 0.5076650977134705,
+              "next_center": 0.9215772747993469,
+              "radius": 1.015330195426941
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8335117697715759,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8278980851173401,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.6865512132644653,
+              "next_center": 0.8221339583396912,
+              "radius": 1.3731024265289307
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.40826597809791565,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.360577255487442,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.3045574128627777,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.15626929700374603,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.15626929700374603,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.0,
+              "radius": 0.08
+            }
+          ]
+        },
+        {
+          "head": 2,
+          "centers": 38,
+          "active_correction_frames": 86,
+          "correction_covered": 1.0,
+          "old_active_covered": 0.9071542397047723,
+          "radii_min": 0.07999999821186066,
+          "radii_max": 1.6173138618469238,
+          "center_rows": [
+            16998,
+            17003,
+            17034,
+            17035,
+            17037,
+            17023,
+            17015,
+            17012,
+            17007,
+            17033,
+            17000,
+            17017,
+            17028,
+            17031,
+            17036,
+            17030,
+            17096,
+            17133,
+            17117,
+            17114,
+            17101,
+            17134,
+            17131,
+            17105,
+            17110,
+            17129,
+            17135,
+            17115,
+            17112,
+            17098,
+            17130,
+            17128,
+            17206,
+            17207,
+            17210,
+            17208,
+            17209,
+            17224
+          ],
+          "radius_components": [
+            {
+              "cluster_radius": 0.0,
+              "next_center": 1.0849330425262451,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.5423910617828369,
+              "next_center": 0.9528388381004333,
+              "radius": 1.0847821235656738
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8214905261993408,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.9963737726211548,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.790808916091919,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.7779106497764587,
+              "next_center": 0.8553792238235474,
+              "radius": 1.5558212995529175
+            },
+            {
+              "cluster_radius": 0.74509596824646,
+              "next_center": 0.9354018568992615,
+              "radius": 1.49019193649292
+            },
+            {
+              "cluster_radius": 0.7718714475631714,
+              "next_center": 0.9896261096000671,
+              "radius": 1.5437428951263428
+            },
+            {
+              "cluster_radius": 0.7150206565856934,
+              "next_center": 1.091963768005371,
+              "radius": 1.4300413131713867
+            },
+            {
+              "cluster_radius": 0.6621553897857666,
+              "next_center": 0.8432843089103699,
+              "radius": 1.3243107795715332
+            },
+            {
+              "cluster_radius": 0.6883561015129089,
+              "next_center": 0.9528388381004333,
+              "radius": 1.3767122030258179
+            },
+            {
+              "cluster_radius": 0.47681570053100586,
+              "next_center": 0.9354018568992615,
+              "radius": 0.9536314010620117
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.7843332290649414,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.7960970401763916,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.790808916091919,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.7843332290649414,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.6379706263542175,
+              "next_center": 0.821162760257721,
+              "radius": 1.275941252708435
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.9856549501419067,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.6487444639205933,
+              "next_center": 0.9274485111236572,
+              "radius": 1.2974889278411865
+            },
+            {
+              "cluster_radius": 0.5862799286842346,
+              "next_center": 0.9079235196113586,
+              "radius": 1.1725598573684692
+            },
+            {
+              "cluster_radius": 0.7303138375282288,
+              "next_center": 0.9178610444068909,
+              "radius": 1.4606276750564575
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.952387273311615,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.38432836532592773,
+              "next_center": 0.8099535703659058,
+              "radius": 0.7686567306518555
+            },
+            {
+              "cluster_radius": 0.6791365742683411,
+              "next_center": 1.1307263374328613,
+              "radius": 1.3582731485366821
+            },
+            {
+              "cluster_radius": 0.586677610874176,
+              "next_center": 0.9108442664146423,
+              "radius": 1.173355221748352
+            },
+            {
+              "cluster_radius": 0.8086569309234619,
+              "next_center": 0.8156322836875916,
+              "radius": 1.6173138618469238
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8911296129226685,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.5385099053382874,
+              "next_center": 0.8316857218742371,
+              "radius": 1.0770198106765747
+            },
+            {
+              "cluster_radius": 0.5001437067985535,
+              "next_center": 0.9079235196113586,
+              "radius": 1.000287413597107
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.821162760257721,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8156322836875916,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.6763795614242554,
+              "next_center": 0.8099535703659058,
+              "radius": 1.3527591228485107
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.4022172689437866,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.3552350699901581,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.3000452220439911,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.15395405888557434,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.15395405888557434,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.0,
+              "radius": 0.08
+            }
+          ]
+        },
+        {
+          "head": 3,
+          "centers": 38,
+          "active_correction_frames": 86,
+          "correction_covered": 1.0,
+          "old_active_covered": 0.91428331795689,
+          "radii_min": 0.07999999821186066,
+          "radii_max": 1.6077919006347656,
+          "center_rows": [
+            16998,
+            17003,
+            17034,
+            17035,
+            17018,
+            17037,
+            17012,
+            17015,
+            17007,
+            17029,
+            17000,
+            17031,
+            17017,
+            17036,
+            17022,
+            17030,
+            17096,
+            17133,
+            17117,
+            17114,
+            17101,
+            17109,
+            17134,
+            17131,
+            17105,
+            17129,
+            17135,
+            17115,
+            17112,
+            17127,
+            17128,
+            17098,
+            17206,
+            17207,
+            17210,
+            17208,
+            17209,
+            17224
+          ],
+          "radius_components": [
+            {
+              "cluster_radius": 0.0,
+              "next_center": 1.0730465650558472,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.5345864295959473,
+              "next_center": 0.9391282200813293,
+              "radius": 1.0691728591918945
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8096699118614197,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.9820367097854614,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.7768276333808899,
+              "next_center": 0.958179235458374,
+              "radius": 1.5536552667617798
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8868382573127747,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.7607647776603699,
+              "next_center": 1.0631788969039917,
+              "radius": 1.5215295553207397
+            },
+            {
+              "cluster_radius": 0.7343745827674866,
+              "next_center": 0.9219421148300171,
+              "radius": 1.4687491655349731
+            },
+            {
+              "cluster_radius": 0.7047320604324341,
+              "next_center": 1.0867570638656616,
+              "radius": 1.4094641208648682
+            },
+            {
+              "cluster_radius": 0.7777491807937622,
+              "next_center": 0.7948412895202637,
+              "radius": 1.5554983615875244
+            },
+            {
+              "cluster_radius": 0.6784511804580688,
+              "next_center": 0.9391282200813293,
+              "radius": 1.3569023609161377
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.7846417427062988,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.4699546694755554,
+              "next_center": 0.8028901219367981,
+              "radius": 0.9399093389511108
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8302254676818848,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.6363269090652466,
+              "next_center": 0.7948412895202637,
+              "radius": 1.2726538181304932
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.7846417427062988,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.6287907361984253,
+              "next_center": 0.8093468546867371,
+              "radius": 1.2575814723968506
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.9714721441268921,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.6394095420837402,
+              "next_center": 0.848298192024231,
+              "radius": 1.2788190841674805
+            },
+            {
+              "cluster_radius": 0.5778437852859497,
+              "next_center": 0.8948591947555542,
+              "radius": 1.1556875705718994
+            },
+            {
+              "cluster_radius": 0.7198051810264587,
+              "next_center": 0.9046537280082703,
+              "radius": 1.4396103620529175
+            },
+            {
+              "cluster_radius": 0.5782357454299927,
+              "next_center": 0.9282214641571045,
+              "radius": 1.1564714908599854
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.9386831521987915,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.37879815697669983,
+              "next_center": 0.9034669399261475,
+              "radius": 0.7575963139533997
+            },
+            {
+              "cluster_radius": 0.7918458580970764,
+              "next_center": 1.114456057548523,
+              "radius": 1.5836917161941528
+            },
+            {
+              "cluster_radius": 0.8038959503173828,
+              "next_center": 0.902337908744812,
+              "radius": 1.6077919006347656
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8783069252967834,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.5307611227035522,
+              "next_center": 0.8197184205055237,
+              "radius": 1.0615222454071045
+            },
+            {
+              "cluster_radius": 0.4929470121860504,
+              "next_center": 0.8948591947555542,
+              "radius": 0.9858940243721008
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.848298192024231,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.6666469573974609,
+              "next_center": 0.8197184205055237,
+              "radius": 1.3332939147949219
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.8093468546867371,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.3964296579360962,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.35012349486351013,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.29572778940200806,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.15173877775669098,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.15173877775669098,
+              "radius": 0.08
+            },
+            {
+              "cluster_radius": 0.0,
+              "next_center": 0.0,
+              "radius": 0.08
+            }
+          ]
+        }
+      ],
+      "support_sha256": "9a6cb12d2dd60a43f72a363bfe82e55b7548fd82c4116b8745a440ae304bcbf4",
+      "transfer": {
+        "version": "frozen-state-local-residual-v1",
+        "parent_schema": "navigation-direct-goal-v12",
+        "schema": "navigation-direct-goal-v17",
+        "parent_parameters_identical": true,
+        "frozen_sha256": "2465e07195c7e7cc5bf8435af41c06512ecede9cc4456d21c16bbab27cc4dbb2",
+        "initialized": [
+          "state_action_residual.heads.0.centers",
+          "state_action_residual.heads.0.coefficients.weight",
+          "state_action_residual.heads.0.radii",
+          "state_action_residual.heads.0.scale",
+          "state_action_residual.heads.1.centers",
+          "state_action_residual.heads.1.coefficients.weight",
+          "state_action_residual.heads.1.radii",
+          "state_action_residual.heads.1.scale",
+          "state_action_residual.heads.2.centers",
+          "state_action_residual.heads.2.coefficients.weight",
+          "state_action_residual.heads.2.radii",
+          "state_action_residual.heads.2.scale",
+          "state_action_residual.heads.3.centers",
+          "state_action_residual.heads.3.coefficients.weight",
+          "state_action_residual.heads.3.radii",
+          "state_action_residual.heads.3.scale"
+        ],
+        "new_parameters": 684,
+        "local_support": {
+          "counts": [
+            38,
+            38,
+            38,
+            38
+          ],
+          "support_sha256": "9a6cb12d2dd60a43f72a363bfe82e55b7548fd82c4116b8745a440ae304bcbf4",
+          "buffer_sha256": "5ea0167ad0f2b974c9cb9d1345d3301c09c1f1397aaf88a3462d24ab83f1c19f"
+        },
+        "initial_residual": "exact zero",
+        "inputs": "existing full-history frozen fusion and causal autoregressive conditions",
+        "runtime_action_override": false
+      },
+      "zero_output_parity": true,
+      "learning_updates": 0,
+      "note": "Support selection is not action supervision removal; all approved expert labels remain in BC"
+    },
+    "updates": 0,
+    "results": {},
+    "ledger": [
+      {
+        "stage": "tests",
+        "seconds": 4.02795772254467,
+        "exit_code": 0
+      },
+      {
+        "stage": "support",
+        "seconds": 5.236804373562336,
+        "exit_code": 0
+      }
+    ],
+    "seconds": 11.977778747677803
+  },
+  "wait": {
+    "started_at": "2026-12-09T05:13:30.726024+00:00",
+    "returned_at": "2026-12-09T05:13:37.734505+00:00",
+    "wait_seconds": 7.008519379422069,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 13.086029963567853
+    }
+  }
+}

@@ -1,0 +1,1910 @@
+{
+  "result": {
+    "status": "complete",
+    "frozen": {
+      "source_sha256": "f6e9f6db321373d7978d64a7a5346f8383a15f38aa0af2b38746e8d751835a95",
+      "runner_sha256": "4494889f9113d8a406cd512a7ca6c1c8ae026491cc22477a316db5de749e23c2",
+      "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+      "manifest_sha256": "dfb4aaffce8369879b043c8e96db436cb96401ca0649e77a8766e2e57abe7d52",
+      "admission_sha256": "260155ca5cf8600506e5517111ac27cbcd5d7176e79709e110e1bc83917014b8",
+      "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+      "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+      "weight_recipe_sha256": "3b6e8d952dd6918b08e1fba826c533cb3ae1101454472277ff25c26062c31c9f",
+      "panel_shas": {
+        "new-train": "cff4e0753b64b1cdcdfdc181f37292f03b0737ae12462fbb7aa7e70e6c096e70",
+        "old-train": "e1289bf81ba1bebbfac66308d72faf4ff8d5cd8ef548704c2c95330325d76109",
+        "dev": "52d961b87cc79344b668cb1c21ef5da64dbb5e12d00b83aecbf16c9c201f8ef3"
+      },
+      "max_seconds": 1800,
+      "max_updates": 128,
+      "max_fit_seconds": 600,
+      "max_presentations": 32768,
+      "seed": 627321,
+      "learning_rate": 0.001,
+      "trainable_scope": "frozen-state-action-residual-v1",
+      "candidates": 1,
+      "retry_limit": 1,
+      "max_engine_games": 80,
+      "initialization": "R54 exact tensors frozen; new 70034-parameter zero-output nonlinear state/action residual; fresh AdamW",
+      "difference": "vs R81 same losses/initialization/plan; bounded optimizer proposal acceptance preserving all 991 actual train-reference discrete actions, no runtime guard",
+      "mechanism_gate": "leave-backward stop and left-turn 2/2, first-five stop and left>=8/10; old backward>=6/9, mode>=8/9,yaw>=6/9",
+      "gate": "old16 retained first, then new>=43 retains42, dev>=13 retains13; false/rules0; success-stall<=3 and dev turn<=360",
+      "unchanged_runtime": {
+        "scripts/navigation_direct_evaluate.py": "b15abe3acd1cf98cd55ce475d3a0d3c11f726692551e3c25edddd01038acd932",
+        "src/valorant_lab/navigation/localization.py": "2aee4332bb22fccbd40d3307dc549e32667fa8e1b379645d9607bb6cd960c978",
+        "src/valorant_lab/navigation/localization_region.py": "f4e52a1485f47db9f34f1480a38e0cd9273876b8f579d5cb26cc4a4e13ab4efa",
+        "src/valorant_lab/navigation/task.py": "9bd98aecea849511de392ee255fa0d101b3fa29f6e7c30f4cfc7721dfdfe5293",
+        "src/valorant_lab/navigation/observation.py": "ae53a73a0ecab022b84a39efc6b37c858aa63ef5f1234bfa55def246d7a5739b",
+        "src/valorant_lab/navigation/scoring.py": "ef9ac9044be04d8a699b41d393c8d0fe8d560ef93f4e9cd3d63e397696d22ac7"
+      },
+      "sequence_plan_sha256": "930f41242efdaa632618b3ae4fd5088ab50c807b9d3cf9c7bdcde2a5550b5920",
+      "retained_episodes": 359,
+      "new_episodes": 2,
+      "transition_presentations_per_source": 64,
+      "retention_barrier": null,
+      "prior_compute_seconds": 0,
+      "recovery_index": 0,
+      "proposal_limit": 128,
+      "proposal_scales": [
+        1.0,
+        0.5,
+        0.25,
+        0.125,
+        0.0625,
+        0.03125,
+        0.015625,
+        0.0078125,
+        0.00390625
+      ],
+      "consecutive_rejection_limit": 8,
+      "total_rejection_limit": 32,
+      "state_reference_manifest_sha256": "54185edeb67d5332e15ab127a9ddbff57d07e943eaf88518e167617e132b548b",
+      "reference_presentations_limit": 4096
+    },
+    "audit_gate": {
+      "improvement": 0.3682568111678688,
+      "threshold": 0.2,
+      "passed": true,
+      "optimizer_updates": 0
+    },
+    "diagnostic": {
+      "reused_loss_mask_diagnostic": true,
+      "source_run": "r62-correct-expert-retention",
+      "summary_sha256": "cb1a1e77325029a058f67b9c72bbfd2d16f6442b6d1caf704eae638be1f8230a",
+      "not_current_candidate_gradient": true
+    },
+    "fit": {
+      "status": "complete",
+      "updates": 4,
+      "proposals": 12,
+      "raw_expert_presentations": 2564,
+      "old_presentations": 2084,
+      "correction_presentations": 480,
+      "batch_plan_sha256": "d36b8067a05d732c4a99bd980ef9e95f97e3f7aa38dd85b9885c35d36b10afd4",
+      "stop": "retention_feasibility_limit",
+      "receipt": {
+        "version": "output-heads-only-v1",
+        "mode": "all-expert",
+        "frozen_sha256": "2465e07195c7e7cc5bf8435af41c06512ecede9cc4456d21c16bbab27cc4dbb2",
+        "frozen_parameters_unchanged": true,
+        "parking_parent_verified": true,
+        "parent_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+        "source_sha256": "f6e9f6db321373d7978d64a7a5346f8383a15f38aa0af2b38746e8d751835a95",
+        "manifest_sha256": "dfb4aaffce8369879b043c8e96db436cb96401ca0649e77a8766e2e57abe7d52",
+        "updates": 4,
+        "raw_expert_presentations": 2564,
+        "action_expert_presentations": 2564,
+        "terminal_only_noop_audit": true,
+        "supervised_recipe": "matched-correction-state-reference-v2",
+        "anchor": 0.0,
+        "batch_plan_sha256": "d36b8067a05d732c4a99bd980ef9e95f97e3f7aa38dd85b9885c35d36b10afd4",
+        "anchor_mask": "all",
+        "state_reference": {
+          "version": "owned-state-and-backward-consistency-v1",
+          "manifest_sha256": "54185edeb67d5332e15ab127a9ddbff57d07e943eaf88518e167617e132b548b",
+          "base_sha256": "95e456d5f255ddee6ef195a2a26c8a6d4dee681cac801a15cb3448701363cbf9",
+          "states": 991,
+          "reference_plan_sha256": "187abe124945e1ea86ec1d3cc125953a28bceeca6212697e813e005eeda99438",
+          "owned_state_kl_coefficient": 0.5,
+          "old_correct_backward_kl_coefficient": 0.5,
+          "reference_states_per_update": 32,
+          "max_reference_presentations": 4096,
+          "expert_labels_added": 0,
+          "cache_scope": "all inherited tensors frozen; complete actual-history fusion",
+          "actual_reference_presentations": 384,
+          "old_backward_reference_presentations": 9
+        },
+        "proposal_guard": {
+          "version": "navigation-proposal-retention-v1",
+          "scales": [
+            1.0,
+            0.5,
+            0.25,
+            0.125,
+            0.0625,
+            0.03125,
+            0.015625,
+            0.0078125,
+            0.00390625
+          ],
+          "max_proposals": 128,
+          "consecutive_rejection_limit": 8,
+          "total_rejection_limit": 32,
+          "reference_role": "non-expert-retention-constraint",
+          "initial_violations": 0,
+          "final_violations": 0,
+          "proposals": 12,
+          "accepted": 4,
+          "rejected": 8,
+          "scaled": 4
+        },
+        "backward_initialization": {
+          "version": "unseen-backward-midpoint-v1",
+          "old_backward_frames": 0,
+          "new_backward_frames": 9,
+          "weight_rule": "mean-retained-rows",
+          "bias_margin": 0.6931471805599453,
+          "changed_rows": [
+            "heads.0.weight[2]",
+            "heads.0.bias[2]"
+          ]
+        },
+        "backward_residual": "current-backward-mode-yaw-residual-v1",
+        "all_parent_tensors_unchanged": true,
+        "state_action_residual": "frozen-state-action-residual-v1"
+      },
+      "anchor": 0.0,
+      "checkpoint": "checkpoint-last-v16.pt",
+      "checkpoint_sha256": "87b3ddbb1ce1e9a154982fe8e8982a62575f9155f378c6a180e5748a015fd5e9",
+      "elapsed_seconds": 35.39486112073064,
+      "stage_seconds": {
+        "data": 0.6029957253485918,
+        "transfer": 0.3462431337684393,
+        "warmup": 0.8726808484643698,
+        "reference": 1.8625792004168034,
+        "optimization": 2.614332888275385,
+        "checkpoint": 0.8620119821280241
+      },
+      "batch_view_cache": {
+        "hits": 84,
+        "misses": 361,
+        "cache_bytes": 3004048900,
+        "peak_bytes": 3004048900,
+        "budget_bytes": 4294967296,
+        "validation_seconds": 18.561890952289104,
+        "includes_rgb": false,
+        "includes_recurrent_state": false
+      },
+      "cuda_peak_bytes": 315212288
+    },
+    "probes": {
+      "continuation": {
+        "status": "complete",
+        "optimizer_updates": 0,
+        "engine_episodes": 0,
+        "models_unchanged": true,
+        "models": {
+          "candidate": {
+            "path": "runs/navigation-continuous-20261207/r82-constrained-proposals/fit/checkpoint-last-v16.pt",
+            "sha256": "87b3ddbb1ce1e9a154982fe8e8982a62575f9155f378c6a180e5748a015fd5e9"
+          },
+          "parent": {
+            "path": "runs/navigation-continuous-20261207/r54-backward-conditional-residual/fit/checkpoint-last-v12.pt",
+            "sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7"
+          }
+        },
+        "manifest_sha256": "dfb4aaffce8369879b043c8e96db436cb96401ca0649e77a8766e2e57abe7d52",
+        "episodes": 2,
+        "summary": {
+          "actual_correction": {
+            "candidate": {
+              "free": {
+                "all": {
+                  "n": 208,
+                  "head_accuracy": [
+                    0.8990384615384616,
+                    1.0,
+                    0.8894230769230769,
+                    0.6394230769230769
+                  ],
+                  "joint_accuracy": 0.6201923076923077
+                },
+                "turn": {
+                  "n": 99,
+                  "head_accuracy": [
+                    0.8181818181818182,
+                    1.0,
+                    0.8181818181818182,
+                    0.5353535353535354
+                  ],
+                  "joint_accuracy": 0.5050505050505051,
+                  "direction_accuracy": 0.6868686868686869,
+                  "missed_zero": 11,
+                  "absolute_degree_error": 4.838383838383838
+                },
+                "changed": {
+                  "n": 89,
+                  "head_accuracy": [
+                    0.7865168539325843,
+                    1.0,
+                    0.8539325842696629,
+                    0.5168539325842697
+                  ],
+                  "joint_accuracy": 0.47191011235955055
+                },
+                "stop": {
+                  "n": 31,
+                  "head_accuracy": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "joint_accuracy": 1.0
+                },
+                "yaw_confusion": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    11
+                  ],
+                  [
+                    0,
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    1,
+                    11,
+                    0,
+                    4,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    12,
+                    0,
+                    80,
+                    0,
+                    11,
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    1,
+                    0,
+                    5,
+                    0,
+                    4,
+                    4,
+                    2
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    6,
+                    6
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    24
+                  ]
+                ],
+                "false_turns": 29,
+                "stop_detection": {
+                  "tp": 31,
+                  "fp": 0,
+                  "fn": 0,
+                  "f1": 1.0
+                },
+                "near_small_bearing": {
+                  "n": 23,
+                  "forward_correct": 23,
+                  "mode_correct": 19,
+                  "yaw_correct": 12,
+                  "full_noop_predicted": 0
+                },
+                "starting": {
+                  "n": 7,
+                  "forward_correct": 4,
+                  "mode_correct": 5,
+                  "yaw_correct": 5,
+                  "full_noop_predicted": 0
+                },
+                "backward": {
+                  "n": 0,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "after_backward": {
+                  "n": 0,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "leave_backward": {
+                  "n": 2,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "braking": {
+                  "n": 9,
+                  "forward_correct": 4,
+                  "mode_correct": 5,
+                  "yaw_correct": 6,
+                  "full_noop_predicted": 2
+                },
+                "false_backward": {
+                  "negative_frames": 208,
+                  "predicted": 1
+                },
+                "wrong_stop_distance": {
+                  "n": 0,
+                  "values_metres": []
+                }
+              },
+              "teacher_heads": {
+                "all": {
+                  "n": 208,
+                  "head_accuracy": [
+                    0.8990384615384616,
+                    1.0,
+                    0.9326923076923077,
+                    0.6442307692307693
+                  ],
+                  "joint_accuracy": 0.6201923076923077
+                },
+                "turn": {
+                  "n": 99,
+                  "head_accuracy": [
+                    0.8181818181818182,
+                    1.0,
+                    0.898989898989899,
+                    0.5353535353535354
+                  ],
+                  "joint_accuracy": 0.5050505050505051,
+                  "direction_accuracy": 0.6868686868686869,
+                  "missed_zero": 12,
+                  "absolute_degree_error": 4.878787878787879
+                },
+                "changed": {
+                  "n": 89,
+                  "head_accuracy": [
+                    0.7865168539325843,
+                    1.0,
+                    0.9662921348314607,
+                    0.5056179775280899
+                  ],
+                  "joint_accuracy": 0.47191011235955055
+                },
+                "stop": {
+                  "n": 31,
+                  "head_accuracy": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "joint_accuracy": 1.0
+                },
+                "yaw_confusion": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    12
+                  ],
+                  [
+                    0,
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    1,
+                    11,
+                    0,
+                    4,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    11,
+                    0,
+                    81,
+                    0,
+                    11,
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    1,
+                    0,
+                    5,
+                    0,
+                    4,
+                    4,
+                    2
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    6,
+                    6
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    24
+                  ]
+                ],
+                "false_turns": 28,
+                "stop_detection": {
+                  "tp": 31,
+                  "fp": 0,
+                  "fn": 0,
+                  "f1": 1.0
+                },
+                "near_small_bearing": {
+                  "n": 23,
+                  "forward_correct": 23,
+                  "mode_correct": 19,
+                  "yaw_correct": 13,
+                  "full_noop_predicted": 0
+                },
+                "starting": {
+                  "n": 7,
+                  "forward_correct": 4,
+                  "mode_correct": 7,
+                  "yaw_correct": 5,
+                  "full_noop_predicted": 0
+                },
+                "backward": {
+                  "n": 0,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "after_backward": {
+                  "n": 0,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "leave_backward": {
+                  "n": 2,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "braking": {
+                  "n": 9,
+                  "forward_correct": 4,
+                  "mode_correct": 7,
+                  "yaw_correct": 6,
+                  "full_noop_predicted": 2
+                },
+                "false_backward": {
+                  "negative_frames": 208,
+                  "predicted": 1
+                },
+                "wrong_stop_distance": {
+                  "n": 0,
+                  "values_metres": []
+                }
+              }
+            },
+            "parent": {
+              "free": {
+                "all": {
+                  "n": 208,
+                  "head_accuracy": [
+                    0.8990384615384616,
+                    1.0,
+                    0.8894230769230769,
+                    0.6394230769230769
+                  ],
+                  "joint_accuracy": 0.6201923076923077
+                },
+                "turn": {
+                  "n": 99,
+                  "head_accuracy": [
+                    0.8181818181818182,
+                    1.0,
+                    0.8181818181818182,
+                    0.5353535353535354
+                  ],
+                  "joint_accuracy": 0.5050505050505051,
+                  "direction_accuracy": 0.6868686868686869,
+                  "missed_zero": 11,
+                  "absolute_degree_error": 4.838383838383838
+                },
+                "changed": {
+                  "n": 89,
+                  "head_accuracy": [
+                    0.7865168539325843,
+                    1.0,
+                    0.8539325842696629,
+                    0.5168539325842697
+                  ],
+                  "joint_accuracy": 0.47191011235955055
+                },
+                "stop": {
+                  "n": 31,
+                  "head_accuracy": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "joint_accuracy": 1.0
+                },
+                "yaw_confusion": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    11
+                  ],
+                  [
+                    0,
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    1,
+                    11,
+                    0,
+                    4,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    12,
+                    0,
+                    80,
+                    0,
+                    11,
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    1,
+                    0,
+                    5,
+                    0,
+                    4,
+                    4,
+                    2
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    6,
+                    6
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    24
+                  ]
+                ],
+                "false_turns": 29,
+                "stop_detection": {
+                  "tp": 31,
+                  "fp": 0,
+                  "fn": 0,
+                  "f1": 1.0
+                },
+                "near_small_bearing": {
+                  "n": 23,
+                  "forward_correct": 23,
+                  "mode_correct": 19,
+                  "yaw_correct": 12,
+                  "full_noop_predicted": 0
+                },
+                "starting": {
+                  "n": 7,
+                  "forward_correct": 4,
+                  "mode_correct": 5,
+                  "yaw_correct": 5,
+                  "full_noop_predicted": 0
+                },
+                "backward": {
+                  "n": 0,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "after_backward": {
+                  "n": 0,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "leave_backward": {
+                  "n": 2,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "braking": {
+                  "n": 9,
+                  "forward_correct": 4,
+                  "mode_correct": 5,
+                  "yaw_correct": 6,
+                  "full_noop_predicted": 2
+                },
+                "false_backward": {
+                  "negative_frames": 208,
+                  "predicted": 1
+                },
+                "wrong_stop_distance": {
+                  "n": 0,
+                  "values_metres": []
+                }
+              },
+              "teacher_heads": {
+                "all": {
+                  "n": 208,
+                  "head_accuracy": [
+                    0.8990384615384616,
+                    1.0,
+                    0.9326923076923077,
+                    0.6442307692307693
+                  ],
+                  "joint_accuracy": 0.6201923076923077
+                },
+                "turn": {
+                  "n": 99,
+                  "head_accuracy": [
+                    0.8181818181818182,
+                    1.0,
+                    0.898989898989899,
+                    0.5353535353535354
+                  ],
+                  "joint_accuracy": 0.5050505050505051,
+                  "direction_accuracy": 0.6868686868686869,
+                  "missed_zero": 12,
+                  "absolute_degree_error": 4.878787878787879
+                },
+                "changed": {
+                  "n": 89,
+                  "head_accuracy": [
+                    0.7865168539325843,
+                    1.0,
+                    0.9662921348314607,
+                    0.5056179775280899
+                  ],
+                  "joint_accuracy": 0.47191011235955055
+                },
+                "stop": {
+                  "n": 31,
+                  "head_accuracy": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "joint_accuracy": 1.0
+                },
+                "yaw_confusion": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    12
+                  ],
+                  [
+                    0,
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    1,
+                    11,
+                    0,
+                    4,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    11,
+                    0,
+                    81,
+                    0,
+                    11,
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    1,
+                    0,
+                    5,
+                    0,
+                    4,
+                    4,
+                    2
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    6,
+                    6
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    24
+                  ]
+                ],
+                "false_turns": 28,
+                "stop_detection": {
+                  "tp": 31,
+                  "fp": 0,
+                  "fn": 0,
+                  "f1": 1.0
+                },
+                "near_small_bearing": {
+                  "n": 23,
+                  "forward_correct": 23,
+                  "mode_correct": 19,
+                  "yaw_correct": 13,
+                  "full_noop_predicted": 0
+                },
+                "starting": {
+                  "n": 7,
+                  "forward_correct": 4,
+                  "mode_correct": 7,
+                  "yaw_correct": 5,
+                  "full_noop_predicted": 0
+                },
+                "backward": {
+                  "n": 0,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "after_backward": {
+                  "n": 0,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "leave_backward": {
+                  "n": 2,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "braking": {
+                  "n": 9,
+                  "forward_correct": 4,
+                  "mode_correct": 7,
+                  "yaw_correct": 6,
+                  "full_noop_predicted": 2
+                },
+                "false_backward": {
+                  "negative_frames": 208,
+                  "predicted": 1
+                },
+                "wrong_stop_distance": {
+                  "n": 0,
+                  "values_metres": []
+                }
+              }
+            }
+          }
+        },
+        "episode_prefix": "correction-r56collection-",
+        "elapsed_seconds": 11.762045724317431,
+        "limitation": "TRAIN fit under genuine expert image/action history; not autonomous success. teacher_heads never executed."
+      },
+      "return": {
+        "status": "complete",
+        "optimizer_updates": 0,
+        "engine_episodes": 0,
+        "models_unchanged": true,
+        "models": {
+          "candidate": {
+            "path": "runs/navigation-continuous-20261207/r82-constrained-proposals/fit/checkpoint-last-v16.pt",
+            "sha256": "87b3ddbb1ce1e9a154982fe8e8982a62575f9155f378c6a180e5748a015fd5e9"
+          },
+          "parent": {
+            "path": "runs/navigation-continuous-20261207/r54-backward-conditional-residual/fit/checkpoint-last-v12.pt",
+            "sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7"
+          }
+        },
+        "manifest_sha256": "dfb4aaffce8369879b043c8e96db436cb96401ca0649e77a8766e2e57abe7d52",
+        "episodes": 2,
+        "summary": {
+          "actual_correction": {
+            "candidate": {
+              "free": {
+                "all": {
+                  "n": 215,
+                  "head_accuracy": [
+                    0.9069767441860465,
+                    1.0,
+                    0.8976744186046511,
+                    0.627906976744186
+                  ],
+                  "joint_accuracy": 0.6
+                },
+                "turn": {
+                  "n": 102,
+                  "head_accuracy": [
+                    0.8431372549019608,
+                    1.0,
+                    0.8529411764705882,
+                    0.49019607843137253
+                  ],
+                  "joint_accuracy": 0.47058823529411764,
+                  "direction_accuracy": 0.7156862745098039,
+                  "missed_zero": 13,
+                  "absolute_degree_error": 4.205882352941177
+                },
+                "changed": {
+                  "n": 99,
+                  "head_accuracy": [
+                    0.8383838383838383,
+                    1.0,
+                    0.8888888888888888,
+                    0.47474747474747475
+                  ],
+                  "joint_accuracy": 0.46464646464646464
+                },
+                "stop": {
+                  "n": 30,
+                  "head_accuracy": [
+                    0.9666666666666667,
+                    1.0,
+                    0.9666666666666667,
+                    0.9666666666666667
+                  ],
+                  "joint_accuracy": 0.9666666666666667
+                },
+                "yaw_confusion": [
+                  [
+                    2,
+                    3,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    9
+                  ],
+                  [
+                    0,
+                    11,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    5,
+                    5,
+                    0,
+                    6,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    6,
+                    5,
+                    0,
+                    85,
+                    0,
+                    10,
+                    4,
+                    3
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    3,
+                    0,
+                    7,
+                    0,
+                    2,
+                    5,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    4,
+                    5
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    26
+                  ]
+                ],
+                "false_turns": 28,
+                "stop_detection": {
+                  "tp": 29,
+                  "fp": 0,
+                  "fn": 1,
+                  "f1": 0.9830508474576272
+                },
+                "near_small_bearing": {
+                  "n": 22,
+                  "forward_correct": 22,
+                  "mode_correct": 17,
+                  "yaw_correct": 14,
+                  "full_noop_predicted": 0
+                },
+                "starting": {
+                  "n": 9,
+                  "forward_correct": 7,
+                  "mode_correct": 8,
+                  "yaw_correct": 7,
+                  "full_noop_predicted": 0
+                },
+                "backward": {
+                  "n": 9,
+                  "forward_correct": 9,
+                  "mode_correct": 9,
+                  "yaw_correct": 8,
+                  "full_noop_predicted": 0
+                },
+                "after_backward": {
+                  "n": 0,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "leave_backward": {
+                  "n": 1,
+                  "forward_correct": 0,
+                  "mode_correct": 1,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "braking": {
+                  "n": 7,
+                  "forward_correct": 4,
+                  "mode_correct": 5,
+                  "yaw_correct": 5,
+                  "full_noop_predicted": 1
+                },
+                "false_backward": {
+                  "negative_frames": 206,
+                  "predicted": 4
+                },
+                "wrong_stop_distance": {
+                  "n": 0,
+                  "values_metres": []
+                }
+              },
+              "teacher_heads": {
+                "all": {
+                  "n": 215,
+                  "head_accuracy": [
+                    0.9069767441860465,
+                    1.0,
+                    0.9209302325581395,
+                    0.627906976744186
+                  ],
+                  "joint_accuracy": 0.6
+                },
+                "turn": {
+                  "n": 102,
+                  "head_accuracy": [
+                    0.8431372549019608,
+                    1.0,
+                    0.8823529411764706,
+                    0.4803921568627451
+                  ],
+                  "joint_accuracy": 0.47058823529411764,
+                  "direction_accuracy": 0.6862745098039216,
+                  "missed_zero": 13,
+                  "absolute_degree_error": 4.676470588235294
+                },
+                "changed": {
+                  "n": 99,
+                  "head_accuracy": [
+                    0.8383838383838383,
+                    1.0,
+                    0.9393939393939394,
+                    0.48484848484848486
+                  ],
+                  "joint_accuracy": 0.46464646464646464
+                },
+                "stop": {
+                  "n": 30,
+                  "head_accuracy": [
+                    0.9666666666666667,
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "joint_accuracy": 0.9666666666666667
+                },
+                "yaw_confusion": [
+                  [
+                    1,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    11
+                  ],
+                  [
+                    0,
+                    11,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    5,
+                    5,
+                    0,
+                    5,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    5,
+                    5,
+                    0,
+                    86,
+                    0,
+                    10,
+                    4,
+                    3
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    3,
+                    0,
+                    7,
+                    0,
+                    2,
+                    5,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    4,
+                    5
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    26
+                  ]
+                ],
+                "false_turns": 27,
+                "stop_detection": {
+                  "tp": 29,
+                  "fp": 0,
+                  "fn": 1,
+                  "f1": 0.9830508474576272
+                },
+                "near_small_bearing": {
+                  "n": 22,
+                  "forward_correct": 22,
+                  "mode_correct": 17,
+                  "yaw_correct": 14,
+                  "full_noop_predicted": 0
+                },
+                "starting": {
+                  "n": 9,
+                  "forward_correct": 7,
+                  "mode_correct": 9,
+                  "yaw_correct": 7,
+                  "full_noop_predicted": 0
+                },
+                "backward": {
+                  "n": 9,
+                  "forward_correct": 9,
+                  "mode_correct": 9,
+                  "yaw_correct": 8,
+                  "full_noop_predicted": 0
+                },
+                "after_backward": {
+                  "n": 0,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "leave_backward": {
+                  "n": 1,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "braking": {
+                  "n": 7,
+                  "forward_correct": 4,
+                  "mode_correct": 6,
+                  "yaw_correct": 6,
+                  "full_noop_predicted": 1
+                },
+                "false_backward": {
+                  "negative_frames": 206,
+                  "predicted": 4
+                },
+                "wrong_stop_distance": {
+                  "n": 0,
+                  "values_metres": []
+                }
+              }
+            },
+            "parent": {
+              "free": {
+                "all": {
+                  "n": 215,
+                  "head_accuracy": [
+                    0.9069767441860465,
+                    1.0,
+                    0.8976744186046511,
+                    0.627906976744186
+                  ],
+                  "joint_accuracy": 0.6
+                },
+                "turn": {
+                  "n": 102,
+                  "head_accuracy": [
+                    0.8431372549019608,
+                    1.0,
+                    0.8529411764705882,
+                    0.49019607843137253
+                  ],
+                  "joint_accuracy": 0.47058823529411764,
+                  "direction_accuracy": 0.7156862745098039,
+                  "missed_zero": 13,
+                  "absolute_degree_error": 4.205882352941177
+                },
+                "changed": {
+                  "n": 99,
+                  "head_accuracy": [
+                    0.8383838383838383,
+                    1.0,
+                    0.8888888888888888,
+                    0.47474747474747475
+                  ],
+                  "joint_accuracy": 0.46464646464646464
+                },
+                "stop": {
+                  "n": 30,
+                  "head_accuracy": [
+                    0.9666666666666667,
+                    1.0,
+                    0.9666666666666667,
+                    0.9666666666666667
+                  ],
+                  "joint_accuracy": 0.9666666666666667
+                },
+                "yaw_confusion": [
+                  [
+                    2,
+                    3,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    9
+                  ],
+                  [
+                    0,
+                    11,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    5,
+                    5,
+                    0,
+                    6,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    6,
+                    5,
+                    0,
+                    85,
+                    0,
+                    10,
+                    4,
+                    3
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    3,
+                    0,
+                    7,
+                    0,
+                    2,
+                    5,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    4,
+                    5
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    26
+                  ]
+                ],
+                "false_turns": 28,
+                "stop_detection": {
+                  "tp": 29,
+                  "fp": 0,
+                  "fn": 1,
+                  "f1": 0.9830508474576272
+                },
+                "near_small_bearing": {
+                  "n": 22,
+                  "forward_correct": 22,
+                  "mode_correct": 17,
+                  "yaw_correct": 14,
+                  "full_noop_predicted": 0
+                },
+                "starting": {
+                  "n": 9,
+                  "forward_correct": 7,
+                  "mode_correct": 8,
+                  "yaw_correct": 7,
+                  "full_noop_predicted": 0
+                },
+                "backward": {
+                  "n": 9,
+                  "forward_correct": 9,
+                  "mode_correct": 9,
+                  "yaw_correct": 8,
+                  "full_noop_predicted": 0
+                },
+                "after_backward": {
+                  "n": 0,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "leave_backward": {
+                  "n": 1,
+                  "forward_correct": 0,
+                  "mode_correct": 1,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "braking": {
+                  "n": 7,
+                  "forward_correct": 4,
+                  "mode_correct": 5,
+                  "yaw_correct": 5,
+                  "full_noop_predicted": 1
+                },
+                "false_backward": {
+                  "negative_frames": 206,
+                  "predicted": 4
+                },
+                "wrong_stop_distance": {
+                  "n": 0,
+                  "values_metres": []
+                }
+              },
+              "teacher_heads": {
+                "all": {
+                  "n": 215,
+                  "head_accuracy": [
+                    0.9069767441860465,
+                    1.0,
+                    0.9209302325581395,
+                    0.627906976744186
+                  ],
+                  "joint_accuracy": 0.6
+                },
+                "turn": {
+                  "n": 102,
+                  "head_accuracy": [
+                    0.8431372549019608,
+                    1.0,
+                    0.8823529411764706,
+                    0.4803921568627451
+                  ],
+                  "joint_accuracy": 0.47058823529411764,
+                  "direction_accuracy": 0.6862745098039216,
+                  "missed_zero": 13,
+                  "absolute_degree_error": 4.676470588235294
+                },
+                "changed": {
+                  "n": 99,
+                  "head_accuracy": [
+                    0.8383838383838383,
+                    1.0,
+                    0.9393939393939394,
+                    0.48484848484848486
+                  ],
+                  "joint_accuracy": 0.46464646464646464
+                },
+                "stop": {
+                  "n": 30,
+                  "head_accuracy": [
+                    0.9666666666666667,
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "joint_accuracy": 0.9666666666666667
+                },
+                "yaw_confusion": [
+                  [
+                    1,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    11
+                  ],
+                  [
+                    0,
+                    11,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    5,
+                    5,
+                    0,
+                    5,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    5,
+                    5,
+                    0,
+                    86,
+                    0,
+                    10,
+                    4,
+                    3
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    3,
+                    0,
+                    7,
+                    0,
+                    2,
+                    5,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    4,
+                    5
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    26
+                  ]
+                ],
+                "false_turns": 27,
+                "stop_detection": {
+                  "tp": 29,
+                  "fp": 0,
+                  "fn": 1,
+                  "f1": 0.9830508474576272
+                },
+                "near_small_bearing": {
+                  "n": 22,
+                  "forward_correct": 22,
+                  "mode_correct": 17,
+                  "yaw_correct": 14,
+                  "full_noop_predicted": 0
+                },
+                "starting": {
+                  "n": 9,
+                  "forward_correct": 7,
+                  "mode_correct": 9,
+                  "yaw_correct": 7,
+                  "full_noop_predicted": 0
+                },
+                "backward": {
+                  "n": 9,
+                  "forward_correct": 9,
+                  "mode_correct": 9,
+                  "yaw_correct": 8,
+                  "full_noop_predicted": 0
+                },
+                "after_backward": {
+                  "n": 0,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "leave_backward": {
+                  "n": 1,
+                  "forward_correct": 0,
+                  "mode_correct": 0,
+                  "yaw_correct": 0,
+                  "full_noop_predicted": 0
+                },
+                "braking": {
+                  "n": 7,
+                  "forward_correct": 4,
+                  "mode_correct": 6,
+                  "yaw_correct": 6,
+                  "full_noop_predicted": 1
+                },
+                "false_backward": {
+                  "negative_frames": 206,
+                  "predicted": 4
+                },
+                "wrong_stop_distance": {
+                  "n": 0,
+                  "values_metres": []
+                }
+              }
+            }
+          }
+        },
+        "episode_prefix": "correction-r42collection-",
+        "elapsed_seconds": 12.058962838724256,
+        "limitation": "TRAIN fit under genuine expert image/action history; not autonomous success. teacher_heads never executed."
+      }
+    },
+    "mechanism_gate": false,
+    "results": {},
+    "metrics": {},
+    "gate_passed": false,
+    "stop": "mechanism_gate_failed",
+    "ledger": [
+      {
+        "stage": "tests",
+        "seconds": 3.626996783539653,
+        "exit_code": 0
+      },
+      {
+        "stage": "fit",
+        "seconds": 37.78777836076915,
+        "exit_code": 0
+      },
+      {
+        "stage": "probe-continuation",
+        "seconds": 13.8505566008389,
+        "exit_code": 0
+      },
+      {
+        "stage": "probe-return",
+        "seconds": 14.158898279070854,
+        "exit_code": 0
+      }
+    ],
+    "seconds": 72.57944801449776,
+    "unchanged": true
+  },
+  "wait": {
+    "started_at": "2026-12-09T04:41:59.758271+00:00",
+    "returned_at": "2026-12-09T04:42:18.782072+00:00",
+    "elapsed_seconds": 19.023848172277212,
+    "trigger": "completion",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 73.64539649896324
+    }
+  },
+  "tests": "16 passed"
+}

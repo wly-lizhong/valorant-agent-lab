@@ -1,0 +1,1005 @@
+{
+  "status": "complete",
+  "frozen": {
+    "source_sha256": "4cc9a98b06957befdd57f5a82105bd8feda5e9be6dc18517f26b74b5ec058c13",
+    "runner_sha256": "7d49e54cdc537f7e42e8dc803c22119e6dcb58b923fef8947854ded430e02380",
+    "checkpoint_sha256": "7786fa5e7920dbb866cee6bb68d56af85a852c4a8e7dfb9fc72e4722546d6f95",
+    "transform": "nonbackward-state-residual-diagnostic-v1",
+    "max_seconds": 1800,
+    "learning_updates": 0,
+    "max_engine_games": 80,
+    "retry_limit": 1,
+    "manifest_sha256": "dfb4aaffce8369879b043c8e96db436cb96401ca0649e77a8766e2e57abe7d52",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "hypothesis": "New global residual interferes with already learned backward mode/yaw; ablate those contributions only when own current forward head selects backward",
+    "promotion": false,
+    "checkpoint_export": false,
+    "goal": "mechanism then old16/new48/dev16 gates; keep every failed diagnostic"
+  },
+  "mechanism": {
+    "passed": true,
+    "backward": {
+      "n": 9,
+      "forward_correct": 7,
+      "mode_correct": 9,
+      "yaw_correct": 7,
+      "full_noop_predicted": 0
+    },
+    "edges": [
+      true,
+      true
+    ],
+    "first_five": 8
+  },
+  "metrics": {
+    "old-train": {
+      "success": 14,
+      "total": 16,
+      "false_arrivals": 0,
+      "max_success_stall": 0.7500100000000005,
+      "failed": [
+        "train-010",
+        "train-007"
+      ]
+    }
+  },
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 5.131137700751424,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-continuation",
+      "seconds": 15.108673581853509,
+      "exit_code": 0
+    },
+    {
+      "stage": "probe-return",
+      "seconds": 15.415323503315449,
+      "exit_code": 0
+    },
+    {
+      "stage": "old-train",
+      "seconds": 115.75507820211351,
+      "exit_code": 0
+    }
+  ],
+  "wait": {
+    "started_at": "2026-12-09T04:18:42.077845+00:00",
+    "returned_at": "2026-12-09T04:21:09.243840+00:00",
+    "wait_seconds": 147.16603436507285,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 152.60603008419275
+    }
+  },
+  "tests": "6 passed",
+  "near_failure": {
+    "rows": [
+      {
+        "id": "train-010",
+        "frames": 194,
+        "first_near": [
+          {
+            "step": 27,
+            "distance": 1.1882440913962435,
+            "action": [
+              1,
+              0,
+              1,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              1,
+              0,
+              1,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 1.0807133856496014
+          },
+          {
+            "step": 28,
+            "distance": 1.1198732777814895,
+            "action": [
+              1,
+              0,
+              1,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              1,
+              0,
+              1,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.9496279002528335
+          },
+          {
+            "step": 29,
+            "distance": 0.9147987916212155,
+            "action": [
+              1,
+              0,
+              1,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              1,
+              0,
+              1,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.8202903808771195
+          },
+          {
+            "step": 30,
+            "distance": 0.8444480236936273,
+            "action": [
+              1,
+              0,
+              1,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              1,
+              0,
+              1,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.6953499273786459
+          },
+          {
+            "step": 31,
+            "distance": 0.6846578156844708,
+            "action": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              1,
+              0,
+              1,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.6156967033452975
+          },
+          {
+            "step": 32,
+            "distance": 0.6192578646561038,
+            "action": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.5943692964528925
+          },
+          {
+            "step": 33,
+            "distance": 0.6111070889732372,
+            "action": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.5943692964528925
+          },
+          {
+            "step": 34,
+            "distance": 0.6108364088806041,
+            "action": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.5943692964528925
+          },
+          {
+            "step": 35,
+            "distance": 0.6109446984102255,
+            "action": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.5943692964528925
+          },
+          {
+            "step": 36,
+            "distance": 0.6102579809597426,
+            "action": [
+              0,
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.5943692964528925
+          },
+          {
+            "step": 37,
+            "distance": 0.6109446984102255,
+            "action": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.5943692964528925
+          },
+          {
+            "step": 38,
+            "distance": 0.6102579809597426,
+            "action": [
+              0,
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.5943692964528925
+          }
+        ],
+        "last": [
+          {
+            "step": 188,
+            "distance": 0.6102579809597426,
+            "action": [
+              0,
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.5943692964528925
+          },
+          {
+            "step": 189,
+            "distance": 0.6109446984102255,
+            "action": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.5943692964528925
+          },
+          {
+            "step": 190,
+            "distance": 0.6102579809597426,
+            "action": [
+              0,
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.5943692964528925
+          },
+          {
+            "step": 191,
+            "distance": 0.6109446984102255,
+            "action": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.5943692964528925
+          },
+          {
+            "step": 192,
+            "distance": 0.6102579809597426,
+            "action": [
+              0,
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              1,
+              8,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.5943692964528925
+          },
+          {
+            "step": 193,
+            "distance": 0.6109446984102255,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.5943692964528925
+          }
+        ]
+      },
+      {
+        "id": "train-007",
+        "frames": 304,
+        "first_near": [
+          {
+            "step": 138,
+            "distance": 1.115761022962853,
+            "action": [
+              1,
+              0,
+              1,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              1,
+              0,
+              1,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 1.0271689780526556
+          },
+          {
+            "step": 139,
+            "distance": 1.0530532892563045,
+            "action": [
+              1,
+              0,
+              1,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              1,
+              0,
+              1,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.893413856556865
+          },
+          {
+            "step": 140,
+            "distance": 0.9018976781493385,
+            "action": [
+              0,
+              0,
+              1,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              1,
+              0,
+              1,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.804765449387329
+          },
+          {
+            "step": 141,
+            "distance": 0.8335125777983244,
+            "action": [
+              0,
+              0,
+              0,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              1,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.7802547587170864
+          },
+          {
+            "step": 142,
+            "distance": 0.7952628346883683,
+            "action": [
+              0,
+              0,
+              0,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              0,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.7802547587170864
+          },
+          {
+            "step": 143,
+            "distance": 0.7952432155647808,
+            "action": [
+              0,
+              0,
+              0,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              0,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.7802547587170864
+          },
+          {
+            "step": 144,
+            "distance": 0.7952355369088095,
+            "action": [
+              0,
+              0,
+              0,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              0,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.7802547587170864
+          },
+          {
+            "step": 145,
+            "distance": 0.7952668150603125,
+            "action": [
+              0,
+              0,
+              0,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              0,
+              7,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.7802547587170864
+          },
+          {
+            "step": 146,
+            "distance": 0.7952967426766073,
+            "action": [
+              0,
+              0,
+              0,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              0,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.7802547587170864
+          },
+          {
+            "step": 147,
+            "distance": 0.7952829454174336,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              0,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.7802547587170864
+          },
+          {
+            "step": 148,
+            "distance": 0.7952829454174336,
+            "action": [
+              0,
+              0,
+              0,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.7802547587170864
+          },
+          {
+            "step": 149,
+            "distance": 0.7952601415293252,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              0,
+              6,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.7802547587170864
+          }
+        ],
+        "last": [
+          {
+            "step": 298,
+            "distance": 0.7952601415293252,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.7802547587170864
+          },
+          {
+            "step": 299,
+            "distance": 0.7952601415293252,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.7802547587170864
+          },
+          {
+            "step": 300,
+            "distance": 0.7952601415293252,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.7802547587170864
+          },
+          {
+            "step": 301,
+            "distance": 0.7952601415293252,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.7802547587170864
+          },
+          {
+            "step": 302,
+            "distance": 0.7952601415293252,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.7802547587170864
+          },
+          {
+            "step": 303,
+            "distance": 0.7952601415293252,
+            "action": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "previous": [
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              0
+            ],
+            "truth_distance": 0.7802547587170864
+          }
+        ]
+      }
+    ],
+    "seconds": 0.39923846162855625
+  }
+}

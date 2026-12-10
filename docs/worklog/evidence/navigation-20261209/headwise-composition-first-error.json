@@ -1,0 +1,16 @@
+{
+  "exit": {
+    "returncode": 1,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 6.567936627194285
+  },
+  "stage": "tests",
+  "learning_updates": 0,
+  "engine_episodes": 0,
+  "root_cause": "Local worktree travel.py still referenced abandoned R88/R89 local_residual module absent from R93r-R98 cloud source tree",
+  "fix": "Patch R93r-R98 frozen travel.py directly with residual_head_composition receipt validation"
+}

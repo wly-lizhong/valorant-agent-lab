@@ -1,0 +1,58 @@
+{
+  "status": "complete",
+  "promoted": false,
+  "learning_updates": 0,
+  "probe_metrics": {
+    "total": 208,
+    "valid": 189,
+    "position_p50": 0.03427724030335614,
+    "position_p95": 0.044283878579933586,
+    "position_max": 0.056301897216478165,
+    "yaw_max": 1.4997559999999908,
+    "old_invalid": 57,
+    "max_abs_height": 3.2999978,
+    "max_spawn_drift": 5.329070518200751e-15,
+    "max_displacement": 0.9070790417696188
+  },
+  "region_sha256": "207d6905c158988ca6f4b62fc09f22d94707bebaf9e20d370679cd1f92ffbcfd",
+  "source_sha256": "701d634146189e4754407d197008e6ffd9f3f5ac549c15a6bfff5e295e4737bc",
+  "runner_sha256": "6defd2022e833a17d62e7bccd961a1729da109146f52d25989f65cc95490379f",
+  "first_exit": {
+    "returncode": 1,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 3.0705710109323263
+  },
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 33.003496784716845
+  },
+  "wait": {
+    "started_at": "2026-12-07T23:02:36.406750+00:00",
+    "next_check_at": "2026-12-07T23:16:34.468319+00:00",
+    "run_id": "r31-localization-recognition/recovery-r1",
+    "pid": 7173,
+    "reason": "completion",
+    "returned_at": "2026-12-07T23:02:36.407070+00:00",
+    "wait_seconds": 0.0002925824373960495,
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 33.003496784716845
+    }
+  },
+  "reason": "one real boundary approach fell to lower floor; no game evaluation or learning admitted",
+  "rejected_region_default_off": true
+}

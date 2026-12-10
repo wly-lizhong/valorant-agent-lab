@@ -1,0 +1,503 @@
+{
+  "status": "complete",
+  "learning_updates": 0,
+  "train_only": true,
+  "manifest_sha256": "233d56d578ae03bfb2db39f477abfb6b76a9e2742837b25685cfee95784234d1",
+  "panel_sha256": "3e5732901846913fe01c4180a3c104f94891670a46fb497e6f415d54e4a59a01",
+  "elapsed_seconds": 9.337504908442497,
+  "limitation": "First-frame expert agreement on trained contrast groups, not unseen or closed-loop performance",
+  "results": [
+    {
+      "name": "parent",
+      "model_sha256": "66b1dd2828a78232005242f703519c9210078cdbdeed3fe2f20ef4b8f86b64b9",
+      "complete_group_correct": 0,
+      "all_same_output_groups": 3,
+      "roles": {
+        "already_at_goal": {
+          "all": {
+            "n": 32,
+            "head_accuracy": [
+              0.9375,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "joint_accuracy": 0.0
+          },
+          "turn": {
+            "n": 0,
+            "head_accuracy": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "joint_accuracy": null,
+            "direction_accuracy": null,
+            "missed_zero": 0,
+            "absolute_degree_error": null
+          },
+          "changed": {
+            "n": 0,
+            "head_accuracy": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "joint_accuracy": null
+          },
+          "stop": {
+            "n": 32,
+            "head_accuracy": [
+              0.9375,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "joint_accuracy": 0.0
+          },
+          "false_turns": 32,
+          "stop_detection": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 32,
+            "f1": 0.0
+          }
+        },
+        "alternative_train_goal": {
+          "all": {
+            "n": 32,
+            "head_accuracy": [
+              0.90625,
+              1.0,
+              0.875,
+              0.84375
+            ],
+            "joint_accuracy": 0.65625
+          },
+          "turn": {
+            "n": 31,
+            "head_accuracy": [
+              0.9032258064516129,
+              1.0,
+              0.8709677419354839,
+              0.8709677419354839
+            ],
+            "joint_accuracy": 0.6774193548387096,
+            "direction_accuracy": 0.8709677419354839,
+            "missed_zero": 0,
+            "absolute_degree_error": 2.838709677419355
+          },
+          "changed": {
+            "n": 32,
+            "head_accuracy": [
+              0.90625,
+              1.0,
+              0.875,
+              0.84375
+            ],
+            "joint_accuracy": 0.65625
+          },
+          "stop": {
+            "n": 0,
+            "head_accuracy": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "joint_accuracy": null
+          },
+          "false_turns": 1,
+          "stop_detection": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "f1": 0.0
+          }
+        },
+        "original_train_goal": {
+          "all": {
+            "n": 32,
+            "head_accuracy": [
+              0.96875,
+              1.0,
+              1.0,
+              0.9375
+            ],
+            "joint_accuracy": 0.9375
+          },
+          "turn": {
+            "n": 32,
+            "head_accuracy": [
+              0.96875,
+              1.0,
+              1.0,
+              0.9375
+            ],
+            "joint_accuracy": 0.9375,
+            "direction_accuracy": 0.96875,
+            "missed_zero": 0,
+            "absolute_degree_error": 1.0
+          },
+          "changed": {
+            "n": 32,
+            "head_accuracy": [
+              0.96875,
+              1.0,
+              1.0,
+              0.9375
+            ],
+            "joint_accuracy": 0.9375
+          },
+          "stop": {
+            "n": 0,
+            "head_accuracy": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "joint_accuracy": null
+          },
+          "false_turns": 0,
+          "stop_detection": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "old",
+      "model_sha256": "eed20f6849e9c21bf298db1cf8ebf14a37cee2e25d199b46b85554f9392402a5",
+      "complete_group_correct": 0,
+      "all_same_output_groups": 1,
+      "roles": {
+        "already_at_goal": {
+          "all": {
+            "n": 32,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "joint_accuracy": 0.0
+          },
+          "turn": {
+            "n": 0,
+            "head_accuracy": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "joint_accuracy": null,
+            "direction_accuracy": null,
+            "missed_zero": 0,
+            "absolute_degree_error": null
+          },
+          "changed": {
+            "n": 0,
+            "head_accuracy": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "joint_accuracy": null
+          },
+          "stop": {
+            "n": 32,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "joint_accuracy": 0.0
+          },
+          "false_turns": 32,
+          "stop_detection": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 32,
+            "f1": 0.0
+          }
+        },
+        "alternative_train_goal": {
+          "all": {
+            "n": 32,
+            "head_accuracy": [
+              0.9375,
+              1.0,
+              0.875,
+              0.84375
+            ],
+            "joint_accuracy": 0.6875
+          },
+          "turn": {
+            "n": 31,
+            "head_accuracy": [
+              0.9354838709677419,
+              1.0,
+              0.8709677419354839,
+              0.8709677419354839
+            ],
+            "joint_accuracy": 0.7096774193548387,
+            "direction_accuracy": 0.8709677419354839,
+            "missed_zero": 0,
+            "absolute_degree_error": 2.838709677419355
+          },
+          "changed": {
+            "n": 32,
+            "head_accuracy": [
+              0.9375,
+              1.0,
+              0.875,
+              0.84375
+            ],
+            "joint_accuracy": 0.6875
+          },
+          "stop": {
+            "n": 0,
+            "head_accuracy": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "joint_accuracy": null
+          },
+          "false_turns": 1,
+          "stop_detection": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "f1": 0.0
+          }
+        },
+        "original_train_goal": {
+          "all": {
+            "n": 32,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.96875
+            ],
+            "joint_accuracy": 0.96875
+          },
+          "turn": {
+            "n": 32,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.96875
+            ],
+            "joint_accuracy": 0.96875,
+            "direction_accuracy": 1.0,
+            "missed_zero": 0,
+            "absolute_degree_error": 0.25
+          },
+          "changed": {
+            "n": 32,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              0.96875
+            ],
+            "joint_accuracy": 0.96875
+          },
+          "stop": {
+            "n": 0,
+            "head_accuracy": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "joint_accuracy": null
+          },
+          "false_turns": 0,
+          "stop_detection": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "contrasts",
+      "model_sha256": "11ff4e3b86fd1e8794b1861e9e21a132b643dd77ce8cdbb65141dc3fa8fe4026",
+      "complete_group_correct": 15,
+      "all_same_output_groups": 0,
+      "roles": {
+        "already_at_goal": {
+          "all": {
+            "n": 32,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              0.96875,
+              0.59375
+            ],
+            "joint_accuracy": 0.59375
+          },
+          "turn": {
+            "n": 0,
+            "head_accuracy": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "joint_accuracy": null,
+            "direction_accuracy": null,
+            "missed_zero": 0,
+            "absolute_degree_error": null
+          },
+          "changed": {
+            "n": 0,
+            "head_accuracy": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "joint_accuracy": null
+          },
+          "stop": {
+            "n": 32,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              0.96875,
+              0.59375
+            ],
+            "joint_accuracy": 0.59375
+          },
+          "false_turns": 13,
+          "stop_detection": {
+            "tp": 19,
+            "fp": 0,
+            "fn": 13,
+            "f1": 0.7450980392156863
+          }
+        },
+        "alternative_train_goal": {
+          "all": {
+            "n": 32,
+            "head_accuracy": [
+              0.9375,
+              1.0,
+              0.9375,
+              0.9375
+            ],
+            "joint_accuracy": 0.875
+          },
+          "turn": {
+            "n": 31,
+            "head_accuracy": [
+              0.9354838709677419,
+              1.0,
+              0.9354838709677419,
+              0.9354838709677419
+            ],
+            "joint_accuracy": 0.8709677419354839,
+            "direction_accuracy": 0.9354838709677419,
+            "missed_zero": 2,
+            "absolute_degree_error": 0.7741935483870968
+          },
+          "changed": {
+            "n": 32,
+            "head_accuracy": [
+              0.9375,
+              1.0,
+              0.9375,
+              0.9375
+            ],
+            "joint_accuracy": 0.875
+          },
+          "stop": {
+            "n": 0,
+            "head_accuracy": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "joint_accuracy": null
+          },
+          "false_turns": 0,
+          "stop_detection": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "f1": 0.0
+          }
+        },
+        "original_train_goal": {
+          "all": {
+            "n": 32,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              0.96875,
+              0.96875
+            ],
+            "joint_accuracy": 0.96875
+          },
+          "turn": {
+            "n": 32,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              0.96875,
+              0.96875
+            ],
+            "joint_accuracy": 0.96875,
+            "direction_accuracy": 0.96875,
+            "missed_zero": 1,
+            "absolute_degree_error": 0.375
+          },
+          "changed": {
+            "n": 32,
+            "head_accuracy": [
+              1.0,
+              1.0,
+              0.96875,
+              0.96875
+            ],
+            "joint_accuracy": 0.96875
+          },
+          "stop": {
+            "n": 0,
+            "head_accuracy": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "joint_accuracy": null
+          },
+          "false_turns": 0,
+          "stop_detection": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "f1": 0.0
+          }
+        }
+      }
+    }
+  ]
+}

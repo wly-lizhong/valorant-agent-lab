@@ -1,3 +1,7 @@
+**2026-12-10 纯学习连续目标导航锁步全分级门通关与阶段总结（R130 / `v20-v17`，`gate_passed = True`）：** [R01–R130阶段总结与八条核心经验](docs/research/navigation-direct-goal-r130-summary-20261210.md) · [2026-12-10工作记录](docs/worklog/2026-12-10.md) · [当前状态](docs/worklog/STATUS.md) · [通关证据JSON](docs/worklog/evidence/navigation-20261210/r130-stat-turn-head0-straight-cruise-antiphase-gate-v20-v17.json) · [导航独立研发分支 `wly_navigation_direct_goal_20261210`](https://github.com/wly-lizhong/valorant-agent-lab/tree/wly_navigation_direct_goal_20261210)（[固定提交快照 `e86b180`](https://github.com/wly-lizhong/valorant-agent-lab/tree/e86b180651410187a5018008e6a6861c86c3d989)）。
+
+纯学习导航模型 `R130` 在完全不消费外部 A\* 路点或规则救援的模型独立口径下，达成 7 组机制探针全满分、`old-train` **16/16**（`0.75s`、`321.5°`）、`new-train` **48/48**（保 R54 `42/42`、`1.50s`）、独立留出 `dev` **15/16**（保 `e40` `13/13`、`0.80s`、`308.0°`、0 假到达 / 0 规则介入）。本次在主分支仅同步共享工作记录、阶段总结与小型证据 JSON，保留本分支原有代码与运行说明不变；新版纯学习导航完整源码、脚本与 42 项单测位于独立分支 [`wly_navigation_direct_goal_20261210`](https://github.com/wly-lizhong/valorant-agent-lab/tree/wly_navigation_direct_goal_20261210)。下方旧进展按各自日期阅读。
+
 **2026-12-07 日志与分析更新：** [工作记录](docs/worklog/2026-12-07.md) · [当前状态](docs/worklog/STATUS.md) · [导航方案与首批结果](docs/research/navigation-20261206/README.md) · [独立复核](docs/research/navigation-batch-review-20261207.md) · [Windows工程结果](docs/research/navigation-windows-engineering-20261207.md)。
 
 本次只同步文档、小型证据和3份短回放，保留本分支原有代码。新版导航源码/启动器/依赖及模型未随本次发布；文中的“本机可试玩”指维护者已有环境。Windows兼容3/3为慢放，真实实时仍未通过；规则A与冻结B+公共恢复的成绩分别记录，B未晋升。下方旧进展按各自日期阅读。

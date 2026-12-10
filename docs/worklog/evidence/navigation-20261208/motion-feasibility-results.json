@@ -1,0 +1,227 @@
+{
+  "status": "complete",
+  "policy_updates": 0,
+  "diagnostic_classifier_updates": 800,
+  "engine_episodes": 0,
+  "manifest_sha256": "cd8c4033759b270ddf33a7ab5f57e58b22da8077f4f642c6a5f7bebcb46b6d59",
+  "descriptor_sha256": "6797d19e015d9c729b75297cf9f798fd524133e0c9ec487a186988cbb6056ee4",
+  "feature_version": "visible-motion-diagnostic-v1",
+  "feature_seconds": 62.771366849541664,
+  "seconds": 68.33122459799051,
+  "folds": [
+    {
+      "held_group": "train-r38-source-011",
+      "mode": "fused",
+      "train": {
+        "positive_frames": 4,
+        "positive_correct": 4,
+        "negative_frames": 14096,
+        "false_positive": 40,
+        "positive_probabilities": [
+          0.9956105351448059,
+          0.9981285929679871,
+          0.9980789422988892,
+          0.9914215207099915
+        ],
+        "negative_max": 0.9893715381622314,
+        "false_positive_fraction": 0.0028376844494892167
+      },
+      "held": {
+        "positive_frames": 5,
+        "positive_correct": 5,
+        "negative_frames": 2893,
+        "false_positive": 14,
+        "positive_probabilities": [
+          0.9512097835540771,
+          0.8762829899787903,
+          0.8053610324859619,
+          0.8503286838531494,
+          0.666358232498169
+        ],
+        "negative_max": 0.9479976296424866,
+        "false_positive_fraction": 0.004839267196681645
+      },
+      "first_held_positive": {
+        "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+        "frame": 73,
+        "probability": 0.9512097835540771,
+        "predicted": true
+      },
+      "updates": 200,
+      "seconds": 1.9235671386122704,
+      "loss": 0.10313896089792252
+    },
+    {
+      "held_group": "train-r38-source-011",
+      "mode": "fused_plus_visible_motion",
+      "train": {
+        "positive_frames": 4,
+        "positive_correct": 4,
+        "negative_frames": 14096,
+        "false_positive": 23,
+        "positive_probabilities": [
+          0.9964744448661804,
+          0.9982258677482605,
+          0.9980714917182922,
+          0.9930849075317383
+        ],
+        "negative_max": 0.9901435375213623,
+        "false_positive_fraction": 0.0016316685584562996
+      },
+      "held": {
+        "positive_frames": 5,
+        "positive_correct": 5,
+        "negative_frames": 2893,
+        "false_positive": 10,
+        "positive_probabilities": [
+          0.9763877391815186,
+          0.921146035194397,
+          0.8688767552375793,
+          0.8977855443954468,
+          0.7582808136940002
+        ],
+        "negative_max": 0.9635246992111206,
+        "false_positive_fraction": 0.0034566194262011752
+      },
+      "first_held_positive": {
+        "episode": "correction-r42collection-fresh-r38-011-blocked-motion",
+        "frame": 73,
+        "probability": 0.9763877391815186,
+        "predicted": true
+      },
+      "updates": 200,
+      "seconds": 1.075199406594038,
+      "loss": 0.1020091101527214
+    },
+    {
+      "held_group": "train-r38-source-013",
+      "mode": "fused",
+      "train": {
+        "positive_frames": 5,
+        "positive_correct": 5,
+        "negative_frames": 14080,
+        "false_positive": 42,
+        "positive_probabilities": [
+          0.995595395565033,
+          0.9972901344299316,
+          0.9955222606658936,
+          0.991157591342926,
+          0.9926528930664062
+        ],
+        "negative_max": 0.992315411567688,
+        "false_positive_fraction": 0.0029829545454545456
+      },
+      "held": {
+        "positive_frames": 4,
+        "positive_correct": 4,
+        "negative_frames": 2909,
+        "false_positive": 23,
+        "positive_probabilities": [
+          0.9880452752113342,
+          0.9445058703422546,
+          0.973535418510437,
+          0.7530455589294434
+        ],
+        "negative_max": 0.9472535848617554,
+        "false_positive_fraction": 0.007906497078033689
+      },
+      "first_held_positive": {
+        "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+        "frame": 85,
+        "probability": 0.9880452752113342,
+        "predicted": true
+      },
+      "updates": 200,
+      "seconds": 1.1322660520672798,
+      "loss": 0.10434841364622116
+    },
+    {
+      "held_group": "train-r38-source-013",
+      "mode": "fused_plus_visible_motion",
+      "train": {
+        "positive_frames": 5,
+        "positive_correct": 5,
+        "negative_frames": 14080,
+        "false_positive": 21,
+        "positive_probabilities": [
+          0.995974600315094,
+          0.9978296160697937,
+          0.9965198040008545,
+          0.9929583072662354,
+          0.9940272569656372
+        ],
+        "negative_max": 0.992004930973053,
+        "false_positive_fraction": 0.0014914772727272728
+      },
+      "held": {
+        "positive_frames": 4,
+        "positive_correct": 4,
+        "negative_frames": 2909,
+        "false_positive": 16,
+        "positive_probabilities": [
+          0.9900318384170532,
+          0.9666364192962646,
+          0.981386125087738,
+          0.8222213387489319
+        ],
+        "negative_max": 0.9655278325080872,
+        "false_positive_fraction": 0.005500171880371262
+      },
+      "first_held_positive": {
+        "episode": "correction-r42collection-fresh-r38-013-blocked-motion",
+        "frame": 85,
+        "probability": 0.9900318384170532,
+        "predicted": true
+      },
+      "updates": 200,
+      "seconds": 1.1633931621909142,
+      "loss": 0.10264858603477478
+    }
+  ],
+  "threshold": 0.5,
+  "maximum_negative_fpr": 0.001,
+  "frozen": {
+    "source_sha256": "1ac127f928aafb995dbf108eee5ac6dd7235bf5ee8b1f92d3d328af5ccce1aab",
+    "runner_sha256": "46f521b1d0e00c4298fdfc4df5d6dc1b110441942919cc3b66af8eab5daf486f",
+    "parent_run": "r43-blockage-correction-fit",
+    "max_seconds": 600,
+    "policy_updates": 0,
+    "diagnostic_classifier_max_updates": 800,
+    "engine_episodes": 0,
+    "retry_limit": 1,
+    "comparison": "frozen fusion vs fusion plus 8 causal public motion features",
+    "folds": 2,
+    "threshold": 0.5,
+    "negative_fpr_limit": 0.001
+  },
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 0.46614203974604607,
+      "exit_code": 0
+    },
+    {
+      "stage": "audit",
+      "seconds": 70.7957870438695,
+      "exit_code": 0
+    }
+  ],
+  "wait": {
+    "run_id": "r46-motion-feasibility",
+    "wait_started_at": "2026-12-08T02:58:42.610099+00:00",
+    "planned_check_at": "2026-12-08T03:06:37.489614+00:00",
+    "checks": "exit marker and owned PID only",
+    "returned_at": "2026-12-08T02:58:50.619815+00:00",
+    "wait_seconds": 8.009748,
+    "trigger_reason": "completion_marker",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 72.29399492405355
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "status": "complete",
+  "frozen": {
+    "source_sha256": "d30f15a6632ace191bab978b29509e7db7e05d775f7fad6a5b378d49176348fe",
+    "runner_sha256": "361f5afd128162c4d8bb5cd8b8a169efb181ce85aca12d149874a122631c49bb",
+    "model_sha256": "591e099bbd47e37adfd07e273ad3d654dcf6e1a42dd0f31909c417de372f476d",
+    "manifest_sha256": "6befc02f64f1051b87c26f4cd342822a48bc8f10ec9c45216cb5a93c72c367a6",
+    "region_sha256": "5d43d3a6f4d483ceaf0103b3c1c13c4c3d694d80f7fcced98dc3c4adab9bf180",
+    "engine_sha256": "0539f214394a6a517ecbe050cbd3a61b1c81ad8f000a0b134468aae003c2651d",
+    "panel_sha256": "dbe9cdd26f7ad33eded1778141c324d9d52f67e88fd31c634e94e9d845b7444c",
+    "qualification_sha256": "bab0e14d940ecff265860eb2fb76fe01eda130841d365b4f356733f6a42c8f02",
+    "max_seconds": 400,
+    "learning_updates": 0,
+    "max_context_games": 1,
+    "max_teacher_games": 1,
+    "retry_limit": 1,
+    "selection": "first real stationary alternating turn loop or premature stop; train only",
+    "teacher": "qualified conservative continuous A; actual atomic offline handoff",
+    "new_labels": "only independently passing executed teacher suffix; policy prefix stays unexpert",
+    "goal": "repair coverage after actual candidate drift, not freeze every old action"
+  },
+  "counts": [
+    {
+      "id": "correction-r104-fresh-r38-012-premature-stop",
+      "sha256": "09605ad0b61d2d6f8f937598b393a2fdbb89c8be7631c41832715580a5d12a36",
+      "prefix_frames": 44,
+      "expert_frames": 14,
+      "active_expert_frames": 2,
+      "first_expert_frame": 44,
+      "first_expert_action": [
+        1,
+        0,
+        1,
+        4,
+        4,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "manifest_sha256": "2b82a742d1064c3b5aa51889bb5ba23be1f5fa9e4fe70802d876a2e3e565cc69",
+  "total_episodes": 373,
+  "collection_gate": true,
+  "learning_updates": 0,
+  "model_independent_success": false,
+  "seconds": 61.15178254805505,
+  "wait": {
+    "started_at": "2026-12-09T11:50:27.545825+00:00",
+    "returned_at": "2026-12-09T11:51:05.462413+00:00",
+    "wait_seconds": 37.90600000000268,
+    "reason": "completed",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 61.15178254805505
+    }
+  },
+  "suffixes": [
+    {
+      "id": "correction-r104-fresh-r38-012-premature-stop",
+      "strict_success": true,
+      "false_arrival": false,
+      "cut": 44,
+      "suffix_elapsed_seconds": 0.7499994000000001,
+      "longest_no_displacement_seconds": 0.5499995000000002,
+      "parking_error_metres": 0.3568542171233951,
+      "total_absolute_turn_degrees": 0.9999500000000126,
+      "replay_verified": true,
+      "expert_admitted": true
+    }
+  ]
+}

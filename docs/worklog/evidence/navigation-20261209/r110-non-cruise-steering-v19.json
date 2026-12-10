@@ -1,0 +1,191 @@
+{
+  "round": "r110-r107-non-cruise-autoregressive-steering-v19",
+  "worklog_id": "WL-20261209-E44",
+  "settled_at": "2026-12-09T13:55:19.430665+00:00",
+  "status": "rejected-hard-gating-splits-turn-direction-across-stop-move-boundary",
+  "stop": "new_state_gate_failed",
+  "gate_passed": false,
+  "optimizer_updates": 0,
+  "engine_episodes": 64,
+  "checkpoint_sha256": "57197f039a5a1dda20f338b462954dc7f36d25157ec9c833943fce1f126f30c6",
+  "parent_v17_sha256": "88bba0817e9d14b04a0c3ba7780e3d31d65a713a3ad2aed021aeca9e7887100a",
+  "root_v12_sha256": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+  "total_seconds": 563.4203332234174,
+  "gpu_eval": {
+    "mean_percent": 21.77,
+    "max_memory_mib": 710.0
+  },
+  "disk_free_gib": 31.77,
+  "mechanism_gate": {
+    "passed": true,
+    "backward": {
+      "n": 9,
+      "forward_correct": 9,
+      "mode_correct": 9,
+      "yaw_correct": 8,
+      "full_noop_predicted": 0
+    },
+    "opposite_yaw": 2
+  },
+  "current_gate": {
+    "r96_first_move": [
+      true,
+      true
+    ],
+    "r104_first_move": [
+      true
+    ]
+  },
+  "metrics": {
+    "old-train": {
+      "success": 16,
+      "completed": 16,
+      "parent_success": 16,
+      "retained": 16,
+      "lost": [],
+      "gained": [],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.7999992999999996,
+      "max_success_turn": 320.49916399999995
+    },
+    "new-train": {
+      "success": 42,
+      "completed": 48,
+      "parent_success": 42,
+      "retained": 39,
+      "lost": [
+        "fresh-r38-003",
+        "fresh-r38-005",
+        "fresh-r38-015"
+      ],
+      "gained": [
+        "fresh-r38-013",
+        "fresh-r38-030",
+        "fresh-r38-039"
+      ],
+      "false_arrivals": 0,
+      "rule_interventions": 0,
+      "max_success_stall": 0.8500038999999999,
+      "max_success_turn": 399.9996768000002
+    }
+  },
+  "paired_control": {
+    "vs_r54": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-003",
+          "fresh-r38-005",
+          "fresh-r38-015"
+        ],
+        "gained": [
+          "fresh-r38-013",
+          "fresh-r38-030",
+          "fresh-r38-039"
+        ],
+        "old_success": 42,
+        "new_success": 42
+      }
+    },
+    "vs_r93": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-002",
+          "fresh-r38-003",
+          "fresh-r38-005",
+          "fresh-r38-011",
+          "fresh-r38-015",
+          "fresh-r38-019"
+        ],
+        "gained": [
+          "fresh-r38-007",
+          "fresh-r38-021"
+        ],
+        "old_success": 46,
+        "new_success": 42
+      }
+    },
+    "vs_r101": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-002",
+          "fresh-r38-003",
+          "fresh-r38-005",
+          "fresh-r38-011",
+          "fresh-r38-015",
+          "fresh-r38-019"
+        ],
+        "gained": [
+          "fresh-r38-012"
+        ],
+        "old_success": 47,
+        "new_success": 42
+      }
+    },
+    "vs_r107": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-002",
+          "fresh-r38-003",
+          "fresh-r38-005",
+          "fresh-r38-011",
+          "fresh-r38-015",
+          "fresh-r38-019"
+        ],
+        "gained": [],
+        "old_success": 48,
+        "new_success": 42
+      }
+    },
+    "vs_e40": {
+      "old-train": {
+        "lost": [],
+        "gained": [],
+        "old_success": 16,
+        "new_success": 16
+      },
+      "new-train": {
+        "lost": [
+          "fresh-r38-003",
+          "fresh-r38-005",
+          "fresh-r38-015"
+        ],
+        "gained": [
+          "fresh-r38-010",
+          "fresh-r38-013",
+          "fresh-r38-030",
+          "fresh-r38-039"
+        ],
+        "old_success": 41,
+        "new_success": 42
+      }
+    }
+  },
+  "attribution": "Zero-update hard gating (heads.1..3 active iff chosen[0]!=1) passed all 6 probes (R56 10/10, opposite_yaw=2) and reduced old-train max turn from 372.5deg to 320.5deg (16/16, 0.80s stall), confirming cruise-phase heads.1..3 is indeed the source of turn inflation. However new-train dropped to 42/48 (0.85s max stall) because hard-switching between R107 steering at step 0 (chosen[0]==0, e.g. 003 turn right yaw=8) and R54 steering at step 1 (chosen[0]==1, turn left yaw=0) splits 180deg turn direction across the stop->move boundary and breaks co-adaptation on 005/015. Closed post-hoc hard gating; steering must remain one continuous policy warm-calibrated from R107.",
+  "dev_consumed": false,
+  "promoted": false
+}

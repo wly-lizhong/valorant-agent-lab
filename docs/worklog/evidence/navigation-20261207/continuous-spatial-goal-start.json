@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-12-07T19:29:05.410802+08:00",
+  "source_identity": "f76b41480d8e23051506bfb671a0900b22bcdabc15864fb4307cb54c01486f47",
+  "preflight": {
+    "status": "complete",
+    "tests_exit": 0,
+    "parent_unchanged": true,
+    "parent_parameters_identical": true,
+    "initial_logits_identical": true,
+    "actual_history_state_identical": true,
+    "diagnostic_optimizer_updates": 0,
+    "results": [
+      {
+        "name": "raw",
+        "loss": 0.005545121617615223,
+        "goal_gradient_norm": 0.02359808050096035,
+        "schema": "navigation-direct-goal-v1"
+      },
+      {
+        "name": "spatial",
+        "loss": 0.005545121617615223,
+        "goal_gradient_norm": 4.33055502071511e-05,
+        "schema": "navigation-direct-goal-v4"
+      }
+    ],
+    "elapsed_seconds": 11.577931864187121
+  },
+  "start": {
+    "pid": 4135641,
+    "run": "r09-spatial-goal",
+    "stage": "paired_training",
+    "started_at": "2026-12-07T11:28:34.588539+00:00",
+    "next_check_at": "2026-12-07T12:08:34.588539+00:00",
+    "guard_seconds": 4400,
+    "preflight_seconds": 13.092217724770308
+  },
+  "first_updates": 40,
+  "not_ability_acceptance": true
+}

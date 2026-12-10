@@ -1,0 +1,114 @@
+{
+  "launch": {
+    "pid": 12912,
+    "started_at": "2026-12-08T00:06:09.845557+00:00",
+    "source_sha256": "2ffc0e42eadc50223a9716996c9566b20544443260c72f2b2f90e1edbc41b658",
+    "runner_sha256": "69d70e4afa9fd2fdbd1a70d8c3fd5d51f93d27df43cb756cc931ffd0c0054c0e",
+    "guard_seconds": 898,
+    "learning_updates": 0,
+    "recovery_index": 1
+  },
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 245.21386229619384
+  },
+  "wait": {
+    "wait_started_at": "2026-12-08T00:07:04.573079+00:00",
+    "planned_check_at": "2026-12-08T00:16:09.845557+00:00",
+    "run_id": "r35-parent-visitation-audit/recovery-r1",
+    "checks": "exit marker and owned PID only",
+    "returned_at": "2026-12-08T00:10:15.791336+00:00",
+    "wait_seconds": 191.21829,
+    "trigger_reason": "completion_marker",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 245.21386229619384
+    }
+  },
+  "preparation": {
+    "previous_compute_seconds": 1.2650290541350842,
+    "recovery_preparation_seconds": 0.016928428784012794,
+    "recovery_index": 1,
+    "max_recoveries": 1,
+    "total_batch_limit_seconds": 900
+  },
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 0.41621726751327515,
+      "exit_code": 0
+    },
+    {
+      "stage": "parent-visitation",
+      "seconds": 243.27388021349907,
+      "exit_code": 0
+    }
+  ],
+  "gpu": {
+    "tests": {
+      "samples": 1,
+      "mean": 0.0,
+      "peak_memory_mib": 69.0
+    },
+    "parent-visitation": {
+      "samples": 222,
+      "mean": 25.23873873873874,
+      "peak_memory_mib": 759.0
+    }
+  },
+  "diagnostic_gate": false,
+  "learning_updates": 0,
+  "source_unchanged": true,
+  "models_unchanged": true,
+  "compute_seconds": 246.49581977911294,
+  "summary": {
+    "completed": 32,
+    "success": 16,
+    "qualified": 16,
+    "reference_frames": 335,
+    "expert_frames": 0,
+    "source_panel_sha256": "439d2f24107dbbcce975541bdc70b2c690d83a99fbb52dae7b36ba354d2ff6d4",
+    "reference_manifest_sha256": "edd5388703f3160cbb3067b5c8809ea22b2317f779535547ad6fc746fabf9836"
+  },
+  "model_sha256": {
+    "parent": "69d5e71294694a8cd99f6e385062dd45f129f1cc1ec5777d51715113ce88b84b",
+    "anchor": "977b2e4ae1ed13123b83c66b33945492bcdf51ceb374ecdf96456b3b90653cfa",
+    "coverage": "cc1adf39ec22deb9d8068b486c3acf7a978284a6915ce37e2553588219248dba"
+  },
+  "aggregate": {
+    "parent": {
+      "frames": 335,
+      "agreement": 1.0,
+      "different_frames": 0,
+      "forward_to_noop": 0,
+      "mean_forward_kl": 0.0
+    },
+    "anchor": {
+      "frames": 335,
+      "agreement": 0.9104477611940298,
+      "different_frames": 30,
+      "forward_to_noop": 3,
+      "mean_forward_kl": 0.08940592809819682
+    },
+    "coverage": {
+      "frames": 335,
+      "agreement": 0.8805970149253731,
+      "different_frames": 40,
+      "forward_to_noop": 4,
+      "mean_forward_kl": 0.1199591306355771
+    }
+  },
+  "default_changed": false,
+  "promotion": false,
+  "limitation": "Short TRAIN parent visitation; candidate shadows do not execute. No proof for long dev histories."
+}

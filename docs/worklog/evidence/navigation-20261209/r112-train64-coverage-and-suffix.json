@@ -1,0 +1,163 @@
+{
+  "round": "r112-r107-train64-unseen-coverage-and-suffix",
+  "worklog_id": "WL-20261209-E46",
+  "settled_at": "2026-12-09T14:43:32.348032+00:00",
+  "status": "complete-62of64-unseen-train-2-atomic-suffixes-admitted",
+  "gate_passed": false,
+  "not_model_promotion": true,
+  "evaluated_checkpoint_sha256": "88bba0817e9d14b04a0c3ba7780e3d31d65a713a3ad2aed021aeca9e7887100a",
+  "source_sha256": "0781337239eb3a429a6f67aecdcd4bf4b24bd3c265d93742980b54ee50ac9f86",
+  "runner_sha256": "47d2c9a5212eeb1c225b5202714a358cc7aa6a3493ab2e10ba67d01137197abc",
+  "panel64_sha256": "bd7bb2a7df615355cc533cf455a7eb52bfed10d17b802718dcd65e5965801021",
+  "parent_manifest_sha256": "2b82a742d1064c3b5aa51889bb5ba23be1f5fa9e4fe70802d876a2e3e565cc69",
+  "new_manifest_sha256": "a16977f6662b321f64c4cecf8b8cc1dcae94d0a5ef06a7607b9046f368097b77",
+  "total_episodes": 375,
+  "learning_updates": 0,
+  "total_seconds": 469.49938931688666,
+  "ledger": [
+    {
+      "stage": "contexts",
+      "seconds": 417.83443505875766,
+      "exit_code": 0
+    },
+    {
+      "stage": "collection",
+      "seconds": 50.08902806788683,
+      "exit_code": 0
+    }
+  ],
+  "gpu": {
+    "mean_percent": 20.14,
+    "max_percent": 31.0,
+    "max_memory_mib": 709.0
+  },
+  "disk_free_gib": 31.16,
+  "train64": {
+    "completed": 64,
+    "success": 62,
+    "false_arrivals": 0,
+    "max_success_stall_s": 0.8,
+    "max_success_turn_deg": 368.0,
+    "family_breakdown": {
+      "branch-0": {
+        "success": 17,
+        "total": 17
+      },
+      "branch-1": {
+        "success": 16,
+        "total": 17
+      },
+      "branch-2": {
+        "success": 7,
+        "total": 7
+      },
+      "branch-3": {
+        "success": 8,
+        "total": 8
+      },
+      "midroute-goal-change": {
+        "success": 8,
+        "total": 8
+      },
+      "real-action-deviation": {
+        "success": 6,
+        "total": 7
+      }
+    },
+    "high_turn_success_count": 1,
+    "high_turn_success": [
+      {
+        "id": "train-017",
+        "family": "branch-1",
+        "turn_deg": 368.0,
+        "stall_s": 0.7,
+        "err_m": 0.2084
+      }
+    ],
+    "long_stall_success_count": 0,
+    "long_stall_success": [],
+    "failed_count": 2,
+    "recoverable_failed_count": 2,
+    "selected_for_collection": [
+      "train-005",
+      "train-055"
+    ],
+    "remaining_uncollected_recoverable": [],
+    "failed_audit": [
+      {
+        "id": "train-005",
+        "family": "branch-1",
+        "reason": "translation_stall_8s",
+        "err_m": 0.5678,
+        "stall_s": 8.15,
+        "turn_deg": 165.0,
+        "oscillation_or_stall_cuts": [
+          [
+            "premature-stop",
+            120
+          ]
+        ],
+        "post_backward_cuts": []
+      },
+      {
+        "id": "train-055",
+        "family": "real-action-deviation",
+        "reason": "translation_stall_8s",
+        "err_m": 0.5329,
+        "stall_s": 8.1,
+        "turn_deg": 297.5,
+        "oscillation_or_stall_cuts": [
+          [
+            "premature-stop",
+            49
+          ]
+        ],
+        "post_backward_cuts": []
+      }
+    ]
+  },
+  "admitted_counts": [
+    {
+      "id": "correction-r112-train-005-premature-stop",
+      "sha256": "a9fae89b79b7ccf76c387043a1dc38c62d2a6936be50f02529f1445cb3c8a7cc",
+      "source_id": "train-005",
+      "trigger": "premature-stop",
+      "family": "branch-1",
+      "prefix_frames": 120,
+      "expert_frames": 14,
+      "active_expert_frames": 2,
+      "first_expert_frame": 120,
+      "first_expert_action": [
+        1,
+        0,
+        1,
+        7,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "correction-r112-train-055-premature-stop",
+      "sha256": "f0e8057c00a906f7827cc37c0f4fbfcf01f076594c0a618b6fc875f80825d942",
+      "source_id": "train-055",
+      "trigger": "premature-stop",
+      "family": "real-action-deviation",
+      "prefix_frames": 49,
+      "expert_frames": 108,
+      "active_expert_frames": 93,
+      "first_expert_frame": 49,
+      "first_expert_action": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

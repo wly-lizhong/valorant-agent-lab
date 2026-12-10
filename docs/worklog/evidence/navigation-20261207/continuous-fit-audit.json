@@ -1,0 +1,753 @@
+{
+  "tiny_fit": {
+    "status": "complete",
+    "purpose": "train_pipeline_diagnostic",
+    "stop_reason": "tiny_fit_gate_twice",
+    "updates": 192,
+    "expert_presentations": 26725,
+    "train_seconds_including_checks": 89.85178789868951,
+    "elapsed_seconds": 102.30114029347897,
+    "peak_cuda_bytes": 1087539200,
+    "selected_ids": [
+      "train-000",
+      "train-001",
+      "train-006",
+      "train-007"
+    ],
+    "checkpoint": "tiny-fit/diagnostic-last.pt",
+    "checkpoint_sha256": "9c3236c033e027ab2fd562b2884d3aed3f61787f6588b45dc253df43c5143833",
+    "diagnostic_gate": true,
+    "promotion_allowed": false,
+    "independent_evaluation": false
+  },
+  "tiny_before": {
+    "all": {
+      "n": 348,
+      "head_accuracy": [
+        0.9540229885057471,
+        1.0,
+        0.9396551724137931,
+        0.8505747126436781
+      ],
+      "joint_accuracy": 0.764367816091954
+    },
+    "turn": {
+      "n": 123,
+      "head_accuracy": [
+        0.959349593495935,
+        1.0,
+        0.9512195121951219,
+        0.5934959349593496
+      ],
+      "joint_accuracy": 0.5528455284552846,
+      "direction_accuracy": 0.6422764227642277,
+      "missed_zero": 37,
+      "absolute_degree_error": 1.5365853658536586
+    },
+    "changed": {
+      "n": 96,
+      "head_accuracy": [
+        0.9270833333333334,
+        1.0,
+        0.875,
+        0.53125
+      ],
+      "joint_accuracy": 0.3958333333333333
+    },
+    "stop": {
+      "n": 64,
+      "head_accuracy": [
+        0.828125,
+        1.0,
+        0.984375,
+        1.0
+      ],
+      "joint_accuracy": 0.828125
+    },
+    "yaw_confusion": [
+      [
+        51,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        2,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        14,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        223,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        13,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        16
+      ]
+    ],
+    "false_turns": 2,
+    "stop_detection": {
+      "tp": 53,
+      "fp": 0,
+      "fn": 11,
+      "f1": 0.905982905982906
+    }
+  },
+  "tiny_after": {
+    "all": {
+      "n": 348,
+      "head_accuracy": [
+        1.0,
+        1.0,
+        1.0,
+        0.9942528735632183
+      ],
+      "joint_accuracy": 0.9942528735632183
+    },
+    "turn": {
+      "n": 123,
+      "head_accuracy": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "joint_accuracy": 1.0,
+      "direction_accuracy": 1.0,
+      "missed_zero": 0,
+      "absolute_degree_error": 0.0
+    },
+    "changed": {
+      "n": 96,
+      "head_accuracy": [
+        1.0,
+        1.0,
+        1.0,
+        0.9791666666666666
+      ],
+      "joint_accuracy": 0.9791666666666666
+    },
+    "stop": {
+      "n": 64,
+      "head_accuracy": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "joint_accuracy": 1.0
+    },
+    "yaw_confusion": [
+      [
+        52,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        223,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        18
+      ]
+    ],
+    "false_turns": 2,
+    "stop_detection": {
+      "tp": 64,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+    }
+  },
+  "alignment": {
+    "frames": 6586,
+    "missing_truth_prefix_frames": 390,
+    "max_truth_yaw_error_degrees": 0.0001260000000229411
+  },
+  "train_closed_loop": [
+    {
+      "id": "train-000",
+      "strict_success": true,
+      "reason": "arrived",
+      "steps": 40,
+      "whole_episode": {
+        "first_move_seconds": 0.7,
+        "longest_no_progress_seconds": 0.7499993,
+        "longest_no_displacement_seconds": 0.7499993,
+        "path_metres": 1.613530458570348,
+        "turn_reversals": 1,
+        "total_absolute_turn_degrees": 160.99987530000004,
+        "movement_releases": 1,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 1.9999988
+      },
+      "parking_error_metres": 0.26094755639063744
+    },
+    {
+      "id": "train-001",
+      "strict_success": true,
+      "reason": "arrived",
+      "steps": 55,
+      "whole_episode": {
+        "first_move_seconds": 0.7,
+        "longest_no_progress_seconds": 0.6999992000000002,
+        "longest_no_displacement_seconds": 0.6999992000000002,
+        "path_metres": 5.9575482763084295,
+        "turn_reversals": 4,
+        "total_absolute_turn_degrees": 168.99957699999987,
+        "movement_releases": 1,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 2.749998
+      },
+      "parking_error_metres": 0.20743444901475644
+    },
+    {
+      "id": "train-006",
+      "strict_success": true,
+      "reason": "arrived",
+      "steps": 110,
+      "whole_episode": {
+        "first_move_seconds": 0.25,
+        "longest_no_progress_seconds": 1.1499989000000002,
+        "longest_no_displacement_seconds": 1.1499989000000002,
+        "path_metres": 15.746954944599109,
+        "turn_reversals": 6,
+        "total_absolute_turn_degrees": 253.99933779999998,
+        "movement_releases": 2,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 5.5000167
+      },
+      "parking_error_metres": 0.31217605091892775
+    },
+    {
+      "id": "train-007",
+      "strict_success": false,
+      "reason": "localization_uncertain",
+      "steps": 148,
+      "whole_episode": {
+        "first_move_seconds": 0.7,
+        "longest_no_progress_seconds": 0.9500126,
+        "longest_no_displacement_seconds": 0.9500126,
+        "path_metres": 26.270666635317824,
+        "turn_reversals": 12,
+        "total_absolute_turn_degrees": 257.50025599999975,
+        "movement_releases": 4,
+        "stationary_oscillation_seconds": 0.0,
+        "elapsed_sim_seconds": 7.400042
+      },
+      "parking_error_metres": 1.3222987848766308
+    }
+  ],
+  "zero_update_probes": {
+    "e04": {
+      "model_sha256": "c4ad000110fe9319174cbc08a8e4012f25db6fcf477cd17eb85eb38b7dc49a57",
+      "manifest_sha256": "ecc85d968c10c1ee38e88fe676309b160aca0bf56b6f5ebbc8826db3c68d7bd4",
+      "metrics": {
+        "all": {
+          "n": 6466,
+          "head_accuracy": [
+            0.9689143210640272,
+            1.0,
+            0.917723476647077,
+            0.8360655737704918
+          ],
+          "joint_accuracy": 0.7656974945870708
+        },
+        "turn": {
+          "n": 1922,
+          "head_accuracy": [
+            0.9667013527575442,
+            1.0,
+            0.8579604578563996,
+            0.48439125910509884
+          ],
+          "joint_accuracy": 0.43652445369406867,
+          "direction_accuracy": 0.5369406867845994,
+          "missed_zero": 813,
+          "absolute_degree_error": 1.6243496357960459
+        },
+        "changed": {
+          "n": 1872,
+          "head_accuracy": [
+            0.9391025641025641,
+            1.0,
+            0.7857905982905983,
+            0.49732905982905984
+          ],
+          "joint_accuracy": 0.3605769230769231
+        },
+        "stop": {
+          "n": 1235,
+          "head_accuracy": [
+            0.8890688259109312,
+            1.0,
+            0.9781376518218623,
+            0.9983805668016195
+          ],
+          "joint_accuracy": 0.8874493927125506
+        },
+        "yaw_confusion": [
+          [
+            465,
+            9,
+            0,
+            0,
+            19,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            23,
+            60,
+            0,
+            0,
+            112,
+            0,
+            5,
+            3,
+            7
+          ],
+          [
+            3,
+            19,
+            1,
+            0,
+            338,
+            0,
+            6,
+            3,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            32,
+            0,
+            0,
+            4475,
+            0,
+            16,
+            3,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            17,
+            0,
+            0,
+            253,
+            0,
+            15,
+            7,
+            7
+          ],
+          [
+            3,
+            14,
+            0,
+            0,
+            80,
+            0,
+            6,
+            26,
+            27
+          ],
+          [
+            3,
+            3,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0,
+            364
+          ]
+        ],
+        "false_turns": 69,
+        "stop_detection": {
+          "tp": 1096,
+          "fp": 4,
+          "fn": 139,
+          "f1": 0.9387580299785867
+        }
+      },
+      "elapsed_seconds": 22.170229161158204
+    },
+    "e08": {
+      "model_sha256": "deefe440bea84368903c3b2582da8ba31a2ee027a7b110c087080135993cd8af",
+      "manifest_sha256": "ecc85d968c10c1ee38e88fe676309b160aca0bf56b6f5ebbc8826db3c68d7bd4",
+      "metrics": {
+        "all": {
+          "n": 6466,
+          "head_accuracy": [
+            0.9808227652335292,
+            1.0,
+            0.9294772656974946,
+            0.8478193628209094
+          ],
+          "joint_accuracy": 0.8029693782864212
+        },
+        "turn": {
+          "n": 1922,
+          "head_accuracy": [
+            0.9599375650364204,
+            1.0,
+            0.8782518210197711,
+            0.5010405827263268
+          ],
+          "joint_accuracy": 0.46826222684703434,
+          "direction_accuracy": 0.5385015608740895,
+          "missed_zero": 859,
+          "absolute_degree_error": 1.3402705515088449
+        },
+        "changed": {
+          "n": 1872,
+          "head_accuracy": [
+            0.9524572649572649,
+            1.0,
+            0.8210470085470085,
+            0.5373931623931624
+          ],
+          "joint_accuracy": 0.43696581196581197
+        },
+        "stop": {
+          "n": 1235,
+          "head_accuracy": [
+            0.9951417004048583,
+            1.0,
+            0.994331983805668,
+            0.9991902834008097
+          ],
+          "joint_accuracy": 0.9919028340080972
+        },
+        "yaw_confusion": [
+          [
+            466,
+            4,
+            0,
+            0,
+            23,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            6,
+            56,
+            3,
+            0,
+            130,
+            0,
+            0,
+            7,
+            8
+          ],
+          [
+            1,
+            8,
+            15,
+            0,
+            344,
+            0,
+            0,
+            3,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            3,
+            0,
+            4519,
+            0,
+            0,
+            6,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            272,
+            0,
+            0,
+            21,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            84,
+            0,
+            0,
+            51,
+            21
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            375
+          ]
+        ],
+        "false_turns": 25,
+        "stop_detection": {
+          "tp": 1228,
+          "fp": 84,
+          "fn": 7,
+          "f1": 0.9642716921868866
+        }
+      },
+      "elapsed_seconds": 22.137464478611946
+    }
+  },
+  "guard_receipts": {
+    "exit.json": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 142.65163168869913
+    },
+    "probe-exit.json": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 49.53386635705829
+    }
+  },
+  "wait": {
+    "start": 1796623298.5701237,
+    "planned_check": 1796623343.5701237,
+    "returned": 1796623324.6055562,
+    "reason": "completion",
+    "run_id": "r01-fit-audit"
+  }
+}

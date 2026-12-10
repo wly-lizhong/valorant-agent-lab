@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "accepted": 96,
+  "nontrivial": 64,
+  "rejected": [],
+  "total_trajectories": 192,
+  "expert_frames": 11425,
+  "manifest_sha256": "233d56d578ae03bfb2db39f477abfb6b76a9e2742837b25685cfee95784234d1",
+  "old_count": 96,
+  "old_expert": 7256,
+  "new_count": 96,
+  "new_expert": 4169,
+  "view_groups": 32,
+  "max_view_differences": {
+    "rgb_mean": 0.0,
+    "minimap_mean": 0.0,
+    "position_m": 0.0,
+    "yaw_deg": 0.0
+  },
+  "ledger": [
+    {
+      "stage": "tests",
+      "seconds": 0.4655421357601881,
+      "exit_code": 0
+    },
+    {
+      "stage": "prepare",
+      "seconds": 0.3666775580495596,
+      "exit_code": 0
+    },
+    {
+      "stage": "collect",
+      "seconds": 305.942786000669,
+      "exit_code": 0
+    },
+    {
+      "stage": "admit",
+      "seconds": 18.876593390479684,
+      "exit_code": 0
+    }
+  ],
+  "guard": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 326.61984162032604
+  },
+  "free_gib": 42.01853942871094
+}

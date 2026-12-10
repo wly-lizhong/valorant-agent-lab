@@ -1,0 +1,3141 @@
+{
+  "status": "complete",
+  "seconds": 21.064255507662892,
+  "exit": {
+    "returncode": 0,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 21.80776192434132
+  },
+  "optimizer_updates": 0,
+  "engine_episodes": 0,
+  "manifest_sha256": "dfb4aaffce8369879b043c8e96db436cb96401ca0649e77a8766e2e57abe7d52",
+  "source_sha256": "83eb0db3eb1a9d288187cc1d9c8441b5981616cb2c3c2b6f6ca8603340c65a6e",
+  "models": {
+    "R54": "0ce83df8028bba7953daf7e423c0ddff788cbdb756a6b1fb4589bdcffc5168d7",
+    "R63": "4591bce4fbe28f5297a01348d53c090f688518dfd14f88e2240b08b6e34b1216",
+    "R64": "50a8cb6f34b4734437fd5da59e788baed8849ca140e5cf43dea200472e67cacc"
+  },
+  "completely_unseen_count": 156,
+  "episodes": [
+    {
+      "id": "train-000",
+      "group": "train-source-000",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 40,
+            "forward_correct": 40,
+            "yaw_correct": 40,
+            "joint_correct": 40,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 40,
+            "forward_correct": 40,
+            "yaw_correct": 40,
+            "joint_correct": 40,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 8,
+            "forward_correct": 8,
+            "yaw_correct": 8,
+            "joint_correct": 8,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 40,
+            "forward_correct": 37,
+            "yaw_correct": 40,
+            "joint_correct": 37,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 40,
+            "forward_correct": 37,
+            "yaw_correct": 40,
+            "joint_correct": 37,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 16,
+            "forward_correct": 13,
+            "yaw_correct": 16,
+            "joint_correct": 13,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 8,
+            "forward_correct": 8,
+            "yaw_correct": 8,
+            "joint_correct": 8,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 40,
+            "forward_correct": 37,
+            "yaw_correct": 40,
+            "joint_correct": 37,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 40,
+            "forward_correct": 37,
+            "yaw_correct": 40,
+            "joint_correct": 37,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 16,
+            "forward_correct": 13,
+            "yaw_correct": 16,
+            "joint_correct": 13,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 8,
+            "forward_correct": 8,
+            "yaw_correct": 8,
+            "joint_correct": 8,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 40,
+          "unique": 0,
+          "total": 0
+        },
+        "near": {
+          "frames": 40,
+          "unique": 0,
+          "total": 0
+        },
+        "near_motion": {
+          "frames": 11,
+          "unique": 0,
+          "total": 0
+        },
+        "turn": {
+          "frames": 16,
+          "unique": 0,
+          "total": 0
+        },
+        "transition": {
+          "frames": 8,
+          "unique": 0,
+          "total": 0
+        },
+        "stop": {
+          "frames": 16,
+          "unique": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "id": "train-008",
+      "group": "train-source-008",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 37,
+            "forward_correct": 37,
+            "yaw_correct": 36,
+            "joint_correct": 36,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 37,
+            "forward_correct": 37,
+            "yaw_correct": 36,
+            "joint_correct": 36,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 13,
+            "forward_correct": 13,
+            "yaw_correct": 12,
+            "joint_correct": 12,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 14,
+            "forward_correct": 14,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 9,
+            "forward_correct": 9,
+            "yaw_correct": 8,
+            "joint_correct": 8,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 37,
+            "forward_correct": 37,
+            "yaw_correct": 37,
+            "joint_correct": 37,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 37,
+            "forward_correct": 37,
+            "yaw_correct": 37,
+            "joint_correct": 37,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 13,
+            "forward_correct": 13,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 14,
+            "forward_correct": 14,
+            "yaw_correct": 14,
+            "joint_correct": 14,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 9,
+            "forward_correct": 9,
+            "yaw_correct": 9,
+            "joint_correct": 9,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 37,
+            "forward_correct": 37,
+            "yaw_correct": 37,
+            "joint_correct": 37,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 37,
+            "forward_correct": 37,
+            "yaw_correct": 37,
+            "joint_correct": 37,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 13,
+            "forward_correct": 13,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 14,
+            "forward_correct": 14,
+            "yaw_correct": 14,
+            "joint_correct": 14,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 9,
+            "forward_correct": 9,
+            "yaw_correct": 9,
+            "joint_correct": 9,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 37,
+          "unique": 0,
+          "total": 0
+        },
+        "near": {
+          "frames": 37,
+          "unique": 0,
+          "total": 0
+        },
+        "near_motion": {
+          "frames": 13,
+          "unique": 0,
+          "total": 0
+        },
+        "turn": {
+          "frames": 14,
+          "unique": 0,
+          "total": 0
+        },
+        "transition": {
+          "frames": 9,
+          "unique": 0,
+          "total": 0
+        },
+        "stop": {
+          "frames": 16,
+          "unique": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "id": "train-001",
+      "group": "train-source-001",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 55,
+            "forward_correct": 55,
+            "yaw_correct": 53,
+            "joint_correct": 53,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 27,
+            "forward_correct": 27,
+            "yaw_correct": 25,
+            "joint_correct": 25,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 12,
+            "forward_correct": 12,
+            "yaw_correct": 10,
+            "joint_correct": 10,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 21,
+            "forward_correct": 21,
+            "yaw_correct": 21,
+            "joint_correct": 21,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 14,
+            "forward_correct": 14,
+            "yaw_correct": 14,
+            "joint_correct": 14,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 55,
+            "forward_correct": 55,
+            "yaw_correct": 54,
+            "joint_correct": 54,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 27,
+            "forward_correct": 27,
+            "yaw_correct": 26,
+            "joint_correct": 26,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 12,
+            "forward_correct": 12,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 21,
+            "forward_correct": 21,
+            "yaw_correct": 21,
+            "joint_correct": 21,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 14,
+            "forward_correct": 14,
+            "yaw_correct": 14,
+            "joint_correct": 14,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 55,
+            "forward_correct": 55,
+            "yaw_correct": 54,
+            "joint_correct": 54,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 27,
+            "forward_correct": 27,
+            "yaw_correct": 26,
+            "joint_correct": 26,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 12,
+            "forward_correct": 12,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 21,
+            "forward_correct": 21,
+            "yaw_correct": 21,
+            "joint_correct": 21,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 14,
+            "forward_correct": 14,
+            "yaw_correct": 14,
+            "joint_correct": 14,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 55,
+          "unique": 0,
+          "total": 0
+        },
+        "near": {
+          "frames": 27,
+          "unique": 0,
+          "total": 0
+        },
+        "near_motion": {
+          "frames": 12,
+          "unique": 0,
+          "total": 0
+        },
+        "turn": {
+          "frames": 21,
+          "unique": 0,
+          "total": 0
+        },
+        "transition": {
+          "frames": 14,
+          "unique": 0,
+          "total": 0
+        },
+        "stop": {
+          "frames": 15,
+          "unique": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "id": "train-009",
+      "group": "train-source-009",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 65,
+            "forward_correct": 65,
+            "yaw_correct": 63,
+            "joint_correct": 63,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 28,
+            "forward_correct": 28,
+            "yaw_correct": 27,
+            "joint_correct": 27,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 12,
+            "forward_correct": 12,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 18,
+            "forward_correct": 18,
+            "yaw_correct": 18,
+            "joint_correct": 18,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 29,
+            "forward_correct": 29,
+            "yaw_correct": 28,
+            "joint_correct": 28,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 65,
+            "forward_correct": 64,
+            "yaw_correct": 62,
+            "joint_correct": 60,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 28,
+            "forward_correct": 28,
+            "yaw_correct": 27,
+            "joint_correct": 27,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 12,
+            "forward_correct": 12,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 18,
+            "forward_correct": 17,
+            "yaw_correct": 18,
+            "joint_correct": 16,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 29,
+            "forward_correct": 28,
+            "yaw_correct": 28,
+            "joint_correct": 26,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 65,
+            "forward_correct": 64,
+            "yaw_correct": 62,
+            "joint_correct": 60,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 28,
+            "forward_correct": 28,
+            "yaw_correct": 27,
+            "joint_correct": 27,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 12,
+            "forward_correct": 12,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 18,
+            "forward_correct": 17,
+            "yaw_correct": 18,
+            "joint_correct": 16,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 29,
+            "forward_correct": 28,
+            "yaw_correct": 28,
+            "joint_correct": 26,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 65,
+          "unique": 0,
+          "total": 0
+        },
+        "near": {
+          "frames": 28,
+          "unique": 0,
+          "total": 0
+        },
+        "near_motion": {
+          "frames": 12,
+          "unique": 0,
+          "total": 0
+        },
+        "turn": {
+          "frames": 18,
+          "unique": 0,
+          "total": 0
+        },
+        "transition": {
+          "frames": 29,
+          "unique": 0,
+          "total": 0
+        },
+        "stop": {
+          "frames": 16,
+          "unique": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "id": "train-002",
+      "group": "train-source-002",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 119,
+            "forward_correct": 119,
+            "yaw_correct": 119,
+            "joint_correct": 119,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 28,
+            "forward_correct": 28,
+            "yaw_correct": 28,
+            "joint_correct": 28,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 13,
+            "forward_correct": 13,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 50,
+            "forward_correct": 50,
+            "yaw_correct": 50,
+            "joint_correct": 50,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 45,
+            "forward_correct": 45,
+            "yaw_correct": 45,
+            "joint_correct": 45,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 119,
+            "forward_correct": 119,
+            "yaw_correct": 115,
+            "joint_correct": 115,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 28,
+            "forward_correct": 28,
+            "yaw_correct": 27,
+            "joint_correct": 27,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 13,
+            "forward_correct": 13,
+            "yaw_correct": 12,
+            "joint_correct": 12,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 50,
+            "forward_correct": 50,
+            "yaw_correct": 50,
+            "joint_correct": 50,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 45,
+            "forward_correct": 45,
+            "yaw_correct": 44,
+            "joint_correct": 44,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 119,
+            "forward_correct": 119,
+            "yaw_correct": 115,
+            "joint_correct": 115,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 28,
+            "forward_correct": 28,
+            "yaw_correct": 27,
+            "joint_correct": 27,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 13,
+            "forward_correct": 13,
+            "yaw_correct": 12,
+            "joint_correct": 12,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 50,
+            "forward_correct": 50,
+            "yaw_correct": 50,
+            "joint_correct": 50,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 45,
+            "forward_correct": 45,
+            "yaw_correct": 44,
+            "joint_correct": 44,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 119,
+          "unique": 80,
+          "total": 80
+        },
+        "near": {
+          "frames": 28,
+          "unique": 0,
+          "total": 0
+        },
+        "near_motion": {
+          "frames": 13,
+          "unique": 0,
+          "total": 0
+        },
+        "turn": {
+          "frames": 50,
+          "unique": 35,
+          "total": 35
+        },
+        "transition": {
+          "frames": 45,
+          "unique": 35,
+          "total": 35
+        },
+        "stop": {
+          "frames": 15,
+          "unique": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "id": "train-010",
+      "group": "train-source-010",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 44,
+            "forward_correct": 44,
+            "yaw_correct": 44,
+            "joint_correct": 44,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 24,
+            "forward_correct": 24,
+            "yaw_correct": 24,
+            "joint_correct": 24,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 13,
+            "forward_correct": 13,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 44,
+            "forward_correct": 42,
+            "yaw_correct": 43,
+            "joint_correct": 41,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 24,
+            "forward_correct": 24,
+            "yaw_correct": 23,
+            "joint_correct": 23,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 10,
+            "joint_correct": 10,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 11,
+            "forward_correct": 9,
+            "yaw_correct": 11,
+            "joint_correct": 9,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 15,
+            "forward_correct": 14,
+            "yaw_correct": 14,
+            "joint_correct": 13,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 13,
+            "forward_correct": 13,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 44,
+            "forward_correct": 42,
+            "yaw_correct": 43,
+            "joint_correct": 41,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 24,
+            "forward_correct": 24,
+            "yaw_correct": 23,
+            "joint_correct": 23,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 10,
+            "joint_correct": 10,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 11,
+            "forward_correct": 9,
+            "yaw_correct": 11,
+            "joint_correct": 9,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 15,
+            "forward_correct": 14,
+            "yaw_correct": 14,
+            "joint_correct": 13,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 13,
+            "forward_correct": 13,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 44,
+          "unique": 0,
+          "total": 0
+        },
+        "near": {
+          "frames": 24,
+          "unique": 0,
+          "total": 0
+        },
+        "near_motion": {
+          "frames": 11,
+          "unique": 0,
+          "total": 0
+        },
+        "turn": {
+          "frames": 11,
+          "unique": 0,
+          "total": 0
+        },
+        "transition": {
+          "frames": 15,
+          "unique": 0,
+          "total": 0
+        },
+        "stop": {
+          "frames": 13,
+          "unique": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "id": "train-003",
+      "group": "train-source-003",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 71,
+            "forward_correct": 71,
+            "yaw_correct": 71,
+            "joint_correct": 71,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 28,
+            "forward_correct": 28,
+            "yaw_correct": 28,
+            "joint_correct": 28,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 18,
+            "forward_correct": 18,
+            "yaw_correct": 18,
+            "joint_correct": 18,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 23,
+            "forward_correct": 23,
+            "yaw_correct": 23,
+            "joint_correct": 23,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 17,
+            "forward_correct": 17,
+            "yaw_correct": 17,
+            "joint_correct": 17,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 71,
+            "forward_correct": 71,
+            "yaw_correct": 71,
+            "joint_correct": 71,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 28,
+            "forward_correct": 28,
+            "yaw_correct": 28,
+            "joint_correct": 28,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 18,
+            "forward_correct": 18,
+            "yaw_correct": 18,
+            "joint_correct": 18,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 23,
+            "forward_correct": 23,
+            "yaw_correct": 23,
+            "joint_correct": 23,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 17,
+            "forward_correct": 17,
+            "yaw_correct": 17,
+            "joint_correct": 17,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 71,
+            "forward_correct": 71,
+            "yaw_correct": 71,
+            "joint_correct": 71,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 28,
+            "forward_correct": 28,
+            "yaw_correct": 28,
+            "joint_correct": 28,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 18,
+            "forward_correct": 18,
+            "yaw_correct": 18,
+            "joint_correct": 18,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 23,
+            "forward_correct": 23,
+            "yaw_correct": 23,
+            "joint_correct": 23,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 17,
+            "forward_correct": 17,
+            "yaw_correct": 17,
+            "joint_correct": 17,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 71,
+          "unique": 31,
+          "total": 31
+        },
+        "near": {
+          "frames": 28,
+          "unique": 28,
+          "total": 28
+        },
+        "near_motion": {
+          "frames": 11,
+          "unique": 11,
+          "total": 11
+        },
+        "turn": {
+          "frames": 18,
+          "unique": 0,
+          "total": 0
+        },
+        "transition": {
+          "frames": 23,
+          "unique": 2,
+          "total": 2
+        },
+        "stop": {
+          "frames": 17,
+          "unique": 17,
+          "total": 17
+        }
+      }
+    },
+    {
+      "id": "train-011",
+      "group": "train-source-011",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 125,
+            "forward_correct": 125,
+            "yaw_correct": 124,
+            "joint_correct": 124,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 26,
+            "forward_correct": 26,
+            "yaw_correct": 26,
+            "joint_correct": 26,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 36,
+            "forward_correct": 36,
+            "yaw_correct": 36,
+            "joint_correct": 36,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 32,
+            "forward_correct": 32,
+            "yaw_correct": 31,
+            "joint_correct": 31,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 125,
+            "forward_correct": 125,
+            "yaw_correct": 124,
+            "joint_correct": 124,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 26,
+            "forward_correct": 26,
+            "yaw_correct": 26,
+            "joint_correct": 26,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 36,
+            "forward_correct": 36,
+            "yaw_correct": 36,
+            "joint_correct": 36,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 32,
+            "forward_correct": 32,
+            "yaw_correct": 31,
+            "joint_correct": 31,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 125,
+            "forward_correct": 125,
+            "yaw_correct": 124,
+            "joint_correct": 124,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 26,
+            "forward_correct": 26,
+            "yaw_correct": 26,
+            "joint_correct": 26,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 36,
+            "forward_correct": 36,
+            "yaw_correct": 36,
+            "joint_correct": 36,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 32,
+            "forward_correct": 32,
+            "yaw_correct": 31,
+            "joint_correct": 31,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 125,
+          "unique": 80,
+          "total": 80
+        },
+        "near": {
+          "frames": 26,
+          "unique": 21,
+          "total": 21
+        },
+        "near_motion": {
+          "frames": 11,
+          "unique": 11,
+          "total": 11
+        },
+        "turn": {
+          "frames": 36,
+          "unique": 19,
+          "total": 19
+        },
+        "transition": {
+          "frames": 32,
+          "unique": 17,
+          "total": 17
+        },
+        "stop": {
+          "frames": 15,
+          "unique": 10,
+          "total": 10
+        }
+      }
+    },
+    {
+      "id": "train-006",
+      "group": "train-source-006",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 106,
+            "forward_correct": 106,
+            "yaw_correct": 106,
+            "joint_correct": 106,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 44,
+            "forward_correct": 44,
+            "yaw_correct": 44,
+            "joint_correct": 44,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 24,
+            "forward_correct": 24,
+            "yaw_correct": 24,
+            "joint_correct": 24,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 31,
+            "forward_correct": 31,
+            "yaw_correct": 31,
+            "joint_correct": 31,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 24,
+            "forward_correct": 24,
+            "yaw_correct": 24,
+            "joint_correct": 24,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 20,
+            "forward_correct": 20,
+            "yaw_correct": 20,
+            "joint_correct": 20,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 106,
+            "forward_correct": 106,
+            "yaw_correct": 105,
+            "joint_correct": 105,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 44,
+            "forward_correct": 44,
+            "yaw_correct": 44,
+            "joint_correct": 44,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 24,
+            "forward_correct": 24,
+            "yaw_correct": 24,
+            "joint_correct": 24,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 31,
+            "forward_correct": 31,
+            "yaw_correct": 30,
+            "joint_correct": 30,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 24,
+            "forward_correct": 24,
+            "yaw_correct": 23,
+            "joint_correct": 23,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 20,
+            "forward_correct": 20,
+            "yaw_correct": 20,
+            "joint_correct": 20,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 106,
+            "forward_correct": 106,
+            "yaw_correct": 105,
+            "joint_correct": 105,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 44,
+            "forward_correct": 44,
+            "yaw_correct": 44,
+            "joint_correct": 44,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 24,
+            "forward_correct": 24,
+            "yaw_correct": 24,
+            "joint_correct": 24,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 31,
+            "forward_correct": 31,
+            "yaw_correct": 30,
+            "joint_correct": 30,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 24,
+            "forward_correct": 24,
+            "yaw_correct": 23,
+            "joint_correct": 23,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 20,
+            "forward_correct": 20,
+            "yaw_correct": 20,
+            "joint_correct": 20,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 106,
+          "unique": 0,
+          "total": 0
+        },
+        "near": {
+          "frames": 44,
+          "unique": 0,
+          "total": 0
+        },
+        "near_motion": {
+          "frames": 24,
+          "unique": 0,
+          "total": 0
+        },
+        "turn": {
+          "frames": 31,
+          "unique": 0,
+          "total": 0
+        },
+        "transition": {
+          "frames": 24,
+          "unique": 0,
+          "total": 0
+        },
+        "stop": {
+          "frames": 20,
+          "unique": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "id": "train-014",
+      "group": "train-source-014",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 62,
+            "forward_correct": 61,
+            "yaw_correct": 61,
+            "joint_correct": 61,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 27,
+            "forward_correct": 26,
+            "yaw_correct": 26,
+            "joint_correct": 26,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 3,
+            "forward_correct": 3,
+            "yaw_correct": 3,
+            "joint_correct": 3,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 25,
+            "forward_correct": 25,
+            "yaw_correct": 25,
+            "joint_correct": 25,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 11,
+            "forward_correct": 10,
+            "yaw_correct": 10,
+            "joint_correct": 10,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 14,
+            "forward_correct": 13,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 62,
+            "forward_correct": 60,
+            "yaw_correct": 61,
+            "joint_correct": 60,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 27,
+            "forward_correct": 25,
+            "yaw_correct": 26,
+            "joint_correct": 25,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 3,
+            "forward_correct": 3,
+            "yaw_correct": 3,
+            "joint_correct": 3,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 25,
+            "forward_correct": 24,
+            "yaw_correct": 25,
+            "joint_correct": 24,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 11,
+            "forward_correct": 10,
+            "yaw_correct": 10,
+            "joint_correct": 10,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 14,
+            "forward_correct": 13,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 62,
+            "forward_correct": 60,
+            "yaw_correct": 61,
+            "joint_correct": 60,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 27,
+            "forward_correct": 25,
+            "yaw_correct": 26,
+            "joint_correct": 25,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 3,
+            "forward_correct": 3,
+            "yaw_correct": 3,
+            "joint_correct": 3,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 25,
+            "forward_correct": 24,
+            "yaw_correct": 25,
+            "joint_correct": 24,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 11,
+            "forward_correct": 10,
+            "yaw_correct": 10,
+            "joint_correct": 10,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 14,
+            "forward_correct": 13,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 62,
+          "unique": 26,
+          "total": 26
+        },
+        "near": {
+          "frames": 27,
+          "unique": 26,
+          "total": 26
+        },
+        "near_motion": {
+          "frames": 3,
+          "unique": 3,
+          "total": 3
+        },
+        "turn": {
+          "frames": 25,
+          "unique": 11,
+          "total": 11
+        },
+        "transition": {
+          "frames": 11,
+          "unique": 4,
+          "total": 4
+        },
+        "stop": {
+          "frames": 14,
+          "unique": 14,
+          "total": 14
+        }
+      }
+    },
+    {
+      "id": "train-007",
+      "group": "train-source-007",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 147,
+            "forward_correct": 147,
+            "yaw_correct": 145,
+            "joint_correct": 144,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 29,
+            "forward_correct": 29,
+            "yaw_correct": 29,
+            "joint_correct": 29,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 55,
+            "forward_correct": 55,
+            "yaw_correct": 55,
+            "joint_correct": 54,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 50,
+            "forward_correct": 50,
+            "yaw_correct": 49,
+            "joint_correct": 48,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 13,
+            "forward_correct": 13,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 147,
+            "forward_correct": 146,
+            "yaw_correct": 143,
+            "joint_correct": 141,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 29,
+            "forward_correct": 28,
+            "yaw_correct": 27,
+            "joint_correct": 27,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 14,
+            "joint_correct": 14,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 55,
+            "forward_correct": 54,
+            "yaw_correct": 54,
+            "joint_correct": 53,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 50,
+            "forward_correct": 49,
+            "yaw_correct": 48,
+            "joint_correct": 47,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 13,
+            "forward_correct": 13,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 147,
+            "forward_correct": 146,
+            "yaw_correct": 143,
+            "joint_correct": 141,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 29,
+            "forward_correct": 28,
+            "yaw_correct": 27,
+            "joint_correct": 27,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 14,
+            "joint_correct": 14,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 55,
+            "forward_correct": 54,
+            "yaw_correct": 54,
+            "joint_correct": 53,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 50,
+            "forward_correct": 49,
+            "yaw_correct": 48,
+            "joint_correct": 47,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 13,
+            "forward_correct": 13,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 147,
+          "unique": 40,
+          "total": 40
+        },
+        "near": {
+          "frames": 29,
+          "unique": 0,
+          "total": 0
+        },
+        "near_motion": {
+          "frames": 15,
+          "unique": 0,
+          "total": 0
+        },
+        "turn": {
+          "frames": 55,
+          "unique": 7,
+          "total": 7
+        },
+        "transition": {
+          "frames": 50,
+          "unique": 10,
+          "total": 10
+        },
+        "stop": {
+          "frames": 13,
+          "unique": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "id": "train-015",
+      "group": "train-source-015",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 97,
+            "forward_correct": 97,
+            "yaw_correct": 96,
+            "joint_correct": 96,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 28,
+            "forward_correct": 28,
+            "yaw_correct": 28,
+            "joint_correct": 28,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 12,
+            "forward_correct": 12,
+            "yaw_correct": 12,
+            "joint_correct": 12,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 37,
+            "forward_correct": 37,
+            "yaw_correct": 37,
+            "joint_correct": 37,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 29,
+            "forward_correct": 29,
+            "yaw_correct": 28,
+            "joint_correct": 28,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 97,
+            "forward_correct": 97,
+            "yaw_correct": 96,
+            "joint_correct": 96,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 28,
+            "forward_correct": 28,
+            "yaw_correct": 28,
+            "joint_correct": 28,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 12,
+            "forward_correct": 12,
+            "yaw_correct": 12,
+            "joint_correct": 12,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 37,
+            "forward_correct": 37,
+            "yaw_correct": 37,
+            "joint_correct": 37,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 29,
+            "forward_correct": 29,
+            "yaw_correct": 28,
+            "joint_correct": 28,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 97,
+            "forward_correct": 97,
+            "yaw_correct": 96,
+            "joint_correct": 96,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 28,
+            "forward_correct": 28,
+            "yaw_correct": 28,
+            "joint_correct": 28,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 12,
+            "forward_correct": 12,
+            "yaw_correct": 12,
+            "joint_correct": 12,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 37,
+            "forward_correct": 37,
+            "yaw_correct": 37,
+            "joint_correct": 37,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 29,
+            "forward_correct": 29,
+            "yaw_correct": 28,
+            "joint_correct": 28,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 97,
+          "unique": 65,
+          "total": 65
+        },
+        "near": {
+          "frames": 28,
+          "unique": 28,
+          "total": 28
+        },
+        "near_motion": {
+          "frames": 12,
+          "unique": 12,
+          "total": 12
+        },
+        "turn": {
+          "frames": 37,
+          "unique": 21,
+          "total": 21
+        },
+        "transition": {
+          "frames": 29,
+          "unique": 24,
+          "total": 24
+        },
+        "stop": {
+          "frames": 16,
+          "unique": 16,
+          "total": 16
+        }
+      }
+    },
+    {
+      "id": "train-020",
+      "group": "train-source-020",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 30,
+            "forward_correct": 30,
+            "yaw_correct": 30,
+            "joint_correct": 30,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 30,
+            "forward_correct": 30,
+            "yaw_correct": 30,
+            "joint_correct": 30,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 4,
+            "forward_correct": 4,
+            "yaw_correct": 4,
+            "joint_correct": 4,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 9,
+            "forward_correct": 9,
+            "yaw_correct": 9,
+            "joint_correct": 9,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 30,
+            "forward_correct": 30,
+            "yaw_correct": 30,
+            "joint_correct": 30,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 30,
+            "forward_correct": 30,
+            "yaw_correct": 30,
+            "joint_correct": 30,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 4,
+            "forward_correct": 4,
+            "yaw_correct": 4,
+            "joint_correct": 4,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 9,
+            "forward_correct": 9,
+            "yaw_correct": 9,
+            "joint_correct": 9,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 30,
+            "forward_correct": 30,
+            "yaw_correct": 30,
+            "joint_correct": 30,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 30,
+            "forward_correct": 30,
+            "yaw_correct": 30,
+            "joint_correct": 30,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 4,
+            "forward_correct": 4,
+            "yaw_correct": 4,
+            "joint_correct": 4,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 9,
+            "forward_correct": 9,
+            "yaw_correct": 9,
+            "joint_correct": 9,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 15,
+            "forward_correct": 15,
+            "yaw_correct": 15,
+            "joint_correct": 15,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 30,
+          "unique": 0,
+          "total": 0
+        },
+        "near": {
+          "frames": 30,
+          "unique": 0,
+          "total": 0
+        },
+        "near_motion": {
+          "frames": 15,
+          "unique": 0,
+          "total": 0
+        },
+        "turn": {
+          "frames": 4,
+          "unique": 0,
+          "total": 0
+        },
+        "transition": {
+          "frames": 9,
+          "unique": 0,
+          "total": 0
+        },
+        "stop": {
+          "frames": 15,
+          "unique": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "id": "train-021",
+      "group": "train-source-021",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 69,
+            "forward_correct": 69,
+            "yaw_correct": 67,
+            "joint_correct": 66,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 28,
+            "forward_correct": 28,
+            "yaw_correct": 28,
+            "joint_correct": 27,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 10,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 19,
+            "forward_correct": 19,
+            "yaw_correct": 17,
+            "joint_correct": 17,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 17,
+            "forward_correct": 17,
+            "yaw_correct": 17,
+            "joint_correct": 17,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 69,
+            "forward_correct": 69,
+            "yaw_correct": 67,
+            "joint_correct": 66,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 28,
+            "forward_correct": 28,
+            "yaw_correct": 28,
+            "joint_correct": 27,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 10,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 19,
+            "forward_correct": 19,
+            "yaw_correct": 17,
+            "joint_correct": 17,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 17,
+            "forward_correct": 17,
+            "yaw_correct": 17,
+            "joint_correct": 17,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 69,
+            "forward_correct": 69,
+            "yaw_correct": 67,
+            "joint_correct": 66,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 28,
+            "forward_correct": 28,
+            "yaw_correct": 28,
+            "joint_correct": 27,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 10,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 19,
+            "forward_correct": 19,
+            "yaw_correct": 17,
+            "joint_correct": 17,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 17,
+            "forward_correct": 17,
+            "yaw_correct": 17,
+            "joint_correct": 17,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 69,
+          "unique": 69,
+          "total": 69
+        },
+        "near": {
+          "frames": 28,
+          "unique": 28,
+          "total": 28
+        },
+        "near_motion": {
+          "frames": 11,
+          "unique": 11,
+          "total": 11
+        },
+        "turn": {
+          "frames": 16,
+          "unique": 16,
+          "total": 16
+        },
+        "transition": {
+          "frames": 19,
+          "unique": 19,
+          "total": 19
+        },
+        "stop": {
+          "frames": 17,
+          "unique": 17,
+          "total": 17
+        }
+      }
+    },
+    {
+      "id": "train-018",
+      "group": "train-source-018",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 41,
+            "forward_correct": 41,
+            "yaw_correct": 39,
+            "joint_correct": 39,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 27,
+            "forward_correct": 27,
+            "yaw_correct": 25,
+            "joint_correct": 25,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 9,
+            "joint_correct": 9,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 8,
+            "forward_correct": 8,
+            "yaw_correct": 8,
+            "joint_correct": 8,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 10,
+            "forward_correct": 10,
+            "yaw_correct": 10,
+            "joint_correct": 10,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 41,
+            "forward_correct": 41,
+            "yaw_correct": 39,
+            "joint_correct": 39,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 27,
+            "forward_correct": 27,
+            "yaw_correct": 25,
+            "joint_correct": 25,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 9,
+            "joint_correct": 9,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 8,
+            "forward_correct": 8,
+            "yaw_correct": 8,
+            "joint_correct": 8,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 10,
+            "forward_correct": 10,
+            "yaw_correct": 10,
+            "joint_correct": 10,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 41,
+            "forward_correct": 41,
+            "yaw_correct": 39,
+            "joint_correct": 39,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 27,
+            "forward_correct": 27,
+            "yaw_correct": 25,
+            "joint_correct": 25,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 9,
+            "joint_correct": 9,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 8,
+            "forward_correct": 8,
+            "yaw_correct": 8,
+            "joint_correct": 8,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 10,
+            "forward_correct": 10,
+            "yaw_correct": 10,
+            "joint_correct": 10,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 16,
+            "forward_correct": 16,
+            "yaw_correct": 16,
+            "joint_correct": 16,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 41,
+          "unique": 0,
+          "total": 0
+        },
+        "near": {
+          "frames": 27,
+          "unique": 0,
+          "total": 0
+        },
+        "near_motion": {
+          "frames": 11,
+          "unique": 0,
+          "total": 0
+        },
+        "turn": {
+          "frames": 8,
+          "unique": 0,
+          "total": 0
+        },
+        "transition": {
+          "frames": 10,
+          "unique": 0,
+          "total": 0
+        },
+        "stop": {
+          "frames": 16,
+          "unique": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "id": "train-023",
+      "group": "train-source-023",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 116,
+            "forward_correct": 116,
+            "yaw_correct": 114,
+            "joint_correct": 114,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 26,
+            "forward_correct": 26,
+            "yaw_correct": 26,
+            "joint_correct": 26,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 12,
+            "forward_correct": 12,
+            "yaw_correct": 12,
+            "joint_correct": 12,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 42,
+            "forward_correct": 42,
+            "yaw_correct": 41,
+            "joint_correct": 41,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 38,
+            "forward_correct": 38,
+            "yaw_correct": 37,
+            "joint_correct": 37,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 14,
+            "forward_correct": 14,
+            "yaw_correct": 14,
+            "joint_correct": 14,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 116,
+            "forward_correct": 116,
+            "yaw_correct": 113,
+            "joint_correct": 113,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 26,
+            "forward_correct": 26,
+            "yaw_correct": 26,
+            "joint_correct": 26,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 12,
+            "forward_correct": 12,
+            "yaw_correct": 12,
+            "joint_correct": 12,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 42,
+            "forward_correct": 42,
+            "yaw_correct": 41,
+            "joint_correct": 41,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 38,
+            "forward_correct": 38,
+            "yaw_correct": 37,
+            "joint_correct": 37,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 14,
+            "forward_correct": 14,
+            "yaw_correct": 14,
+            "joint_correct": 14,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 116,
+            "forward_correct": 116,
+            "yaw_correct": 113,
+            "joint_correct": 113,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 26,
+            "forward_correct": 26,
+            "yaw_correct": 26,
+            "joint_correct": 26,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 12,
+            "forward_correct": 12,
+            "yaw_correct": 12,
+            "joint_correct": 12,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 42,
+            "forward_correct": 42,
+            "yaw_correct": 41,
+            "joint_correct": 41,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 38,
+            "forward_correct": 38,
+            "yaw_correct": 37,
+            "joint_correct": 37,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 14,
+            "forward_correct": 14,
+            "yaw_correct": 14,
+            "joint_correct": 14,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 116,
+          "unique": 112,
+          "total": 112
+        },
+        "near": {
+          "frames": 26,
+          "unique": 22,
+          "total": 22
+        },
+        "near_motion": {
+          "frames": 12,
+          "unique": 12,
+          "total": 12
+        },
+        "turn": {
+          "frames": 42,
+          "unique": 42,
+          "total": 42
+        },
+        "transition": {
+          "frames": 38,
+          "unique": 38,
+          "total": 38
+        },
+        "stop": {
+          "frames": 14,
+          "unique": 10,
+          "total": 10
+        }
+      }
+    },
+    {
+      "id": "correction-train-010-early-divergence",
+      "group": "train-source-010",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 35,
+            "forward_correct": 35,
+            "yaw_correct": 33,
+            "joint_correct": 33,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 24,
+            "forward_correct": 24,
+            "yaw_correct": 22,
+            "joint_correct": 22,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 9,
+            "joint_correct": 9,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 9,
+            "forward_correct": 9,
+            "yaw_correct": 9,
+            "joint_correct": 9,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 13,
+            "forward_correct": 13,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 35,
+            "forward_correct": 35,
+            "yaw_correct": 34,
+            "joint_correct": 34,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 24,
+            "forward_correct": 24,
+            "yaw_correct": 23,
+            "joint_correct": 23,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 10,
+            "joint_correct": 10,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 9,
+            "forward_correct": 9,
+            "yaw_correct": 9,
+            "joint_correct": 9,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 13,
+            "forward_correct": 13,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 35,
+            "forward_correct": 35,
+            "yaw_correct": 34,
+            "joint_correct": 34,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 24,
+            "forward_correct": 24,
+            "yaw_correct": 23,
+            "joint_correct": 23,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 10,
+            "joint_correct": 10,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 9,
+            "forward_correct": 9,
+            "yaw_correct": 9,
+            "joint_correct": 9,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 11,
+            "forward_correct": 11,
+            "yaw_correct": 11,
+            "joint_correct": 11,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 13,
+            "forward_correct": 13,
+            "yaw_correct": 13,
+            "joint_correct": 13,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 35,
+          "unique": 0,
+          "total": 0
+        },
+        "near": {
+          "frames": 24,
+          "unique": 0,
+          "total": 0
+        },
+        "near_motion": {
+          "frames": 11,
+          "unique": 0,
+          "total": 0
+        },
+        "turn": {
+          "frames": 9,
+          "unique": 0,
+          "total": 0
+        },
+        "transition": {
+          "frames": 11,
+          "unique": 0,
+          "total": 0
+        },
+        "stop": {
+          "frames": 13,
+          "unique": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "id": "correction-train-010-premature-stop",
+      "group": "train-source-010",
+      "models": {
+        "R54": {
+          "all": {
+            "n": 20,
+            "forward_correct": 19,
+            "yaw_correct": 19,
+            "joint_correct": 18,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 20,
+            "forward_correct": 19,
+            "yaw_correct": 19,
+            "joint_correct": 18,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 5,
+            "forward_correct": 5,
+            "yaw_correct": 4,
+            "joint_correct": 4,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 4,
+            "forward_correct": 4,
+            "yaw_correct": 4,
+            "joint_correct": 4,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 6,
+            "forward_correct": 5,
+            "yaw_correct": 5,
+            "joint_correct": 4,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 13,
+            "forward_correct": 12,
+            "yaw_correct": 13,
+            "joint_correct": 12,
+            "false_stop": 0
+          }
+        },
+        "R63": {
+          "all": {
+            "n": 20,
+            "forward_correct": 19,
+            "yaw_correct": 17,
+            "joint_correct": 17,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 20,
+            "forward_correct": 19,
+            "yaw_correct": 17,
+            "joint_correct": 17,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 5,
+            "forward_correct": 5,
+            "yaw_correct": 3,
+            "joint_correct": 3,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 4,
+            "forward_correct": 4,
+            "yaw_correct": 4,
+            "joint_correct": 4,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 6,
+            "forward_correct": 5,
+            "yaw_correct": 4,
+            "joint_correct": 4,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 13,
+            "forward_correct": 12,
+            "yaw_correct": 12,
+            "joint_correct": 12,
+            "false_stop": 0
+          }
+        },
+        "R64": {
+          "all": {
+            "n": 20,
+            "forward_correct": 19,
+            "yaw_correct": 17,
+            "joint_correct": 17,
+            "false_stop": 0
+          },
+          "near": {
+            "n": 20,
+            "forward_correct": 19,
+            "yaw_correct": 17,
+            "joint_correct": 17,
+            "false_stop": 0
+          },
+          "near_motion": {
+            "n": 5,
+            "forward_correct": 5,
+            "yaw_correct": 3,
+            "joint_correct": 3,
+            "false_stop": 0
+          },
+          "turn": {
+            "n": 4,
+            "forward_correct": 4,
+            "yaw_correct": 4,
+            "joint_correct": 4,
+            "false_stop": 0
+          },
+          "transition": {
+            "n": 6,
+            "forward_correct": 5,
+            "yaw_correct": 4,
+            "joint_correct": 4,
+            "false_stop": 0
+          },
+          "stop": {
+            "n": 13,
+            "forward_correct": 12,
+            "yaw_correct": 12,
+            "joint_correct": 12,
+            "false_stop": 0
+          }
+        }
+      },
+      "presentation_groups": {
+        "all": {
+          "frames": 20,
+          "unique": 0,
+          "total": 0
+        },
+        "near": {
+          "frames": 20,
+          "unique": 0,
+          "total": 0
+        },
+        "near_motion": {
+          "frames": 5,
+          "unique": 0,
+          "total": 0
+        },
+        "turn": {
+          "frames": 4,
+          "unique": 0,
+          "total": 0
+        },
+        "transition": {
+          "frames": 6,
+          "unique": 0,
+          "total": 0
+        },
+        "stop": {
+          "frames": 13,
+          "unique": 0,
+          "total": 0
+        }
+      }
+    }
+  ],
+  "traces": [
+    {
+      "id": "train-009",
+      "model": "R54",
+      "frames": 66,
+      "backward_frames": 0,
+      "verified_actual_ticks": 198,
+      "actor_sha256": "666152e3cdd7d79187ff7db975c0a0a1677c2cd25dd8976996a209cf22fba907",
+      "diagnostics_sha256": "a488891d558563cff52bca3d10080b90bb9d05aac00cc9397b031cb179c0a44a"
+    },
+    {
+      "id": "train-010",
+      "model": "R54",
+      "frames": 44,
+      "backward_frames": 0,
+      "verified_actual_ticks": 132,
+      "actor_sha256": "3c773bf2649a422536c8e2e1203f76cec541143e21065f286a5d442326b1f61c",
+      "diagnostics_sha256": "46354c8a9a721868ae7fa0ecf8f27b85e15551308bc44b9b4c29b605170069a8"
+    },
+    {
+      "id": "train-021",
+      "model": "R54",
+      "frames": 69,
+      "backward_frames": 0,
+      "verified_actual_ticks": 207,
+      "actor_sha256": "bc359d7da344ad8653c0c6064135862cf2d9deee04f28bdf4e96619782471bc0",
+      "diagnostics_sha256": "3edd71a53c228298beae8e9463751959773dbaf33d07ca1ea3a9df32fbab9776"
+    },
+    {
+      "id": "train-009",
+      "model": "R64",
+      "frames": 232,
+      "backward_frames": 0,
+      "verified_actual_ticks": 696,
+      "actor_sha256": "cc9360961050a5691d51b0ddad2cac8900b0ef389f3f13f3a4599d65c0b36ec0",
+      "diagnostics_sha256": "be119cf92fec143da79ba0204beaaf9fadc2f14732d89e25533db737d8a7b49f"
+    },
+    {
+      "id": "train-010",
+      "model": "R64",
+      "frames": 192,
+      "backward_frames": 0,
+      "verified_actual_ticks": 576,
+      "actor_sha256": "95f6389e1972e17495f50b943409ccd6eecfc83162df85176e67931ebe33ceee",
+      "diagnostics_sha256": "610c792c5576fde537966b5c8facb775edd6218627afcb1285e9202c29206017"
+    },
+    {
+      "id": "train-021",
+      "model": "R64",
+      "frames": 223,
+      "backward_frames": 0,
+      "verified_actual_ticks": 669,
+      "actor_sha256": "1e202bb66874399fc0e43ca9e5494e1a90d93d3ee1d9aaab2ec4de9abf7ad5b5",
+      "diagnostics_sha256": "a9a3b1704c9d5bffbf930963f3e766d4f96014e59793d807b793e116a1c0c1a0"
+    }
+  ]
+}

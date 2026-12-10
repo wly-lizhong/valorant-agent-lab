@@ -1,0 +1,209 @@
+{
+  "audit": {
+    "status": "complete",
+    "optimizer_updates": 0,
+    "engine_episodes": 0,
+    "manifest_sha256": "cd8c4033759b270ddf33a7ab5f57e58b22da8077f4f642c6a5f7bebcb46b6d59",
+    "batch_plan_sha256": "ef02067239c6a205d666e61eee9400dd860f5ec9d650562d937b25d99f9de1ed",
+    "completed_updates": 128,
+    "forward_class_counts": [
+      [
+        7426,
+        9318,
+        0
+      ],
+      [
+        88,
+        157,
+        9
+      ]
+    ],
+    "event_family_weighted_mass": [
+      [
+        11860.143066750707,
+        37520.70894097753,
+        0.0
+      ],
+      [
+        185.34876286189314,
+        904.8158890881991,
+        91.19522535667963
+      ]
+    ],
+    "actual_forward_presentations": [
+      [
+        4702,
+        5796,
+        0
+      ],
+      [
+        1030,
+        1841,
+        103
+      ]
+    ],
+    "effective_ce_coefficients": [
+      [
+        3.8679095981018103,
+        12.054599418117428,
+        0.0
+      ],
+      [
+        2.4960169593770285,
+        12.283115340703198,
+        1.1881848234678767
+      ]
+    ],
+    "yaw_counts": [
+      [
+        1393,
+        486,
+        892,
+        0,
+        11520,
+        0,
+        728,
+        362,
+        1363
+      ],
+      [
+        14,
+        18,
+        17,
+        0,
+        147,
+        0,
+        19,
+        11,
+        28
+      ]
+    ],
+    "correction_sources": [
+      {
+        "id": "correction-r41r1-fresh-r38-030-premature-stop",
+        "family": "branch-0",
+        "backward_frames": []
+      },
+      {
+        "id": "correction-r41r1-fresh-r38-039-premature-stop",
+        "family": "branch-3",
+        "backward_frames": []
+      },
+      {
+        "id": "correction-r42collection-fresh-r38-011-blocked-motion",
+        "family": "real-action-deviation",
+        "backward_frames": [
+          {
+            "frame": 73,
+            "presentations": 11
+          },
+          {
+            "frame": 74,
+            "presentations": 11
+          },
+          {
+            "frame": 75,
+            "presentations": 11
+          },
+          {
+            "frame": 76,
+            "presentations": 11
+          },
+          {
+            "frame": 77,
+            "presentations": 11
+          }
+        ]
+      },
+      {
+        "id": "correction-r42collection-fresh-r38-013-blocked-motion",
+        "family": "branch-1",
+        "backward_frames": [
+          {
+            "frame": 85,
+            "presentations": 12
+          },
+          {
+            "frame": 86,
+            "presentations": 12
+          },
+          {
+            "frame": 87,
+            "presentations": 12
+          },
+          {
+            "frame": 89,
+            "presentations": 12
+          }
+        ]
+      }
+    ],
+    "model_identities": {
+      "parent": {
+        "path": "runs/navigation-continuous-20261207/r40-half-delta-diagnostic/model/checkpoint-half-delta-v7.pt",
+        "sha256": "591e15e635ff13328f6433fb0fba858b8abbed5c444ca9ce9be2cd71c008bce3"
+      },
+      "candidate": {
+        "path": "runs/navigation-continuous-20261207/r43-blockage-correction-fit/fit/checkpoint-last-v7.pt",
+        "sha256": "c5eca7376b19b33fb94a406d20d5658a656cbb52ec0766720d508c21c6839036"
+      }
+    },
+    "elapsed_seconds": 12.550459578633308,
+    "head_parameters": {
+      "parent": {
+        "forward_bias": [
+          -0.05466508865356445,
+          0.026040494441986084,
+          -0.16551020741462708
+        ],
+        "forward_row_norm": [
+          1.0270824432373047,
+          1.0658867359161377,
+          1.6337720155715942
+        ]
+      },
+      "candidate": {
+        "forward_bias": [
+          -0.05523195490241051,
+          0.02580813691020012,
+          -0.16403314471244812
+        ],
+        "forward_row_norm": [
+          1.0240429639816284,
+          1.0618232488632202,
+          1.6263898611068726
+        ]
+      }
+    },
+    "limitation": "Train-only exact-history/logit audit; no autonomous improvement claim; old RGB not decompressed for metadata counts.",
+    "frozen": {
+      "source_sha256": "af91c5cce2b8476d993c5de09b3a55b246915375acd51be697583c9c3ff9060a",
+      "audit_sha256": "765e20ab4e7095efea5c0fe2c6cac46dd09b3e2d0b79f1876c7937437deb7fde",
+      "runner_sha256": "e195eb6140f110c9f8d9b9b942969b6a26462597f6ff5033e2b19659f356a314",
+      "parent_run": "r43-blockage-correction-fit",
+      "max_seconds": 240,
+      "optimizer_updates": 0,
+      "engine_episodes": 0,
+      "retry_limit": 1
+    },
+    "run_seconds": 14.552631927654147
+  },
+  "wait": {
+    "run_id": "r44-action-mass-audit",
+    "wait_started_at": "2026-12-08T02:36:29.988127+00:00",
+    "planned_check_at": "2026-12-08T02:39:00.478660+00:00",
+    "checks": "exit marker and owned PID only",
+    "returned_at": "2026-12-08T02:36:29.988219+00:00",
+    "wait_seconds": 9.8e-05,
+    "trigger_reason": "completion_marker",
+    "exit": {
+      "returncode": 0,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 15.446797056123614
+    }
+  }
+}

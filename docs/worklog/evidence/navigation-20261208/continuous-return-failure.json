@@ -1,0 +1,134 @@
+{
+  "exit": {
+    "returncode": 1,
+    "timed_out": false,
+    "cleanup": {
+      "observed": [],
+      "remaining": []
+    },
+    "elapsed_seconds": 132.4876119606197
+  },
+  "wait": {
+    "run_id": "r55-continuous-return-coverage",
+    "wait_started_at": "2026-12-08T07:36:34.011640+00:00",
+    "planned_check_at": "2026-12-08T07:46:34.011640+00:00",
+    "returned_at": "2026-12-08T07:37:54.102964+00:00",
+    "elapsed_seconds": 80.09132664836943,
+    "trigger": "completion",
+    "exit": {
+      "returncode": 1,
+      "timed_out": false,
+      "cleanup": {
+        "observed": [],
+        "remaining": []
+      },
+      "elapsed_seconds": 132.4876119606197
+    }
+  },
+  "contexts_completed": 3,
+  "qualified": 1,
+  "collection": {
+    "status": "failed",
+    "error": "No short observed return to conservative supported ground",
+    "completed": 0,
+    "elapsed_seconds": 16.15698087774217
+  },
+  "geometry": [
+    {
+      "id": "fresh-r38-011",
+      "cut": 72,
+      "current_supported": true,
+      "current": [
+        -11.89993639299296,
+        15.580733688285083
+      ],
+      "candidates": [
+        {
+          "frame": 49,
+          "distance": 0.5648031258814024,
+          "clipped_error": 0.35163519865916026,
+          "orthogonal_error": 0.07510061788414323,
+          "projection_min": 0.0,
+          "projection_max": 1.608215074587583
+        },
+        {
+          "frame": 48,
+          "distance": 0.8383472335967461,
+          "clipped_error": 0.35163519865916026,
+          "orthogonal_error": 0.07287669381635983,
+          "projection_min": 0.0,
+          "projection_max": 1.4103316894144964
+        },
+        {
+          "frame": 47,
+          "distance": 1.0947671934864824,
+          "clipped_error": 0.35163519865916026,
+          "orthogonal_error": 0.06687216393004634,
+          "projection_min": 0.0,
+          "projection_max": 1.3153345686835494
+        },
+        {
+          "frame": 46,
+          "distance": 1.3394923442337656,
+          "clipped_error": 0.35163519865916026,
+          "orthogonal_error": 0.05679568302390358,
+          "projection_min": 0.0,
+          "projection_max": 1.2599098800797868
+        }
+      ]
+    },
+    {
+      "id": "fresh-r38-013",
+      "cut": 72,
+      "current_supported": true,
+      "current": [
+        -11.673130667099441,
+        15.587974749384763
+      ],
+      "candidates": [
+        {
+          "frame": 62,
+          "distance": 0.36464353069149685,
+          "clipped_error": 0.35005392904191623,
+          "orthogonal_error": 0.19926286888306072,
+          "projection_min": 0.0,
+          "projection_max": 1.7902334927661996
+        },
+        {
+          "frame": 61,
+          "distance": 0.610748203818829,
+          "clipped_error": 0.35005392904191623,
+          "orthogonal_error": 0.15201618072528558,
+          "projection_min": 0.0,
+          "projection_max": 1.516676874232407
+        },
+        {
+          "frame": 60,
+          "distance": 0.8647383105574314,
+          "clipped_error": 0.35005392904191623,
+          "orthogonal_error": 0.12871070196716458,
+          "projection_min": 0.0,
+          "projection_max": 1.3766622786964853
+        },
+        {
+          "frame": 59,
+          "distance": 1.105894568545137,
+          "clipped_error": 0.35005392904191623,
+          "orthogonal_error": 0.12049095217336045,
+          "projection_min": 0.0,
+          "projection_max": 1.2987413502160485
+        },
+        {
+          "frame": 58,
+          "distance": 1.3329884113272388,
+          "clipped_error": 0.35005392904191623,
+          "orthogonal_error": 0.12199920125806993,
+          "projection_min": 0.0,
+          "projection_max": 1.2497491328188592
+        }
+      ]
+    }
+  ],
+  "learning_updates": 0,
+  "new_admitted": 0
+}
