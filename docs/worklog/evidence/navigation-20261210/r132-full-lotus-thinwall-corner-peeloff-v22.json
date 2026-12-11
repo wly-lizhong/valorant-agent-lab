@@ -1,0 +1,70 @@
+{
+  "schema": "navigation-round-evidence-v1",
+  "worklog_id": "WL-20261210-E05",
+  "round": "r132-full-lotus-thinwall-corner-peeloff-v22",
+  "recipe": "navigation-hierarchical-lotus-v22",
+  "status": "complete",
+  "promoted_to_default": false,
+  "default_entry_remains": "Rule A (start_map_navigation.cmd unchanged; v22 exposed via dedicated local interactive preview start_r130_learned_navigation.cmd)",
+  "map_and_recognition_coverage": {
+    "layer": "lotus-full-ground",
+    "goal_admission_cells_0p2m": 50302,
+    "body_legal_training_cells_0p2m": 58049,
+    "audited_wall_margin_recognition_cells_0p2m": 79676,
+    "visible_region_sha256": "f8d37c2c843d8961"
+  },
+  "level1_global_subgoal_net_v2": {
+    "schema": "lotus-global-subgoal-unet-v2",
+    "checkpoint": "global_subgoal_unet_v2.pt",
+    "checkpoint_sha256": "4a193a33b1bacc6c3f38c027d5a68091a53ed6614c921891997763acc0d3bd6b",
+    "map_resolution": 160,
+    "subgoal_horizons_m": [1.5, 3.5, 7.6],
+    "readout": "Local-Peak DSNT (argmax + 7x7 subpixel expectation) + learned clear_head line-of-sight gate",
+    "heldout_4096_pairs": {
+      "q_step_1p5m_median_error_m": 0.179,
+      "on_walkable_floor_rate": 0.9973,
+      "clear_line_of_sight_gate_accuracy": 1.0
+    },
+    "user_screenshot_subgoal_probes": {
+      "screenshot1_asite_box_1p4_3p2_to_neg2p4_2p2": {
+        "clear_prob": 0.0043,
+        "q_step_m": [0.59, 4.44]
+      },
+      "screenshot2_backsite_thinwall_1p8_neg6p8_to_1p8_neg11p8": {
+        "clear_prob": 0.0012,
+        "q_step_m": [2.34, -8.03]
+      }
+    }
+  },
+  "level2_hierarchical_policy_v22": {
+    "schema": "navigation-hierarchical-lotus-v22",
+    "checkpoint": "checkpoint-hierarchical-lotus-v22.pt",
+    "checkpoint_sha256": "f3830ac472249db5c6b2f84597c8039e78bfcbafdca72a7b47ea991d76700fde",
+    "size_mib": 33.26,
+    "episodes_trained": 688,
+    "new_corner_peeloff_episodes": 152,
+    "new_corner_peeloff_frames": 10946,
+    "updates": 1800,
+    "parking_boundary_metres": 0.4586,
+    "runtime_external_astar": false,
+    "runtime_rule_recovery": false
+  },
+  "user_screenshot_reproductions_4_of_4": {
+    "user_shot1_asite_box_e2w": {"strict_success": true, "steps": 406, "false_arrival": false},
+    "user_shot1_asite_box_w2e": {"strict_success": true, "steps": 52, "lr_flips": 0, "false_arrival": false},
+    "user_shot2_backsite_wall_s2n": {"strict_success": true, "steps": 43, "lr_flips": 1, "false_arrival": false},
+    "user_shot2_backsite_wall_n2s": {"strict_success": true, "steps": 42, "lr_flips": 0, "false_arrival": false}
+  },
+  "closed_loop_3d_evaluation_160_games": {
+    "thinwall_corner_eval24": {"success": 23, "total": 24, "false_arrivals": 0, "failed_ids": ["thinwall-eval-005"]},
+    "old-train16": {"success": 16, "total": 16, "oscillating_episodes": 0, "max_lr_flips": 0, "false_arrivals": 0},
+    "new-train48": {"success": 47, "total": 48, "oscillating_episodes": 0, "max_lr_flips": 0, "false_arrivals": 0, "failed_ids": ["fresh-r38-029"]},
+    "dev16": {"success": 15, "total": 16, "oscillating_episodes": 0, "max_lr_flips": 0, "false_arrivals": 0, "failed_ids": ["dev-014"]},
+    "in_corridor_random20": {"success": 20, "total": 20, "oscillating_episodes": 0, "max_lr_flips": 0, "false_arrivals": 0},
+    "repro_crosswall4": {"success": 4, "total": 4, "oscillating_episodes": 0, "max_lr_flips": 0, "false_arrivals": 0},
+    "full_lotus_eval32": {"success": 31, "total": 32, "oscillating_episodes": 0, "max_lr_flips": 0, "false_arrivals": 0, "failed_ids": ["full-lotus-eval-19"]},
+    "total_success": 156,
+    "total_games": 160,
+    "overall_success_rate": 0.975
+  }
+}

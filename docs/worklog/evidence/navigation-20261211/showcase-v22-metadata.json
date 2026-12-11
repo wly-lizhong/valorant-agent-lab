@@ -1,0 +1,40 @@
+{
+  "schema": "navigation-showcase-evidence-v1",
+  "worklog_id": "WL-20261211-P01",
+  "model_schema": "navigation-hierarchical-lotus-v22",
+  "checkpoint": "checkpoint-hierarchical-lotus-v22.pt",
+  "checkpoint_sha256": "f3830ac472249db5c6b2f84597c8039e78bfcbafdca72a7b47ea991d76700fde",
+  "subgoal_net_sha256": "4a193a33b1bacc6c3f38c027d5a68091a53ed6614c921891997763acc0d3bd6b",
+  "playback_hz": 20.0,
+  "frame_duration_ms": 50,
+  "frame_subsampling": "1:1 (every 0.05s simulation step rendered, zero dropped frames)",
+  "runtime_external_astar": false,
+  "runtime_rule_recovery": false,
+  "observation_isolation": "Actor receives strictly PublicObservation (280x150 RGB + 224x224 HUD minimap + previous action); viewport diagnostic capture is write-only for video compositing",
+  "demos": [
+    {
+      "file": "lotus-v22-thinwall-corner-detour.webp",
+      "frames": 436,
+      "sim_seconds": 21.8,
+      "Uncut_goal_revisions": 4,
+      "route": [
+        "start (1.80, -6.80) -> rev1 (1.80, -11.80) [A-Back-Site perpendicular thin horizontal wall detour]",
+        "live switch -> rev2 (1.40, 3.00) [approach A-Site Default cover box east face]",
+        "live switch -> rev3 (-2.40, 2.20) [outer-swing south around A-Site Default cover box to Hut side]",
+        "live switch -> rev4 (0.40, 14.40) [cross thick northern wall around doorway into A-Tree]"
+      ],
+      "final_state": "arrived"
+    },
+    {
+      "file": "lotus-v22-full-map-traverse.webp",
+      "frames": 472,
+      "sim_seconds": 23.6,
+      "uncut_goal_revisions": 2,
+      "route": [
+        "start B-Main (-56.00, 28.40) -> rev1 A-Root (-17.80, 30.40)",
+        "mid-flight live switch at x >= -25.5m -> rev2 A-Site (1.80, 2.20)"
+      ],
+      "final_state": "arrived"
+    }
+  ]
+}
