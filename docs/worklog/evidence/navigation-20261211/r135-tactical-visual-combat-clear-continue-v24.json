@@ -1,0 +1,79 @@
+{
+  "schema": "stage-n3-tactical-visual-combat-evidence-v1",
+  "stage": "Stage_N3_v24",
+  "round": "R135",
+  "date_utc": "2026-12-11",
+  "model_schema": "navigation-tactical-lotus-v24",
+  "observation_contract": "tactical-combat-public-v1",
+  "action_space_8d": [3, 3, 3, 9, 9, 2, 2, 2],
+  "zero_privilege_runtime_audit": {
+    "minimap_enemy_dots_disabled": true,
+    "minimap_zero_leak_max_pixel_diff": 0,
+    "privileged_pose_or_view_diagnostics_consumed": false,
+    "external_astar_or_rule_recovery_used": false
+  },
+  "checkpoint": {
+    "filename": "checkpoint-tactical-lotus-v24.pt",
+    "sha256": "5dc764d4feb81b6736120fe76adba5f9a9a44c7eaff0e4ebd6ebd31c43440a2e",
+    "size_mib": 36.84,
+    "frozen_v23_base_sha256": "92660750d6ba5d24cd432bd9a3a7dd1fb4d4fd61804d783c4fc1430170175abc"
+  },
+  "gates": {
+    "gate_n3_1_pure_nav_regression_50": {
+      "passed": true,
+      "strict_arrival": 50,
+      "total": 50,
+      "rate": 1.0,
+      "false_arrivals": 0,
+      "total_shots_in_empty_nav": 0,
+      "false_fire_rate": 0.0
+    },
+    "gate_n3_2_unseen_clear_and_continue_56": {
+      "passed": true,
+      "full_clear_and_arrive": 54,
+      "total": 56,
+      "rate": 0.9643,
+      "enemies_killed": "109/112",
+      "episodes_all_enemies_cleared": 54,
+      "post_kill_continuation_arrival": "54/54",
+      "post_kill_continuation_rate": 1.0,
+      "stationary_shots": 198,
+      "moving_shots": 0,
+      "stationary_accurate_fire_ratio": 1.0,
+      "empty_zone_false_fire_shots": 0,
+      "empty_zone_false_fire_rate": 0.0,
+      "false_arrivals": 0
+    },
+    "gate_n3_3_realtime_20hz_clear_continue_8": {
+      "passed": true,
+      "success": 8,
+      "total": 8,
+      "rate": 1.0,
+      "false_arrivals": 0,
+      "audit_errors": 0,
+      "false_fire_empty_shots": 0,
+      "stationary_fire_ratio": 1.0,
+      "median_hz": 19.93,
+      "median_inf_p95_ms": 41.05,
+      "total_skipped_observations": 1
+    },
+    "total_strict_success": "112/114",
+    "total_strict_rate": 0.9825,
+    "all_stage_n3_gates_passed": true
+  },
+  "realtime_episodes": [
+    {"id": "n3_rt_000_b1", "full_clear_and_arrive": true, "stationary_shots": 1, "moving_shots": 0, "false_fire_empty_shots": 0, "hz": 19.92, "inf_p50_p95_ms": [31.28, 40.13], "skipped_observations": 0},
+    {"id": "n3_rt_001_b2", "full_clear_and_arrive": true, "stationary_shots": 5, "moving_shots": 0, "false_fire_empty_shots": 0, "hz": 19.95, "inf_p50_p95_ms": [30.30, 43.17], "skipped_observations": 0},
+    {"id": "n3_rt_002_b1", "full_clear_and_arrive": true, "stationary_shots": 1, "moving_shots": 0, "false_fire_empty_shots": 0, "hz": 19.92, "inf_p50_p95_ms": [30.70, 41.54], "skipped_observations": 0},
+    {"id": "n3_rt_003_b2", "full_clear_and_arrive": true, "stationary_shots": 7, "moving_shots": 0, "false_fire_empty_shots": 0, "hz": 19.92, "inf_p50_p95_ms": [28.36, 37.71], "skipped_observations": 0},
+    {"id": "n3_rt_004_b1", "full_clear_and_arrive": true, "stationary_shots": 1, "moving_shots": 0, "false_fire_empty_shots": 0, "hz": 19.82, "inf_p50_p95_ms": [30.79, 43.06], "skipped_observations": 1},
+    {"id": "n3_rt_005_b2", "full_clear_and_arrive": true, "stationary_shots": 9, "moving_shots": 0, "false_fire_empty_shots": 0, "hz": 19.93, "inf_p50_p95_ms": [29.96, 38.85], "skipped_observations": 0},
+    {"id": "n3_rt_006_b1", "full_clear_and_arrive": true, "stationary_shots": 1, "moving_shots": 0, "false_fire_empty_shots": 0, "hz": 19.95, "inf_p50_p95_ms": [30.59, 41.54], "skipped_observations": 0},
+    {"id": "n3_rt_007_b2", "full_clear_and_arrive": true, "stationary_shots": 4, "moving_shots": 0, "false_fire_empty_shots": 0, "hz": 19.95, "inf_p50_p95_ms": [30.51, 40.96], "skipped_observations": 0}
+  ],
+  "local_windows_verification": {
+    "check_ui": "passed",
+    "smoke_step": "passed",
+    "default_rule_a_entry_preserved": true
+  }
+}

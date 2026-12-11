@@ -1,0 +1,91 @@
+{
+  "schema": "stage-n4-tactical-round-evidence-v1",
+  "stage": "Stage_N4_v25",
+  "round": "R136",
+  "date_utc": "2026-12-11",
+  "model_schema": "navigation-tactical-round-lotus-v25",
+  "observation_contract": "tactical-round-public-v1",
+  "action_space_9d": [3, 3, 3, 9, 9, 2, 2, 2, 2],
+  "zero_privilege_runtime_audit": {
+    "minimap_enemy_dots_disabled": true,
+    "planted_spike_world_coords_hidden_on_retake": true,
+    "privileged_pose_or_view_diagnostics_consumed": false,
+    "external_astar_or_rule_recovery_used": false
+  },
+  "checkpoint": {
+    "filename": "checkpoint-tactical-round-lotus-v25.pt",
+    "sha256": "e14b792a166bab5d7c722fe110a2f0f66d2ddea60c9023516562a2dbb4305648",
+    "size_mib": 37.97,
+    "frozen_v24_base_sha256": "5dc764d4feb81b6736120fe76adba5f9a9a44c7eaff0e4ebd6ebd31c43440a2e",
+    "frozen_v23_base_sha256": "92660750d6ba5d24cd432bd9a3a7dd1fb4d4fd61804d783c4fc1430170175abc"
+  },
+  "dataset_stats": {
+    "r1_episodes": 215,
+    "r1_frames": 65262,
+    "on_policy_dagger_episodes": 80,
+    "total_training_episodes": 295
+  },
+  "gates": {
+    "panel_n4_1_attacker_clear_plant_hold_24": {
+      "passed": true,
+      "objective_success": 22,
+      "total": 24,
+      "rate": 0.9167,
+      "spike_plant_completed_rate": 1.0,
+      "false_completions": 0
+    },
+    "panel_n4_2_defender_rotate_anchor_hold_16": {
+      "passed": true,
+      "objective_success": 16,
+      "total": 16,
+      "rate": 1.0,
+      "false_completions": 0,
+      "false_fire_empty_shots": 0
+    },
+    "panel_n4_3_defender_retake_visual_spike_defuse_24": {
+      "passed": true,
+      "objective_success": 23,
+      "total": 24,
+      "rate": 0.9583,
+      "false_completions": 0,
+      "defuse_half_checkpoint_reached": 23,
+      "defuse_interrupts_triggered": 6
+    },
+    "aggregate_64_rounds": {
+      "passed": true,
+      "objective_success": 61,
+      "total": 64,
+      "rate": 0.9531,
+      "false_completions": 0
+    },
+    "gate_n4_4_realtime_20hz_round_9": {
+      "passed": true,
+      "success": 8,
+      "total": 9,
+      "rate": 0.8889,
+      "false_completions": 0,
+      "audit_errors": 0,
+      "median_hz": 19.81,
+      "median_inf_p95_ms": 39.77
+    },
+    "total_strict_success": "69/73",
+    "total_strict_rate": 0.9452,
+    "all_stage_n4_gates_passed": true
+  },
+  "realtime_episodes": [
+    {"id": "n4_rt_atk_A_000", "role": "attacker", "site": "A", "objective_success": true, "round_outcome": "spike_planted_and_defenders_eliminated", "audit_error": null, "hz": 19.76, "inf_p50_p95_ms": [30.46, 39.44]},
+    {"id": "n4_rt_atk_B_001", "role": "attacker", "site": "B", "objective_success": true, "round_outcome": "spike_planted_and_defenders_eliminated", "audit_error": null, "hz": 19.94, "inf_p50_p95_ms": [30.82, 38.78]},
+    {"id": "n4_rt_atk_A_002", "role": "attacker", "site": "A", "objective_success": true, "round_outcome": "spike_planted_and_defenders_eliminated", "audit_error": null, "hz": 19.26, "inf_p50_p95_ms": [30.03, 41.04]},
+    {"id": "n4_rt_hold_A_000", "role": "defender_hold", "site": "A", "objective_success": true, "round_outcome": "all_attackers_eliminated", "audit_error": null, "hz": 19.88, "inf_p50_p95_ms": [28.70, 39.02]},
+    {"id": "n4_rt_hold_B_001", "role": "defender_hold", "site": "B", "objective_success": true, "round_outcome": "all_attackers_eliminated", "audit_error": null, "hz": 19.88, "inf_p50_p95_ms": [28.48, 39.77]},
+    {"id": "n4_rt_hold_A_002", "role": "defender_hold", "site": "A", "objective_success": true, "round_outcome": "all_attackers_eliminated", "audit_error": null, "hz": 19.78, "inf_p50_p95_ms": [29.19, 39.69]},
+    {"id": "n4_rt_ret_A_000", "role": "defender_retake", "site": "A", "objective_success": true, "round_outcome": "spike_defused", "audit_error": null, "hz": 19.81, "inf_p50_p95_ms": [29.37, 41.31]},
+    {"id": "n4_rt_ret_B_001_amb", "role": "defender_retake", "site": "B", "objective_success": false, "round_outcome": "", "audit_error": null, "hz": 19.90, "inf_p50_p95_ms": [30.23, 40.52]},
+    {"id": "n4_rt_ret_A_002", "role": "defender_retake", "site": "A", "objective_success": true, "round_outcome": "spike_defused", "audit_error": null, "hz": 19.78, "inf_p50_p95_ms": [30.34, 42.90]}
+  ],
+  "local_windows_verification": {
+    "check_ui": "passed",
+    "smoke_step": "passed",
+    "default_rule_a_entry_preserved": true
+  }
+}
