@@ -1,0 +1,59 @@
+{
+  "schema": "navigation-round-evidence-v1",
+  "worklog_id": "WL-20261210-E04",
+  "round": "r131-full-lotus-survey-20261210",
+  "recipe": "navigation-hierarchical-lotus-v21",
+  "status": "complete",
+  "promoted_to_default": false,
+  "default_entry_remains": "Rule A (start_map_navigation.cmd unchanged; v21 exposed via dedicated local interactive preview start_r130_learned_navigation.cmd)",
+  "map_coverage": {
+    "layer": "lotus-full-ground",
+    "connected_cells_0p2m": 50302,
+    "walkable_area_m2": 2012.1,
+    "world_x_bounds_m": [-67.4, 9.2],
+    "world_z_bounds_m": [-19.8, 71.8],
+    "live_3d_localization_valid": "30/30",
+    "live_3d_localization_median_error_m": 0.041,
+    "live_3d_localization_max_error_m": 0.069
+  },
+  "level1_global_subgoal_net": {
+    "schema": "lotus-global-subgoal-unet-v1",
+    "checkpoint": "global_subgoal_unet_v1.pt",
+    "checkpoint_sha256": "a4a58c54edd7026889ed508650c2abc0093689a7dcd763e16df1ade9295b4110",
+    "parameters": 2042898,
+    "map_resolution": 128,
+    "heldout_4096_unseen_goals": {
+      "q_near_3p6m_median_error_m": 0.263,
+      "q_mid_7p7m_median_error_m": 0.257,
+      "on_walkable_floor_rate": 0.9934,
+      "corridor_bearing_median_deg": 3.24,
+      "corridor_bearing_under_15deg_rate": 0.9576
+    }
+  },
+  "level2_hierarchical_policy_v21": {
+    "schema": "navigation-hierarchical-lotus-v21",
+    "checkpoint": "checkpoint-hierarchical-lotus-v21.pt",
+    "checkpoint_sha256": "c6dc0cfd35133b3aa943b4750ff4baa947d0b308e061174f60217d69b4f3bb32",
+    "total_parameters": 7914118,
+    "trainable_parameters": 5019410,
+    "episodes_trained": 536,
+    "total_frames_loaded": 54268,
+    "sequence_windows": 5900,
+    "updates": 2400,
+    "final_opp_turn_mass": 0.0,
+    "parking_boundary_metres": 0.4586,
+    "runtime_external_astar": false,
+    "runtime_rule_recovery": false
+  },
+  "closed_loop_3d_evaluation_136_games": {
+    "old-train16": {"success": 16, "total": 16, "oscillating_episodes": 0, "max_lr_flips": 0, "false_arrivals": 0},
+    "new-train48": {"success": 48, "total": 48, "oscillating_episodes": 0, "max_lr_flips": 0, "false_arrivals": 0},
+    "dev16": {"success": 16, "total": 16, "oscillating_episodes": 0, "max_lr_flips": 0, "false_arrivals": 0},
+    "in_corridor_random20": {"success": 20, "total": 20, "oscillating_episodes": 0, "max_lr_flips": 0, "false_arrivals": 0},
+    "repro_crosswall4": {"success": 4, "total": 4, "oscillating_episodes": 0, "max_lr_flips": 0, "false_arrivals": 0},
+    "full_lotus_eval32": {"success": 29, "total": 32, "false_arrivals": 0},
+    "total_success": 133,
+    "total_games": 136,
+    "overall_success_rate": 0.9779
+  }
+}

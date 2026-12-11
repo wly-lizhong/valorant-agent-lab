@@ -1,3 +1,19 @@
+**2026-12-11 莲华古城全图 `2,012 m²` 纯学习分层导航与防蹭角/隔薄墙外摆升级（`v22` / R132，`156/160 = 97.5%`）：** [2026-12-11发布记录](docs/worklog/2026-12-11.md#wl-20261211-p01) · [v22研发与160局闭环记录](docs/worklog/2026-12-10.md#wl-20261210-e05) · [当前状态](docs/worklog/STATUS.md) · [v22证据JSON](docs/worklog/evidence/navigation-20261210/r132-full-lotus-thinwall-corner-peeloff-v22.json) · [导航独立研发分支 `wly_navigation_direct_goal_20261210`](https://github.com/wly-lizhong/valorant-agent-lab/tree/wly_navigation_direct_goal_20261210)（[固定提交快照 `efd395e`](https://github.com/wly-lizhong/valorant-agent-lab/tree/efd395e0b55573e6e114f180c317f0523cacc28c)）。
+
+在完全不消费外部 A\* 路点、不输入最短路距离场、零规则救援的模型独立口径下，将纯学习连续目标导航从 A 走廊单区扩展至莲华古城全图单层连通可站立区域（**`2,012.1 m²`**），通过 `79,676` 格贴墙自定位识别掩码、`160×160` 三尺度局部峰值子目标网络 `GlobalTopologicalSubgoalNetV2`（`1.5m` 外摆点中位误差 `0.179m`，直线通视门控准确率 `100.0%`）与贴角退步横移脱困训练，根治原地左右摆头、贴墙失明、短欧氏跨薄墙短路与双侧对称穿箱平均；7 套三维实机闭环面板总计 **`156 / 160`（97.5%，0 假到达）**，其中薄墙贴角专项 `thinwall_corner_eval24` **23/24（95.8%）**、全图跨区留出 `full_lotus_eval32` **31/32（96.9%）**、`old-train16` **16/16**、`in_corridor_random20` **20/20**、`repro_crosswall4` **4/4**（`new-train48` 为 `47/48`）。本主分支仅同步项目主页动态展示、共享工作记录与小型证据，保留本分支原有代码与默认规则 A 入口不变；新版纯学习导航源码与交互预览脚本位于 [`wly_navigation_direct_goal_20261210`](https://github.com/wly-lizhong/valorant-agent-lab/tree/efd395e0b55573e6e114f180c317f0523cacc28c)。
+
+**实机 20.0 FPS（50ms 逐拍锁步无抽帧）一镜到底闭环演示：**
+
+![隔垂直薄横墙与掩体方箱防蹭角连续4段动态绕行](docs/worklog/evidence/navigation-20261211/lotus-v22-thinwall-corner-detour.webp)
+
+*▲ 演示 1（一镜到底连续 4 次在线换目标）：① A 后包点隔垂直薄横墙自动向东侧翼绕口 → ② 动态换令贴近 A 包点默认掩体方箱 → ③ 隔方箱换令自动向南拉开 `1.5m` 外摆弧线防蹭角绕箱 → ④ 跨厚墙绕北侧门口直入 A 树屋停稳。*
+
+![莲华古城全图2012m²跨多房间连续导航与半路动态换令](docs/worklog/evidence/navigation-20261211/lotus-v22-full-map-traverse.webp)
+
+*▲ 演示 2（全图 `2,012 m²` 跨区长距离连续导航 + 半路动态改令）：从 B 主道出发穿过出生南走廊与连接区，在接近 A 根部途中实时改令 `[rev=2]` 转赴 A 包点，三尺度子目标即时重算并无停顿穿过 A 入口精准停稳（终距 `0.23m`）。*
+
+---
+
 **2026-12-10 纯学习连续目标导航锁步全分级门通关与阶段总结（R130 / `v20-v17`，`gate_passed = True`）：** [R01–R130阶段总结与八条核心经验](docs/research/navigation-direct-goal-r130-summary-20261210.md) · [2026-12-10工作记录](docs/worklog/2026-12-10.md) · [当前状态](docs/worklog/STATUS.md) · [通关证据JSON](docs/worklog/evidence/navigation-20261210/r130-stat-turn-head0-straight-cruise-antiphase-gate-v20-v17.json) · [导航独立研发分支 `wly_navigation_direct_goal_20261210`](https://github.com/wly-lizhong/valorant-agent-lab/tree/wly_navigation_direct_goal_20261210)（[固定提交快照 `e86b180`](https://github.com/wly-lizhong/valorant-agent-lab/tree/e86b180651410187a5018008e6a6861c86c3d989)）。
 
 纯学习导航模型 `R130` 在完全不消费外部 A\* 路点或规则救援的模型独立口径下，达成 7 组机制探针全满分、`old-train` **16/16**（`0.75s`、`321.5°`）、`new-train` **48/48**（保 R54 `42/42`、`1.50s`）、独立留出 `dev` **15/16**（保 `e40` `13/13`、`0.80s`、`308.0°`、0 假到达 / 0 规则介入）。本次在主分支仅同步共享工作记录、阶段总结与小型证据 JSON，保留本分支原有代码与运行说明不变；新版纯学习导航完整源码、脚本与 42 项单测位于独立分支 [`wly_navigation_direct_goal_20261210`](https://github.com/wly-lizhong/valorant-agent-lab/tree/wly_navigation_direct_goal_20261210)。下方旧进展按各自日期阅读。
