@@ -18,6 +18,9 @@ public partial class GameSession
     int[] agentLastTickAction = Array.Empty<int>();
     public int AgentLookTicksRemaining => agentLookWindow.Remaining;
     public int[] AgentLastTickAction => agentLastTickAction.ToArray();
+    public bool AgentInteractHeld => agentAction.Length >= 9 && agentAction[8] == 1;
+    public bool AgentFireHeld => fireHeld;
+
     public void AgentReset(AgentConfig config, int seed)
     {
         if (!AgentControlled) throw new InvalidOperationException("Not an agent session");
@@ -64,16 +67,16 @@ public partial class GameSession
             Gun.Scoped = false;
             Gun.SpreadNow = 0;
         }
-        hud.Visible = false; // No coach, coordinates, score or goal-distance leaks into RGB.
+        hud.Visible = false;
         if (config.PlayerHud && agentHud == null)
         {
             agentHud = new PlayerHud(this, config);
             hud.GetParent().AddChild(agentHud);
         }
-        if (agentHud != null) { agentHud.Visible = config.PlayerHud; agentHud.Refresh(); }
         if (Mode is MovementCombatMode task) task.ResetEpisode();
+        if (Mode is TacticalGameplayMode tac) tac.ResetEpisode();
+        if (agentHud != null) { agentHud.Visible = config.PlayerHud; agentHud.Refresh(); }
         UpdateCamera();
-        // Visual state belongs to this episode too. Do not consume gameplay RNG.
         viewmodel?.AgentReset(seed ^ 0x51f15e);
         foreach (var fx in World.GetChildren().OfType<CaValAim.Game.Fx.FxWorld>())
             fx.AgentReset(seed ^ 0x137a21);
@@ -90,6 +93,9 @@ public partial class GameSession
         if (sourceControl) return (key == p.KeyForward && sourceKeys[0])
             || (key == p.KeyLeft && sourceKeys[1]) || (key == p.KeyBack && sourceKeys[2])
             || (key == p.KeyRight && sourceKeys[3]) || (key == p.KeyJump && sourceKeys[4]);
+        // While holding interact (plant/defuse), movement keys are suppressed just like Valorant's Spike hold
+        if (AgentInteractHeld && !fireHeld && Mode is TacticalGameplayMode tm && (tm.IsPlanting || tm.IsDefusing))
+            return false;
         return (key == p.KeyForward && agentAction[0] == 1)
             || (key == p.KeyBack && agentAction[0] == 2)
             || (key == p.KeyLeft && agentAction[1] == 1)
@@ -112,8 +118,6 @@ public partial class GameSession
         firePressedEdge = fireHeld && !oldFire;
     }
 
-    // The realtime scheduler owns each physical slot. It can discard an expired
-    // slot but never compensates its angle later. Legacy callers are unchanged.
     public void AgentScheduledTick(AgentConfig config, int[] action, bool first)
     {
         if (sourceControl) throw new InvalidOperationException("Reset before changing control protocol");
@@ -141,11 +145,8 @@ public partial class GameSession
         try
         {
             agentTicking = true;
-            // Relative look, spread over fixed simulation substeps for continuous motion.
             if (sourceControl)
             {
-                // Keep the wrap calculation in double. Float +/-180 cancellation
-                // measurably erases 0.11-degree actions spread across four ticks.
                 double angle = ((double)View.Yaw + sourceYaw + 180) % 360;
                 View.Yaw = (float)((angle < 0 ? angle + 360 : angle) - 180);
                 View.Pitch = (float)Math.Clamp((double)View.Pitch + sourcePitch, -89, 89);
@@ -179,11 +180,12 @@ public partial class GameSession
             fx.AgentRender();
     }
 
-    // Explicit diagnostic channel only; never drawn or inserted into policy RGB.
     public object AgentViewDiagnostics() => new {
         horizontal_fov = View.HFov,
         viewport = new[] { GetViewport().GetVisibleRect().Size.X, GetViewport().GetVisibleRect().Size.Y },
         eye = new[] { View.Eye.X, View.Eye.Y, View.Eye.Z },
-        targets = (Mode as MovementCombatMode)?.ViewDiagnostics(cam) ?? Array.Empty<object>()
+        targets = (Mode as TacticalGameplayMode)?.ViewDiagnostics(cam)
+            ?? (Mode as MovementCombatMode)?.ViewDiagnostics(cam)
+            ?? Array.Empty<object>()
     };
 }

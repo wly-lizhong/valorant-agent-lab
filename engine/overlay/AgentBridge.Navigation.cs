@@ -20,6 +20,10 @@ public partial class AgentBridge
 
     void NavigationScenarioReset(System.Text.Json.JsonElement data)
     {
+        if (data.TryGetProperty("tactical_spec", out var tspec) && session.Mode is TacticalGameplayMode tac)
+        {
+            tac.ConfigureEpisode(tspec);
+        }
         if (!data.TryGetProperty("nav_spawn", out var spawn)) return;
         if (!config.NavigationMinimap) throw new ArgumentException("Navigation reset not enabled");
         var p = spawn.EnumerateArray().Select(x => x.GetSingle()).ToArray();
@@ -31,13 +35,15 @@ public partial class AgentBridge
 
     void ValidateNavigationAction(int[] action)
     {
-        if (config.NavigationMinimap && (action.Length != 8 || action[4] != config.Noop[4]
+        if (config.Mode == "navigation" && config.NavigationMinimap && (action.Length != 8 || action[4] != config.Noop[4]
             || action[5] != 0 || action[6] != 0 || action[7] != 0))
             throw new ArgumentException("Navigation forbids pitch, jump, fire and reload");
+        if (config.Mode == "tactical_combat" && action.Length != 8)
+            throw new ArgumentException("tactical_combat requires 8D action");
+        if (config.Mode == "tactical_round" && action.Length != 9)
+            throw new ArgumentException("tactical_round requires 9D action including interact");
     }
 
-    // Crop the actual human-visible viewport BEFORE the main RGB is resized.
-    // This payload contains no pose/goal/start/physics diagnostics.
     object? NavigationPixels(Image viewport, string episode, int observation, double captured)
     {
         if (!config.NavigationMinimap) return null;

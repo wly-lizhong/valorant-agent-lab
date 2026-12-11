@@ -23,7 +23,7 @@ public partial class Main
             Settings = new AppSettings { Quality = 0, Volume = 0, LiveCoach = false, GuideLine = 0,
                 UnscoredWarmup = true, CheckUpdates = false, AutoDownloadUpdates = false,
                 SupportReminders = false, UseSensOverride = true, SensOverride = 0.4f, UiSounds = false };
-            Valorant = new ValorantProfile(); // Training never imports a user's actual game settings.
+            Valorant = new ValorantProfile();
             Stats = new StatsStore();
             MapOverride = config.Map;
             TierOverride = 0;
@@ -34,8 +34,10 @@ public partial class Main
             GetTree().Root.Size = new Vector2I(config.RenderWidth, config.RenderHeight);
             DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Disabled);
             Engine.MaxFps = CmdLine.Has("--agent-human") ? 60 : 120;
-            var session = new GameSession(() => config.Mode == "move_combat"
-                ? new MovementCombatMode(config) : new NavigationMode(config))
+            var session = new GameSession(() =>
+                config.IsTactical ? new TacticalGameplayMode(config)
+                : config.Mode == "move_combat" ? new MovementCombatMode(config)
+                : new NavigationMode(config))
                 { AgentControlled = true, WarmupSession = true };
             screen = session;
             inGame = true;

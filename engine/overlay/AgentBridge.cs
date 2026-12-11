@@ -11,7 +11,7 @@ namespace CaValAim.AgentLab;
 
 public partial class AgentBridge : Node
 {
-    const string EngineIdentity = "ca-val-aim-v2.15.0-lab-v3";
+    const string EngineIdentity = "ca-val-aim-v2.15.0-lab-v4-tactical";
     const string VisualRevision = "fixed-step-visuals-v4";
     record Request(JsonElement Data, TaskCompletionSource<string> Completion, double ReceivedWall, long Connection)
     {
@@ -39,6 +39,7 @@ public partial class AgentBridge : Node
     readonly Dictionary<string, float> rewards = new();
     static double Clock => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
     MovementCombatMode? TaskMode => session.Mode as MovementCombatMode;
+    TacticalGameplayMode? TacMode => session.Mode as TacticalGameplayMode;
     float Distance => TaskMode?.Distance ?? session.PlayerFeet.DistanceTo(config.GoalPosition);
 
     public AgentBridge(GameSession s, AgentConfig c, int port, string ready, bool real = false, string? human = null)
@@ -55,8 +56,9 @@ public partial class AgentBridge : Node
         if (humanDirectory != null) { if (SourceHuman) SourceHumanSetup(); else HumanSetup(); return; }
         listener.Start(1);
         File.WriteAllText(readyPath, JsonSerializer.Serialize(new {
-            protocol = 1, revision = 2, port = ((IPEndPoint)listener.LocalEndpoint).Port,
+            protocol = 1, revision = 3, port = ((IPEndPoint)listener.LocalEndpoint).Port,
             pid = System.Environment.ProcessId, scenario = config.Id, map = config.Map,
+            mode = config.Mode,
             action_sizes = config.ActionSizes, clock = realtime ? "realtime" : "lockstep",
             completion_rule = config.CompletionRule,
             visual_revision = VisualRevision,
@@ -87,7 +89,7 @@ public partial class AgentBridge : Node
                     while (!cancel.IsCancellationRequested)
                     {
                         var line = await reader.ReadLineAsync(cancel.Token);
-                        if (line == null || line.Length > 65536) break;
+                        if (line == null || line.Length > 262144) break;
                         try
                         {
                             using var parsed = JsonDocument.Parse(line);
@@ -119,28 +121,54 @@ public partial class AgentBridge : Node
         steps++;
         float distance = Distance;
         bool fell = session.FallRescues > 0 || session.PlayerFeet.Y < -20;
-        // Navigation arrival is claimed by the public controller and scored separately.
-        // Never auto-stop on a privileged position boundary (which would leak arrival).
-        success = !config.NavigationMinimap && (TaskMode?.Success ?? distance <= config.GoalRadius) && !session.Player.Dead && !fell;
-        terminated = success || session.Player.Dead || fell;
-        truncated = !terminated && steps >= config.MaxSteps;
-        reason = success ? "success" : session.Player.Dead ? "death" : fell ? "fall" : truncated ? "timeout" : "";
-        if (TaskMode is { } task)
+
+        if (TacMode is { } tac)
         {
-            // Only new best progress earns shaping: walking back and forth cannot farm it.
-            if (task.Waypoint == lastWaypoint)
-                AddReward("progress", .05f * Math.Max(0, bestDistance - distance));
-            else AddReward("waypoint", .3f * (task.Waypoint - lastWaypoint));
-            bestDistance = task.Waypoint == lastWaypoint ? Math.Min(bestDistance, distance) : distance;
-            lastWaypoint = task.Waypoint;
-            AddReward("hit", .1f * (task.Hits - lastHits));
-            AddReward("kill", 2f * (task.Kills - lastKills));
-            AddReward("shot_cost", -.005f * (task.Shots - lastShots));
-            AddReward("moving_shot", -.01f * (task.MovingShotCount - lastMovingShots));
+            if (tac.IsRoundMode)
+            {
+                success = tac.RoundEnded && tac.RoundWon && !session.Player.Dead && !fell;
+                terminated = tac.RoundEnded || session.Player.Dead || fell;
+                truncated = !terminated && steps >= config.MaxSteps;
+                reason = tac.RoundEnded ? tac.RoundOutcome : session.Player.Dead ? "death" : fell ? "fall" : truncated ? "timeout" : "";
+            }
+            else
+            {
+                // Stage N3 tactical_combat: public actor must decide arrival & park itself without privileged goal auto-stop.
+                success = false;
+                terminated = session.Player.Dead || fell;
+                truncated = !terminated && steps >= config.MaxSteps;
+                reason = session.Player.Dead ? "death" : fell ? "fall" : truncated ? "timeout" : "";
+            }
+            AddReward("hit", .1f * (tac.Hits - lastHits));
+            AddReward("kill", 2f * (tac.Kills - lastKills));
+            AddReward("shot_cost", -.005f * (tac.Shots - lastShots));
+            AddReward("moving_shot", -.02f * (tac.MovingShotCount - lastMovingShots));
             AddReward("time", -.002f);
-            lastKills = task.Kills; lastHits = task.Hits; lastShots = task.Shots; lastMovingShots = task.MovingShotCount;
+            lastKills = tac.Kills; lastHits = tac.Hits; lastShots = tac.Shots; lastMovingShots = tac.MovingShotCount;
         }
-        else AddReward("navigation", .5f * (previousDistance - distance) - .01f);
+        else
+        {
+            success = !config.NavigationMinimap && (TaskMode?.Success ?? distance <= config.GoalRadius) && !session.Player.Dead && !fell;
+            terminated = success || session.Player.Dead || fell;
+            truncated = !terminated && steps >= config.MaxSteps;
+            reason = success ? "success" : session.Player.Dead ? "death" : fell ? "fall" : truncated ? "timeout" : "";
+            if (TaskMode is { } task)
+            {
+                if (task.Waypoint == lastWaypoint)
+                    AddReward("progress", .05f * Math.Max(0, bestDistance - distance));
+                else AddReward("waypoint", .3f * (task.Waypoint - lastWaypoint));
+                bestDistance = task.Waypoint == lastWaypoint ? Math.Min(bestDistance, distance) : distance;
+                lastWaypoint = task.Waypoint;
+                AddReward("hit", .1f * (task.Hits - lastHits));
+                AddReward("kill", 2f * (task.Kills - lastKills));
+                AddReward("shot_cost", -.005f * (task.Shots - lastShots));
+                AddReward("moving_shot", -.01f * (task.MovingShotCount - lastMovingShots));
+                AddReward("time", -.002f);
+                lastKills = task.Kills; lastHits = task.Hits; lastShots = task.Shots; lastMovingShots = task.MovingShotCount;
+            }
+            else AddReward("navigation", .5f * (previousDistance - distance) - .01f);
+        }
+
         if (success) AddReward("completion", 5);
         else if (terminated) AddReward("failure", -2);
         previousDistance = distance;
@@ -168,8 +196,6 @@ public partial class AgentBridge : Node
             HumanProfile("render", renderStart);
             return;
         }
-        // Submit commands that arrived before this physics pass before consuming
-        // its next tick, not one frame afterwards at the end of _Process.
         RtTimingMark(1);
         DrainRealtimeDisconnects();
         if ((sequenceRealtimeEnabled || sourceMode || earlyRealtimeRequests) && !busy && requests.TryDequeue(out var sourceRequest))
@@ -186,7 +212,6 @@ public partial class AgentBridge : Node
             double now = Clock;
             double elapsed = now - lastTickWall;
             lastTickWall = now;
-            // Report clock loss explicitly; a slow renderer cannot silently pass as realtime.
             droppedSeconds += Math.Max(0, elapsed - .5);
             accumulator += Math.Min(elapsed, .5);
             if (now - lastInputWall > .25 && !appliedAction.SequenceEqual(config.Noop))
@@ -226,8 +251,6 @@ public partial class AgentBridge : Node
                 throw new InvalidOperationException("Reset using the current realtime protocol; mixed protocols forbidden");
             if (command.StartsWith("source_"))
             {
-                // Source waits complete on CaptureSource's rendering-thread callback.
-                // Re-posting to Godot would hold a finished frame until another frame.
                 await HandleSource(request, id, command, data).ConfigureAwait(false);
                 return;
             }
@@ -252,7 +275,6 @@ public partial class AgentBridge : Node
             {
                 navigationExecutedTicks.Clear();
                 if (sourceMode) throw new InvalidOperationException("Legacy step is forbidden in source control mode");
-                // A realtime episode may finish while the client is still inferring.
                 if (resetRequired && !realtime) throw new InvalidOperationException("Call reset before step / after episode end");
                 if (!resetRequired)
                 {
@@ -291,7 +313,7 @@ public partial class AgentBridge : Node
             double imageReady = Clock;
             var info = Info();
             request.Completion.TrySetResult(JsonSerializer.Serialize(new {
-                id, ok = true, protocol = 1, revision = 2, rgb = Convert.ToBase64String(image.GetData()),
+                id, ok = true, protocol = 1, revision = 3, rgb = Convert.ToBase64String(image.GetData()),
                 width = config.Width, height = config.Height, reward = rewardPending, terminated, truncated, info,
                 timing = new {
                     request_queue_ms = (handlingStarted - request.ReceivedWall) * 1000,
@@ -331,35 +353,34 @@ public partial class AgentBridge : Node
     {
         double wall = Clock - startedWall;
         return new {
-                scenario = config.Id, family = config.Family, map = config.Map, mode = config.Mode,
-                visual_revision = VisualRevision,
-                seed, step = steps, frame_id = frameId++, simulation_time = session.Now,
-                is_success = success, termination_reason = reason, distance_to_goal = previousDistance,
-                // These privileged diagnostics never enter observations or the BC data loader.
-                position = new[] { session.PlayerFeet.X, session.PlayerFeet.Y, session.PlayerFeet.Z },
-                yaw = session.View.Yaw, pitch = session.View.Pitch,
-                view_yaw = session.View.ViewYaw, view_pitch = session.View.ViewPitch,
-                speed = session.Mover.Speed, accurate = session.Mover.Accurate,
-                ammo = session.Gun?.Ammo ?? 0, hp = session.Player.Hp, shield = session.Player.Shield,
-                reserve = session.Gun?.Reserve ?? 0,
-                reload_left = session.Gun?.ReloadLeft ?? 0, equip_left = session.Gun?.EquipLeft ?? 0,
-                velocity = new[] { session.Mover.Vel.X, session.Mover.VelY, session.Mover.Vel.Z },
-                grounded = session.Mover.Grounded, crouching = session.Mover.Crouching,
-                reloading = session.Gun?.Reloading ?? false,
-                shots = session.Mode.Shots, hits = session.Mode.Hits, kills = session.Mode.Kills,
-                moving_shots = TaskMode?.MovingShotCount ?? 0,
-                waypoint = TaskMode?.Waypoint ?? 0, enemies_spawned = TaskMode?.Spawned ?? 0,
-                enemy_states = TaskMode?.ReplayEnemyStates ?? Array.Empty<object>(),
-                reward_terms = new Dictionary<string, float>(rewards), action_applied = appliedAction.ToArray(),
-                // Last accepted command is not a complete physical execution history.
-                // These diagnostics distinguish expired relative look from held keys.
-                last_tick_action = sourceMode ? null : session.AgentLastTickAction,
-                relative_look_ticks_remaining = sourceMode ? (int?)null : session.AgentLookTicksRemaining,
-                relative_look_execution = rtMode ? "sequence-realtime-v1" : sourceMode ? "source-owned-v1" : boundedRealtimeLook ? "bounded-action-window-v1" : "legacy-held-action-v1",
-                clock = humanDirectory != null ? "native_fixed_step" : realtime ? "realtime" : "lockstep", wall_seconds = wall,
-                realtime_factor = wall > 0 ? session.Now / wall : 0,
-                dropped_seconds = droppedSeconds, watchdog_releases = watchdogReleases
-            };
+            scenario = config.Id, family = config.Family, map = config.Map, mode = config.Mode,
+            visual_revision = VisualRevision,
+            seed, step = steps, frame_id = frameId++, simulation_time = session.Now,
+            is_success = success, termination_reason = reason, distance_to_goal = previousDistance,
+            position = new[] { session.PlayerFeet.X, session.PlayerFeet.Y, session.PlayerFeet.Z },
+            yaw = session.View.Yaw, pitch = session.View.Pitch,
+            view_yaw = session.View.ViewYaw, view_pitch = session.View.ViewPitch,
+            speed = session.Mover.Speed, accurate = session.Mover.Accurate,
+            ammo = session.Gun?.Ammo ?? 0, hp = session.Player.Hp, shield = session.Player.Shield,
+            reserve = session.Gun?.Reserve ?? 0,
+            reload_left = session.Gun?.ReloadLeft ?? 0, equip_left = session.Gun?.EquipLeft ?? 0,
+            velocity = new[] { session.Mover.Vel.X, session.Mover.VelY, session.Mover.Vel.Z },
+            grounded = session.Mover.Grounded, crouching = session.Mover.Crouching,
+            reloading = session.Gun?.Reloading ?? false,
+            shots = session.Mode.Shots, hits = session.Mode.Hits, kills = session.Mode.Kills,
+            moving_shots = TacMode?.MovingShotCount ?? TaskMode?.MovingShotCount ?? 0,
+            waypoint = TaskMode?.Waypoint ?? 0,
+            enemies_spawned = TacMode?.Spawned ?? TaskMode?.Spawned ?? 0,
+            enemy_states = TacMode?.ReplayEnemyStates ?? TaskMode?.ReplayEnemyStates ?? Array.Empty<object>(),
+            tactical = TacMode?.TacticalSummaryInfo(),
+            reward_terms = new Dictionary<string, float>(rewards), action_applied = appliedAction.ToArray(),
+            last_tick_action = sourceMode ? null : session.AgentLastTickAction,
+            relative_look_ticks_remaining = sourceMode ? (int?)null : session.AgentLookTicksRemaining,
+            relative_look_execution = rtMode ? "sequence-realtime-v1" : sourceMode ? "source-owned-v1" : boundedRealtimeLook ? "bounded-action-window-v1" : "legacy-held-action-v1",
+            clock = humanDirectory != null ? "native_fixed_step" : realtime ? "realtime" : "lockstep", wall_seconds = wall,
+            realtime_factor = wall > 0 ? session.Now / wall : 0,
+            dropped_seconds = droppedSeconds, watchdog_releases = watchdogReleases
+        };
     }
     public override void _ExitTree()
     {

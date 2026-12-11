@@ -1,0 +1,897 @@
+{
+  "schema": "v23-nav07-panel-v1",
+  "tasks": [
+    {
+      "id": "nav07-00-lat90",
+      "suite": "nav07_decoupled_eval32",
+      "category": "lat90",
+      "start": [
+        -16.0,
+        0.0,
+        32.800000000000004
+      ],
+      "yaw": -47.48655542173398,
+      "goal": [
+        -19.799999999999997,
+        37.0
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -29.16,
+          26.58
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 5.66,
+      "geodesic_m": 6.36,
+      "events": [],
+      "seed": 641000,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-01-lat90",
+      "suite": "nav07_decoupled_eval32",
+      "category": "lat90",
+      "start": [
+        1.6000000000000085,
+        0.0,
+        -6.799999999999999
+      ],
+      "yaw": 151.1512689463891,
+      "goal": [
+        6.6000000000000085,
+        -9.6
+      ],
+      "look_spec": {
+        "mode": "hold_yaw",
+        "look_at_xz": null,
+        "target_yaw_deg": 151.9,
+        "revision": 1
+      },
+      "euclid_m": 5.73,
+      "geodesic_m": 6.16,
+      "events": [],
+      "seed": 641001,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-02-lat90",
+      "suite": "nav07_decoupled_eval32",
+      "category": "lat90",
+      "start": [
+        -23.0,
+        0.0,
+        54.0
+      ],
+      "yaw": 91.92898809139871,
+      "goal": [
+        -23.4,
+        48.0
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -9.47,
+          48.24
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 6.01,
+      "geodesic_m": 6.66,
+      "events": [],
+      "seed": 641002,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-03-lat90",
+      "suite": "nav07_decoupled_eval32",
+      "category": "lat90",
+      "start": [
+        -56.4,
+        -0.949999988079071,
+        9.0
+      ],
+      "yaw": 130.209044956331,
+      "goal": [
+        -53.599999999999994,
+        6.0
+      ],
+      "look_spec": {
+        "mode": "hold_yaw",
+        "look_at_xz": null,
+        "target_yaw_deg": 127.5,
+        "revision": 1
+      },
+      "euclid_m": 4.1,
+      "geodesic_m": 4.51,
+      "events": [],
+      "seed": 641003,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-04-lat_neg90",
+      "suite": "nav07_decoupled_eval32",
+      "category": "lat_neg90",
+      "start": [
+        -29.4,
+        0.0,
+        45.400000000000006
+      ],
+      "yaw": -62.56292208876826,
+      "goal": [
+        -26.799999999999997,
+        41.0
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -40.82,
+          37.35
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 5.11,
+      "geodesic_m": 5.71,
+      "events": [],
+      "seed": 641004,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-05-lat_neg90",
+      "suite": "nav07_decoupled_eval32",
+      "category": "lat_neg90",
+      "start": [
+        -57.0,
+        -0.949999988079071,
+        26.200000000000003
+      ],
+      "yaw": 18.085520388668726,
+      "goal": [
+        -47.2,
+        30.800000000000004
+      ],
+      "look_spec": {
+        "mode": "hold_yaw",
+        "look_at_xz": null,
+        "target_yaw_deg": 20.1,
+        "revision": 1
+      },
+      "euclid_m": 10.83,
+      "geodesic_m": 13.21,
+      "events": [],
+      "seed": 641005,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-06-lat_neg90",
+      "suite": "nav07_decoupled_eval32",
+      "category": "lat_neg90",
+      "start": [
+        -16.4,
+        0.0,
+        17.200000000000003
+      ],
+      "yaw": 131.82751000138308,
+      "goal": [
+        -20.199999999999996,
+        20.200000000000003
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -10.74,
+          30.49
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 4.84,
+      "geodesic_m": 5.04,
+      "events": [],
+      "seed": 641006,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-07-lat_neg90",
+      "suite": "nav07_decoupled_eval32",
+      "category": "lat_neg90",
+      "start": [
+        -48.0,
+        0.0,
+        46.2
+      ],
+      "yaw": 105.09783845166339,
+      "goal": [
+        -51.0,
+        57.0
+      ],
+      "look_spec": {
+        "mode": "hold_yaw",
+        "look_at_xz": null,
+        "target_yaw_deg": 99.8,
+        "revision": 1
+      },
+      "euclid_m": 11.21,
+      "geodesic_m": 12.04,
+      "events": [],
+      "seed": 641007,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-08-diag45",
+      "suite": "nav07_decoupled_eval32",
+      "category": "diag45",
+      "start": [
+        -16.4,
+        0.0,
+        24.6
+      ],
+      "yaw": 134.17890033597303,
+      "goal": [
+        -9.599999999999994,
+        23.0
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -0.59,
+          30.27
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 6.99,
+      "geodesic_m": 7.46,
+      "events": [],
+      "seed": 641008,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-09-diag45",
+      "suite": "nav07_decoupled_eval32",
+      "category": "diag45",
+      "start": [
+        -67.0,
+        -0.949999988079071,
+        -0.7999999999999972
+      ],
+      "yaw": -161.25217250749546,
+      "goal": [
+        -66.0,
+        4.400000000000002
+      ],
+      "look_spec": {
+        "mode": "hold_yaw",
+        "look_at_xz": null,
+        "target_yaw_deg": -149.4,
+        "revision": 1
+      },
+      "euclid_m": 5.3,
+      "geodesic_m": 5.61,
+      "events": [],
+      "seed": 641009,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-10-diag_neg45",
+      "suite": "nav07_decoupled_eval32",
+      "category": "diag_neg45",
+      "start": [
+        -53.8,
+        -0.949999988079071,
+        8.400000000000002
+      ],
+      "yaw": 140.38187557103532,
+      "goal": [
+        -55.2,
+        12.399999999999999
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -48.05,
+          22.82
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 4.24,
+      "geodesic_m": 4.86,
+      "events": [],
+      "seed": 641010,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-11-diag_neg45",
+      "suite": "nav07_decoupled_eval32",
+      "category": "diag_neg45",
+      "start": [
+        -44.2,
+        -0.949999988079071,
+        18.400000000000006
+      ],
+      "yaw": 52.95665356528008,
+      "goal": [
+        -41.8,
+        18.800000000000004
+      ],
+      "look_spec": {
+        "mode": "hold_yaw",
+        "look_at_xz": null,
+        "target_yaw_deg": 57.7,
+        "revision": 1
+      },
+      "euclid_m": 2.43,
+      "geodesic_m": 2.57,
+      "events": [],
+      "seed": 641011,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-12-diag135",
+      "suite": "nav07_decoupled_eval32",
+      "category": "diag135",
+      "start": [
+        -56.2,
+        -0.949999988079071,
+        18.200000000000003
+      ],
+      "yaw": -13.308209893274636,
+      "goal": [
+        -59.8,
+        22.200000000000003
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -59.74,
+          6.31
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 5.38,
+      "geodesic_m": 5.84,
+      "events": [],
+      "seed": 641012,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-13-diag135",
+      "suite": "nav07_decoupled_eval32",
+      "category": "diag135",
+      "start": [
+        -45.8,
+        0.0,
+        63.2
+      ],
+      "yaw": -3.7133029477229798,
+      "goal": [
+        -51.599999999999994,
+        67.0
+      ],
+      "look_spec": {
+        "mode": "hold_yaw",
+        "look_at_xz": null,
+        "target_yaw_deg": 12.9,
+        "revision": 1
+      },
+      "euclid_m": 6.93,
+      "geodesic_m": 7.37,
+      "events": [],
+      "seed": 641013,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-14-diag_neg135",
+      "suite": "nav07_decoupled_eval32",
+      "category": "diag_neg135",
+      "start": [
+        -32.8,
+        0.0,
+        14.0
+      ],
+      "yaw": -18.062674152985892,
+      "goal": [
+        -23.799999999999997,
+        17.6
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -34.71,
+          3.35
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 9.69,
+      "geodesic_m": 12.33,
+      "events": [],
+      "seed": 641014,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-15-diag_neg135",
+      "suite": "nav07_decoupled_eval32",
+      "category": "diag_neg135",
+      "start": [
+        -18.799999999999997,
+        0.0,
+        -2.799999999999997
+      ],
+      "yaw": 0.15750094733874676,
+      "goal": [
+        -13.399999999999999,
+        5.400000000000002
+      ],
+      "look_spec": {
+        "mode": "hold_yaw",
+        "look_at_xz": null,
+        "target_yaw_deg": 6.2,
+        "revision": 1
+      },
+      "euclid_m": 9.82,
+      "geodesic_m": 11.02,
+      "events": [],
+      "seed": 641015,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-16-back180",
+      "suite": "nav07_decoupled_eval32",
+      "category": "back180",
+      "start": [
+        -19.0,
+        0.15000000596046448,
+        13.600000000000001
+      ],
+      "yaw": -34.04224447857189,
+      "goal": [
+        -13.599999999999994,
+        22.0
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -23.93,
+          6.06
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 9.99,
+      "geodesic_m": 10.64,
+      "events": [],
+      "seed": 641016,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-17-back180",
+      "suite": "nav07_decoupled_eval32",
+      "category": "back180",
+      "start": [
+        -63.4,
+        -0.949999988079071,
+        1.0
+      ],
+      "yaw": -94.56483135681955,
+      "goal": [
+        -54.6,
+        3.8000000000000007
+      ],
+      "look_spec": {
+        "mode": "hold_yaw",
+        "look_at_xz": null,
+        "target_yaw_deg": -76.8,
+        "revision": 1
+      },
+      "euclid_m": 9.23,
+      "geodesic_m": 10.55,
+      "events": [],
+      "seed": 641017,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-18-back180",
+      "suite": "nav07_decoupled_eval32",
+      "category": "back180",
+      "start": [
+        -33.4,
+        0.0,
+        57.0
+      ],
+      "yaw": 110.77116476100002,
+      "goal": [
+        -39.2,
+        55.2
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -22.86,
+          60.02
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 6.07,
+      "geodesic_m": 6.55,
+      "events": [],
+      "seed": 641018,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-19-back180",
+      "suite": "nav07_decoupled_eval32",
+      "category": "back180",
+      "start": [
+        -6.399999999999999,
+        0.0,
+        -0.1999999999999993
+      ],
+      "yaw": 178.1551614983349,
+      "goal": [
+        -5.200000000000003,
+        -10.0
+      ],
+      "look_spec": {
+        "mode": "hold_yaw",
+        "look_at_xz": null,
+        "target_yaw_deg": -167.4,
+        "revision": 1
+      },
+      "euclid_m": 9.87,
+      "geodesic_m": 10.63,
+      "events": [],
+      "seed": 641019,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-20-back180",
+      "suite": "nav07_decoupled_eval32",
+      "category": "back180",
+      "start": [
+        -15.0,
+        0.0,
+        8.600000000000001
+      ],
+      "yaw": 172.401522620141,
+      "goal": [
+        -15.599999999999994,
+        5.600000000000001
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -14.79,
+          21.09
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 3.06,
+      "geodesic_m": 3.25,
+      "events": [],
+      "seed": 641020,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-21-back180",
+      "suite": "nav07_decoupled_eval32",
+      "category": "back180",
+      "start": [
+        -53.2,
+        0.0,
+        65.4
+      ],
+      "yaw": -138.16960644533418,
+      "goal": [
+        -47.4,
+        59.60000000000001
+      ],
+      "look_spec": {
+        "mode": "hold_yaw",
+        "look_at_xz": null,
+        "target_yaw_deg": -135.0,
+        "revision": 1
+      },
+      "euclid_m": 8.2,
+      "geodesic_m": 8.2,
+      "events": [],
+      "seed": 641021,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-22-back180",
+      "suite": "nav07_decoupled_eval32",
+      "category": "back180",
+      "start": [
+        -50.2,
+        0.0,
+        53.0
+      ],
+      "yaw": -45.872576862679466,
+      "goal": [
+        -47.4,
+        59.60000000000001
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -55.88,
+          44.22
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 7.17,
+      "geodesic_m": 7.76,
+      "events": [],
+      "seed": 641022,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-23-back180",
+      "suite": "nav07_decoupled_eval32",
+      "category": "back180",
+      "start": [
+        -7.799999999999997,
+        0.0,
+        26.200000000000003
+      ],
+      "yaw": 103.42459517646017,
+      "goal": [
+        -12.199999999999996,
+        25.200000000000003
+      ],
+      "look_spec": {
+        "mode": "hold_yaw",
+        "look_at_xz": null,
+        "target_yaw_deg": 96.1,
+        "revision": 1
+      },
+      "euclid_m": 4.51,
+      "geodesic_m": 4.81,
+      "events": [],
+      "seed": 641023,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-24-detour_hold",
+      "suite": "nav07_decoupled_eval32",
+      "category": "detour_hold",
+      "start": [
+        -2.5999999999999943,
+        0.0,
+        -6.0
+      ],
+      "yaw": -2.7403333100538134,
+      "goal": [
+        -5.799999999999997,
+        -2.3999999999999986
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -3.66,
+          -17.95
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 4.82,
+      "geodesic_m": 7.79,
+      "events": [],
+      "seed": 641024,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-25-detour_hold",
+      "suite": "nav07_decoupled_eval32",
+      "category": "detour_hold",
+      "start": [
+        -62.6,
+        -0.949999988079071,
+        2.6000000000000014
+      ],
+      "yaw": -74.28123914480798,
+      "goal": [
+        -58.0,
+        9.400000000000002
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -74.32,
+          0.0
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 8.21,
+      "geodesic_m": 18.26,
+      "events": [],
+      "seed": 641025,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-26-detour_hold",
+      "suite": "nav07_decoupled_eval32",
+      "category": "detour_hold",
+      "start": [
+        6.200000000000003,
+        0.0,
+        -16.0
+      ],
+      "yaw": 63.934457961057205,
+      "goal": [
+        3.799999999999997,
+        -8.799999999999999
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          17.6,
+          -19.76
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 7.59,
+      "geodesic_m": 13.39,
+      "events": [],
+      "seed": 641026,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-27-detour_hold",
+      "suite": "nav07_decoupled_eval32",
+      "category": "detour_hold",
+      "start": [
+        5.799999999999997,
+        0.0,
+        -17.4
+      ],
+      "yaw": -96.65305254703807,
+      "goal": [
+        6.400000000000006,
+        -9.0
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -5.57,
+          -13.56
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 8.42,
+      "geodesic_m": 11.48,
+      "events": [],
+      "seed": 641027,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-28-detour_hold",
+      "suite": "nav07_decoupled_eval32",
+      "category": "detour_hold",
+      "start": [
+        -30.599999999999994,
+        0.0,
+        18.200000000000003
+      ],
+      "yaw": -160.09384062212808,
+      "goal": [
+        -23.199999999999996,
+        14.200000000000003
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -30.93,
+          30.2
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 8.41,
+      "geodesic_m": 11.71,
+      "events": [],
+      "seed": 641028,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-29-detour_hold",
+      "suite": "nav07_decoupled_eval32",
+      "category": "detour_hold",
+      "start": [
+        -29.599999999999994,
+        0.0,
+        17.6
+      ],
+      "yaw": -174.846692004415,
+      "goal": [
+        -21.799999999999997,
+        15.399999999999999
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -35.31,
+          28.15
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 8.1,
+      "geodesic_m": 13.26,
+      "events": [],
+      "seed": 641029,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-30-detour_hold",
+      "suite": "nav07_decoupled_eval32",
+      "category": "detour_hold",
+      "start": [
+        -54.6,
+        0.0,
+        39.6
+      ],
+      "yaw": 99.10878671578479,
+      "goal": [
+        -54.6,
+        43.400000000000006
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -43.59,
+          44.37
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 3.8,
+      "geodesic_m": 6.63,
+      "events": [],
+      "seed": 641030,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "nav07-31-detour_hold",
+      "suite": "nav07_decoupled_eval32",
+      "category": "detour_hold",
+      "start": [
+        -27.4,
+        0.0,
+        46.2
+      ],
+      "yaw": -103.6206969820103,
+      "goal": [
+        -24.0,
+        53.60000000000001
+      ],
+      "look_spec": {
+        "mode": "hold_point",
+        "look_at_xz": [
+          -39.38,
+          46.8
+        ],
+        "target_yaw_deg": null,
+        "revision": 1
+      },
+      "euclid_m": 8.14,
+      "geodesic_m": 12.01,
+      "events": [],
+      "seed": 641031,
+      "max_sim_seconds": 25
+    }
+  ]
+}

@@ -25,7 +25,6 @@ public sealed class AgentConfig
     public float StartPitch { get; set; }
     public float StartJitter { get; set; }
     public float[][] Waypoints { get; set; } = Array.Empty<float[]>();
-    // Teacher window only. Never changes engine progress, rewards, success or policy RGB.
     public int TeacherWaypointStart { get; set; }
     public float[][] Enemies { get; set; } = Array.Empty<float[]>();
     public float EnemyProbability { get; set; } = 1;
@@ -36,8 +35,18 @@ public sealed class AgentConfig
     public bool NavigationMinimap { get; set; }
     public float[] YawBins { get; set; } = new[] { -15f, -5f, 0f, 5f, 15f };
     public float[] PitchBins { get; set; } = new[] { -5f, 0f, 5f };
-    public int[] ActionSizes => new[] { 3, 3, 3, YawBins.Length, PitchBins.Length, 2, 2, 2 };
-    public int[] Noop => new[] { 0, 0, 0, Array.IndexOf(YawBins, 0f), Array.IndexOf(PitchBins, 0f), 0, 0, 0 };
+
+    public bool IsTactical => Mode is "tactical_combat" or "tactical_round";
+    public bool HasInteract => Mode == "tactical_round";
+
+    public int[] ActionSizes => HasInteract
+        ? new[] { 3, 3, 3, YawBins.Length, PitchBins.Length, 2, 2, 2, 2 }
+        : new[] { 3, 3, 3, YawBins.Length, PitchBins.Length, 2, 2, 2 };
+
+    public int[] Noop => HasInteract
+        ? new[] { 0, 0, 0, Array.IndexOf(YawBins, 0f), Array.IndexOf(PitchBins, 0f), 0, 0, 0, 0 }
+        : new[] { 0, 0, 0, Array.IndexOf(YawBins, 0f), Array.IndexOf(PitchBins, 0f), 0, 0, 0 };
+
     public float ActionSeconds => (float)ActionRepeat / PhysicsHz;
     public int MaxSteps { get; set; } = 300;
     public int PhysicsHz { get; set; } = 60;
@@ -67,18 +76,24 @@ public sealed class AgentConfig
             throw new ArgumentException("Invalid scenario dimensions, timing or coordinates");
         if (c.Map == "range" && c.RequireRealMap)
             throw new ArgumentException("Range cannot satisfy require_real_map");
-        if (c.NavigationMinimap && (c.Map != "lotus" || c.Mode != "navigation" || !c.PlayerHud
-            || c.GoalMarker || c.Enemies.Length != 0 || c.ActionRepeat != 3
-            || c.RenderWidth != 960 || c.RenderHeight != 540))
-            throw new ArgumentException("nav-observation-v1 requires its fixed HUD/clock and no target overlay");
+        if (c.NavigationMinimap)
+        {
+            if (c.Map != "lotus" || !c.PlayerHud || c.GoalMarker || c.ActionRepeat != 3
+                || c.RenderWidth != 960 || c.RenderHeight != 540)
+                throw new ArgumentException("NavigationMinimap requires lotus 960x540 HUD, repeat=3 and no target marker");
+            if (c.Mode == "navigation" && c.Enemies.Length != 0)
+                throw new ArgumentException("Pure navigation mode forbids enemy spawns");
+            if (c.Mode is not ("navigation" or "tactical_combat" or "tactical_round"))
+                throw new ArgumentException("NavigationMinimap unsupported for mode: " + c.Mode);
+        }
         if (c.Map != "range" && !Maps.MapSpots.All.Any(s => s.Key == c.Map))
             throw new ArgumentException("Unknown map key");
         bool GoodPoint(float[] p) => p.Length == 3 && p.All(float.IsFinite);
         bool GoodBins(float[] b) => b.Length >= 3 && b.Length <= 31 && b.Count(x => x == 0) == 1
             && b.All(x => float.IsFinite(x) && Math.Abs(x) <= 45)
             && b.Zip(b.Skip(1), (a, z) => a < z).All(x => x);
-        if (c.Mode is not ("navigation" or "move_combat")
-            || c.CompletionRule is not ("ordered_waypoints" or "goal_and_targets")
+        if (c.Mode is not ("navigation" or "move_combat" or "tactical_combat" or "tactical_round")
+            || c.CompletionRule is not ("ordered_waypoints" or "goal_and_targets" or "tactical_round")
             || !GoodBins(c.YawBins) || !GoodBins(c.PitchBins)
             || !float.IsFinite(c.StartPitch) || Math.Abs(c.StartPitch) > 85
             || !float.IsFinite(c.StartJitter) || c.StartJitter < 0 || c.StartJitter > 2

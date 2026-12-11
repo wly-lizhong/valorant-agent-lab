@@ -1,0 +1,283 @@
+{
+  "schema": "tactical-livefire-ppo-evidence-v1",
+  "stage": "Stage_N5_LiveFire_PPO",
+  "rounds": [
+    "R137_v26_8engine_online_ppo",
+    "R138_v27_focused_curriculum_ppo"
+  ],
+  "promoted_candidate": "v27_R138",
+  "checkpoint": "checkpoint-tactical-ppo-lotus-v27.pt",
+  "checkpoint_sha256": "25e8a97e99ecf1a92e0e8f5ea5fefea7e4b5243dd51af013b7c0f85d1823e45f",
+  "checkpoint_size_mib": 38.77,
+  "v25_base_sha256": "e14b792a166bab5d7c722fe110a2f0f66d2ddea60c9023516562a2dbb4305648",
+  "zero_privilege_contract": {
+    "observation_schema": "tactical-round-public-v1",
+    "policy_schema": "navigation-tactical-ppo-lotus-v26",
+    "rgb_resolution": [
+      280,
+      150
+    ],
+    "minimap_resolution": [
+      224,
+      224
+    ],
+    "minimap_enemy_dots": "disabled (spotted=null)",
+    "privileged_state_access": "none (zero Info/ViewDiagnostics/enemy_states/spike_world_pos/A*)"
+  },
+  "paired_livefire_48_comparison": {
+    "v25_pure_bc_baseline": {
+      "wins": 36,
+      "total": 48,
+      "win_rate": 0.75,
+      "survived": 37,
+      "survival_rate": 0.7708,
+      "total_kills": 69,
+      "total_deaths": 11,
+      "kd_ratio": 6.273,
+      "mean_damage_dealt": 219.0,
+      "mean_damage_taken": 27.2,
+      "stationary_fire_ratio": 0.9914,
+      "false_completions": 0,
+      "by_category": {
+        "atk_ally_entry": {
+          "wins": 10,
+          "total": 12,
+          "win_rate": 0.8333,
+          "survival_rate": 0.8333,
+          "kd_ratio": 11.0
+        },
+        "clutch_lowhp_lowclock": {
+          "wins": 8,
+          "total": 12,
+          "win_rate": 0.6667,
+          "survival_rate": 0.75,
+          "kd_ratio": 5.667
+        },
+        "hold_crossfire": {
+          "wins": 8,
+          "total": 12,
+          "win_rate": 0.6667,
+          "survival_rate": 0.6667,
+          "kd_ratio": 4.0
+        },
+        "retake_live_ambush": {
+          "wins": 10,
+          "total": 12,
+          "win_rate": 0.8333,
+          "survival_rate": 0.8333,
+          "kd_ratio": 7.0
+        }
+      }
+    },
+    "v26_ppo_r137": {
+      "wins": 41,
+      "total": 48,
+      "win_rate": 0.8542,
+      "survived": 42,
+      "survival_rate": 0.875,
+      "total_kills": 74,
+      "total_deaths": 6,
+      "kd_ratio": 12.333,
+      "mean_damage_dealt": 231.2,
+      "mean_damage_taken": 16.9,
+      "stationary_fire_ratio": 0.9776,
+      "false_completions": 0,
+      "by_category": {
+        "atk_ally_entry": {
+          "wins": 11,
+          "total": 12,
+          "win_rate": 0.9167,
+          "survival_rate": 0.9167,
+          "kd_ratio": 23.0
+        },
+        "clutch_lowhp_lowclock": {
+          "wins": 9,
+          "total": 12,
+          "win_rate": 0.75,
+          "survival_rate": 0.8333,
+          "kd_ratio": 9.0
+        },
+        "hold_crossfire": {
+          "wins": 9,
+          "total": 12,
+          "win_rate": 0.75,
+          "survival_rate": 0.75,
+          "kd_ratio": 5.667
+        },
+        "retake_live_ambush": {
+          "wins": 12,
+          "total": 12,
+          "win_rate": 1.0,
+          "survival_rate": 1.0,
+          "kd_ratio": 16.0
+        }
+      }
+    },
+    "v27_ppo_r138_focused": {
+      "wins": 43,
+      "total": 48,
+      "win_rate": 0.8958,
+      "survived": 44,
+      "survival_rate": 0.9167,
+      "total_kills": 76,
+      "total_deaths": 4,
+      "kd_ratio": 19.0,
+      "mean_damage_dealt": 237.5,
+      "mean_damage_taken": 15.4,
+      "stationary_fire_ratio": 0.9919,
+      "false_completions": 0,
+      "by_category": {
+        "atk_ally_entry": {
+          "wins": 12,
+          "total": 12,
+          "win_rate": 1.0,
+          "survival_rate": 1.0,
+          "kd_ratio": 24.0
+        },
+        "clutch_lowhp_lowclock": {
+          "wins": 11,
+          "total": 12,
+          "win_rate": 0.9167,
+          "survival_rate": 0.9167,
+          "kd_ratio": 19.0
+        },
+        "hold_crossfire": {
+          "wins": 9,
+          "total": 12,
+          "win_rate": 0.75,
+          "survival_rate": 0.75,
+          "kd_ratio": 5.667
+        },
+        "retake_live_ambush": {
+          "wins": 11,
+          "total": 12,
+          "win_rate": 0.9167,
+          "survival_rate": 1.0,
+          "kd_ratio": 16.0
+        }
+      }
+    },
+    "net_delta_vs_v25_bc": {
+      "win_rate_gain": 0.1458,
+      "survival_rate_gain": 0.1459,
+      "kd_ratio_gain": 12.727
+    }
+  },
+  "gates": {
+    "gate_n5_1_strictly_beats_v25_bc_on_livefire48": true,
+    "gate_n5_2_n4_round_regression_24": {
+      "passed": true,
+      "objective_success": 23,
+      "total": 24,
+      "rate": 0.9583,
+      "false_completions": 0
+    },
+    "gate_n5_3_realtime_20hz_livefire_8": {
+      "passed": true,
+      "v25_bc_paired_realtime8_win_rate": 0.0,
+      "wins": 5,
+      "total": 8,
+      "win_rate": 0.625,
+      "audit_errors": 0,
+      "median_hz": 19.98,
+      "median_inf_p95_ms": 41.0
+    },
+    "anti_reward_hacking_audit": {
+      "passed": true,
+      "stationary_fire_ratio": 0.9919,
+      "false_fire_empty_shots": 17,
+      "false_completions": 0
+    },
+    "all_stage_n5_gates_passed": true
+  },
+  "realtime_episodes": [
+    {
+      "id": "n5_rt_ally_atk_A_000",
+      "category": "atk_ally_entry",
+      "objective_success": false,
+      "audit_error": null,
+      "hz": 19.99,
+      "inf_p50_p95_ms": [
+        27.73,
+        39.39
+      ]
+    },
+    {
+      "id": "n5_rt_clatk_atk_A_000",
+      "category": "clutch_lowhp_lowclock",
+      "objective_success": false,
+      "audit_error": null,
+      "hz": 19.99,
+      "inf_p50_p95_ms": [
+        28.42,
+        40.83
+      ]
+    },
+    {
+      "id": "n5_rt_clret_ret_A_000",
+      "category": "clutch_lowhp_lowclock",
+      "objective_success": true,
+      "audit_error": null,
+      "hz": 19.98,
+      "inf_p50_p95_ms": [
+        22.32,
+        41.17
+      ]
+    },
+    {
+      "id": "n5_rt_xfr_hold_B_001",
+      "category": "hold_crossfire",
+      "objective_success": true,
+      "audit_error": null,
+      "hz": 19.98,
+      "inf_p50_p95_ms": [
+        26.38,
+        41.63
+      ]
+    },
+    {
+      "id": "n5_rt_ally_atk_B_001",
+      "category": "atk_ally_entry",
+      "objective_success": true,
+      "audit_error": null,
+      "hz": 19.99,
+      "inf_p50_p95_ms": [
+        27.86,
+        40.41
+      ]
+    },
+    {
+      "id": "n5_rt_ramb_ret_B_001_amb",
+      "category": "retake_live_ambush",
+      "objective_success": false,
+      "audit_error": null,
+      "hz": 19.96,
+      "inf_p50_p95_ms": [
+        27.43,
+        46.9
+      ]
+    },
+    {
+      "id": "n5_rt_ramb_ret_A_000",
+      "category": "retake_live_ambush",
+      "objective_success": true,
+      "audit_error": null,
+      "hz": 19.99,
+      "inf_p50_p95_ms": [
+        22.61,
+        42.34
+      ]
+    },
+    {
+      "id": "n5_rt_xfr_hold_A_000",
+      "category": "hold_crossfire",
+      "objective_success": true,
+      "audit_error": null,
+      "hz": 19.96,
+      "inf_p50_p95_ms": [
+        30.49,
+        37.71
+      ]
+    }
+  ]
+}

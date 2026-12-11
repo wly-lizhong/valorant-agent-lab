@@ -1,7 +1,6 @@
 namespace CaValAim.AgentLab;
 
-/// <summary>Explicit one-window-ahead 20Hz commands on a continuous 60Hz clock.
-/// The scheduler never advances physics, invents observations or catches up input.</summary>
+/// <summary>Explicit one-window-ahead 20Hz commands on a continuous 60Hz clock (supports 8D nav/combat and 9D round interact).</summary>
 public sealed class RealtimeActionSchedule
 {
     public const int Repeat = 3;
@@ -28,8 +27,8 @@ public sealed class RealtimeActionSchedule
     {
         sizes = actionSizes.ToArray(); noop = noOperation.ToArray();
         Validate(noop);
-        if (sizes.Length != 8 || sizes[3] != 9 || sizes[4] != 9)
-            throw new ArgumentException("Sequence realtime requires unchanged eight-head/nine-look actions");
+        if (sizes.Length is not (8 or 9) || sizes[3] != 9 || sizes[4] != 9 || (sizes.Length == 9 && sizes[8] != 2))
+            throw new ArgumentException("Sequence realtime requires 8-head or 9-head (interact) nine-look actions");
     }
     void Validate(int[] a)
     {
@@ -47,7 +46,6 @@ public sealed class RealtimeActionSchedule
         closed = false; Late = DroppedTicks = Rejected = 0;
     }
     public void Release() { pending.Clear(); active = null; closed = true; }
-    // Snapshot before releasing; a held/future command is not an executed action.
     public Command[] Unfinished(int completedTick) => pending.Values.Select(s => s.Command)
         .Concat(active == null ? Array.Empty<Command>() : new[] { active.Command })
         .Where(c => c.End > completedTick).DistinctBy(c => c.Id).OrderBy(c => c.Id).ToArray();
@@ -94,10 +92,6 @@ public sealed class RealtimeActionSchedule
         foreach (int expired in pending.Keys.Where(t => t < completedTick).ToArray()) pending.Remove(expired);
         if (closed || active == null) return new(0, noop.ToArray(), false, completedTick, completedTick + 1, "noop");
         var c = active.Command;
-        // Once a slot expires, cancel the remaining command as well. In
-        // particular, a missed first slot must never start a two-tick suffix.
-        // If earlier slots already executed, retain that partial fact; clients
-        // must still reject it as noncanonical, never pretend it was a full action.
         if (wallTick > completedTick + 1)
         {
             string reason = active.Started ? "deadline_after_partial_execution" : "deadline_before_execution";
@@ -108,4 +102,3 @@ public sealed class RealtimeActionSchedule
         return new(c.Id, c.Action.ToArray(), first, c.Start, c.End, "executed");
     }
 }
-

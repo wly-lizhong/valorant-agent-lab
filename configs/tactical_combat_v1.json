@@ -1,0 +1,59 @@
+{
+  "id": "lotus_tactical_combat_v1",
+  "family": "tactical-combat-v1",
+  "map": "lotus",
+  "mode": "tactical_combat",
+  "task": "Stage N3 pure-visual combat & seamless navigation continuation.",
+  "completion_rule": "tactical_round",
+  "start": [
+    -13.2,
+    0.0,
+    11.6
+  ],
+  "start_yaw": 55.0,
+  "start_pitch": 0.0,
+  "start_jitter": 0.0,
+  "yaw_jitter": 0.0,
+  "goal": [
+    1.8,
+    0.0,
+    2.2
+  ],
+  "goal_radius": 0.9,
+  "goal_marker": false,
+  "player_hud": true,
+  "navigation_minimap": true,
+  "require_real_map": true,
+  "enemy_fire": false,
+  "enemy_tier": 1,
+  "initial_ammo": 25,
+  "yaw_bins": [
+    -12.0,
+    -4.0,
+    -1.0,
+    -0.25,
+    0.0,
+    0.25,
+    1.0,
+    4.0,
+    12.0
+  ],
+  "pitch_bins": [
+    -12.0,
+    -4.0,
+    -1.0,
+    -0.25,
+    0.0,
+    0.25,
+    1.0,
+    4.0,
+    12.0
+  ],
+  "physics_hz": 60,
+  "action_repeat": 3,
+  "max_steps": 1800,
+  "width": 280,
+  "height": 150,
+  "render_width": 960,
+  "render_height": 540
+}
