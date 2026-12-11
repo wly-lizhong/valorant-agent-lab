@@ -1,0 +1,473 @@
+{
+  "schema": "continuous-navigation-panel-v1",
+  "tasks": [
+    {
+      "id": "user_shot1_asite_box_e2w",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        1.4000000000000057,
+        0.0,
+        3.200000000000003
+      ],
+      "yaw": 180.0,
+      "goal": [
+        -2.3999999999999915,
+        2.200000000000003
+      ],
+      "events": [],
+      "seed": 638901,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "user_shot1_asite_box_w2e",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -2.3999999999999915,
+        0.0,
+        2.200000000000003
+      ],
+      "yaw": 90.0,
+      "goal": [
+        1.7999999999999972,
+        2.8000000000000007
+      ],
+      "events": [],
+      "seed": 638902,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "user_shot2_backsite_wall_s2n",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        1.7999999999999972,
+        0.0,
+        -6.799999999999999
+      ],
+      "yaw": 0.0,
+      "goal": [
+        1.7999999999999972,
+        -11.799999999999999
+      ],
+      "events": [],
+      "seed": 638903,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "user_shot2_backsite_wall_n2s",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        2.4000000000000057,
+        0.0,
+        -11.6
+      ],
+      "yaw": 180.0,
+      "goal": [
+        1.4000000000000057,
+        -4.800000000000001
+      ],
+      "events": [],
+      "seed": 638904,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-000",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -1.0,
+        0.15000000596046448,
+        11.200000000000003
+      ],
+      "yaw": 54.11687493354299,
+      "goal": [
+        2.0,
+        7.600000000000001
+      ],
+      "euclid_m": 4.69,
+      "geodesic_m": 19.6,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639000,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-001",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -17.0,
+        0.0,
+        12.600000000000001
+      ],
+      "yaw": 122.03012263912893,
+      "goal": [
+        -20.0,
+        8.400000000000002
+      ],
+      "euclid_m": 5.16,
+      "geodesic_m": 8.64,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639001,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-002",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -7.799999999999997,
+        0.0,
+        1.8000000000000007
+      ],
+      "yaw": -123.40400268342864,
+      "goal": [
+        -11.399999999999999,
+        4.600000000000001
+      ],
+      "euclid_m": 4.56,
+      "geodesic_m": 7.39,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639002,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-003",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -25.599999999999994,
+        0.0,
+        16.6
+      ],
+      "yaw": 75.05183466140278,
+      "goal": [
+        -30.199999999999996,
+        18.6
+      ],
+      "euclid_m": 5.02,
+      "geodesic_m": 12.73,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639003,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-004",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -20.4,
+        0.0,
+        21.400000000000006
+      ],
+      "yaw": 145.58836168858778,
+      "goal": [
+        -16.4,
+        23.800000000000004
+      ],
+      "euclid_m": 4.66,
+      "geodesic_m": 9.89,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639004,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-005",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        5.400000000000006,
+        0.0,
+        8.8
+      ],
+      "yaw": -8.78439899292394,
+      "goal": [
+        0.0,
+        11.600000000000001
+      ],
+      "euclid_m": 6.08,
+      "geodesic_m": 11.74,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639005,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-006",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -0.20000000000000284,
+        0.0,
+        -3.8000000000000007
+      ],
+      "yaw": 100.46320333214686,
+      "goal": [
+        5.6000000000000085,
+        -3.3999999999999986
+      ],
+      "euclid_m": 5.81,
+      "geodesic_m": 10.89,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639006,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-007",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -5.599999999999994,
+        0.0,
+        19.200000000000003
+      ],
+      "yaw": 161.2462586652672,
+      "goal": [
+        -9.0,
+        19.400000000000006
+      ],
+      "euclid_m": 3.41,
+      "geodesic_m": 14.91,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639007,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-008",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        3.200000000000003,
+        0.15000000596046448,
+        -18.0
+      ],
+      "yaw": -154.67636337538661,
+      "goal": [
+        1.0,
+        -11.2
+      ],
+      "euclid_m": 7.15,
+      "geodesic_m": 21.65,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639008,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-009",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -29.0,
+        0.0,
+        19.400000000000006
+      ],
+      "yaw": -15.234067972709227,
+      "goal": [
+        -23.0,
+        17.0
+      ],
+      "euclid_m": 6.46,
+      "geodesic_m": 15.29,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639009,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-010",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -6.0,
+        0.0,
+        20.6
+      ],
+      "yaw": -124.04125185860129,
+      "goal": [
+        -9.599999999999994,
+        21.6
+      ],
+      "euclid_m": 3.74,
+      "geodesic_m": 10.16,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639010,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-011",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -39.2,
+        0.0,
+        13.600000000000001
+      ],
+      "yaw": -26.558260908735264,
+      "goal": [
+        -44.0,
+        14.800000000000004
+      ],
+      "euclid_m": 4.95,
+      "geodesic_m": 14.17,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639011,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-012",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -28.799999999999997,
+        0.0,
+        16.200000000000003
+      ],
+      "yaw": 117.81609960636086,
+      "goal": [
+        -22.799999999999997,
+        18.800000000000004
+      ],
+      "euclid_m": 6.54,
+      "geodesic_m": 13.51,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639012,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-013",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -5.0,
+        0.0,
+        0.6000000000000014
+      ],
+      "yaw": -66.69557845469866,
+      "goal": [
+        -1.2000000000000028,
+        -4.399999999999999
+      ],
+      "euclid_m": 6.28,
+      "geodesic_m": 14.57,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639013,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-014",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        2.0,
+        0.0,
+        11.200000000000003
+      ],
+      "yaw": 57.91125974098759,
+      "goal": [
+        5.400000000000006,
+        6.600000000000001
+      ],
+      "euclid_m": 5.72,
+      "geodesic_m": 12.17,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639014,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-015",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        3.4000000000000057,
+        0.0,
+        8.0
+      ],
+      "yaw": -175.12896396129813,
+      "goal": [
+        4.799999999999997,
+        14.0
+      ],
+      "euclid_m": 6.16,
+      "geodesic_m": 11.51,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639015,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-016",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -37.0,
+        0.0,
+        12.600000000000001
+      ],
+      "yaw": -106.12867758566938,
+      "goal": [
+        -42.599999999999994,
+        16.200000000000003
+      ],
+      "euclid_m": 6.66,
+      "geodesic_m": 12.81,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639016,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-017",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -21.4,
+        0.5,
+        23.400000000000006
+      ],
+      "yaw": -110.04631646443141,
+      "goal": [
+        -17.0,
+        26.6
+      ],
+      "euclid_m": 5.44,
+      "geodesic_m": 18.75,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639017,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-018",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -51.8,
+        -0.949999988079071,
+        31.400000000000006
+      ],
+      "yaw": 178.99394724699346,
+      "goal": [
+        -52.0,
+        37.800000000000004
+      ],
+      "euclid_m": 6.4,
+      "geodesic_m": 15.67,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639018,
+      "max_sim_seconds": 25
+    },
+    {
+      "id": "thinwall-eval-019",
+      "suite": "thinwall_corner_eval24",
+      "start": [
+        -1.2000000000000028,
+        0.0,
+        4.200000000000003
+      ],
+      "yaw": 50.590450322534565,
+      "goal": [
+        4.799999999999997,
+        0.40000000000000213
+      ],
+      "euclid_m": 7.1,
+      "geodesic_m": 10.99,
+      "wedge_steps": 0,
+      "events": [],
+      "seed": 639019,
+      "max_sim_seconds": 25
+    }
+  ]
+}

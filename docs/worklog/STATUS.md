@@ -1,3 +1,15 @@
+**最后核查 UTC 2026-12-11T02:16:00.000000+00:00：** 已完成 `v22` 全图纯学习防蹭角/隔薄墙导航独立分支源码归档与 GitHub 主页 `20.0 FPS` 实机闭环动态 `.webp` 演示同步（[WL-20261211-P01](2026-12-11.md#wl-20261211-p01) · [演示1：隔薄墙/掩体箱连续4段外摆绕行](evidence/navigation-20261211/lotus-v22-thinwall-corner-detour.webp) · [演示2：全图跨区长距离导航与半路换令](evidence/navigation-20261211/lotus-v22-full-map-traverse.webp) · [录制元数据](evidence/navigation-20261211/showcase-v22-metadata.json)）：独立导航分支 `wly_navigation_direct_goal_20261210` 新增 `hierarchical_v22.py`、全图单层静态/贴墙识别网格配置、24题薄墙拐角评测集、可移植交互预览脚本与单测（20项通过）；`main` 与 `windows-recorder` 保留各自原有代码与默认规则A入口不变，仅同步项目主页 `README.md` 顶部 `20.0 FPS` 实机动态演示、工作记录与小型证据。当前云端0活动计算。
+
+---
+
+**最后核查 UTC 2026-12-10T09:56:00.000000+00:00：** 针对本机试玩两张截图暴露的“贴墙/贴角拒识停步、隔薄横墙欧氏短路与双侧对称穿箱平均”，完成三尺度外摆脱困纯学习模型 `v22` 升级与 160 局 7 面板实机闭环验收（[WL-20261210-E05](2026-12-10.md#wl-20261210-e05) · [证据JSON](evidence/navigation-20261210/r132-full-lotus-thinwall-corner-peeloff-v22.json)）：扩展无二义单层贴墙自定位掩码 `visible_full.json` 至 `79,676` 格；升级 `160×160` `GlobalTopologicalSubgoalNetV2`（Local-Peak DSNT + `clear_head` 直线通视门控 `100.0%` 准确率，`1.5m` 外摆点中位误差 `0.179m`，SHA `4a193a33b1bacc6c3f38c027d5a68091a53ed6614c921891997763acc0d3bd6b`）与含 `152` 条退步横移剥离轨迹的 `HierarchicalNavigationPolicyV22`（`checkpoint-hierarchical-lotus-v22.pt` SHA `f3830ac472249db5c6b2f84597c8039e78bfcbafdca72a7b47ea991d76700fde`，运行期0外部A\*/0规则介入）。**两张用户截图原位正反向 4/4（100%）全通**，专项 `thinwall_corner_eval24` 达 **23/24（95.8%）**，`old-train16` **16/16**、`new-train48` **47/48**、`dev16` **15/16**、`in_corridor_random20` **20/20**、`repro_crosswall4` **4/4**、`full_lotus_eval32` 提升至 **31/32（96.9%）**（总计 **156/160 = 97.5%**，0假到达）。本机独立预览窗口已热切换至 `v22` 常驻前台，默认入口仍保规则A，未推送GitHub，云端0活动计算。
+
+---
+
+**最后核查 UTC 2026-12-10T07:23:00.000000+00:00：** 针对本机试玩暴露的跨区盲区与原地左右摆头死锁，完成全图 `2,012.1 m²` 纯学习分层防摆头导航升级与 136 局实机闭环验收（[WL-20261210-E04](2026-12-10.md#wl-20261210-e04) · [证据JSON](evidence/navigation-20261210/r131-full-lotus-hierarchical-anti-oscillation-v21.json)）：高层 `GlobalTopologicalSubgoalNet`（SHA `a4a58c54edd7026889ed508650c2abc0093689a7dcd763e16df1ade9295b4110`，4096未见跨区目标对中位误差 `0.263m`/`3.24°`）与平移不变防摆头底层控制网络 `v21`（`checkpoint-hierarchical-lotus-v21.pt` SHA `c6dc0cfd35133b3aa943b4750ff4baa947d0b308e061174f60217d69b4f3bb32`，运行期0外部A\*/0规则介入）在 **old-train 16/16、new-train 48/48、dev 16/16（满分全通）、走廊随机朝向20/20、跨厚墙复现4/4 共104局达成100%通关且 `max_lr_flips=0` 零原地摆头**，全图 `2,012m²` 留出跨房间32题达 **29/32（90.6%）**（总计 **133/136 = 97.8%**，0假到达）。本机独立体验窗口已升级为 `v21` 全图模式，默认入口仍保规则A，未推送GitHub，云端0活动计算。
+
+---
+
 **最后核查 UTC 2026-12-10T02:25:00.000000+00:00：** 已完成纯学习连续目标导航阶段总结与八条核心经验复盘（[WL-20261210-S01](2026-12-10.md#wl-20261210-s01) · [专题报告](../research/navigation-direct-goal-r130-summary-20261210.md)），记录 `R130`（`v20-v17`，检查点SHA `aa7288e79753bd9d5e65111b118cd5a8cc5bab319db8a838bdb646ff5225481c`）全80局锁步分级门通关成果（`old-train` 16/16、`new-train` 48/48保42/42、`dev` 15/16保13/13，`0.80s`/`308.0°`，0假到达/0规则介入，`gate_passed=True`）及能力边界；按用户授权将完整导航源码、单测与工作记录发布至独立GitHub分支 `wly_navigation_direct_goal_20261210`（`main`与`windows-recorder`保持不动，Windows本机默认入口仍保规则A，云端0活动计算）。
 
 ---
