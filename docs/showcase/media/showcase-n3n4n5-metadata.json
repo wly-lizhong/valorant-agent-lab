@@ -1,0 +1,114 @@
+{
+  "schema": "tactical-full-stack-showcase-gallery-v1",
+  "playback_hz": 20.0,
+  "frame_duration_ms": 50,
+  "frame_subsampling": "1:1 uncut (every 0.05s simulation step rendered)",
+  "zero_privilege_isolation": "Actors strictly consume 280x150 RGB + 224x224 clean minimap + own executed action; 960x540 diagnostic RGB is write-only for video compositing",
+  "demos": [
+    {
+      "file": "gallery-01-n5-paired-bc-vs-ppo-livefire.webp",
+      "frames": 200,
+      "sim_seconds": 10.0,
+      "size_mib": 2.15,
+      "id": "gallery-01-n5-paired-bc-vs-ppo-livefire",
+      "title": "Paired Live-Fire A/B | Same Held-Out Seed: Pure BC (v25) vs Online PPO (v27)",
+      "verified_success": true,
+      "seed": 761136,
+      "benchmark_id": "n5_ev_xfr_hold_A_006"
+    },
+    {
+      "id": "gallery-02-v25-attacker-clear-plant-postplant",
+      "title": "Stage N4 (v25) | Attacker Site Clear -> 4.0s Spike Plant -> Cover Hold",
+      "file": "gallery-02-v25-attacker-clear-plant-postplant.webp",
+      "frames": 197,
+      "sim_seconds": 9.85,
+      "size_mib": 2.41,
+      "verified_success": true,
+      "seed": 765101
+    },
+    {
+      "file": "gallery-03-v25-defender-rotate-anchor-wave-hold.webp",
+      "frames": 224,
+      "sim_seconds": 11.2,
+      "size_mib": 2.47,
+      "id": "gallery-03-v25-defender-rotate-anchor-wave-hold",
+      "title": "Stage N4 (v25) | Defender Anchor Rotation & 2-Wave Staggered Intercept",
+      "verified_success": true,
+      "seed": 768202,
+      "benchmark_id": "n4_ev_hold_B_001"
+    },
+    {
+      "id": "gallery-04-n5-lowhp-lowclock-clutch-retake",
+      "title": "Stage N5 (PPO) | 55HP No-Armor + 25s Urgent Clock Site B Retake Clutch",
+      "file": "gallery-04-n5-lowhp-lowclock-clutch-retake.webp",
+      "frames": 209,
+      "sim_seconds": 10.45,
+      "size_mib": 1.9,
+      "verified_success": true,
+      "seed": 785104
+    },
+    {
+      "file": "gallery-05-n5-livefire-crossfire-1v2-hold.webp",
+      "frames": 251,
+      "sim_seconds": 12.55,
+      "size_mib": 2.87,
+      "id": "gallery-05-n5-livefire-crossfire-1v2-hold",
+      "title": "Stage N5 (PPO) | 1v2 Live-Fire Crossfire Hold & Strafe-Crouch Evasion",
+      "verified_success": true,
+      "seed": 761138,
+      "benchmark_id": "n5_ev_xfr_hold_A_008"
+    },
+    {
+      "file": "gallery-06-v23-backstart-instant-reverse-and-redirect.webp",
+      "frames": 169,
+      "sim_seconds": 8.45,
+      "size_mib": 2.21,
+      "id": "gallery-06-v23-backstart-instant-reverse-and-redirect",
+      "title": "Stage v23 | 0.15s Instant Backward Start & Zero-Spin Cover Micro-Shift",
+      "verified_success": true,
+      "seed": 642000
+    },
+    {
+      "file": "hero-01-v23-omnidirectional-gaze-decoupled.webp",
+      "frames": 185,
+      "sim_seconds": 9.25,
+      "size_mib": 2.16,
+      "id": "hero-01-v23-omnidirectional-gaze-decoupled",
+      "title": "Stage v23 | Gaze-Decoupled 8-Dir Strafe & Corner Pre-Aim (0 A*)",
+      "verified_success": true,
+      "seed": 810101
+    },
+    {
+      "file": "hero-02-v24-multi-angle-clear-headlock-continue.webp",
+      "frames": 300,
+      "sim_seconds": 15.0,
+      "size_mib": 4.01,
+      "id": "hero-02-v24-multi-angle-clear-headlock-continue",
+      "title": "Stage N3 (v24) | 3-Enemy Multi-Angle Clear, Head-Lock & Continue",
+      "verified_success": true,
+      "seed": 711259,
+      "benchmark_id": "n3_eval_003_b3"
+    },
+    {
+      "id": "hero-03-v25-retake-visual-spike-ambush-defuse",
+      "title": "Stage N4 (v25) | Blind 3D Visual Spike Search & Ambush Counter-Defuse",
+      "file": "hero-03-v25-retake-visual-spike-ambush-defuse.webp",
+      "frames": 247,
+      "sim_seconds": 12.35,
+      "size_mib": 2.3,
+      "verified_success": true,
+      "seed": 765102
+    },
+    {
+      "id": "hero-04-n5-ppo-livefire-evasion-ally-entry",
+      "title": "Stage N5 (PPO) | Live-Fire Duel Evasion, Ally Entry & Spike Round Win",
+      "file": "hero-04-n5-ppo-livefire-evasion-ally-entry.webp",
+      "frames": 198,
+      "sim_seconds": 9.9,
+      "size_mib": 2.48,
+      "verified_success": true,
+      "seed": 785101
+    }
+  ],
+  "elapsed_sec": 304.9
+}
