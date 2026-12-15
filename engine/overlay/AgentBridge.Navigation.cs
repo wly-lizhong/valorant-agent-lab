@@ -9,8 +9,19 @@ public partial class AgentBridge
     void NavigationExecutedTick(int tick, double began, double ended)
     {
         if (config.NavigationMinimap && !rtMode && !realtime)
-            navigationExecutedTicks.Add(new { tick, begin_wall = began, end_wall = ended,
-                action = session.AgentLastTickAction });
+            navigationExecutedTicks.Add(new {
+                tick,
+                begin_wall = began,
+                end_wall = ended,
+                action = session.AgentLastTickAction,
+                dyaw = session.LastTickAppliedDyaw,
+                dpitch = session.LastTickAppliedDpitch,
+                yaw = session.View.Yaw,
+                pitch = session.View.Pitch,
+                eye_y = session.View.Eye.Y,
+                crouching = session.Mover.Crouching,
+                speed = session.Mover.Speed
+            });
     }
 
     object? NavigationExecution() => config.NavigationMinimap && !rtMode && !realtime

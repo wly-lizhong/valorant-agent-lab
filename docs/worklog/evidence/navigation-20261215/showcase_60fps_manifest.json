@@ -1,0 +1,50 @@
+{
+  "demos": [
+    {
+      "file": "v28-60fps-blind-corner-pieslice-counterkill.webp",
+      "frames_60hz": 540,
+      "first_tick": 0,
+      "last_tick": 539,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 9.0,
+      "effective_fps": 60.0,
+      "resolution": "792x360",
+      "size_mib": 6.07,
+      "sha256": "92145bbc06d9542e38a5951051466ce6b7a0b6482112637f8fbf83af017ddda4",
+      "scenario_id": "v28_pie_ev_att_A_000",
+      "v28_outcome": "spike_planted_and_defenders_eliminated"
+    },
+    {
+      "file": "v28-60fps-paired-v27-jitter-vs-v28-smooth-livefire.webp",
+      "frames_60hz": 204,
+      "first_tick": 0,
+      "last_tick": 203,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 3.4,
+      "effective_fps": 60.0,
+      "resolution": "888x336",
+      "size_mib": 3.61,
+      "sha256": "e237d1d77a59b681425ed6bd8e4c86f361cc7a05024e16d75eca06529cbd041a",
+      "scenario_id": "v28_pie_ev_att_A_000",
+      "v27_outcome": "player_eliminated",
+      "v28_outcome": "spike_planted_and_defenders_eliminated"
+    },
+    {
+      "file": "v28-60fps-smooth-retake-chokewatch-defuse.webp",
+      "frames_60hz": 540,
+      "first_tick": 657,
+      "last_tick": 1196,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 9.0,
+      "effective_fps": 60.0,
+      "resolution": "792x360",
+      "size_mib": 4.78,
+      "sha256": "b16788019f489f25930b0782c0ea3f78ad131de76b9189b6934a0c97bdc4a3bb",
+      "scenario_id": "n5_rt_ramb_ret_B_001_amb",
+      "v28_outcome": "spike_defused"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ namespace CaValAim.AgentLab;
 
 public partial class AgentBridge : Node
 {
-    const string EngineIdentity = "ca-val-aim-v2.15.0-lab-v4-tactical";
+    const string EngineIdentity = "ca-val-aim-v2.15.0-lab-v5-tactical-smooth60";
     const string VisualRevision = "fixed-step-visuals-v4";
     record Request(JsonElement Data, TaskCompletionSource<string> Completion, double ReceivedWall, long Connection)
     {
@@ -56,7 +56,7 @@ public partial class AgentBridge : Node
         if (humanDirectory != null) { if (SourceHuman) SourceHumanSetup(); else HumanSetup(); return; }
         listener.Start(1);
         File.WriteAllText(readyPath, JsonSerializer.Serialize(new {
-            protocol = 1, revision = 3, port = ((IPEndPoint)listener.LocalEndpoint).Port,
+            protocol = 1, revision = 4, port = ((IPEndPoint)listener.LocalEndpoint).Port,
             pid = System.Environment.ProcessId, scenario = config.Id, map = config.Map,
             mode = config.Mode,
             action_sizes = config.ActionSizes, clock = realtime ? "realtime" : "lockstep",
@@ -65,6 +65,7 @@ public partial class AgentBridge : Node
             source_protocol = "csgo-full-v1",
             source_rgb_transport = "raw-bytes-v1",
             sequence_realtime_protocol = sequenceRealtimeEnabled ? "sequence-realtime-v1" : null,
+            continuous_look_protocol = "smooth-subtick-look-v1",
             relative_look_execution = boundedRealtimeLook ? "bounded-action-window-v1" : "legacy-held-action-v1",
             realtime_input_order = earlyRealtimeRequests ? "before-physics-v1" : "legacy-after-physics-v1",
             render_device = RenderingServer.GetVideoAdapterName(),
@@ -133,7 +134,6 @@ public partial class AgentBridge : Node
             }
             else
             {
-                // Stage N3 tactical_combat: public actor must decide arrival & park itself without privileged goal auto-stop.
                 success = false;
                 terminated = session.Player.Dead || fell;
                 truncated = !terminated && steps >= config.MaxSteps;
@@ -237,6 +237,9 @@ public partial class AgentBridge : Node
     {
         int id = 0;
         double handlingStarted = Clock, actionStarted = handlingStarted, physicsReady;
+        Image? preCapturedFinalViewport = null;
+        object? diagnostic60HzPayload = null;
+        double preRenderedClock = 0;
         try
         {
             var data = request.Data;
@@ -280,7 +283,18 @@ public partial class AgentBridge : Node
                 {
                     var action = data.GetProperty("action").EnumerateArray().Select(x => x.GetInt32()).ToArray();
                     ValidateNavigationAction(action);
-                    session.AgentSetAction(config, action, boundedRealtimeLook);
+                    float[]? lookDeg = null;
+                    if (data.TryGetProperty("look_deg", out var lkProp) && lkProp.ValueKind == JsonValueKind.Array)
+                    {
+                        lookDeg = lkProp.EnumerateArray().Select(x => x.GetSingle()).ToArray();
+                        if (lookDeg.Length != 2 || !lookDeg.All(float.IsFinite))
+                            throw new ArgumentException("look_deg must contain two finite floats [dyaw_deg, dpitch_deg]");
+                    }
+                    bool record60Hz = !realtime && data.TryGetProperty("record_60hz", out var r60) && r60.GetBoolean();
+                    int recW = data.TryGetProperty("record_60hz_width", out var rw) ? Math.Clamp(rw.GetInt32(), 160, 960) : 640;
+                    int recH = data.TryGetProperty("record_60hz_height", out var rh) ? Math.Clamp(rh.GetInt32(), 90, 540) : 360;
+
+                    session.AgentSetAction(config, action, boundedRealtimeLook, true, lookDeg, 0);
                     appliedAction = action;
                     lastInputWall = Clock;
                     actionStarted = lastInputWall;
@@ -290,44 +304,101 @@ public partial class AgentBridge : Node
                         int before = steps;
                         while (!resetRequired && steps == before) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
                     }
-                    else for (int i = 0; i < config.ActionRepeat && !resetRequired; i++) Tick();
+                    else if (record60Hz)
+                    {
+                        // Genuine 60.0 FPS (16.67ms per physical tick) bypass rendering: renders every single 60Hz tick 1:1 without post-hoc interpolation!
+                        var frames60 = new List<object>(config.ActionRepeat);
+                        for (int i = 0; i < config.ActionRepeat && !resetRequired; i++)
+                        {
+                            Tick();
+                            session.AgentRender();
+                            await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+                            preRenderedClock = Clock;
+                            using var tickImg = GetViewport().GetTexture().GetImage();
+                            if (tickImg == null || tickImg.IsEmpty())
+                                throw new InvalidOperationException("Renderer returned no pixels during 60Hz tick capture");
+                            tickImg.Convert(Image.Format.Rgb8);
+                            preCapturedFinalViewport?.Dispose();
+                            preCapturedFinalViewport = (Image)tickImg.Duplicate();
+                            if (tickImg.GetWidth() != recW || tickImg.GetHeight() != recH)
+                            {
+                                tickImg.Resize(recW, recH, Image.Interpolation.Bilinear);
+                                tickImg.Convert(Image.Format.Rgb8);
+                            }
+                            frames60.Add(new {
+                                tick = ticks - 1,
+                                width = recW,
+                                height = recH,
+                                rgb = Convert.ToBase64String(tickImg.GetData()),
+                                yaw = session.View.Yaw,
+                                pitch = session.View.Pitch,
+                                eye_y = session.View.Eye.Y,
+                                speed = session.Mover.Speed,
+                                crouching = session.Mover.Crouching,
+                                dyaw = session.LastTickAppliedDyaw,
+                                dpitch = session.LastTickAppliedDpitch
+                            });
+                        }
+                        diagnostic60HzPayload = frames60.ToArray();
+                    }
+                    else
+                    {
+                        for (int i = 0; i < config.ActionRepeat && !resetRequired; i++) Tick();
+                    }
                 }
                 else if (steps == 0) throw new InvalidOperationException("Call reset before step");
             }
             else throw new ArgumentException("Unknown command");
             physicsReady = Clock;
-            session.AgentRender();
-            await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
-            double rendered = Clock;
-            using var image = GetViewport().GetTexture().GetImage();
-            if (image == null || image.IsEmpty()) throw new InvalidOperationException("Renderer returned no pixels");
-            bool diagnostic = data.TryGetProperty("diagnostic", out var diag) && diag.GetBoolean();
-            image.Convert(Image.Format.Rgb8);
-            object? nav = NavigationPixels(image, navigationEpisode, frameId, rendered);
-            object? diagnosticFrame = diagnostic ? new {
-                width = image.GetWidth(), height = image.GetHeight(),
-                rgb = Convert.ToBase64String(image.GetData()), view = session.AgentViewDiagnostics()
-            } : null;
-            image.Resize(config.Width, config.Height, Image.Interpolation.Bilinear);
-            image.Convert(Image.Format.Rgb8);
-            double imageReady = Clock;
-            var info = Info();
-            request.Completion.TrySetResult(JsonSerializer.Serialize(new {
-                id, ok = true, protocol = 1, revision = 3, rgb = Convert.ToBase64String(image.GetData()),
-                width = config.Width, height = config.Height, reward = rewardPending, terminated, truncated, info,
-                timing = new {
-                    request_queue_ms = (handlingStarted - request.ReceivedWall) * 1000,
-                    physics_wait_ms = (physicsReady - actionStarted) * 1000,
-                    render_wait_ms = (rendered - physicsReady) * 1000,
-                    readback_resize_ms = (imageReady - rendered) * 1000,
-                    input_order = earlyRealtimeRequests ? "before-physics-v1" : "legacy-after-physics-v1"
-                },
-                nav, nav_execution = NavigationExecution(), diagnostic = diagnosticFrame, view = diagnostic ? null : session.AgentViewDiagnostics()
-            }));
+            Image? ownedImage = null;
+            double rendered;
+            if (preCapturedFinalViewport != null)
+            {
+                ownedImage = preCapturedFinalViewport;
+                preCapturedFinalViewport = null;
+                rendered = preRenderedClock;
+            }
+            else
+            {
+                session.AgentRender();
+                await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+                rendered = Clock;
+                ownedImage = GetViewport().GetTexture().GetImage();
+                if (ownedImage == null || ownedImage.IsEmpty()) throw new InvalidOperationException("Renderer returned no pixels");
+                ownedImage.Convert(Image.Format.Rgb8);
+            }
+            using (ownedImage)
+            {
+                bool diagnostic = data.TryGetProperty("diagnostic", out var diag) && diag.GetBoolean();
+                object? nav = NavigationPixels(ownedImage, navigationEpisode, frameId, rendered);
+                object? diagnosticFrame = diagnostic ? new {
+                    width = ownedImage.GetWidth(), height = ownedImage.GetHeight(),
+                    rgb = Convert.ToBase64String(ownedImage.GetData()), view = session.AgentViewDiagnostics()
+                } : null;
+                ownedImage.Resize(config.Width, config.Height, Image.Interpolation.Bilinear);
+                ownedImage.Convert(Image.Format.Rgb8);
+                double imageReady = Clock;
+                var info = Info();
+                request.Completion.TrySetResult(JsonSerializer.Serialize(new {
+                    id, ok = true, protocol = 1, revision = 4, rgb = Convert.ToBase64String(ownedImage.GetData()),
+                    width = config.Width, height = config.Height, reward = rewardPending, terminated, truncated, info,
+                    timing = new {
+                        request_queue_ms = (handlingStarted - request.ReceivedWall) * 1000,
+                        physics_wait_ms = (physicsReady - actionStarted) * 1000,
+                        render_wait_ms = Math.Max(0, (rendered - physicsReady) * 1000),
+                        readback_resize_ms = (imageReady - rendered) * 1000,
+                        input_order = earlyRealtimeRequests ? "before-physics-v1" : "legacy-after-physics-v1"
+                    },
+                    nav, nav_execution = NavigationExecution(), diagnostic = diagnosticFrame,
+                    diagnostic_60hz = diagnostic60HzPayload,
+                    view = diagnostic ? null : session.AgentViewDiagnostics()
+                }));
+            }
             rewardPending = 0; rewards.Clear();
         }
         catch (Exception error)
         {
+            preCapturedFinalViewport?.Dispose();
             SourceRelease();
             RealtimeRelease();
             resetRequired = true; running = false;
@@ -366,6 +437,7 @@ public partial class AgentBridge : Node
             reload_left = session.Gun?.ReloadLeft ?? 0, equip_left = session.Gun?.EquipLeft ?? 0,
             velocity = new[] { session.Mover.Vel.X, session.Mover.VelY, session.Mover.Vel.Z },
             grounded = session.Mover.Grounded, crouching = session.Mover.Crouching,
+            eye_height = session.Mover.EyeHeight,
             reloading = session.Gun?.Reloading ?? false,
             shots = session.Mode.Shots, hits = session.Mode.Hits, kills = session.Mode.Kills,
             moving_shots = TacMode?.MovingShotCount ?? TaskMode?.MovingShotCount ?? 0,

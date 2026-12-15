@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace CaValAim.AgentLab;
 
-// Experimental, explicitly opted in. Does not change legacy/source protocol semantics.
+// Experimental, explicitly opted in. Supports both discrete nine-bin look and optional continuous smooth sub-tick look_deg.
 public partial class AgentBridge
 {
     RealtimeActionSchedule? rtSchedule;
@@ -43,9 +43,6 @@ public partial class AgentBridge
         double began = Clock;
         try
         {
-            // Warm first-use movement, gun/effects, rendering and factual-event
-            // serialization BEFORE the episode clock. This sequence never reaches
-            // the policy or a training recorder. Reset the same seed afterwards.
             for (int i = 0; i < 45; i++)
             {
                 if (Clock - began > 15) throw new TimeoutException("Realtime preparation exceeded 15 seconds");
@@ -103,12 +100,12 @@ public partial class AgentBridge
         RtTimingMark(10);
         var a = rtSchedule!.Next(ticks, RtWallTick);
         double begin = Clock, yaw = session.View.Yaw, pitch = session.View.Pitch;
-        session.AgentScheduledTick(config, a.Action, a.First);
+        session.AgentScheduledTick(config, a.Action, a.First, a.ContinuousLookDeg, a.SubTick);
         appliedAction = a.Action;
         var fact = new RtTick(ticks, rtSchedule.Epoch, rtSchedule.Episode, a.Id, a.Action,
             a.Start, a.End, a.Disposition, a.First, a.First && a.Action[7] == 1,
-            config.YawBins[a.Action[3]] / config.ActionRepeat,
-            config.PitchBins[a.Action[4]] / config.ActionRepeat,
+            session.LastTickAppliedDyaw,
+            session.LastTickAppliedDpitch,
             Mathf.Wrap(session.View.Yaw - (float)yaw, -180, 180), session.View.Pitch - pitch,
             begin, Clock, session.Mode.Shots, session.Mode.Hits, session.Mode.Kills,
             a.CancelledActionId, a.Cancellation);
@@ -126,8 +123,6 @@ public partial class AgentBridge
         if (!RtGcCheck()) return;
         double now = Clock, elapsed = now - lastTickWall; lastTickWall = now;
         accumulator += elapsed;
-        // Do not silently lose physical time and then apply old inputs forever.
-        // A stalled clock is an explicit failed diagnostic run, never valid BC.
         if (accumulator > .5)
         {
             droppedSeconds += accumulator;
@@ -142,8 +137,6 @@ public partial class AgentBridge
         if (boundary <= rtLastBoundary) return;
         int crossed = boundary - rtLastBoundary;
         rtLastBoundary = boundary;
-        // Physics NEVER waits for the previous capture. A crossed window whose
-        // state was not rendered at its exact boundary is explicitly missing.
         bool capture = !rtCapturing && ticks % RealtimeActionSchedule.Repeat == 0;
         rtMissedBoundaries += crossed - (capture ? 1 : 0);
         if (capture) _ = CaptureRealtime();
@@ -251,10 +244,6 @@ public partial class AgentBridge
             throw new InvalidOperationException("Reply serialization preparation requires reset, before physics start");
         double began = Clock;
         var f = rtFrame;
-        // Discarded serialization sample only. Never register/submit this action,
-        // advance physics, append history, send a frame, or expose it to the actor.
-        // Use the same concrete receipt and nonempty history element types as
-        // the first real exchange, rather than replaying fake NOOP game windows.
         var sample = new RtTick(0, f.Epoch, f.Episode, 0, config.Noop, 0, 3,
             "serialization_sample_only", true, false, 0, 0, 0, 0, began, began, 0, 0, 0);
         var receipt = new RtReceipt(0, f.Epoch, f.Episode, "serialization_sample_only", 0,
@@ -275,7 +264,6 @@ public partial class AgentBridge
         double ended = Clock;
         RtTimingMark(31);
         request.Completion.TrySetResult(encoded);
-        // Audit after the run through realtime_status; no per-frame JSON/file IO.
         if (rtEncodingSamples.Count < 4096)
             rtEncodingSamples.Add(new RtEncodingSample(f?.Observation ?? -1, f?.Tick ?? -1,
                 (receipt as RtReceipt)?.action_id ?? 0, began, ended));
@@ -285,8 +273,6 @@ public partial class AgentBridge
         if (!sequenceRealtimeEnabled) throw new InvalidOperationException("Sequence realtime pipeline is explicitly disabled");
         if (config.PhysicsHz != 60 || config.ActionRepeat != 3 || config.ActionSizes[3] != 9 || config.ActionSizes[4] != 9)
             throw new InvalidOperationException("sequence-realtime-v1 requires the existing 60/20Hz eight-head/nine-bin profile");
-        // Read-only audit also works after reconnect, before a new controller
-        // owns the episode. It neither issues a frame nor authorizes an action.
         if (command == "realtime_status")
         {
             request.Completion.TrySetResult(JsonSerializer.Serialize(new {
@@ -324,8 +310,6 @@ public partial class AgentBridge
                 if (running || ticks != 0 || resetRequired) throw new InvalidOperationException("Start exactly once after reset");
                 PrepareRealtimeReplySerialization();
                 RtGcBegin();
-                // Reset the recurrent state at this fresh generation. The reset
-                // frame can be used for warmup but cannot authorize actions here.
                 NewRealtimeGeneration(false);
                 await CaptureRealtime();
                 if (rtError != "") throw new InvalidOperationException(rtError);
@@ -335,10 +319,18 @@ public partial class AgentBridge
             {
                 var a = data.GetProperty("action");
                 if (a.GetProperty("schema").GetString() != "sequence-realtime-v1") throw new ArgumentException("Wrong runtime schema");
+                float[]? lookDeg = null;
+                if (a.TryGetProperty("look_deg", out var lkProp) && lkProp.ValueKind == JsonValueKind.Array)
+                {
+                    lookDeg = lkProp.EnumerateArray().Select(x => x.GetSingle()).ToArray();
+                    if (lookDeg.Length != 2 || !lookDeg.All(float.IsFinite))
+                        throw new ArgumentException("look_deg must contain two finite floats [dyaw_deg, dpitch_deg]");
+                }
                 var c = new RealtimeActionSchedule.Command(a.GetProperty("epoch").GetInt32(), a.GetProperty("episode").GetString() ?? "",
                     a.GetProperty("action_id").GetInt64(), a.GetProperty("observation").GetInt32(), a.GetProperty("observation_tick").GetInt32(),
                     a.GetProperty("start").GetInt32(), a.GetProperty("end").GetInt32(),
-                    a.GetProperty("values").EnumerateArray().Select(x => x.GetInt32()).ToArray());
+                    a.GetProperty("values").EnumerateArray().Select(x => x.GetInt32()).ToArray(),
+                    lookDeg);
                 ValidateNavigationAction(c.Action);
                 var result = !running || resetRequired ? new RealtimeActionSchedule.Receipt("episode_not_running")
                     : rtSchedule.Submit(c, ticks, RtWallTick);
@@ -373,16 +365,11 @@ public partial class AgentBridge
                 };
                 NewRealtimeGeneration(false);
                 if (ticks % 3 == 0) await CaptureRealtime();
-                // Continuous physics can invalidate that first capture before
-                // readback completes. Never acknowledge a new generation with
-                // a null RGB (the client would otherwise retain the old frame).
                 if (rtFrame == null) await WaitRealtime(-1).ConfigureAwait(false);
                 since = rtHistory.FirstOrDefault()?.tick ?? ticks;
             }
             else if (command == "realtime_pause")
             {
-                // This handler and physics run on the engine thread. Freeze the
-                // final tick and unfinished intervals before releasing anything.
                 int stoppedTick = ticks;
                 int oldestTick = rtHistory.FirstOrDefault()?.tick ?? ticks;
                 var unfinished = rtSchedule.Unfinished(stoppedTick).Select(c => new {

@@ -1,14 +1,14 @@
 namespace CaValAim.AgentLab;
 
-/// <summary>Explicit one-window-ahead 20Hz commands on a continuous 60Hz clock (supports 8D nav/combat and 9D round interact).</summary>
+/// <summary>Explicit one-window-ahead 20Hz commands on a continuous 60Hz clock (supports 8D/9D buttons + optional continuous sub-tick look_deg).</summary>
 public sealed class RealtimeActionSchedule
 {
     public const int Repeat = 3;
     public record Command(int Epoch, string Episode, long Id, int Observation,
-        int ObservationTick, int Start, int End, int[] Action);
+        int ObservationTick, int Start, int End, int[] Action, float[]? ContinuousLookDeg = null);
     public record Receipt(string Disposition, long Replaced = 0);
     public record Execution(long Id, int[] Action, bool First, int Start, int End, string Disposition,
-        long CancelledActionId = 0, string Cancellation = "");
+        long CancelledActionId = 0, string Cancellation = "", float[]? ContinuousLookDeg = null, int SubTick = 0);
     sealed class Slot(Command command) { public Command Command = command; public bool Started; }
     readonly int[] sizes, noop;
     readonly SortedDictionary<int, Slot> pending = new();
@@ -26,14 +26,16 @@ public sealed class RealtimeActionSchedule
     public RealtimeActionSchedule(int[] actionSizes, int[] noOperation)
     {
         sizes = actionSizes.ToArray(); noop = noOperation.ToArray();
-        Validate(noop);
+        Validate(noop, null);
         if (sizes.Length is not (8 or 9) || sizes[3] != 9 || sizes[4] != 9 || (sizes.Length == 9 && sizes[8] != 2))
             throw new ArgumentException("Sequence realtime requires 8-head or 9-head (interact) nine-look actions");
     }
-    void Validate(int[] a)
+    void Validate(int[] a, float[]? lookDeg)
     {
-        if (a.Length != sizes.Length || a.Where((x,i) => x < 0 || x >= sizes[i]).Any())
+        if (a.Length != sizes.Length || a.Where((x, i) => x < 0 || x >= sizes[i]).Any())
             throw new ArgumentException("Invalid categorical action");
+        if (lookDeg != null && (lookDeg.Length != 2 || !float.IsFinite(lookDeg[0]) || !float.IsFinite(lookDeg[1])))
+            throw new ArgumentException("Invalid continuous look_deg [dyaw_deg, dpitch_deg]");
     }
     public void Reset(int completedTick = 0, bool newEpisode = true)
     {
@@ -67,7 +69,7 @@ public sealed class RealtimeActionSchedule
         if (closed) return new("closed");
         if (c.Epoch != Epoch || c.Episode != Episode) { Rejected++; return new("stale_generation"); }
         if (c.Id <= lastSubmitted) { Rejected++; return new("duplicate_or_out_of_order"); }
-        Validate(c.Action);
+        Validate(c.Action, c.ContinuousLookDeg);
         if (!observations.TryGetValue(c.Observation, out var observed) || !observed.Issued
             || c.ObservationTick != observed.Tick)
         { Rejected++; return new("unissued_observation"); }
@@ -79,7 +81,10 @@ public sealed class RealtimeActionSchedule
         if (c.Start - completedTick > Repeat * 2 || pending.Count >= 8)
             throw new ArgumentException("Bounded future action horizon");
         long replaced = pending.TryGetValue(c.Start, out var previous) ? previous.Command.Id : 0;
-        pending[c.Start] = new Slot(c with { Action = c.Action.ToArray() });
+        pending[c.Start] = new Slot(c with {
+            Action = c.Action.ToArray(),
+            ContinuousLookDeg = c.ContinuousLookDeg?.ToArray()
+        });
         return new("accepted", replaced);
     }
     public Execution Next(int completedTick, int wallTick)
@@ -99,6 +104,7 @@ public sealed class RealtimeActionSchedule
             return new(0, noop.ToArray(), false, c.Start, c.End, "expired_slot", c.Id, reason);
         }
         bool first = !active.Started; active.Started = true;
-        return new(c.Id, c.Action.ToArray(), first, c.Start, c.End, "executed");
+        int subTick = Math.Clamp(completedTick - c.Start, 0, Repeat - 1);
+        return new(c.Id, c.Action.ToArray(), first, c.Start, c.End, "executed", 0, "", c.ContinuousLookDeg, subTick);
     }
 }

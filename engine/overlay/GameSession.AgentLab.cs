@@ -16,10 +16,18 @@ public partial class GameSession
     int[] agentAction = new[] { 0, 0, 0, 2, 1, 0, 0, 0 };
     readonly RelativeLookWindow agentLookWindow = new();
     int[] agentLastTickAction = Array.Empty<int>();
+    bool hasContinuousLook;
+    float contWinDyaw, contWinDpitch;
+    int contSubTick;
+    // Smooth minimum-jerk 60Hz sub-tick velocity weights (0.32 + 0.36 + 0.32 == 1.00; max single tick = 12.0 * 0.36 = 4.32 deg <= 4.50 deg)
+    static readonly float[] SmoothSubTickWeights = { 0.32f, 0.36f, 0.32f };
+
     public int AgentLookTicksRemaining => agentLookWindow.Remaining;
     public int[] AgentLastTickAction => agentLastTickAction.ToArray();
     public bool AgentInteractHeld => agentAction.Length >= 9 && agentAction[8] == 1;
     public bool AgentFireHeld => fireHeld;
+    public float LastTickAppliedDyaw { get; private set; }
+    public float LastTickAppliedDpitch { get; private set; }
 
     public void AgentReset(AgentConfig config, int seed)
     {
@@ -58,6 +66,9 @@ public partial class GameSession
         sourceKeys = new bool[7]; sourceYaw = sourcePitch = 0;
         agentAction = config.Noop;
         agentLookWindow.Reset(); agentLastTickAction = config.Noop;
+        hasContinuousLook = false;
+        contWinDyaw = contWinDpitch = LastTickAppliedDyaw = LastTickAppliedDpitch = 0f;
+        contSubTick = 0;
         if (Gun != null)
         {
             Gun.ResetRecoil();
@@ -105,7 +116,8 @@ public partial class GameSession
             || (key == p.KeyJump && agentAction[5] == 1);
     }
 
-    public void AgentSetAction(AgentConfig config, int[] action, bool boundedLook = false, bool triggerReload = true)
+    public void AgentSetAction(AgentConfig config, int[] action, bool boundedLook = false, bool triggerReload = true,
+        float[]? continuousLookDeg = null, int explicitSubTick = 0)
     {
         var sizes = config.ActionSizes;
         if (action.Length != sizes.Length || action.Where((a, i) => a < 0 || a >= sizes[i]).Any())
@@ -113,15 +125,29 @@ public partial class GameSession
         bool oldFire = fireHeld;
         agentAction = action;
         agentLookWindow.Begin(config.ActionRepeat, boundedLook);
+        if (continuousLookDeg is { Length: 2 } lk && float.IsFinite(lk[0]) && float.IsFinite(lk[1]))
+        {
+            hasContinuousLook = true;
+            contWinDyaw = Mathf.Clamp(lk[0], -12.0f, 12.0f);
+            contWinDpitch = Mathf.Clamp(lk[1], -12.0f, 12.0f);
+            contSubTick = Math.Clamp(explicitSubTick, 0, Math.Max(0, config.ActionRepeat - 1));
+        }
+        else
+        {
+            hasContinuousLook = false;
+            contWinDyaw = contWinDpitch = 0f;
+            contSubTick = 0;
+        }
         if (triggerReload && action[7] == 1) Gun?.StartReload(false);
         fireHeld = action[6] == 1;
         firePressedEdge = fireHeld && !oldFire;
     }
 
-    public void AgentScheduledTick(AgentConfig config, int[] action, bool first)
+    public void AgentScheduledTick(AgentConfig config, int[] action, bool first,
+        float[]? continuousLookDeg = null, int subTick = 0)
     {
         if (sourceControl) throw new InvalidOperationException("Reset before changing control protocol");
-        AgentSetAction(config, action, true, first);
+        AgentSetAction(config, action, true, first, continuousLookDeg, subTick);
         AgentTick(config);
     }
 
@@ -150,19 +176,41 @@ public partial class GameSession
                 double angle = ((double)View.Yaw + sourceYaw + 180) % 360;
                 View.Yaw = (float)((angle < 0 ? angle + 360 : angle) - 180);
                 View.Pitch = (float)Math.Clamp((double)View.Pitch + sourcePitch, -89, 89);
+                LastTickAppliedDyaw = (float)sourceYaw;
+                LastTickAppliedDpitch = (float)sourcePitch;
             }
             else
             {
                 agentLastTickAction = agentAction.ToArray();
                 if (agentLookWindow.Consume())
                 {
-                    View.Yaw = Mathf.Wrap(View.Yaw + config.YawBins[agentAction[3]] / config.ActionRepeat, -180f, 180f);
-                    View.Pitch = Mathf.Clamp(View.Pitch + config.PitchBins[agentAction[4]] / config.ActionRepeat, -89, 89);
+                    float dy, dp;
+                    if (hasContinuousLook)
+                    {
+                        float w = (config.ActionRepeat == 3 && contSubTick >= 0 && contSubTick < 3)
+                            ? SmoothSubTickWeights[contSubTick]
+                            : (1f / Math.Max(1, config.ActionRepeat));
+                        dy = Mathf.Clamp(contWinDyaw * w, -4.40f, 4.40f);
+                        dp = Mathf.Clamp(contWinDpitch * w, -4.40f, 4.40f);
+                        contSubTick = Math.Min(contSubTick + 1, Math.Max(0, config.ActionRepeat - 1));
+                    }
+                    else
+                    {
+                        dy = config.YawBins[agentAction[3]] / config.ActionRepeat;
+                        dp = config.PitchBins[agentAction[4]] / config.ActionRepeat;
+                    }
+                    float prevPitch = View.Pitch;
+                    View.Yaw = Mathf.Wrap(View.Yaw + dy, -180f, 180f);
+                    View.Pitch = Mathf.Clamp(View.Pitch + dp, -89f, 89f);
+                    LastTickAppliedDyaw = dy;
+                    LastTickAppliedDpitch = View.Pitch - prevPitch;
                 }
                 else
                 {
                     agentLastTickAction[3] = config.Noop[3];
                     agentLastTickAction[4] = config.Noop[4];
+                    LastTickAppliedDyaw = 0f;
+                    LastTickAppliedDpitch = 0f;
                 }
             }
             _Process(1.0 / config.PhysicsHz);
