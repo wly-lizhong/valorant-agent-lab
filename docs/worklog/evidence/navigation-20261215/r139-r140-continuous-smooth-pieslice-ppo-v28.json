@@ -1,0 +1,196 @@
+{
+  "schema": "navigation-tactical-smooth-lotus-v28",
+  "date_utc": "2026-12-15",
+  "rounds": [
+    "R139_v28",
+    "R140_v28_focused"
+  ],
+  "checkpoint": {
+    "filename": "checkpoint-tactical-smooth-lotus-v28.pt",
+    "sha256": "89afe8b14209259b4f0b56b106a3d921a7b643db6b788de9e11e7e6e96e45fb9",
+    "size_mib": 38.78,
+    "r139_base_sha256": "82a0e33bf3dfa1d3f5510469bcf214eceaaa262434257130b8e485403086b713",
+    "v27_warmstart_sha256": "25e8a97e99ecf1a92e0e8f5ea5fefea7e4b5243dd51af013b7c0f85d1823e45f"
+  },
+  "zero_privilege_contract": {
+    "observation_schema": "tactical-round-public-v1",
+    "runtime_inputs": [
+      "280x150 first-person RGB + visible player HUD",
+      "224x224 north-up clean minimap (spotted=null, max_pixel_diff=0)",
+      "own previous executed 9D action + executed continuous look_deg receipt",
+      "public RoundTaskIntent (defender_retake plant_spot_xz=None)"
+    ],
+    "forbidden_inputs_verified_zero": [
+      "Info() / ViewDiagnostics() / privileged world pose or velocity",
+      "privileged HP / shield / damage_taken scalars",
+      "hidden enemy coordinates / yaw / blind-corner occupancy",
+      "hidden spike_world_pos",
+      "runtime A* or geodesic distance fields",
+      "diagnostic_60hz (write-only for 60.0 FPS video capture, stripped from policy observation)"
+    ]
+  },
+  "core_mechanisms": {
+    "continuous_hid_mouse_and_60hz_subtick": {
+      "subtick_velocity_weights": [0.32, 0.36, 0.32],
+      "max_window_deg_50ms": 12.0,
+      "max_subtick_deg_16p67ms": 4.32,
+      "sigma_delta_hid_quantizer": "0.07 * valorant_sensitivity deg/count residual accumulator"
+    },
+    "kinematic_minimap_pose_filter": {
+      "predict_source": "ProprioCombatTracker body velocity integral",
+      "outlier_gate_m": 0.45,
+      "single_frame_jumps_gt_0p45m": 0
+    },
+    "human_input_stabilizer": {
+      "min_strafe_hold_ms": 150,
+      "min_crouch_hold_ms": 250,
+      "neutral_counter_strafe_release_latency_ms": 0
+    },
+    "public_shadow_map_clearer": {
+      "source": "public 160x160 static walkable floor mask 2D visibility polygon",
+      "far_wall_offset_Rule": "near-large far-small lateral offset away from occluding corner",
+      "pie_slice_Rule": "continuous look intent sweeping opening 2D shadow frontier tangent",
+      "defuse_choke_watch": "pitch >= -14 deg toward watch_choke_xz while holding interact=1"
+    },
+    "realtime_20hz_inference_acceleration": {
+      "torchscript_fp32_traced_modules": [
+        "_CombatStep1Wrapper (MAX_AIM_DIFF=7.6e-6)",
+        "_RoundStep1Wrapper"
+      ],
+      "fused_gpu_localizer": "_locate_fused_gpu single-sync SGEMV (~2.1ms)",
+      "median_inf_p95_ms": 29.41,
+      "mean_noop_tick_ratio": 0.035
+    }
+  },
+  "ppo_training_r140_focused": {
+    "workers": 8,
+    "outer_iters": 4,
+    "train_elapsed_sec": 1558.7,
+    "ppo_logs": [
+      {"iter": 1, "rollout_win_rate": 0.75, "mean_ep_return": 6.626, "stationary_fire_ratio": 0.9865, "kl_prior": 0.0149, "steps": 7138},
+      {"iter": 2, "rollout_win_rate": 0.8333, "mean_ep_return": 7.669, "stationary_fire_ratio": 1.0, "kl_prior": 0.0092, "steps": 7929},
+      {"iter": 3, "rollout_win_rate": 0.7083, "mean_ep_return": 5.84, "stationary_fire_ratio": 1.0, "kl_prior": 0.0119, "steps": 5692},
+      {"iter": 4, "rollout_win_rate": 0.75, "mean_ep_return": 6.583, "stationary_fire_ratio": 1.0, "kl_prior": 0.0089, "steps": 7293}
+    ]
+  },
+  "evaluation_194_episodes_summary": {
+    "smoothness_and_antijitter_194ep": {
+      "passed": true,
+      "episodes": 194,
+      "total_policy_steps": 43647,
+      "dir_reversals_lt_150ms": 2,
+      "crouch_toggles_lt_250ms": 5,
+      "total_twitches": 7,
+      "twitch_rate": 0.00016,
+      "v27_paired_twitch_rate": 0.051598,
+      "twitch_reduction_factor": 322.5,
+      "total_60hz_subticks": 130953,
+      "subtick_jumps_gt_4p5_deg": 0,
+      "max_subtick_deg": 4.32,
+      "v27_paired_subtick_jumps_gt_4p5_deg": 958,
+      "v27_paired_max_subtick_deg": 12.0,
+      "pose_jumps_gt_0p45m": 0,
+      "max_pose_step_m": 0.33,
+      "v27_paired_pose_jumps_gt_0p45m": 89,
+      "v27_paired_max_pose_step_m": 1.2668
+    },
+    "unseen_blind_corner_pieslice_24": {
+      "v28_wins": "22/24",
+      "v28_win_rate": 0.9167,
+      "v27_paired_wins": "14/24",
+      "v27_paired_win_rate": 0.5833,
+      "win_rate_delta_vs_v27": 0.3334,
+      "v28_swept_r140": "22/24",
+      "v28_sweep_coverage_r140": 0.9167,
+      "v28_swept_r139_reference": "23/24",
+      "v27_paired_swept": "17/24",
+      "v27_paired_sweep_coverage": 0.7083
+    },
+    "stage_n5_unseen_livefire_48": {
+      "passed": true,
+      "wins": 45,
+      "total": 48,
+      "win_rate": 0.9375,
+      "v27_prior_win_rate": 0.8958,
+      "v25_pure_bc_win_rate": 0.75,
+      "stationary_fire_ratio": 1.0,
+      "by_category": {
+        "atk_ally_entry": {"wins": 12, "total": 12, "win_rate": 1.0},
+        "hold_crossfire": {"wins": 12, "total": 12, "win_rate": 1.0},
+        "retake_live_ambush": {"wins": 11, "total": 12, "win_rate": 0.9167},
+        "clutch_lowhp_lowclock": {"wins": 10, "total": 12, "win_rate": 0.8333}
+      }
+    },
+    "stage_n4_3role_regression_24": {
+      "passed": true,
+      "objective_success": 23,
+      "total": 24,
+      "rate": 0.9583,
+      "false_completions": 0
+    },
+    "pure_nav_plus_nav07_82": {
+      "strict_arrival_r140": 80,
+      "strict_arrival_with_tight_corner_guard": 81,
+      "total": 82,
+      "rate_r140": 0.9756,
+      "rate_with_tight_corner_guard": 0.9878,
+      "false_arrivals": 0,
+      "empty_nav_shots": 0
+    },
+    "realtime_20hz_livefire_16": {
+      "wins": 13,
+      "total": 16,
+      "win_rate": 0.8125,
+      "v27_prior_realtime8_win_rate": 0.625,
+      "defender_hold_and_retake_wins": "10/10 (100.0%)",
+      "attacker_entry_wins": "3/6 (50.0%)",
+      "stationary_fire_ratio": 1.0,
+      "audit_errors": 0,
+      "median_hz": 19.98,
+      "median_inf_p95_ms": 29.41,
+      "mean_noop_tick_ratio": 0.035
+    }
+  },
+  "genuine_60fps_webp_showcases": [
+    {
+      "file": "docs/worklog/evidence/navigation-20261215/v28-60fps-blind-corner-pieslice-counterkill.webp",
+      "frames_60hz": 540,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 9.0,
+      "effective_fps": 60.0,
+      "resolution": "792x360",
+      "size_mib": 6.07,
+      "sha256": "92145bbc06d9542e38a5951051466ce6b7a0b6482112637f8fbf83af017ddda4",
+      "scenario_id": "v28_pie_ev_att_A_000",
+      "v28_outcome": "spike_planted_and_defenders_eliminated"
+    },
+    {
+      "file": "docs/worklog/evidence/navigation-20261215/v28-60fps-paired-v27-jitter-vs-v28-smooth-livefire.webp",
+      "frames_60hz": 204,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 3.4,
+      "effective_fps": 60.0,
+      "resolution": "888x336",
+      "size_mib": 3.61,
+      "sha256": "e237d1d77a59b681425ed6bd8e4c86f361cc7a05024e16d75eca06529cbd041a",
+      "scenario_id": "v28_pie_ev_att_A_000",
+      "v27_outcome": "player_eliminated",
+      "v28_outcome": "spike_planted_and_defenders_eliminated"
+    },
+    {
+      "file": "docs/worklog/evidence/navigation-20261215/v28-60fps-smooth-retake-chokewatch-defuse.webp",
+      "frames_60hz": 540,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 9.0,
+      "effective_fps": 60.0,
+      "resolution": "792x360",
+      "size_mib": 4.78,
+      "sha256": "b16788019f489f25930b0782c0ea3f78ad131de76b9189b6934a0c97bdc4a3bb",
+      "scenario_id": "n5_rt_ramb_ret_B_001_amb",
+      "v28_outcome": "spike_defused"
+    }
+  ]
+}
