@@ -40,6 +40,7 @@ public partial class AgentBridge : Node
     static double Clock => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
     MovementCombatMode? TaskMode => session.Mode as MovementCombatMode;
     TacticalGameplayMode? TacMode => session.Mode as TacticalGameplayMode;
+    FullMatchGameplayMode? MatchMode => session.Mode as FullMatchGameplayMode;
     float Distance => TaskMode?.Distance ?? session.PlayerFeet.DistanceTo(config.GoalPosition);
 
     public AgentBridge(GameSession s, AgentConfig c, int port, string ready, bool real = false, string? human = null)
@@ -145,6 +146,19 @@ public partial class AgentBridge : Node
             AddReward("moving_shot", -.02f * (tac.MovingShotCount - lastMovingShots));
             AddReward("time", -.002f);
             lastKills = tac.Kills; lastHits = tac.Hits; lastShots = tac.Shots; lastMovingShots = tac.MovingShotCount;
+        }
+        else if (MatchMode is { } fm)
+        {
+            success = fm.MatchEnded && fm.MatchWon && !fell;
+            terminated = fm.MatchEnded || fell;
+            truncated = !terminated && steps >= config.MaxSteps;
+            reason = fm.MatchEnded ? fm.MatchOutcome : fell ? "fall" : truncated ? "timeout" : "";
+            AddReward("hit", .1f * (fm.Hits - lastHits));
+            AddReward("kill", 2f * (fm.Kills - lastKills));
+            AddReward("shot_cost", -.005f * (fm.Shots - lastShots));
+            AddReward("moving_shot", -.02f * (fm.TotalMovingShots - lastMovingShots));
+            AddReward("time", -.001f);
+            lastKills = fm.Kills; lastHits = fm.Hits; lastShots = fm.Shots; lastMovingShots = fm.TotalMovingShots;
         }
         else
         {
@@ -440,11 +454,12 @@ public partial class AgentBridge : Node
             eye_height = session.Mover.EyeHeight,
             reloading = session.Gun?.Reloading ?? false,
             shots = session.Mode.Shots, hits = session.Mode.Hits, kills = session.Mode.Kills,
-            moving_shots = TacMode?.MovingShotCount ?? TaskMode?.MovingShotCount ?? 0,
+            moving_shots = TacMode?.MovingShotCount ?? MatchMode?.TotalMovingShots ?? TaskMode?.MovingShotCount ?? 0,
             waypoint = TaskMode?.Waypoint ?? 0,
             enemies_spawned = TacMode?.Spawned ?? TaskMode?.Spawned ?? 0,
             enemy_states = TacMode?.ReplayEnemyStates ?? TaskMode?.ReplayEnemyStates ?? Array.Empty<object>(),
-            tactical = TacMode?.TacticalSummaryInfo(),
+            tactical = TacMode?.TacticalSummaryInfo() ?? MatchMode?.CurrentRoundTacticalInfo(),
+            match = MatchMode?.MatchSummaryInfo(),
             reward_terms = new Dictionary<string, float>(rewards), action_applied = appliedAction.ToArray(),
             last_tick_action = sourceMode ? null : session.AgentLastTickAction,
             relative_look_ticks_remaining = sourceMode ? (int?)null : session.AgentLookTicksRemaining,

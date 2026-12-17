@@ -721,6 +721,8 @@ class PublicShadowMapClearer:
         elif isinstance(src, torch.Tensor):
             # Fallback for synthetic unit tests: 160x160 static_map tensor on (-78, 18, -30, 66) @ 0.6m -> resample to 241x206 @ 0.4m
             sm = src.detach().cpu().numpy().squeeze().astype(np.float32)
+            if sm.ndim == 3:
+                sm = sm[0]
             H, W = 241, 206
             xs = -70.0 + (np.arange(W, dtype=np.float32) + 0.5) * 0.40
             zs = -22.0 + (np.arange(H, dtype=np.float32) + 0.5) * 0.40
@@ -784,8 +786,8 @@ class PublicShadowMapClearer:
             z0, z1 = max(0, iz - r), min(self.H, iz + r + 1)
             x0, x1 = max(0, ix - r), min(self.W, ix + r + 1)
             self.seen[z0:z1, x0:x1] |= self.walkable[z0:z1, x0:x1]
-            # Mark open unobstructed spawn-area rays (up to 9.6m = 24 cells, strictly stopped by walls!) so open corridor behind spawn isn't mistaken for an occluded pocket
-            sp_rays = self.ray_table[::3, :24, :]  # (120, 24, 2)
+            # Mark open unobstructed spawn-area rays (up to 9.6m = 24 cells, all 360 deg so 0 ray-aliasing gaps!)
+            sp_rays = self.ray_table[:, :24, :]  # (360, 24, 2)
             srz = sp_rays[:, :, 0] + iz
             srx = sp_rays[:, :, 1] + ix
             sinb = (srz >= 0) & (srz < self.H) & (srx >= 0) & (srx < self.W)
@@ -824,6 +826,31 @@ class PublicShadowMapClearer:
         if not sub_w.any():
             return bool(self.seen[iz, ix])
         return bool((self.seen[z0:z1, x0:x1] & sub_w).any())
+
+    def choose_open_threat_scan_sign(self, px: float, pz: float, yaw_deg: float) -> float:
+        """Choose `-1.0` (left) vs `+1.0` (right) threat-snap direction purely from public 2D walkable shadow map:
+        turns toward the open / unseen corridor instead of rotating 270 deg into an adjacent solid brick wall!
+        """
+        iz, ix = self.world_to_grid(px, pz)
+        center_idx = int(round(wrap_deg(yaw_deg) + 180.0)) % 360
+
+        def _sector_score(deg_offsets: np.ndarray) -> float:
+            ang_idx = (center_idx + deg_offsets) % 360
+            rays = self.ray_table[ang_idx, :32, :]  # up to 12.8m
+            rz = rays[:, :, 0] + iz
+            rx = rays[:, :, 1] + ix
+            inb = (rz >= 0) & (rz < self.H) & (rx >= 0) & (rx < self.W)
+            rz_c = np.clip(rz, 0, self.H - 1)
+            rx_c = np.clip(rx, 0, self.W - 1)
+            blk = (~inb) | (~self.walkable[rz_c, rx_c])
+            fblk = np.where(blk.any(axis=1), blk.argmax(axis=1), rays.shape[1])
+            vis = np.arange(rays.shape[1], dtype=np.int32)[None, :] < fblk[:, None]
+            unseen_vis = vis & (~self.seen[rz_c, rx_c])
+            return float(vis.sum()) + 1.4 * float(unseen_vis.sum())
+
+        left_score = _sector_score(np.arange(-135, -24, 5, dtype=np.int32))
+        right_score = _sector_score(np.arange(25, 136, 5, dtype=np.int32))
+        return -1.0 if left_score > right_score * 1.05 else 1.0
 
     def query_blind_corner_pie_slice(
         self,
@@ -946,10 +973,18 @@ class PublicShadowMapClearer:
             # We specifically target off-axis / side-wall / back-of-box blind pockets (|angle_to_route| >= 17 deg OR close side pocket lat >= 0.9m)!
             v_in = np.array([ix_in - px, iz_in - pz], dtype=np.float32)
             vin_n = max(1e-5, float(np.linalg.norm(v_in)))
-            cos_route = float(np.dot(v_in / vin_n, u_route))
+            s_in = float(np.dot(v_in, u_route))
+            cos_route = float(s_in / vin_n)
             lat_in = abs(float(v_in[0]) * (-float(u_route[1])) + float(v_in[1]) * float(u_route[0]))
             dist_to_qm = math.hypot(ix_in - float(p_qm[0]), iz_in - float(p_qm[1]))
 
+            # Exclude dead-end back walls behind BOTH our 4m/8m route AND goal (e.g. spawn rear pillar pocket in B_007)
+            v_qm = np.array([float(p_qm[0]) - px, float(p_qm[1]) - pz], dtype=np.float32)
+            u_qm = v_qm / max(1e-5, float(np.linalg.norm(v_qm)))
+            v_gl = np.array([float(goal_xz[0]) - px, float(goal_xz[1]) - pz], dtype=np.float32)
+            u_gl = v_gl / max(1e-5, float(np.linalg.norm(v_gl)))
+            if (s_in < -2.20 or cos_route < -0.55) or (float(np.dot(v_in, u_qm)) < -2.0 and float(np.dot(v_in, u_gl)) < -2.0):
+                continue
             is_side_blind_pocket = (cos_route <= math.cos(math.radians(17.0)) or lat_in >= 1.05) and (dist_to_qm >= 1.60 or area_cells <= 95)
             if not is_side_blind_pocket:
                 continue
@@ -992,10 +1027,17 @@ class PublicShadowMapClearer:
         else:
             self._active_hold = 1
             self._stall_cnt = 0
+        prev_unseen_before = self._prev_unseen_cnt
         self._prev_unseen_cnt = cur_unseen
 
-        # Bounded doorway slice hold (29 steps = 1.45s): exact overlap sweet spot sweeping all 7m deep alcoves!
-        if (self._stall_cnt >= 6 and best_s_along < -0.45) or (best_s_along < -0.55 and self._active_hold >= 13) or self._active_hold >= 29:
+        # Bounded doorway slice hold (29 steps = 1.45s; while still approaching the doorway lip `best_s_along >= 0.15m`,
+        # hold up to 44 steps = 2.20s so pre-aim never drops 1m before crossing deep 9.7m alcoves like A-Tree (-7.4,-3.0)!):
+        still_approaching_lip = (best_s_along >= 0.15)
+        if (
+            (self._stall_cnt >= 6 and best_s_along < -0.45)
+            or (best_s_along < -0.55 and self._active_hold >= 13)
+            or (self._active_hold >= 29 and (not still_approaching_lip or self._active_hold >= 44))
+        ):
             self.bypassed[bz0:bz1, bx0:bx1] |= bmask
             self._active_target_xz = None
             self._active_hold = 0
@@ -1860,6 +1902,7 @@ class HierarchicalTacticalSmoothPPOActorV28:
             self.combat_cooldown = 0
             self.combat_engagements = 0
             self.emergency_scan_steps = 0
+            self._emergency_scan_sign = 1.0
             self.evade_strafe_dir = 1
             self.evade_dir_steps = 0
             self.spike_planted_latched = (self.intent.role == "defender_retake")
@@ -1931,10 +1974,11 @@ class HierarchicalTacticalSmoothPPOActorV28:
                 or (self.intent.role == "attacker" and (self.spike_planted_latched or (pose_valid and dist_obj > 7.5)))
             )
         )
-        is_rt_step = (obs9.frame_id >= 1_000_000) and (not stochastic)
+        use_fast_sched = (obs9.frame_id >= 1_000_000) or bool(getattr(self, "fast_schedule", False))
+        is_rt_step = use_fast_sched and (not stochastic)
         rem4 = self._step_idx % 4
-        if is_rt_step and self._cached_round_out is not None and not (prev_interact > 0.5):
-            # 4-way sub-25ms realtime schedule: 1->nav_v23, 2->subgoals, 3->pie_slice, 0(4)->round_net
+        if use_fast_sched and self._cached_round_out is not None and not (prev_interact > 0.5):
+            # 4-way sub-25ms schedule: 1->nav_v23, 2->subgoals, 3->pie_slice, 0(4)->round_net (combat_net runs every step!)
             run_round_now = (not far_from_spike) and (not self.in_combat) and (rem4 == 0)
         else:
             run_round_now = (
@@ -1992,6 +2036,12 @@ class HierarchicalTacticalSmoothPPOActorV28:
                 aim_y_deg = float(c_sync[2])
                 aim_p_deg = float(c_sync[3])
                 c_chosen7 = [int(v) for v in c_sync[4:11]]
+                veto_fn = getattr(self, "friendly_combat_veto_fn", None)
+                if veto_fn is not None and pres_prob >= 0.35 and veto_fn(rgb_curr, aim_y_deg, aim_p_deg):
+                    pres_prob = 0.05
+                    ontgt_prob = 0.0
+                    pres_t = torch.full_like(pres_t, 0.05)
+                    ontgt_t = torch.zeros_like(ontgt_t)
                 self._cached_combat_out = (pres_prob, ontgt_prob, aim_y_deg, aim_p_deg, c_chosen7, pres_t, ontgt_t, c_logits7)
 
             if run_round_now:
@@ -2028,7 +2078,7 @@ class HierarchicalTacticalSmoothPPOActorV28:
             under_fire_now = vit_np[1] > 0.5
             recent_hit = under_fire_now or (vit_np[2] > 0.25)
             need_duel_ac = bool(
-                stochastic or recent_hit or self.in_combat or self.emergency_scan_steps > 0 or pres_prob >= 0.72
+                recent_hit or self.in_combat or self.emergency_scan_steps > 0 or pres_prob >= (0.48 if stochastic else 0.72)
             )
 
             if need_duel_ac:
@@ -2089,6 +2139,14 @@ class HierarchicalTacticalSmoothPPOActorV28:
         sticking_urgent_defuse = (hud_interacting_p > 0.5 and vit_np[5] > 0.75 and float(hud_p[5]) >= 0.48 and ppo_acts5[4] == 0)
         want_emergency_snap = recent_hit and (pres_prob < 0.50) and (ppo_acts5[4] == 1 or under_fire_now) and not sticking_urgent_defuse
         if want_emergency_snap and not self.in_combat:
+            if self.emergency_scan_steps <= 0:
+                if self._cached_nav_dec is not None and self._cached_nav_dec.get("pose", {}).get("valid"):
+                    p_em = self._cached_nav_dec["pose"]
+                    self._emergency_scan_sign = self.nav_actor.shadow_map.choose_open_threat_scan_sign(
+                        float(p_em["x"]), float(p_em["z"]), float(p_em["yaw"])
+                    )
+                else:
+                    self._emergency_scan_sign = 1.0
             self.emergency_scan_steps = max(self.emergency_scan_steps, 14)
 
         is_realtime = (obs9.frame_id >= 1_000_000)
@@ -2160,11 +2218,20 @@ class HierarchicalTacticalSmoothPPOActorV28:
             self.nav_actor.idle = 0.0
 
         in_flight_interact = (self._last_submitted_act9 is not None and self._last_submitted_act9[8] > 0)
+        near_site_for_interact = (
+            self._cached_nav_dec is None
+            or not self._cached_nav_dec["pose"]["valid"]
+            or self.intent.role != "defender_retake"
+            or any(
+                math.hypot(self._cached_nav_dec["pose"]["x"] - s_xy[0], self._cached_nav_dec["pose"]["z"] - s_xy[1]) <= 9.8
+                for s_xy in PUBLIC_SITE_CENTERS.values()
+            )
+        )
         stationary_interact_hold = (
-            is_realtime
-            and not stochastic
+            use_fast_sched
             and self._cached_nav_dec is not None
             and not tactical_active
+            and near_site_for_interact
             and (
                 (prev_interact > 0.5 and est_spd < 0.85)
                 or (in_flight_interact and est_spd_exec <= 1.30)
@@ -2173,8 +2240,7 @@ class HierarchicalTacticalSmoothPPOActorV28:
             and (hud_in_plant_p >= 0.48 or hud_in_defuse_p >= 0.46 or hud_interacting_p >= 0.46)
         )
         stationary_angle_hold = (
-            is_realtime
-            and not stochastic
+            use_fast_sched
             and self._cached_nav_dec is not None
             and self.reached_anchor_once
             and (
@@ -2183,8 +2249,7 @@ class HierarchicalTacticalSmoothPPOActorV28:
             )
         )
         fast_visual_spike_steer = (
-            is_realtime
-            and not stochastic
+            use_fast_sched
             and self._cached_nav_dec is not None
             and pose_valid
             and self.intent.role == "defender_retake"
@@ -2195,10 +2260,13 @@ class HierarchicalTacticalSmoothPPOActorV28:
             and (self._step_idx % 4 != 0)
         )
         want_occluded_peel = (
-            (not recent_hit)
-            and (
-                (self.combat_shots_this_engage >= 5 and self.combat_steps >= 14 and ((self.combat_steps + 1) % 14 in (10, 11, 12, 13)))
-                or (self.combat_shots_this_engage > 0 and self.combat_steps >= 16 and ((self.combat_steps + 1) % 14 in (11, 12)))
+            (self.combat_shots_this_engage == 0 and ((self.combat_steps + 1) in (8, 9, 10)))
+            or (
+                (not recent_hit)
+                and (
+                    (self.combat_shots_this_engage >= 5 and self.combat_steps >= 14 and ((self.combat_steps + 1) % 14 in (10, 11, 12, 13)))
+                    or (self.combat_shots_this_engage > 0 and self.combat_steps >= 16 and ((self.combat_steps + 1) % 14 in (11, 12)))
+                )
             )
         )
         need_peel_nav = tactical_active and want_occluded_peel
@@ -2218,7 +2286,7 @@ class HierarchicalTacticalSmoothPPOActorV28:
 
         if is_new_ep or self._cached_nav_dec is None or (not skip_nav_for_realtime):
             rt_phase = 0
-            if is_realtime and not stochastic and not is_new_ep:
+            if use_fast_sched and not is_new_ep and self._cached_nav_dec is not None:
                 if tactical_active:
                     # Never run heavy nav_v23_fseq or subgoal_net during an active gunfight peel (<15ms total combat latency!)
                     rt_phase = 4
@@ -2264,12 +2332,14 @@ class HierarchicalTacticalSmoothPPOActorV28:
                     self.evade_dir_steps = 0
                 raw_stf = ppo_acts5[1] if ppo_acts5[1] != 0 else self.evade_strafe_dir
                 st_f, st_s, st_m = self.stabilizer.stabilize(0, raw_stf, ppo_acts5[2])
-                pkt = self.mouse.track_gaze(11.6, -pitch_deg_exec - inflight_dpitch, fast_slice=True)
+                scan_sign = float(getattr(self, "_emergency_scan_sign", 1.0))
+                pkt = self.mouse.track_gaze(11.6 * scan_sign, -pitch_deg_exec - inflight_dpitch, fast_slice=True)
                 ybin = discrete_yaw_bin_for_error(pkt.dyaw_deg)
                 pbin = discrete_yaw_bin_for_error(pkt.dpitch_deg)
                 act9 = tactical_round_action_9d((st_f, st_s, st_m, ybin, pbin, 0, 0, 0, 0))
             else:
                 self.emergency_scan_steps = 0
+                self._emergency_scan_sign = 1.0
                 self.combat_steps += 1
                 self.phase = "ppo_livefire_duel"
                 fwd_c, stf_c, mod_c, fire_g, _ = ppo_acts5
@@ -2282,11 +2352,16 @@ class HierarchicalTacticalSmoothPPOActorV28:
                 cmd_pbin = discrete_yaw_bin_for_error(pkt.dpitch_deg)
 
                 peel_now = (
-                    (not recent_hit)
-                    and (nav_act8[0] != 0 or nav_act8[1] != 0)
+                    (nav_act8[0] != 0 or nav_act8[1] != 0)
                     and (
-                        (self.combat_shots_this_engage >= 5 and self.combat_steps >= 14 and (self.combat_steps % 14) in (10, 11, 12, 13))
-                        or (self.combat_shots_this_engage > 0 and self.combat_steps >= 16 and (self.combat_steps % 14) in (11, 12))
+                        (self.combat_shots_this_engage == 0 and self.combat_steps in (8, 9, 10))
+                        or (
+                            (not recent_hit)
+                            and (
+                                (self.combat_shots_this_engage >= 5 and self.combat_steps >= 14 and (self.combat_steps % 14) in (10, 11, 12, 13))
+                                or (self.combat_shots_this_engage > 0 and self.combat_steps >= 16 and (self.combat_steps % 14) in (11, 12))
+                            )
+                        )
                     )
                 )
                 if peel_now:
@@ -2314,8 +2389,16 @@ class HierarchicalTacticalSmoothPPOActorV28:
                     else:
                         # Trust combat_net's visual crosshair head-detector (`ontgt_prob >= min_ontgt`) at 15-20m,
                         # while capping fallback `rem_ang <= 1.05` so Sub-Tick-0 (32% look weight) never whiffs off-target!
-                        ontgt_ok = (ontgt_prob >= min_ontgt) or (pres_prob >= min_pres and rem_ang <= 1.05) or close_under_fire_lock
-                        fire_intent_ok = (fire_g == 1) or (rem_ang <= 1.02) or close_under_fire_lock
+                        # Complete started 2-3 round Vandal tap across its 102.5ms cadence before tap-strafe dodge!
+                        burst_continue_lock = (
+                            self._last_submitted_act9 is not None
+                            and self._last_submitted_act9[6] == 1
+                            and prop_exec.burst_shots <= 3
+                            and pres_prob >= 0.88
+                            and rem_ang <= 1.85
+                        )
+                        ontgt_ok = (ontgt_prob >= min_ontgt) or (pres_prob >= min_pres and rem_ang <= 1.05) or close_under_fire_lock or burst_continue_lock
+                        fire_intent_ok = (fire_g == 1) or (rem_ang <= 1.02) or close_under_fire_lock or burst_continue_lock
                     already_dead_center = (ontgt_prob >= 0.68 and rem_ang <= 0.65)
                     want_fire = 1 if (
                         (self.combat_steps >= 2 or already_dead_center or close_under_fire_lock)
@@ -2341,7 +2424,7 @@ class HierarchicalTacticalSmoothPPOActorV28:
                     elif want_fire == 1:
                         fwd_c, stf_c = 0, 0
 
-                    # Lethal 4-bullet Vandal burst (`4 * 40 = 160 >= 150 HP` kills even on pure bodyshots before recoil pause!)
+                    # Lethal Vandal burst cap before recoil pause
                     if prop_exec.recoil_heat >= 2.35 and prop_exec.burst_shots >= 4:
                         want_fire = 0
                     if want_fire == 1 and prop_exec.reload_timer <= 0.0:
@@ -2469,8 +2552,7 @@ class HierarchicalTacticalSmoothPPOActorV28:
                     act9, pkt = _nav_follow_packet(0.0)
                 else:
                     self.phase = "post_plant_spike_check"
-                    def_chk = PUBLIC_DEFAULT_CHOKE[site]
-                    patrol = [pt, chk, def_chk, *PUBLIC_SITE_SEARCH_RING[site]]
+                    patrol = [pt, cov, *PUBLIC_SITE_SEARCH_RING[site]]
                     wp = patrol[self.search_ring_idx % len(patrol)]
                     self.search_steps_on_wp += 1
                     if (pose["valid"] and math.hypot(pose["x"] - wp[0], pose["z"] - wp[1]) <= 1.25) or self.search_steps_on_wp >= 85:
@@ -2522,7 +2604,15 @@ class HierarchicalTacticalSmoothPPOActorV28:
                 act9, pkt = _nav_follow_packet(0.0)
 
         else:  # defender_retake
-            want_defuse = (hud_in_defuse_p >= 0.52 or hud_interacting_p >= 0.52) and (float(int_probs[1]) >= 0.30 or hud_in_defuse_p >= 0.62)
+            near_any_public_site = (
+                (not pose["valid"])
+                or any(math.hypot(pose["x"] - s_xy[0], pose["z"] - s_xy[1]) <= 9.8 for s_xy in PUBLIC_SITE_CENTERS.values())
+            )
+            want_defuse = (
+                near_any_public_site
+                and (hud_in_defuse_p >= 0.52 or hud_interacting_p >= 0.52)
+                and (float(int_probs[1]) >= 0.30 or hud_in_defuse_p >= 0.62)
+            )
             if want_defuse:
                 self.phase = "defusing"
                 self.reacquire_defuse_steps = 0

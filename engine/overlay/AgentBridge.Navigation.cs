@@ -35,6 +35,10 @@ public partial class AgentBridge
         {
             tac.ConfigureEpisode(tspec);
         }
+        if (data.TryGetProperty("match_spec", out var mspec) && session.Mode is FullMatchGameplayMode fm)
+        {
+            fm.ConfigureMatch(mspec);
+        }
         if (!data.TryGetProperty("nav_spawn", out var spawn)) return;
         if (!config.NavigationMinimap) throw new ArgumentException("Navigation reset not enabled");
         var p = spawn.EnumerateArray().Select(x => x.GetSingle()).ToArray();
@@ -53,6 +57,8 @@ public partial class AgentBridge
             throw new ArgumentException("tactical_combat requires 8D action");
         if (config.Mode == "tactical_round" && action.Length != 9)
             throw new ArgumentException("tactical_round requires 9D action including interact");
+        if (config.Mode == "tactical_match" && action.Length != 10)
+            throw new ArgumentException("tactical_match requires 10D action including interact and buy_slot");
     }
 
     object? NavigationPixels(Image viewport, string episode, int observation, double captured)

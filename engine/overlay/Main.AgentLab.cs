@@ -35,7 +35,8 @@ public partial class Main
             DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Disabled);
             Engine.MaxFps = CmdLine.Has("--agent-human") ? 60 : 120;
             var session = new GameSession(() =>
-                config.IsTactical ? new TacticalGameplayMode(config)
+                config.IsFullMatch ? new FullMatchGameplayMode(config)
+                : config.IsTactical ? new TacticalGameplayMode(config)
                 : config.Mode == "move_combat" ? new MovementCombatMode(config)
                 : new NavigationMode(config))
                 { AgentControlled = true, WarmupSession = true };

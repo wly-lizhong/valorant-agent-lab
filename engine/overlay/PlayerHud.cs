@@ -1,4 +1,5 @@
 using Godot;
+using CaValAim.Core;
 using CaValAim.Game;
 using CaValAim.UI;
 using CaValAim.Maps;
@@ -6,9 +7,10 @@ using CaValAim.Maps;
 namespace CaValAim.AgentLab;
 
 /// <summary>
-/// Strictly player-visible HUD. Never displays enemy positions, enemy counts, distances, or hidden rewards.
-/// In tactical_round mode, displays authentic Valorant player-own cues: round timer / armed Spike banner,
-/// legal plant-zone / defuse-range prompt, and active planting/defusing progress bar.
+/// Strictly player-visible HUD. Never displays enemy positions, distances, or hidden rewards.
+/// Supports both single-round `tactical_round` (v25-v28) and autonomous BO24 `tactical_match` (v29)
+/// with authentic player-visible scoreboard, halftime side badge, alive pips, economy/weapon bar,
+/// and friendly-only minimap teammate/spike markers (enemies strictly spotted: null).
 /// </summary>
 public partial class PlayerHud : Control
 {
@@ -53,9 +55,68 @@ public partial class PlayerHud : Control
             session = s;
             map = MapSpots.All.First(x => x.Key == key);
         }
-        // Strictly spotted: null so hidden/live enemies NEVER appear on the minimap.
-        public override void _Draw() => MapArt.Minimap(this, new Rect2(Vector2.Zero, Size), map, 1,
-            session.View.Eye, -session.View.ViewYaw, 1, spotted: null, rotate: false, viewMetres: 52);
+
+        // Strictly spotted: null so hidden OR visible enemies NEVER appear on the minimap.
+        // In FullMatchGameplayMode (v29), renders authentic friendly-only teammate & friendly Spike icons.
+        public override void _Draw()
+        {
+            const float viewMetres = 52f;
+            var eye = session.View.Eye;
+            MapArt.Minimap(this, new Rect2(Vector2.Zero, Size), map, 1,
+                eye, -session.View.ViewYaw, 1, spotted: null, rotate: false, viewMetres: viewMetres);
+
+            if (session.Mode is not FullMatchGameplayMode fm) return;
+
+            var inner = new Rect2(Vector2.Zero, Size).Grow(-3f);
+            var centre = inner.GetCenter();
+            float pxPerM = inner.Size.X / viewMetres;
+            const float maxRadPx = 97f; // VALORANT-style edge-clamped ring for distant (>23m) teammates
+
+            Vector2 ProjectFriendly(Vector3 world, bool pushOffEgoArrow = true)
+            {
+                var d = new Vector2(world.X - eye.X, world.Z - eye.Z) * pxPerM;
+                float len = d.Length();
+                // Keep friendly teammate rings outside 9.5px of centre so adjacent teammates NEVER occlude the ego white arrow at (112,112),
+                // while allowing DroppedSpikePos (pushOffEgoArrow: false) to project at 0.00m true world precision all the way to pickup!
+                if (pushOffEgoArrow && len < 9.5f) d = len > 0.01f ? d * (9.5f / len) : new Vector2(0f, 9.5f);
+                else if (len > maxRadPx) d = d * (maxRadPx / len);
+                return centre + d;
+            }
+
+            foreach (var m in fm.GetFriendlyMinimapMarkers())
+            {
+                var p = ProjectFriendly(m.Pos);
+                if (m.Alive)
+                {
+                    if (m.InCombat)
+                    {
+                        // Friendly radio gunfire ring around own teammate
+                        DrawArc(p, 7.2f, 0, Mathf.Tau, 18, new Color(1.0f, 0.48f, 0.10f, 0.98f), 2.2f, true);
+                    }
+                    if (m.HasSpike)
+                    {
+                        DrawArc(p, 5.8f, 0, Mathf.Tau, 16, new Color(1.0f, 0.82f, 0.12f, 0.98f), 1.8f, true);
+                    }
+                    DrawCircle(p, 3.8f, new Color(0.10f, 0.94f, 0.76f, 0.99f));
+                    DrawArc(p, 3.9f, 0, Mathf.Tau, 14, new Color(0.02f, 0.04f, 0.06f, 0.90f), 1.0f, true);
+                }
+                else
+                {
+                    // Brief friendly casualty marker ('X' / violet-blue diamond) so Defender sees teammate fell at other site
+                    DrawCircle(p, 4.4f, new Color(0.28f, 0.48f, 0.98f, 0.96f));
+                    DrawLine(p + new Vector2(-3f, -3f), p + new Vector2(3f, 3f), Colors.White, 1.6f);
+                    DrawLine(p + new Vector2(-3f, 3f), p + new Vector2(3f, -3f), Colors.White, 1.6f);
+                }
+            }
+
+            // Friendly dropped Spike marker on Attack drawn ON TOP of casualty markers (true unshifted projection!)
+            if (fm.IsAttacker && fm.FriendlySpikeDropped && !fm.SpikePlanted)
+            {
+                var sp = ProjectFriendly(fm.DroppedSpikePos, pushOffEgoArrow: false);
+                DrawCircle(sp, 5.5f, new Color(1.0f, 0.78f, 0.10f, 0.99f));
+                DrawArc(sp, 5.8f, 0, Mathf.Tau, 16, new Color(0.05f, 0.05f, 0.06f, 0.95f), 1.3f, true);
+            }
+        }
     }
 
     public override void _Draw()
@@ -65,10 +126,13 @@ public partial class PlayerHud : Control
         int fontSize = Math.Max(18, (int)(20 * scale));
         var font = ThemeDB.FallbackFont;
 
-        // Subtle red screen-edge damage vignette when hit by enemy fire (player's own health feedback)
-        if (session.Mode is TacticalGameplayMode tacHit && tacHit.RecentDamageFlash > 0.01f)
+        // Subtle red screen-edge damage vignette when hit by enemy fire
+        float dmgFlash = (session.Mode as TacticalGameplayMode)?.RecentDamageFlash
+            ?? (session.Mode as FullMatchGameplayMode)?.RecentDamageFlash
+            ?? 0f;
+        if (dmgFlash > 0.01f)
         {
-            float a = 0.32f * tacHit.RecentDamageFlash;
+            float a = 0.32f * dmgFlash;
             float bw = 10f * scale;
             var hitCol = new Color(0.95f, 0.12f, 0.12f, a);
             DrawRect(new Rect2(0, 0, size.X, bw), hitCol);
@@ -78,19 +142,24 @@ public partial class PlayerHud : Control
         }
 
         // Bottom HUD bar (HP, Shield, Ammo, Reloading)
-        DrawRect(new Rect2(0, size.Y - 40 * scale, size.X, 40 * scale), new Color(0, 0, 0, 0.65f));
+        bool isFullMatch = session.Mode is FullMatchGameplayMode;
+        float botH = isFullMatch ? 58f : 40f * scale;
+        DrawRect(new Rect2(0, size.Y - botH, size.X, botH), new Color(0, 0, 0, isFullMatch ? 0.68f : 0.65f));
         int hpInt = Math.Max(0, (int)session.Player.Hp);
         int shInt = Math.Max(0, (int)session.Player.Shield);
         var hpColor = hpInt <= 35 ? new Color(1f, 0.35f, 0.35f) : Colors.White;
         DrawString(font, new Vector2(12 * scale, size.Y - 12 * scale),
             $"HP {hpInt}   SHIELD {shInt}", fontSize: fontSize, modulate: hpColor);
 
-        string ammo = session.Gun == null ? "" : $"{session.Gun.Ammo} / {session.Gun.Reserve}";
-        if (session.Gun?.Reloading == true) ammo = "RELOADING  " + ammo;
-        DrawString(font, new Vector2(size.X - 240 * scale, size.Y - 12 * scale),
-            ammo, fontSize: fontSize, modulate: Colors.White);
+        string ammo = session.Gun == null
+            ? ""
+            : (isFullMatch ? $"{session.Gun.Ammo}/{session.Gun.Reserve}" : $"{session.Gun.Ammo} / {session.Gun.Reserve}");
+        if (session.Gun?.Reloading == true) ammo = (isFullMatch ? "RLD " : "RELOADING  ") + ammo;
+        float ammoX = isFullMatch ? size.X - 96f : size.X - 240f * scale;
+        DrawString(font, new Vector2(ammoX, size.Y - 12 * scale),
+            ammo, fontSize: isFullMatch ? Math.Max(15, (int)(14 * scale)) : fontSize, modulate: Colors.White);
 
-        // Stage N4/N5 Tactical Round visible HUD (disjoint from 12..236 minimap ROI!)
+        // 1. Legacy Stage N4/N5/v28 Single-Round HUD (100% preserved)
         if (session.Mode is TacticalGameplayMode tac && tac.IsRoundMode)
         {
             float topW = 128f * scale, topH = 30f * scale;
@@ -105,7 +174,6 @@ public partial class PlayerHud : Control
             }
             else if (!tac.SpikeDefused)
             {
-                // Pulsing red armed Spike banner at top-center (exact seconds hidden, matching Valorant!)
                 float pulse = 0.65f + 0.35f * Mathf.Sin((float)session.Now * (tac.PostPlantTimeLeft < 10f ? 18f : 8f));
                 DrawRect(new Rect2(topX, topY, topW, topH), new Color(0.75f * pulse, 0.08f, 0.08f, 0.90f));
                 DrawString(font, new Vector2(topX + 18f * scale, topY + 22f * scale), "SPIKE", fontSize: fontSize, modulate: Colors.White);
@@ -116,43 +184,172 @@ public partial class PlayerHud : Control
                 DrawString(font, new Vector2(topX + 10f * scale, topY + 22f * scale), "DEFUSED", fontSize: fontSize, modulate: Colors.White);
             }
 
-            // Carrier / Site / Defuse status & active hold progress bar (center-lower screen, crisp in 280x150 RGB!)
-            float barW = 190f * scale, barH = 16f * scale;
-            float barX = 0.5f * (size.X - barW), barY = size.Y - 76f * scale;
-
-            if (tac.IsPlanting)
-            {
-                float p01 = Mathf.Clamp(tac.PlantProgress / TacticalGameplayMode.PlantDuration, 0f, 1f);
-                DrawRect(new Rect2(barX - 3f, barY - 3f, barW + 6f, barH + 6f), new Color(0f, 0f, 0f, 0.88f));
-                DrawRect(new Rect2(barX, barY, barW * p01, barH), new Color(1.0f, 0.62f, 0.10f, 0.98f));
-            }
-            else if (tac.IsDefusing)
-            {
-                float p01 = Mathf.Clamp(tac.DefuseProgress / TacticalGameplayMode.DefuseDuration, 0f, 1f);
-                DrawRect(new Rect2(barX - 3f, barY - 3f, barW + 6f, barH + 6f), new Color(0f, 0f, 0f, 0.88f));
-                DrawRect(new Rect2(barX, barY, barW * p01, barH), new Color(0.18f, 0.88f, 1.0f, 0.98f));
-                // White 50% half-defuse checkpoint divider
-                DrawRect(new Rect2(barX + 0.5f * barW - 1.5f, barY - 2f, 3f, barH + 4f), Colors.White);
-            }
-            else if (tac.InPlantZone)
-            {
-                // Crisp amber prompt frame indicating player is standing inside legal plant zone with Spike
-                DrawRect(new Rect2(barX, barY + 4f, barW, 8f * scale), new Color(0.95f, 0.72f, 0.15f, 0.85f));
-            }
-            else if (tac.InDefuseRange)
-            {
-                // Crisp cyan prompt frame indicating player is within 1.8m defuse reach of visible planted Spike
-                DrawRect(new Rect2(barX, barY + 4f, barW, 8f * scale), new Color(0.15f, 0.82f, 0.95f, 0.85f));
-                if (tac.DefuseCheckpoint >= TacticalGameplayMode.HalfDefuseTime)
-                    DrawRect(new Rect2(barX, barY + 4f, 0.5f * barW, 8f * scale), Colors.White);
-            }
+            DrawPlantDefuseCenterPrompt(size, scale, tac.IsPlanting, tac.PlantProgress / TacticalGameplayMode.PlantDuration,
+                tac.IsDefusing, tac.DefuseProgress / TacticalGameplayMode.DefuseDuration,
+                tac.InPlantZone, tac.InDefuseRange, tac.DefuseCheckpoint >= TacticalGameplayMode.HalfDefuseTime);
 
             if (tac.HasSpike)
             {
-                // Bottom-center Spike carrier badge
                 DrawRect(new Rect2(0.5f * size.X - 24f * scale, size.Y - 34f * scale, 48f * scale, 22f * scale),
                     tac.InPlantZone ? new Color(0.95f, 0.65f, 0.10f, 0.95f) : new Color(0.45f, 0.35f, 0.12f, 0.85f));
             }
+            return;
+        }
+
+        // 2. Stage v29 Autonomous BO24 Full-Match HUD:
+        //    - Center [x=384..576] & [x=274..685 bottom] match v25-v28 round_net crops 1:1 (zero domain shift!)
+        //    - Match wings [x=246..356] & [x=604..758] and economy panels [x=160..268] & [x=690..856] sit cleanly outside!
+        if (session.Mode is FullMatchGameplayMode fm)
+        {
+            int smallFs = Math.Max(14, (int)(13 * scale));
+
+            // A1. Top-Left Friendly Side/Score Wing (x=246..354, y=8..38 -> x=72..103 in 280x150, disjoint from 12..236 minimap & 105..175 round_net!)
+            var sideCol = fm.IsAttacker
+                ? new Color(0.86f, 0.20f, 0.14f, 0.95f)
+                : new Color(0.08f, 0.64f, 0.78f, 0.95f);
+            DrawRect(new Rect2(246f, 8f, 108f, 30f), sideCol);
+            DrawString(font, new Vector2(254f, 30f), $"{(fm.IsAttacker ? "ATK" : "DEF")} {fm.MyScore}", fontSize: smallFs, modulate: Colors.White);
+
+            // Friendly Alive Pips (5 slots at x=248..352, y=41..52)
+            int alAlive = fm.AliveFriendlyCount;
+            for (int i = 0; i < 5; i++)
+            {
+                var c = i < alAlive ? new Color(0.12f, 0.94f, 0.68f, 0.98f) : new Color(0.14f, 0.16f, 0.20f, 0.88f);
+                DrawRect(new Rect2(248f + i * 21f, 41f, 17f, 11f), c);
+            }
+
+            // A2. Top-Center Clock / Phase Banner (exact v25-v28 topW=192, topH=45 at x=384..576 during RoundActive & PostPlant!)
+            float topW = 128f * scale, topH = 30f * scale;
+            float topX = 0.5f * (size.X - topW), topY = 8f * scale;
+            var phRect = new Rect2(topX, topY, topW, topH);
+            if (fm.Phase == MatchPhase.BuyPhase)
+            {
+                DrawRect(phRect, new Color(0.88f, 0.66f, 0.08f, 0.95f));
+                int sec = Math.Max(0, (int)Math.Ceiling(fm.PhaseTimeLeft));
+                string buyTxt = fm.HalftimeSwappedThisRound ? $"SWAP 0:{sec:D2}" : $"BUY  0:{sec:D2}";
+                DrawString(font, new Vector2(topX + 26f, topY + 30f), buyTxt, fontSize: fontSize - 4, modulate: new Color(0.05f, 0.05f, 0.08f));
+            }
+            else if (fm.Phase == MatchPhase.RoundActive)
+            {
+                DrawRect(phRect, new Color(0.05f, 0.08f, 0.12f, 0.80f));
+                int sec = Math.Max(0, (int)Math.Ceiling(fm.PhaseTimeLeft));
+                string clk = $"{sec / 60}:{sec % 60:D2}";
+                var clkCol = sec <= 10 ? new Color(1f, 0.45f, 0.25f) : Colors.White;
+                DrawString(font, new Vector2(topX + 34f * scale, topY + 22f * scale), clk, fontSize: fontSize, modulate: clkCol);
+            }
+            else if (fm.Phase == MatchPhase.PostPlant)
+            {
+                float pulse = 0.65f + 0.35f * Mathf.Sin((float)session.Now * (fm.PhaseTimeLeft < 10f ? 18f : 8f));
+                DrawRect(phRect, new Color(0.75f * pulse, 0.08f, 0.08f, 0.90f));
+                DrawString(font, new Vector2(topX + 18f * scale, topY + 22f * scale), "SPIKE", fontSize: fontSize, modulate: Colors.White);
+            }
+            else // Settlement
+            {
+                var setCol = fm.LastRoundWon
+                    ? new Color(0.10f, 0.78f, 0.36f, 0.96f)
+                    : new Color(0.52f, 0.18f, 0.72f, 0.96f);
+                DrawRect(phRect, setCol);
+                DrawString(font, new Vector2(topX + 22f, topY + 30f), fm.LastRoundWon ? "ROUND WON" : "ROUND LOST", fontSize: fontSize - 4, modulate: Colors.White);
+            }
+
+            // A3. Top-Right Enemy Score Wing (x=604..712, y=8..38 -> x=176..207 in 280x150) & Enemy Alive Pips (x=606..710, y=41..52)
+            DrawRect(new Rect2(604f, 8f, 108f, 30f), new Color(0.20f, 0.14f, 0.18f, 0.92f));
+            DrawString(font, new Vector2(614f, 30f), $"{fm.EnemyScore}  R{fm.RoundNumber}", fontSize: smallFs, modulate: Colors.White);
+
+            int enAlive = fm.AliveEnemyCount;
+            for (int i = 0; i < 5; i++)
+            {
+                var c = i < enAlive ? new Color(0.96f, 0.26f, 0.22f, 0.98f) : new Color(0.14f, 0.16f, 0.20f, 0.88f);
+                DrawRect(new Rect2(606f + i * 21f, 41f, 17f, 11f), c);
+            }
+
+            // Force-Round Badge (x=718..756, y=8..28) & Critical <7s Spike Detonation Warning Badge (x=718..756, y=32..52)
+            var mpCol = fm.IsForceBuySituation
+                ? new Color(1.0f, 0.82f, 0.10f, 0.97f)
+                : new Color(0.10f, 0.12f, 0.15f, 0.65f);
+            DrawRect(new Rect2(718f, 8f, 38f, 20f), mpCol);
+            var critCol = (fm.Phase == MatchPhase.PostPlant && fm.PhaseTimeLeft < 7.0f)
+                ? new Color(0.96f, 0.20f, 0.88f, 0.98f)
+                : new Color(0.10f, 0.12f, 0.15f, 0.65f);
+            DrawRect(new Rect2(718f, 32f, 38f, 20f), critCol);
+
+            // B. Center-Lower Plant/Defuse Prompt, Progress Bar & Carrier Badge (100% identical to v25-v28!)
+            DrawPlantDefuseCenterPrompt(size, scale, fm.IsPlanting, fm.PlantProgress / FullMatchGameplayMode.PlantDuration,
+                fm.IsDefusing, fm.DefuseProgress / FullMatchGameplayMode.DefuseDuration,
+                fm.InPlantZone, fm.InDefuseRange, fm.DefuseCheckpoint >= FullMatchGameplayMode.HalfDefuseTime);
+
+            if (fm.HasSpike)
+            {
+                DrawRect(new Rect2(0.5f * size.X - 24f * scale, size.Y - 34f * scale, 48f * scale, 22f * scale),
+                    fm.InPlantZone ? new Color(0.95f, 0.65f, 0.10f, 0.95f) : new Color(0.45f, 0.35f, 0.12f, 0.85f));
+            }
+
+            // C1. Bottom-Left Shield Tier Box (x=160..210, y=486..504) & Spike Status Box (x=216..266, y=486..504) -> x=46..78 in 280x150!
+            var shTierCol = shInt >= 50
+                ? new Color(0.10f, 0.96f, 0.62f, 0.98f)
+                : shInt >= 25
+                    ? new Color(0.32f, 0.72f, 0.98f, 0.96f)
+                    : new Color(0.14f, 0.16f, 0.20f, 0.88f);
+            DrawRect(new Rect2(160f, size.Y - 54f, 50f, 18f), shTierCol);
+
+            var spkStatusCol = fm.HasSpike
+                ? new Color(0.96f, 0.68f, 0.10f, 0.97f)
+                : (fm.IsAttacker && fm.FriendlySpikeDropped && !fm.SpikePlanted)
+                    ? new Color(0.88f, 0.22f, 0.95f, 0.97f)
+                    : new Color(0.14f, 0.16f, 0.20f, 0.85f);
+            DrawRect(new Rect2(216f, size.Y - 54f, 50f, 18f), spkStatusCol);
+
+            // C2. Bottom-Right 8-Bracket Credits Meter & 4-Color Weapon Badge (x=690..852, y=485..534 -> x=201..249 in 280x150!)
+            int[] credThresholds = { 400, 800, 1000, 1600, 2000, 2900, 3300, 3900 };
+            for (int b = 0; b < credThresholds.Length; b++)
+            {
+                var cc = fm.MyCredits >= credThresholds[b]
+                    ? new Color(0.55f, 0.95f, 0.25f, 0.97f)
+                    : new Color(0.14f, 0.16f, 0.20f, 0.88f);
+                DrawRect(new Rect2(690f + b * 20f, size.Y - 54f, 17f, 13f), cc);
+            }
+
+            var wKind = fm.CurrentPlayerWeapon;
+            var (wCol, wName) = wKind switch
+            {
+                WeaponKind.Vandal => (new Color(0.08f, 0.76f, 0.48f, 0.96f), "VANDAL"),
+                WeaponKind.Spectre => (new Color(0.58f, 0.24f, 0.92f, 0.96f), "SPECTRE"),
+                WeaponKind.Sheriff => (new Color(0.92f, 0.46f, 0.12f, 0.96f), "SHERIFF"),
+                _ => (new Color(0.42f, 0.46f, 0.54f, 0.94f), "CLASSIC"),
+            };
+            DrawRect(new Rect2(690f, size.Y - 37f, 158f, 29f), wCol);
+            DrawString(font, new Vector2(696f, size.Y - 15f), $"${fm.MyCredits} {wName}", fontSize: smallFs, modulate: Colors.White);
+        }
+    }
+
+    void DrawPlantDefuseCenterPrompt(Vector2 size, float scale, bool planting, float plant01,
+        bool defusing, float defuse01, bool inPlantZone, bool inDefuseRange, bool halfReached)
+    {
+        float barW = 190f * scale, barH = 16f * scale;
+        float barX = 0.5f * (size.X - barW), barY = size.Y - 76f * scale;
+
+        if (planting)
+        {
+            float p01 = Mathf.Clamp(plant01, 0f, 1f);
+            DrawRect(new Rect2(barX - 3f, barY - 3f, barW + 6f, barH + 6f), new Color(0f, 0f, 0f, 0.88f));
+            DrawRect(new Rect2(barX, barY, barW * p01, barH), new Color(1.0f, 0.62f, 0.10f, 0.98f));
+        }
+        else if (defusing)
+        {
+            float p01 = Mathf.Clamp(defuse01, 0f, 1f);
+            DrawRect(new Rect2(barX - 3f, barY - 3f, barW + 6f, barH + 6f), new Color(0f, 0f, 0f, 0.88f));
+            DrawRect(new Rect2(barX, barY, barW * p01, barH), new Color(0.18f, 0.88f, 1.0f, 0.98f));
+            DrawRect(new Rect2(barX + 0.5f * barW - 1.5f, barY - 2f, 3f, barH + 4f), Colors.White);
+        }
+        else if (inPlantZone)
+        {
+            DrawRect(new Rect2(barX, barY + 4f, barW, 8f * scale), new Color(0.95f, 0.72f, 0.15f, 0.85f));
+        }
+        else if (inDefuseRange)
+        {
+            DrawRect(new Rect2(barX, barY + 4f, barW, 8f * scale), new Color(0.15f, 0.82f, 0.95f, 0.85f));
+            if (halfReached)
+                DrawRect(new Rect2(barX, barY + 4f, 0.5f * barW, 8f * scale), Colors.White);
         }
     }
 }

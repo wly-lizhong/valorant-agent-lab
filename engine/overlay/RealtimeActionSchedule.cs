@@ -27,8 +27,9 @@ public sealed class RealtimeActionSchedule
     {
         sizes = actionSizes.ToArray(); noop = noOperation.ToArray();
         Validate(noop, null);
-        if (sizes.Length is not (8 or 9) || sizes[3] != 9 || sizes[4] != 9 || (sizes.Length == 9 && sizes[8] != 2))
-            throw new ArgumentException("Sequence realtime requires 8-head or 9-head (interact) nine-look actions");
+        if (sizes.Length is not (8 or 9 or 10) || sizes[3] != 9 || sizes[4] != 9
+            || (sizes.Length >= 9 && sizes[8] != 2) || (sizes.Length == 10 && sizes[9] != 6))
+            throw new ArgumentException("Sequence realtime requires 8-head, 9-head (interact) or 10-head (match buy) nine-look actions");
     }
     void Validate(int[] a, float[]? lookDeg)
     {

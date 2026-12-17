@@ -1,0 +1,59 @@
+{
+  "id": "lotus_tactical_match_v1",
+  "family": "tactical-match-v1",
+  "map": "lotus",
+  "mode": "tactical_match",
+  "task": "Stage v29 zero-intent pure-screen autonomous BO24 full match (13 wins, Round 12 halftime swap, economy & multi-weapon).",
+  "completion_rule": "tactical_match",
+  "start": [
+    -17.6,
+    0.0,
+    37.6
+  ],
+  "start_yaw": 0.0,
+  "start_pitch": 0.0,
+  "start_jitter": 0.0,
+  "yaw_jitter": 0.0,
+  "goal": [
+    1.8,
+    0.0,
+    2.2
+  ],
+  "goal_radius": 0.9,
+  "goal_marker": false,
+  "player_hud": true,
+  "navigation_minimap": true,
+  "require_real_map": true,
+  "enemy_fire": true,
+  "enemy_tier": 2,
+  "initial_ammo": 12,
+  "yaw_bins": [
+    -12.0,
+    -4.0,
+    -1.0,
+    -0.25,
+    0.0,
+    0.25,
+    1.0,
+    4.0,
+    12.0
+  ],
+  "pitch_bins": [
+    -12.0,
+    -4.0,
+    -1.0,
+    -0.25,
+    0.0,
+    0.25,
+    1.0,
+    4.0,
+    12.0
+  ],
+  "physics_hz": 60,
+  "action_repeat": 3,
+  "max_steps": 45000,
+  "width": 280,
+  "height": 150,
+  "render_width": 960,
+  "render_height": 540
+}

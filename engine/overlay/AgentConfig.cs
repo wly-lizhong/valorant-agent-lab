@@ -36,16 +36,21 @@ public sealed class AgentConfig
     public float[] YawBins { get; set; } = new[] { -15f, -5f, 0f, 5f, 15f };
     public float[] PitchBins { get; set; } = new[] { -5f, 0f, 5f };
 
-    public bool IsTactical => Mode is "tactical_combat" or "tactical_round";
-    public bool HasInteract => Mode == "tactical_round";
+    public bool IsTactical => Mode is "tactical_combat" or "tactical_round" or "tactical_match";
+    public bool IsFullMatch => Mode == "tactical_match";
+    public bool HasInteract => Mode is "tactical_round" or "tactical_match";
 
-    public int[] ActionSizes => HasInteract
-        ? new[] { 3, 3, 3, YawBins.Length, PitchBins.Length, 2, 2, 2, 2 }
-        : new[] { 3, 3, 3, YawBins.Length, PitchBins.Length, 2, 2, 2 };
+    public int[] ActionSizes => Mode == "tactical_match"
+        ? new[] { 3, 3, 3, YawBins.Length, PitchBins.Length, 2, 2, 2, 2, 6 }
+        : HasInteract
+            ? new[] { 3, 3, 3, YawBins.Length, PitchBins.Length, 2, 2, 2, 2 }
+            : new[] { 3, 3, 3, YawBins.Length, PitchBins.Length, 2, 2, 2 };
 
-    public int[] Noop => HasInteract
-        ? new[] { 0, 0, 0, Array.IndexOf(YawBins, 0f), Array.IndexOf(PitchBins, 0f), 0, 0, 0, 0 }
-        : new[] { 0, 0, 0, Array.IndexOf(YawBins, 0f), Array.IndexOf(PitchBins, 0f), 0, 0, 0 };
+    public int[] Noop => Mode == "tactical_match"
+        ? new[] { 0, 0, 0, Array.IndexOf(YawBins, 0f), Array.IndexOf(PitchBins, 0f), 0, 0, 0, 0, 0 }
+        : HasInteract
+            ? new[] { 0, 0, 0, Array.IndexOf(YawBins, 0f), Array.IndexOf(PitchBins, 0f), 0, 0, 0, 0 }
+            : new[] { 0, 0, 0, Array.IndexOf(YawBins, 0f), Array.IndexOf(PitchBins, 0f), 0, 0, 0 };
 
     public float ActionSeconds => (float)ActionRepeat / PhysicsHz;
     public int MaxSteps { get; set; } = 300;
@@ -83,7 +88,7 @@ public sealed class AgentConfig
                 throw new ArgumentException("NavigationMinimap requires lotus 960x540 HUD, repeat=3 and no target marker");
             if (c.Mode == "navigation" && c.Enemies.Length != 0)
                 throw new ArgumentException("Pure navigation mode forbids enemy spawns");
-            if (c.Mode is not ("navigation" or "tactical_combat" or "tactical_round"))
+            if (c.Mode is not ("navigation" or "tactical_combat" or "tactical_round" or "tactical_match"))
                 throw new ArgumentException("NavigationMinimap unsupported for mode: " + c.Mode);
         }
         if (c.Map != "range" && !Maps.MapSpots.All.Any(s => s.Key == c.Map))
@@ -92,8 +97,8 @@ public sealed class AgentConfig
         bool GoodBins(float[] b) => b.Length >= 3 && b.Length <= 31 && b.Count(x => x == 0) == 1
             && b.All(x => float.IsFinite(x) && Math.Abs(x) <= 45)
             && b.Zip(b.Skip(1), (a, z) => a < z).All(x => x);
-        if (c.Mode is not ("navigation" or "move_combat" or "tactical_combat" or "tactical_round")
-            || c.CompletionRule is not ("ordered_waypoints" or "goal_and_targets" or "tactical_round")
+        if (c.Mode is not ("navigation" or "move_combat" or "tactical_combat" or "tactical_round" or "tactical_match")
+            || c.CompletionRule is not ("ordered_waypoints" or "goal_and_targets" or "tactical_round" or "tactical_match")
             || !GoodBins(c.YawBins) || !GoodBins(c.PitchBins)
             || !float.IsFinite(c.StartPitch) || Math.Abs(c.StartPitch) > 85
             || !float.IsFinite(c.StartJitter) || c.StartJitter < 0 || c.StartJitter > 2

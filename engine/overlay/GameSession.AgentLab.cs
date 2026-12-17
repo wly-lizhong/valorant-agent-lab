@@ -25,6 +25,7 @@ public partial class GameSession
     public int AgentLookTicksRemaining => agentLookWindow.Remaining;
     public int[] AgentLastTickAction => agentLastTickAction.ToArray();
     public bool AgentInteractHeld => agentAction.Length >= 9 && agentAction[8] == 1;
+    public int AgentBuyCommand => agentAction.Length >= 10 ? agentAction[9] : 0;
     public bool AgentFireHeld => fireHeld;
     public float LastTickAppliedDyaw { get; private set; }
     public float LastTickAppliedDpitch { get; private set; }
@@ -86,6 +87,7 @@ public partial class GameSession
         }
         if (Mode is MovementCombatMode task) task.ResetEpisode();
         if (Mode is TacticalGameplayMode tac) tac.ResetEpisode();
+        if (Mode is FullMatchGameplayMode fm) fm.ResetMatch();
         if (agentHud != null) { agentHud.Visible = config.PlayerHud; agentHud.Refresh(); }
         UpdateCamera();
         viewmodel?.AgentReset(seed ^ 0x51f15e);
@@ -105,7 +107,8 @@ public partial class GameSession
             || (key == p.KeyLeft && sourceKeys[1]) || (key == p.KeyBack && sourceKeys[2])
             || (key == p.KeyRight && sourceKeys[3]) || (key == p.KeyJump && sourceKeys[4]);
         // While holding interact (plant/defuse), movement keys are suppressed just like Valorant's Spike hold
-        if (AgentInteractHeld && !fireHeld && Mode is TacticalGameplayMode tm && (tm.IsPlanting || tm.IsDefusing))
+        if (AgentInteractHeld && !fireHeld && ((Mode is TacticalGameplayMode tm && (tm.IsPlanting || tm.IsDefusing))
+            || (Mode is FullMatchGameplayMode fmHold && (fmHold.IsPlanting || fmHold.IsDefusing))))
             return false;
         return (key == p.KeyForward && agentAction[0] == 1)
             || (key == p.KeyBack && agentAction[0] == 2)
@@ -139,7 +142,8 @@ public partial class GameSession
             contSubTick = 0;
         }
         if (triggerReload && action[7] == 1) Gun?.StartReload(false);
-        fireHeld = action[6] == 1;
+        bool fireAllowed = Mode is not FullMatchGameplayMode fmFire || fmFire.CanFireNow;
+        fireHeld = fireAllowed && action[6] == 1;
         firePressedEdge = fireHeld && !oldFire;
     }
 
@@ -233,6 +237,7 @@ public partial class GameSession
         viewport = new[] { GetViewport().GetVisibleRect().Size.X, GetViewport().GetVisibleRect().Size.Y },
         eye = new[] { View.Eye.X, View.Eye.Y, View.Eye.Z },
         targets = (Mode as TacticalGameplayMode)?.ViewDiagnostics(cam)
+            ?? (Mode as FullMatchGameplayMode)?.ViewDiagnostics(cam)
             ?? (Mode as MovementCombatMode)?.ViewDiagnostics(cam)
             ?? Array.Empty<object>()
     };

@@ -1,0 +1,321 @@
+{
+  "schema": "navigation-tactical-match-lotus-v29",
+  "date_utc": "2026-12-17",
+  "rounds": [
+    "R141_v29"
+  ],
+  "checkpoint": {
+    "filename": "checkpoint-tactical-match-lotus-v29.pt",
+    "sha256": "92be60e7ba65231bcbfeaaf19fa53669e4ee80dba8c2b5b6512cd5dc8e4b25e7",
+    "size_mib": 39.7,
+    "v28_warmstart_sha256": "89afe8b14209259b4f0b56b106a3d921a7b643db6b788de9e11e7e6e96e45fb9"
+  },
+  "zero_external_intent_and_zero_privilege_contract": {
+    "observation_schema": "tactical-match-public-v1",
+    "action_space_10d": [
+      3,
+      3,
+      3,
+      9,
+      9,
+      2,
+      2,
+      2,
+      2,
+      6
+    ],
+    "external_round_task_intent_injected": 0,
+    "runtime_inputs": [
+      "280x150 first-person RGB + visible BO24 Match HUD (scoreboard, side wing, phase banner, alive pips, credits bar, weapon/shield/spike badges)",
+      "224x224 north-up friendly-only minimap (enemies strictly spotted=null; friendly alive cyan dots, orange gunfire rings, blue-violet casualty X markers, gold friendly Spike)",
+      "own previous executed 10D action + executed continuous look_deg receipt"
+    ],
+    "forbidden_inputs_verified_zero": [
+      "RoundTaskIntent / role / site / plant_spot_xz / cover_anchor_xz / watch_choke_xz",
+      "Info() / MatchSummaryInfo() / ViewDiagnostics() / privileged credits or loadout scalars",
+      "hidden enemy coordinates / yaw / blind-corner occupancy / minimap enemy red dots",
+      "hidden spike_world_pos",
+      "runtime A* or geodesic distance fields",
+      "diagnostic_60hz (write-only for 60.0 FPS video capture, stripped from policy observation)"
+    ]
+  },
+  "core_mechanisms": {
+    "autonomous_match_hud_net": {
+      "subcrops": 7,
+      "heads": 10,
+      "val_exact_10head_frame_acc": 1.0,
+      "live_166911_frames_overall_acc": 0.99749
+    },
+    "public_minimap_team_tracker": {
+      "friendly_markers": [
+        "cyan_alive_dot",
+        "orange_combat_ring",
+        "blue_casualty_x",
+        "gold_friendly_spike"
+      ],
+      "inpainting": "2px dilated neutral Lotus floor grey median fill before v28 localization",
+      "capabilities": [
+        "autonomous Attack squad-follow & dropped-Spike visual recovery/takeover",
+        "autonomous Defense anti-stack site split & teammate-casualty cross-map retake trigger",
+        "unconditional 2D minimap + full-height [36:126] Z-buffered emerald-ally zero-friendly-fire muzzle shield"
+      ]
+    },
+    "autonomous_match_commander_and_economy": {
+      "macro_modes": 7,
+      "buy_slots": [
+        "none",
+        "light_shield",
+        "heavy_shield",
+        "sheriff",
+        "spectre",
+        "vandal"
+      ],
+      "buy_vote_window_frames": "3-to-5-frame rolling majority vote",
+      "multi_weapon_cadence": "Classic/Sheriff semi-auto rising-edge pulse, Spectre 4-round SMG burst, Vandal 2-3 tap counter-strafe",
+      "round13_halftime_sideswap": "pure-screen side-wing flip + BUY banner automatic round-local spatial/GRU/pose-filter wipe"
+    }
+  },
+  "training_r141": {
+    "round": "R141_v29",
+    "schema": "navigation-tactical-match-lotus-v29",
+    "base_v28_sha256": "89afe8b14209259b4f0b56b106a3d921a7b643db6b788de9e11e7e6e96e45fb9",
+    "hud_training": {
+      "has_full_4phase_coverage": true,
+      "has_full_4phase_and_drop_coverage": true,
+      "has_isolated_pip_subcrops_v2": true,
+      "phase_counts_train": {
+        "buy_phase": 746,
+        "round_active": 4747,
+        "post_plant": 3220,
+        "settlement": 714
+      },
+      "spike_counts_train": {
+        "none": 6803,
+        "carrying_spike": 1753,
+        "friendly_spike_dropped": 871
+      },
+      "phase_counts_val": {
+        "buy_phase": 166,
+        "round_active": 1229,
+        "post_plant": 785,
+        "settlement": 178
+      },
+      "hud_train_elapsed_sec": 258.2,
+      "val_metrics": {
+        "side": 1.0,
+        "phase": 1.0,
+        "weapon": 1.0,
+        "shield": 1.0,
+        "credits": 1.0,
+        "spike": 1.0,
+        "ally_alive": 1.0,
+        "enemy_alive": 1.0,
+        "force": 1.0,
+        "lt7s": 1.0,
+        "mean_10head_acc": 1.0,
+        "all_10_exact_frame_acc": 1.0
+      }
+    },
+    "commander_distill": {
+      "buy_distill_acc": 1.0,
+      "macro_distill_acc": 0.9989
+    },
+    "ppo_iters": [
+      {
+        "iter": 1,
+        "rounds": 18,
+        "rounds_won": 14,
+        "round_win_rate": 0.7778,
+        "econ_compliance": 1.0,
+        "stat_fire_ratio": 0.9886,
+        "friendly_fire_hits": 1,
+        "update": {
+          "pg": -0.0538,
+          "kl_v28": 0.0005,
+          "macro_pg": -0.0388,
+          "macro_vf": 0.0131
+        },
+        "sec": 276.4
+      },
+      {
+        "iter": 2,
+        "rounds": 18,
+        "rounds_won": 15,
+        "round_win_rate": 0.8333,
+        "econ_compliance": 1.0,
+        "stat_fire_ratio": 0.9882,
+        "friendly_fire_hits": 0,
+        "update": {
+          "pg": -0.1615,
+          "kl_v28": 0.0006,
+          "macro_pg": -0.0632,
+          "macro_vf": 0.0095
+        },
+        "sec": 327.8
+      }
+    ],
+    "train_elapsed_sec": 610.8,
+    "v28_duel_ac_bit_exact_anchored": true,
+    "checkpoint": "checkpoint-tactical-match-lotus-v29.pt",
+    "checkpoint_sha256": "92be60e7ba65231bcbfeaaf19fa53669e4ee80dba8c2b5b6512cd5dc8e4b25e7"
+  },
+  "evaluation_5gates_summary": {
+    "schema": "v29-5gate-closed-loop-evaluation-v1",
+    "round": "R141_v29",
+    "checkpoint": "checkpoint-tactical-match-lotus-v29.pt",
+    "checkpoint_sha256": "92be60e7ba65231bcbfeaaf19fa53669e4ee80dba8c2b5b6512cd5dc8e4b25e7",
+    "base_v28_checkpoint_sha256": "89afe8b14209259b4f0b56b106a3d921a7b643db6b788de9e11e7e6e96e45fb9",
+    "external_round_task_intent_injected": 0,
+    "zero_privileged_info_verified": true,
+    "minimap_enemy_spotted_null": true,
+    "gates": {
+      "gate_v29_1_autonomous_bo24_tournament": {
+        "passed": true,
+        "matches_played": 16,
+        "matches_won": 16,
+        "match_win_rate": 1.0,
+        "total_rounds_played": 281,
+        "total_rounds_won": 208,
+        "round_win_rate": 0.7402,
+        "attack_rounds": "125/156 (0.8013)",
+        "defense_rounds": "83/125 (0.664)",
+        "halftime_round13_observed": 16,
+        "halftime_round13_side_behavior_valid": 16,
+        "halftime_round13_valid_rate": 1.0,
+        "cross_round_stuck_or_errors": 0,
+        "match_scores": [
+          "v29_bo24_att_00: 13:2 (match_won_13_2)",
+          "v29_bo24_att_01: 13:3 (match_won_13_3)",
+          "v29_bo24_att_02: 13:1 (match_won_13_1)",
+          "v29_bo24_att_03: 13:2 (match_won_13_2)",
+          "v29_bo24_att_04: 13:2 (match_won_13_2)",
+          "v29_bo24_att_05: 13:8 (match_won_13_8)",
+          "v29_bo24_att_06: 13:2 (match_won_13_2)",
+          "v29_bo24_att_07: 13:1 (match_won_13_1)",
+          "v29_bo24_def_08: 13:2 (match_won_13_2)",
+          "v29_bo24_def_09: 13:8 (match_won_13_8)",
+          "v29_bo24_def_10: 13:11 (match_won_13_11)",
+          "v29_bo24_def_11: 13:4 (match_won_13_4)",
+          "v29_bo24_def_12: 13:9 (match_won_13_9)",
+          "v29_bo24_def_13: 13:3 (match_won_13_3)",
+          "v29_bo24_def_14: 13:9 (match_won_13_9)",
+          "v29_bo24_def_15: 13:6 (match_won_13_6)"
+        ]
+      },
+      "gate_v29_2_screen_economy_and_multiweapon_discipline": {
+        "passed": true,
+        "live_hud_frames_audited": 166911,
+        "live_hud_overall_accuracy": 0.99749,
+        "live_hud_per_head_accuracy": {
+          "side": 1.0,
+          "phase": 1.0,
+          "weapon": 0.99753,
+          "shield": 1.0,
+          "credits": 0.9983,
+          "spike": 0.98898,
+          "ally_alive": 0.99923,
+          "enemy_alive": 0.99082,
+          "force": 1.0,
+          "lt7s": 1.0
+        },
+        "econ_audited_rounds": 337,
+        "econ_compliant_rounds": 337,
+        "econ_compliance_rate": 1.0,
+        "kept_vandal_preserved_rounds": 133,
+        "kept_vandal_rebuy_violations": 0,
+        "invalid_or_redundant_buy_attempts": 0,
+        "aggregate_stationary_fire_ratio": 0.998,
+        "total_stationary_shots": 1505,
+        "total_moving_shots": 3,
+        "weapon_shots": {
+          "classic": 157,
+          "sheriff": 2,
+          "spectre": 288,
+          "vandal": 1061
+        },
+        "weapon_accurate_shots": {
+          "classic": 156,
+          "sheriff": 2,
+          "spectre": 288,
+          "vandal": 1059
+        },
+        "weapon_stationary_ratios": {
+          "classic": 0.9936,
+          "sheriff": 1.0,
+          "spectre": 1.0,
+          "vandal": 0.9981
+        },
+        "weapon_kills": {
+          "classic": 27,
+          "sheriff": 0,
+          "spectre": 43,
+          "vandal": 324
+        },
+        "friendly_fire_hits": 0
+      },
+      "gate_v29_3_autonomous_squad_and_minimap_crossmap_retake": {
+        "passed": true,
+        "attack_squad_follow_and_takeover_16": {
+          "wins": 15,
+          "total": 16,
+          "win_rate": 0.9375,
+          "dropped_spike_pickups": 4,
+          "friendly_fire_hits": 0
+        },
+        "defense_minimap_casualty_crossmap_retake_16": {
+          "wins": 15,
+          "total": 16,
+          "win_rate": 0.9375,
+          "cross_map_retakes_triggered": 5,
+          "player_defuses_completed": 7
+        }
+      },
+      "gate_v29_4_smoothness_nonregression_and_realtime_halftime_audit": {
+        "passed": true,
+        "smoothness_60hz_aggregate": {
+          "episodes": 104,
+          "total_policy_steps": 179576,
+          "dir_reversals_lt_150ms": 56,
+          "crouch_toggles_lt_250ms": 29,
+          "total_twitches": 85,
+          "twitch_rate": 0.000473,
+          "total_60hz_subticks": 538860,
+          "subtick_jumps_gt_4p5_deg": 0,
+          "max_subtick_deg": 4.3201,
+          "pose_jumps_gt_0p45m": 0,
+          "max_pose_step_m": 0.3728
+        },
+        "v28_blind_corner_pie24_nonregression": {
+          "wins": 22,
+          "total": 24,
+          "win_rate": 0.9167
+        },
+        "realtime_20hz_continuous_halftime_swap_8": {
+          "sequences": 8,
+          "total_rounds_completed": 16,
+          "total_rounds_won": 8,
+          "halftime_swaps_verified": 8,
+          "audit_errors": 0,
+          "friendly_fire_hits": 0,
+          "median_hz": 19.91,
+          "median_inf_p95_ms": 39.88,
+          "smoothness": {
+            "episodes": 8,
+            "total_policy_steps": 11341,
+            "dir_reversals_lt_150ms": 3,
+            "crouch_toggles_lt_250ms": 11,
+            "total_twitches": 14,
+            "twitch_rate": 0.001234,
+            "total_60hz_subticks": 34155,
+            "subtick_jumps_gt_4p5_deg": 0,
+            "max_subtick_deg": 4.3201,
+            "pose_jumps_gt_0p45m": 0,
+            "max_pose_step_m": 0.3728
+          }
+        }
+      }
+    },
+    "all_v29_eval_gates_1_to_4_passed": true,
+    "eval_elapsed_sec": 3850.5
+  }
+}
