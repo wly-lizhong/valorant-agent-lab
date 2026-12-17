@@ -1,0 +1,54 @@
+{
+  "schema": "v29-genuine-60fps-showcase-manifest-v1",
+  "checkpoint": "checkpoint-tactical-match-lotus-v29.pt",
+  "checkpoint_sha256": "92be60e7ba65231bcbfeaaf19fa53669e4ee80dba8c2b5b6512cd5dc8e4b25e7",
+  "external_round_task_intent_injected": 0,
+  "physics_hz": 60,
+  "post_hoc_interpolated_frames": 0,
+  "clips": [
+    {
+      "file": "v29-60fps-halftime-sideswap-r12-to-r13-pistol-entry.webp",
+      "frames_60hz": 540,
+      "first_tick": 327,
+      "last_tick": 866,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 9.0,
+      "effective_fps": 60.0,
+      "resolution": "920x360",
+      "size_mib": 8.66,
+      "sha256": "ff2ce852e03dbf4ce4f115121562ce6fdaf10e42c3532bf7eb001c9d8d309a13",
+      "seed": 969504,
+      "halftime_swap_verified": true
+    },
+    {
+      "file": "v29-60fps-minimap-casualty-autonomous-crossmap-retake.webp",
+      "frames_60hz": 540,
+      "first_tick": 1647,
+      "last_tick": 2186,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 9.0,
+      "effective_fps": 60.0,
+      "resolution": "920x360",
+      "size_mib": 4.0,
+      "sha256": "a4816a9295964b7578153f247b8c5ec371749dbfeb0e88aedfbe006fe642854c",
+      "seed": 959482,
+      "cross_map_retake_won": true
+    },
+    {
+      "file": "v29-60fps-economy-vandal-save-and-spectre-force-turnaround.webp",
+      "frames_60hz": 510,
+      "first_tick": 1707,
+      "last_tick": 2216,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 8.5,
+      "effective_fps": 60.0,
+      "resolution": "920x360",
+      "size_mib": 6.36,
+      "sha256": "a716ae7477b4ba176c0d0a17969353696e0a91e99c51e581d92ba35223ac6aab",
+      "seed": 939262
+    }
+  ]
+}
