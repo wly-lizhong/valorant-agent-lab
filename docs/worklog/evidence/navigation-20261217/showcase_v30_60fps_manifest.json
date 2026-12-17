@@ -1,0 +1,68 @@
+{
+  "schema": "v30-genuine-60fps-showcase-manifest-v1",
+  "checkpoint": "checkpoint-tactical-utility-match-lotus-v30.pt",
+  "checkpoint_sha256": "b7166698b4265348a103477a0bd63335dd6c916155d3493435a4390f2066739b",
+  "paired_baseline_v29_sha256": "92be60e7ba65231bcbfeaaf19fa53669e4ee80dba8c2b5b6512cd5dc8e4b25e7",
+  "external_round_task_intent_injected": 0,
+  "physics_hz": 60,
+  "post_hoc_interpolated_frames": 0,
+  "clips": [
+    {
+      "file": "v30-60fps-paired-v29-blinded-vs-v30-antiflash-reflex-counterkill.webp",
+      "frames_60hz": 180,
+      "first_tick": 1,
+      "last_tick": 180,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 3.0,
+      "effective_fps": 60.0,
+      "resolution": "960x360",
+      "size_mib": 2.96,
+      "sha256": "3f2bc7abfa74874158f4c60a7780fdd0470166cd6981dacebb91e9ee9ef13d42",
+      "seed": 972116,
+      "paired_same_seed_ab": true
+    },
+    {
+      "file": "v30-60fps-smoke-crossfire-curveball-popflash-swing-plant.webp",
+      "frames_60hz": 540,
+      "first_tick": 9,
+      "last_tick": 548,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 9.0,
+      "effective_fps": 60.0,
+      "resolution": "920x360",
+      "size_mib": 6.25,
+      "sha256": "0d4108711bde45fa6482b77afe8260fe6be837d0a4cce00b98a1c7e8a49fbd63",
+      "seed": 971403
+    },
+    {
+      "file": "v30-60fps-postplant-molly-denial-and-smoke-retake-defuse.webp",
+      "frames_60hz": 483,
+      "first_tick": 0,
+      "last_tick": 482,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 8.05,
+      "effective_fps": 60.0,
+      "resolution": "920x360",
+      "size_mib": 4.86,
+      "sha256": "8ee1fbea001d5d61c13afa9730945b00ced84a1085bc35796f475c5c4330383f",
+      "seed": 971744
+    },
+    {
+      "file": "v30-60fps-bo24-halftime-utility-economy-turnaround.webp",
+      "frames_60hz": 540,
+      "first_tick": 2305,
+      "last_tick": 2844,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 9.0,
+      "effective_fps": 60.0,
+      "resolution": "920x360",
+      "size_mib": 7.29,
+      "sha256": "041928f6b2c782adc0431ae14c737a16b986672c4af7d8f3b99bafb07a3979f0",
+      "seed": 991047
+    }
+  ]
+}
