@@ -1169,12 +1169,17 @@ class HierarchicalAutonomousMatchActorV29:
             if not self.v28_actor.spike_planted_latched:
                 if sc.spike_status != "carrying_spike" and team_info.get("dropped_spike_site") in ("A", "B"):
                     self.inferred_attack_site = str(team_info["dropped_spike_site"])
+                elif cnt_a == 0 and cnt_b == 0 and sc.ally_alive <= 1 and pose_xz is not None:
+                    d_a = math.hypot(pose_xz[0] - PUBLIC_SITE_CENTERS["A"][0], pose_xz[1] - PUBLIC_SITE_CENTERS["A"][1])
+                    d_b = math.hypot(pose_xz[0] - PUBLIC_SITE_CENTERS["B"][0], pose_xz[1] - PUBLIC_SITE_CENTERS["B"][1])
+                    if abs(d_a - d_b) >= 7.5:
+                        self.inferred_attack_site = "A" if d_a < d_b else "B"
                 elif sc.phase == "buy_phase" or self._round_step_idx <= 58 or sc.spike_status != "carrying_spike":
                     if cnt_b > cnt_a:
                         self.inferred_attack_site = "B"
                     elif cnt_a > cnt_b:
                         self.inferred_attack_site = "A"
-                    elif self._round_step_idx <= 4 and macro_mode_idx in (1, 3):
+                    elif self._round_step_idx <= 4 and macro_mode_idx in (1, 3) and (cnt_a + cnt_b > 0 or sc.ally_alive >= 2):
                         self.inferred_attack_site = "B"
 
             site = self.inferred_attack_site
@@ -1199,20 +1204,20 @@ class HierarchicalAutonomousMatchActorV29:
                 # Keep Attacker anchored stationary (0.0 m/s) behind solid South-wall crossfire cover on BOTH Site A & Site B
                 # so Player never wanders into open mid-site lines of fire AND never aligns behind friendly teammates!
                 self.v28_actor.hold_scan_step = 0
-                watch_spike_xz = self.v28_actor.own_planted_pose_xz or PUBLIC_SITE_CENTERS[site]
+                watch_spike_xz = self.v28_actor.own_planted_pose_xz or (PUBLIC_ATTACK_POSTPLANT_WATCH["A"] if site == "A" else PUBLIC_SITE_CENTERS[site])
                 has_live_allies = (sc.ally_alive >= 2) or (len(allies_world) >= 1)
                 if site == "A":
                     cov_xz = PUBLIC_ATTACK_POSTPLANT_COVER["A"]
                     watch_xz = PUBLIC_ATTACK_POSTPLANT_WATCH["A"] if has_live_allies else watch_spike_xz
                 else:
                     if self._postplant_b_solo_latched is None:
-                        self._postplant_b_solo_latched = (not has_live_allies)
+                        self._postplant_b_solo_latched = (not has_live_allies) and (pose_xz is None or pose_xz[0] < -46.0)
                     if self._postplant_b_solo_latched:
                         cov_xz = PUBLIC_ATTACK_POSTPLANT_SOLO_COVER_B
                         watch_xz = watch_spike_xz
                     else:
                         cov_xz = PUBLIC_ATTACK_POSTPLANT_COVER["B"]
-                        watch_xz = PUBLIC_ATTACK_POSTPLANT_WATCH["B"]
+                        watch_xz = PUBLIC_ATTACK_POSTPLANT_WATCH["B"] if has_live_allies else watch_spike_xz
                 return RoundTaskIntent(
                     role="attacker",
                     site=site,
@@ -1301,10 +1306,8 @@ class HierarchicalAutonomousMatchActorV29:
                 elif pose_xz is not None:
                     self.inferred_defend_site = "A" if pose_xz[0] >= -26.0 else "B"
                     self.inferred_defend_offangle = False
-                else:
-                    self.inferred_defend_site = "A"
 
-        my_site = self.inferred_defend_site
+        my_site = self.inferred_defend_site or "A"
         other_site = "B" if my_site == "A" else "A"
 
             # 1) Tactical Save Rule: Post-plant <7.0s critical detonation glow + holding Vandal + outnumbered (1v2/1v3) + not already half-defusing!
@@ -1345,11 +1348,9 @@ class HierarchicalAutonomousMatchActorV29:
                         self.latched_retake_site = other_site
                     else:
                         self.latched_retake_site = other_site if cnt_a > cnt_b and my_site == "A" else my_site
-                else:
-                    self.latched_retake_site = other_site
 
             # Dynamic site pivot: if we searched latched_retake_site full ring without seeing SpikeFx (`_cached_round_out[1] == sp_vis_prob`), pivot to opposite site!
-            rt_site = self.latched_retake_site
+            rt_site = self.latched_retake_site or my_site
             if (
                 not self.retake_checked_first_site
                 and pose_xz is not None
@@ -1388,7 +1389,7 @@ class HierarchicalAutonomousMatchActorV29:
         # Standard Complementary Anchor Hold
         anc_key = f"{my_site}_{'offangle' if self.inferred_defend_offangle else 'primary'}"
         anc = PUBLIC_DEFENSE_COMPLEMENT_ANCHORS[anc_key]
-        chk = PUBLIC_DEFAULT_CHOKE[my_site]
+        chk = (-56.60, 19.20) if anc_key == "B_primary" else PUBLIC_DEFAULT_CHOKE[my_site]
         return RoundTaskIntent(
             role="defender_hold",
             site=my_site,
@@ -1620,6 +1621,7 @@ class HierarchicalAutonomousMatchActorV29:
         executed_look_deg: tuple[float, float] | None = None,
         inflight_look_override: tuple[float, float] | None = None,
         inflight_act10_override: tuple[int, ...] | None = None,
+        predecoded_screen_state: DecodedMatchScreenState | None = None,
     ) -> tuple[tuple[int, ...], dict]:
         is_new_ep = (obs10.episode_id != self.episode_id)
         if is_new_ep:
@@ -1636,7 +1638,7 @@ class HierarchicalAutonomousMatchActorV29:
             self.v28_actor.nav_actor.order = type(self.v28_actor.nav_actor.order)()
 
         # 1. Pure-pixel Match HUD decoding (`280x150` RGB only)
-        sc = self.model.decode_match_screen_state(obs10.rgb, self.device)
+        sc = predecoded_screen_state if predecoded_screen_state is not None else self.model.decode_match_screen_state(obs10.rgb, self.device)
 
         # 2. Pure-pixel Round Boundary & Round-13 Halftime Side-Swap Detection (`0` privileged signals!)
         if self._latched_side is None:
@@ -1655,7 +1657,7 @@ class HierarchicalAutonomousMatchActorV29:
                 self._buy_step_streak = 0
             elif sc.phase == "buy_phase":
                 self._buy_step_streak += 1
-                if self._was_live_or_settled and self._buy_step_streak >= 1:
+                if self._was_live_or_settled and self._buy_step_streak >= 3:
                     self._reset_round_local_memory(sc.side)
 
             if self._side_flip_streak >= 2:

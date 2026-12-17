@@ -299,6 +299,37 @@ public partial class PlayerHud : Control
                     : new Color(0.14f, 0.16f, 0.20f, 0.85f);
             DrawRect(new Rect2(216f, size.Y - 54f, 50f, 18f), spkStatusCol);
 
+            // C1b. Stage v30 Fixed-Hero Utility Bar (x=288..420, y=485..528 -> [134:148, 83:123] in 280x150, 100% disjoint from bl [45:79], center [129:151], br [200:250]!)
+            if (config.IsUtilityMatch)
+            {
+                var castStripCol = session.AbilityInHand
+                    ? new Color(0.98f, 0.32f, 0.96f, 0.98f)
+                    : new Color(0.10f, 0.12f, 0.15f, 0.72f);
+                DrawRect(new Rect2(288f, size.Y - 55f, 132f, 6f), castStripCol);
+
+                var smokeCol = fm.SmokeCharges >= 1
+                    ? new Color(0.12f, 0.82f, 0.98f, 0.97f)
+                    : new Color(0.14f, 0.16f, 0.20f, 0.88f);
+                DrawRect(new Rect2(288f, size.Y - 46f, 36f, 34f), smokeCol);
+                DrawString(font, new Vector2(300f, size.Y - 23f), "C", fontSize: smallFs, modulate: Colors.White);
+
+                var mollyCol = fm.MollyCharges >= 1
+                    ? new Color(0.98f, 0.38f, 0.08f, 0.97f)
+                    : new Color(0.14f, 0.16f, 0.20f, 0.88f);
+                DrawRect(new Rect2(330f, size.Y - 46f, 36f, 34f), mollyCol);
+                DrawString(font, new Vector2(342f, size.Y - 23f), "Q", fontSize: smallFs, modulate: Colors.White);
+
+                var fl1Col = fm.FlashCharges >= 1
+                    ? new Color(1.00f, 0.78f, 0.10f, 0.98f)
+                    : new Color(0.14f, 0.16f, 0.20f, 0.88f);
+                var fl2Col = fm.FlashCharges >= 2
+                    ? new Color(1.00f, 0.78f, 0.10f, 0.98f)
+                    : new Color(0.14f, 0.16f, 0.20f, 0.88f);
+                DrawRect(new Rect2(372f, size.Y - 46f, 22f, 34f), fl1Col);
+                DrawRect(new Rect2(398f, size.Y - 46f, 22f, 34f), fl2Col);
+                DrawString(font, new Vector2(378f, size.Y - 23f), "E", fontSize: smallFs, modulate: new Color(0.06f, 0.06f, 0.08f));
+            }
+
             // C2. Bottom-Right 8-Bracket Credits Meter & 4-Color Weapon Badge (x=690..852, y=485..534 -> x=201..249 in 280x150!)
             int[] credThresholds = { 400, 800, 1000, 1600, 2000, 2900, 3300, 3900 };
             for (int b = 0; b < credThresholds.Length; b++)

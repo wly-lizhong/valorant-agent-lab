@@ -59,6 +59,8 @@ public partial class AgentBridge
             throw new ArgumentException("tactical_round requires 9D action including interact");
         if (config.Mode == "tactical_match" && action.Length != 10)
             throw new ArgumentException("tactical_match requires 10D action including interact and buy_slot");
+        if (config.Mode == "tactical_utility_match" && action.Length != 11)
+            throw new ArgumentException("tactical_utility_match requires 11D action including interact, buy_slot and utility_slot");
     }
 
     object? NavigationPixels(Image viewport, string episode, int observation, double captured)

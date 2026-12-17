@@ -48,16 +48,21 @@ public sealed class FullMatchSpec
     public bool ForceEntryAllyEarlyAmbush { get; set; } = false; // For Gate V29-3 unseen casualty/dropped-spike takeover stress test
     public string? StartSpikePlantedSite { get; set; }     // "A" | "B" | null (fast PostPlant/Settlement HUD dataset coverage)
     public bool StartFriendlySpikeDropped { get; set; } = false; // Fast dropped-Spike HUD dataset coverage
+    public string? UtilityChallengeKind { get; set; }      // "" | "crossfire_heavy" | "deep_corner_heavy" | "postplant_rush_defuse" | "enemy_flash_push"
+    public int? StartSmokeCharges { get; set; }            // Optional targeted test override (0..1)
+    public int? StartMollyCharges { get; set; }            // Optional targeted test override (0..1)
+    public int? StartFlashCharges { get; set; }            // Optional targeted test override (0..2)
 }
 
 /// <summary>
-/// Stage v29 Full-Match Autonomous BO24 Mode (`mode = "tactical_match"`, 10D action space with buy_slot).
+/// Stage v29/v30 Full-Match Autonomous BO24 Mode (`tactical_match` 10D & `tactical_utility_match` 11D).
 /// Zero external RoundTaskIntent injection: a single continuous episode runs across BuyPhase -> RoundActive ->
 /// PostPlant -> Settlement -> Next Round BuyPhase, including automatic Round-12 -> Round-13 Halftime Side Swap
 /// and 12:12 Overtime, with full cross-round VALORANT economy, weapon/armor survivor persistence, 3v3/5v5
-/// friendly-vs-enemy NPC combat, dropped-Spike pickup, and factual economy/fire/halftime audit counters.
+/// friendly-vs-enemy NPC combat, dropped-Spike pickup, fixed-hero 3-ability kit (Smoke C / Curveball E / HotHands Q),
+/// enemy FlashOrb counter-play, and factual economy/fire/utility/halftime audit counters.
 /// </summary>
-public sealed class FullMatchGameplayMode : MovementMode
+public sealed partial class FullMatchGameplayMode : MovementMode
 {
     public const float PlantDuration = 4.0f;
     public const float DefuseDuration = 7.0f;
@@ -99,6 +104,14 @@ public sealed class FullMatchGameplayMode : MovementMode
         public Vector3 CachedTargetEye;
         public MatchNpcBot? CachedNpcTarget;
         public bool CachedTargetIsPlayer;
+        public float BlindLeft;
+        public DuelistVisual? BlindHalo;
+        public float MollyBurnAcc;
+        public float TimeInMolly;
+        public bool FlushedFromMolly;
+        public int EnemyFlashCharges;
+        public float EnemyFlashCooldown;
+        public bool BoostedChallengeReaction;
     }
 
     sealed class CasualMarker
@@ -324,6 +337,7 @@ public sealed class FullMatchGameplayMode : MovementMode
         PlantsCompletedByPlayer = PlantsCompletedByTeam = DefusesCompletedByPlayer = DroppedSpikePickupsByPlayer = 0;
         CrossMapRetakesTriggered = CrossMapRetakesWon = 0;
         roundHistory.Clear();
+        ResetUtilityMatchCounters();
 
         MatchEnded = MatchWon = false;
         MatchOutcome = "";
@@ -391,6 +405,7 @@ public sealed class FullMatchGameplayMode : MovementMode
         foreach (var bm in barrierMeshes)
             if (GodotObject.IsInstanceValid(bm)) bm.Free();
         barrierMeshes.Clear();
+        ClearUtilityRoundEntities();
     }
 
     void BuildBothSiteFloorBrackets()
@@ -484,6 +499,7 @@ public sealed class FullMatchGameplayMode : MovementMode
         foreach (var bm in barrierMeshes)
             if (GodotObject.IsInstanceValid(bm)) bm.Free();
         barrierMeshes.Clear();
+        ClearUtilityRoundEntities();
     }
 
     void EquipPlayerWeaponAndShield(WeaponKind kind, int shield)
@@ -533,6 +549,7 @@ public sealed class FullMatchGameplayMode : MovementMode
         enemyDefuseProgress = enemyDefuseCheckpoint = 0f;
         RecentDamageFlash = 0f;
         playerStartedOppositePlantedSite = false;
+        InitRoundUtilityState();
 
         if (RoundNumber == spec.HalftimeAfter + 1)
         {
@@ -627,6 +644,7 @@ public sealed class FullMatchGameplayMode : MovementMode
             Vector3 pPos = pSite == "B" ? SafeFloor(new Vector3(-47.4f, -0.95f, 19.0f)) : SafeFloor(new Vector3(2.2f, 0f, 4.6f));
             PlaceSpikeOnFloor(pPos, pSite, byPlayer: false);
         }
+        ApplyUtilityChallengeSetupIfConfigured();
         UpdateZoneFlags();
     }
 
@@ -873,6 +891,11 @@ public sealed class FullMatchGameplayMode : MovementMode
                 EquipPlayerWeaponAndShield(WeaponKind.Vandal, curSh);
                 ValidBuysExecuted++;
                 break;
+            case 6:
+            case 7:
+            case 8:
+                ApplyUtilityBuyCommand(buySlot);
+                break;
             default:
                 InvalidOrRedundantBuyAttempts++;
                 break;
@@ -929,6 +952,9 @@ public sealed class FullMatchGameplayMode : MovementMode
             if (!validHalfBuy && !validEcoSave) compliant = false;
             if (compliant) EcoSaveCompliant++;
         }
+
+        if (config.IsUtilityMatch && InvalidOrRedundantBuyAttempts > roundStartInvalidBuySnapshot)
+            compliant = false;
 
         if (compliant) EconCompliantRounds++;
     }
@@ -1114,7 +1140,7 @@ public sealed class FullMatchGameplayMode : MovementMode
             b.Body._Process(dt);
             return;
         }
-        if (b.WaitTimer > 0f && Phase == MatchPhase.RoundActive && !b.HadLos)
+        if (b.WaitTimer > 0f && Phase is MatchPhase.RoundActive or MatchPhase.PostPlant && !b.HadLos)
         {
             b.WaitTimer = Mathf.Max(0f, b.WaitTimer - dt);
             b.Body.Velocity = Vector3.Zero;
@@ -1163,10 +1189,11 @@ public sealed class FullMatchGameplayMode : MovementMode
                 }
             }
 
-            // 3. Enemy defender defusing planted Spike on Attack PostPlant if within 1.8m!
+            // 3. Enemy defender defusing planted Spike on Attack PostPlant if within 1.8m (single defuser at a time, and NEITHER bot NOR Spike is burning in HotHands Molly)!
             if (Phase == MatchPhase.PostPlant && !b.IsFriendly && IsAttacker && SpikePlanted && !SpikeDefused && !SpikeDetonated)
             {
-                if (FlatDist(b.Body.Feet, SpikeWorldPos) <= DefuseMaxRange)
+                bool anotherEnemyDefusing = enemies.Any(o => o != b && IsBotAlive(o) && o.KneelingAction);
+                if (!anotherEnemyDefusing && !b.FlushedFromMolly && !IsPositionInActiveMolly(SpikeWorldPos) && !IsPositionInActiveMolly(b.Body.Feet) && FlatDist(b.Body.Feet, SpikeWorldPos) <= DefuseMaxRange)
                 {
                     b.KneelingAction = true;
                     b.Body.Crouched = true;
@@ -1197,7 +1224,13 @@ public sealed class FullMatchGameplayMode : MovementMode
             }
         }
 
-        // Pause movement while actively engaging an opponent in line of sight
+        // Pause movement while blinded by Curveball or actively engaging an opponent in line of sight
+        if (b.BlindLeft > 0f && Phase is MatchPhase.RoundActive or MatchPhase.PostPlant)
+        {
+            b.Body.Velocity = Vector3.Zero;
+            b.Body._Process(dt);
+            return;
+        }
         if (b.HadLos && Phase is MatchPhase.RoundActive or MatchPhase.PostPlant)
         {
             b.Body.Velocity = Vector3.Zero;
@@ -1245,7 +1278,13 @@ public sealed class FullMatchGameplayMode : MovementMode
     void StepNpcCombat(MatchNpcBot shooter, float dt)
     {
         if (!IsBotAlive(shooter) || !CanFireNow || shooter.KneelingAction) return;
-        if (!shooter.IsFriendly && shooter.WaitTimer > 0f && Phase == MatchPhase.RoundActive) return;
+        if (shooter.BlindLeft > 0.15f)
+        {
+            shooter.HadLos = false;
+            shooter.Body.AimTarget = null;
+            return;
+        }
+        if (!shooter.IsFriendly && shooter.WaitTimer > 0f && Phase is MatchPhase.RoundActive or MatchPhase.PostPlant) return;
         var gs = (GameSession)G;
         var eye = shooter.Body.Head;
 
@@ -1347,11 +1386,17 @@ public sealed class FullMatchGameplayMode : MovementMode
         {
             shooter.HadLos = true;
             shooter.BurstCount = 0;
-            // Match Stage N5 BotBrain.cs human reaction + Fitts' law crosshair settle delay (~0.54-0.70s vs Player)
+            bool playerBlinded = tIsPlayer && G.Blind.FullyBlind;
+            bool closeCrouchAmbush = tIsPlayer && !shooter.IsFriendly && shooter.BoostedChallengeReaction && shooter.Body.Crouched && shooter.BlindLeft <= 0f && (tEye - eye).Length() <= 10.5f;
+            bool dualUnsmokedCrossfire = tIsPlayer && !shooter.IsFriendly && shooter.BoostedChallengeReaction && enemies.Count(e => e != shooter && IsBotAlive(e) && e.BlindLeft <= 0f && ((e.HadLos && e.CachedTargetIsPlayer) || (G.LineOfSight(e.Body.Head, gs.View.Eye) || G.LineOfSight(e.Body.Head, gs.View.Eye + Vector3.Down * 0.45f)))) >= 1;
+            bool unmitigatedHazard = playerBlinded || closeCrouchAmbush || dualUnsmokedCrossfire;
+            // Match Stage N5 BotBrain.cs human reaction + Fitts' law crosshair settle delay (~0.48-0.64s in isolated 1v1; lethal 0.15s on unmitigated blind/crossfire/ambush)
             float baseReact = shooter.IsFriendly
                 ? 0.34f
-                : (tIsPlayer ? 0.54f : (spec.ForceEntryAllyEarlyAmbush ? 0.14f : 0.34f));
-            shooter.ReactionLeft = baseReact + (float)Rng.NextDouble() * 0.16f;
+                : (tIsPlayer
+                    ? (unmitigatedHazard ? 0.15f : 0.48f)
+                    : (spec.ForceEntryAllyEarlyAmbush ? 0.14f : 0.34f));
+            shooter.ReactionLeft = baseReact + (float)Rng.NextDouble() * (unmitigatedHazard ? 0.05f : 0.14f);
             shooter.FireCooldown = shooter.ReactionLeft;
         }
 
@@ -1377,17 +1422,25 @@ public sealed class FullMatchGameplayMode : MovementMode
         float distToTarget = Math.Max(1f, toT.Length());
         float sprayDecay = Mathf.Pow(0.72f, shooter.BurstCount); // BotBrain spray decay across burst
         bool earlyCarrierAmbush = !shooter.IsFriendly && spec.ForceEntryAllyEarlyAmbush && tNpc is { IsSpikeCarrier: true };
+        bool targetPlayerBlinded = tIsPlayer && G.Blind.FullyBlind;
+        bool activeCloseAmbush = tIsPlayer && !shooter.IsFriendly && shooter.BoostedChallengeReaction && shooter.Body.Crouched && shooter.BlindLeft <= 0f && distToTarget <= 10.5f;
+        bool activeDualCrossfire = tIsPlayer && !shooter.IsFriendly && shooter.BoostedChallengeReaction && enemies.Count(e => e != shooter && IsBotAlive(e) && e.HadLos && e.CachedTargetIsPlayer && e.BlindLeft <= 0f) >= 1;
+        float challengeHitBoost = (tIsPlayer && !shooter.IsFriendly && (targetPlayerBlinded || activeCloseAmbush || activeDualCrossfire))
+            ? 0.54f
+            : Mathf.Clamp(shooter.Skill.PHit1 * 0.44f, 0.10f, 0.19f);
         float baseHitP = shooter.IsFriendly
             ? 0.38f * sprayDecay
-            : (tIsPlayer ? Mathf.Clamp(shooter.Skill.PHit1 * 0.50f, 0.11f, 0.24f) * sprayDecay
+            : (tIsPlayer ? challengeHitBoost * sprayDecay
                          : (earlyCarrierAmbush ? 0.82f : 0.32f) * sprayDecay);
+        if (shooter.BlindLeft > 0f) baseHitP *= 0.08f;
         float hitP = baseHitP * Mathf.Clamp(16f / Math.Max(11f, distToTarget), 0.55f, 1.08f);
         bool hit = Rng.NextDouble() < hitP;
 
         Vector3 fxEnd = tEye;
         if (hit)
         {
-            double headP = shooter.IsFriendly ? 0.16 : (tIsPlayer ? 0.08 : 0.18); // Match Tier-2 BotBrain PHead1 (~0.08)
+            bool hazardHead = targetPlayerBlinded || activeCloseAmbush || activeDualCrossfire;
+            double headP = shooter.IsFriendly ? 0.16 : (tIsPlayer ? (hazardHead ? 0.12 : 0.02) : 0.18);
             bool head = Rng.NextDouble() < headP;
             int zone = head ? 0 : 1;
             float dmg = shooter.GunDef.Damage(zone, distToTarget);
@@ -1483,6 +1536,7 @@ public sealed class FullMatchGameplayMode : MovementMode
     public override void OnPlayerDied()
     {
         if (playerDiedThisRound || Phase == MatchPhase.Settlement) return;
+        AuditOpenSightlineUtilityDeath();
         playerDiedThisRound = true;
         Deaths++;
 
@@ -1654,6 +1708,7 @@ public sealed class FullMatchGameplayMode : MovementMode
             KeptWeapon = WeaponKind.Classic;
             KeptShield = 0;
             SurvivedLastRound = false;
+            WipeUtilityChargesOnSideReset();
         }
         else if (RoundNumber > spec.HalftimeAfter * 2)
         {
@@ -1666,6 +1721,7 @@ public sealed class FullMatchGameplayMode : MovementMode
             KeptWeapon = WeaponKind.Classic;
             KeptShield = 0;
             SurvivedLastRound = false;
+            WipeUtilityChargesOnSideReset(isOvertime: true);
         }
 
         StartRound(isHalftimeTransition: sideSwapped);
@@ -1691,6 +1747,7 @@ public sealed class FullMatchGameplayMode : MovementMode
         // 1. Buy Phase
         if (Phase == MatchPhase.BuyPhase)
         {
+            TickVisualEffectsOnly(dt);
             ApplyBuyCommand(gs.AgentBuyCommand);
             EnforceBuyBarrierOnPlayer();
             foreach (var a in allies) StepNpcMovementAndObjectives(a, dt);
@@ -1718,6 +1775,9 @@ public sealed class FullMatchGameplayMode : MovementMode
             // Buying outside BuyPhase is ignored by shop
         }
         else if (gs.AgentBuyCommand == 0) lastBuySlotApplied = 0;
+
+        StepUtilitySystem(dt);
+        if (Phase == MatchPhase.Settlement || MatchEnded) return;
 
         foreach (var a in allies)
         {
@@ -1964,6 +2024,12 @@ public sealed class FullMatchGameplayMode : MovementMode
         stationary_shots = TotalStationaryShots,
         moving_shots = MovingShots,
         friendly_fire_hits = FriendlyFireHits,
+        smoke_charges = SmokeCharges,
+        molly_charges = MollyCharges,
+        flash_charges = FlashCharges,
+        ability_in_hand = ((GameSession)G).AbilityInHand,
+        player_blind_strength = G.Blind.Strength,
+        player_fully_blind = G.Blind.FullyBlind,
     };
 
     public object MatchSummaryInfo() => new
@@ -2028,6 +2094,7 @@ public sealed class FullMatchGameplayMode : MovementMode
         match_ended = MatchEnded,
         match_won = MatchWon,
         match_outcome = MatchOutcome,
+        utility_audit = BuildUtilityAuditSummary(),
         round_history = roundHistory.ToArray(),
     };
 }

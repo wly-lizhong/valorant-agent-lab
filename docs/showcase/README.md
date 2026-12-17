@@ -1,16 +1,17 @@
-# VALORANT Agent Lab — 60.0 FPS / 20.0 FPS 实机闭环演示画廊（18 段一镜到底零插帧录像）
+# VALORANT Agent Lab — 60.0 FPS / 20.0 FPS 实机闭环演示画廊（22 段一镜到底零插帧录像）
 
-[返回项目主页 (`README.md`)](../../README.md) · [最新状态 (`STATUS.md`)](../worklog/STATUS.md) · [工作记录索引 (`docs/worklog/README.md`)](../worklog/README.md) · [v29 BO24 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261215/showcase_v29_60fps_manifest.json) · [v28 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261215/showcase_60fps_manifest.json) · [N3–N5 录制元数据 JSON](media/showcase-n3n4n5-metadata.json) · [v22 录制元数据 JSON](../worklog/evidence/navigation-20261211/showcase-v22-metadata.json)
+[返回项目主页 (`README.md`)](../../README.md) · [v30 三层架构专著](../research/v30-three-layer-utility-architecture-20261217.md) · [最新状态 (`STATUS.md`)](../worklog/STATUS.md) · [工作记录索引 (`docs/worklog/README.md`)](../worklog/README.md) · [v30 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261217/showcase_v30_60fps_manifest.json) · [v29 BO24 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261215/showcase_v29_60fps_manifest.json) · [v28 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261215/showcase_60fps_manifest.json) · [N3–N5 录制元数据 JSON](media/showcase-n3n4n5-metadata.json) · [v22 录制元数据 JSON](../worklog/evidence/navigation-20261211/showcase-v22-metadata.json)
 
 > **严格观测边界与真实性声明（Zero-Intent & Zero-Privilege Isolation, Genuine 60Hz Capture）**
-> - **真 `60.0 FPS` 逐物理帧无插帧录制（Stage `v29` 3 段 + Stage `v28` 3 段，共 6 段）**：直接捕获 Godot C# 引擎每拍 `16.67ms` 物理子步原生渲染帧，按 `[17, 17, 16] ms` 物理节拍 `1:1` 封装（**`contiguous_60hz_ticks == true`，`post_hoc_interpolated_frames == 0`，0 光流/混帧造假、0 倍速剪辑**）；其余 12 段历史阶段录像为 `20.0 FPS`（`50 ms/帧` 策略窗口 `1:1` 零抽帧输出）。
-> - **零外部任务注入与严格玩家可见输入**：Stage `v29` 整场 BO24 策略（`HierarchicalAutonomousMatchActorV29`）**彻底取消一切外部 `RoundTaskIntent` 任务注入（`external_round_task_intent_injected == 0`）**，运行期神经网络**仅消费** `280×150` 第一人称 RGB（含玩家可见赛事计分板/买枪经济 HUD）、`224×224` 纯净北向友军小地图（敌方强制 `spotted: null` 零红点，仅含公开友军青点/交战橙环/阵亡蓝紫 `×`/友方金包）及自身上一拍实际执行 10D 动作与连续鼠标回执；**运行期 0 外部角色/包点指派、0 外部 A\* 路点、0 特权坐标/速度/血量/信用点数值、0 后台盲区敌兵或爆能器位置真值、0 规则脱困介入**。
-> - **旁路只写高清合成**：左栏高清第一人称视口、按键/HID 鼠标遥测与 `60Hz` 角速度示波器仅用于旁路可视化合成（`diagnostic_60hz` 在进入策略前即被剥离），右栏自主战术大脑面板仅绘制模型纯视觉 HUD 解码结果、公开友军小地图追踪、2D 可见阴影多边形与预测子目标，绝不回流至策略输入。
+> - **真 `60.0 FPS` 逐物理帧无插帧录制（Stage `v30` 4 段 + Stage `v29` 3 段 + Stage `v28` 3 段，共 10 段）**：直接捕获 Godot C# 引擎每拍 `16.67ms` 物理子步原生渲染帧，按 `[17, 17, 16] ms` 物理节拍 `1:1` 封装（**`contiguous_60hz_ticks == true`，`post_hoc_interpolated_frames == 0`，0 光流/混帧造假、0 倍速剪辑**）；其余 12 段历史阶段录像为 `20.0 FPS`（`50 ms/帧` 策略窗口 `1:1` 零抽帧输出）。
+> - **零外部任务注入与严格玩家可见输入**：Stage `v30` / `v29` 整场 BO24 策略（`HierarchicalAutonomousUtilityMatchActorV30` / `V29`）**彻底取消一切外部 `RoundTaskIntent` 任务注入（`external_round_task_intent_injected == 0`）**，运行期神经网络**仅消费** `280×150` 第一人称 RGB（含玩家可见赛事计分板、`C/Q/E` 技能充能栏与 3D 视口飞来敌闪/烟/火）、`224×224` 纯净北向友军小地图（敌方强制 `spotted: null` 零红点，`max_pixel_diff == 0`，仅含公开友军青点/交战橙环/阵亡蓝紫 `×`/友方金包）及自身上一拍实际执行 `11D/10D` 动作与连续鼠标回执；**运行期 0 外部角色/包点指派、0 外部 A\* 路点、0 特权坐标/速度/血量/信用点/技能余量数值、0 后台盲区敌兵或爆能器位置真值、0 规则脱困介入**。
+> - **旁路只写高清合成**：左栏高清第一人称视口、按键/HID 鼠标遥测与 `60Hz` 角速度示波器仅用于旁路可视化合成（`diagnostic_60hz` 在进入策略前即被剥离），右栏三层战术大脑面板仅绘制底座 0 纯视觉 14 头 HUD 解码结果、L1 战略意图、L2 安全门否决状态、L3 连招/脊髓背闪模式与公开 2D 阴影地图，绝不回流至策略输入。
 
 ---
 
 ## 目录
 
+- **000.** [Stage `v30` 真 `60.0 FPS` 三层战术道具（`C` 烟雾 / `E` 拐弯闪 / `Q` 烈焰火球）与 `150–200ms` 脊髓级视觉背闪专项（4 段：同种子 `v29` 全白 vs `v30` 背闪反杀 / 封烟+曲球闪横拉下包 / 包后火球拒止强拆 / BO24 半场武器优先+余钱买道具）](#000-stage-v30-真-600-fps-三层战术道具与脊髓级视觉背闪专项)
 - **00.** [Stage `v29` 真 `60.0 FPS` 零外部指令 BO24 跨回合自动模拟赛专项（3 段：半场换边 / 小地图伤亡跨区回防 / 半起翻盘保枪）](#00-stage-v29-真-600-fps-零外部指令-bo24-跨回合自动模拟赛专项)
 - **0.** [Stage `v28` 真 `60.0 FPS`（`16.67ms` 逐物理帧）拟人连续键鼠与 2D 阴影死角切角专项（3 段）](#0-stage-v28-真-600-fps-拟人连续键鼠与-2d-阴影死角切角专项)
 - **1.** [同种子 A/B 实弹归因对照：Stage N4 纯 BC (`v25`) vs Stage N5 在线 PPO (`v27`)](#1-同种子-ab-实弹归因对照stage-n4-纯-bc-v25-vs-stage-n5-在线-ppo-v27)
@@ -18,7 +19,38 @@
 - **3.** [Stage N5 在线 PPO 实弹高压专项（1v2 交叉火力架枪 & 55HP 无甲 25s 极限残局回防）](#3-stage-n5-在线-ppo-实弹高压专项)
 - **4.** [Stage N4 9D 爆破全回合机制专项（进攻清点 4.0s 下包守包 & 防守跨区转点双波次拦截）](#4-stage-n4-9d-爆破全回合机制专项)
 - **5.** [`v23` & `v22` 全图 `2,012.1 m²` 纯学习分层导航与战术步法底盘专项](#5-v23--v22-全图-20121-m-纯学习分层导航与战术步法底盘专项)
-- **6.** [18 段实机演示完整技术参数与证据索引表](#6-18-段实机演示完整技术参数与证据索引表)
+- **6.** [22 段实机演示完整技术参数与证据索引表](#6-22-段实机演示完整技术参数与证据索引表)
+
+---
+
+## 000. Stage `v30` 真 `60.0 FPS` 三层战术道具与脊髓级视觉背闪专项
+
+### 000.1 [Utility-60FPS-01] 同种子 `60.0 FPS` 左右同屏消融：`v29` 纯枪法直视敌闪全白阵亡 vs `v30` `180ms` 脊髓级甩头背闪免白瞬回爆头反杀（`180` 连续物理帧 / `3.00s` @ `60.0 FPS`）
+
+![Stage v29纯枪法直视敌方FlashOrb全白阵亡 vs Stage v30脊髓级180ms 60Hz丝滑甩头背闪免白并瞬回预瞄爆头反杀](../worklog/evidence/navigation-20261217/v30-60fps-paired-v29-blinded-vs-v30-antiflash-reflex-counterkill.webp)
+
+- **对照设计**：同一未见敌闪突脸挑战种子（`seed=972116`，连续物理帧 `tick 1..180`，`960×360`），敌方突破手从拐角抛出 `0.65s` 引信冰青色 `FlashOrb` 并同步横拉（Wide-Swing）：
+  - **左屏（`v29` `10D` 纯枪法基线）**：无敌闪视觉旁路反射，正面直视爆闪被 `BlindOverlay` 全白致盲 `1.65s` 丧失视野被击毙（12 局配对题 `9/12` 被全白，胜率仅 `4/12 = 33.33%`）；
+  - **右屏（`v30` 第三层 P0 脊髓旁路 `VisualAntiFlashReflexController`）**：底座 0 从 `280×150` 像素捕捉空中冰青闪光球后绕过 L1/L2 直接抢占底盘，按 `[0.32, 0.36, 0.32]` `60Hz` 钟形手腕曲线在 `200ms` 内丝滑转开 `136°`（单物理子帧峰值 `12.24° <= 14.0°`，零外挂瞬移）达成 `BlindGrade.Dodged`（致盲 `0.00`，`0` 白屏），爆后 `200ms` 丝滑甩回原预瞄角静止一发爆头反杀突破手（12 局配对题 **`12/12 = 100.0%` 免全白 & `12/12 = 100.0%` 全胜，净增 `+66.67%`**）！
+- **关联记录与证据**：[三层架构专著](../research/v30-three-layer-utility-architecture-20261217.md) · [WL-20261217-E01](../worklog/2026-12-17.md#wl-20261217-e01) · [r142-three-layer-utility-antiflash-bo24-v30.json](../worklog/evidence/navigation-20261217/r142-three-layer-utility-antiflash-bo24-v30.json)
+
+### 000.2 [Utility-60FPS-02] 三层协同进攻突破：掩体后 `C` 封烟切断远端交叉枪线 -> `E` 拐弯曲球闪致盲 `90°` 死角老六 -> `0.30s` 瞬切步枪同步横拉爆头下包（`540` 连续物理帧 / `9.00s` @ `60.0 FPS`）
+
+![Stage v30 60FPS掩体后投掷C战术烟隔绝交叉火力与E曲球闪瞬爆致盲死角老六同步横拉清点下包](../worklog/evidence/navigation-20261217/v30-60fps-smoke-crossfire-curveball-popflash-swing-plant.webp)
+
+- **技术看点**：全程 **`0` 外部任务指令注入**（`seed=971403`，连续物理帧 `tick 9..548`，`920×360`）。进攻咽喉前先由 L1 触发 `intent_smoke_crossfire`，L2 `Gate L2-B` 反解俯仰定距角在掩体后投出 `4.1m` 体积烟切断包点远端交叉火力；随后在门廊唇口外安全集结区经 `Gate L2-C` 实体墙厚校验零自闪投出 `E` 曲球闪，L3 `UtilityComboMicroController` 在 `0.30s` 内极速重拔 `Vandal` 并在 `0.60s` 墙后爆闪瞬间同步驱动横移键大拉出门廊，秒停爆头被致盲的死角重甲老六并进点完成 `4.0s` 下包（跨全评测 `303` 次技能施放达成 **`0` 友闪、`0` 自闪、`0` 裸露切道具阵亡**）！
+
+### 000.3 [Utility-60FPS-03] 包后单人残局 `Q` 烈焰火球（`HotHands`）高抛覆盖爆能器拒止双人强拆 + 静止急停收割（`483` 连续物理帧 / `8.05s` @ `60.0 FPS`）
+
+![Stage v30 60FPS包后守包掩体后精确高抛Q烈焰火球覆盖爆能器地面灼烧逼退双人强拆并急停收割](../worklog/evidence/navigation-20261217/v30-60fps-postplant-molly-denial-and-smoke-retake-defuse.webp)
+
+- **技术看点**：未见包后双人掩护强拆挑战（`seed=971744`，连续物理帧 `tick 0..482`，`920×360`）。L2 `Gate L2-B` 仅凭自身小地图滤波位姿与公开爆能器安放区反解过肩高抛三维重力弹道（$h_0=1.62\,\text{m},\,v=12.2\,\text{m/s}+1.45\,\text{m/s}$），L3 前 `0.25s` 随动锁角跨越引擎 `0.22s` 出手前摇使火球正中爆能器展开 `3.40m` 半径、`48.0 HP/s` 熔岩燃烧区，不露枪线即逼退并灼烧强拆敌兵，随后静止急停点射收割残局（该专项 `v30` 达成 **`12/12 = 100.0%` 满分全胜**，较同种子纯枪法 `v29` `6/12 = 50.0%` **净提升 `+50.00%`**，且跨全评测 **`TeamMollyDamage = 0.0, SelfMollyDamage = 0.0`**）！
+
+### 000.4 [Utility-60FPS-04] 一镜到底 BO24 半场自动换边与“武器优先 + 余钱买道具”全技能经济闭环（`540` 连续物理帧 / `9.00s` @ `60.0 FPS`）
+
+![Stage v30 60FPS一镜到底BO24第12至13局半场自动换边与武器优先余钱补购技能HUD闭环](../worklog/evidence/navigation-20261217/v30-60fps-bo24-halftime-utility-economy-turnaround.webp)
+
+- **技术看点**：一镜到底跨越 BO24 第 12 -> 13 局半场自动换边（`seed=991047`，连续物理帧 `tick 2305..2844`，`920×360`）。右栏实时展示底座 0 14 头赛事与 `C/Q/E` 技能 HUD 纯视觉解码（在线 `148,015` 帧总准确率 **`99.974%`**，4 个技能头 **`100.00%`**）：半场换边重置 `$800` 手枪局后，L1 `compute_optimal_v30_economy_and_utility_buy` 先确保主战护甲/武器到位，再用安全余钱补购战术烟雾，绝不牺牲枪甲层级（`310/310` 局经济合规 **`100.00%`**，16 场完整 BO24 **`16/16 = 100.00%` 全胜**）！
 
 ---
 
@@ -165,10 +197,14 @@
 
 ---
 
-## 6. 18 段实机演示完整技术参数与证据索引表
+## 6. 22 段实机演示完整技术参数与证据索引表
 
 | 编号 | 演示文件 | 阶段 / 模型版本 | 物理帧率 / 帧数 | 仿真时长 | 体积 | 关联留出题 / 种子 | 对应日志与证据 JSON |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| **Utility-60FPS-01** | [`v30-60fps-paired-v29-blinded-vs-v30-antiflash-reflex-counterkill.webp`](../worklog/evidence/navigation-20261217/v30-60fps-paired-v29-blinded-vs-v30-antiflash-reflex-counterkill.webp) | **同种子 `v29` 全白 vs `v30` 脊髓背闪** | **`60.0 FPS` (`180`)** | **`3.00s`** | `2.96 MiB` | `enemy_flash_push` (`972116`) | [WL-20261217-P01](../worklog/2026-12-17.md#wl-20261217-p01) · [v30 JSON](../worklog/evidence/navigation-20261217/r142-three-layer-utility-antiflash-bo24-v30.json) |
+| **Utility-60FPS-02** | [`v30-60fps-smoke-crossfire-curveball-popflash-swing-plant.webp`](../worklog/evidence/navigation-20261217/v30-60fps-smoke-crossfire-curveball-popflash-swing-plant.webp) | **Stage `v30` (`R142` 3-Layer 60Hz)** | **`60.0 FPS` (`540`)** | **`9.00s`** | `6.25 MiB` | `deep_corner_heavy` (`971403`) | [WL-20261217-E01](../worklog/2026-12-17.md#wl-20261217-e01) · [v30 JSON](../worklog/evidence/navigation-20261217/r142-three-layer-utility-antiflash-bo24-v30.json) |
+| **Utility-60FPS-03** | [`v30-60fps-postplant-molly-denial-and-smoke-retake-defuse.webp`](../worklog/evidence/navigation-20261217/v30-60fps-postplant-molly-denial-and-smoke-retake-defuse.webp) | **Stage `v30` (`R142` 3-Layer 60Hz)** | **`60.0 FPS` (`483`)** | **`8.05s`** | `4.86 MiB` | `postplant_rush_defuse` (`971744`) | [WL-20261217-E01](../worklog/2026-12-17.md#wl-20261217-e01) · [v30 JSON](../worklog/evidence/navigation-20261217/r142-three-layer-utility-antiflash-bo24-v30.json) |
+| **Utility-60FPS-04** | [`v30-60fps-bo24-halftime-utility-economy-turnaround.webp`](../worklog/evidence/navigation-20261217/v30-60fps-bo24-halftime-utility-economy-turnaround.webp) | **Stage `v30` (`R142` BO24 60Hz)** | **`60.0 FPS` (`540`)** | **`9.00s`** | `7.29 MiB` | `R12->R13` 武器+道具商店 (`991047`) | [WL-20261217-P01](../worklog/2026-12-17.md#wl-20261217-p01) · [v30 JSON](../worklog/evidence/navigation-20261217/r142-three-layer-utility-antiflash-bo24-v30.json) |
 | **Match-60FPS-01** | [`v29-60fps-halftime-sideswap-r12-to-r13-pistol-entry.webp`](../worklog/evidence/navigation-20261215/v29-60fps-halftime-sideswap-r12-to-r13-pistol-entry.webp) | **Stage `v29` (`R141` BO24 60Hz)** | **`60.0 FPS` (`540`)** | **`9.00s`** | `8.66 MiB` | `R12->R13` 半场换边 (`969504`) | [WL-20261215-P02](../worklog/2026-12-15.md#wl-20261215-p02) · [v29 JSON](../worklog/evidence/navigation-20261215/r141-autonomous-bo24-full-match-v29.json) |
 | **Match-60FPS-02** | [`v29-60fps-minimap-casualty-autonomous-crossmap-retake.webp`](../worklog/evidence/navigation-20261215/v29-60fps-minimap-casualty-autonomous-crossmap-retake.webp) | **Stage `v29` (`R141` BO24 60Hz)** | **`60.0 FPS` (`540`)** | **`9.00s`** | `4.00 MiB` | 小地图伤亡跨区回防 (`959482`) | [WL-20261215-E02](../worklog/2026-12-15.md#wl-20261215-e02) · [v29 JSON](../worklog/evidence/navigation-20261215/r141-autonomous-bo24-full-match-v29.json) |
 | **Match-60FPS-03** | [`v29-60fps-economy-vandal-save-and-spectre-force-turnaround.webp`](../worklog/evidence/navigation-20261215/v29-60fps-economy-vandal-save-and-spectre-force-turnaround.webp) | **Stage `v29` (`R141` BO24 60Hz)** | **`60.0 FPS` (`510`)** | **`8.50s`** | `6.36 MiB` | `$2350` 半起翻盘保枪 (`939262`) | [WL-20261215-E02](../worklog/2026-12-15.md#wl-20261215-e02) · [v29 JSON](../worklog/evidence/navigation-20261215/r141-autonomous-bo24-full-match-v29.json) |

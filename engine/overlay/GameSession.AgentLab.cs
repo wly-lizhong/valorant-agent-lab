@@ -26,6 +26,7 @@ public partial class GameSession
     public int[] AgentLastTickAction => agentLastTickAction.ToArray();
     public bool AgentInteractHeld => agentAction.Length >= 9 && agentAction[8] == 1;
     public int AgentBuyCommand => agentAction.Length >= 10 ? agentAction[9] : 0;
+    public int AgentUtilityCommand => agentAction.Length >= 11 ? agentAction[10] : 0;
     public bool AgentFireHeld => fireHeld;
     public float LastTickAppliedDyaw { get; private set; }
     public float LastTickAppliedDpitch { get; private set; }
@@ -58,7 +59,10 @@ public partial class GameSession
         BannerTime = 0;
         wasReloading = false;
         AdsBlend = 0;
+        SetAbilityInHand(false, 0f);
+        Blind.SetProcess(false);
         Blind.Reset();
+        ClearSmokes();
         Countdown = 0;
         State = St.Running;
         CoachSuspended = true;
@@ -131,8 +135,10 @@ public partial class GameSession
         if (continuousLookDeg is { Length: 2 } lk && float.IsFinite(lk[0]) && float.IsFinite(lk[1]))
         {
             hasContinuousLook = true;
-            contWinDyaw = Mathf.Clamp(lk[0], -12.0f, 12.0f);
-            contWinDpitch = Mathf.Clamp(lk[1], -12.0f, 12.0f);
+            float maxWinYaw = config.IsUtilityMatch ? 38.0f : 12.0f;
+            float maxWinPitch = config.IsUtilityMatch ? 18.0f : 12.0f;
+            contWinDyaw = Mathf.Clamp(lk[0], -maxWinYaw, maxWinYaw);
+            contWinDpitch = Mathf.Clamp(lk[1], -maxWinPitch, maxWinPitch);
             contSubTick = Math.Clamp(explicitSubTick, 0, Math.Max(0, config.ActionRepeat - 1));
         }
         else
@@ -194,8 +200,10 @@ public partial class GameSession
                         float w = (config.ActionRepeat == 3 && contSubTick >= 0 && contSubTick < 3)
                             ? SmoothSubTickWeights[contSubTick]
                             : (1f / Math.Max(1, config.ActionRepeat));
-                        dy = Mathf.Clamp(contWinDyaw * w, -4.40f, 4.40f);
-                        dp = Mathf.Clamp(contWinDpitch * w, -4.40f, 4.40f);
+                        float maxTickYaw = config.IsUtilityMatch ? 13.80f : 4.40f;
+                        float maxTickPitch = config.IsUtilityMatch ? 6.60f : 4.40f;
+                        dy = Mathf.Clamp(contWinDyaw * w, -maxTickYaw, maxTickYaw);
+                        dp = Mathf.Clamp(contWinDpitch * w, -maxTickPitch, maxTickPitch);
                         contSubTick = Math.Min(contSubTick + 1, Math.Max(0, config.ActionRepeat - 1));
                     }
                     else
@@ -218,6 +226,7 @@ public partial class GameSession
                 }
             }
             _Process(1.0 / config.PhysicsHz);
+            Blind._Process(1.0 / config.PhysicsHz);
             viewmodel?.AgentTick(1.0 / config.PhysicsHz);
             foreach (var fx in World.GetChildren().OfType<CaValAim.Game.Fx.FxWorld>())
                 fx.AgentTick(1.0 / config.PhysicsHz);

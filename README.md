@@ -1,10 +1,10 @@
-# VALORANT Agent Lab — 纯视觉零真值全栈战术 FPS 具身智能体（零外部指令 BO24 整场自动模拟赛）
+# VALORANT Agent Lab — 纯视觉零真值全栈战术 FPS 具身智能体（三层战术道具、脊髓级视觉背闪与零外部指令 BO24 整场自动赛）
 
-**在 `CA-VAL-AIM`（Godot 4 + .NET 8）莲华古城（Lotus，`2,012.1 m²` 真实三维碰撞与弹道物理）上从零构建的端到端分层视觉战术智能体：运行期彻底取消任何外部任务指令注入（`external_round_task_intent_injected == 0`），严格仅消费人类玩家可见的 `280×150` 第一人称 RGB（含可见赛事计分板/经济买枪 HUD）、`224×224` 零敌标北向友军小地图与自身上一拍已执行 10D 动作/连续鼠标回执（`0` 外部角色/包点指派、`0` 外部 A\* 路点、`0` 后台特权坐标/速度/血量/信用点/盲区敌兵/爆能器位置真值、`0` 规则脱困介入），完整打通“全图视移解耦八向步法 -> 纯视觉急停锁头清点续行 -> 9D 攻防下包/架枪/盲寻拆包 -> 8 并发引擎在线 PPO 实弹对抗 -> 拟人连续 USB-HID 键鼠 `60Hz` 子帧平滑与 2D 阴影死角切角 -> Stage `v29` 零外部指令 BO24（13 胜制 + 第 12 局半场自动换边 + `12:12` 加时）`3v3` 多武器经济整场自动模拟赛（16 场 BO24 `100%` 全胜、`1,508` 发实弹 `0` 友伤）”。**
+**在 `CA-VAL-AIM`（Godot 4 + .NET 8）莲华古城（Lotus，`2,012.1 m²` 真实三维碰撞与弹道物理）上从零构建的端到端分层视觉战术智能体：运行期彻底取消任何外部任务指令注入（`external_round_task_intent_injected == 0`），严格仅消费人类玩家可见的 `280×150` 第一人称 RGB（含可见赛事计分板、`C/Q/E` 技能充能栏与 3D 视口飞来敌闪/烟/火）、`224×224` 零敌标北向友军小地图（实机 `spotted=null` `max_pixel_diff == 0`）与自身上一拍已执行 `11D` 动作/连续鼠标回执（`0` 外部角色/包点指派、`0` 外部 A\* 路点、`0` 后台特权坐标/速度/血量/信用点/技能余量/盲区敌兵/爆能器位置真值、`0` 规则脱困介入），完整打通“全图视移解耦八向步法 -> 纯视觉急停锁头清点续行 -> 9D 攻防下包/架枪/盲寻拆包 -> 8 并发引擎在线 PPO 实弹对抗 -> 拟人连续 USB-HID 键鼠 `60Hz` 子帧平滑与 2D 阴影死角切角 -> Stage `v29` 零外部指令 BO24 多武器经济整场自动赛 -> Stage `v30` 共享纯屏幕感知底座 + 三层战术道具（`C` 烟雾 / `E` 左右曲球闪 / `Q` 烈焰火球）与 `150–200ms` 脊髓级视觉背闪整场 BO24 自动模拟赛（48 局未见配对挑战 `95.83%` 较 `v29` 净增 `+33.33%`、16 场 BO24 `100%` 全胜、`303` 次技能施放 `0` 友闪/`0` 自闪/`0` 友火/`0` 裸露抓 Timing 阵亡）”。**
 
-[**浏览全部 18 段真 `60.0 FPS` / `20.0 FPS` 一镜到底零插帧实机演示画廊 ->**](docs/showcase/README.md) · [最新核查状态 (`STATUS.md`)](docs/worklog/STATUS.md) · [完整实验日志索引 (`R01–R141`)](docs/worklog/README.md) · [2026-12-15/17 `v29` BO24 整场自动赛记录](docs/worklog/2026-12-15.md#wl-20261215-e02)
+[**浏览全部 22 段真 `60.0 FPS` / `20.0 FPS` 一镜到底零插帧实机演示画廊 ->**](docs/showcase/README.md) · [**Stage `v30` 三层战术道具与脊髓背闪架构专著 ->**](docs/research/v30-three-layer-utility-architecture-20261217.md) · [最新核查状态 (`STATUS.md`)](docs/worklog/STATUS.md) · [完整实验日志索引 (`R01–R142`)](docs/worklog/README.md) · [2026-12-17 `v30` 五门全通记录](docs/worklog/2026-12-17.md#wl-20261217-e01)
 
-> **分支身份说明（独立战术与纯学习导航研发分支）**：当前分支包含 `R01–R141`（`v20 -> v22 -> v23 -> Stage N3 v24 -> Stage N4 v25 -> Stage N5 v27 -> Stage v28 60Hz Smooth HID + 2D Shadow Pie-Slice -> Stage v29 Zero-Intent BO24 Autonomous Full-Match`）完整神经网络策略源码、C# BO24 赛事经济与 `60Hz` 子帧平滑叠加层、评测配置、可移植交互预览启动器与自包含单元测试。大型 `.pt` 检查点按仓库资源约定存储于云服务器与本机忽略目录 `runs/`，不写入 Git 历史；Windows 正式录制分支 `windows-recorder` 默认入口仍保持规则 A 不变。
+> **分支身份说明（独立战术与纯学习导航研发分支）**：当前分支包含 `R01–R142`（`v20 -> v22 -> v23 -> Stage N3 v24 -> Stage N4 v25 -> Stage N5 v27 -> Stage v28 60Hz Smooth HID + 2D Shadow Pie-Slice -> Stage v29 Zero-Intent BO24 Autonomous Full-Match -> Stage v30 3-Layer Tactical Utility + Spinal Anti-Flash Reflex BO24`）完整神经网络策略源码、C# BO24 赛事经济/三技能物理/敌方突脸闪光与 `60Hz` 子帧平滑叠加层、评测配置、可移植交互预览启动器与自包含单元测试。大型 `.pt` 检查点按仓库资源约定存储于云服务器与本机忽略目录 `runs/`，不写入 Git 历史；Windows 正式录制分支 `windows-recorder` 默认入口仍保持规则 A 不变。
 
 ---
 
@@ -12,6 +12,7 @@
 
 | 战术能力层级 | 代表模型 / 轮次 | 核心观测与控制机制（全程 0 特权真值） | 独立留出评测硬门成绩 | `20Hz` 实时控制与 `60Hz` 丝滑度 |
 | --- | --- | --- | --- | --- |
+| **Stage `v30`：三层战术道具（`C`烟/`E`拐弯闪/`Q`火球）+ 脊髓级视觉背闪 BO24 自动赛** | [`v30` (`R142`)](src/valorant_lab/navigation/hierarchical_v30_utility.py) | **`0` 任务注入** + 8视窗×14头 `AutonomousUtilityMatchHudNet` + 3D色度正交敌闪检测 + **L1 武器优先余钱买道具大脑** + **L2 三道硬几何零误伤门** + **L3 `0.30s` 切枪横拉微控 & `180ms` P0 脊髓背闪旁路** | **48 局未见配对挑战 `46/48 (95.83%)`**（较同种子 `v29` `62.50%` **净增 `+33.33%`**，包后火球 **`12/12`**、敌闪反杀 **`12/12`**、**背闪免白 `12/12 = 100%`**）、**16 场 BO24 `16/16 (100%)` 全胜**（回合 `79.39%`、防守 `78.79%`）、**`303` 次施放 `0` 友闪/`0` 自闪/`0` 友火/`0` 抓Timing死**、**`310` 局经济 `100%` 合规**、**`148,015` 帧 14 头 HUD `99.974%`** | **跨 `446,823` 个 `60Hz` 子帧非闪避 `>4.5°` 跳变 `0` / 背闪 `>14.0°` 跳变 `0`**、抽搐率 **`0.0518%`**、急停精准 **`99.76%`**；`20Hz` 原速实时 **`7/8 (87.5%)`** @ **`19.81 Hz`**（`0` 审计错误） |
 | **Stage `v29`：零外部指令 BO24（13胜 + 半场换边）`3v3` 多武器经济整场自动模拟赛** | [`v29` (`R141`)](src/valorant_lab/navigation/hierarchical_v29_match.py) | **`0` 外部 `RoundTaskIntent` 注入** + 7子视窗×10头 `AutonomousMatchHudNet` + 无盲区友军小地图提取原位填灰 + 四层零友伤护盾 + 7模态 `AutonomousMatchCommanderNet` + 10D 存活保枪/四武器射速自适应 | **16 场 BO24 锦标赛 `16/16 (100.0%)` 全胜**（回合 `208/281 = 74.02%`，进攻 `80.13%`）、**`166,911` 帧 HUD `99.75%`**、**`337` 局买枪 `100%` 合规**、小队拾包接管 **`15/16 (93.75%)`**、小地图伤亡跨区回防 **`15/16 (93.75%)`**、**`1,508` 发实弹 `0` 友伤** | **跨 `538,860` 个 `60Hz` 子帧 `>4.5°` 跳变 `0` 次**、抽搐率 **`0.0473%`**、急停精准 **`99.80%`**；`20Hz` 原速连续 R12->R13 半场换边 **`8/8 (100%)`** @ **`19.91 Hz`** |
 | **Stage `v28`：拟人连续 HID 键鼠 `60Hz` 平滑底盘 + 2D 阴影死角切角 PPO** | [`v28` (`R139–R140`)](src/valorant_lab/navigation/hierarchical_v28_smooth.py) | 连续 `(dyaw, dpitch)` + Sigma-Delta USB-HID 计数 + C# `[0.32,0.36,0.32]` `60Hz` 子帧插值 + 本体运动学定位滤波 + 公开平面图 2D 阴影“近大远小”切角与拆包平视守口 | **N5 实弹 48 局 `45/48 (93.75%)`**（友军突破 `12/12`、交叉火力 `12/12`）、**死角老六 24 局 `22/24 (91.67%)`**（较 `v27` **`+33.34%`**）、N4 回归 **`23/24 (95.83%)`** | **抽搐率 `0.016%`（降 `322×`）**，`60Hz` `>4.5°` 跳变 **`0/130,953`**；实弹实时 **`13/16 (81.25%)`** @ **`19.98 Hz`**（防守/回防 `10/10`），推理 P95 **`29.41 ms`** |
 | **Stage N5：实弹活靶对抗 + 友军协同 + 在线 PPO** | [`v27` (`R138`)](src/valorant_lab/navigation/hierarchical_v26_ppo.py) | 三边阶跃 HUD 受击感知 + 青绿友军掩码 + BC-KL 信任域锚定 8 引擎在线 PPO + 单窗在途动作 Smith 预测补偿 | **48 局实弹胜率 `89.58%`**（较纯 BC `+14.58%`）、存活率 **`91.67%`**、**`K/D = 19.00`**（`3.03×` 基线）、N4 回归 **`23/24 (95.83%)`** | **`5/8 (62.50%)`** vs 纯 BC `0/8`，中位 **`19.98 Hz`**，`0` 审计错误 |
@@ -24,120 +25,145 @@
 
 ## 2. 主页精选真 `60.0 FPS`（`16.67ms` 逐物理帧零插帧）& `20.0 FPS` 实机闭环演示
 
-> **真物理帧率声明**：下方 `2.1–2.5` 五段 `v29` / `v28` 实机演示均在 Godot C# 引擎每拍 `16.67ms` 物理子步末尾直接捕获 `1:1` 原生帧（**`60.0 FPS`，`contiguous_60hz_ticks == true`，`0` 事后插帧**）；`2.6–2.7` 及[完整 18 段演示画廊](docs/showcase/README.md)其余历史阶段录像按 `20.0 FPS`（`50 ms/帧`）逐拍录制。Stage `v29` 运行期 `0` 外部任务指令注入，仅消费玩家可见屏幕与零敌标友军小地图。
+> **真物理帧率声明**：下方 `2.1–2.8` 及画廊共 10 段 `v30` / `v29` / `v28` 实机演示均在 Godot C# 引擎每拍 `16.67ms` 物理子步末尾直接捕获 `1:1` 原生帧（**`60.0 FPS`，`contiguous_60hz_ticks == true`，`0` 事后插帧**）；`2.9–2.10` 及[完整 22 段演示画廊](docs/showcase/README.md)其余历史阶段录像按 `20.0 FPS`（`50 ms/帧`）逐拍录制。Stage `v30` / `v29` 运行期 `0` 外部任务指令注入，仅消费玩家可见屏幕与零敌标友军小地图。
 
-### 2.1 [真 `60.0 FPS` `v29` BO24 半场自动换边] 一镜到底第 12 局防守收官 -> 半场自动互换（`DEF -> ATK`）-> 第 13 局 `$800` 手枪局轻甲突破（`9.00s` / `540` 连续物理帧）
+### 2.1 [真 `60.0 FPS` 同种子对照] `v29` 纯枪法直视敌闪全白阵亡 vs `v30` `180ms` 脊髓级 `60Hz` 甩头背闪免白瞬回爆头反杀（`3.00s` / `180` 连续物理帧）
+
+![Stage v29纯枪法直视敌方FlashOrb全白阵亡 vs Stage v30脊髓级180ms 60Hz丝滑甩头背闪免白并瞬回预瞄爆头反杀](docs/worklog/evidence/navigation-20261217/v30-60fps-paired-v29-blinded-vs-v30-antiflash-reflex-counterkill.webp)
+
+*▲ 同一留出敌闪突脸挑战种子（`seed=972116`）：左屏 `v29` 正面直视拐角飞出的冰青色 `FlashOrb` 被 `BlindOverlay` 全白致盲 `1.65s` 遭大拉击毙；右屏 `v30` 从 `280×150` 纯像素捕捉闪光球后绕过 L1/L2 直接触发第三层 P0 脊髓旁路，`200ms` 内按 `[0.32, 0.36, 0.32]` `60Hz` 丝滑转开 `136°`（单子帧 `<=12.24° <=14°`，`0` 外挂瞬移）达成 `Dodged` 零白屏，爆后瞬回预瞄角静止一发爆头反杀（敌闪突脸 12 局 **免全白率 `100.0%`、胜率由 `33.33%` 跃升至 `100.0%`**）！*
+
+### 2.2 [真 `60.0 FPS` `v30` 三层协同进攻突破] 掩体后 `C` 封烟隔绝远端交叉火力 -> `E` 拐弯曲球闪致盲死角老六 -> `0.30s` 瞬切步枪同步横拉爆头下包（`9.00s` / `540` 连续物理帧）
+
+![Stage v30 60FPS掩体后投掷C战术烟隔绝交叉火力与E曲球闪瞬爆致盲死角老六同步横拉清点下包](docs/worklog/evidence/navigation-20261217/v30-60fps-smoke-crossfire-curveball-popflash-swing-plant.webp)
+
+*▲ 全程 `0` 外部任务指令注入（`seed=971403`）：掩体后先投 `C` 相位体积烟（`4.1m` 球体）切断包点远端交叉枪线，再经 L2 `Gate L2-B/C` 实体墙厚校验零自闪向门后 `90°` 盲区投入 `E` 曲球闪，L3 微控制器在 `0.30s` 内极速重拔 `Vandal` 并在 `0.60s` 爆闪瞬间同步驱动横移键大拉爆头被闪白老六进点下包（跨 `303` 次技能施放 **`0` 友闪、`0` 自闪、`0` 裸露切道具阵亡**）。*
+
+### 2.3 [真 `60.0 FPS` `v30` 包后烈焰火球拒止强拆] 掩体后精确高抛 `Q` 火球覆盖爆能器（`3.40m` / `48 HP/s`）灼烧逼退双人强拆 + 静止急停收割（`8.05s` / `483` 连续物理帧）
+
+![Stage v30 60FPS包后守包掩体后精确高抛Q烈焰火球覆盖爆能器地面灼烧逼退双人强拆并急停收割](docs/worklog/evidence/navigation-20261217/v30-60fps-postplant-molly-denial-and-smoke-retake-defuse.webp)
+
+*▲ 未见包后双人掩护强拆挑战（`seed=971744`）：L2 `Gate L2-B` 在公开地图上反解过肩高抛三维重力弹道，L3 前 `0.25s` 随动锁角跨越引擎 `0.22s` 出手前摇使 `HotHands` 火球正中爆能器展开熔岩火圈，不露身逼退并灼烧强拆敌兵（专项胜率由纯枪法 `v29` `50.0%` 跃升至 **`12/12 = 100.0%`**，且跨全评测 **`TeamMollyDamage = 0.0, SelfMollyDamage = 0.0`**）。*
+
+### 2.4 [真 `60.0 FPS` `v30` BO24 半场武器+道具经济闭环] 第 12 局收官 -> 半场自动换边 -> 第 13 局武器优先+余钱补购技能 HUD 突破（`9.00s` / `540` 连续物理帧）
+
+![Stage v30 60FPS一镜到底BO24第12至13局半场自动换边与武器优先余钱补购技能HUD闭环](docs/worklog/evidence/navigation-20261217/v30-60fps-bo24-halftime-utility-economy-turnaround.webp)
+
+*▲ 一镜到底跨越第 12 -> 13 局（`seed=991047`）：底座 0 14 头赛事与 `C/Q/E` 技能 HUD 网络（在线 `148,015` 帧准确率 **`99.974%`**）实时感知半场换边与 `$800` 手枪局，L1 严格执行“枪甲绝对优先、余钱补购烟/火/闪”（`310/310` 局经济合规 **`100.0%`**，16 场完整 BO24 **`16/16 = 100.0%` 全胜**）。*
+
+### 2.5 [真 `60.0 FPS` `v29` BO24 半场自动换边] 一镜到底第 12 局防守收官 -> 半场自动互换（`DEF -> ATK`）-> 第 13 局 `$800` 手枪局轻甲突破（`9.00s` / `540` 连续物理帧）
 
 ![Stage v29 60FPS一镜到底第12局防守收官至第13局半场自动攻防互换与800信用点手枪局轻甲突破](docs/worklog/evidence/navigation-20261215/v29-60fps-halftime-sideswap-r12-to-r13-pistol-entry.webp)
 
 *▲ 全程 `0` 外部任务指令注入（`seed=969504`）：第 12 局防守结算后引擎自动触发半场攻防互换并重置 `$800` 手枪局；`AutonomousMatchHudNet` 纯视觉感知阵营翼板由 `DEF` 翻转为 `ATK` 与 `BUY PHASE` 横幅，自动清空旧回合空间/位姿记忆、购入 `Light Shield ($400)` 并持 `Classic` 随队突破（16 场 BO24 **`16/16 = 100.0%` 全胜**，`20Hz` 原速半场换边 **`8/8 = 100.0%`**）。*
 
-### 2.2 [真 `60.0 FPS` `v29` 小地图伤亡自主跨区回防] 捕捉异侧队友阵亡蓝紫 `×` -> 自主横穿连接区回防 -> 急停清点与纯 3D 视觉寻包拆包（`9.00s` / `540` 连续物理帧）
+### 2.6 [真 `60.0 FPS` `v29` 小地图伤亡自主跨区回防] 捕捉异侧队友阵亡蓝紫 `×` -> 自主横穿连接区回防 -> 急停清点与纯 3D 视觉寻包拆包（`9.00s` / `540` 连续物理帧）
 
 ![Stage v29 60FPS零外部指令防守小地图队友阵亡驱动自主跨区回防与纯3D视觉寻包拆包获胜](docs/worklog/evidence/navigation-20261215/v29-60fps-minimap-casualty-autonomous-crossmap-retake.webp)
 
 *▲ 无任何外部包点或角色指令（`seed=959482`）：驻防 A 区期间通过 `PublicMinimapTeamTracker` 在零敌标小地图上识别 B 点队友阵亡蓝紫 `×` 与 `SPIKE PLANTED` 横幅，自主切入 `DEF_RETAKE` 横穿连接区突入 B 点，急停爆头清除守包敌兵（全部 `353` 回合 `1,508` 发实弹 **`0` 友伤**），再纯视觉锁定地面 `SpikeFx` 平视守口完成 `7.0s` 拆包（专项胜率 **`15/16 = 93.75%`**）。*
 
-### 2.3 [真 `60.0 FPS` `v29` 半起翻盘与存活保枪] `$2350` 自主购入 `Spectre + 轻甲` 翻盘 -> 跨入下局 `BuyPhase` 保留存活武器零废买（`8.50s` / `510` 连续物理帧）
-
-![Stage v29 60FPS跨回合2350半起Spectre冲锋枪短点翻盘与下一回合存活保留武器零重复购买](docs/worklog/evidence/navigation-20261215/v29-60fps-economy-vandal-save-and-spectre-force-turnaround.webp)
-
-*▲ 一镜到底跨越第 4 -> 5 局（`seed=939262`）：`$2350` 半起局纯视觉读取信用点自主购入 `Spectre ($1600) + Light Shield ($400)` 以 4 连发静止短点（`Spectre` 急停精准率 **`288/288 = 100.0%`**）赢下回合；进入下一局 `BuyPhase` 后识别手中存活保留武器与护甲，严格输出 `BUY=NONE` 零浪费重买（`337` 回合经济买枪合规率 **`100.00%`**）。*
-
-### 2.4 [真 `60.0 FPS` 同种子对照] `v27` 离散档位阶梯抖动阵亡 vs `v28` `60Hz` 拟人连续鼠标死角切角反杀（`3.40s` / `204` 连续物理帧）
+### 2.7 [真 `60.0 FPS` 同种子对照] `v27` 离散档位阶梯抖动阵亡 vs `v28` `60Hz` 拟人连续鼠标死角切角反杀（`3.40s` / `204` 连续物理帧）
 
 ![Stage v27离散抖动阵亡 vs v28 60Hz连续鼠标丝滑死角切角反杀同屏对照与实时角速度示波器](docs/worklog/evidence/navigation-20261215/v28-60fps-paired-v27-jitter-vs-v28-smooth-livefire.webp)
 
 *▲ 同一留出死角蹲守老六题 `v28_pie_ev_att_A_000` + 底部实时 `60Hz dyaw` 角速度示波器：左屏 `v27` 离散 `9×9` 偏航呈锯齿脉冲且贴内墙冒进被击毙；右屏 `v28` 依托 `[0.32, 0.36, 0.32]` `60Hz` 子帧插值（`>4.5°` 跳变 **`0` 次**、抽搐率 **`0.016%` 降低 `322` 倍**）沿远端墙“近大远小”丝滑切角，露头即停爆头反杀老六（未见死角 24 局胜率 `58.33% -> 91.67%`）。*
 
-### 2.5 [真 `60.0 FPS` `v28` 零特权阴影切角] 2D 阴影边界“近大远小”主动搜角 -> 秒停爆头老六 -> `4.0s` 下包清场（`9.00s` / `540` 连续物理帧）
+### 2.8 [真 `60.0 FPS` `v28` 零特权阴影切角] 2D 阴影边界“近大远小”主动搜角 -> 秒停爆头老六 -> `4.0s` 下包清场（`9.00s` / `540` 连续物理帧）
 
 ![Stage v28 60FPS零特权2D阴影边界死角切角反杀老六与下包守包全流程](docs/worklog/evidence/navigation-20261215/v28-60fps-blind-corner-pieslice-counterkill.webp)
 
 *▲ 全程 `0` 敌方位置真值：右栏金色扇区为 `PublicShadowMapClearer` 在公开 `160×160` 静态平面图上实时投射的 2D 可见多边形，品红射线为开启中的未见阴影前沿切线；智能体外摆拉开切角半径揪出墙后深蹲实弹老六瞬时急停击毙，随后平滑进点下包并反杀回防敌军。*
 
-### 2.6 [Stage N3 纯视觉排点 (`v24`)] 官方留出 3-Bot 多角度连续排点 + `100%` 反向急停锁头 + 无缝续行（`15.00s` @ `20.0 FPS`）
+### 2.9 [Stage N3 纯视觉排点 (`v24`)] 官方留出 3-Bot 多角度连续排点 + `100%` 反向急停锁头 + 无缝续行（`15.00s` @ `20.0 FPS`）
 
 ![Stage N3 纯视觉连续清除3名守角与晃身敌人并无缝续行抵达终点](docs/showcase/media/hero-02-v24-multi-angle-clear-headlock-continue.webp)
 
 *▲ 官方留出评测题 `n3_eval_003_b3`（小地图零敌标）：沿途连续遭遇横向晃身（`jiggle`）、定点架枪（`hold`）与远端晃身共 3 名敌兵，每次均先触发纯本体反向急停（`< 1.485 m/s` 精准阈值内射击占比 `100.0%`）爆头清除，清敌后俯仰角自动归平并无缝交接导航抵达终点。*
 
-### 2.7 [Stage `v23` 视移解耦底盘] 架枪锁定咽喉口八向横拉探点 + 拐角出口自动预瞄切角（`9.25s` @ `20.0 FPS`）
+### 2.10 [Stage `v23` 视移解耦底盘] 架枪锁定咽喉口八向横拉探点 + 拐角出口自动预瞄切角（`9.25s` @ `20.0 FPS`）
 
 ![Stage v23 视移解耦八向全向横移架枪与拐角自动预瞄](docs/showcase/media/hero-01-v23-omnidirectional-gaze-decoupled.webp)
 
 *▲ 运行期 `0` 外部 A\*：前两段将准星持续钉死在 A 主道咽喉口（`hold_point`，行进全程平均准星误差仅 `1.30°`），脚下独立输出 `A / WA / SA / D / SD` 八向横移探点与退回掩体；第三段切换 `auto` 模式利用公开三尺度子目标曲率提前预瞄 A 树屋拐角出口切角到位。*
 
-> **更多实机动态演示**：包括 **`v28` `60FPS` 拆包同时抬头平视架死咽喉口反杀续拆**、**同种子 `v25` 纯 BC vs `v27` 在线 PPO 实弹同屏对照**、Stage N5 青绿友军突破与 `1v2` 双线交叉火力架枪、`55HP` 无甲 + `25s` 极限读秒残局回防、Stage N4 跨区盲寻续拆及 `v22` 隔薄横墙外摆与全图长距换令，请点击查看 **[`docs/showcase/README.md`（完整 18 段高清 WebP 画廊）](docs/showcase/README.md)**。
+> **更多实机动态演示**：包括 **`v29` `60FPS` `$2350` `Spectre` 半起翻盘与下局存活保枪零废买**、**`v28` `60FPS` 拆包同时抬头平视架死咽喉口反杀续拆**、**同种子 `v25` 纯 BC vs `v27` 在线 PPO 实弹同屏对照**、Stage N5 青绿友军突破与 `1v2` 双线交叉火力架枪、`55HP` 无甲 + `25s` 极限读秒残局回防、Stage N4 跨区盲寻续拆及 `v22` 隔薄横墙外摆与全图长距换令，请点击查看 **[`docs/showcase/README.md`（完整 22 段高清 WebP 画廊）](docs/showcase/README.md)**。
 
 ---
 
-## 3. 全栈零真值分层系统架构
+## 3. 全栈零真值三层分级控制与脊髓旁路系统架构（详见 [`v30` 架构专著](docs/research/v30-three-layer-utility-architecture-20261217.md)）
 
 ```mermaid
 flowchart TD
-    subgraph PUB["严格公开玩家输入边界 (0 外部任务指令注入 / 0 后台坐标 / 0 速度与经济真值 / 0 敌方红点)"]
-        RGB["280x150 第一人称 RGB + 可见 BO24 赛事计分板/经济买枪 HUD"]
-        MM["224x224 北向友军小地图 (敌方 spotted = null 零红点)"]
-        PREV["自身上一拍已执行 10D 动作与连续 look_deg 回执"]
+    subgraph BASE0["底座 0 · 共享纯屏幕感知与本体状态底座 (0 特权真值 / 0 外部任务指令 / 敌点 spotted=null, max_pixel_diff == 0)"]
+        RGB["280x150 第一人称 RGB 画面<br/>(顶部计分板 + 3D 视口 [20:130,:] + 底部 C/Q/E 技能栏 [134:148,82:124])"]
+        MM["224x224 仅友军北向小地图<br/>(敌方强制 spotted=null 零红点)"]
+        PREV["自身上一拍已执行 11D 动作与 60Hz look_deg 回执"]
+
+        HUD14["AutonomousUtilityMatchHudNet<br/>(8 独立子视窗 × 14 头纯像素解码: 14.8万在线帧 99.974%, 4技能头 100%)"]
+        VIS3D["FirstPersonVisualUtilityDetector + VisualUtilityPerceptionNet<br/>(3D 色度正交: 冰青敌闪 FlashOrb / 紫灰体积烟 / 赤红熔岩火圈 / 绯红敌轮廓)"]
+        TEAM["PublicMinimapTeamTracker + KinematicMinimapPoseFilter<br/>(友军青点/橙环/蓝紫阵亡×/金包提取 + 2px 填灰 + <2.1ms GPU 自定位滤波)"]
+        PROP["ProprioCombatTrackerV28 + RoundVisualSpikeAndHudNet<br/>(纯本体动力学急停积分 + 单窗 Smith 预测补偿 + 纯 3D SpikeFx 寻包)"]
     end
 
-    subgraph CMD["v29 零外部指令整场赛事感知与自主战术指挥层"]
-        HUDNET["AutonomousMatchHudNet (7 视窗 × 10 头纯视觉阵营/阶段/经济/存活/枪械/爆能器识别, 99.75%)"]
-        TEAM["PublicMinimapTeamTracker (友军青点/橙环/蓝紫阵亡×/金包提取 + 2px 地板灰原位修复 + 半场换边记忆重置)"]
-        MAC["AutonomousMatchCommanderNet (7 模态自主攻防/拾包接管/跨区回防指挥 + 10D 存活保枪滚动投票买枪)"]
+    subgraph L1["第一层 (顶层 · 秒/事件级) · 宏观战略大脑 Layer1MacroStrategyBrain"]
+        ECON["武器优先 + 余钱买道具商店策略<br/>compute_optimal_v30_economy_and_utility_buy (310/310 局 100% 合规)"]
+        CMDNET["MacroUtilityCommanderNet (60D Actor-Critic)<br/>跨区转点/回防 · 随队拾包接管 · 存活保枪 · 7 类高层技能触发意图 (WHEN & WHICH)"]
     end
 
-    subgraph SPATIAL["高层空间滤波与零特权 2D 阴影切角层 (0 运行期 A*)"]
-        LOC["融合 GPU 小地图自定位 + KinematicMinimapPoseFilter (0 单帧 >0.45m 跳变)"]
-        SUB["160x160 GlobalTopologicalSubgoalNetV2 (1.5m / 4.0m / 8.0m 局部峰值 DSNT + clear_head)"]
-        SHAD["PublicShadowMapClearer (公开平面图 2D 视线多边形 + 近大远小远墙外摆 + 门廊唇口切线保持)"]
+    subgraph L2["第二层 (中层 · 200–500ms 空间几何级) · 空间、视线与投掷安全规划层 Layer2SpatialLineupSafetyPlanner"]
+        TOPO["GlobalTopologicalSubgoalNetV2 (0 运行期 A*) + PublicShadowMapClearer (2D 阴影近大远小切角)"]
+        G2A["硬门 Gate L2-A · 掩体安全与交火否决门 (视野见敌/受击/拆下包立即否决 -> 0/303 裸露抓Timing死)"]
+        G2B["硬门 Gate L2-B · 公开平面图 3D 弹道与 50 束左右曲球轨迹求解器 (相位烟俯仰 + 高抛火球 + 拐角闪弧线)"]
+        G2C["硬门 Gate L2-C · 零友闪 / 零自闪 / 零友火硬安全门 (实体墙厚校验 + 友军通视/前冲外推否决 -> 0 误伤)"]
     end
 
-    subgraph CHASSIS["v23 视移解耦全向步法 + HumanInputStabilizer 防抽搐包络"]
-        LOOK["双意图 LookSpec 解析器 (直道全向起步 / 阴影死角切角 / 拆包平视守口)"]
-        NAV23["ConvLSTM + 36 维旋转协变双意图控制头 + 150ms/250ms 保持与 0ms 松键急停"]
+    subgraph L3["第三层 (底层 · 20Hz->60Hz 毫秒运动与本能反射级) · 运动连招与脊髓反射底盘 Layer3MotorAndReflexChassis"]
+        REFLEX["脊髓级反射控制器 ② · VisualAntiFlashReflexController (最高抢占优先级 P0, 150–200ms)<br/>纯视觉捕捉敌方 FlashOrb -> 绕过 L1/L2 直接抢占 -> 60Hz [0.32,0.36,0.32] 丝滑甩头 136° 背闪免白 -> 爆后瞬回爆头"]
+        COMBO["肌肉记忆连招微控制器 ① · UtilityComboMicroController (~0.85–1.15s)<br/>掩体急停瞄点 -> 单帧投掷+0.25s前摇随动锁角 -> 0.30s瞬切步枪 -> 0.60s闪爆同步横拉 (遇敌探头 0ms 紧急中断!)"]
+        RIFLE["全向步法与四层零友伤急停射击底盘<br/>v23 视移解耦八向步法 + HumanInputStabilizer + 四层零友伤护盾 + TacticalDuelActorCriticNetV28 + C# 60Hz HID 输出"]
     end
 
-    subgraph PERCEPT["v24 / v25 纯视觉交战与爆破回合感知层 (FP32 TorchScript 融合)"]
-        COMBAT["VisualCombatControllerNet (75x140 7通道 FPN + 64x64 准星中央凹 + GRU160)"]
-        PROPRIO["ProprioCombatTracker (纯本体动作积分速度估计 + 反向急停门控 + 在途连续视角 Smith 预测)"]
-        ROUND["RoundVisualSpikeAndHudNet (3D 地面发光 SpikeFx 寻包/拾包 + 可见读条/提示 HUD 识别)"]
-    end
+    ACT11["11D 离散动作向量 (3,3,3,9,9,2,2,2,2, 9买枪/买技能, 5手持/投掷技能) + 连续 60Hz look_deg"]
 
-    subgraph RL["Stage N5 / v28 / v29 四层零友伤多武器射速控制与连续 USB-HID 60Hz 子帧输出层"]
-        VITAL["PublicVisualVitalityTracker + 四层零友伤护盾 (3D Z-buffer 祖母绿包络 + 2D 小地图射界锥, 1508 发 0 友伤)"]
-        PPO["TacticalDuelActorCriticNetV28 (364 维公开状态残差 Actor-Critic + 四类武器脉冲/短点射速自适应)"]
-        HID["ContinuousHIDMouseController (Sigma-Delta USB-HID mouse_dx/dy + C# [0.32,0.36,0.32] 60Hz 子帧插值 + 10D 买枪输出)"]
-    end
+    RGB --> HUD14
+    RGB --> VIS3D
+    RGB --> PROP
+    MM --> TEAM
+    PREV --> PROP
+    PREV --> TEAM
 
-    RGB --> HUDNET --> MAC
-    MM --> TEAM --> LOC --> SUB --> SHAD --> LOOK --> NAV23
-    TEAM --> MAC
-    MAC --> SUB
-    MAC --> LOOK
-    RGB --> COMBAT --> PROPRIO
-    RGB --> ROUND
-    RGB --> VITAL
-    TEAM --> VITAL
-    PREV --> PROPRIO
-    PREV --> LOC
-    PREV --> NAV23
-    NAV23 --> PPO
-    PROPRIO --> PPO
-    ROUND --> PPO
-    VITAL --> PPO
-    SHAD --> PPO
-    MAC --> HID
-    PPO --> HID
+    HUD14 --> ECON
+    HUD14 --> CMDNET
+    TEAM --> CMDNET
+    VIS3D --> CMDNET
+
+    CMDNET --> TOPO
+    CMDNET --> G2A --> G2B --> G2C
+
+    VIS3D ==>|"P0 毫秒级脊髓旁路抢占!"| REFLEX
+    G2C -->|"SafeUtilityLineupPlan"| COMBO
+    TOPO --> RIFLE
+    PROP --> RIFLE
+    ECON --> ACT11
+    REFLEX ==> ACT11
+    COMBO --> ACT11
+    RIFLE --> ACT11
 ```
+
+| 架构层级 | 时间尺度 / 优先级 | 核心职责边界 | 对应源码类（[`hierarchical_v30_utility.py`](src/valorant_lab/navigation/hierarchical_v30_utility.py)） |
+| --- | --- | --- | --- |
+| **底座 0：共享纯屏幕感知与本体底座** | 每拍 `50ms`（`< 1.8ms` 融合推理） | 8 独立子视窗 × 14 头赛事/技能 HUD 解码、3D 视口冰青敌闪/烟/火色度正交检测、零敌标友军小地图追踪原位填灰、纯本体运动学滤波与速度积分 | `AutonomousUtilityMatchHudNet` · `FirstPersonVisualUtilityDetector` · `PublicMinimapTeamTracker` · `KinematicMinimapPoseFilter` |
+| **第一层（顶层）：宏观战略大脑** | 秒 / 事件级（`BuyPhase` + `>= 0.8s` 技能间隔） | 跨区转点/回防/拾包接管战略调度、**武器优先 + 余钱买道具经济学**（`C=$150, Q=$200, 2nd E=$250`）、7 类高层技能触发意图（`WHEN & WHICH`） | `Layer1MacroStrategyBrain` · `MacroUtilityCommanderNet` · `compute_optimal_v30_economy_and_utility_buy` |
+| **第二层（中层）：空间与三道硬安全规划层** | `200–500ms` 空间几何级（`< 0.2ms`） | 三尺度拓扑子目标与 2D 阴影“近大远小”切角；对所有技能请求依次执行 **`Gate L2-A`（防裸露抓 Timing）、`Gate L2-B`（公开地图三维弹道与 50 束曲球弧线求解）、`Gate L2-C`（零友闪/零自闪/零友火硬否决）** | `Layer2SpatialLineupSafetyPlanner` · `SafeUtilityLineupPlan` · `GlobalTopologicalSubgoalNetV2` · `PublicShadowMapClearer` |
+| **第三层（底层）：运动连招与脊髓反射底盘** | `20Hz` 决策 -> C# `60Hz`（`16.67ms` 子帧） | **P0 脊髓旁路**：敌闪突脸 `150–200ms` 绕过 L1/L2 丝滑甩头 `136°` 背闪免白并瞬回爆头；**P1 连招微控**：掩体瞄点 -> `0.25s` 前摇锁角投掷 -> `0.30s` 拔枪 -> `0.60s` 闪爆横拉；**P2 步枪底盘**：八向步法、急停点射与四层零友伤护盾 | `VisualAntiFlashReflexController` · `UtilityComboMicroController` · `ContinuousHIDMouseController` · `HumanInputStabilizer` |
 
 ### 严格信息隔离与防作弊工程红线
 
-1. **零外部任务指令注入与物理级小地图敌标净空**：Stage `v29` 运行期彻底移除外部 `RoundTaskIntent`（`external_round_task_intent_injected == 0`），攻防身份、半场第 13 局换边、买枪配装、跟随突破/拾取掉落爆能器与异侧跨区回防 `100%` 由屏幕像素自主推导；C# [`FullMatchGameplayMode.cs`](engine/overlay/FullMatchGameplayMode.cs) 与 [`TacticalGameplayMode.cs`](engine/overlay/TacticalGameplayMode.cs) 强制对敌方传入 `spotted: null`，`PublicShadowMapClearer` **仅读取公开 `160×160` 静态地图地板掩码**计算几何视线遮挡前沿。
-2. **未知包位纯视觉回防、掉落包接管与四层零友伤纪律**：跨区回防与队友阵亡掉包接管均不接收任何 `spike_world_pos` 真值，策略仅凭小地图公开友军伤亡/金包图标与第一人称 3D `SpikeFx` 自主寻包；融合 3D Z-buffer 祖母绿友军全身包络与 2D 小地图无条件射界锥，在 `353` 个 `3v3` 实弹回合、`1,508` 发击发中达成 **`0` 友军误伤**。
-3. **纯本体动力学急停、定位滤波与受击感知**：策略不读取引擎 `velocity`、`position`、`hp`、`credits` 或 `damage_taken` 数值；急停时机与小地图运动学滤波完全由 `ProprioCombatTracker` 对自身历史动作做阻尼动力学积分驱动，受击压力由 HUD 边缘三边同时阶跃对比度提取（对赤陶砂岩墙面 `0.0` 误报）。
-4. **反奖励作弊与拟人平滑硬门审计**：除考核整场 BO24 胜率外，同步强制审计 **高频抽搐率 `<= 0.10%`（`v29` 实测 `0.0473%`、`v28` 实测 `0.016%`）**、**`60Hz` 单帧视角跳变 `> 4.5°` 为 `0`（`v29` 实测 `0 / 538,860`）**、**经济买枪合规率 `100.0%`（`337/337`）**、**四武器急停精准射击占比 `99.80%`** 与 **`0` 友军误伤**。
+1. **零外部任务指令注入与物理级小地图敌标净空**：Stage `v30` / `v29` 运行期彻底移除外部 `RoundTaskIntent`（`external_round_task_intent_injected == 0`），攻防身份、第 13 局半场换边、武器+技能配装、跟随突破/拾取掉落爆能器、异侧跨区回防、三技能投掷与敌闪规避 `100%` 由屏幕像素自主推导；C# [`FullMatchGameplayMode.cs`](engine/overlay/FullMatchGameplayMode.cs) 强制对敌方传入 `spotted: null`（实机敌兵贴脸晃身 12 帧小地图 `max_pixel_diff == 0`）。
+2. **零友伤、零友闪、零自闪、零友火与零裸露抓 Timing 纪律**：`Layer2SpatialLineupSafetyPlanner` 通过三道硬安全几何门配合四层零友伤枪口护盾，在 `v30` 全评测 **`303` 次技能施放与 `1,228` 发实弹射击中达成 `0` 友军误伤、`0.0` 友/自火球灼烧、`0` 友/自曲球全白、`0` 裸露切道具阵亡**。
+3. **纯本体动力学急停、定位滤波与色度正交视觉感知**：策略不读取引擎 `velocity`、`position`、`hp`、`credits`、`smoke_charges` 或敌方 `FlashOrb` 坐标；急停时机与小地图运动学滤波完全由 `ProprioCombatTracker` 对自身历史动作积分驱动，敌方突脸闪光球完全从 `280×150` 第一人称视口提取。
+4. **反奖励作弊与拟人 `60Hz` 平滑硬门审计**：同步强制审计 **高频抽搐率 `<= 0.10%`（`v30` 实测 `0.0518%`、`v29` `0.0473%`、`v28` `0.016%`）**、**`60Hz` 非闪避单子帧转角 `> 4.5°` 为 `0`（`v30` `0 / 446,823`）**、**脊髓背闪手腕单子帧转角 `> 14.0°` 为 `0`（峰值 `12.24°`，彻底杜绝 `180°` 外挂式瞬移）**、**经济合规率 `100.0%`（`310/310`）** 与 **急停精准射击率 `99.76%`**。
 
 ---
 
@@ -153,6 +179,14 @@ flowchart TD
 | **Stage N5：`v27` (`R137–R138`)**<br/>实弹对抗 + 友军协同 + 8 引擎在线 PPO | 未见实弹对抗 48 局配对 A/B + N4 回归 24 局 + 实弹实时 8 局（共 80 局 + 48 局基线对照） | **实弹 48 局胜率 `43/48 = 89.58%`**（友军突破 **`12/12`**、残血读秒 **`11/12`**、实弹偷袭回防 **`11/12`**、交叉火力 `9/12`），N4 回归 **`23/24 = 95.83%`** | 存活率 **`91.67%`**，**`K/D = 19.00` (`76/4`)**，急停精准射击 **`99.19%`**；实弹实时 **`5/8 (62.50%)`** @ **`19.98 Hz`**，`0` 审计错误 | [WL-20261211-E05](docs/worklog/2026-12-11.md#wl-20261211-e05) · [证据 JSON](docs/worklog/evidence/navigation-20261211/r137-r138-livefire-ppo-tactical-closed-loop-v27.json) |
 | **Stage `v28` (`R139–R140`)**<br/>拟人连续 HID 键鼠 `60Hz` 平滑 + 2D 阴影死角切角 PPO | 盲区老六 24 局配对 A/B + N5 实弹 48 局 + N4 24 局 + 导航 82 局 + 实弹实时 16 局（共 194 局 + 24 局配对基线） | **N5 实弹 `45/48 = 93.75%`**（友军突破 **`12/12`**、交叉火力 **`12/12`**）、**盲区老六 `22/24 = 91.67%`**（vs `v27` `14/24 = 58.33%`）、N4 `23/24`、导航 `80/82`（减速复核 `81/82`） | **抽搐率 `0.016%`（降 `322×`）**，`60Hz` `>4.5°` 跳变 **`0/130,953`**（峰值 `4.32°`），定位 `>0.45m` 跳变 **`0`**，急停精准射击 **`100.0%`**；实弹实时 **`13/16 (81.25%)`** @ **`19.98 Hz`** / P95 **`29.41 ms`** | [WL-20261215-E01](docs/worklog/2026-12-15.md#wl-20261215-e01) · [证据 JSON](docs/worklog/evidence/navigation-20261215/r139-r140-continuous-smooth-pieslice-ppo-v28.json) |
 | **Stage `v29` (`R141_v29`)**<br/>零外部指令 BO24（13胜 + 半场换边）`3v3` 多武器经济整场自动赛 | 16 场完整 BO24（281 回合）+ 32 局小队接管/小地图跨区回防 + 盲区老六 24 局 + `20Hz` 原速半场换边 8 组（共 353 回合，`0` 任务注入） | **BO24 整场胜率 `16/16 = 100.0%`**（回合 `208/281 = 74.02%`，进攻 `80.13%`）、半场换边 **`16/16`**、小队拾包接管 **`15/16 (93.75%)`**、小地图伤亡跨区回防 **`15/16 (93.75%)`**、盲区老六保留 **`22/24 (91.67%)`** | **`166,911` 帧 HUD 识别 `99.75%`**，**`337` 局经济买枪 `100%` 合规**（`133` 局保枪 `0` 重买），四武器急停精准 **`99.80%` (`1,505/1,508`)**，**`0` 友军误伤**；`538,860` 个 `60Hz` 子帧 `>4.5°` 跳变 **`0`**（抽搐率 **`0.0473%`**），`20Hz` 实时半场换边 **`8/8 (100%)`** @ **`19.91 Hz`** | [WL-20261215-E02](docs/worklog/2026-12-15.md#wl-20261215-e02) · [WL-20261215-P02](docs/worklog/2026-12-15.md#wl-20261215-p02) · [证据 JSON](docs/worklog/evidence/navigation-20261215/r141-autonomous-bo24-full-match-v29.json) |
+| **Stage `v30` (`R142_v30`)**<br/>三层战术道具（`C`烟/`E`拐弯闪/`Q`火球）+ `180ms` 脊髓级视觉背闪 BO24 自动赛 | 48 局未见战术道具与敌闪同种子 `v30` vs `v29` 配对消融 + 16 场完整 BO24（262 回合）+ `20Hz` 原速实时 8 组（全程 `0` 任务注入，`spotted=null`） | **48 局未见挑战 `46/48 = 95.83%`**（vs 同种子 `v29` `30/48 = 62.50%`，**净增 `+33.33%`**：包后火球 **`12/12`**、敌闪反杀 **`12/12`**、**背闪免白 `12/12 = 100%`**）；**16 场 BO24 `16/16 = 100.0%` 全胜**（回合 **`208/262 = 79.39%`**、防守 **`78.79% [+12.39%]`**、半场换边 **`16/16`**） | **`148,015` 帧 14 头 HUD `99.974%`**（4 技能头 **`100%`**），**`310/310` 局经济 `100%` 合规**，**`303` 次施放 `0` 友闪/`0` 自闪/`0` 友火/`0` 自火/`0` 抓Timing阵亡**，急停精准 **`99.76%` (`1,225/1,228`)**，`0` 友伤；`446,823` 个 `60Hz` 子帧非闪避 `>4.5°` 跳变 **`0`** / 背闪 `>14.0°` 跳变 **`0`**（抽搐率 **`0.0518%`**），`20Hz` 实时 **`7/8 (87.5%)`** @ **`19.81 Hz`** | [架构专著](docs/research/v30-three-layer-utility-architecture-20261217.md) · [WL-20261217-E01](docs/worklog/2026-12-17.md#wl-20261217-e01) · [证据 JSON](docs/worklog/evidence/navigation-20261217/r142-three-layer-utility-antiflash-bo24-v30.json) |
+
+### Stage `v29`（纯枪法 `10D`）vs Stage `v30`（三层战术道具 + 脊髓视觉背闪 `11D`）48 局未见高压场景同种子配对消融总表
+
+| 对比策略版本 | 48 局未见挑战总胜率 | 正交交叉火力 `crossfire` | `90°` 深死角老六 `deep_corner` | 包后双人强拆 `postplant_rush` | 敌闪突脸大拉 `enemy_flash` | 敌闪免全白率 (`Dodged`) | 友/自误闪 & 友/自误烧 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `v29` 纯枪法 BO24 基线（`10D`, `R141`） | `30/48 (62.50%)` | `11/12 (91.67%)` | `9/12 (75.00%)` | `6/12 (50.00%)` | `4/12 (33.33%)` | `3/12 (25.00%)` | — |
+| **`v30` 三层战术道具 + 脊髓背闪（`11D`, `R142`）** | **`46/48 (95.83%, +33.33%)`** | **`11/12 (91.67%)`** | **`11/12 (91.67%, +16.67%)`** | **`12/12 (100.0%, +50.00%)`** | **`12/12 (100.0%, +66.67%)`** | **`12/12 (100.0%, +75.00%)`** | **`0 / 303 (0.00%)`** |
 
 ### Stage N4 -> N5 -> `v28` 同分布实弹对抗与 `60Hz` 操控丝滑度进化总表
 
@@ -164,7 +198,7 @@ flowchart TD
 
 ---
 
-## 5. 八大核心算法与系统工程突破（R01–R141 实证沉淀）
+## 5. 九大核心算法与系统工程突破（R01–R142 实证沉淀）
 
 1. **终端死区掩码隔离与自回归多头梯度解耦（`R98–R130`）**
    - **问题归因**：到达圈内（`<= 0.4586m`）残留的 `20,696` 个终端 `NOOP` 停车帧通过共享表示反向外溢至进近包络，引发 `0.5009m` 处早停及转向残差猎振。
@@ -190,6 +224,9 @@ flowchart TD
 8. **零外部指令 BO24 整场纯屏幕 HUD/友军小地图状态推断与四层零友伤多武器协同架构（`v29`，`R141`）**
    - **问题归因**：真实整场 BO24 对局无任何外部脚本告知攻防身份、第 13 局半场换边、信用点买枪预算或敌方主攻包点，且小地图渲染友军青点/阵亡标记会污染模板自定位，多队友同向冲锋与包后驻守更极易发生走火友伤。
    - **工程解法**：构建 7 子视窗 × 10 头 `AutonomousMatchHudNet`（`166,911` 在线帧准确率 **`99.75%`**）驱动跨回合/半场记忆自动重锚定与 `337/337`（`100%`）零废买存活保枪经济决策；`PublicMinimapTeamTracker` 先无盲区提取友军青点/橙环/蓝紫阵亡 `×`/金包再做 `2px` 地板灰原位修复，自主触发掉落包拾取接管、非共线大夹角（`107°–131°`）交叉火力守包与异侧跨区回防；结合 3D Z-buffer 祖母绿全身包络与 2D 小地图无条件射界锥四层护盾，在 **16 场 BO24 `16/16 (100%)` 全胜**与 **`1,508` 发四类武器实弹击发**中实现 **`0` 友军误伤**。
+9. **三层战术道具（`C` 烟雾 / `E` 拐弯闪 / `Q` 烈焰火球）零误伤安全几何规划与 `150–200ms` 脊髓级视觉背闪旁路架构（`v30`，`R142`）**
+   - **问题归因**：纯步枪模型在正交双线交叉火力、`90°` 深死角老六、包后双人掩护强拆与敌方突脸闪光球大拉四大高压场景中存在物理级天花板；但直接把技能动作交给单层端到端网络极易引发裸露枪线切道具暴毙、闪白队友/自己、烧伤友军与买道具挤占主战步枪预算。
+   - **工程解法**：构建与[架构专著](docs/research/v30-three-layer-utility-architecture-20261217.md) `1:1` 同构的“底座 0（14 头赛事/技能 HUD `99.974%` + 3D 色度正交敌闪检测）+ 第一层（武器优先余钱买道具 `310/310 = 100%` 合规 + 7 类高层技能意图）+ 第二层（`Gate L2-A` 掩体防抓 Timing + `Gate L2-B` 公开地图高抛弹道与 50 束左右曲球弧线求解 + `Gate L2-C` 实体墙厚与友军前冲外推零友闪/零自闪/零友火硬否决）+ 第三层（`0.25s` 前摇锁角与 `0.30s` 瞬切步枪爆闪横拉微控制器 ① + 绕过 L1/L2 的 `200ms` `60Hz` `136°` 手腕甩头背闪免白瞬回反杀脊髓旁路 ②）”，在 **48 局未见配对挑战将胜率从 `v29` 的 `62.50%` 拉升至 `95.83%`（`+33.33%`，背闪免白 `100%`、包后火球 `12/12`）**，并在 **16 场 BO24 `16/16 (100%)` 全胜与 `303` 次技能施放中达成 `0` 友闪、`0` 自闪、`0` 友火、`0` 裸露切道具阵亡**。
 
 ---
 
@@ -199,13 +236,14 @@ flowchart TD
 
 | 分支名称 | 分支职责与包含内容 | 默认运行入口边界 |
 | --- | --- | --- |
-| [`wly_tactical_match_v29_20261215`](https://github.com/wly-lizhong/valorant-agent-lab/tree/wly_tactical_match_v29_20261215)<br/>[`wly_tactical_smooth_v28_20261215`](https://github.com/wly-lizhong/valorant-agent-lab/tree/wly_tactical_smooth_v28_20261215)<br/>[`wly_tactical_closed_loop_20261211`](https://github.com/wly-lizhong/valorant-agent-lab/tree/wly_tactical_closed_loop_20261211)<br/>[`wly_navigation_direct_goal_20261210`](https://github.com/wly-lizhong/valorant-agent-lab/tree/wly_navigation_direct_goal_20261210) | **全栈纯学习导航、战术闭环与零外部指令 BO24 整场自动赛源码分支**：包含 `v22 -> v23 -> v24(N3) -> v25(N4) -> v26/v27(N5 PPO) -> v28(60Hz Smooth HID + 2D Shadow Pie-Slice) -> v29(Zero-Intent BO24 Full-Match)` 全部 PyTorch 策略与实时客户端、C# BO24 赛事经济与 `60Hz` 子帧平滑叠加层、评测配置、可移植交互预览脚本与自包含单元测试 | 可移植预览入口 `scripts/preview_tactical_match_v29.py`（权重按需通过 `VALAB_PREVIEW_DIR` 挂载，不入 Git） |
-| [`main`](https://github.com/wly-lizhong/valorant-agent-lab/tree/main) | **GitHub 默认主页与共享证据分支**：提供技术作品集主页（置顶 Stage `v29` 零外部指令 BO24 真 `60.0 FPS` 逐物理帧 `.webp` 实机演示）、`docs/showcase/` 18 段演示画廊、`docs/worklog/` 完整实验记录与脱敏证据 JSON | 保留原有基础环境源码不变 |
-| [`windows-recorder`](https://github.com/wly-lizhong/valorant-agent-lab/tree/windows-recorder) | **Windows 原生录制与兼容试玩分支**：提供真人示范/纠错接管录制器与规则 A 兼容导航入口，同步共享 18 段 `60.0 FPS` 演示画廊与工作记录 | `start_windows.cmd` 录制器与 `start_map_navigation.cmd` 默认规则 A 保持不变 |
+| [`wly_tactical_utility_v30_20261217`](https://github.com/wly-lizhong/valorant-agent-lab/tree/wly_tactical_utility_v30_20261217)<br/>[`wly_tactical_match_v29_20261215`](https://github.com/wly-lizhong/valorant-agent-lab/tree/wly_tactical_match_v29_20261215)<br/>[`wly_tactical_smooth_v28_20261215`](https://github.com/wly-lizhong/valorant-agent-lab/tree/wly_tactical_smooth_v28_20261215)<br/>[`wly_tactical_closed_loop_20261211`](https://github.com/wly-lizhong/valorant-agent-lab/tree/wly_tactical_closed_loop_20261211)<br/>[`wly_navigation_direct_goal_20261210`](https://github.com/wly-lizhong/valorant-agent-lab/tree/wly_navigation_direct_goal_20261210) | **全栈纯学习导航、三层战术道具、脊髓级视觉背闪与零外部指令 BO24 整场自动赛源码分支**：包含 `v22 -> v23 -> v24(N3) -> v25(N4) -> v26/v27(N5 PPO) -> v28(60Hz Smooth HID + 2D Shadow Pie-Slice) -> v29(Zero-Intent BO24 Full-Match) -> v30(3-Layer Tactical Utility + Spinal Anti-Flash Reflex BO24)` 全部 PyTorch 策略与实时客户端、C# BO24 赛事经济/`11D` 三技能与敌闪叠加层、评测配置、可移植交互预览脚本与自包含单元测试 | 可移植预览入口 `scripts/preview_tactical_utility_v30.py`（权重按需通过 `VALAB_PREVIEW_DIR` 挂载，不入 Git） |
+| [`main`](https://github.com/wly-lizhong/valorant-agent-lab/tree/main) | **GitHub 默认主页与共享证据分支**：提供技术作品集主页（置顶 Stage `v30` 三层战术道具与脊髓背闪真 `60.0 FPS` 逐物理帧 `.webp` 实机演示）、`docs/research/` 架构专著、`docs/showcase/` 22 段演示画廊、`docs/worklog/` 完整实验记录与脱敏证据 JSON | 保留原有基础环境源码不变 |
+| [`windows-recorder`](https://github.com/wly-lizhong/valorant-agent-lab/tree/windows-recorder) | **Windows 原生录制与兼容试玩分支**：提供真人示范/纠错接管录制器与规则 A 兼容导航入口，同步共享 `v30` 架构专著、22 段 `60.0 FPS` 演示画廊与工作记录 | `start_windows.cmd` 录制器与 `start_map_navigation.cmd` 默认规则 A 保持不变 |
 
 ### 6.2 核心源码与单测文件直达
 
 - **神经网络策略与实时控制栈**：
+  - Stage `v30` 共享纯屏幕 14 头 HUD/3D 色度正交敌闪感知底座、L1 武器优先余钱买道具战略大脑、L2 三道硬几何零误伤门、L3 `0.30s` 切枪爆闪横拉微控与 `180ms` P0 脊髓级视觉背闪 `11D` 整场策略：[`src/valorant_lab/navigation/hierarchical_v30_utility.py`](src/valorant_lab/navigation/hierarchical_v30_utility.py) · [架构专著](docs/research/v30-three-layer-utility-architecture-20261217.md)
   - Stage `v29` 零外部指令 BO24 赛事 HUD 十头识别、无盲区友军小地图提取原位填灰、四层零友伤护盾、7模态自主指挥与 10D 多武器经济整场策略：[`src/valorant_lab/navigation/hierarchical_v29_match.py`](src/valorant_lab/navigation/hierarchical_v29_match.py)
   - Stage `v28` 拟人连续 USB-HID 鼠标控制、运动学定位滤波、防抽搐包络、零特权 2D 阴影死角切角与 364D 在线 PPO：[`src/valorant_lab/navigation/hierarchical_v28_smooth.py`](src/valorant_lab/navigation/hierarchical_v28_smooth.py)
   - Stage N5 在线 PPO + 三边阶跃生存感知 + 单窗 Smith 预测 + GPU `<1ms` 自定位：[`src/valorant_lab/navigation/hierarchical_v26_ppo.py`](src/valorant_lab/navigation/hierarchical_v26_ppo.py)
@@ -213,26 +251,27 @@ flowchart TD
   - Stage N3 双流 FPN/中央凹纯视觉锁敌与纯本体反向急停控制器：[`src/valorant_lab/navigation/hierarchical_v24.py`](src/valorant_lab/navigation/hierarchical_v24.py)
   - Stage `v23` 显式双意图 `LookSpec` 视移解耦全向八方步法底盘：[`src/valorant_lab/navigation/hierarchical_v23.py`](src/valorant_lab/navigation/hierarchical_v23.py)
   - Stage `v22` 全图 `160×160` 局部峰值三尺度子目标分层导航：[`src/valorant_lab/navigation/hierarchical_v22.py`](src/valorant_lab/navigation/hierarchical_v22.py)
-- **Godot C# BO24 整场赛事经济、`60Hz` 子帧平滑与实弹对抗引擎叠加层**：
-  - BO24（13胜制 + 第12局半场自动换边 + `12:12` 加时）信用点经济、10D 买枪商店、四类武器弹道与 `3v3` 小队战术状态机：[`engine/overlay/FullMatchGameplayMode.cs`](engine/overlay/FullMatchGameplayMode.cs) · [`engine/overlay/AgentBridge.cs`](engine/overlay/AgentBridge.cs)
-  - `[0.32, 0.36, 0.32]` `60Hz` 子帧连续视角插值、爆能器 `4.0s` 安装 / `7.0s (3.5s 半程)` 拆包、实弹活靶、青绿友军推进与零敌标小地图隔离：[`engine/overlay/TacticalGameplayMode.cs`](engine/overlay/TacticalGameplayMode.cs) · [`engine/overlay/RealtimeActionSchedule.cs`](engine/overlay/RealtimeActionSchedule.cs) · [`engine/overlay/AgentBridge.Navigation.cs`](engine/overlay/AgentBridge.Navigation.cs) · [`engine/overlay/AgentBridge.Realtime.cs`](engine/overlay/AgentBridge.Realtime.cs) · [`engine/overlay/GameSession.AgentLab.cs`](engine/overlay/GameSession.AgentLab.cs)
-  - 玩家可见 BO24 计分板/阵营翼板/信用点买枪栏、回合倒计时、拆下包进度条与受击红边渐变 HUD：[`engine/overlay/PlayerHud.cs`](engine/overlay/PlayerHud.cs)
+- **Godot C# BO24 整场赛事经济、`11D` 三技能与敌闪反制、`60Hz` 子帧平滑与实弹对抗引擎叠加层**：
+  - 固定英雄三技能（`C` 体积烟 / `E` 左右曲球闪 / `Q` 烈焰火球）真实三维弹道与误伤审计、敌方拐角冰青 `FlashOrb` 反制与 `11D` 商店协议：[`engine/overlay/FullMatchGameplayMode.Utility.cs`](engine/overlay/FullMatchGameplayMode.Utility.cs) · [`configs/tactical_utility_match_v1.json`](configs/tactical_utility_match_v1.json)
+  - BO24（13胜制 + 第12局半场自动换边 + `12:12` 加时）信用点经济、买枪商店、四类武器弹道与 `3v3` 小队战术状态机：[`engine/overlay/FullMatchGameplayMode.cs`](engine/overlay/FullMatchGameplayMode.cs) · [`engine/overlay/AgentBridge.cs`](engine/overlay/AgentBridge.cs)
+  - `[0.32, 0.36, 0.32]` `60Hz` 子帧连续视角插值、确定性视觉时钟、爆能器 `4.0s` 安装 / `7.0s (3.5s 半程)` 拆包、实弹活靶、青绿友军推进与零敌标小地图隔离：[`engine/overlay/TacticalGameplayMode.cs`](engine/overlay/TacticalGameplayMode.cs) · [`engine/overlay/RealtimeActionSchedule.cs`](engine/overlay/RealtimeActionSchedule.cs) · [`engine/overlay/AgentBridge.Navigation.cs`](engine/overlay/AgentBridge.Navigation.cs) · [`engine/overlay/AgentBridge.Realtime.cs`](engine/overlay/AgentBridge.Realtime.cs) · [`engine/overlay/GameSession.AgentLab.cs`](engine/overlay/GameSession.AgentLab.cs)
+  - 玩家可见 BO24 计分板/阵营翼板/信用点买枪栏、底部 `C/Q/E` 技能充能与品红手持施法栏、回合倒计时、拆下包进度条与受击红边渐变 HUD：[`engine/overlay/PlayerHud.cs`](engine/overlay/PlayerHud.cs)
 - **可移植本机交互预览启动器、云端评测管线与自包含单元测试**：
-  - 交互预览（支持 `--check-ui` / `--smoke-step`）：[`scripts/preview_tactical_match_v29.py`](scripts/preview_tactical_match_v29.py) · [`scripts/preview_tactical_smooth_v28.py`](scripts/preview_tactical_smooth_v28.py) · [`scripts/preview_tactical_ppo_v26.py`](scripts/preview_tactical_ppo_v26.py) · [`scripts/preview_tactical_round_v25.py`](scripts/preview_tactical_round_v25.py) · [`scripts/preview_tactical_combat_v24.py`](scripts/preview_tactical_combat_v24.py) · [`scripts/preview_hierarchical_v23.py`](scripts/preview_hierarchical_v23.py)
-  - Stage `v29` 16 并发 V100 训练/四门闭环评测与真 `60.0 FPS` 实机录制管线：[`scripts/v29_pipeline_cloud.py`](scripts/v29_pipeline_cloud.py) · [`scripts/record_v29_60fps_showcase_cloud.py`](scripts/record_v29_60fps_showcase_cloud.py)
-  - 无外部 `.pt` 权重依赖的零特权观测隔离、友军小地图提取填灰、存活保枪经济投票、半场自动换边重置、`60Hz` 连续 HID 鼠标封顶与全栈网络往返单元测试：[`tests/test_tactical_v29_match.py`](tests/test_tactical_v29_match.py) · [`tests/test_tactical_v28_smooth.py`](tests/test_tactical_v28_smooth.py) · [`tests/test_tactical_v23_to_v26.py`](tests/test_tactical_v23_to_v26.py) · [`tests/test_navigation_hierarchical_v22.py`](tests/test_navigation_hierarchical_v22.py)
+  - 交互预览（支持 `--check-ui` / `--smoke-step`）：[`scripts/preview_tactical_utility_v30.py`](scripts/preview_tactical_utility_v30.py) · [`scripts/preview_tactical_match_v29.py`](scripts/preview_tactical_match_v29.py) · [`scripts/preview_tactical_smooth_v28.py`](scripts/preview_tactical_smooth_v28.py) · [`scripts/preview_tactical_ppo_v26.py`](scripts/preview_tactical_ppo_v26.py) · [`scripts/preview_tactical_round_v25.py`](scripts/preview_tactical_round_v25.py) · [`scripts/preview_tactical_combat_v24.py`](scripts/preview_tactical_combat_v24.py) · [`scripts/preview_hierarchical_v23.py`](scripts/preview_hierarchical_v23.py)
+  - Stage `v30` / `v29` V100 训练/五门闭环评测与真 `60.0 FPS` 实机录制管线：[`scripts/v30_pipeline_cloud.py`](scripts/v30_pipeline_cloud.py) · [`scripts/record_v30_60fps_showcase_cloud.py`](scripts/record_v30_60fps_showcase_cloud.py) · [`scripts/v29_pipeline_cloud.py`](scripts/v29_pipeline_cloud.py) · [`scripts/record_v29_60fps_showcase_cloud.py`](scripts/record_v29_60fps_showcase_cloud.py)
+  - 无外部 `.pt` 权重依赖的零特权观测隔离、三层安全几何门（`Gate L2-A/B/C`）、武器优先买道具经济、脊髓级 `60Hz` 背闪手腕封顶、半场自动换边重置与全栈网络往返单元测试（共 24 项）：[`tests/test_tactical_v30_utility.py`](tests/test_tactical_v30_utility.py) · [`tests/test_tactical_v29_match.py`](tests/test_tactical_v29_match.py) · [`tests/test_tactical_v28_smooth.py`](tests/test_tactical_v28_smooth.py) · [`tests/test_tactical_v23_to_v26.py`](tests/test_tactical_v23_to_v26.py) · [`tests/test_navigation_hierarchical_v22.py`](tests/test_navigation_hierarchical_v22.py)
 
 ### 6.3 快速运行自包含架构单元测试与交互预览
 
 ```bash
-# 1. 检出完整 BO24 自动模拟赛研发分支并运行自包含单元测试（无需下载大型 .pt 权重即可在 CPU 上秒级验证全部契约与网络往返）
-git clone -b wly_tactical_match_v29_20261215 https://github.com/wly-lizhong/valorant-agent-lab.git
+# 1. 检出完整 Stage v30 三层战术道具与脊髓背闪 BO24 研发分支并运行 24 项自包含单元测试（无需下载大型 .pt 权重即可在 CPU 上秒级验证全部契约与网络往返）
+git clone -b wly_tactical_utility_v30_20261217 https://github.com/wly-lizhong/valorant-agent-lab.git
 cd valorant-agent-lab
-python -m pytest tests/test_navigation_hierarchical_v22.py tests/test_tactical_v23_to_v26.py tests/test_tactical_v28_smooth.py tests/test_tactical_v29_match.py -q
+python -m pytest tests/test_navigation_hierarchical_v22.py tests/test_tactical_v23_to_v26.py tests/test_tactical_v28_smooth.py tests/test_tactical_v29_match.py tests/test_tactical_v30_utility.py -q
 
-# 2. 在已配置模型检查点目录（VALAB_PREVIEW_DIR）与 Godot 引擎的机器上启动 Stage v29 零外部指令 BO24 整场自动赛交互预览
-python scripts/preview_tactical_match_v29.py --check-ui
-python scripts/preview_tactical_match_v29.py
+# 2. 在已配置模型检查点目录（VALAB_PREVIEW_DIR）与 Godot 引擎的机器上启动 Stage v30 三层战术道具 + 脊髓背闪 BO24 交互预览
+python scripts/preview_tactical_utility_v30.py --check-ui
+python scripts/preview_tactical_utility_v30.py
 ```
 
 - **算力与存储分工规范**：遵循 [`AGENTS.md`](AGENTS.md) 与 [服务器资源约定](docs/server-resources.md)，多进程渲染采样、模型训练、全量三维闭环评估与真 `60.0 FPS` `.webp` 采集均在 Linux V100 云服务器隔离目录执行；低配 Windows 本机仅承担轻量单测、原生窗口交互预览与人工示范采集。
