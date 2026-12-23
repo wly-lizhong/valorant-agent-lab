@@ -1,0 +1,79 @@
+{
+  "schema": "v31-genuine-60fps-multimap-3d-showcase-manifest-v1",
+  "checkpoint": "checkpoint-tactical-multimap-3d-v31.pt",
+  "checkpoint_sha256": "1291d20432da8bc4d39d4adebcf3e0bedd32f865a06ac93683d01504fedb05a5",
+  "maps_showcased": [
+    "ascent",
+    "bind",
+    "haven",
+    "lotus"
+  ],
+  "single_unified_checkpoint": true,
+  "external_map_id_injected": 0,
+  "external_round_task_intent_injected": 0,
+  "physics_hz": 60,
+  "post_hoc_interpolated_frames": 0,
+  "clips": [
+    {
+      "file": "v31-60fps-ascent-3d-heaven-smoke-and-elevation-preaim-entry.webp",
+      "frames_60hz": 324,
+      "first_tick": 0,
+      "last_tick": 323,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 5.4,
+      "effective_fps": 60.0,
+      "resolution": "920x360",
+      "size_mib": 4.19,
+      "sha256": "12995f9ca7a2996db7141b1f3c6c322b4986af02f362044246f0383a466a33d8",
+      "map": "ascent",
+      "seed": 1030481
+    },
+    {
+      "file": "v31-60fps-bind-hookah-curveball-and-window-jump-drop-clear.webp",
+      "frames_60hz": 495,
+      "first_tick": 0,
+      "last_tick": 494,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 8.25,
+      "effective_fps": 60.0,
+      "resolution": "920x360",
+      "size_mib": 7.44,
+      "sha256": "7fb8879b63e08063de944484c89e4e26f6ee5086f0bdc156f17d00d3e6a4bcfe",
+      "map": "bind",
+      "seed": 1011073
+    },
+    {
+      "file": "v31-60fps-haven-3site-abc-split-and-crossmap-utility-retake.webp",
+      "frames_60hz": 510,
+      "first_tick": 0,
+      "last_tick": 509,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 8.5,
+      "effective_fps": 60.0,
+      "resolution": "920x360",
+      "size_mib": 7.16,
+      "sha256": "9b9c016a26c36b22d977e7bf6f318aee76f064df7cd6e704def667438737a4fb",
+      "map": "haven",
+      "seed": 1031332
+    },
+    {
+      "file": "v31-60fps-lotus-revolving-door-and-multimap-bo24-halftime.webp",
+      "frames_60hz": 402,
+      "first_tick": 1,
+      "last_tick": 402,
+      "contiguous_60hz_ticks": true,
+      "post_hoc_interpolated_frames": 0,
+      "duration_sec": 6.7,
+      "effective_fps": 60.0,
+      "resolution": "960x360",
+      "size_mib": 6.42,
+      "sha256": "bea79346a41980c98b23d2249de6aa78bb264fbac05a8230c5269153497fde08",
+      "map": "lotus+ascent",
+      "seed_left": 1010000,
+      "seed_right": 1070047
+    }
+  ]
+}
