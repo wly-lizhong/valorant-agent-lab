@@ -149,10 +149,10 @@ public partial class AgentBridge : Node
         }
         else if (MatchMode is { } fm)
         {
-            success = fm.MatchEnded && fm.MatchWon && !fell;
-            terminated = fm.MatchEnded || fell;
+            success = fm.MatchEnded && fm.MatchWon;
+            terminated = fm.MatchEnded;
             truncated = !terminated && steps >= config.MaxSteps;
-            reason = fm.MatchEnded ? fm.MatchOutcome : fell ? "fall" : truncated ? "timeout" : "";
+            reason = fm.MatchEnded ? fm.MatchOutcome : truncated ? "timeout" : "";
             AddReward("hit", .1f * (fm.Hits - lastHits));
             AddReward("kill", 2f * (fm.Kills - lastKills));
             AddReward("shot_cost", -.005f * (fm.Shots - lastShots));

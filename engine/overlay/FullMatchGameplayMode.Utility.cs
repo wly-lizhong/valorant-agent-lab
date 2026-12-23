@@ -284,6 +284,7 @@ public sealed partial class FullMatchGameplayMode
         }
 
         var gs = (GameSession)G;
+        if (TryApplyMultiMapUtilityChallenge(gs, kind)) return;
         string site = npcAttackTargetSite == "B" ? "B" : "A";
 
         if (kind is "crossfire_heavy" or "deep_corner_heavy")
@@ -763,12 +764,18 @@ public sealed partial class FullMatchGameplayMode
     {
         var gs = (GameSession)G;
         var hDir = new Vector3(dir.X, 0f, dir.Z);
+        float hLen = Mathf.Max(0.20f, new Vector2(dir.X, dir.Z).Length());
         hDir = hDir.LengthSquared() > 1e-5f ? hDir.Normalized() : new Vector3(0f, 0f, -1f);
         float pitchDeg = Mathf.RadToDeg(Mathf.Asin(Mathf.Clamp(dir.Y, -0.95f, 0.95f)));
-        // Omen/Controller phased smoke deployment range strictly determined by player's physical aim yaw & pitch:
-        float range = Mathf.Clamp(11.0f + 1.25f * pitchDeg, 3.5f, 26.0f);
-        var rawTarget = new Vector3(from.X + hDir.X * range, gs.PlayerFeet.Y, from.Z + hDir.Z * range);
-        flightSec = Mathf.Clamp(range / 36.0f, 0.16f, 0.44f);
+        // Omen/Controller 3D phased smoke deployment: preserves exact Lotus horizontal range while reaching elevated 3D Heaven/Tower platforms!
+        float maxR = IsLegacyLotusLayout ? 26.0f : 42.0f;
+        float slope = IsLegacyLotusLayout ? 1.25f : 1.45f;
+        float range = Mathf.Clamp(11.0f + slope * pitchDeg, 3.5f, maxR);
+        float estY = (IsLegacyLotusLayout && Mathf.Abs(pitchDeg) < 9.5f)
+            ? gs.PlayerFeet.Y
+            : Mathf.Clamp(from.Y + dir.Y * (range / hLen) - 1.05f, gs.PlayerFeet.Y - 6.5f, gs.PlayerFeet.Y + 6.5f);
+        var rawTarget = new Vector3(from.X + hDir.X * range, estY, from.Z + hDir.Z * range);
+        flightSec = Mathf.Clamp(range / 36.0f, 0.16f, 0.48f);
         return SafeFloor(rawTarget);
     }
 
@@ -885,7 +892,7 @@ public sealed partial class FullMatchGameplayMode
             if (landedOnFloor || mp.Age >= 2.0f)
             {
                 mp.Vis?.Remove();
-                float refY = SpikePlanted ? SpikeWorldPos.Y : gs.PlayerFeet.Y;
+                float refY = IsLegacyLotusLayout ? (SpikePlanted ? SpikeWorldPos.Y : gs.PlayerFeet.Y) : mp.Pos.Y;
                 SpawnMollyBurnZone(SafeFloor(new Vector3(mp.Pos.X, refY, mp.Pos.Z)));
                 activeMollyProjectiles.RemoveAt(i);
             }
@@ -955,7 +962,7 @@ public sealed partial class FullMatchGameplayMode
                         en.FlushedFromMolly = true;
                         EnemiesFlushedByMolly++;
                         Vector3 escapePt;
-                        if (IsAttacker && SpikePlanted)
+                        if (IsLegacyLotusLayout && IsAttacker && SpikePlanted)
                         {
                             escapePt = SafeFloor(en.AssignedSite == "B"
                                 ? new Vector3(-44.4f, -0.95f, 16.8f)

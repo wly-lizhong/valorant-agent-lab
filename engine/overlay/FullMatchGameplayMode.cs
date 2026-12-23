@@ -48,10 +48,12 @@ public sealed class FullMatchSpec
     public bool ForceEntryAllyEarlyAmbush { get; set; } = false; // For Gate V29-3 unseen casualty/dropped-spike takeover stress test
     public string? StartSpikePlantedSite { get; set; }     // "A" | "B" | null (fast PostPlant/Settlement HUD dataset coverage)
     public bool StartFriendlySpikeDropped { get; set; } = false; // Fast dropped-Spike HUD dataset coverage
-    public string? UtilityChallengeKind { get; set; }      // "" | "crossfire_heavy" | "deep_corner_heavy" | "postplant_rush_defuse" | "enemy_flash_push"
+    public string? UtilityChallengeKind { get; set; }      // "" | "crossfire_heavy" | "deep_corner_heavy" | "postplant_rush_defuse" | "enemy_flash_push" | "revolving_door_flank"
     public int? StartSmokeCharges { get; set; }            // Optional targeted test override (0..1)
     public int? StartMollyCharges { get; set; }            // Optional targeted test override (0..1)
     public int? StartFlashCharges { get; set; }            // Optional targeted test override (0..2)
+    public string? MapKey { get; set; }                    // Quarantined C# world selector ("lotus"|"ascent"|"bind"|"haven"); NEVER exposed to Agent!
+    public string? EvalNav3DScenario { get; set; }         // Quarantined Gate V31-2 3D nav/pre-aim setup; NEVER exposed to Agent!
 }
 
 /// <summary>
@@ -122,7 +124,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
     }
 
     readonly AgentConfig config;
-    readonly MapSpot spot;
+    MapSpot spot;
     FullMatchSpec spec = new();
     BotNav? navGrid;
 
@@ -305,17 +307,13 @@ public sealed partial class FullMatchGameplayMode : MovementMode
     public static bool IsInsideRect(Vector3 feet, Rect2 r) =>
         feet.X >= r.Position.X && feet.X <= r.End.X && feet.Z >= r.Position.Y && feet.Z <= r.End.Y;
 
-    public string WhichPlantZone(Vector3 feet)
-    {
-        if (IsInsideRect(feet, LotusSiteA)) return "A";
-        if (IsInsideRect(feet, LotusSiteB)) return "B";
-        return "";
-    }
+    public string WhichPlantZone(Vector3 feet) => WhichMultiMapPlantZone(feet);
 
     protected override void Setup() { }
 
     public void ResetMatch()
     {
+        SyncActiveSpotWithSession();
         ClearRoundEntities();
         BuildBothSiteFloorBrackets();
 
@@ -338,6 +336,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         CrossMapRetakesTriggered = CrossMapRetakesWon = 0;
         roundHistory.Clear();
         ResetUtilityMatchCounters();
+        ResetMultiMapMatchCounters();
 
         MatchEnded = MatchWon = false;
         MatchOutcome = "";
@@ -375,7 +374,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
             SurvivedLastRound = false;
         }
 
-        navGrid ??= BotNav.For($"lotus:{G.Solid.Count}", G.Solid, spot.StartFeet);
+        navGrid ??= BotNav.For($"v31:{spot.Key}:{G.Solid.Count}", G.Solid, CurrentLayout is { } laySeed ? SafeFloor(laySeed.PlantSpots["A"][0]) : spot.StartFeet);
         StartRound(isHalftimeTransition: false);
     }
 
@@ -422,7 +421,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
             EmissionEnergyMultiplier = 0.6f,
             ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
         };
-        foreach (var rect in new[] { LotusSiteA, LotusSiteB })
+        foreach (var rect in ActiveSiteRectangles())
         {
             Vector3[] corners =
             {
@@ -464,6 +463,8 @@ public sealed partial class FullMatchGameplayMode : MovementMode
             ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
             CullMode = BaseMaterial3D.CullModeEnum.Disabled,
         };
+
+        if (TryBuildMultiMapBuyBarriers(mat)) return;
 
         (Vector3 Pos, Vector3 Size)[] specs = IsAttacker
             ? new[]
@@ -550,6 +551,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         RecentDamageFlash = 0f;
         playerStartedOppositePlantedSite = false;
         InitRoundUtilityState();
+        ResetMultiMapRoundTrackers();
 
         if (RoundNumber == spec.HalftimeAfter + 1)
         {
@@ -564,6 +566,8 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         RoundStartCredits = MyCredits;
         RoundStartWeapon = startGun;
         RoundStartShield = startSh;
+
+        if (TryStartMultiMapRound(gs, startGun, startSh)) return;
 
         // Choose NPC round plans (strictly internal to NPC bots, NEVER exposed to Agent!)
         npcAttackTargetSite = !string.IsNullOrWhiteSpace(spec.ForceNpcTargetSite)
@@ -645,6 +649,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
             PlaceSpikeOnFloor(pPos, pSite, byPlayer: false);
         }
         ApplyUtilityChallengeSetupIfConfigured();
+        ApplyEvalNav3DScenarioIfConfigured(gs);
         UpdateZoneFlags();
     }
 
@@ -963,6 +968,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
     {
         if (Phase != MatchPhase.BuyPhase) return;
         var gs = (GameSession)G;
+        if (TryEnforceMultiMapBuyBarrier(gs)) return;
         var f = gs.PlayerFeet;
         bool clamped = false;
         if (IsAttacker)
@@ -1035,6 +1041,11 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         {
             PlantsCompletedByTeam++;
             if (byPlayer) PlantsCompletedByPlayer++;
+        }
+        if (TryHandleMultiMapSpikePlanted(floorPos, siteKey)) return;
+
+        if (IsAttacker)
+        {
             // Trigger enemy defenders to rotate and retake planted site (verified 3x3 ground floor)!
             Vector3 sitePt = siteKey == "B" ? SafeFloor(new Vector3(-47.4f, -0.95f, 19.0f)) : SafeFloor(new Vector3(2.2f, 0f, 4.6f));
             foreach (var e in enemies)
@@ -1087,6 +1098,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         AuditRoundEconomyAtBarrierDrop();
         Phase = MatchPhase.RoundActive;
         PhaseTimeLeft = spec.RoundTimeS;
+        if (TryHandleMultiMapRoundActiveStarted()) return;
 
         if (IsAttacker)
         {
@@ -1171,7 +1183,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
             if (Phase == MatchPhase.RoundActive && b.IsSpikeCarrier && !SpikePlanted)
             {
                 string zKey = WhichPlantZone(b.Body.Feet);
-                if (zKey != "")
+                if (zKey != "" && (IsLegacyLotusLayout || FlatDist(b.Body.Feet, b.AnchorPos) <= 2.6f || b.Path == null || b.PathIdx >= b.Path.Count))
                 {
                     b.KneelingAction = true;
                     b.Body.Crouched = true;
@@ -1237,6 +1249,8 @@ public sealed partial class FullMatchGameplayMode : MovementMode
             b.Body._Process(dt);
             return;
         }
+
+        MaybeAssistBindHookahNpcDrop(b);
 
         if (b.Path != null && b.PathIdx < b.Path.Count)
         {
@@ -1516,8 +1530,10 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         InDefuseRange = Phase == MatchPhase.PostPlant && !IsAttacker && SpikePlanted && !SpikeDefused && !SpikeDetonated
             && FlatDist(feet, SpikeWorldPos) <= DefuseMaxRange;
 
+        AuditMultiMap3DTelemetryAndHalftime((GameSession)G);
+
         // Track Round 13 Halftime Side-Swap spatial behavior audit!
-        if (RoundNumber == spec.HalftimeAfter + 1 && Phase is MatchPhase.BuyPhase or MatchPhase.RoundActive or MatchPhase.PostPlant)
+        if (IsLegacyLotusLayout && RoundNumber == spec.HalftimeAfter + 1 && Phase is MatchPhase.BuyPhase or MatchPhase.RoundActive or MatchPhase.PostPlant)
         {
             // Correct objective direction after swap:
             // If swapped to Attacker -> advancing North from Attacker Lobby toward A-Choke (-13, 12) or B-Choke (-52, 21)
@@ -1792,7 +1808,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         if (Phase == MatchPhase.Settlement || MatchEnded) return;
 
         // Auto-pickup dropped friendly Spike on Attack!
-        if (IsAttacker && FriendlySpikeDropped && !SpikePlanted && FlatDist(gs.PlayerFeet, DroppedSpikePos) <= DroppedSpikePickupRange)
+        if (!IsActiveEvalNav3DScenario && IsAttacker && FriendlySpikeDropped && !SpikePlanted && FlatDist(gs.PlayerFeet, DroppedSpikePos) <= DroppedSpikePickupRange)
         {
             FriendlySpikeDropped = false;
             HasSpike = true;
@@ -1865,7 +1881,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         int enemyAlive = AliveEnemyCount;
         if (Phase == MatchPhase.RoundActive)
         {
-            if (enemyAlive == 0)
+            if (enemyAlive == 0 && !IsActiveEvalNav3DScenario)
             {
                 BeginRoundSettlement(won: true, outcome: IsAttacker ? "all_defenders_eliminated" : "all_attackers_eliminated");
                 return;
@@ -2095,6 +2111,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         match_won = MatchWon,
         match_outcome = MatchOutcome,
         utility_audit = BuildUtilityAuditSummary(),
+        multimap_3d_audit = BuildMultiMap3DAuditSummary(),
         round_history = roundHistory.ToArray(),
     };
 }

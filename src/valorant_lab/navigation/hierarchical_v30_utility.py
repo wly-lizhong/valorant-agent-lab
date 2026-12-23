@@ -584,7 +584,9 @@ class FirstPersonVisualUtilityDetector:
         halo_cnt = 0
 
         if not screen_blind_whiteout and self_flash_air_cooldown <= 0:
-            cyan_halo = (b >= 204) & (g >= 170) & ((b - r) >= 48)
+            # Require g >= 194 so daylight sky windows on Ascent/Bind/Haven ([154..163, 170..184, 207..216]) never false-trigger,
+            # while real electric-cyan FlashOrbs ([153..160, 207..211, 207..211] and [45, 215, 252]) trigger on Frame 1!
+            cyan_halo = (b >= 204) & (g >= 194) & ((b - r) >= 48)
             net_fl_p = (
                 float(1.0 / (1.0 + math.exp(-float(np.clip(net_out4[0], -15.0, 15.0)))))
                 if net_out4 is not None
@@ -605,12 +607,18 @@ class FirstPersonVisualUtilityDetector:
                 col_span = int((mid_cyan.sum(axis=0) >= 2).sum())
                 row_span = int((mid_cyan.sum(axis=1) >= 2).sum())
                 floor_spike_beam = int(cyan_halo[78:, max(0, x0 - 6) : min(280, x1 + 6)].sum()) >= 6
+                # Also reject tall vertical planted-Spike sky-beams (`SpikeFx` in sunken 3D pits like Ascent B -4.75m whose floor base is occluded by a parapet)!
+                top_or_tall_spike_beam = (
+                    int(cyan_halo[0:14, max(0, x0 - 6) : min(280, x1 + 6)].sum()) >= 4
+                    or (row_span >= 14 and row_span >= int(2.35 * max(3, col_span)))
+                )
                 if (
                     local_cyan >= 6
                     and cy_med <= 72.0
                     and col_span <= 135
                     and row_span <= 46
                     and not floor_spike_beam
+                    and not top_or_tall_spike_beam
                 ):
                     incoming_flash = True
                     ys_h, xs_h = np.nonzero(cyan_halo[y0:y1, x0:x1])
@@ -621,11 +629,11 @@ class FirstPersonVisualUtilityDetector:
             # Neural fusion backup if CNN confidence is very high (>=0.86) and compact airborne cyan cue agrees
             if not incoming_flash and net_out4 is not None and net_fl_p >= 0.86:
                 air_cyan = cyan_halo[4:70, :]
-                if int(air_cyan.sum()) >= 8 and int(cyan_halo[80:, :].sum()) < 8:
+                if int(air_cyan.sum()) >= 8 and int(cyan_halo[80:, :].sum()) < 8 and int(cyan_halo[0:12, :].sum()) < 5:
                     ys_h, xs_h = np.nonzero(air_cyan)
                     col_span = int(xs_h.max() - xs_h.min()) if len(xs_h) > 0 else 999
                     row_span = int(ys_h.max() - ys_h.min()) if len(ys_h) > 0 else 999
-                    if col_span <= 95 and row_span <= 44:
+                    if col_span <= 95 and row_span <= 44 and not (row_span >= 14 and row_span >= int(2.35 * max(3, col_span))):
                         incoming_flash = True
                         flash_x = float(xs_h.mean()) if len(xs_h) >= 4 else float(np.clip((float(np.tanh(net_out4[1])) * 0.5 + 0.5) * 280.0, 10.0, 270.0))
                         flash_yaw_deg = float((flash_x - 140.0) / 2.72)
@@ -1105,8 +1113,15 @@ class Layer2SpatialLineupSafetyPlanner:
             dx = tgt_xz[0] - sx
             dz = tgt_xz[1] - sz
             dist = math.hypot(dx, dz)
-            if not (3.65 <= dist <= 22.0):
+            min_self_molly_d = 8.20 if intent_idx == 5 else 3.65
+            if not (min_self_molly_d <= dist <= 22.0):
                 return SafeUtilityLineupPlan(False, "gate_l2c_molly_self_distance", 0, UTILITY_INTENT_NAMES[intent_idx], 0.0, 0.0, tgt_xz, 0, tgt_xz)
+            if intent_idx == 5:
+                for near_d in (0.9, 1.8, 2.7, 3.6, 4.5):
+                    if near_d < dist - 0.8:
+                        iz_n, ix_n = shadow_map.world_to_grid(sx + (dx / dist) * near_d, sz + (dz / dist) * near_d)
+                        if not (0 <= iz_n < shadow_map.H and 0 <= ix_n < shadow_map.W and shadow_map.walkable[iz_n, ix_n] and float(shadow_map.clearance_m[iz_n, ix_n]) >= 0.72):
+                            return SafeUtilityLineupPlan(False, "gate_l2c_molly_near_crate_bounce_risk", 0, UTILITY_INTENT_NAMES[intent_idx], 0.0, 0.0, tgt_xz, 0, tgt_xz)
 
             # Gate L2-C: Zero-Team-Molly Hard Veto (8.5m conservative patrol buffer so no friendly ever walks into 4.5s fire!)
             for (ax, az) in ally_pts:
@@ -1353,8 +1368,9 @@ class UtilityComboMicroController:
         onto `post_flash_preaim_xz`, and for `Curveball (2/3)` wide-swings (`A`/`D`) out of cover right at the `0.60s` flash pop!
     """
 
-    def __init__(self, valorant_sensitivity: float = 0.35):
+    def __init__(self, valorant_sensitivity: float = 0.35, *, anti_self_blind_turn: bool = False):
         self.combo_mouse = ContinuousHIDMouseController(valorant_sensitivity=valorant_sensitivity)
+        self.anti_self_blind_turn = bool(anti_self_blind_turn)
         self.reset()
 
     def reset(self) -> None:
@@ -1415,7 +1431,10 @@ class UtilityComboMicroController:
             stabilizer.stabilize(0, 0, 0)
             yb = discrete_yaw_bin_for_error(pkt.dyaw_deg) if abs(pkt.dyaw_deg) >= 0.12 else 4
             pb = discrete_yaw_bin_for_error(pkt.dpitch_deg) if abs(pkt.dpitch_deg) >= 0.12 else 4
-            if (abs(y_err) <= 3.5 and abs(p_err) <= 2.2) or self.stage_steps >= 10:
+            align_y_tol = 1.3 if (self.anti_self_blind_turn and pl.utility_slot == 1) else 3.5
+            align_p_tol = 0.75 if (self.anti_self_blind_turn and pl.utility_slot == 1) else 2.2
+            max_align_st = 12 if (self.anti_self_blind_turn and pl.utility_slot == 1) else 10
+            if (abs(y_err) <= align_y_tol and abs(p_err) <= align_p_tol) or self.stage_steps >= max_align_st:
                 self.stage = "combo_throw"
                 self.stage_steps = 0
             return True, (0, 0, 0, yb, pb, 0, 0, 0, 0), 0, pkt, f"combo_align_{pl.intent_name}"
@@ -1437,19 +1456,27 @@ class UtilityComboMicroController:
             return True, (0, 0, 0, yb, pb, 0, 0, 0, 0), u_slot, pkt, f"combo_throw_{UTILITY_SLOT_NAMES[u_slot]}"
 
         if self.stage == "combo_reequip_swing":
-            # Immediate 0ms handoff back to rifle head-lock combat whenever a live enemy is visible on screen!
+            # Immediate 0ms handoff back to rifle head-lock combat whenever a live enemy is visible on screen
+            # (for Curveball when `anti_self_blind_turn` is enabled, hold until `stage_steps > 16` after the 0.78s pop so we never self-blind)!
             is_flash = pl.utility_slot in (2, 3)
-            if live_enemy_seen:
+            min_hold_before_abort = 16 if (is_flash and self.anti_self_blind_turn) else 0
+            if live_enemy_seen and self.stage_steps > min_hold_before_abort:
                 self.abort_to_rifle()
                 return False, UTILITY_MATCH_NOOP[:9], 0, None, "flash_swing_handoff_combat"
 
             # Hold exact lineup yaw & pitch through the 0.22s physical release windup (`stage_steps <= 5`),
-            # and for Curveball keep gaze behind cover until the 0.60s fuse pops (`stage_steps < 16`)!
+            # and for Curveball keep gaze safely shielded until AFTER the 0.22s + 0.60s = 0.82s (`17` step) fuse pops!
+            flash_hold_end = 19 if self.anti_self_blind_turn else 16
             if self.stage_steps <= 5:
                 pre_yaw = pl.lineup_yaw_deg
                 target_pitch = pl.lineup_pitch_deg
-            elif is_flash and self.stage_steps < 16:
-                pre_yaw = pl.lineup_yaw_deg
+            elif is_flash and self.stage_steps < flash_hold_end:
+                if self.anti_self_blind_turn:
+                    # Turn 88 deg opposite the Curveball bend direction while standing behind cover so 3D open-window / bounce pops NEVER blind self!
+                    away_off = 88.0 if int(pl.utility_slot) == 2 else -88.0
+                    pre_yaw = float(wrap_deg(pl.lineup_yaw_deg + away_off))
+                else:
+                    pre_yaw = pl.lineup_yaw_deg
                 target_pitch = 0.0
             elif pose_info and pose_info.get("valid"):
                 px, pz = float(pose_info["x"]), float(pose_info["z"])
@@ -1466,12 +1493,12 @@ class UtilityComboMicroController:
             yb = discrete_yaw_bin_for_error(pkt.dyaw_deg) if abs(pkt.dyaw_deg) >= 0.12 else 4
             pb = discrete_yaw_bin_for_error(pkt.dpitch_deg) if abs(pkt.dpitch_deg) >= 0.12 else 4
 
-            if is_flash and pl.post_flash_swing_strafe != 0 and 16 <= self.stage_steps <= 21:
+            if is_flash and pl.post_flash_swing_strafe != 0 and flash_hold_end <= self.stage_steps <= (flash_hold_end + 5):
                 st_f, st_s, st_m = stabilizer.stabilize(1, pl.post_flash_swing_strafe, 0)
             else:
                 st_f, st_s, st_m = stabilizer.stabilize(0, 0, 0)
 
-            max_steps = 21 if is_flash else (11 if pl.utility_slot == 1 else 9)
+            max_steps = (flash_hold_end + 5) if is_flash else (11 if pl.utility_slot == 1 else 9)
             if self.stage_steps >= max_steps:
                 self.abort_to_rifle()
             return True, (st_f, st_s, st_m, yb, pb, 0, 0, 0, 0), 0, pkt, f"combo_reequip_swing_{pl.intent_name}"
@@ -1668,6 +1695,7 @@ class HierarchicalAutonomousUtilityMatchActorV30:
         self._last_nonblind_phase: str = "buy_phase"
         self._buy_vote_buf30: deque = deque(maxlen=5)
         self._buy_cooldown30: int = 0
+        self._last_molly_throw_step30: int = -999
         self._last_submitted_act11: tuple[int, ...] | None = None
 
     def _reset_v30_round_layers(self) -> None:
@@ -1676,6 +1704,7 @@ class HierarchicalAutonomousUtilityMatchActorV30:
         self.layer3_reflex.reset()
         self._buy_vote_buf30.clear()
         self._buy_cooldown30 = 0
+        self._last_molly_throw_step30 = -999
 
     def _build_macro_v30_state_vec(
         self,
@@ -1709,6 +1738,7 @@ class HierarchicalAutonomousUtilityMatchActorV30:
         executed_look_deg: tuple[float, float] | None = None,
         inflight_look_override: tuple[float, float] | None = None,
         inflight_act11_override: tuple[int, ...] | None = None,
+        predecoded_sc30_vis_u: tuple[DecodedUtilityMatchScreenState, VisualFieldUtilityState] | None = None,
     ) -> tuple[tuple[int, ...], dict]:
         if obs11.episode_id != self._episode_id:
             self._episode_id = obs11.episode_id
@@ -1719,11 +1749,14 @@ class HierarchicalAutonomousUtilityMatchActorV30:
         # ------------------------------------------------------------------
         # 0. Shared Pure-Screen Perception Base (`280x150` RGB + `224x224` Minimap)
         # ------------------------------------------------------------------
-        sc30, vis_u = self.model.decode_screen_and_3d_utility(
-            obs11.rgb,
-            self.device,
-            self_flash_air_cooldown=self.layer3_combo.self_flash_air_cooldown,
-        )
+        if predecoded_sc30_vis_u is not None:
+            sc30, vis_u = predecoded_sc30_vis_u
+        else:
+            sc30, vis_u = self.model.decode_screen_and_3d_utility(
+                obs11.rgb,
+                self.device,
+                self_flash_air_cooldown=self.layer3_combo.self_flash_air_cooldown,
+            )
         if vis_u.screen_blind_whiteout and self._last_nonblind_phase in ("round_active", "post_plant"):
             sc30 = DecodedUtilityMatchScreenState(
                 side=sc30.side,
@@ -1969,6 +2002,7 @@ class HierarchicalAutonomousUtilityMatchActorV30:
                         self.layer1_brain.flashes_requested_this_round += 1
                     elif u_cmd == 4:
                         self.layer1_brain.mollied_this_round = True
+                        self._last_molly_throw_step30 = int(self.v29_actor._round_step_idx)
 
                 act11 = tactical_utility_match_action_11d((*combo_act9, int(buy_cmd30), int(u_cmd)))
                 self._last_submitted_act11 = act11
@@ -1999,6 +2033,17 @@ class HierarchicalAutonomousUtilityMatchActorV30:
         # ------------------------------------------------------------------
         # 3C. Standard Layer-3 Omnidirectional Navigation + 2D Shadow Pie-Slicing + Counter-Strafe Rifle Chassis
         # ------------------------------------------------------------------
+        # Hold Defender anchor stationary for 5.75s (115 steps) after throwing a 4.5s HotHands stall Molly so patrol never walks into own fire!
+        if (
+            sc30.side == "defender"
+            and sc30.phase == "round_active"
+            and (int(self.v29_actor._round_step_idx) - self._last_molly_throw_step30) <= 115
+            and not a28.in_combat
+            and int(act9_base[6]) == 0
+            and int(act9_base[8]) == 0
+        ):
+            a28.stabilizer.stabilize(0, 0, 0)
+            act9_base = (0, 0, 0, *act9_base[3:])
         act11 = tactical_utility_match_action_11d((*act9_base, int(buy_cmd30), 0))
         self._last_submitted_act11 = act11
         return act11, {

@@ -88,9 +88,9 @@ public sealed class AgentConfig
             throw new ArgumentException("Range cannot satisfy require_real_map");
         if (c.NavigationMinimap)
         {
-            if (c.Map != "lotus" || !c.PlayerHud || c.GoalMarker || c.ActionRepeat != 3
+            if (c.Map is not ("lotus" or "ascent" or "bind" or "haven") || !c.PlayerHud || c.GoalMarker || c.ActionRepeat != 3
                 || c.RenderWidth != 960 || c.RenderHeight != 540)
-                throw new ArgumentException("NavigationMinimap requires lotus 960x540 HUD, repeat=3 and no target marker");
+                throw new ArgumentException("NavigationMinimap requires supported real-map 960x540 HUD, repeat=3 and no target marker");
             if (c.Mode == "navigation" && c.Enemies.Length != 0)
                 throw new ArgumentException("Pure navigation mode forbids enemy spawns");
             if (c.Mode is not ("navigation" or "tactical_combat" or "tactical_round" or "tactical_match" or "tactical_utility_match"))

@@ -19,8 +19,102 @@ public partial class GameSession
     bool hasContinuousLook;
     float contWinDyaw, contWinDpitch;
     int contSubTick;
+    bool agentDoorUseWasHeld;
+    bool agentLotusThresholdReady;
+    string agentLoadedMapKey = "";
+
+    void EnsureLotusDoorThresholdFloor()
+    {
+        if (door == null || doorStart < 0 || agentLotusThresholdReady) return;
+        // MapSpots.Lotus.Cuts subtracts Box3(0.30, -0.15, 20.35, 3.70, 3.40, 21.15), carving out the floor under the door.
+        // Insert the 0.15m stone threshold slab before doorStart and re-warm Collision broadphase so walking through never falls to -20m!
+        var slab = new Box(new Vector3(0.30f, -0.25f, 20.30f), new Vector3(3.70f, 0.15f, 21.20f));
+        solid.Insert(doorStart, slab);
+        doorStart++;
+        for (int i = 0; i < door.BoxCount; i++) solid[doorStart + i] = door.SweptBounds;
+        solid = new List<Box>(solid);
+        Collision.Warm(solid);
+        door.BuildBoxes(doorBoxes, new Vector3(0f, -100f, 0f));
+        for (int i = 0; i < door.BoxCount; i++) solid[doorStart + i] = doorBoxes[i];
+        agentLotusThresholdReady = true;
+    }
     // Smooth minimum-jerk 60Hz sub-tick velocity weights (0.32 + 0.36 + 0.32 == 1.00; max single tick = 12.0 * 0.36 = 4.32 deg <= 4.50 deg)
     static readonly float[] SmoothSubTickWeights = { 0.32f, 0.36f, 0.32f };
+
+    public bool IsRevolvingDoorTurning => door is { Turning: true };
+    public float RevolvingDoorAngleRad => door?.Angle ?? 0f;
+
+    public void AgentResetDoorToClosed()
+    {
+        agentDoorUseWasHeld = false;
+        useWasHeld = false;
+        if (door == null || doorStart < 0) return;
+        EnsureLotusDoorThresholdFloor();
+        if (door.Turning)
+            door.Advance(100f); // Finishes current 180° turn cleanly to symmetric closed k*Pi rad
+        door.BuildBoxes(doorBoxes, new Vector3(0f, -100f, 0f));
+        for (int i = 0; i < door.BoxCount; i++) solid[doorStart + i] = doorBoxes[i];
+        doorWasTurning = false;
+        doorNoise = 0f;
+        WorldPrompt = null;
+        nearDoor = false;
+    }
+
+    public void AgentSwitchMapIfNeeded(string targetMapKey)
+    {
+        if (!AgentControlled || string.IsNullOrWhiteSpace(targetMapKey)) return;
+        targetMapKey = targetMapKey.Trim().ToLowerInvariant();
+        if (string.IsNullOrEmpty(agentLoadedMapKey))
+            agentLoadedMapKey = Mode?.Map?.Key ?? Main.I.MapOverride ?? "lotus";
+        if (agentLoadedMapKey == targetMapKey) return;
+
+        var newSpot = CaValAim.Maps.MapSpots.ByKey(targetMapKey);
+        if (CaValAim.UI.MapArt.Get(newSpot.Key) == null)
+            throw new InvalidOperationException($"Normal minimap art missing for map '{newSpot.Key}'");
+
+        if (agentStaticNodes != null)
+        {
+            foreach (var node in World.GetChildren())
+                node.Free();
+            agentStaticNodes = null;
+        }
+        if (envRoot != null && IsInstanceValid(envRoot))
+            envRoot.Free();
+
+        var built = CaValAim.World.Environments.BuildMap(newSpot, Main.I.Settings.Quality);
+        envRoot = built.Root;
+        AddChild(envRoot);
+        MoveChild(envRoot, 0);
+        solid = built.Solid;
+        lastSafeFeet = null;
+        safeCheckT = 0f;
+        mapBottom = float.NaN;
+        FallRescues = 0;
+        door = built.Door;
+        doorStart = -1;
+        agentLotusThresholdReady = false;
+        GeometryVersion++;
+        navDoorStep = 0;
+        WorldPrompt = null;
+        if (door != null)
+        {
+            doorStart = solid.Count;
+            for (int i = 0; i < door.BoxCount; i++) solid.Add(door.SweptBounds);
+            Collision.Warm(solid);
+            door.BuildBoxes(doorBoxes, new Vector3(0f, -100f, 0f));
+            for (int i = 0; i < door.BoxCount; i++) solid[doorStart + i] = doorBoxes[i];
+            doorWasTurning = false;
+            doorNoise = 0f;
+        }
+        else
+        {
+            Collision.Warm(solid);
+        }
+        CaValAim.Game.Fx.Effects.Root = World;
+        CaValAim.Game.Fx.Effects.Prewarm();
+        agentStaticNodes = World.GetChildren().Select(n => n.GetInstanceId()).ToHashSet();
+        agentLoadedMapKey = newSpot.Key;
+    }
 
     public int AgentLookTicksRemaining => agentLookWindow.Remaining;
     public int[] AgentLastTickAction => agentLastTickAction.ToArray();
@@ -34,19 +128,31 @@ public partial class GameSession
     public void AgentReset(AgentConfig config, int seed)
     {
         if (!AgentControlled) throw new InvalidOperationException("Not an agent session");
+        if (string.IsNullOrEmpty(agentLoadedMapKey))
+            agentLoadedMapKey = Mode?.Map?.Key ?? config.Map;
+        string desiredMapKey = (Mode as FullMatchGameplayMode)?.RequestedMapKey ?? config.Map;
+        if (!string.IsNullOrWhiteSpace(desiredMapKey) && desiredMapKey != agentLoadedMapKey)
+        {
+            AgentSwitchMapIfNeeded(desiredMapKey);
+            config.Map = agentLoadedMapKey;
+        }
+        if (Mode is FullMatchGameplayMode fmPre)
+            fmPre.PrepareMapBeforeSessionReset();
         agentStaticNodes ??= World.GetChildren().Select(n => n.GetInstanceId()).ToHashSet();
         foreach (var node in World.GetChildren())
             if (!agentStaticNodes.Contains(node.GetInstanceId())) node.Free();
+        AgentResetDoorToClosed();
         Rng = new Random(seed);
         Mover = new Mover();
         WireMover();
         Mover.Hold(weaponDef);
         Mover.KeyOverride = AgentKey;
         Player.Reset();
-        var start = config.StartPosition + new Vector3(((float)Rng.NextDouble() * 2 - 1) * config.StartJitter,
+        Vector3 baseStart = (Mode as FullMatchGameplayMode)?.SafeMapDefaultStartFeet() ?? config.StartPosition;
+        var start = baseStart + new Vector3(((float)Rng.NextDouble() * 2 - 1) * config.StartJitter,
             0, ((float)Rng.NextDouble() * 2 - 1) * config.StartJitter);
         TeleportPlayer(start);
-        if (PlayerFeet.DistanceTo(start) > 1.0f)
+        if (Mode is not FullMatchGameplayMode && PlayerFeet.DistanceTo(start) > 1.0f)
             throw new InvalidOperationException("Spawn was relocated by collision. Check scenario coordinates.");
         View.Yaw = config.StartYaw + ((float)Rng.NextDouble() * 2 - 1) * config.YawJitter;
         View.Pitch = View.RecoilPitch = View.RecoilYaw = 0;
@@ -54,7 +160,7 @@ public partial class GameSession
         View.Zoom = View.VisualZoom = 1;
         Now = 0;
         FallRescues = 0;
-        lastSafeFeet = config.StartPosition;
+        lastSafeFeet = PlayerFeet;
         safeCheckT = 0;
         BannerTime = 0;
         wasReloading = false;
@@ -223,6 +329,24 @@ public partial class GameSession
                     agentLastTickAction[4] = config.Noop[4];
                     LastTickAppliedDyaw = 0f;
                     LastTickAppliedDpitch = 0f;
+                }
+            }
+            bool busyWithSpike = (Mode is TacticalGameplayMode tmUse && (tmUse.IsPlanting || tmUse.IsDefusing))
+                || (Mode is FullMatchGameplayMode fmUse && (fmUse.IsPlanting || fmUse.IsDefusing));
+            bool wantDoorUse = !sourceControl && AgentInteractHeld && !fireHeld && !busyWithSpike && !Player.Dead;
+            bool doorUseEdge = wantDoorUse && !agentDoorUseWasHeld;
+            agentDoorUseWasHeld = wantDoorUse;
+            if (doorUseEdge && door != null && doorStart >= 0 && !door.Turning)
+            {
+                var chest = new Vector3(View.Eye.X, feetY + 1.25f, View.Eye.Z);
+                if (chest.DistanceTo(door.ButtonA) < 2.6f || chest.DistanceTo(door.ButtonB) < 2.6f)
+                {
+                    if (door.Toggle())
+                    {
+                        SoundAt("stone_start", door.Position + new Vector3(0f, 1.25f, 0f), 50f, 0.6f, 0.9f);
+                        Banner("DOOR TURNING", CaValAim.UI.UiTheme.Teal);
+                        if (Mode is FullMatchGameplayMode fmDoor) fmDoor.NotifyPlayerToggledDoor();
+                    }
                 }
             }
             _Process(1.0 / config.PhysicsHz);

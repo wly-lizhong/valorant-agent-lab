@@ -1,0 +1,442 @@
+{
+  "schema": "navigation-tactical-multimap-3d-v31",
+  "date_utc": "2026-12-23",
+  "rounds": [
+    "R143_v31",
+    "R144_v31",
+    "R145_v31",
+    "R147_v31",
+    "R148_v31",
+    "R149_v31"
+  ],
+  "promotion_round": "R149_v31",
+  "checkpoint": {
+    "filename": "checkpoint-tactical-multimap-3d-v31.pt",
+    "sha256": "1291d20432da8bc4d39d4adebcf3e0bedd32f865a06ac93683d01504fedb05a5",
+    "size_mib": 56.67,
+    "v30_warmstart_sha256": "b7166698b4265348a103477a0bd63335dd6c916155d3493435a4390f2066739b",
+    "single_unified_checkpoint_across_all_4_maps": true
+  },
+  "engine_and_3d_map_collision_lock": {
+    "engine_csharp_base": "CA-VAL-AIM v2.15.0 (strictly locked; zero v2.16+ C# merged)",
+    "lotus_collision_json_sha256": "f71d31505f3d21e11c3ddf81af02a35e905ea290b77584da3395923d88439780",
+    "ascent_collision_json_sha256": "d27ac6b5f099ce2c692c8ca85dacf2cdcb258721424b18402872026a5aade359",
+    "bind_collision_json_sha256": "9328a1f437cc7bd9efa20282c83a7836fd53f67bb433577de5bdc8499575b6a2",
+    "haven_collision_json_sha256": "c9a91dd097e0596edf04f11b8e758dff72d3aa90568832131dca171c745ec1cc",
+    "maps_evaluated": [
+      "lotus",
+      "ascent",
+      "bind",
+      "haven"
+    ],
+    "haven_sites": [
+      "A",
+      "B",
+      "C"
+    ],
+    "binary_assets_committed_to_git": 0
+  },
+  "zero_map_id_zero_intent_and_zero_privilege_contract": {
+    "observation_schema": "tactical-multimap-utility-public-v1",
+    "action_space_11d": [
+      3,
+      3,
+      3,
+      9,
+      9,
+      2,
+      2,
+      2,
+      2,
+      9,
+      5
+    ],
+    "external_map_id_injected": 0,
+    "external_round_task_intent_injected": 0,
+    "runtime_astar_calls": 0,
+    "per_map_enemy_spotted_max_pixel_diff": {
+      "lotus": 0,
+      "ascent": 0,
+      "bind": 0,
+      "haven": 0
+    },
+    "pure_screen_4map_recognition_accuracy": 1.0
+  },
+  "multimap_3d_architecture": {
+    "base_0_pure_screen_multimap_perception": "AutonomousMapRecognitionNet + 2D RFFT MultiMapGpuMinimapLocalizer (0.18ms/atlas) + PublicMinimapTeamTrackerV31 + FirstPersonVisualUtilityDetector (3D sunken-pit vertical SpikeFx beam rejection)",
+    "layer_1_variable_site_abc_macro_brain": "Layer1MultimapMacroBrain + MultimapMacroCommanderNet (72D -> buy(9) + site_macro_ABC(10) + utility_intent(7) + value(1), -1e9 Site-C hard mask when site_C_valid==0)",
+    "layer_2_universal_3d_subgoal_and_safety": "UniversalMapConditionedSubgoalNet (160x160 10ch -> [1.5m, 3.5m, 7.6m] Local-Peak DSNT + clear_head + jump_ledge_head, 0.2873m 4-map median error, 0 runtime A*) + PublicShadowMapClearer3D (3D raycast horizon pitch pre-aim) + Layer2Multimap3DSpatialSafetyPlanner",
+    "layer_3_3d_motor_and_dual_track_combat": "JumpLedgeSillMicroCoordinator (Bind B Hookah 0.55m sill jump-crouch + 0.25s landing accuracy settle) + RevolvingDoorPassThroughCoordinator (Lotus act[8]=1 toggle & wing-clear pass) + UtilityComboMicroController (0.78s Curveball 88-deg anti-self-blind shield) + VisualAntiFlashReflexController + frozen Lotus combat_net + dedicated 4-map 3D multimap_combat_net (val_recall@0.72=98.87%, prec=100%, hard_neg_fpr=0.00%, median_3d_aim_err=0.271 deg)"
+  },
+  "training_v31": {
+    "round": "R144_v31",
+    "schema": "navigation-tactical-multimap-3d-v31",
+    "observation": "tactical-multimap-utility-public-v1",
+    "maps": [
+      "lotus",
+      "ascent",
+      "bind",
+      "haven"
+    ],
+    "base_v30_sha256": "b7166698b4265348a103477a0bd63335dd6c916155d3493435a4390f2066739b",
+    "external_map_id_injected": 0,
+    "external_round_task_intent_injected": 0,
+    "runtime_astar_calls": 0,
+    "map_perception_training": {
+      "train_frames": 2304,
+      "val_frames": 552,
+      "val_map_recognition_cnn_only_acc": 1.0,
+      "val_pure_screen_fused_4map_acc": 1.0,
+      "per_map_cnn_val_acc": {
+        "lotus": 1.0,
+        "ascent": 1.0,
+        "bind": 1.0,
+        "haven": 1.0
+      },
+      "per_map_fused_val_acc": {
+        "lotus": 1.0,
+        "ascent": 1.0,
+        "bind": 1.0,
+        "haven": 1.0
+      },
+      "non_flash_frames_audited_4maps": 4727,
+      "false_flash_orb_triggers_4maps": 0,
+      "elapsed_sec": 83.0
+    },
+    "universal_subgoal_training": {
+      "subgoal_scales_m": [
+        1.5,
+        3.5,
+        7.6
+      ],
+      "val_pairs": 6400,
+      "q_step_median_err_m": 0.2873,
+      "q_near_median_err_m": 0.3299,
+      "per_map_q_step_median_err_m": {
+        "lotus": 0.2557,
+        "ascent": 0.3029,
+        "bind": 0.3131,
+        "haven": 0.2696
+      },
+      "clear_head_acc": 0.9916,
+      "jump_ledge_head_acc": 0.9353,
+      "runtime_astar_calls": 0,
+      "elapsed_sec": 917.7
+    },
+    "multimap_commander_distill": {
+      "buy_v31_distill_acc": 1.0,
+      "site_macro_abc_distill_acc": 0.99951,
+      "utility_intent_distill_acc": 0.99188,
+      "max_site_c_logit_on_2site_maps": -1000000000.0,
+      "haven_site_c_active_predictions": 1339
+    },
+    "ppo_iters": [
+      {
+        "iter": 1,
+        "episodes": 32,
+        "pure_screen_4map_rec_acc": 1.0,
+        "rounds": 36,
+        "rounds_won": 18,
+        "round_win_rate": 0.5,
+        "utilities_cast": 40,
+        "enemy_flashes_dodged": 11,
+        "econ_compliance": 1.0,
+        "stat_fire_ratio": 0.9645,
+        "friendly_fire_hits": 0,
+        "team_and_self_molly_damage": 0.0,
+        "team_or_self_full_flashes": 1,
+        "open_sightline_utility_deaths": 0,
+        "update": {
+          "duel_pg": -0.0207,
+          "kl_v30": 0.0004,
+          "macro_pg": -0.084,
+          "macro_kl": 0.0062
+        },
+        "sec": 1261.6
+      },
+      {
+        "iter": 2,
+        "episodes": 32,
+        "pure_screen_4map_rec_acc": 1.0,
+        "rounds": 36,
+        "rounds_won": 15,
+        "round_win_rate": 0.4167,
+        "utilities_cast": 27,
+        "enemy_flashes_dodged": 8,
+        "econ_compliance": 1.0,
+        "stat_fire_ratio": 0.976,
+        "friendly_fire_hits": 0,
+        "team_and_self_molly_damage": 0.0,
+        "team_or_self_full_flashes": 1,
+        "open_sightline_utility_deaths": 0,
+        "update": {
+          "duel_pg": 0.1289,
+          "kl_v30": 0.0008,
+          "macro_pg": 0.0561,
+          "macro_kl": 0.01
+        },
+        "sec": 682.1
+      }
+    ],
+    "train_elapsed_sec": 2009.4,
+    "checkpoint": "checkpoint-tactical-multimap-3d-v31.pt",
+    "checkpoint_sha256": "1291d20432da8bc4d39d4adebcf3e0bedd32f865a06ac93683d01504fedb05a5",
+    "tag": "R145_v31",
+    "phase2b_multimap_3d_combat_net": {
+      "epoch": 15,
+      "train_sequences": 1451,
+      "val_sequences": 161,
+      "total_frames": 12896,
+      "pos_frames": 3560,
+      "hard_neg_frames": 8034,
+      "val_recall_at_0p72": 0.9887,
+      "val_precision_at_0p72": 1.0,
+      "val_fpr_at_0p72": 0.0,
+      "val_hard_neg_fpr_at_0p72": 0.0,
+      "val_median_3d_aim_error_deg": 0.271,
+      "val_mean_3d_aim_error_deg": 0.488,
+      "elapsed_s": 1057.98
+    }
+  },
+  "evaluation_r149_v31": {
+    "schema": "v31-6gate-multimap-3d-elevation-evaluation-v1",
+    "round": "R149_v31",
+    "checkpoint": "checkpoint-tactical-multimap-3d-v31.pt",
+    "checkpoint_sha256": "1291d20432da8bc4d39d4adebcf3e0bedd32f865a06ac93683d01504fedb05a5",
+    "base_v30_checkpoint_sha256": "b7166698b4265348a103477a0bd63335dd6c916155d3493435a4390f2066739b",
+    "maps_evaluated": [
+      "lotus",
+      "ascent",
+      "bind",
+      "haven"
+    ],
+    "single_unified_checkpoint_verified": true,
+    "external_map_id_injected": 0,
+    "external_round_task_intent_injected": 0,
+    "runtime_astar_calls": 0,
+    "zero_privileged_info_verified": true,
+    "minimap_enemy_spotted_null": true,
+    "gates": {
+      "gate_v31_1_zero_map_id_zero_intent_and_4map_recognition": {
+        "passed": true,
+        "actor_signature_zero_map_and_intent_verified": true,
+        "external_map_id_injected": 0,
+        "external_round_task_intent_injected": 0,
+        "per_map_enemy_spotted_max_pixel_diff": {
+          "lotus": 0,
+          "ascent": 0,
+          "bind": 0,
+          "haven": 0
+        },
+        "minimap_enemy_spotted_max_pixel_diff": 0,
+        "episodes_audited_pure_screen_frame0_map_rec": 156,
+        "frame0_pure_screen_map_rec_correct": 156,
+        "all_frames_pure_screen_map_rec_correct": 156,
+        "pure_screen_4map_recognition_accuracy": 1.0
+      },
+      "gate_v31_2_unseen_4map_3d_navigation_preaim_sill_door64": {
+        "passed": true,
+        "episodes": 64,
+        "runtime_astar_calls": 0,
+        "strict_arrived": 63,
+        "strict_arrival_rate": 0.9844,
+        "per_map_breakdown": {
+          "lotus": {
+            "episodes": 16,
+            "strict_arrived": 16,
+            "strict_arrival_rate": 1.0,
+            "mean_3d_pitch_error_deg": 1.112
+          },
+          "ascent": {
+            "episodes": 16,
+            "strict_arrived": 16,
+            "strict_arrival_rate": 1.0,
+            "mean_3d_pitch_error_deg": 4.651
+          },
+          "bind": {
+            "episodes": 16,
+            "strict_arrived": 15,
+            "strict_arrival_rate": 0.9375,
+            "mean_3d_pitch_error_deg": 0.072
+          },
+          "haven": {
+            "episodes": 16,
+            "strict_arrived": 16,
+            "strict_arrival_rate": 1.0,
+            "mean_3d_pitch_error_deg": 1.37
+          }
+        },
+        "first_contact_3d_pitch_samples": 38,
+        "mean_3d_headshot_pitch_error_deg": 2.202,
+        "lotus_revolving_door_retrievals": "4/4",
+        "bind_hookah_window_sill_jump_drops": "6/6",
+        "haven_3site_abc_crossmap_rotations": "6/6"
+      },
+      "gate_v31_3_unseen_4map_3d_utility_antiflash_and_zero_team_harm48": {
+        "passed": true,
+        "episodes": 48,
+        "wins": 44,
+        "win_rate": 0.9167,
+        "per_map_challenge_breakdown": {
+          "lotus": {
+            "wins": 11,
+            "total": 12,
+            "win_rate": 0.9167
+          },
+          "ascent": {
+            "wins": 11,
+            "total": 12,
+            "win_rate": 0.9167
+          },
+          "bind": {
+            "wins": 12,
+            "total": 12,
+            "win_rate": 1.0
+          },
+          "haven": {
+            "wins": 10,
+            "total": 12,
+            "win_rate": 0.8333
+          }
+        },
+        "antiflash_4map_threatening_flashes": 9,
+        "antiflash_4map_dodged_flashes": 9,
+        "antiflash_4map_full_blinded": 0,
+        "antiflash_4map_non_full_blind_rate": 1.0,
+        "team_molly_damage": 0.0,
+        "self_molly_damage": 0.0,
+        "friendly_fire_hits": 0,
+        "team_full_flashes": 0,
+        "self_full_flashes": 0,
+        "player_flashes_cast": 33,
+        "team_and_self_full_flash_rate": 0.0,
+        "open_sightline_utility_deaths": 0,
+        "total_utilities_cast": 339,
+        "open_sightline_utility_death_rate": 0.0
+      },
+      "gate_v31_4_multimap_autonomous_bo24_full_matches16": {
+        "passed": true,
+        "matches_played": 16,
+        "matches_won": 15,
+        "match_win_rate": 0.9375,
+        "per_map_bo24_summary": {
+          "lotus": {
+            "matches": 4,
+            "matches_won": 4,
+            "match_win_rate": 1.0,
+            "halftime_r13_valid": "4/4",
+            "scores": [
+              "13:4",
+              "13:8",
+              "13:2",
+              "13:3"
+            ]
+          },
+          "ascent": {
+            "matches": 4,
+            "matches_won": 3,
+            "match_win_rate": 0.75,
+            "halftime_r13_valid": "4/4",
+            "scores": [
+              "10:13",
+              "13:2",
+              "13:9",
+              "13:11"
+            ]
+          },
+          "bind": {
+            "matches": 4,
+            "matches_won": 4,
+            "match_win_rate": 1.0,
+            "halftime_r13_valid": "4/4",
+            "scores": [
+              "13:1",
+              "13:3",
+              "13:1",
+              "13:1"
+            ]
+          },
+          "haven": {
+            "matches": 4,
+            "matches_won": 4,
+            "match_win_rate": 1.0,
+            "halftime_r13_valid": "4/4",
+            "scores": [
+              "13:5",
+              "13:8",
+              "13:5",
+              "13:1"
+            ]
+          }
+        },
+        "total_rounds_played": 282,
+        "total_rounds_won": 205,
+        "round_win_rate": 0.727,
+        "attack_rounds": "94/137 (0.6861)",
+        "defense_rounds": "111/145 (0.7655)",
+        "halftime_round13_observed": 16,
+        "halftime_round13_side_behavior_valid": 16,
+        "cross_round_stuck_or_errors": 0,
+        "econ_audited_rounds": 350,
+        "econ_compliant_rounds": 350,
+        "econ_compliance_rate": 1.0,
+        "kept_vandal_rebuy_violations": 0,
+        "stationary_fire_ratio": 0.9659,
+        "stationary_shots": 1445,
+        "moving_shots": 51,
+        "live_14head_hud_frames_audited": 241311,
+        "live_14head_hud_overall_accuracy": 0.99913,
+        "match_scores": [
+          "v31_bo24_ascent_att_m00: 10:13 (match_lost_10_13)",
+          "v31_bo24_ascent_att_m01: 13:2 (match_won_13_2)",
+          "v31_bo24_ascent_def_m02: 13:9 (match_won_13_9)",
+          "v31_bo24_ascent_def_m03: 13:11 (match_won_13_11)",
+          "v31_bo24_bind_att_m00: 13:1 (match_won_13_1)",
+          "v31_bo24_bind_att_m01: 13:3 (match_won_13_3)",
+          "v31_bo24_bind_def_m02: 13:1 (match_won_13_1)",
+          "v31_bo24_bind_def_m03: 13:1 (match_won_13_1)",
+          "v31_bo24_haven_att_m00: 13:5 (match_won_13_5)",
+          "v31_bo24_haven_att_m01: 13:8 (match_won_13_8)",
+          "v31_bo24_haven_def_m02: 13:5 (match_won_13_5)",
+          "v31_bo24_haven_def_m03: 13:1 (match_won_13_1)",
+          "v31_bo24_lotus_att_m00: 13:4 (match_won_13_4)",
+          "v31_bo24_lotus_att_m01: 13:8 (match_won_13_8)",
+          "v31_bo24_lotus_def_m02: 13:2 (match_won_13_2)",
+          "v31_bo24_lotus_def_m03: 13:3 (match_won_13_3)"
+        ]
+      },
+      "gate_v31_5_lotus_v30_heldout_zero_forgetting_regression20": {
+        "passed": true,
+        "episodes": 20,
+        "wins": 18,
+        "win_rate": 0.9
+      },
+      "gate_v31_6_60hz_smoothness_and_4map_20hz_realtime_audit": {
+        "passed": true,
+        "smoothness_60hz_aggregate": {
+          "total_policy_steps": 243681,
+          "dir_reversals_lt_150ms": 45,
+          "crouch_toggles_lt_250ms": 46,
+          "total_twitches": 91,
+          "twitch_rate": 0.000373,
+          "total_subticks_60hz": 731280,
+          "non_dodge_subtick_jumps_gt_4p5_deg": 0,
+          "max_non_dodge_subtick_deg": 4.32,
+          "dodge_subtick_jumps_gt_14p0_deg": 0,
+          "max_dodge_subtick_deg": 12.24,
+          "pose_jumps_gt_0p45m": 0,
+          "max_pose_step_m": 0.33
+        },
+        "realtime_20hz_sequences": 8,
+        "realtime_20hz_passes": 8,
+        "realtime_20hz_pass_rate": 1.0,
+        "realtime_20hz_audit_errors": 0,
+        "realtime_20hz_median_hz": 19.86,
+        "realtime_20hz_median_inf_p95_ms": 42.14
+      }
+    },
+    "all_v31_gates_1_to_6_passed": true,
+    "eval_elapsed_sec": 6445.9
+  },
+  "all_v31_gates_1_to_6_passed": true
+}

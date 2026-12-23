@@ -57,12 +57,13 @@ public partial class PlayerHud : Control
         }
 
         // Strictly spotted: null so hidden OR visible enemies NEVER appear on the minimap.
-        // In FullMatchGameplayMode (v29), renders authentic friendly-only teammate & friendly Spike icons.
+        // Dynamically tracks session.Mode.Map so multi-map v31 renders Lotus / Ascent / Bind / Haven seamlessly!
         public override void _Draw()
         {
             const float viewMetres = 52f;
             var eye = session.View.Eye;
-            MapArt.Minimap(this, new Rect2(Vector2.Zero, Size), map, 1,
+            var activeMap = session.Mode?.Map ?? map;
+            MapArt.Minimap(this, new Rect2(Vector2.Zero, Size), activeMap, 1,
                 eye, -session.View.ViewYaw, 1, spotted: null, rotate: false, viewMetres: viewMetres);
 
             if (session.Mode is not FullMatchGameplayMode fm) return;
