@@ -22,6 +22,7 @@ public partial class GameSession
     bool agentDoorUseWasHeld;
     bool agentLotusThresholdReady;
     string agentLoadedMapKey = "";
+    int agentBaseSolidCount = -1;
 
     void EnsureLotusDoorThresholdFloor()
     {
@@ -37,6 +38,48 @@ public partial class GameSession
         door.BuildBoxes(doorBoxes, new Vector3(0f, -100f, 0f));
         for (int i = 0; i < door.BoxCount; i++) solid[doorStart + i] = doorBoxes[i];
         agentLotusThresholdReady = true;
+        agentBaseSolidCount = doorStart + door.BoxCount;
+    }
+
+    /// <summary>
+    /// Rebuilds the session collision list with optional dynamic solid obstacles (e.g. Sage's 600 HP segmented Jade Barrier Wall)
+    /// appended after the static map + Lotus revolving door boxes, re-warming Collision broadphase so movement, bullets, and LineOfSight
+    /// all obey the dynamic barrier authentically.
+    /// </summary>
+    public void AgentSetDynamicSolidBoxes(IReadOnlyList<Box>? extraBoxes)
+    {
+        if (door != null && doorStart >= 0 && !agentLotusThresholdReady)
+            EnsureLotusDoorThresholdFloor();
+        if (agentBaseSolidCount < 0)
+            agentBaseSolidCount = (door != null && doorStart >= 0) ? (doorStart + door.BoxCount) : solid.Count;
+        agentBaseSolidCount = Math.Min(agentBaseSolidCount, solid.Count);
+
+        int extraCount = extraBoxes?.Count ?? 0;
+        if (extraCount == 0 && solid.Count == agentBaseSolidCount)
+            return;
+
+        var next = new List<Box>(agentBaseSolidCount + extraCount);
+        for (int i = 0; i < agentBaseSolidCount; i++)
+            next.Add(solid[i]);
+        if (extraBoxes != null)
+        {
+            for (int i = 0; i < extraCount; i++)
+                next.Add(extraBoxes[i]);
+        }
+
+        if (door != null && doorStart >= 0 && doorStart + door.BoxCount <= agentBaseSolidCount)
+        {
+            for (int i = 0; i < door.BoxCount; i++) next[doorStart + i] = door.SweptBounds;
+            Collision.Warm(next);
+            for (int i = 0; i < door.BoxCount; i++) next[doorStart + i] = solid[doorStart + i];
+        }
+        else
+        {
+            Collision.Warm(next);
+        }
+
+        solid = next;
+        GeometryVersion++;
     }
     // Smooth minimum-jerk 60Hz sub-tick velocity weights (0.32 + 0.36 + 0.32 == 1.00; max single tick = 12.0 * 0.36 = 4.32 deg <= 4.50 deg)
     static readonly float[] SmoothSubTickWeights = { 0.32f, 0.36f, 0.32f };
@@ -110,6 +153,7 @@ public partial class GameSession
         {
             Collision.Warm(solid);
         }
+        agentBaseSolidCount = solid.Count;
         CaValAim.Game.Fx.Effects.Root = World;
         CaValAim.Game.Fx.Effects.Prewarm();
         agentStaticNodes = World.GetChildren().Select(n => n.GetInstanceId()).ToHashSet();
@@ -142,6 +186,8 @@ public partial class GameSession
         foreach (var node in World.GetChildren())
             if (!agentStaticNodes.Contains(node.GetInstanceId())) node.Free();
         AgentResetDoorToClosed();
+        AgentSetDynamicSolidBoxes(null);
+        if (agentBaseSolidCount < 0) agentBaseSolidCount = solid.Count;
         Rng = new Random(seed);
         Mover = new Mover();
         WireMover();

@@ -59,7 +59,10 @@ public sealed partial class FullMatchGameplayMode
         public bool Popped;
     }
 
-    // Player Utility Charges (C = Smoke max 1 [$150], Q = Molly max 1 [$200], E = Curveball max 2 [1 free signature + 1 $250])
+    // Generalized 4-Agent Player Utility Charges (Slot C, Slot Q, Slot E [1 free signature per round])
+    public int SlotCCharges => SmokeCharges;
+    public int SlotQCharges => MollyCharges;
+    public int SlotECharges => FlashCharges;
     public int SmokeCharges { get; private set; }
     public int MollyCharges { get; private set; }
     public int FlashCharges { get; private set; }
@@ -123,6 +126,7 @@ public sealed partial class FullMatchGameplayMode
         keptSmokeCharges = 0;
         keptMollyCharges = 0;
         keptExtraFlashCharges = 0;
+        ResetFourAgentMatchCounters();
     }
 
     void WipeUtilityChargesOnSideReset(bool isOvertime = false)
@@ -180,6 +184,7 @@ public sealed partial class FullMatchGameplayMode
         gunReequipAnimLeft = 0f;
         utilityCooldownLeft = 0f;
         lastUtilityCmdApplied = 0;
+        ClearFourAgentRoundEntities();
     }
 
     static void FreeMollyZoneVisuals(ActiveMollyZone mz)
@@ -217,10 +222,12 @@ public sealed partial class FullMatchGameplayMode
             return;
         }
 
-        // Persist unused purchased utility across rounds + grant 1 free signature Phoenix Curveball charge every round!
-        SmokeCharges = Math.Clamp(spec.StartSmokeCharges ?? keptSmokeCharges, 0, 1);
-        MollyCharges = Math.Clamp(spec.StartMollyCharges ?? keptMollyCharges, 0, 1);
-        FlashCharges = Math.Clamp(spec.StartFlashCharges ?? (1 + keptExtraFlashCharges), 0, 2);
+        // Persist unused purchased utility across rounds + grant 1 free signature E charge every round per active agent caps!
+        var (maxC, maxQ, maxE, _, _, _) = GetAgentShopCapsAndCosts(ActivePlayerAgent);
+        SmokeCharges = Math.Clamp(spec.StartSmokeCharges ?? keptSmokeCharges, 0, maxC);
+        MollyCharges = Math.Clamp(spec.StartMollyCharges ?? keptMollyCharges, 0, maxQ);
+        FlashCharges = Math.Clamp(spec.StartFlashCharges ?? (1 + keptExtraFlashCharges), 0, maxE);
+        AssignMultiRoleSquadArchetypes();
     }
 
     void ApplyUtilityBuyCommand(int buySlot)
@@ -230,27 +237,28 @@ public sealed partial class FullMatchGameplayMode
             InvalidOrRedundantBuyAttempts++;
             return;
         }
+        var (maxC, maxQ, maxE, costC, costQ, costE) = GetAgentShopCapsAndCosts(ActivePlayerAgent);
         switch (buySlot)
         {
-            case 6: // Smoke C ($150, max 1)
-                if (SmokeCharges >= 1 || MyCredits < 150) { InvalidOrRedundantBuyAttempts++; return; }
-                MyCredits -= 150;
-                SmokeCharges = 1;
-                keptSmokeCharges = 1;
+            case 6: // Slot C (Blaze $150 [1] | Shrouded Step $100 [2] | FRAG/ment $200 [1] | Barrier Orb $400 [1])
+                if (SmokeCharges >= maxC || MyCredits < costC) { InvalidOrRedundantBuyAttempts++; return; }
+                MyCredits -= costC;
+                SmokeCharges++;
+                keptSmokeCharges = SmokeCharges;
                 ValidBuysExecuted++;
                 break;
-            case 7: // HotHands Molly Q ($200, max 1)
-                if (MollyCharges >= 1 || MyCredits < 200) { InvalidOrRedundantBuyAttempts++; return; }
-                MyCredits -= 200;
-                MollyCharges = 1;
-                keptMollyCharges = 1;
+            case 7: // Slot Q (Hot Hands $200 [1] | Paranoia $250 [1] | FLASH/drive $250 [2] | Slow Orb $200 [2])
+                if (MollyCharges >= maxQ || MyCredits < costQ) { InvalidOrRedundantBuyAttempts++; return; }
+                MyCredits -= costQ;
+                MollyCharges++;
+                keptMollyCharges = MollyCharges;
                 ValidBuysExecuted++;
                 break;
-            case 8: // 2nd Curveball E ($250, max 2)
-                if (FlashCharges >= 2 || MyCredits < 250) { InvalidOrRedundantBuyAttempts++; return; }
-                MyCredits -= 250;
+            case 8: // Slot E Extra Charge (Curveball $250 [max 2] | Dark Cover $150 [max 2]; KAY/O & Sage maxE == 1)
+                if (maxE <= 1 || FlashCharges >= maxE || MyCredits < costE) { InvalidOrRedundantBuyAttempts++; return; }
+                MyCredits -= costE;
                 FlashCharges++;
-                keptExtraFlashCharges = Math.Clamp(FlashCharges - 1, 0, 1);
+                keptExtraFlashCharges = Math.Clamp(FlashCharges - 1, 0, maxE - 1);
                 ValidBuysExecuted++;
                 break;
             default:
@@ -275,15 +283,17 @@ public sealed partial class FullMatchGameplayMode
             return;
         }
 
-        // In targeted single-round Gate V30-3 A/B challenge episodes, equip v30 with full kit if credits were default/custom
+        // In targeted single-round challenge episodes, equip active agent with full kit if charges were not explicitly overridden
         if (config.IsUtilityMatch && RoundsPlayedInEpisode == 0)
         {
-            if (!spec.StartSmokeCharges.HasValue) { SmokeCharges = 1; keptSmokeCharges = 1; }
-            if (!spec.StartMollyCharges.HasValue) { MollyCharges = 1; keptMollyCharges = 1; }
-            if (!spec.StartFlashCharges.HasValue) { FlashCharges = 2; keptExtraFlashCharges = 1; }
+            var (maxC, maxQ, maxE, _, _, _) = GetAgentShopCapsAndCosts(ActivePlayerAgent);
+            if (!spec.StartSmokeCharges.HasValue) { SmokeCharges = maxC; keptSmokeCharges = maxC; }
+            if (!spec.StartMollyCharges.HasValue) { MollyCharges = maxQ; keptMollyCharges = maxQ; }
+            if (!spec.StartFlashCharges.HasValue) { FlashCharges = maxE; keptExtraFlashCharges = Math.Max(0, maxE - 1); }
         }
 
         var gs = (GameSession)G;
+        if (TryApplyFourAgentSignatureChallenge(gs, kind)) return;
         if (TryApplyMultiMapUtilityChallenge(gs, kind)) return;
         string site = npcAttackTargetSite == "B" ? "B" : "A";
 
@@ -578,6 +588,7 @@ public sealed partial class FullMatchGameplayMode
             if (!GodotObject.IsInstanceValid(orb) || orb.IsQueuedForDeletion()) { activeDetonatingOrbs.RemoveAt(i); continue; }
             orb._Process(dt);
         }
+        TickFourAgentVisualEffectsOnly(dt);
     }
 
     void StepUtilitySystem(float dt)
@@ -625,6 +636,7 @@ public sealed partial class FullMatchGameplayMode
 
         StepPlayerCurveballs(gs, dt);
         StepMollyProjectilesAndZones(gs, dt);
+        StepFourAgentAbilities(gs, dt);
         StepEnemyTacticalFlashes(gs, dt);
 
         for (int i = activeDetonatingOrbs.Count - 1; i >= 0; i--)
@@ -633,6 +645,7 @@ public sealed partial class FullMatchGameplayMode
             if (!GodotObject.IsInstanceValid(orb) || orb.IsQueuedForDeletion()) { activeDetonatingOrbs.RemoveAt(i); continue; }
             orb._Process(dt);
         }
+        TickFourAgentVisualEffectsOnly(dt);
     }
 
     void StepPlayerUtilityThrowAndReequip(GameSession gs, float dt)
@@ -668,38 +681,8 @@ public sealed partial class FullMatchGameplayMode
             return;
 
         lastUtilityCmdApplied = uCmd;
-        bool hasCharge = uCmd switch
-        {
-            1 => SmokeCharges > 0,
-            2 or 3 => FlashCharges > 0,
-            4 => MollyCharges > 0,
-            _ => false,
-        };
-        if (!hasCharge) return;
-
-        // Consume charge & begin brief authentic ability equip/throw gesture
-        switch (uCmd)
-        {
-            case 1:
-                SmokeCharges--;
-                keptSmokeCharges = SmokeCharges;
-                PlayerSmokesCast++;
-                abilityWindupLeft = 0.22f;
-                break;
-            case 2:
-            case 3:
-                FlashCharges--;
-                keptExtraFlashCharges = Math.Clamp(FlashCharges - 1, 0, 1);
-                PlayerFlashesCast++;
-                abilityWindupLeft = 0.18f;
-                break;
-            case 4:
-                MollyCharges--;
-                keptMollyCharges = MollyCharges;
-                PlayerMolliesCast++;
-                abilityWindupLeft = 0.22f;
-                break;
-        }
+        if (!TryConsumeAgentUtilityChargeAndStartWindup(gs, uCmd))
+            return;
 
         if (IsAttacker) AttackUtilitiesCast++;
         else DefenseUtilitiesCast++;
@@ -712,52 +695,7 @@ public sealed partial class FullMatchGameplayMode
 
     void ExecuteUtilityRelease(GameSession gs, int kind, Vector3 aimDir)
     {
-        var dir = aimDir.LengthSquared() > 1e-4f ? aimDir.Normalized() : gs.View.Forward;
-        var hand = PlayerUtility.HandPoint(G, dir);
-
-        if (kind == 1) // C: Vision-Blocking Tactical Smoke (4.1m sphere, 15.0s, SeeThrough=1.5m)
-        {
-            var landFloor = SimulateSmokeLanding(hand, dir, out float flightSec);
-            var vol = SmokeVolume.Sphere(landFloor + new Vector3(0f, 1.55f, 0f), radius: 4.1f,
-                start: G.Now + flightSec, duration: 15.0f, form: 0.25f, fade: 0.50f, label: "Phoenix · Tactical Smoke");
-            G.AddSmoke(vol);
-            if (smokeFog != null)
-                smokeFog.Tints[vol] = new Color(0.46f, 0.44f, 0.62f);
-
-            var fx = SmokeFx.Sphere(G, vol, TacticalSmokeLook, quality: 1)
-                .WithLead(hand, landFloor + new Vector3(0f, 0.35f, 0f), G.Now, G.Now + flightSec, drop: true, size: 0.17f)
-                .WithRing(landFloor, 4.1f);
-            fx.SetProcess(false);
-            G.World.AddChild(fx);
-            fx.Tick(G.Now);
-            activeSmokeFxs.Add(fx);
-        }
-        else if (kind is 2 or 3) // E: Phoenix Curveball Left (2) / Right (3) (Fuse=0.60s, BlindMax=1.50s, ~80° bend)
-        {
-            int beforeCount = G.World.GetChildCount();
-            var cb = new Curveball(G, hand, dir, right: (kind == 3), visual: true);
-            FlashOrb? spawnedOrb = null;
-            if (G.World.GetChildCount() > beforeCount)
-            {
-                spawnedOrb = G.World.GetChild(G.World.GetChildCount() - 1) as FlashOrb;
-                spawnedOrb?.SetProcess(false);
-            }
-            activeCurveballs.Add(new ActivePlayerCurveball { Flash = cb, VisualOrb = spawnedOrb });
-        }
-        else if (kind == 4) // Q: HotHands Incendiary Fireball (overhand lob clears waist-high site cover -> 3.40m, 4.50s, 48 HP/s ground burn zone)
-        {
-            var launchDir = dir.Normalized();
-            var overhand = hand + new Vector3(0f, 0.34f, 0f);
-            var vis = DuelistVisual.Make(G, overhand, new Color(1.0f, 0.38f, 0.06f), 0.72f, core: true, ring: false, pulseHz: 8f, light: 1.8f);
-            vis.SetProcess(false);
-            activeMollyProjectiles.Add(new ActiveMollyProjectile
-            {
-                Pos = overhand,
-                Vel = launchDir * 12.2f + new Vector3(0f, 1.45f, 0f),
-                Age = 0f,
-                Vis = vis,
-            });
-        }
+        ExecuteFourAgentUtilityRelease(gs, kind, aimDir);
     }
 
     Vector3 SimulateSmokeLanding(Vector3 from, Vector3 dir, out float flightSec)
@@ -1007,9 +945,17 @@ public sealed partial class FullMatchGameplayMode
             if (!playerDiedThisRound && mz.Age >= 0.45f && FlatDist(gs.PlayerFeet, mz.Center) <= mz.Radius - 0.25f
                 && Mathf.Abs(gs.PlayerFeet.Y - mz.Center.Y) <= 1.65f)
             {
-                float sDmg = dps * dt;
-                SelfMollyDamage += sDmg;
-                G.DamagePlayer(sDmg, mz.Center);
+                if (ActivePlayerAgent == TacticalAgentRole.Phoenix)
+                {
+                    // Authentic VALORANT Phoenix 'Heating Up' passive: standing in own Hot Hands heals Phoenix (+14 HP/s, 0 self-damage)!
+                    ApplyPhoenixHeatingUpHeal(gs, 14.0f * dt);
+                }
+                else
+                {
+                    float sDmg = dps * dt;
+                    SelfMollyDamage += sDmg;
+                    G.DamagePlayer(sDmg, mz.Center);
+                }
             }
         }
     }
@@ -1056,7 +1002,7 @@ public sealed partial class FullMatchGameplayMode
         {
             foreach (var en in enemies)
             {
-                if (!IsBotAlive(en) || en.EnemyFlashCharges <= 0 || en.BlindLeft > 0f || en.KneelingAction) continue;
+                if (!IsBotAlive(en) || en.EnemyFlashCharges <= 0 || en.SuppressedLeft > 0f || en.BlindLeft > 0f || en.KneelingAction) continue;
                 en.EnemyFlashCooldown -= dt;
                 if (en.EnemyFlashCooldown > 0f) continue;
 

@@ -568,10 +568,13 @@ class FirstPersonVisualUtilityDetector:
         g = vp[:, :, 1].astype(np.int16)
         b = vp[:, :, 2].astype(np.int16)
 
-        # 1. Detect active BlindOverlay full-screen flash whiteout/cyan-out so we don't mistake post-pop screen tint for a new orb
+        # 1. Detect active BlindOverlay full-screen flash whiteout/cyan-out vs outdoor daylight sky wash:
+        # - `screen_blind_whiteout` (>=232 uniform luma) indicates genuine BlindOverlay flash whiteout;
+        # - `daylight_sky_wash` suppresses open-sky cyan glare false alarms unless `VisualUtilityPerceptionNet` confirms a real FlashOrb!
         mean_luma = float(vp.mean())
-        low_contrast = float(vp.std()) < 34.0
-        screen_blind_whiteout = bool((mean_luma > 165.0 and low_contrast) or ((b > 135) & (g > 135)).mean() > 0.62)
+        vp_std = float(vp.std())
+        screen_blind_whiteout = bool(mean_luma > 232.0 and vp_std < 18.0)
+        daylight_sky_wash = bool((mean_luma > 165.0 and vp_std < 34.0) or ((b > 135) & (g > 135)).mean() > 0.62)
 
         # 2. Eye/torso-level crimson enemy outline count (`vp[6:68, :]`, strictly above floor Spike red beacon `y_vp >= 70`!)
         crimson_mask = (r[6:68, :] > 142) & ((r[6:68, :] - g[6:68, :]) > 66) & ((r[6:68, :] - b[6:68, :]) > 48)
@@ -584,14 +587,17 @@ class FirstPersonVisualUtilityDetector:
         halo_cnt = 0
 
         if not screen_blind_whiteout and self_flash_air_cooldown <= 0:
-            # Require g >= 194 so daylight sky windows on Ascent/Bind/Haven ([154..163, 170..184, 207..216]) never false-trigger,
-            # while real electric-cyan FlashOrbs ([153..160, 207..211, 207..211] and [45, 215, 252]) trigger on Frame 1!
-            cyan_halo = (b >= 204) & (g >= 194) & ((b - r) >= 48)
             net_fl_p = (
                 float(1.0 / (1.0 + math.exp(-float(np.clip(net_out4[0], -15.0, 15.0)))))
                 if net_out4 is not None
                 else 0.0
             )
+            if not daylight_sky_wash or net_fl_p >= 0.42:
+                # Require g >= 194 so daylight sky windows on Ascent/Bind/Haven ([154..163, 170..184, 207..216]) never false-trigger,
+                # while real electric-cyan FlashOrbs ([153..160, 207..211, 207..211] and [45, 215, 252]) trigger on Frame 1!
+                cyan_halo = (b >= 204) & (g >= 194) & ((b - r) >= 48)
+            else:
+                cyan_halo = np.zeros_like(b, dtype=bool)
             # Seed directly from airborne cyan_halo[14:74, 3:277] (excludes top-14 open sky rows and floor y_vp>=74;
             # catches B-Main sandstone-blended FlashOrb [153, 207, 207] on Frame 1 of emergence with 0 sky false positives!)
             seed_ys, seed_xs = np.nonzero(cyan_halo[14:74, 3:277])
@@ -612,6 +618,14 @@ class FirstPersonVisualUtilityDetector:
                     int(cyan_halo[0:14, max(0, x0 - 6) : min(280, x1 + 6)].sum()) >= 4
                     or (row_span >= 14 and row_span >= int(2.35 * max(3, col_span)))
                 )
+                # Reject friendly emerald-teal ally bot Fresnel rims (`Color(0.12, 0.85, 0.55)` -> `[119, 195, 180]` / `[83, 136, 125]`)
+                # whose blue-sky ambient specular highlight (`[157, 203, 208]`, `b - r <= 56`) has no electric-cyan FlashOrb core:
+                patch_r = r[y0:y1, x0:x1]
+                patch_g = g[y0:y1, x0:x1]
+                patch_b = b[y0:y1, x0:x1]
+                ally_mint_px = int(((patch_g >= 120) & ((patch_g - patch_b) >= 8) & ((patch_g - patch_r) >= 42)).sum())
+                strong_orb_cyan_px = int(((patch_b >= 214) & ((patch_b - patch_r) >= 62)).sum())
+                friendly_fresnel_glint = (ally_mint_px >= 12) and (strong_orb_cyan_px == 0)
                 if (
                     local_cyan >= 6
                     and cy_med <= 72.0
@@ -619,6 +633,7 @@ class FirstPersonVisualUtilityDetector:
                     and row_span <= 46
                     and not floor_spike_beam
                     and not top_or_tall_spike_beam
+                    and not friendly_fresnel_glint
                 ):
                     incoming_flash = True
                     ys_h, xs_h = np.nonzero(cyan_halo[y0:y1, x0:x1])

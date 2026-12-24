@@ -54,6 +54,10 @@ public sealed class FullMatchSpec
     public int? StartFlashCharges { get; set; }            // Optional targeted test override (0..2)
     public string? MapKey { get; set; }                    // Quarantined C# world selector ("lotus"|"ascent"|"bind"|"haven"); NEVER exposed to Agent!
     public string? EvalNav3DScenario { get; set; }         // Quarantined Gate V31-2 3D nav/pre-aim setup; NEVER exposed to Agent!
+    public string? PlayerAgentKey { get; set; }            // Quarantined C# role selector ("phoenix"|"omen"|"kayo"|"sage"|"auto"); NEVER exposed to Agent!
+    public int? StartPlayerHp { get; set; }                // Quarantined HUD dataset sampling override (1..100); NEVER exposed to Agent!
+    public bool StartAllyInjured { get; set; } = false;    // Quarantined HUD dataset sampling override; NEVER exposed to Agent!
+    public bool StartKayoSuppressedBadge { get; set; } = false; // Quarantined HUD dataset sampling override; NEVER exposed to Agent!
 }
 
 /// <summary>
@@ -114,6 +118,9 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         public int EnemyFlashCharges;
         public float EnemyFlashCooldown;
         public bool BoostedChallengeReaction;
+        public TacticalAgentRole RoleArchetype;
+        public float SuppressedLeft;
+        public float NearsightLeft;
     }
 
     sealed class CasualMarker
@@ -180,6 +187,8 @@ public sealed partial class FullMatchGameplayMode : MovementMode
     public float PlantProgress { get; private set; }
     public float DefuseProgress { get; private set; }
     public float DefuseCheckpoint { get; private set; }
+    float plantReleaseGrace = 0f;
+    float defuseReleaseGrace = 0f;
     float enemyDefuseProgress = 0f;
     float enemyDefuseCheckpoint = 0f;
     public float RecentDamageFlash { get; private set; }
@@ -313,8 +322,8 @@ public sealed partial class FullMatchGameplayMode : MovementMode
 
     public void ResetMatch()
     {
-        SyncActiveSpotWithSession();
         ClearRoundEntities();
+        SyncActiveSpotWithSession();
         BuildBothSiteFloorBrackets();
 
         Shots = Hits = Kills = HeadHits = Deaths = Score = MovingShots = 0;
@@ -337,6 +346,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         roundHistory.Clear();
         ResetUtilityMatchCounters();
         ResetMultiMapMatchCounters();
+        InitMatchFourAgentRole();
 
         MatchEnded = MatchWon = false;
         MatchOutcome = "";
@@ -547,6 +557,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         PlantedSiteKey = "";
         InPlantZone = InDefuseRange = IsPlanting = IsDefusing = false;
         PlantProgress = DefuseProgress = DefuseCheckpoint = 0f;
+        plantReleaseGrace = defuseReleaseGrace = 0f;
         enemyDefuseProgress = enemyDefuseCheckpoint = 0f;
         RecentDamageFlash = 0f;
         playerStartedOppositePlantedSite = false;
@@ -650,6 +661,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         }
         ApplyUtilityChallengeSetupIfConfigured();
         ApplyEvalNav3DScenarioIfConfigured(gs);
+        ApplyOptionalFourAgentHudSamplingOverrides(gs);
         UpdateZoneFlags();
     }
 
@@ -1201,11 +1213,11 @@ public sealed partial class FullMatchGameplayMode : MovementMode
                 }
             }
 
-            // 3. Enemy defender defusing planted Spike on Attack PostPlant if within 1.8m (single defuser at a time, and NEITHER bot NOR Spike is burning in HotHands Molly)!
+            // 3. Enemy defender defusing planted Spike on Attack PostPlant if within 1.8m (single defuser at a time, and NEITHER bot NOR Spike is burning in HotHands/Blaze/FRAG)!
             if (Phase == MatchPhase.PostPlant && !b.IsFriendly && IsAttacker && SpikePlanted && !SpikeDefused && !SpikeDetonated)
             {
                 bool anotherEnemyDefusing = enemies.Any(o => o != b && IsBotAlive(o) && o.KneelingAction);
-                if (!anotherEnemyDefusing && !b.FlushedFromMolly && !IsPositionInActiveMolly(SpikeWorldPos) && !IsPositionInActiveMolly(b.Body.Feet) && FlatDist(b.Body.Feet, SpikeWorldPos) <= DefuseMaxRange)
+                if (!anotherEnemyDefusing && !b.FlushedFromMolly && !IsPositionInActiveHazardZone(SpikeWorldPos) && !IsPositionInActiveHazardZone(b.Body.Feet) && FlatDist(b.Body.Feet, SpikeWorldPos) <= DefuseMaxRange)
                 {
                     b.KneelingAction = true;
                     b.Body.Crouched = true;
@@ -1258,11 +1270,12 @@ public sealed partial class FullMatchGameplayMode : MovementMode
             var cur = b.Body.Feet;
             var diff = new Vector3(target.X - cur.X, 0f, target.Z - cur.Z);
             float d = diff.Length();
-            float spd = b.IsFriendly ? 4.45f : 4.35f;
+            float spd = (b.IsFriendly ? 4.45f : 4.35f) * GetBotSlowMultiplier(b);
             float step = spd * dt;
             if (d <= Math.Max(0.28f, step))
             {
-                b.Body.Feet = target;
+                if (!IsNpcStepBlockedByDynamicBarrier(cur, target))
+                    b.Body.Feet = target;
                 b.PathIdx++;
                 if (b.PathIdx >= b.Path.Count)
                 {
@@ -1277,9 +1290,17 @@ public sealed partial class FullMatchGameplayMode : MovementMode
                 var nextPos = new Vector3(cur.X + dir.X * step, Mathf.Lerp(cur.Y, target.Y, frac), cur.Z + dir.Z * step);
                 float gnd = Collision.Ground(nextPos + new Vector3(0f, 0.45f, 0f), G.Solid);
                 if (float.IsFinite(gnd) && Mathf.Abs(gnd - nextPos.Y) <= 0.65f) nextPos.Y = gnd;
-                b.Body.Feet = nextPos;
-                b.Body.Velocity = dir * spd;
-                b.Body.FacingYaw = Mathf.RadToDeg(Mathf.Atan2(dir.X, -dir.Z));
+                if (IsNpcStepBlockedByDynamicBarrier(cur, nextPos))
+                {
+                    b.Body.Velocity = Vector3.Zero;
+                    b.Body.FacingYaw = Mathf.RadToDeg(Mathf.Atan2(dir.X, -dir.Z));
+                }
+                else
+                {
+                    b.Body.Feet = nextPos;
+                    b.Body.Velocity = dir * spd;
+                    b.Body.FacingYaw = Mathf.RadToDeg(Mathf.Atan2(dir.X, -dir.Z));
+                }
             }
         }
         else
@@ -1303,6 +1324,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         var eye = shooter.Body.Head;
 
         // Cache expensive 17k-box LineOfSight raycasts at 20Hz (0.05s), matching CA-VAL-AIM BotBrain.SightInterval!
+        float maxSightDist = shooter.NearsightLeft > 0.05f ? Paranoia.VisionRadius : 62f;
         shooter.SightCheckCooldown -= dt;
         if (shooter.SightCheckCooldown <= 0f)
         {
@@ -1322,7 +1344,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
                     var pEye = gs.View.Eye;
                     var toP = pEye - eye;
                     float dist = toP.Length();
-                    if (dist <= 62f)
+                    if (dist <= maxSightDist)
                     {
                         float ang = Mathf.RadToDeg(Mathf.Acos(Mathf.Clamp(fwd.Dot(toP / Math.Max(0.1f, dist)), -1f, 1f)));
                         if (ang <= 74f && (G.LineOfSight(eye, pEye) || G.LineOfSight(eye, pEye + Vector3.Down * 0.45f)))
@@ -1339,7 +1361,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
                     var aHead = al.Body.Head;
                     var toA = aHead - eye;
                     float dist = toA.Length();
-                    if (dist > 62f) continue;
+                    if (dist > maxSightDist) continue;
                     float ang = Mathf.RadToDeg(Mathf.Acos(Mathf.Clamp(fwd.Dot(toA / Math.Max(0.1f, dist)), -1f, 1f)));
                     if (ang <= 78f && (G.LineOfSight(eye, aHead) || G.LineOfSight(eye, al.Body.Feet + new Vector3(0f, 1.0f, 0f))))
                     {
@@ -1393,6 +1415,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         {
             shooter.HadLos = false;
             shooter.Body.AimTarget = null;
+            TryEnemyShootBlockingSageBarrier(shooter, dt);
             return;
         }
 
@@ -1410,6 +1433,8 @@ public sealed partial class FullMatchGameplayMode : MovementMode
                 : (tIsPlayer
                     ? (unmitigatedHazard ? 0.15f : 0.48f)
                     : (spec.ForceEntryAllyEarlyAmbush ? 0.14f : 0.34f));
+            if (!shooter.IsFriendly && shooter.NearsightLeft > 0f) baseReact += 0.30f;
+            if (!shooter.IsFriendly && shooter.SuppressedLeft > 0f) baseReact += 0.10f;
             shooter.ReactionLeft = baseReact + (float)Rng.NextDouble() * (unmitigatedHazard ? 0.05f : 0.14f);
             shooter.FireCooldown = shooter.ReactionLeft;
         }
@@ -1828,10 +1853,13 @@ public sealed partial class FullMatchGameplayMode : MovementMode
                 gs.Mover.Vel *= Mathf.Max(0f, 1f - 18f * dt);
                 if (gs.Gun != null) gs.Gun.EquipLeft = Mathf.Max(gs.Gun.EquipLeft, 0.20f);
                 IsPlanting = true;
+                plantReleaseGrace = 0.14f;
                 PlantProgress += dt;
                 if (PlantProgress >= PlantDuration)
                 {
+                    NotifyPlayerCompletedObjectiveWithSageWallCheck(isDefuse: false);
                     IsPlanting = false;
+                    plantReleaseGrace = 0f;
                     PlantProgress = PlantDuration;
                     string zKey = WhichPlantZone(gs.PlayerFeet);
                     PlaceSpikeOnFloor(SafeFloor(gs.PlayerFeet), zKey == "" ? "A" : zKey, byPlayer: true);
@@ -1839,8 +1867,17 @@ public sealed partial class FullMatchGameplayMode : MovementMode
             }
             else if (IsPlanting)
             {
-                IsPlanting = false;
-                PlantProgress = 0f;
+                if (InPlantZone && gs.Mover.Grounded && !gs.AgentFireHeld && !gs.AbilityInHand && gs.Mover.Speed <= 0.85f && plantReleaseGrace > 0f)
+                {
+                    plantReleaseGrace = Mathf.Max(0f, plantReleaseGrace - dt);
+                    gs.Mover.Vel *= Mathf.Max(0f, 1f - 18f * dt);
+                }
+                else
+                {
+                    IsPlanting = false;
+                    plantReleaseGrace = 0f;
+                    PlantProgress = 0f;
+                }
             }
         }
         else if (!IsAttacker && SpikePlanted && !SpikeDefused && !SpikeDetonated && Phase == MatchPhase.PostPlant)
@@ -1854,13 +1891,16 @@ public sealed partial class FullMatchGameplayMode : MovementMode
                     IsDefusing = true;
                     DefuseProgress = DefuseCheckpoint;
                 }
+                defuseReleaseGrace = 0.14f;
                 DefuseProgress += dt;
                 plantedSpikeNode?.SetDefuse(DefuseProgress / DefuseDuration);
                 if (DefuseProgress >= HalfDefuseTime && DefuseCheckpoint < HalfDefuseTime)
                     DefuseCheckpoint = HalfDefuseTime;
                 if (DefuseProgress >= DefuseDuration)
                 {
+                    NotifyPlayerCompletedObjectiveWithSageWallCheck(isDefuse: true);
                     IsDefusing = false;
+                    defuseReleaseGrace = 0f;
                     DefuseProgress = DefuseDuration;
                     SpikeDefused = true;
                     DefusesCompletedByPlayer++;
@@ -1871,9 +1911,18 @@ public sealed partial class FullMatchGameplayMode : MovementMode
             }
             else if (IsDefusing)
             {
-                IsDefusing = false;
-                DefuseProgress = DefuseCheckpoint;
-                plantedSpikeNode?.SetDefuse(-1f);
+                if (InDefuseRange && gs.Mover.Grounded && !gs.AgentFireHeld && !gs.AbilityInHand && gs.Mover.Speed <= 0.85f && defuseReleaseGrace > 0f)
+                {
+                    defuseReleaseGrace = Mathf.Max(0f, defuseReleaseGrace - dt);
+                    gs.Mover.Vel *= Mathf.Max(0f, 1f - 18f * dt);
+                }
+                else
+                {
+                    IsDefusing = false;
+                    defuseReleaseGrace = 0f;
+                    DefuseProgress = DefuseCheckpoint;
+                    plantedSpikeNode?.SetDefuse(-1f);
+                }
             }
         }
 
@@ -2111,6 +2160,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         match_won = MatchWon,
         match_outcome = MatchOutcome,
         utility_audit = BuildUtilityAuditSummary(),
+        four_agent_audit = BuildFourAgentAuditSummary(),
         multimap_3d_audit = BuildMultiMap3DAuditSummary(),
         round_history = roundHistory.ToArray(),
     };

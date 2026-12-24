@@ -616,6 +616,7 @@ public sealed partial class FullMatchGameplayMode
         }
         ApplyUtilityChallengeSetupIfConfigured();
         ApplyEvalNav3DScenarioIfConfigured(gs);
+        ApplyOptionalFourAgentHudSamplingOverrides(gs);
         UpdateZoneFlags();
         return true;
     }
@@ -1149,8 +1150,8 @@ public sealed partial class FullMatchGameplayMode
             {
                 Vector3 pPos = site == "A" ? SafeFloor(new Vector3(14.05f, -0.35f, -89.85f))
                     : site == "B" ? SafeFloor(new Vector3(12.05f, 0.50f, -42.85f))
-                    : SafeFloor(new Vector3(18.05f, -0.35f, 1.15f));
-                float pYaw = -90f;
+                    : SafeFloor(new Vector3(24.55f, -1.00f, -1.35f));
+                float pYaw = site == "C" ? -96f : -90f;
                 gs.Respawn(pPos, pYaw);
                 EquipPlayerWeaponAndShield(WeaponKind.Vandal, 50);
                 var spots = lay.EnemyDefSpots[site];
@@ -1160,13 +1161,22 @@ public sealed partial class FullMatchGameplayMode
             else if (kind == "deep_corner_heavy")
             {
                 Vector3 pPos = site == "A" ? SafeFloor(new Vector3(13.05f, -0.35f, -89.85f))
-                    : site == "B" ? SafeFloor(new Vector3(11.05f, 0.50f, -42.85f))
+                    : site == "B" ? SafeFloor(new Vector3(9.55f, 1.00f, -42.85f))
                     : SafeFloor(new Vector3(17.05f, -0.35f, 1.15f));
                 gs.Respawn(pPos, -90f);
                 EquipPlayerWeaponAndShield(WeaponKind.Vandal, 50);
                 var spots = lay.EnemyDefSpots[site];
-                if (enemies.Count >= 1) PlaceChallengeBot(enemies[0], spots[1].Pos, spots[1].Yaw, true, true, site);
-                if (enemies.Count >= 2) PlaceChallengeBot(enemies[1], spots[0].Pos, spots[0].Yaw, false, true, site);
+                if (site == "B")
+                {
+                    // On Haven B, spots[0] is B Left Corner (-6.95,-46.85) and spots[2] is B Right Gong (-8.50,-38.60) (spots[1] is open doorway!)
+                    if (enemies.Count >= 1) PlaceChallengeBot(enemies[0], spots[0].Pos, spots[0].Yaw, true, true, site);
+                    if (enemies.Count >= 2) PlaceChallengeBot(enemies[1], spots[2].Pos, spots[2].Yaw, false, true, site);
+                }
+                else
+                {
+                    if (enemies.Count >= 1) PlaceChallengeBot(enemies[0], spots[1].Pos, spots[1].Yaw, true, true, site);
+                    if (enemies.Count >= 2) PlaceChallengeBot(enemies[1], spots[0].Pos, spots[0].Yaw, false, true, site);
+                }
             }
             else if (kind == "postplant_rush_defuse")
             {

@@ -285,6 +285,31 @@ public partial class PlayerHud : Control
                     fm.InPlantZone ? new Color(0.95f, 0.65f, 0.10f, 0.95f) : new Color(0.45f, 0.35f, 0.12f, 0.85f));
             }
 
+            // C0. Stage v32 Pure-Screen Self-HP 4-Tier Bar & Injured-Teammate Medical Badge (x=14..148, y=486..504 -> [134:141, 4:44] in 280x150, 100% disjoint from bl [46:78]!)
+            int selfHpTier = hpInt <= 35 ? 0 : hpInt <= 65 ? 1 : hpInt <= 90 ? 2 : 3;
+            Color hpTierActiveCol = selfHpTier switch
+            {
+                0 => new Color(0.98f, 0.14f, 0.20f, 0.99f),
+                1 => new Color(1.00f, 0.52f, 0.08f, 0.99f),
+                2 => new Color(0.82f, 0.96f, 0.16f, 0.98f),
+                _ => new Color(0.10f, 0.96f, 0.52f, 0.98f),
+            };
+            for (int hIdx = 0; hIdx < 4; hIdx++)
+            {
+                var hBlkCol = hIdx <= selfHpTier ? hpTierActiveCol : new Color(0.12f, 0.14f, 0.18f, 0.88f);
+                DrawRect(new Rect2(14f + hIdx * 25f, size.Y - 54f, 22f, 18f), hBlkCol);
+            }
+            bool allyInjuredHud = fm.HasNearbyInjuredAllyForHud;
+            var allyMedCol = allyInjuredHud
+                ? new Color(0.98f, 0.28f, 0.68f, 0.99f)
+                : new Color(0.12f, 0.14f, 0.18f, 0.88f);
+            DrawRect(new Rect2(118f, size.Y - 54f, 30f, 18f), allyMedCol);
+            if (allyInjuredHud)
+            {
+                DrawRect(new Rect2(131f, size.Y - 51f, 4f, 12f), Colors.White);
+                DrawRect(new Rect2(127f, size.Y - 47f, 12f, 4f), Colors.White);
+            }
+
             // C1. Bottom-Left Shield Tier Box (x=160..210, y=486..504) & Spike Status Box (x=216..266, y=486..504) -> x=46..78 in 280x150!
             var shTierCol = shInt >= 50
                 ? new Color(0.10f, 0.96f, 0.62f, 0.98f)
@@ -329,6 +354,66 @@ public partial class PlayerHud : Control
                 DrawRect(new Rect2(372f, size.Y - 46f, 22f, 34f), fl1Col);
                 DrawRect(new Rect2(398f, size.Y - 46f, 22f, 34f), fl2Col);
                 DrawString(font, new Vector2(378f, size.Y - 23f), "E", fontSize: smallFs, modulate: new Color(0.06f, 0.06f, 0.08f));
+
+                // C1c. Stage v32 4-Agent Identity Emblem + Generalized C/Q/E (0..2) Pips + KAY/O Suppression Pulse Badge
+                //      (x=532..676, y=486..528 -> [134:148, 155:197] in 280x150, 100% disjoint from center [129:151] & br [201:249]!)
+                var (agOuter, agAccent, agCode) = fm.ActivePlayerAgent switch
+                {
+                    TacticalAgentRole.Omen => (
+                        new Color(0.48f, 0.18f, 0.96f, 0.99f),
+                        new Color(0.78f, 0.64f, 1.00f, 0.99f),
+                        "OM"),
+                    TacticalAgentRole.Kayo => (
+                        new Color(0.06f, 0.52f, 1.00f, 0.99f),
+                        new Color(0.86f, 0.98f, 1.00f, 0.99f),
+                        "KO"),
+                    TacticalAgentRole.Sage => (
+                        new Color(0.04f, 0.88f, 0.64f, 0.99f),
+                        new Color(0.84f, 1.00f, 0.94f, 0.99f),
+                        "SA"),
+                    _ => (
+                        new Color(1.00f, 0.42f, 0.06f, 0.99f),
+                        new Color(1.00f, 0.92f, 0.20f, 0.99f),
+                        "PH"),
+                };
+                DrawRect(new Rect2(532f, size.Y - 54f, 48f, 42f), agOuter);
+                if (fm.ActivePlayerAgent == TacticalAgentRole.Phoenix)
+                    DrawRect(new Rect2(538f, size.Y - 50f, 36f, 8f), agAccent);
+                else if (fm.ActivePlayerAgent == TacticalAgentRole.Omen)
+                {
+                    for (int s = 0; s < 3; s++)
+                        DrawRect(new Rect2(540f + s * 11f, size.Y - 50f, 6f, 8f), agAccent);
+                }
+                else if (fm.ActivePlayerAgent == TacticalAgentRole.Kayo)
+                    DrawRect(new Rect2(536f, size.Y - 49f, 40f, 7f), agAccent);
+                else
+                    DrawRect(new Rect2(548f, size.Y - 50f, 16f, 10f), agAccent);
+                DrawString(font, new Vector2(541f, size.Y - 19f), agCode, fontSize: smallFs,
+                    modulate: fm.ActivePlayerAgent == TacticalAgentRole.Sage ? new Color(0.04f, 0.10f, 0.08f) : Colors.White);
+
+                // Generalized 2-Pip Columns for C (x=584..602), Q (x=606..624), E (x=628..646)
+                int[] slotCharges = { fm.SlotCCharges, fm.SlotQCharges, fm.SlotECharges };
+                Color[] slotCols =
+                {
+                    new(0.12f, 0.84f, 0.98f, 0.98f),
+                    new(0.98f, 0.38f, 0.12f, 0.98f),
+                    new(1.00f, 0.80f, 0.10f, 0.98f),
+                };
+                var offPip = new Color(0.12f, 0.14f, 0.18f, 0.88f);
+                for (int colIdx = 0; colIdx < 3; colIdx++)
+                {
+                    float px = 584f + colIdx * 22f;
+                    int chg = slotCharges[colIdx];
+                    DrawRect(new Rect2(px, size.Y - 54f, 18f, 19f), chg >= 2 ? slotCols[colIdx] : offPip);
+                    DrawRect(new Rect2(px, size.Y - 31f, 18f, 19f), chg >= 1 ? slotCols[colIdx] : offPip);
+                }
+
+                // KAY/O ZERO/point Public Suppression Active Badge (x=650..676, y=486..528)
+                bool suppOn = fm.IsEnemyCurrentlySuppressedHudBadge;
+                DrawRect(new Rect2(650f, size.Y - 54f, 26f, 42f),
+                    suppOn ? new Color(0.90f, 0.22f, 1.00f, 0.99f) : offPip);
+                if (suppOn)
+                    DrawRect(new Rect2(656f, size.Y - 46f, 14f, 26f), new Color(0.20f, 0.94f, 1.00f, 0.99f));
             }
 
             // C2. Bottom-Right 8-Bracket Credits Meter & 4-Color Weapon Badge (x=690..852, y=485..534 -> x=201..249 in 280x150!)
