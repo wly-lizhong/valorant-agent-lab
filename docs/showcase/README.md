@@ -1,16 +1,17 @@
-# VALORANT Agent Lab — 60.0 FPS / 20.0 FPS 实机闭环演示画廊（26 段一镜到底零插帧录像）
+# VALORANT Agent Lab — 60.0 FPS / 20.0 FPS 实机闭环演示画廊（30 段一镜到底零插帧录像）
 
-[返回项目主页 (`README.md`)](../../README.md) · [v31 四图三维架构专著](../research/v31-multimap-3d-elevation-architecture-20261220.md) · [v30 三层架构专著](../research/v30-three-layer-utility-architecture-20261217.md) · [最新状态 (`STATUS.md`)](../worklog/STATUS.md) · [工作记录索引 (`docs/worklog/README.md`)](../worklog/README.md) · [v31 四图 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261220/showcase_v31_60fps_manifest.json) · [v30 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261217/showcase_v30_60fps_manifest.json) · [v29 BO24 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261215/showcase_v29_60fps_manifest.json) · [v28 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261215/showcase_60fps_manifest.json) · [N3–N5 录制元数据 JSON](media/showcase-n3n4n5-metadata.json) · [v22 录制元数据 JSON](../worklog/evidence/navigation-20261211/showcase-v22-metadata.json)
+[返回项目主页 (`README.md`)](../../README.md) · [v32 四职责英雄×四图架构专著](../research/v32-four-role-agents-multimap-architecture-20261223.md) · [v31 四图三维架构专著](../research/v31-multimap-3d-elevation-architecture-20261220.md) · [v30 三层架构专著](../research/v30-three-layer-utility-architecture-20261217.md) · [最新状态 (`STATUS.md`)](../worklog/STATUS.md) · [工作记录索引 (`docs/worklog/README.md`)](../worklog/README.md) · [v32 四英雄 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261223/showcase_v32_60fps_manifest.json) · [v31 四图 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261220/showcase_v31_60fps_manifest.json) · [v30 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261217/showcase_v30_60fps_manifest.json) · [v29 BO24 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261215/showcase_v29_60fps_manifest.json) · [v28 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261215/showcase_60fps_manifest.json) · [N3–N5 录制元数据 JSON](media/showcase-n3n4n5-metadata.json) · [v22 录制元数据 JSON](../worklog/evidence/navigation-20261211/showcase-v22-metadata.json)
 
 > **严格观测边界与真实性声明（Zero-Map-ID, Zero-Intent & Zero-Privilege Isolation, Genuine 60Hz Capture）**
-> - **真 `60.0 FPS` 逐物理帧无插帧录制（Stage `v31` 4 段 + Stage `v30` 4 段 + Stage `v29` 3 段 + Stage `v28` 3 段，共 14 段）**：直接捕获 Godot C# 引擎每拍 `16.67ms` 物理子步原生渲染帧，按 `[17, 17, 16] ms` 物理节拍 `1:1` 封装（**`contiguous_60hz_ticks == true`，`post_hoc_interpolated_frames == 0`，0 光流/混帧造假、0 倍速剪辑**）；其余 12 段历史阶段录像为 `20.0 FPS`（`50 ms/帧` 策略窗口 `1:1` 零抽帧输出）。
-> - **单一统一权重、零外部图号/任务注入与严格玩家可见输入**：Stage `v31`（`HierarchicalAutonomousMultimap3DActorV31`）以**同一份单一统一检查点**同时统御 `Lotus + Ascent + Bind + 三包点 Haven [A/B/C]` 四张真实 3D 地图，**彻底取消一切外部 `map_id` 与 `RoundTaskIntent` 注入（`external_map_id_injected == 0`、`external_round_task_intent_injected == 0`、`runtime_astar_calls == 0`）**，运行期神经网络**仅消费** `280×150` 第一人称 RGB（含玩家可见赛事计分板、`C/Q/E` 技能充能栏与 3D 视口飞来敌闪/烟/火）、`224×224` 纯净北向友军小地图（四图敌方强制 `spotted: null` 零红点，`max_pixel_diff == 0`，仅含公开友军青点/交战橙环/阵亡蓝紫 `×`/友方金包）及自身上一拍实际执行 `11D/10D` 动作与连续鼠标回执；**运行期 0 外部图号/角色/包点指派、0 外部 A\* 路点、0 特权坐标/速度/血量/信用点/技能余量数值、0 后台盲区敌兵或爆能器位置真值、0 规则脱困介入**。
+> - **真 `60.0 FPS` 逐物理帧无插帧录制（Stage `v32` 4 段 + Stage `v31` 4 段 + Stage `v30` 4 段 + Stage `v29` 3 段 + Stage `v28` 3 段，共 18 段）**：直接捕获 Godot C# 引擎每拍 `16.67ms` 物理子步原生渲染帧，按 `[17, 17, 16] ms` 物理节拍 `1:1` 封装（**`contiguous_60hz_ticks == true`，`post_hoc_interpolated_frames == 0`，0 光流/混帧造假、0 倍速剪辑**）；其余 12 段历史阶段录像为 `20.0 FPS`（`50 ms/帧` 策略窗口 `1:1` 零抽帧输出）。
+> - **单一统一权重、三零纯屏幕契约（零英雄 ID / 零图号 / 零任务注入）与严格玩家可见输入**：Stage `v32`（`HierarchicalAutonomousFourAgentMultimapActorV32`）以**同一份单一统一检查点**同时统御官方四大职责代表英雄（`Phoenix` 决斗 / `Omen` 控场 / `KAY/O` 先锋 / `Sage` 哨卫 = `12` 项真实物理技能）× 四张真实 3D 地图（`Lotus + Ascent + Bind + 三包点 Haven [A/B/C]` = `16` 种组合），**彻底取消一切外部 `agent_id`、`map_id` 与 `RoundTaskIntent` 注入（`external_agent_id_injected == 0`、`external_map_id_injected == 0`、`external_round_task_intent_injected == 0`、`runtime_astar_calls == 0`）**，运行期神经网络**仅消费** `280×150` 第一人称 RGB（含玩家可见赛事计分板、`C/Q/E` 技能充能栏与 3D 视口飞来敌闪/烟/火）、`224×224` 纯净北向友军小地图（四图敌方强制 `spotted: null` 零红点，`max_pixel_diff == 0`，仅含公开友军青点/交战橙环/阵亡蓝紫 `×`/友方金包）及自身上一拍实际执行 `11D/10D` 动作与连续鼠标回执；**运行期 0 外部图号/角色/包点指派、0 外部 A\* 路点、0 特权坐标/速度/血量/信用点/技能余量数值、0 后台盲区敌兵或爆能器位置真值、0 规则脱困介入**。
 > - **旁路只写高清合成**：左栏高清第一人称视口、按键/HID 鼠标遥测与 `60Hz` 角速度示波器仅用于旁路可视化合成（`diagnostic_60hz` 在进入策略前即被剥离），右栏三维多图大脑面板仅绘制底座 0 纯视觉地图识别与 14 头 HUD 解码结果、L1 `A/B/[C]` 战略意图、L2 三维高度安全门状态、L3 连招/脊髓背闪模式与公开三维高度阴影地图，绝不回流至策略输入。
 
 ---
 
 ## 目录
 
+- **00000.** [Stage `v32` 真 `60.0 FPS` 单一统一权重三零契约四职责英雄（`Phoenix / Omen / KAY/O / Sage` = 12 技能）× 四图三维泛化专项（4 段：`Sage` 双联屏 `4×800 HP` 实心玉墙抗弹 `Wall-Defuse` 强拆 + 残血自愈减速球 / `Omen` 三维高台黑幕烟 + 穿墙暗魇致盲 + 暗步传送 / `KAY/O` 零点飞刀 `15m` 穿墙压制禁闪 + 闪存弹清点 / `Phoenix` `19m` 贴地火墙分割枪线 + `Heating Up` 浴火自愈突破）](#00000-stage-v32-真-600-fps-单一统一权重四职责英雄--四图三维泛化专项)
 - **0000.** [Stage `v31` 真 `60.0 FPS` 单一统一权重零图号四图三维泛化专项（4 段：`Ascent` `+4.25m Heaven` 高台三维烟与仰角预瞄 / `Bind` 水烟房 `0.55m` 窗台蹲跳空降 / `Haven` 经典 `A/B/C` 三包点战术执行 / `Lotus` 旋转石门按钮穿门取包 + 多图 BO24 半场换边双联屏）](#0000-stage-v31-真-600-fps-单一统一权重零图号四图三维泛化专项)
 - **000.** [Stage `v30` 真 `60.0 FPS` 三层战术道具（`C` 烟雾 / `E` 拐弯闪 / `Q` 烈焰火球）与 `150–200ms` 脊髓级视觉背闪专项（4 段：同种子 `v29` 全白 vs `v30` 背闪反杀 / 封烟+曲球闪横拉下包 / 包后火球拒止强拆 / BO24 半场武器优先+余钱买道具）](#000-stage-v30-真-600-fps-三层战术道具与脊髓级视觉背闪专项)
 - **00.** [Stage `v29` 真 `60.0 FPS` 零外部指令 BO24 跨回合自动模拟赛专项（3 段：半场换边 / 小地图伤亡跨区回防 / 半起翻盘保枪）](#00-stage-v29-真-600-fps-零外部指令-bo24-跨回合自动模拟赛专项)
@@ -20,7 +21,38 @@
 - **3.** [Stage N5 在线 PPO 实弹高压专项（1v2 交叉火力架枪 & 55HP 无甲 25s 极限残局回防）](#3-stage-n5-在线-ppo-实弹高压专项)
 - **4.** [Stage N4 9D 爆破全回合机制专项（进攻清点 4.0s 下包守包 & 防守跨区转点双波次拦截）](#4-stage-n4-9d-爆破全回合机制专项)
 - **5.** [`v23` & `v22` 全图 `2,012.1 m²` 纯学习分层导航与战术步法底盘专项](#5-v23--v22-全图-20121-m-纯学习分层导航与战术步法底盘专项)
-- **6.** [26 段实机演示完整技术参数与证据索引表](#6-26-段实机演示完整技术参数与证据索引表)
+- **6.** [30 段实机演示完整技术参数与证据索引表](#6-30-段实机演示完整技术参数与证据索引表)
+
+---
+
+## 00000. Stage `v32` 真 `60.0 FPS` 单一统一权重四职责英雄 × 四图三维泛化专项
+
+### 00000.1 [FourAgent-60FPS-01] `Sage`（哨卫 · 双联屏 `60.0 FPS`）：左屏 `4×800 HP` 实心碰撞玉墙抗集火 **`Wall-Defuse`** 强拆 + 右屏 `26 HP` 危急掩体 `Healing Orb` 自愈与 `Slow Orb` 减速反杀（`480` 连续物理帧 / `8.0s` @ `60.0 FPS`）
+
+![Stage v32 Sage 60FPS 双联屏：左屏4x800HP实心碰撞玉墙抗弹Wall-Defuse强拆 + 右屏26HP残血掩体治疗球自愈与减速球反杀](../worklog/evidence/navigation-20261223/v32-60fps-sage-solid-jade-barrier-wall-defuse-slow-and-heal.webp)
+
+- **技术看点**：由**单一统一权重 `checkpoint-tactical-4agent-multimap-v32.pt`** 在 `external_agent_id_injected == 0`、`external_map_id_injected == 0`、`external_round_task_intent_injected == 0` 下驱动（双联屏 `960×360` 连续 `60Hz` 物理帧 `tick 1..480`）：
+  - **左屏（`Wall-Defuse`，`lotus`，`seed=1440437`）**：第 `0` 帧 `Autonomous4AgentHudNetV32` 纯屏幕识别翡翠纹章 `SA` 与地图拓扑，抵近已安放爆能器瞬间触发最高优先级 `intent_wall_defuse_shield (9)`，经 `5.40m` 零困友几何硬门升起 `9.0m` 宽（`4×800 HP`）实体碰撞玉墙 `Barrier Orb (C)`（实时调用 `GameSession.AgentSetDynamicSolidBoxes` 重建三维碰撞宽相），正面阻断并吸收守包敌兵步枪弹雨，无缝按住 `act[8]=1` 完成 `7.0s` 强拆；
+  - **右屏（残血自愈与减速控场，`haven`，`seed=1441500`）**：左下纯像素血量条识别 `26 HP` 红血危急态，退入安全掩体释放 `Healing Orb (E)` 持续恢复 `+60 HP` 至 `86 HP`，并投出 `Slow Orb (Q)` `50%` 冰晶减速场锁死推进走廊反杀清场（评测 `Sage` 签名挑战 **`12/12 = 100.0%`**、BO24 **`4/4 = 100.0%`**，`0` 困友违规）！
+- **关联记录与证据**：[v32 四英雄×四图架构专著](../research/v32-four-role-agents-multimap-architecture-20261223.md) · [WL-20261223-E01](../worklog/2026-12-23.md#wl-20261223-e01) · [r150-four-role-agents-multimap-bo24-v32.json](../worklog/evidence/navigation-20261223/r150-four-role-agents-multimap-bo24-v32.json)
+
+### 00000.2 [FourAgent-60FPS-02] `Omen`（控场者）：第 `0` 帧纯屏幕双识别 + 三维高台 `Dark Cover (E)` 球烟 + `25m` 穿墙 `Paranoia (Q)` 近视波 + `Shrouded Step (C)` 暗影步传送（`510` 连续物理帧 / `8.5s` @ `60.0 FPS`）
+
+![Stage v32 Omen 60FPS 第0帧纯屏幕双识别与三维高台黑幕球烟、25m穿墙暗魇近视波及15m暗影步传送](../worklog/evidence/navigation-20261223/v32-60fps-omen-dark-cover-3d-paranoia-and-shrouded-step.webp)
+
+- **技术看点**：同一统一权重第 `0` 帧纯屏幕识别暗紫纹章 `(omen, bind)`（`seed=1420241`，连续物理帧 `tick 12..521`，`920x360`）。进攻展开阶段依次施放 `Dark Cover (E)` 三维相位暗影球烟隔绝高台视线、经 `26.5m × ±6.0m` 零友近视走廊硬门推出 `Paranoia (Q)` `25m` 穿墙近视波剥夺掩体后敌兵视野（全评测 **`TeamParanoiaHits = 0`**），并通过 `Shrouded Step (C)` `<= 15m` 3D LOS 暗影步瞬移至侧翼架枪点、落地瞬间同步重置 `MultiMapKinematicPoseFilter` 无滞后锁定新位姿（评测 `Omen` 签名挑战 **`11/12 = 91.67%`**、BO24 **`4/4 = 100.0%`**）！
+
+### 00000.3 [FourAgent-60FPS-03] `KAY/O`（先锋）：`ZERO/point (E)` 压制飞刀 `15m` 穿墙电磁脉冲没收敌闪能力 + `FLASH/drive (Q)` 传出副本防自闪突入（`417` 连续物理帧 / `6.95s` @ `60.0 FPS`）
+
+![Stage v32 KAYO 60FPS 零点压制飞刀15m穿墙脉冲封禁敌方闪光8秒与闪存弹传出副本防自闪清点](../worklog/evidence/navigation-20261223/v32-60fps-kayo-zeropoint-knife-suppress-flashdrive-fragment.webp)
+
+- **技术看点**：同一统一权重第 `0` 帧纯屏幕识别钴蓝纹章 `(kayo, lotus)`（`seed=1430300`，连续物理帧 `tick 0..416`，`920x360`）。向包点咽喉掩体投出 `28 m/s` `ZERO/point (E)` 压制匕首，插墙 `0.80s` 蓄力后释放 `15.0m` 穿墙 `ScanWave` 压制敌方闪光手长达 `8.0s`（直接没收其投掷 `EnemyFlashOrb` 能力并点亮底栏公开压制徽章 `[SUPP!]`），随即衔接 `FLASH/drive (Q)` + `own_flash_air_cooldown = 38` 传出副本与 `126°` 背转护目零自闪横拉清点（评测 `KAY/O` 穿墙压制 **`25` 名敌兵**、签名挑战 **`11/12 = 91.67%`**、BO24 **`4/4 = 100.0%`**，`SelfFullFlashes = 0`）！
+
+### 00000.4 [FourAgent-60FPS-04] `Phoenix`（决斗者）：`~19m` 贴地 `Blaze (C)` 烈焰火墙分割交叉枪线 + `Heating Up`（`+14 HP/s`）浴火自愈与 `Curveball (E)` 突破（`321` 连续物理帧 / `5.35s` @ `60.0 FPS`）
+
+![Stage v32 Phoenix 60FPS 19m贴地烈焰火墙分割包点交叉枪线与Heating Up浴火自愈及曲球闪突入](../worklog/evidence/navigation-20261223/v32-60fps-phoenix-blaze-wall-curveball-and-heating-up-entry.webp)
+
+- **技术看点**：同一统一权重第 `0` 帧纯屏幕识别烈焰橙纹章 `(phoenix, ascent)`（`seed=1410174`，连续物理帧 `tick 0..320`，`920x360`）。针对开局半血状态，经 `21.0m × ±3.20m` 零友灼烧走廊硬门拉出贴地随地形起伏的 `Blaze (C)` 烈焰火墙切断包点交叉火力，同时贴靠火墙安全暖区沐浴 `Heating Up`（`+14 HP/s`）持续回血，配合 `Curveball (E)` / `Hot Hands (Q)` 完成决斗者突破下包（评测 `Phoenix` 签名挑战 **`12/12 = 100.0%`**、BO24 **`4/4 = 100.0%`**，`TeamFireAndFragDamage = 0.0`）！
 
 ---
 
@@ -229,10 +261,14 @@
 
 ---
 
-## 6. 26 段实机演示完整技术参数与证据索引表
+## 6. 30 段实机演示完整技术参数与证据索引表
 
 | 编号 | 演示文件 | 阶段 / 模型版本 | 物理帧率 / 帧数 | 仿真时长 | 体积 | 关联留出题 / 种子 | 对应日志与证据 JSON |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| **FourAgent-60FPS-01** | [`v32-60fps-sage-solid-jade-barrier-wall-defuse-slow-and-heal.webp`](../worklog/evidence/navigation-20261223/v32-60fps-sage-solid-jade-barrier-wall-defuse-slow-and-heal.webp) | **Stage `v32` (`R150` Sage Dual 60Hz)** | **`60.0 FPS` (`480`)** | **`8.0s`** | `8.77 MiB` | `Sage` 玉墙强拆 (`1440437`) + 自愈 (`1441500`) | [WL-20261223-P01](../worklog/2026-12-23.md#wl-20261223-p01) · [v32 JSON](../worklog/evidence/navigation-20261223/r150-four-role-agents-multimap-bo24-v32.json) |
+| **FourAgent-60FPS-02** | [`v32-60fps-omen-dark-cover-3d-paranoia-and-shrouded-step.webp`](../worklog/evidence/navigation-20261223/v32-60fps-omen-dark-cover-3d-paranoia-and-shrouded-step.webp) | **Stage `v32` (`R150` Omen 3D 60Hz)** | **`60.0 FPS` (`510`)** | **`8.5s`** | `9.26 MiB` | `Omen@bind` 烟+暗魇+传送 (`1420241`) | [WL-20261223-P01](../worklog/2026-12-23.md#wl-20261223-p01) · [v32 JSON](../worklog/evidence/navigation-20261223/r150-four-role-agents-multimap-bo24-v32.json) |
+| **FourAgent-60FPS-03** | [`v32-60fps-kayo-zeropoint-knife-suppress-flashdrive-fragment.webp`](../worklog/evidence/navigation-20261223/v32-60fps-kayo-zeropoint-knife-suppress-flashdrive-fragment.webp) | **Stage `v32` (`R150` KAY/O 60Hz)** | **`60.0 FPS` (`417`)** | **`6.95s`** | `5.86 MiB` | `KAY/O@lotus` 飞刀压制+闪 (`1430300`) | [WL-20261223-P01](../worklog/2026-12-23.md#wl-20261223-p01) · [v32 JSON](../worklog/evidence/navigation-20261223/r150-four-role-agents-multimap-bo24-v32.json) |
+| **FourAgent-60FPS-04** | [`v32-60fps-phoenix-blaze-wall-curveball-and-heating-up-entry.webp`](../worklog/evidence/navigation-20261223/v32-60fps-phoenix-blaze-wall-curveball-and-heating-up-entry.webp) | **Stage `v32` (`R150` Phoenix 60Hz)** | **`60.0 FPS` (`321`)** | **`5.35s`** | `4.56 MiB` | `Phoenix@ascent` 火墙+自愈 (`1410174`) | [WL-20261223-P01](../worklog/2026-12-23.md#wl-20261223-p01) · [v32 JSON](../worklog/evidence/navigation-20261223/r150-four-role-agents-multimap-bo24-v32.json) |
 | **MultiMap-60FPS-01** | [`v31-60fps-ascent-3d-heaven-smoke-and-elevation-preaim-entry.webp`](../worklog/evidence/navigation-20261220/v31-60fps-ascent-3d-heaven-smoke-and-elevation-preaim-entry.webp) | **Stage `v31` (`R149` 4-Map 3D 60Hz)** | **`60.0 FPS` (`324`)** | **`5.40s`** | `4.19 MiB` | `Ascent` `+4.25m Heaven` (`1030481`) | [WL-20261220-P01](../worklog/2026-12-20.md#wl-20261220-p01) · [v31 JSON](../worklog/evidence/navigation-20261220/r149-multimap-3d-elevation-bo24-v31.json) |
 | **MultiMap-60FPS-02** | [`v31-60fps-bind-hookah-curveball-and-window-jump-drop-clear.webp`](../worklog/evidence/navigation-20261220/v31-60fps-bind-hookah-curveball-and-window-jump-drop-clear.webp) | **Stage `v31` (`R149` 4-Map 3D 60Hz)** | **`60.0 FPS` (`495`)** | **`8.25s`** | `7.44 MiB` | `Bind` `B Hookah` 跳窗 (`1011073`) | [WL-20261220-P01](../worklog/2026-12-20.md#wl-20261220-p01) · [v31 JSON](../worklog/evidence/navigation-20261220/r149-multimap-3d-elevation-bo24-v31.json) |
 | **MultiMap-60FPS-03** | [`v31-60fps-haven-3site-abc-split-and-crossmap-utility-retake.webp`](../worklog/evidence/navigation-20261220/v31-60fps-haven-3site-abc-split-and-crossmap-utility-retake.webp) | **Stage `v31` (`R149` 3-Site Haven 60Hz)** | **`60.0 FPS` (`510`)** | **`8.50s`** | `7.16 MiB` | `Haven` `A/B/C` 三包点 (`1031332`) | [WL-20261220-P01](../worklog/2026-12-20.md#wl-20261220-p01) · [v31 JSON](../worklog/evidence/navigation-20261220/r149-multimap-3d-elevation-bo24-v31.json) |
