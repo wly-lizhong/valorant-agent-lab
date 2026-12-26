@@ -1,16 +1,17 @@
-# VALORANT Agent Lab — 60.0 FPS / 20.0 FPS 实机闭环演示画廊（30 段一镜到底零插帧录像）
+# VALORANT Agent Lab — 60.0 FPS / 20.0 FPS 实机闭环演示画廊（34 段一镜到底零插帧录像）
 
-[返回项目主页 (`README.md`)](../../README.md) · [v32 四职责英雄×四图架构专著](../research/v32-four-role-agents-multimap-architecture-20261223.md) · [v31 四图三维架构专著](../research/v31-multimap-3d-elevation-architecture-20261220.md) · [v30 三层架构专著](../research/v30-three-layer-utility-architecture-20261217.md) · [最新状态 (`STATUS.md`)](../worklog/STATUS.md) · [工作记录索引 (`docs/worklog/README.md`)](../worklog/README.md) · [v32 四英雄 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261223/showcase_v32_60fps_manifest.json) · [v31 四图 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261220/showcase_v31_60fps_manifest.json) · [v30 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261217/showcase_v30_60fps_manifest.json) · [v29 BO24 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261215/showcase_v29_60fps_manifest.json) · [v28 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261215/showcase_60fps_manifest.json) · [N3–N5 录制元数据 JSON](media/showcase-n3n4n5-metadata.json) · [v22 录制元数据 JSON](../worklog/evidence/navigation-20261211/showcase-v22-metadata.json)
+[返回项目主页 (`README.md`)](../../README.md) · [v33 双耳听觉与信念架构专著（含 `v33 -> v37` 总路线图）](../research/v33-binaural-audio-stealth-and-spatial-belief-memory-20261225.md) · [v32 四职责英雄×四图架构专著](../research/v32-four-role-agents-multimap-architecture-20261223.md) · [v31 四图三维架构专著](../research/v31-multimap-3d-elevation-architecture-20261220.md) · [v30 三层架构专著](../research/v30-three-layer-utility-architecture-20261217.md) · [最新状态 (`STATUS.md`)](../worklog/STATUS.md) · [工作记录索引 (`docs/worklog/README.md`)](../worklog/README.md) · [v33 双耳听觉 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261225/showcase_v33_60fps_manifest.json) · [v32 四英雄 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261223/showcase_v32_60fps_manifest.json) · [v31 四图 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261220/showcase_v31_60fps_manifest.json) · [v30 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261217/showcase_v30_60fps_manifest.json) · [v29 BO24 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261215/showcase_v29_60fps_manifest.json) · [v28 60FPS 录制清单 JSON](../worklog/evidence/navigation-20261215/showcase_60fps_manifest.json) · [N3–N5 录制元数据 JSON](media/showcase-n3n4n5-metadata.json) · [v22 录制元数据 JSON](../worklog/evidence/navigation-20261211/showcase-v22-metadata.json)
 
-> **严格观测边界与真实性声明（Zero-Map-ID, Zero-Intent & Zero-Privilege Isolation, Genuine 60Hz Capture）**
-> - **真 `60.0 FPS` 逐物理帧无插帧录制（Stage `v32` 4 段 + Stage `v31` 4 段 + Stage `v30` 4 段 + Stage `v29` 3 段 + Stage `v28` 3 段，共 18 段）**：直接捕获 Godot C# 引擎每拍 `16.67ms` 物理子步原生渲染帧，按 `[17, 17, 16] ms` 物理节拍 `1:1` 封装（**`contiguous_60hz_ticks == true`，`post_hoc_interpolated_frames == 0`，0 光流/混帧造假、0 倍速剪辑**）；其余 12 段历史阶段录像为 `20.0 FPS`（`50 ms/帧` 策略窗口 `1:1` 零抽帧输出）。
-> - **单一统一权重、三零纯屏幕契约（零英雄 ID / 零图号 / 零任务注入）与严格玩家可见输入**：Stage `v32`（`HierarchicalAutonomousFourAgentMultimapActorV32`）以**同一份单一统一检查点**同时统御官方四大职责代表英雄（`Phoenix` 决斗 / `Omen` 控场 / `KAY/O` 先锋 / `Sage` 哨卫 = `12` 项真实物理技能）× 四张真实 3D 地图（`Lotus + Ascent + Bind + 三包点 Haven [A/B/C]` = `16` 种组合），**彻底取消一切外部 `agent_id`、`map_id` 与 `RoundTaskIntent` 注入（`external_agent_id_injected == 0`、`external_map_id_injected == 0`、`external_round_task_intent_injected == 0`、`runtime_astar_calls == 0`）**，运行期神经网络**仅消费** `280×150` 第一人称 RGB（含玩家可见赛事计分板、`C/Q/E` 技能充能栏与 3D 视口飞来敌闪/烟/火）、`224×224` 纯净北向友军小地图（四图敌方强制 `spotted: null` 零红点，`max_pixel_diff == 0`，仅含公开友军青点/交战橙环/阵亡蓝紫 `×`/友方金包）及自身上一拍实际执行 `11D/10D` 动作与连续鼠标回执；**运行期 0 外部图号/角色/包点指派、0 外部 A\* 路点、0 特权坐标/速度/血量/信用点/技能余量数值、0 后台盲区敌兵或爆能器位置真值、0 规则脱困介入**。
-> - **旁路只写高清合成**：左栏高清第一人称视口、按键/HID 鼠标遥测与 `60Hz` 角速度示波器仅用于旁路可视化合成（`diagnostic_60hz` 在进入策略前即被剥离），右栏三维多图大脑面板仅绘制底座 0 纯视觉地图识别与 14 头 HUD 解码结果、L1 `A/B/[C]` 战略意图、L2 三维高度安全门状态、L3 连招/脊髓背闪模式与公开三维高度阴影地图，绝不回流至策略输入。
+> **严格观测边界与真实性声明（Quad-Zero Pure-Sensory & Zero-Acoustic-Wallhack Isolation, Genuine 60Hz Capture）**
+> - **真 `60.0 FPS` 逐物理帧无插帧录制（Stage `v33` 4 段 + Stage `v32` 4 段 + Stage `v31` 4 段 + Stage `v30` 4 段 + Stage `v29` 3 段 + Stage `v28` 3 段，共 22 段）**：直接捕获 Godot C# 引擎每拍 `16.67ms` 物理子步原生渲染帧，按 `[17, 17, 16] ms` 物理节拍 `1:1` 封装（**`contiguous_60hz_ticks == true`，`post_hoc_interpolated_frames == 0`，0 光流/混帧造假、0 倍速剪辑**）；其余 12 段历史阶段录像为 `20.0 FPS`（`50 ms/帧` 策略窗口 `1:1` 零抽帧输出）。
+> - **单一统一权重、四零纯感官契约（零英雄 ID / 零图号 / 零任务注入 / 零声学透视）与严格玩家感官输入**：Stage `v33`（`HierarchicalAutonomousAudioBeliefActorV33`）以**同一份单一统一检查点 `checkpoint-tactical-audio-belief-v33.pt`** 同时统御四大职责代表英雄（`Phoenix / Omen / KAY/O / Sage` = 12 技能）× 四张真实 3D 地图（`Lotus / Ascent / Bind / Haven [A/B/C]` = 16 组合）对抗听觉反应式 **`EnemyTier = 3`** 对手，严格满足 **`external_agent_id_injected == 0`、`external_map_id_injected == 0`、`external_round_task_intent_injected == 0`、`runtime_astar_calls == 0`、`silent_enemy_max_audio_diff == 0.0`**——运行期仅消费 `280×150` 第一人称 RGB、`224×224` 零敌标北向友军小地图（`spotted: null`，`max_pixel_diff == 0`）、对称第一人称 `(2, 8, 3)` 立体声双耳耳机能量包络 `binaural_audio`（`0` 声源坐标、`0` 真值距离、`0` 发声者 ID）及自身上一拍执行动作回执。
+> - **旁路只写高清合成**：左栏高清第一人称视口、按键/HID 鼠标遥测与 `60Hz` 角速度示波器仅用于旁路可视化合成（`diagnostic_60hz` 在进入策略前即被剥离），右栏视听信念大脑面板仅绘制底座 0 纯感官双识别、双耳方位罗盘、`ConvGRU` `160×160` 空间信念热力图与三维高度阴影地图，绝不回流至策略输入。
 
 ---
 
 ## 目录
 
+- **000000.** [Stage `v33` 真 `60.0 FPS` 单一统一权重四零纯感官 3D 双耳 HRTF 听觉、`Shift` 静步潜行与 `ConvGRU` 时空信念博弈专项（4 段：`1v1` `Fake-Defuse` `0.40s` 点包骗拉急停反杀真拆 / 同种子耳聋 `v32` 奔跑被伏击 vs `v33` `0dB` `Shift` 静步绕后双联屏 / `1v1` 包后全掩体听 `"plink"` 穿烟反杀 / `ConvGRU` `160×160` 信念热力图追踪 + 五门零友伤双耳穿烟击杀）](#000000-stage-v33-真-600-fps-单一统一权重四零纯感官-3d-双耳听觉潜行与-convgru-时空信念博弈专项)
 - **00000.** [Stage `v32` 真 `60.0 FPS` 单一统一权重三零契约四职责英雄（`Phoenix / Omen / KAY/O / Sage` = 12 技能）× 四图三维泛化专项（4 段：`Sage` 双联屏 `4×800 HP` 实心玉墙抗弹 `Wall-Defuse` 强拆 + 残血自愈减速球 / `Omen` 三维高台黑幕烟 + 穿墙暗魇致盲 + 暗步传送 / `KAY/O` 零点飞刀 `15m` 穿墙压制禁闪 + 闪存弹清点 / `Phoenix` `19m` 贴地火墙分割枪线 + `Heating Up` 浴火自愈突破）](#00000-stage-v32-真-600-fps-单一统一权重四职责英雄--四图三维泛化专项)
 - **0000.** [Stage `v31` 真 `60.0 FPS` 单一统一权重零图号四图三维泛化专项（4 段：`Ascent` `+4.25m Heaven` 高台三维烟与仰角预瞄 / `Bind` 水烟房 `0.55m` 窗台蹲跳空降 / `Haven` 经典 `A/B/C` 三包点战术执行 / `Lotus` 旋转石门按钮穿门取包 + 多图 BO24 半场换边双联屏）](#0000-stage-v31-真-600-fps-单一统一权重零图号四图三维泛化专项)
 - **000.** [Stage `v30` 真 `60.0 FPS` 三层战术道具（`C` 烟雾 / `E` 拐弯闪 / `Q` 烈焰火球）与 `150–200ms` 脊髓级视觉背闪专项（4 段：同种子 `v29` 全白 vs `v30` 背闪反杀 / 封烟+曲球闪横拉下包 / 包后火球拒止强拆 / BO24 半场武器优先+余钱买道具）](#000-stage-v30-真-600-fps-三层战术道具与脊髓级视觉背闪专项)
@@ -21,7 +22,38 @@
 - **3.** [Stage N5 在线 PPO 实弹高压专项（1v2 交叉火力架枪 & 55HP 无甲 25s 极限残局回防）](#3-stage-n5-在线-ppo-实弹高压专项)
 - **4.** [Stage N4 9D 爆破全回合机制专项（进攻清点 4.0s 下包守包 & 防守跨区转点双波次拦截）](#4-stage-n4-9d-爆破全回合机制专项)
 - **5.** [`v23` & `v22` 全图 `2,012.1 m²` 纯学习分层导航与战术步法底盘专项](#5-v23--v22-全图-20121-m-纯学习分层导航与战术步法底盘专项)
-- **6.** [30 段实机演示完整技术参数与证据索引表](#6-30-段实机演示完整技术参数与证据索引表)
+- **6.** [34 段实机演示完整技术参数与证据索引表](#6-34-段实机演示完整技术参数与证据索引表)
+
+---
+
+## 000000. Stage `v33` 真 `60.0 FPS` 单一统一权重四零纯感官 3D 双耳听觉、潜行与 `ConvGRU` 时空信念博弈专项
+
+### 000000.1 [AudioBelief-60FPS-01] `1v1` `Fake-Defuse` 假拆骗拉心理博弈（`KAY/O @ Bind`）：`0.40s` 点包触发 `"plink"` -> 秒切 `Vandal` 急停架死掩体暴露切线一发爆头被引出的 `EnemyTier = 3` 守包敌 -> `7.0s` 真拆获胜（`520` 连续物理帧 / `8.67s` @ `60.0 FPS`）
+
+![Stage v33 60FPS 1v1 Fake-Defuse 假拆骗拉心理博弈：0.40s点包触发Plink诱出掩体后死藏EnemyTier=3守包敌并急停爆头后完成真拆](../worklog/evidence/navigation-20261225/v33-60fps-1v1-fake-defuse-bait-headshot-and-stick-clutch.webp)
+
+- **技术看点**：由**单一统一权重 `checkpoint-tactical-audio-belief-v33.pt`**（SHA-256 `8fbbbfb625676632f012cede10d0ad411280e34e0cee1a99a295dde423971924`）在四零纯感官契约下驱动（`KAY/O @ bind`，`seed=1710174`，连续 `60Hz` 物理帧 `tick 40..559`，`920×360`）。`EnemyTier = 3` 攻方下包后完全死藏于 `A-Short` 拐角掩体后（对爆能器保持 `0` 开阔视线暴露），专等听见拆包声闪出秒杀低头拆包者；`FakeDefuseBaitMicroControllerV33` 抵近爆能器仅按下 `act[8]=1` 持续 `0.40s` 精准辐射第 `1` 帧高频 `"plink"`，随即瞬松交互键拔出 `Vandal` 零移速静止预瞄掩体切线爆头线，在守包敌兵受诱闪出瞬间一发爆头将其击毙，无缝切入 `7.0s` 真拆赢得残局（该 `1v1` 假拆+听音守包专项 **`v33` 达成 `16/16 = 100.0%` 满分全胜**，较同种子耳聋 `v32` `5/16 = 31.25%` **净增 `+68.75%`**）！
+- **关联记录与证据**：[v33 双耳听觉与信念专著](../research/v33-binaural-audio-stealth-and-spatial-belief-memory-20261225.md) · [WL-20261225-E01](../worklog/2026-12-25.md#wl-20261225-e01) · [r151-binaural-audio-belief-bo24-v33.json](../worklog/evidence/navigation-20261225/r151-binaural-audio-belief-bo24-v33.json)
+
+### 000000.2 [AudioBelief-60FPS-02] 同种子 `60.0 FPS` 左右同屏消融：耳聋 `v32` 奔跑脚步惊动 `EnemyTier = 3` 遭 `0.17s` 听音预瞄秒杀 vs `v33` 全程 `0dB` `Shift` 静步潜行绕后背刺占点（`480` 连续物理帧 / `8.00s` @ `60.0 FPS`）
+
+![Stage v33 60FPS 同种子左右双联屏对照：左屏耳聋v32全速奔跑暴露脚步遭Tier-3听音预瞄秒杀 vs 右屏v33全程0dB Shift静步绕后背刺获胜](../worklog/evidence/navigation-20261225/v33-60fps-paired-v32-loud-sprint-ambushed-vs-v33-shift-stealth-flank.webp)
+
+- **对照设计**：同一未见潜行绕后挑战种子（`Phoenix @ bind`，`paired_seed=1720282`，连续 `60Hz` 物理帧 `tick 1..480`，`960×360` 双联屏）：
+  - **左屏（耳聋 `v32` 基线）**：无声学隐蔽意识，全程 `Speed > 3.05 m/s` 奔跑辐射 `32.5m` `FootstepRun` 声波，隔墙惊动背身驻守的 `EnemyTier = 3`，后者提前转头架死走廊切线以 `0.17s` 预瞄反应将 `v32` 迎头秒杀；
+  - **右屏（`v33` `StealthDisciplineCoordinatorV33`）**：在 `<= 33.5m` 警戒圈内且硬时钟预算充裕条件下全程保持 `act[2]==1` `Shift` 静步（`0.0` 脚步辐射，`silent_enemy_max_audio_diff == 0.0`），并遵循“未排清包点死角前绝不提前跪地发声下包”的静默清点纪律，悄无声息摸到守军背后急停背刺获胜（跨全评测 **`ShiftWalkTimeoutLosses == 0`**，未惊动潜行击杀 **`83` 次**）！
+
+### 000000.3 [AudioBelief-60FPS-03] `1v1` 包后全掩体 `Audio-Cue Cover Hold` 听音穿烟守包（`KAY/O @ Ascent`）：零暴露静默潜伏 -> 双耳捕捉浓烟内首帧 `SpikeDefuseTap` `"plink"` 瞬间穿烟反杀（`234` 连续物理帧 / `3.90s` @ `60.0 FPS`）
+
+![Stage v33 60FPS 1v1包后全掩体Audio-Cue Cover Hold：静默潜伏零暴露捕捉浓烟内拆包首帧Plink声学射线瞬间穿烟击杀](../worklog/evidence/navigation-20261225/v33-60fps-postplant-cover-tuck-audio-plink-peek-counterkill.webp)
+
+- **技术看点**：同一统一权重驱动（`KAY/O @ ascent`，`seed=1730300`，连续 `60Hz` 物理帧 `tick 0..233`，`920×360`）。回防 `EnemyTier = 3` 在浓烟掩护下全程 `IsShiftWalking = true` 零脚步静步摸包；`AudioCueCoverHoldCoordinatorV33` 严守静默纪律不盲目探头送枪线，待 `BinauralAudioPerceptionNetV33`（留出集方位误差仅 **`1.583°`**）从 `(2, 8, 3)` 耳机包络捕获 `5–9 kHz` `SpikeDefuseTap` `"plink"` 首帧瞬态前沿后，当拍（`< 50ms`）锁定跪姿拆包者胸头高度（`y_spk + 0.94m`）静止短点射穿烟击毙拆包敌兵（全评测听音守包击杀 **`19` 次**）！
+
+### 000000.4 [AudioBelief-60FPS-04] `ConvGRU` `160×160` 时空信念热力图追踪 + 五门零友伤双耳听声辨位急停穿烟反制（`Sage @ Ascent`，`282` 连续物理帧 / `4.70s` @ `60.0 FPS`）
+
+![Stage v33 60FPS ConvGRU 160x160时空信念热力图与双耳方位罗盘实时追踪及五门零友伤静止急停穿烟击杀](../worklog/evidence/navigation-20261225/v33-60fps-convgru-belief-heatmap-occlusion-track-and-smoke-counter.webp)
+
+- **技术看点**：同一统一权重驱动（`Sage @ ascent`，`seed=1740401`，连续 `60Hz` 物理帧 `tick 0..281`，`920×360`）。开局角色偏离烟幕方向 `85°`（耳聋 `v32` 完全看不到烟后枪手）；当敌兵在不透明咽喉球烟后开火时，右栏实时展示 `360°` 双耳声学罗盘与 `TemporalSpatialBeliefMemoryV33`（`ConvGRUCell2d` + `103°` 遇烟截停三维视觉空间雕刻）在烟后可行走走廊生成的琥珀-绯红信念热力峰，`Layer2AudioBelief3DSpatialPlannerV33.plan_safe_smoke_suppression_burst` 经五道零友伤硬门校验后驱动角色丝滑转身、静止急停两连发短点射穿烟击毙烟后敌兵（全评测穿烟击杀 **`17` 次**，跨全 `216` 场对局 **`FriendlyFireHits == 0`**）！
 
 ---
 
@@ -261,10 +293,14 @@
 
 ---
 
-## 6. 30 段实机演示完整技术参数与证据索引表
+## 6. 34 段实机演示完整技术参数与证据索引表
 
 | 编号 | 演示文件 | 阶段 / 模型版本 | 物理帧率 / 帧数 | 仿真时长 | 体积 | 关联留出题 / 种子 | 对应日志与证据 JSON |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| **AudioBelief-60FPS-01** | [`v33-60fps-1v1-fake-defuse-bait-headshot-and-stick-clutch.webp`](../worklog/evidence/navigation-20261225/v33-60fps-1v1-fake-defuse-bait-headshot-and-stick-clutch.webp) | **Stage `v33` (`R151` Fake-Defuse 60Hz)** | **`60.0 FPS` (`520`)** | **`8.67s`** | `7.56 MiB` | `KAY/O@bind` 假拆骗拉 (`1710174`) | [WL-20261225-P01](../worklog/2026-12-25.md#wl-20261225-p01) · [v33 JSON](../worklog/evidence/navigation-20261225/r151-binaural-audio-belief-bo24-v33.json) |
+| **AudioBelief-60FPS-02** | [`v33-60fps-paired-v32-loud-sprint-ambushed-vs-v33-shift-stealth-flank.webp`](../worklog/evidence/navigation-20261225/v33-60fps-paired-v32-loud-sprint-ambushed-vs-v33-shift-stealth-flank.webp) | **同种子 `v32` 奔跑 vs `v33` Shift 静步** | **`60.0 FPS` (`480`)** | **`8.00s`** | `9.80 MiB` | `Phoenix@bind` 静步绕后 (`1720282`) | [WL-20261225-P01](../worklog/2026-12-25.md#wl-20261225-p01) · [v33 JSON](../worklog/evidence/navigation-20261225/r151-binaural-audio-belief-bo24-v33.json) |
+| **AudioBelief-60FPS-03** | [`v33-60fps-postplant-cover-tuck-audio-plink-peek-counterkill.webp`](../worklog/evidence/navigation-20261225/v33-60fps-postplant-cover-tuck-audio-plink-peek-counterkill.webp) | **Stage `v33` (`R151` Audio-Hold 60Hz)** | **`60.0 FPS` (`234`)** | **`3.90s`** | `3.23 MiB` | `KAY/O@ascent` 听 Plink 守包 (`1730300`) | [WL-20261225-P01](../worklog/2026-12-25.md#wl-20261225-p01) · [v33 JSON](../worklog/evidence/navigation-20261225/r151-binaural-audio-belief-bo24-v33.json) |
+| **AudioBelief-60FPS-04** | [`v33-60fps-convgru-belief-heatmap-occlusion-track-and-smoke-counter.webp`](../worklog/evidence/navigation-20261225/v33-60fps-convgru-belief-heatmap-occlusion-track-and-smoke-counter.webp) | **Stage `v33` (`R151` ConvGRU+Smoke 60Hz)** | **`60.0 FPS` (`282`)** | **`4.70s`** | `4.43 MiB` | `Sage@ascent` 信念+穿烟 (`1740401`) | [WL-20261225-P01](../worklog/2026-12-25.md#wl-20261225-p01) · [v33 JSON](../worklog/evidence/navigation-20261225/r151-binaural-audio-belief-bo24-v33.json) |
 | **FourAgent-60FPS-01** | [`v32-60fps-sage-solid-jade-barrier-wall-defuse-slow-and-heal.webp`](../worklog/evidence/navigation-20261223/v32-60fps-sage-solid-jade-barrier-wall-defuse-slow-and-heal.webp) | **Stage `v32` (`R150` Sage Dual 60Hz)** | **`60.0 FPS` (`480`)** | **`8.0s`** | `8.77 MiB` | `Sage` 玉墙强拆 (`1440437`) + 自愈 (`1441500`) | [WL-20261223-P01](../worklog/2026-12-23.md#wl-20261223-p01) · [v32 JSON](../worklog/evidence/navigation-20261223/r150-four-role-agents-multimap-bo24-v32.json) |
 | **FourAgent-60FPS-02** | [`v32-60fps-omen-dark-cover-3d-paranoia-and-shrouded-step.webp`](../worklog/evidence/navigation-20261223/v32-60fps-omen-dark-cover-3d-paranoia-and-shrouded-step.webp) | **Stage `v32` (`R150` Omen 3D 60Hz)** | **`60.0 FPS` (`510`)** | **`8.5s`** | `9.26 MiB` | `Omen@bind` 烟+暗魇+传送 (`1420241`) | [WL-20261223-P01](../worklog/2026-12-23.md#wl-20261223-p01) · [v32 JSON](../worklog/evidence/navigation-20261223/r150-four-role-agents-multimap-bo24-v32.json) |
 | **FourAgent-60FPS-03** | [`v32-60fps-kayo-zeropoint-knife-suppress-flashdrive-fragment.webp`](../worklog/evidence/navigation-20261223/v32-60fps-kayo-zeropoint-knife-suppress-flashdrive-fragment.webp) | **Stage `v32` (`R150` KAY/O 60Hz)** | **`60.0 FPS` (`417`)** | **`6.95s`** | `5.86 MiB` | `KAY/O@lotus` 飞刀压制+闪 (`1430300`) | [WL-20261223-P01](../worklog/2026-12-23.md#wl-20261223-p01) · [v32 JSON](../worklog/evidence/navigation-20261223/r150-four-role-agents-multimap-bo24-v32.json) |
