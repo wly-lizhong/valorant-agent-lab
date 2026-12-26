@@ -23,6 +23,7 @@ public partial class GameSession
     bool agentLotusThresholdReady;
     string agentLoadedMapKey = "";
     int agentBaseSolidCount = -1;
+    public int CurrentEpisodeSeed { get; private set; }
 
     void EnsureLotusDoorThresholdFloor()
     {
@@ -188,6 +189,7 @@ public partial class GameSession
         AgentResetDoorToClosed();
         AgentSetDynamicSolidBoxes(null);
         if (agentBaseSolidCount < 0) agentBaseSolidCount = solid.Count;
+        CurrentEpisodeSeed = seed;
         Rng = new Random(seed);
         Mover = new Mover();
         WireMover();

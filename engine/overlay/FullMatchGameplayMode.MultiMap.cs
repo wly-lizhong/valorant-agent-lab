@@ -366,8 +366,28 @@ public sealed partial class FullMatchGameplayMode
                 (new Vector3(13.5f, -0.35f, 1.15f), new Vector3(0.08f, 2.7f, 7.5f)),
             },
             DefaultDroppedSpikePos = new Vector3(24.05f, 0.50f, -74.85f),
-            HalftimeAtkObjectives = new Vector3[] { new(12.05f, -0.35f, -89.85f), new(8.05f, 1.00f, -42.85f), new(15.55f, -0.35f, 1.15f), new(-6.95f, 1.00f, -42.85f) },
-            HalftimeDefObjectives = new Vector3[] { new(-5.95f, 1.00f, -90.85f), new(-6.95f, 1.00f, -42.85f), new(-3.95f, 0.00f, 2.65f), new(-13.95f, 1.00f, -23.35f) },
+            HalftimeAtkObjectives = new Vector3[]
+            {
+                new(12.05f, -0.35f, -89.85f),
+                new(16.05f, 0.50f, -75.35f),
+                new(8.05f, 0.50f, -72.85f),
+                new(-5.95f, 1.00f, -90.85f),
+                new(8.05f, 1.00f, -42.85f),
+                new(-6.95f, 1.00f, -42.85f),
+                new(14.05f, -0.35f, -18.35f),
+                new(6.05f, -0.35f, -13.85f),
+                new(15.55f, -0.35f, 1.15f),
+                new(-3.95f, 0.00f, 2.65f),
+            },
+            HalftimeDefObjectives = new Vector3[]
+            {
+                new(-5.95f, 1.00f, -90.85f),
+                new(-11.95f, 1.00f, -81.35f),
+                new(-13.95f, 1.00f, -64.85f),
+                new(-6.95f, 1.00f, -42.85f),
+                new(-13.95f, 1.00f, -23.35f),
+                new(-3.95f, 0.00f, 2.65f),
+            },
         };
 
         return dict;

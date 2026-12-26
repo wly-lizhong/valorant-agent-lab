@@ -541,6 +541,7 @@ public sealed partial class FullMatchGameplayMode
     {
         var dir = aimDir.LengthSquared() > 1e-4f ? aimDir.Normalized() : gs.View.Forward;
         var hand = PlayerUtility.HandPoint(G, dir);
+        NotifyUtilityAudioCue(hand, 0, 0);
 
         switch (ActivePlayerAgent)
         {

@@ -34,7 +34,7 @@ public partial class AgentBridge
     record RtFrame(int Epoch, string Episode, int Observation, int Tick,
         double Sample, double Draw, double Capture, double Encode, byte[] Pixels,
         object Info, object View, RtTick[] History, bool Terminated, bool Truncated,
-        int Missed, int Discarded, double DroppedSeconds, object? Navigation);
+        int Missed, int Discarded, double DroppedSeconds, object? Navigation, object? Audio = null);
     int RtWallTick => running ? (int)Math.Floor(Math.Max(0, Clock - startedWall) * 60) : ticks;
 
     async Task PrimeRealtimeOnce()
@@ -149,6 +149,7 @@ public partial class AgentBridge
         string episode = rtSchedule.Episode;
         double sample = Clock;
         object info = Info(), view = session.AgentViewDiagnostics();
+        object? audio = MatchMode?.GetPublicBinauralPayload();
         RtTick[] history = rtHistory.ToArray();
         bool ended = terminated, timedOut = truncated;
         RtTimingMark(20);
@@ -173,7 +174,7 @@ public partial class AgentBridge
             if (!ended && !timedOut) rtSchedule.RegisterObservation(observation, sampleTick);
             rtFrame = new RtFrame(generation, episode, observation, sampleTick,
                 sample, draw, capture, Clock, pixels, info, view, history, ended, timedOut,
-                rtMissedBoundaries, rtDiscardedCaptures, droppedSeconds, navigation);
+                rtMissedBoundaries, rtDiscardedCaptures, droppedSeconds, navigation, audio);
             rtSampleTimes[observation] = sample;
             foreach (int old in rtSampleTimes.Keys.Where(x => x < observation - 256).ToArray()) rtSampleTimes.Remove(old);
             rtTrace?.Flush();
@@ -220,7 +221,7 @@ public partial class AgentBridge
             observation = f.Observation, tick = f.Tick, policy_window = f.Tick / 3,
             sample_wall = f.Sample, draw_wall = f.Draw, capture_wall = f.Capture, encode_wall = f.Encode,
             width = config.Width, height = config.Height, rgb_transport = "raw-bytes-v1",
-            info = f.Info, view = f.View, nav = f.Navigation, history, history_from_tick = Math.Max(oldest, sinceTick),
+            info = f.Info, view = f.View, nav = f.Navigation, audio = f.Audio, history, history_from_tick = Math.Max(oldest, sinceTick),
             history_to_tick = f.Tick, history_complete = sinceTick >= oldest && sinceTick <= f.Tick,
             terminated = f.Terminated, truncated = f.Truncated,
             missed_boundaries = f.Missed, discarded_captures = f.Discarded, dropped_seconds = f.DroppedSeconds,

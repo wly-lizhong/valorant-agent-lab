@@ -293,6 +293,7 @@ public sealed partial class FullMatchGameplayMode
         }
 
         var gs = (GameSession)G;
+        if (TryApplyAudioBeliefChallenge(gs, kind)) return;
         if (TryApplyFourAgentSignatureChallenge(gs, kind)) return;
         if (TryApplyMultiMapUtilityChallenge(gs, kind)) return;
         string site = npcAttackTargetSite == "B" ? "B" : "A";
@@ -1015,6 +1016,7 @@ public sealed partial class FullMatchGameplayMode
                     en.EnemyFlashCharges--;
                     en.EnemyFlashCooldown = 8.0f;
                     EnemyFlashesThrown++;
+                    NotifyUtilityAudioCue(startOrb, 100 + en.Slot, 1);
 
                     // Electric ice-cyan KAY/O FlashOrb + supplemental additive cyan halo so 280x150 RGB & 60FPS WebP render it crystal-clear!
                     var orb = G.SpawnOrb(Color.Color8(90, 220, 255));

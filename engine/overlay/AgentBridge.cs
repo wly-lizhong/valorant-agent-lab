@@ -350,7 +350,8 @@ public partial class AgentBridge : Node
                                 speed = session.Mover.Speed,
                                 crouching = session.Mover.Crouching,
                                 dyaw = session.LastTickAppliedDyaw,
-                                dpitch = session.LastTickAppliedDpitch
+                                dpitch = session.LastTickAppliedDpitch,
+                                audio = MatchMode?.GetPublicBinauralPayload()
                             });
                         }
                         diagnostic60HzPayload = frames60.ToArray();
@@ -403,7 +404,7 @@ public partial class AgentBridge : Node
                         readback_resize_ms = (imageReady - rendered) * 1000,
                         input_order = earlyRealtimeRequests ? "before-physics-v1" : "legacy-after-physics-v1"
                     },
-                    nav, nav_execution = NavigationExecution(), diagnostic = diagnosticFrame,
+                    nav, audio = MatchMode?.GetPublicBinauralPayload(), nav_execution = NavigationExecution(), diagnostic = diagnosticFrame,
                     diagnostic_60hz = diagnostic60HzPayload,
                     view = diagnostic ? null : session.AgentViewDiagnostics()
                 }));

@@ -81,7 +81,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
 
     public sealed record FriendlyMinimapMarker(Vector3 Pos, bool Alive, bool HasSpike, bool InCombat, float DeathAge, float MaxDeathAge);
 
-    sealed class MatchNpcBot
+    sealed partial class MatchNpcBot
     {
         public required int Slot;
         public required bool IsFriendly;
@@ -346,6 +346,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         roundHistory.Clear();
         ResetUtilityMatchCounters();
         ResetMultiMapMatchCounters();
+        ResetAudioBeliefMatchCounters();
         InitMatchFourAgentRole();
 
         MatchEnded = MatchWon = false;
@@ -563,6 +564,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         playerStartedOppositePlantedSite = false;
         InitRoundUtilityState();
         ResetMultiMapRoundTrackers();
+        ResetAudioBeliefRoundState();
 
         if (RoundNumber == spec.HalftimeAfter + 1)
         {
@@ -1054,6 +1056,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
             PlantsCompletedByTeam++;
             if (byPlayer) PlantsCompletedByPlayer++;
         }
+        EmitTacticalSound(byPlayer ? 0 : 100, byPlayer ? 0 : 1, TacticalSoundKind.SpikePlantCue, floorPos + new Vector3(0f, 0.35f, 0f), 1.0f);
         if (TryHandleMultiMapSpikePlanted(floorPos, siteKey)) return;
 
         if (IsAttacker)
@@ -1270,7 +1273,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
             var cur = b.Body.Feet;
             var diff = new Vector3(target.X - cur.X, 0f, target.Z - cur.Z);
             float d = diff.Length();
-            float spd = (b.IsFriendly ? 4.45f : 4.35f) * GetBotSlowMultiplier(b);
+            float spd = (b.IsFriendly ? 4.45f : 4.35f) * GetBotSlowMultiplier(b) * (b.IsShiftWalking ? 0.56f : 1.0f);
             float step = spd * dt;
             if (d <= Math.Max(0.28f, step))
             {
@@ -1306,6 +1309,12 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         else
         {
             b.Body.Velocity = Vector3.Zero;
+            if (!b.IsFriendly && b.AudioAlertTimer > 0.01f && !b.HadLos && Phase is MatchPhase.RoundActive or MatchPhase.PostPlant)
+            {
+                float yawErr = Mathf.Wrap(b.AudioAlertYaw - b.Body.FacingYaw, -180f, 180f);
+                float maxTurn = 480f * dt;
+                b.Body.FacingYaw = Mathf.Wrap(b.Body.FacingYaw + Mathf.Clamp(yawErr, -maxTurn, maxTurn), -180f, 180f);
+            }
         }
         b.Body._Process(dt);
     }
@@ -1347,7 +1356,8 @@ public sealed partial class FullMatchGameplayMode : MovementMode
                     if (dist <= maxSightDist)
                     {
                         float ang = Mathf.RadToDeg(Mathf.Acos(Mathf.Clamp(fwd.Dot(toP / Math.Max(0.1f, dist)), -1f, 1f)));
-                        if (ang <= 74f && (G.LineOfSight(eye, pEye) || G.LineOfSight(eye, pEye + Vector3.Down * 0.45f)))
+                        float pConeDeg = shooter.AudioAlertTimer > 0.05f ? 115f : 74f;
+                        if (ang <= pConeDeg && (G.LineOfSight(eye, pEye) || G.LineOfSight(eye, pEye + Vector3.Down * 0.45f)))
                         {
                             bestScore = dist + ang * 0.16f;
                             bestTargetEye = pEye;
@@ -1424,15 +1434,21 @@ public sealed partial class FullMatchGameplayMode : MovementMode
             shooter.HadLos = true;
             shooter.BurstCount = 0;
             bool playerBlinded = tIsPlayer && G.Blind.FullyBlind;
-            bool closeCrouchAmbush = tIsPlayer && !shooter.IsFriendly && shooter.BoostedChallengeReaction && shooter.Body.Crouched && shooter.BlindLeft <= 0f && (tEye - eye).Length() <= 10.5f;
+            float crouchAmbushDist = shooter.IsOcclusionPocketChallenge ? 13.5f : 10.5f;
+            bool closeCrouchAmbush = tIsPlayer && !shooter.IsFriendly && shooter.BoostedChallengeReaction && shooter.Body.Crouched && shooter.BlindLeft <= 0f && (tEye - eye).Length() <= crouchAmbushDist;
             bool dualUnsmokedCrossfire = tIsPlayer && !shooter.IsFriendly && shooter.BoostedChallengeReaction && enemies.Count(e => e != shooter && IsBotAlive(e) && e.BlindLeft <= 0f && ((e.HadLos && e.CachedTargetIsPlayer) || (G.LineOfSight(e.Body.Head, gs.View.Eye) || G.LineOfSight(e.Body.Head, gs.View.Eye + Vector3.Down * 0.45f)))) >= 1;
-            bool unmitigatedHazard = playerBlinded || closeCrouchAmbush || dualUnsmokedCrossfire;
-            // Match Stage N5 BotBrain.cs human reaction + Fitts' law crosshair settle delay (~0.48-0.64s in isolated 1v1; lethal 0.15s on unmitigated blind/crossfire/ambush)
+            bool isThrowingEnemyFlash = !shooter.IsFriendly && activeEnemyFlashes.Any(f => f.Thrower == shooter && !f.Popped);
+            bool audioAlertAmbush = tIsPlayer && !shooter.IsFriendly && spec.EnemyTier >= 3 && shooter.WasAlertedByPreDuelPlayerNoise && shooter.AudioAlertTimer > 0.05f && shooter.BlindLeft <= 0f && !isThrowingEnemyFlash;
+            bool caughtStickingDefuse = tIsPlayer && !shooter.IsFriendly && IsDefusing && shooter.WasBaitedByFakeDefuse && shooter.BlindLeft <= 0f;
+            bool lethalChallengeTrap = caughtStickingDefuse || (audioAlertAmbush && shooter.BoostedChallengeReaction);
+            bool unmitigatedHazard = playerBlinded || closeCrouchAmbush || dualUnsmokedCrossfire || lethalChallengeTrap;
+            // Match Stage N5 BotBrain.cs human reaction + Fitts' law crosshair settle delay (~0.48-0.64s in isolated 1v1; 0.08-0.15s on pre-aimed audio/defuse/blind ambush)
             float baseReact = shooter.IsFriendly
                 ? 0.34f
                 : (tIsPlayer
-                    ? (unmitigatedHazard ? 0.15f : 0.48f)
+                    ? (lethalChallengeTrap ? 0.08f : (unmitigatedHazard ? 0.15f : (audioAlertAmbush ? 0.34f : 0.48f)))
                     : (spec.ForceEntryAllyEarlyAmbush ? 0.14f : 0.34f));
+            if (isThrowingEnemyFlash) baseReact = MathF.Max(baseReact, 0.72f);
             if (!shooter.IsFriendly && shooter.NearsightLeft > 0f) baseReact += 0.30f;
             if (!shooter.IsFriendly && shooter.SuppressedLeft > 0f) baseReact += 0.10f;
             shooter.ReactionLeft = baseReact + (float)Rng.NextDouble() * (unmitigatedHazard ? 0.05f : 0.14f);
@@ -1462,11 +1478,21 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         float sprayDecay = Mathf.Pow(0.72f, shooter.BurstCount); // BotBrain spray decay across burst
         bool earlyCarrierAmbush = !shooter.IsFriendly && spec.ForceEntryAllyEarlyAmbush && tNpc is { IsSpikeCarrier: true };
         bool targetPlayerBlinded = tIsPlayer && G.Blind.FullyBlind;
-        bool activeCloseAmbush = tIsPlayer && !shooter.IsFriendly && shooter.BoostedChallengeReaction && shooter.Body.Crouched && shooter.BlindLeft <= 0f && distToTarget <= 10.5f;
+        float activeCrouchAmbushDist = shooter.IsOcclusionPocketChallenge ? 13.5f : 10.5f;
+        bool activeCloseAmbush = tIsPlayer && !shooter.IsFriendly && shooter.BoostedChallengeReaction && shooter.Body.Crouched && shooter.BlindLeft <= 0f && distToTarget <= activeCrouchAmbushDist;
         bool activeDualCrossfire = tIsPlayer && !shooter.IsFriendly && shooter.BoostedChallengeReaction && enemies.Count(e => e != shooter && IsBotAlive(e) && e.HadLos && e.CachedTargetIsPlayer && e.BlindLeft <= 0f) >= 1;
-        float challengeHitBoost = (tIsPlayer && !shooter.IsFriendly && (targetPlayerBlinded || activeCloseAmbush || activeDualCrossfire))
-            ? 0.54f
-            : Mathf.Clamp(shooter.Skill.PHit1 * 0.44f, 0.10f, 0.19f);
+        bool activeThrowingEnemyFlash = !shooter.IsFriendly && activeEnemyFlashes.Any(f => f.Thrower == shooter && !f.Popped);
+        bool activeAudioAlertAmbush = tIsPlayer && !shooter.IsFriendly && spec.EnemyTier >= 3 && shooter.WasAlertedByPreDuelPlayerNoise && shooter.AudioAlertTimer > 0.05f && shooter.BlindLeft <= 0f && !activeThrowingEnemyFlash;
+        bool activeCaughtStickingDefuse = tIsPlayer && !shooter.IsFriendly && IsDefusing && shooter.WasBaitedByFakeDefuse && shooter.BlindLeft <= 0f;
+        bool activePreAimedAudioOrDefusePunish = activeCaughtStickingDefuse || (activeAudioAlertAmbush && shooter.BoostedChallengeReaction);
+        float baseHazardBoost = shooter.IsOcclusionPocketChallenge ? 0.58f : 0.54f;
+        float challengeHitBoost = (tIsPlayer && !shooter.IsFriendly && activePreAimedAudioOrDefusePunish)
+            ? 0.80f
+            : ((tIsPlayer && !shooter.IsFriendly && (targetPlayerBlinded || activeCloseAmbush || activeDualCrossfire))
+                ? baseHazardBoost
+                : (activeAudioAlertAmbush
+                    ? 0.22f
+                    : Mathf.Clamp(shooter.Skill.PHit1 * 0.44f, 0.10f, 0.19f)));
         float baseHitP = shooter.IsFriendly
             ? 0.38f * sprayDecay
             : (tIsPlayer ? challengeHitBoost * sprayDecay
@@ -1478,8 +1504,11 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         Vector3 fxEnd = tEye;
         if (hit)
         {
-            bool hazardHead = targetPlayerBlinded || activeCloseAmbush || activeDualCrossfire;
-            double headP = shooter.IsFriendly ? 0.16 : (tIsPlayer ? (hazardHead ? 0.12 : 0.02) : 0.18);
+            bool hazardHead = targetPlayerBlinded || activeCloseAmbush || activeDualCrossfire || activePreAimedAudioOrDefusePunish;
+            double baseHazardHeadP = shooter.IsOcclusionPocketChallenge ? 0.24 : 0.12;
+            double headP = shooter.IsFriendly
+                ? 0.16
+                : (tIsPlayer ? (activePreAimedAudioOrDefusePunish ? 0.62 : (hazardHead ? baseHazardHeadP : 0.02)) : 0.18);
             bool head = Rng.NextDouble() < headP;
             int zone = head ? 0 : 1;
             float dmg = shooter.GunDef.Damage(zone, distToTarget);
@@ -1506,6 +1535,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         }
 
         shooter.Body.ShootFx(fxEnd);
+        NotifyBotGunfireAudio(shooter);
         shooter.BurstCount++;
         if (shooter.BurstCount >= 3)
         {
@@ -1616,6 +1646,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
     void BeginRoundSettlement(bool won, string outcome)
     {
         if (Phase == MatchPhase.Settlement) return;
+        AuditAudioBeliefRoundEnd(won, outcome);
         IsPlanting = IsDefusing = false;
         RemoveBuyPhaseBarriers();
 
@@ -1784,6 +1815,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         RecentDamageFlash = Mathf.Max(0f, RecentDamageFlash - dt / 0.22f);
 
         if (MatchEnded) return;
+        StepBinauralAudioPrePhysics(gs, dt);
 
         // 1. Buy Phase
         if (Phase == MatchPhase.BuyPhase)
@@ -1797,6 +1829,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
             PhaseTimeLeft -= dt;
             if (PhaseTimeLeft <= 0f) OnRoundActiveStarted();
             UpdateZoneFlags();
+            StepBinauralAudioPostPhysics(gs, dt);
             return;
         }
 
@@ -1806,6 +1839,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
             gs.Mover.Vel *= Mathf.Max(0f, 1f - 14f * dt);
             PhaseTimeLeft -= dt;
             if (PhaseTimeLeft <= 0f) AdvanceAfterSettlement();
+            StepBinauralAudioPostPhysics(gs, dt);
             return;
         }
 
@@ -1905,6 +1939,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
                     SpikeDefused = true;
                     DefusesCompletedByPlayer++;
                     plantedSpikeNode?.Disarm();
+                    StepBinauralAudioPostPhysics(gs, dt);
                     BeginRoundSettlement(won: true, outcome: "spike_defused");
                     return;
                 }
@@ -1925,6 +1960,8 @@ public sealed partial class FullMatchGameplayMode : MovementMode
                 }
             }
         }
+
+        StepBinauralAudioPostPhysics(gs, dt);
 
         // Elimination & Clock Win/Loss Rules
         int enemyAlive = AliveEnemyCount;
@@ -1975,6 +2012,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
     {
         if (!CanFireNow) return float.PositiveInfinity;
         CountShot(accurate);
+        NotifyPlayerGunfireAudio(o);
         if (accurate) TotalStationaryShots++;
 
         string wTag = WeaponTag(CurrentPlayerWeapon);
@@ -2004,7 +2042,12 @@ public sealed partial class FullMatchGameplayMode : MovementMode
             playerKillsThisRound++;
             weaponKills[wTag] = weaponKills.GetValueOrDefault(wTag) + 1;
             var deadNpc = enemies.FirstOrDefault(e => e.Body == hitEnemy);
-            if (deadNpc != null) HandleNpcDeath(deadNpc);
+            if (deadNpc != null)
+            {
+                HandleNpcDeath(deadNpc);
+                if (G is GameSession gsKill)
+                    AuditAudioBeliefPlayerKill(gsKill, deadNpc, o, d);
+            }
         }
         return hitEnemy == null ? float.PositiveInfinity : enemyDist;
     }
@@ -2162,6 +2205,7 @@ public sealed partial class FullMatchGameplayMode : MovementMode
         utility_audit = BuildUtilityAuditSummary(),
         four_agent_audit = BuildFourAgentAuditSummary(),
         multimap_3d_audit = BuildMultiMap3DAuditSummary(),
+        audio_belief_audit = BuildAudioBeliefAuditSummary(),
         round_history = roundHistory.ToArray(),
     };
 }
